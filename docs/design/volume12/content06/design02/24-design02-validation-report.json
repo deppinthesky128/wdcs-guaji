@@ -1,0 +1,211 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-18",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "verdict": "DESIGN_02_VALIDATED_READY_FOR_GPT_REVIEW",
+  "productionCodeModified": false,
+  "existingTestsModified": false,
+  "design01AssetsModified": false,
+  "frozenC04C05ConfigsModified": false,
+  "historicalReportsModified": false,
+  "gitBaseline": {
+    "branch": "test/xii-content-06-design-02",
+    "parentCommit": "93ad7b1021f3d16ce60ee5823328a364c19bf2ef",
+    "parentTree": "f9268e8e08ec01435f82cca6587a92c5cc9ab6d4",
+    "mainBaseline": "c795116671eca35e4986c8c38813f89dac7d8079"
+  },
+  "invariantSummary": {
+    "totalChecked": 64,
+    "passed": 64,
+    "failed": 0,
+    "failedKeys": []
+  },
+  "invariants": {
+    "inv01_gitParentHeadMatches": true,
+    "inv02_gitParentTreeMatches": true,
+    "inv03_gitMainUntouched": true,
+    "inv04_onDesign02Branch": true,
+    "inv05_c05Ledger157Rows34730Untouched": true,
+    "inv06_maxOfflineSecondsVerified86400": true,
+    "inv07_atLeast12LegalProductionPanels": true,
+    "inv08_hasUnclaimedTEPanel": true,
+    "inv09_has25900Panel": true,
+    "inv10_hasFull34730Panel": true,
+    "inv11_coversEnhance12_15_18_20": true,
+    "inv12_coversNoCrownAndNoNetherworld": true,
+    "inv13_coversBalancedAtkDefHpAllocations": true,
+    "inv14_zeroCandidatePointsInLegalProductionPanels": true,
+    "inv15_idleTargetsExact325_500_800_1200": true,
+    "inv16_idle60CycleExactConservationAllTiers": true,
+    "inv17_idleOnlineSegmentedEqualsOfflineAggregated": true,
+    "inv18_idle1CycleNoRoundingDrift": true,
+    "inv19_idle24hEqualsSingleOfflineCap": true,
+    "inv20_idle30dMultiSessionExact": true,
+    "inv21_16ResidualMonstersCalibrated": true,
+    "inv22_2Normal2ElitePerMap": true,
+    "inv23_all16MonstersWithinSoftTtkTarget": true,
+    "inv24_noDynamicScalingOrInfiniteMechOnMonsters": true,
+    "inv25_all16MonstersRewardUnitsPositiveInt": true,
+    "inv26_onlineEconomySingleMobWithinToleranceAll16": true,
+    "inv27_onlineEconomyMixed4WithinToleranceAll4Tiers": true,
+    "inv28_onlineEconomyNormalAndEliteRoutesWithinTolerance": true,
+    "inv29_highSpecCanExceedTargetNoHardCap": true,
+    "inv30_fastestRouteDoesNotEliminateOthers": true,
+    "inv31_4PurificationBossesCalibrated": true,
+    "inv32_calibrationHistoryPreservesInitialRound0": true,
+    "inv33_all4BossesRecTtkWithinTarget": true,
+    "inv34_all4BossesRec5Of5WinsInjectedAndSim": true,
+    "inv35_all4BossesNoCrown5Of5WinsInjectedAndSim": true,
+    "inv36_all4BossesNoNether5Of5WinsInjectedAndSim": true,
+    "inv37_all4BossesHighSpecFasterThanRec": true,
+    "inv38_all4BossesMechanismsFiniteNoTenAncestorsNoManual": true,
+    "inv39_mechanismEvidenceHonestyNotMarkedProductionVerified": true,
+    "inv40_fixedFiveSeedsExact": true,
+    "inv41_oneTimeBudgetExact100000Pts1000000Units": true,
+    "inv42_tenCategoriesExactOfficialSubtotals": true,
+    "inv43_bossFirstKillExact1000_2500_4500_8000": true,
+    "inv44_copperCoffinFirstExact2000_4000_7000_11000": true,
+    "inv45_all160Design01SourcesMapped": true,
+    "inv46_mappedOneTimeSumConserves100000Exactly": true,
+    "inv47_gapRulingAssetCreatedWithoutMutatingDesign01": true,
+    "inv48_all160SourceIdsUnique": true,
+    "inv49_16RepeatNodesDefined": true,
+    "inv50_all16RepeatNodesWithinPlusMinus15Pct": true,
+    "inv51_repeatExploreStrictlyBetweenIdleAndBattle": true,
+    "inv52_repeatNodesFirstClearSum3200": true,
+    "inv53_4PurificationMaterialsWith6Horizons": true,
+    "inv54_dynamicProjectionCovers10Days5Hours3Strats4Routes": true,
+    "inv55_dynamicProjectionDay0ZeroC06Pts": true,
+    "inv56_dynamicProjectionNeverIncludesCopperCoffin24000": true,
+    "inv57_allocationComparisonCovers5AllocStrategies": true,
+    "inv58_extreme365d24hUnitsSafeInteger": true,
+    "inv59_extreme365d24hStatsFiniteNoOverflow": true,
+    "inv60_design03HandoffHasNotFrozenExchangeCosts": true,
+    "inv61_design04HandoffExcludesCopperCoffin24000": true,
+    "inv62_all24OtherAssetsGeneratedBeforeValidation": true,
+    "inv63_zeroProductionSourceOrC05ConfigModified": true,
+    "inv64_noFreeRespecAndAdditivePostMPanelConfirmed": true
+  },
+  "assetsManifest": [
+    {
+      "file": "01-production-combat-and-economy-authority.json",
+      "bytes": 1371,
+      "sha256": "284c68babf773c79f1f4dae8996e6a79f6739e9cc8794f487edff6baec083510"
+    },
+    {
+      "file": "02-legal-endgame-panel-provenance.json",
+      "bytes": 18120,
+      "sha256": "8ba611d185496d3f5c91887159684d7fb9adee67527371a8e7715506b5f997d2"
+    },
+    {
+      "file": "03-purification-idle-integer-settlement.json",
+      "bytes": 11615,
+      "sha256": "1d4a70c0163510202871e52a183bc47ab5ef4fa6709031b4a29567a939745ce9"
+    },
+    {
+      "file": "04-residual-monster-stat-candidates.json",
+      "bytes": 16377,
+      "sha256": "e4a2b3b4efb7ad4063e04f9d273c43590fb5e4a7da12924bbd3525f2176f8ef4"
+    },
+    {
+      "file": "05-residual-monster-reward-config.json",
+      "bytes": 6372,
+      "sha256": "9a9395f9984420563259640f6e5e83bcbc7536acfffd7d25366d78e0c517f5f6"
+    },
+    {
+      "file": "06-residual-monster-combat-matrix.json",
+      "bytes": 10748,
+      "sha256": "5cb3d5edd794324c98c96a9ee7c0ad98facd68117b8193a8a752d07ec55cda91"
+    },
+    {
+      "file": "07-online-purification-economy-matrix.json",
+      "bytes": 12362,
+      "sha256": "16b63a9258d0420b9054c0455a2775daa35f490e79af46844589859fef36ec69"
+    },
+    {
+      "file": "08-purification-boss-stat-candidates.json",
+      "bytes": 3212,
+      "sha256": "554f270cacef35a23ccbc09757b87a83a183160ca4f6fd68dc7ea07c547fc19f"
+    },
+    {
+      "file": "09-purification-boss-mechanism-candidates.json",
+      "bytes": 4611,
+      "sha256": "3515e83f1abe958df6499a8abef3577b3b23c547495783d99d78f0c1d629848d"
+    },
+    {
+      "file": "10-purification-boss-calibration-history.json",
+      "bytes": 7505,
+      "sha256": "04843384440edeb41f38d149126d7726b9d8fdfdb5161aca8bb78b6a073dd2e5"
+    },
+    {
+      "file": "11-purification-boss-combat-matrix.json",
+      "bytes": 66350,
+      "sha256": "4091c05b4241c303264f3ea3973db2c898c2c275108f9819e0d3766af2a955c5"
+    },
+    {
+      "file": "12-purification-tier-progression-model.json",
+      "bytes": 2132,
+      "sha256": "de15466d4716fe5f7a224339e1db6f571f9dd8014a3e19dada0d00071f78ddb9"
+    },
+    {
+      "file": "13-content06-one-time-reward-budget.json",
+      "bytes": 4025,
+      "sha256": "4003ea0d9a5de4c701e5d4d42eb660b433322b5eaf4a7571c826cb1f3dbe4ff0"
+    },
+    {
+      "file": "14-content06-reward-source-value-mapping.json",
+      "bytes": 47287,
+      "sha256": "916887c8a006c5270cb34379f07d62dc8c0a091e4c6843c02244f0f50e913999"
+    },
+    {
+      "file": "15-reward-provenance-and-future-exclusion.json",
+      "bytes": 518,
+      "sha256": "793a81465243d4ca8ff33385a83df18f311f1dc535a65ed0447f07336865270f"
+    },
+    {
+      "file": "16-repeatable-exploration-economy.json",
+      "bytes": 13240,
+      "sha256": "e3244f8fa2ac135e43956cbfdb58836379a142ca3c0d040f9723cf689e206ff0"
+    },
+    {
+      "file": "17-purification-material-supply-model.json",
+      "bytes": 7238,
+      "sha256": "69d4b0966cdb0ac779386488560ec1a3e842786fd3b48f61b5b629d8d87a2eec"
+    },
+    {
+      "file": "18-long-term-dynamic-growth-projection.json",
+      "bytes": 260686,
+      "sha256": "a5f3c38e629ca282c21caf83c4ee543e835166a7c9a38d660f05d97136e57ae5"
+    },
+    {
+      "file": "19-long-term-allocation-strategy-comparison.json",
+      "bytes": 21608,
+      "sha256": "a8503f3b4af6ab9438408a927241ca3e3cac54083d658cd909d93603bf984f84"
+    },
+    {
+      "file": "20-economy-and-numeric-safety-validation.json",
+      "bytes": 718,
+      "sha256": "96b76a66279fd24d1fb8d464b5007b8f6496cebb7caf7c9fa29e333bc9d97c7e"
+    },
+    {
+      "file": "21-design03-handoff.json",
+      "bytes": 1583,
+      "sha256": "59b8235eb10e2de86caf84dcd43cb33470b1ff9c0b8aa4f8387f92546385724e"
+    },
+    {
+      "file": "22-design04-panel-handoff.json",
+      "bytes": 2865,
+      "sha256": "1c8299b6add79d19aab4ba09f1df75e4fc43ebe513ac5cd72191d763066a1750"
+    },
+    {
+      "file": "23-design02-calibration-summary.json",
+      "bytes": 1449,
+      "sha256": "d577868a0cfe8ded334286b9588a5d7d050d534b49bfa33bb3545c2af1ee58eb"
+    },
+    {
+      "file": "25-reward-registry-gap-ruling.json",
+      "bytes": 971,
+      "sha256": "eccf1c7e10d5381b25938f32666cf8052f5a9db602ff312c749fd75c1f390764"
+    }
+  ]
+}

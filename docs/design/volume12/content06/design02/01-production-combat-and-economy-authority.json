@@ -1,0 +1,38 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-01",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "status": "PRODUCTION_RUNTIME_VERIFIED",
+  "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+  "combatEngineAuthority": {
+    "sourceFile": "src/game/systems/combatSystem.ts",
+    "tickDtSec": 0.1,
+    "mobRespawnTimerDefaultSec": 0.5,
+    "recommendedBetweenKillRespawnGapSec": {
+      "normal": 1.5,
+      "elite": 3
+    },
+    "critAndArmorPenEnforcedInEngine": true,
+    "corrosionResistTotalCap": 0.85,
+    "c06MechanismsWiredInProduction": false,
+    "note": "C06 独立机制尚未写入生产源码；三围采用临时内存注入跑真实引擎（CANDIDATE_ENGINE_INJECTED），独立机制采用隔离模拟器验证（MECHANISM_SIMULATION_ONLY）。"
+  },
+  "attributeAndOfflineAuthority": {
+    "primordialUnitsPerPoint": 10,
+    "primordialPerPointValues": {
+      "attack": 1.6e+24,
+      "defense": 5.2e+24,
+      "health": 5.2e+25
+    },
+    "primordialInjectedPostMPanelAdditive": true,
+    "freeRespecEnabled": false,
+    "maxOfflineSecondsSingleSession": 86400,
+    "maxOfflineHoursSingleSession": 24,
+    "legacyC05OfflineMobKillCapPreserved": 10,
+    "legacyC05LedgerRows": 157,
+    "legacyC05OncePoints": 34730,
+    "legacyV12MapCountPreserved": 28,
+    "legacyDaoTraceMaxPreserved": 150,
+    "strengtheningMaxLevelPreserved": 20
+  }
+}

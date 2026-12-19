@@ -1,0 +1,356 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-05",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "tiers": [
+    {
+      "tier": 1,
+      "mapCode": "EX-01",
+      "onlineTargetPtsPerHour": 1300,
+      "toleranceRange": [
+        1170,
+        1430
+      ],
+      "globalHourlyHardCap": false,
+      "overlappingActivityTimeUsed": false,
+      "routes": {
+        "singleMobContinuous": [
+          {
+            "monsterId": "c06_mob_ember_wisp",
+            "name": "余烬游魂",
+            "roleTag": "normal_A",
+            "recPtsPerHour": 1350,
+            "withinTolerance": true,
+            "highPtsPerHour": 1506.98,
+            "lowPtsPerHour": 912.68,
+            "expectedPrimaryMaterialPerHour": 750
+          },
+          {
+            "monsterId": "c06_mob_dark_remnant_spirit",
+            "name": "黑暗残灵",
+            "roleTag": "normal_B",
+            "recPtsPerHour": 1309.09,
+            "withinTolerance": true,
+            "highPtsPerHour": 1768.42,
+            "lowPtsPerHour": 892.04,
+            "expectedPrimaryMaterialPerHour": 677.92
+          },
+          {
+            "monsterId": "c06_mob_shattered_acolyte",
+            "name": "破碎祭徒",
+            "roleTag": "elite_A",
+            "recPtsPerHour": 1281.48,
+            "withinTolerance": true,
+            "highPtsPerHour": 1647.46,
+            "lowPtsPerHour": 871.75,
+            "expectedPrimaryMaterialPerHour": 664.47
+          },
+          {
+            "monsterId": "c06_elite_origin_devourer_shade",
+            "name": "噬源魔影",
+            "roleTag": "elite_B",
+            "recPtsPerHour": 1245.96,
+            "withinTolerance": true,
+            "highPtsPerHour": 1616.77,
+            "lowPtsPerHour": 851.74,
+            "expectedPrimaryMaterialPerHour": 747.58
+          }
+        ],
+        "mixed4MobsEqualTime": {
+          "recPtsPerHour": 1277.18,
+          "withinTolerance": true
+        },
+        "normalOnlyRoute": {
+          "recPtsPerHour": 1329.55,
+          "withinTolerance": true
+        },
+        "eliteOnlyRoute": {
+          "recPtsPerHour": 1263.72,
+          "withinTolerance": true
+        },
+        "materialPriorityRoute": {
+          "monsterId": "c06_elite_origin_devourer_shade",
+          "recPtsPerHour": 1245.96,
+          "primaryMaterialPerHour": 747.58
+        },
+        "attributePriorityRoute": {
+          "monsterId": "c06_mob_ember_wisp",
+          "recPtsPerHour": 1350,
+          "primaryMaterialPerHour": 750
+        }
+      },
+      "fastestRouteEliminatesOthersAnalysis": {
+        "fastestAttrMob": "余烬游魂",
+        "fastestAttrPtsPerHour": 1350,
+        "fastestAttrMatPerHour": 750,
+        "bestMaterialMob": "噬源魔影",
+        "bestMaterialPtsPerHour": 1245.96,
+        "bestMaterialMatPerHour": 747.58,
+        "doesFastestRouteEliminateOthers": false,
+        "conclusion": "余烬游魂 属性时薪最高（1350 点/h），但主材料产出低于精英；噬源魔影 单位时间主材料产出更高（747.58/h）而属性时薪略低约 6%~8%，通过材料效率与承伤风险形成清晰分工，不会完全淘汰其余敌人。"
+      }
+    },
+    {
+      "tier": 2,
+      "mapCode": "EX-02",
+      "onlineTargetPtsPerHour": 1800,
+      "toleranceRange": [
+        1620,
+        1980
+      ],
+      "globalHourlyHardCap": false,
+      "overlappingActivityTimeUsed": false,
+      "routes": {
+        "singleMobContinuous": [
+          {
+            "monsterId": "c06_mob_era_wreckage",
+            "name": "纪元残骸",
+            "roleTag": "normal_A",
+            "recPtsPerHour": 1875,
+            "withinTolerance": true,
+            "highPtsPerHour": 2250,
+            "lowPtsPerHour": 1475.41,
+            "expectedPrimaryMaterialPerHour": 750
+          },
+          {
+            "monsterId": "c06_mob_myriad_corroder",
+            "name": "万界蚀灵",
+            "roleTag": "normal_B",
+            "recPtsPerHour": 1758.48,
+            "withinTolerance": true,
+            "highPtsPerHour": 2273.68,
+            "lowPtsPerHour": 1408.7,
+            "expectedPrimaryMaterialPerHour": 708.28
+          },
+          {
+            "monsterId": "c06_mob_severed_realm_general",
+            "name": "断界魔将",
+            "roleTag": "elite_A",
+            "recPtsPerHour": 1775.68,
+            "withinTolerance": true,
+            "highPtsPerHour": 2305.26,
+            "lowPtsPerHour": 1428.26,
+            "expectedPrimaryMaterialPerHour": 681.08
+          },
+          {
+            "monsterId": "c06_elite_sunken_dao_shadow",
+            "name": "沉沦道影",
+            "roleTag": "elite_B",
+            "recPtsPerHour": 1723.22,
+            "withinTolerance": true,
+            "highPtsPerHour": 2230.67,
+            "lowPtsPerHour": 1356.72,
+            "expectedPrimaryMaterialPerHour": 767.77
+          }
+        ],
+        "mixed4MobsEqualTime": {
+          "recPtsPerHour": 1756.35,
+          "withinTolerance": true
+        },
+        "normalOnlyRoute": {
+          "recPtsPerHour": 1816.74,
+          "withinTolerance": true
+        },
+        "eliteOnlyRoute": {
+          "recPtsPerHour": 1749.45,
+          "withinTolerance": true
+        },
+        "materialPriorityRoute": {
+          "monsterId": "c06_elite_sunken_dao_shadow",
+          "recPtsPerHour": 1723.22,
+          "primaryMaterialPerHour": 767.77
+        },
+        "attributePriorityRoute": {
+          "monsterId": "c06_mob_era_wreckage",
+          "recPtsPerHour": 1875,
+          "primaryMaterialPerHour": 750
+        }
+      },
+      "fastestRouteEliminatesOthersAnalysis": {
+        "fastestAttrMob": "纪元残骸",
+        "fastestAttrPtsPerHour": 1875,
+        "fastestAttrMatPerHour": 750,
+        "bestMaterialMob": "沉沦道影",
+        "bestMaterialPtsPerHour": 1723.22,
+        "bestMaterialMatPerHour": 767.77,
+        "doesFastestRouteEliminateOthers": false,
+        "conclusion": "纪元残骸 属性时薪最高（1875 点/h），但主材料产出低于精英；沉沦道影 单位时间主材料产出更高（767.77/h）而属性时薪略低约 6%~8%，通过材料效率与承伤风险形成清晰分工，不会完全淘汰其余敌人。"
+      }
+    },
+    {
+      "tier": 3,
+      "mapCode": "EX-03",
+      "onlineTargetPtsPerHour": 2600,
+      "toleranceRange": [
+        2340,
+        2860
+      ],
+      "globalHourlyHardCap": false,
+      "overlappingActivityTimeUsed": false,
+      "routes": {
+        "singleMobContinuous": [
+          {
+            "monsterId": "c06_mob_primordial_remnant_mass",
+            "name": "原初残质",
+            "roleTag": "normal_A",
+            "recPtsPerHour": 2678.34,
+            "withinTolerance": true,
+            "highPtsPerHour": 3060,
+            "lowPtsPerHour": 1800,
+            "expectedPrimaryMaterialPerHour": 787.75
+          },
+          {
+            "monsterId": "c06_mob_guixu_devourer",
+            "name": "归墟噬灵",
+            "roleTag": "normal_B",
+            "recPtsPerHour": 2588.87,
+            "withinTolerance": true,
+            "highPtsPerHour": 3347.37,
+            "lowPtsPerHour": 1734.55,
+            "expectedPrimaryMaterialPerHour": 708.28
+          },
+          {
+            "monsterId": "c06_mob_ownerless_law",
+            "name": "无主法则",
+            "roleTag": "elite_A",
+            "recPtsPerHour": 2555.93,
+            "withinTolerance": true,
+            "highPtsPerHour": 3347.37,
+            "lowPtsPerHour": 1711.21,
+            "expectedPrimaryMaterialPerHour": 675.15
+          },
+          {
+            "monsterId": "c06_elite_chaos_dao_husk",
+            "name": "混沌道骸",
+            "roleTag": "elite_B",
+            "recPtsPerHour": 2497.89,
+            "withinTolerance": true,
+            "highPtsPerHour": 3330,
+            "lowPtsPerHour": 1680.76,
+            "expectedPrimaryMaterialPerHour": 759.49
+          }
+        ],
+        "mixed4MobsEqualTime": {
+          "recPtsPerHour": 2541.56,
+          "withinTolerance": true
+        },
+        "normalOnlyRoute": {
+          "recPtsPerHour": 2633.61,
+          "withinTolerance": true
+        },
+        "eliteOnlyRoute": {
+          "recPtsPerHour": 2526.91,
+          "withinTolerance": true
+        },
+        "materialPriorityRoute": {
+          "monsterId": "c06_elite_chaos_dao_husk",
+          "recPtsPerHour": 2497.89,
+          "primaryMaterialPerHour": 759.49
+        },
+        "attributePriorityRoute": {
+          "monsterId": "c06_mob_primordial_remnant_mass",
+          "recPtsPerHour": 2678.34,
+          "primaryMaterialPerHour": 787.75
+        }
+      },
+      "fastestRouteEliminatesOthersAnalysis": {
+        "fastestAttrMob": "原初残质",
+        "fastestAttrPtsPerHour": 2678.34,
+        "fastestAttrMatPerHour": 787.75,
+        "bestMaterialMob": "混沌道骸",
+        "bestMaterialPtsPerHour": 2497.89,
+        "bestMaterialMatPerHour": 759.49,
+        "doesFastestRouteEliminateOthers": false,
+        "conclusion": "原初残质 属性时薪最高（2678.34 点/h），但主材料产出低于精英；混沌道骸 单位时间主材料产出更高（759.49/h）而属性时薪略低约 6%~8%，通过材料效率与承伤风险形成清晰分工，不会完全淘汰其余敌人。"
+      }
+    },
+    {
+      "tier": 4,
+      "mapCode": "EX-04",
+      "onlineTargetPtsPerHour": 3800,
+      "toleranceRange": [
+        3420,
+        4180
+      ],
+      "globalHourlyHardCap": false,
+      "overlappingActivityTimeUsed": false,
+      "routes": {
+        "singleMobContinuous": [
+          {
+            "monsterId": "c06_mob_myriad_dao_echo",
+            "name": "万道残响",
+            "roleTag": "normal_A",
+            "recPtsPerHour": 3938.73,
+            "withinTolerance": true,
+            "highPtsPerHour": 4500,
+            "lowPtsPerHour": 2195.12,
+            "expectedPrimaryMaterialPerHour": 787.75
+          },
+          {
+            "monsterId": "c06_mob_annihilation_law_spirit",
+            "name": "寂灭法灵",
+            "roleTag": "normal_B",
+            "recPtsPerHour": 3761.19,
+            "withinTolerance": true,
+            "highPtsPerHour": 5897.87,
+            "lowPtsPerHour": 2235.48,
+            "expectedPrimaryMaterialPerHour": 708.28
+          },
+          {
+            "monsterId": "c06_mob_disordered_origin",
+            "name": "无序本源",
+            "roleTag": "elite_A",
+            "recPtsPerHour": 3713.33,
+            "withinTolerance": true,
+            "highPtsPerHour": 5544,
+            "lowPtsPerHour": 2148.84,
+            "expectedPrimaryMaterialPerHour": 675.15
+          },
+          {
+            "monsterId": "c06_elite_terminus_dao_shadow",
+            "name": "终焉道影",
+            "roleTag": "elite_B",
+            "recPtsPerHour": 3650.94,
+            "withinTolerance": true,
+            "highPtsPerHour": 5194.63,
+            "lowPtsPerHour": 2036.84,
+            "expectedPrimaryMaterialPerHour": 764.15
+          }
+        ],
+        "mixed4MobsEqualTime": {
+          "recPtsPerHour": 3709.56,
+          "withinTolerance": true
+        },
+        "normalOnlyRoute": {
+          "recPtsPerHour": 3849.96,
+          "withinTolerance": true
+        },
+        "eliteOnlyRoute": {
+          "recPtsPerHour": 3682.14,
+          "withinTolerance": true
+        },
+        "materialPriorityRoute": {
+          "monsterId": "c06_elite_terminus_dao_shadow",
+          "recPtsPerHour": 3650.94,
+          "primaryMaterialPerHour": 764.15
+        },
+        "attributePriorityRoute": {
+          "monsterId": "c06_mob_myriad_dao_echo",
+          "recPtsPerHour": 3938.73,
+          "primaryMaterialPerHour": 787.75
+        }
+      },
+      "fastestRouteEliminatesOthersAnalysis": {
+        "fastestAttrMob": "万道残响",
+        "fastestAttrPtsPerHour": 3938.73,
+        "fastestAttrMatPerHour": 787.75,
+        "bestMaterialMob": "终焉道影",
+        "bestMaterialPtsPerHour": 3650.94,
+        "bestMaterialMatPerHour": 764.15,
+        "doesFastestRouteEliminateOthers": false,
+        "conclusion": "万道残响 属性时薪最高（3938.73 点/h），但主材料产出低于精英；终焉道影 单位时间主材料产出更高（764.15/h）而属性时薪略低约 6%~8%，通过材料效率与承伤风险形成清晰分工，不会完全淘汰其余敌人。"
+      }
+    }
+  ]
+}

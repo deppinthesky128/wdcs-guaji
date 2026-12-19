@@ -1,0 +1,15 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-10/11",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "status": "STRUCTURE_FROZEN",
+  "rules": {
+    "noTaskObjectiveAndCompletionDoubleCount": true,
+    "noFutureRewardAsSelfPrerequisite": true,
+    "copperCoffin24000ExcludedFromPreCoffinPanels": true,
+    "legacy510NormalAttrExcludedFromPrimordialBudget": true,
+    "memorialZeroStatsEnforced": true,
+    "idempotentLedgerKeyPerSource": true
+  },
+  "c06BudgetExcludingCopperCoffinFirstClear": 76000
+}

@@ -1,0 +1,262 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-13",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "copperCoffinMarkDeferredToDesign03_04": true,
+  "modifiesLegacyL2SupplyOrDrops": false,
+  "materials": [
+    {
+      "itemId": "mat_v12_c06_purification_essence",
+      "name": "净世精华",
+      "tier": 1,
+      "idlePerH": 20,
+      "battlePerH": 85,
+      "repeatExplorePerH": 260,
+      "bossFirstKill": 150,
+      "bossRepeatPerKill": 45,
+      "stackable": true,
+      "safeInventoryCeiling": 1000000000,
+      "exchangeCostFrozen": false,
+      "horizons": [
+        {
+          "horizon": "1h",
+          "effectiveHoursAssumed": 1,
+          "fromIdle": 20,
+          "fromOnlineBattle": 85,
+          "fromRepeatExplore": 260,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "8h",
+          "effectiveHoursAssumed": 8,
+          "fromIdle": 160,
+          "fromOnlineBattle": 680,
+          "fromRepeatExplore": 2080,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "24h",
+          "effectiveHoursAssumed": 24,
+          "fromIdle": 480,
+          "fromOnlineBattle": 2040,
+          "fromRepeatExplore": 6240,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "7d",
+          "effectiveHoursAssumed": 56,
+          "fromIdle": 1120,
+          "fromOnlineBattle": 4760,
+          "fromRepeatExplore": 14560,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "30d",
+          "effectiveHoursAssumed": 240,
+          "fromIdle": 4800,
+          "fromOnlineBattle": 20400,
+          "fromRepeatExplore": 62400,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "90d",
+          "effectiveHoursAssumed": 720,
+          "fromIdle": 14400,
+          "fromOnlineBattle": 61200,
+          "fromRepeatExplore": 187200,
+          "fromBossFirstKillOnce": 150
+        }
+      ]
+    },
+    {
+      "itemId": "mat_v12_c06_era_origin_shard",
+      "name": "纪元本源碎片",
+      "tier": 2,
+      "idlePerH": 15,
+      "battlePerH": 70,
+      "repeatExplorePerH": 240,
+      "bossFirstKill": 150,
+      "bossRepeatPerKill": 45,
+      "stackable": true,
+      "safeInventoryCeiling": 1000000000,
+      "exchangeCostFrozen": false,
+      "horizons": [
+        {
+          "horizon": "1h",
+          "effectiveHoursAssumed": 1,
+          "fromIdle": 15,
+          "fromOnlineBattle": 70,
+          "fromRepeatExplore": 240,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "8h",
+          "effectiveHoursAssumed": 8,
+          "fromIdle": 120,
+          "fromOnlineBattle": 560,
+          "fromRepeatExplore": 1920,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "24h",
+          "effectiveHoursAssumed": 24,
+          "fromIdle": 360,
+          "fromOnlineBattle": 1680,
+          "fromRepeatExplore": 5760,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "7d",
+          "effectiveHoursAssumed": 56,
+          "fromIdle": 840,
+          "fromOnlineBattle": 3920,
+          "fromRepeatExplore": 13440,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "30d",
+          "effectiveHoursAssumed": 240,
+          "fromIdle": 3600,
+          "fromOnlineBattle": 16800,
+          "fromRepeatExplore": 57600,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "90d",
+          "effectiveHoursAssumed": 720,
+          "fromIdle": 10800,
+          "fromOnlineBattle": 50400,
+          "fromRepeatExplore": 172800,
+          "fromBossFirstKillOnce": 150
+        }
+      ]
+    },
+    {
+      "itemId": "mat_v12_c06_primordial_law_crystal",
+      "name": "原初法则结晶",
+      "tier": 3,
+      "idlePerH": 12,
+      "battlePerH": 60,
+      "repeatExplorePerH": 240,
+      "bossFirstKill": 150,
+      "bossRepeatPerKill": 45,
+      "stackable": true,
+      "safeInventoryCeiling": 1000000000,
+      "exchangeCostFrozen": false,
+      "horizons": [
+        {
+          "horizon": "1h",
+          "effectiveHoursAssumed": 1,
+          "fromIdle": 12,
+          "fromOnlineBattle": 60,
+          "fromRepeatExplore": 240,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "8h",
+          "effectiveHoursAssumed": 8,
+          "fromIdle": 96,
+          "fromOnlineBattle": 480,
+          "fromRepeatExplore": 1920,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "24h",
+          "effectiveHoursAssumed": 24,
+          "fromIdle": 288,
+          "fromOnlineBattle": 1440,
+          "fromRepeatExplore": 5760,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "7d",
+          "effectiveHoursAssumed": 56,
+          "fromIdle": 672,
+          "fromOnlineBattle": 3360,
+          "fromRepeatExplore": 13440,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "30d",
+          "effectiveHoursAssumed": 240,
+          "fromIdle": 2880,
+          "fromOnlineBattle": 14400,
+          "fromRepeatExplore": 57600,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "90d",
+          "effectiveHoursAssumed": 720,
+          "fromIdle": 8640,
+          "fromOnlineBattle": 43200,
+          "fromRepeatExplore": 172800,
+          "fromBossFirstKillOnce": 150
+        }
+      ]
+    },
+    {
+      "itemId": "mat_v12_c06_wan_dao_crystal",
+      "name": "万道归源晶",
+      "tier": 4,
+      "idlePerH": 10,
+      "battlePerH": 50,
+      "repeatExplorePerH": 220,
+      "bossFirstKill": 150,
+      "bossRepeatPerKill": 45,
+      "stackable": true,
+      "safeInventoryCeiling": 1000000000,
+      "exchangeCostFrozen": false,
+      "horizons": [
+        {
+          "horizon": "1h",
+          "effectiveHoursAssumed": 1,
+          "fromIdle": 10,
+          "fromOnlineBattle": 50,
+          "fromRepeatExplore": 220,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "8h",
+          "effectiveHoursAssumed": 8,
+          "fromIdle": 80,
+          "fromOnlineBattle": 400,
+          "fromRepeatExplore": 1760,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "24h",
+          "effectiveHoursAssumed": 24,
+          "fromIdle": 240,
+          "fromOnlineBattle": 1200,
+          "fromRepeatExplore": 5280,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "7d",
+          "effectiveHoursAssumed": 56,
+          "fromIdle": 560,
+          "fromOnlineBattle": 2800,
+          "fromRepeatExplore": 12320,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "30d",
+          "effectiveHoursAssumed": 240,
+          "fromIdle": 2400,
+          "fromOnlineBattle": 12000,
+          "fromRepeatExplore": 52800,
+          "fromBossFirstKillOnce": 150
+        },
+        {
+          "horizon": "90d",
+          "effectiveHoursAssumed": 720,
+          "fromIdle": 7200,
+          "fromOnlineBattle": 36000,
+          "fromRepeatExplore": 158400,
+          "fromBossFirstKillOnce": 150
+        }
+      ]
+    }
+  ]
+}

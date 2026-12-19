@@ -1,0 +1,124 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-06",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "bosses": [
+    {
+      "bossId": "c06_boss_ember_aggregate",
+      "name": "余烬聚合体",
+      "mapCode": "EX-01",
+      "purificationTier": 1,
+      "status": "DESIGN_CALIBRATED_CANDIDATE",
+      "initialSeedStats": {
+        "hp": 6.5e+30,
+        "atk": 5e+28,
+        "def": 1.2e+29
+      },
+      "calibratedCandidateStats": {
+        "hp": 1.453280742281579e+31,
+        "atk": 1.5486184403361178e+29,
+        "def": 3.024293120813407e+28,
+        "attackSpeed": 1.15,
+        "hitRate": 0.96,
+        "dodgeRate": 0.12,
+        "ignoreDefRate": 0.18,
+        "critDmgReduction": 0.2,
+        "respawnSec": 300
+      },
+      "targetTtkRangeSec": [
+        30,
+        60
+      ],
+      "recSimAvgTtkSec": 41.6,
+      "recWithinTtkTarget": true
+    },
+    {
+      "bossId": "c06_boss_myriad_burial_spirit",
+      "name": "万界葬灵",
+      "mapCode": "EX-02",
+      "purificationTier": 2,
+      "status": "DESIGN_CALIBRATED_CANDIDATE",
+      "initialSeedStats": {
+        "hp": 2.2e+31,
+        "atk": 9e+28,
+        "def": 2.2e+29
+      },
+      "calibratedCandidateStats": {
+        "hp": 3.129743149069238e+31,
+        "atk": 1.9960339907361173e+29,
+        "def": 3.9331170785334064e+28,
+        "attackSpeed": 1.15,
+        "hitRate": 0.96,
+        "dodgeRate": 0.12,
+        "ignoreDefRate": 0.18,
+        "critDmgReduction": 0.2,
+        "respawnSec": 300
+      },
+      "targetTtkRangeSec": [
+        45,
+        90
+      ],
+      "recSimAvgTtkSec": 68.4,
+      "recWithinTtkTarget": true
+    },
+    {
+      "bossId": "c06_boss_primordial_guixu_beast",
+      "name": "原初归墟兽",
+      "mapCode": "EX-03",
+      "purificationTier": 3,
+      "status": "DESIGN_CALIBRATED_CANDIDATE",
+      "initialSeedStats": {
+        "hp": 8e+31,
+        "atk": 2.2e+29,
+        "def": 5e+29
+      },
+      "calibratedCandidateStats": {
+        "hp": 6.0489369767490865e+31,
+        "atk": 3.0958415411361173e+29,
+        "def": 6.212821036253405e+28,
+        "attackSpeed": 1.15,
+        "hitRate": 0.96,
+        "dodgeRate": 0.12,
+        "ignoreDefRate": 0.18,
+        "critDmgReduction": 0.2,
+        "respawnSec": 300
+      },
+      "targetTtkRangeSec": [
+        60,
+        120
+      ],
+      "recSimAvgTtkSec": 77.58,
+      "recWithinTtkTarget": true
+    },
+    {
+      "bossId": "c06_boss_myriad_annihilation_avatar",
+      "name": "万道寂灭化身",
+      "mapCode": "EX-04",
+      "purificationTier": 4,
+      "status": "DESIGN_CALIBRATED_CANDIDATE",
+      "initialSeedStats": {
+        "hp": 2.8e+32,
+        "atk": 6e+29,
+        "def": 1.4e+30
+      },
+      "calibratedCandidateStats": {
+        "hp": 1.6955371893090675e+32,
+        "atk": 5.573022574736117e+29,
+        "def": 1.1397263674733405e+29,
+        "attackSpeed": 1.15,
+        "hitRate": 0.96,
+        "dodgeRate": 0.12,
+        "ignoreDefRate": 0.18,
+        "critDmgReduction": 0.2,
+        "respawnSec": 300
+      },
+      "targetTtkRangeSec": [
+        90,
+        180
+      ],
+      "recSimAvgTtkSec": 132.82,
+      "recWithinTtkTarget": true
+    }
+  ]
+}

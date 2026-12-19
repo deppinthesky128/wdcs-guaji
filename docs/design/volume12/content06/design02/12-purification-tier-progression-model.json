@@ -1,0 +1,72 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-09",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "evidenceGrade": "THEORETICAL_PROJECTION",
+  "allHoursAreSoftReferenceOnly": true,
+  "mandatoryUnlockHoursEnforced": false,
+  "assumesTier4AtZeroHours": false,
+  "tiers": [
+    {
+      "tier": "EX-01",
+      "unlockAuthority": "合法真结局 + EX-01 区域访问证据",
+      "softExtraHoursRange": [
+        0,
+        0
+      ],
+      "idleRatePtsPerH": 325,
+      "battleRatePtsPerH": 1300,
+      "mixedRatePtsPerH": 650,
+      "note": "真结局后直接开放一阶挂机与征战"
+    },
+    {
+      "tier": "EX-02",
+      "unlockAuthority": "一阶区域首领（余烬聚合体）真实击败记录",
+      "softExtraHoursRange": [
+        8,
+        24
+      ],
+      "idleRatePtsPerH": 500,
+      "battleRatePtsPerH": 1800,
+      "mixedRatePtsPerH": 933,
+      "note": "在 EX-01 推进 8~24h（叠加 EX-01 一次性奖励与 +15 强化）即可稳妥过渡"
+    },
+    {
+      "tier": "EX-03",
+      "unlockAuthority": "二阶区域首领（万界葬灵）真实击败记录",
+      "softExtraHoursRange": [
+        40,
+        100
+      ],
+      "idleRatePtsPerH": 800,
+      "battleRatePtsPerH": 2600,
+      "mixedRatePtsPerH": 1400,
+      "note": "在 EX-02 积累 40~100h 并推进 +18 强化与三世支线"
+    },
+    {
+      "tier": "EX-04",
+      "unlockAuthority": "三阶区域首领（原初归墟兽）真实击败记录",
+      "softExtraHoursRange": [
+        160,
+        320
+      ],
+      "idleRatePtsPerH": 1200,
+      "battleRatePtsPerH": 3800,
+      "mixedRatePtsPerH": 2067,
+      "note": "在 EX-03 积累 160~320h 并完成 +20 强化"
+    },
+    {
+      "tier": "EX-04_BOSS_APEX",
+      "unlockAuthority": "四阶区域首领（万道寂灭化身）首杀解锁极境成就",
+      "softExtraHoursRange": [
+        320,
+        600
+      ],
+      "idleRatePtsPerH": 1200,
+      "battleRatePtsPerH": 3800,
+      "mixedRatePtsPerH": 2067,
+      "note": "四阶首领首杀授予极境成就 ach_v12_c06_04_purification_apex"
+    }
+  ]
+}

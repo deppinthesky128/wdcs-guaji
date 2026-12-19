@@ -1,0 +1,56 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "targetStage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D02-16",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "purificationMaterialSupplySummary": [
+    {
+      "itemId": "mat_v12_c06_purification_essence",
+      "name": "净世精华",
+      "idlePerH": 20,
+      "battlePerH": 85,
+      "repeatExplorePerH": 260,
+      "bossFirstKill": 150
+    },
+    {
+      "itemId": "mat_v12_c06_era_origin_shard",
+      "name": "纪元本源碎片",
+      "idlePerH": 15,
+      "battlePerH": 70,
+      "repeatExplorePerH": 240,
+      "bossFirstKill": 150
+    },
+    {
+      "itemId": "mat_v12_c06_primordial_law_crystal",
+      "name": "原初法则结晶",
+      "idlePerH": 12,
+      "battlePerH": 60,
+      "repeatExplorePerH": 240,
+      "bossFirstKill": 150
+    },
+    {
+      "itemId": "mat_v12_c06_wan_dao_crystal",
+      "name": "万道归源晶",
+      "idlePerH": 10,
+      "battlePerH": 50,
+      "repeatExplorePerH": 220,
+      "bossFirstKill": 150
+    }
+  ],
+  "existingIdleMaterialsFromAudit01": [],
+  "sevenBeyondPillsEconomicInput": {
+    "preservedIds": [
+      "pill_beyond_atk",
+      "pill_beyond_def",
+      "pill_beyond_hp",
+      "pill_beyond_qi",
+      "pill_beyond_critdmg",
+      "pill_beyond_hit",
+      "pill_beyond_dodge"
+    ],
+    "baselinePctPerPill": 0.01,
+    "doesNotAmplifyPostMPanelPrimordialGrowth": true,
+    "recommendedSinkRole": "作为万道归源晶与纪元本源碎片的中长期确定性消耗口，具体兑换成本由 DESIGN-03 冻结。"
+  },
+  "exchangeCostsFrozenInDesign02": false
+}

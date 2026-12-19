@@ -1,0 +1,23 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-15",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "extreme365d24hPureBattle": {
+    "totalEffectiveHours": 8760,
+    "totalC06EarnedPts": 31656480,
+    "totalC06EarnedUnits": 316564800,
+    "withinNumberMaxSafeInteger": true,
+    "allAtkFinalAtk": 5.07535334536017e+31,
+    "finiteAndNoOverflow": true
+  },
+  "safetyChecks": {
+    "postMPanelAdditiveConfirmed": true,
+    "noMultiplierDoubleAmplification": true,
+    "noDiminishingReturnsDecay": true,
+    "noCumulativeHardCap": true,
+    "noDynamicEnemyScaling": true,
+    "noMaterialDuplicationOrArbitrage": true,
+    "legacyAttrSystemUntouched": true
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-03",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "status": "TARGET_FROZEN",
+  "cycleSec": 60,
+  "internalUnitsPerPoint": 10,
+  "singleSessionOfflineCapSec": 86400,
+  "singleSessionOfflineMaxCycles": 1440,
+  "incompleteCycleSettledEarly": false,
+  "duplicateWindowClaimBlocked": true,
+  "perCycleRoundingForbidden": true,
+  "modifiesLegacyC05Offline10KillCap": false,
+  "tiers": [
+    {
+      "tier": 1,
+      "mapCode": "EX-01",
+      "targetPointsPerHour": 325,
+      "targetStatus": "TARGET_FROZEN",
+      "targetUnitsPerHour": 3250,
+      "baseUnitsPerCycle": 54,
+      "remainderNumeratorPerCycle": 10,
+      "remainderDenominator": 60,
+      "checkpoints": {
+        "cycle1": {
+          "totalCycles": 1,
+          "aggregatedUnits": 54,
+          "aggregatedPoints": 5.4,
+          "aggregatedRemainderNumerator": 10,
+          "segmentedUnits": 54,
+          "segmentedRemainderNumerator": 10,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "cycle2": {
+          "totalCycles": 2,
+          "aggregatedUnits": 108,
+          "aggregatedPoints": 10.8,
+          "aggregatedRemainderNumerator": 20,
+          "segmentedUnits": 108,
+          "segmentedRemainderNumerator": 20,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "cycle59": {
+          "totalCycles": 59,
+          "aggregatedUnits": 3195,
+          "aggregatedPoints": 319.5,
+          "aggregatedRemainderNumerator": 50,
+          "segmentedUnits": 3195,
+          "segmentedRemainderNumerator": 50,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "cycle60_1h": {
+          "totalCycles": 60,
+          "aggregatedUnits": 3250,
+          "aggregatedPoints": 325,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 3250,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "hours8_480cycles": {
+          "totalCycles": 480,
+          "aggregatedUnits": 26000,
+          "aggregatedPoints": 2600,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 26000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "hours24_singleOfflineCap_1440cycles": {
+          "totalCycles": 1440,
+          "aggregatedUnits": 78000,
+          "aggregatedPoints": 7800,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 78000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "days30_multiSessionProjection_43200cycles": {
+          "totalCycles": 43200,
+          "aggregatedUnits": 2340000,
+          "aggregatedPoints": 234000,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 2340000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true,
+          "note": "30天累计为 30 次不超过 24h 单次离线硬上限的多段登录长期推演，绝不绕过 MAX_OFFLINE_SECONDS=86400。"
+        }
+      },
+      "exact60CycleMatch": true,
+      "allSegmentsExactMatch": true
+    },
+    {
+      "tier": 2,
+      "mapCode": "EX-02",
+      "targetPointsPerHour": 500,
+      "targetStatus": "TARGET_FROZEN",
+      "targetUnitsPerHour": 5000,
+      "baseUnitsPerCycle": 83,
+      "remainderNumeratorPerCycle": 20,
+      "remainderDenominator": 60,
+      "checkpoints": {
+        "cycle1": {
+          "totalCycles": 1,
+          "aggregatedUnits": 83,
+          "aggregatedPoints": 8.3,
+          "aggregatedRemainderNumerator": 20,
+          "segmentedUnits": 83,
+          "segmentedRemainderNumerator": 20,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "cycle2": {
+          "totalCycles": 2,
+          "aggregatedUnits": 166,
+          "aggregatedPoints": 16.6,
+          "aggregatedRemainderNumerator": 40,
+          "segmentedUnits": 166,
+          "segmentedRemainderNumerator": 40,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "cycle59": {
+          "totalCycles": 59,
+          "aggregatedUnits": 4916,
+          "aggregatedPoints": 491.6,
+          "aggregatedRemainderNumerator": 40,
+          "segmentedUnits": 4916,
+          "segmentedRemainderNumerator": 40,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "cycle60_1h": {
+          "totalCycles": 60,
+          "aggregatedUnits": 5000,
+          "aggregatedPoints": 500,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 5000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "hours8_480cycles": {
+          "totalCycles": 480,
+          "aggregatedUnits": 40000,
+          "aggregatedPoints": 4000,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 40000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "hours24_singleOfflineCap_1440cycles": {
+          "totalCycles": 1440,
+          "aggregatedUnits": 120000,
+          "aggregatedPoints": 12000,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 120000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "days30_multiSessionProjection_43200cycles": {
+          "totalCycles": 43200,
+          "aggregatedUnits": 3600000,
+          "aggregatedPoints": 360000,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 3600000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true,
+          "note": "30天累计为 30 次不超过 24h 单次离线硬上限的多段登录长期推演，绝不绕过 MAX_OFFLINE_SECONDS=86400。"
+        }
+      },
+      "exact60CycleMatch": true,
+      "allSegmentsExactMatch": true
+    },
+    {
+      "tier": 3,
+      "mapCode": "EX-03",
+      "targetPointsPerHour": 800,
+      "targetStatus": "TARGET_FROZEN",
+      "targetUnitsPerHour": 8000,
+      "baseUnitsPerCycle": 133,
+      "remainderNumeratorPerCycle": 20,
+      "remainderDenominator": 60,
+      "checkpoints": {
+        "cycle1": {
+          "totalCycles": 1,
+          "aggregatedUnits": 133,
+          "aggregatedPoints": 13.3,
+          "aggregatedRemainderNumerator": 20,
+          "segmentedUnits": 133,
+          "segmentedRemainderNumerator": 20,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "cycle2": {
+          "totalCycles": 2,
+          "aggregatedUnits": 266,
+          "aggregatedPoints": 26.6,
+          "aggregatedRemainderNumerator": 40,
+          "segmentedUnits": 266,
+          "segmentedRemainderNumerator": 40,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "cycle59": {
+          "totalCycles": 59,
+          "aggregatedUnits": 7866,
+          "aggregatedPoints": 786.6,
+          "aggregatedRemainderNumerator": 40,
+          "segmentedUnits": 7866,
+          "segmentedRemainderNumerator": 40,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "cycle60_1h": {
+          "totalCycles": 60,
+          "aggregatedUnits": 8000,
+          "aggregatedPoints": 800,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 8000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "hours8_480cycles": {
+          "totalCycles": 480,
+          "aggregatedUnits": 64000,
+          "aggregatedPoints": 6400,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 64000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "hours24_singleOfflineCap_1440cycles": {
+          "totalCycles": 1440,
+          "aggregatedUnits": 192000,
+          "aggregatedPoints": 19200,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 192000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "days30_multiSessionProjection_43200cycles": {
+          "totalCycles": 43200,
+          "aggregatedUnits": 5760000,
+          "aggregatedPoints": 576000,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 5760000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true,
+          "note": "30天累计为 30 次不超过 24h 单次离线硬上限的多段登录长期推演，绝不绕过 MAX_OFFLINE_SECONDS=86400。"
+        }
+      },
+      "exact60CycleMatch": true,
+      "allSegmentsExactMatch": true
+    },
+    {
+      "tier": 4,
+      "mapCode": "EX-04",
+      "targetPointsPerHour": 1200,
+      "targetStatus": "TARGET_FROZEN",
+      "targetUnitsPerHour": 12000,
+      "baseUnitsPerCycle": 200,
+      "remainderNumeratorPerCycle": 0,
+      "remainderDenominator": 60,
+      "checkpoints": {
+        "cycle1": {
+          "totalCycles": 1,
+          "aggregatedUnits": 200,
+          "aggregatedPoints": 20,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 200,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "cycle2": {
+          "totalCycles": 2,
+          "aggregatedUnits": 400,
+          "aggregatedPoints": 40,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 400,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "cycle59": {
+          "totalCycles": 59,
+          "aggregatedUnits": 11800,
+          "aggregatedPoints": 1180,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 11800,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "cycle60_1h": {
+          "totalCycles": 60,
+          "aggregatedUnits": 12000,
+          "aggregatedPoints": 1200,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 12000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "hours8_480cycles": {
+          "totalCycles": 480,
+          "aggregatedUnits": 96000,
+          "aggregatedPoints": 9600,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 96000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "hours24_singleOfflineCap_1440cycles": {
+          "totalCycles": 1440,
+          "aggregatedUnits": 288000,
+          "aggregatedPoints": 28800,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 288000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true
+        },
+        "days30_multiSessionProjection_43200cycles": {
+          "totalCycles": 43200,
+          "aggregatedUnits": 8640000,
+          "aggregatedPoints": 864000,
+          "aggregatedRemainderNumerator": 0,
+          "segmentedUnits": 8640000,
+          "segmentedRemainderNumerator": 0,
+          "onlineSegmentedEqualsOfflineAggregated": true,
+          "note": "30天累计为 30 次不超过 24h 单次离线硬上限的多段登录长期推演，绝不绕过 MAX_OFFLINE_SECONDS=86400。"
+        }
+      },
+      "exact60CycleMatch": true,
+      "allSegmentsExactMatch": true
+    }
+  ]
+}

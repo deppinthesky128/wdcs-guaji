@@ -1,0 +1,33 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "statusClassification": {
+    "STRUCTURE_FROZEN": [
+      "16怪与4首领结构",
+      "10类一次性预算分类结构",
+      "四类分离认证",
+      "Schema 9与单活动槽边界"
+    ],
+    "TARGET_FROZEN": [
+      "净世挂机 325/500/800/1200 点/h",
+      "净世征战 1300/1800/2600/3800 点/h",
+      "C06一次性总预算 100,000点/1,000,000单位"
+    ],
+    "DESIGN_CALIBRATED_CANDIDATE": [
+      "16种残余敌人三围与单杀单位",
+      "4尊净化区域首领三围与有限机制参数",
+      "16个重复探索节点参数",
+      "4类净化材料供给模型"
+    ],
+    "PRODUCTION_RUNTIME_VERIFIED": [
+      "12类合法终局生产面板",
+      "生产combatSystem/statsSystem/offlineSystem边界",
+      "原C05 157行账本与28张地图零改动"
+    ]
+  },
+  "openItemsForLaterStages": [
+    "C06 区域首领有限机制尚未写入生产 combatSystem.ts，当前验证级别为 MECHANISM_SIMULATION_ONLY，需在 IMPL 阶段完成真实生产接线验收。",
+    "DESIGN-01 160 行注册表中 16 个重复节点未拆分首次完成独立 ID，已于 25-reward-registry-gap-ruling.json 给出双轨裁决，需 IMPL 阶段落实 `${sourceId}_first` 幂等键。",
+    "万道归源兑换比例与超脱丹药成本留待 DESIGN-03；铜棺四档最终三围与终极道装属性留待 DESIGN-04。"
+  ]
+}

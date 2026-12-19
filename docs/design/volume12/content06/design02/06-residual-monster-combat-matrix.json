@@ -1,0 +1,424 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-04",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+  "matrix": [
+    {
+      "monsterId": "c06_mob_ember_wisp",
+      "name": "余烬游魂",
+      "mapCode": "EX-01",
+      "roleTag": "normal_A",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "L02_TE_25900_D3_12",
+        "avgTtkSec": 3.3,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 1350
+      },
+      "highSpecPanel": {
+        "panelId": "L06_D4_ENH20_25900",
+        "ttkSec": 2.8,
+        "won": true,
+        "ptsPerHour": 1506.98
+      },
+      "lowSpecPanel": {
+        "panelId": "L12_LOW_SPEC_ENH8_0PT",
+        "ttkSec": 5.6,
+        "won": true,
+        "ptsPerHour": 912.68
+      }
+    },
+    {
+      "monsterId": "c06_mob_dark_remnant_spirit",
+      "name": "黑暗残灵",
+      "mapCode": "EX-01",
+      "roleTag": "normal_B",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "L02_TE_25900_D3_12",
+        "avgTtkSec": 6.2,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 1309.09
+      },
+      "highSpecPanel": {
+        "panelId": "L06_D4_ENH20_25900",
+        "ttkSec": 4.2,
+        "won": true,
+        "ptsPerHour": 1768.42
+      },
+      "lowSpecPanel": {
+        "panelId": "L12_LOW_SPEC_ENH8_0PT",
+        "ttkSec": 9.8,
+        "won": true,
+        "ptsPerHour": 892.04
+      }
+    },
+    {
+      "monsterId": "c06_mob_shattered_acolyte",
+      "name": "破碎祭徒",
+      "mapCode": "EX-01",
+      "roleTag": "elite_A",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "L02_TE_25900_D3_12",
+        "avgTtkSec": 12.17,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 1281.48
+      },
+      "highSpecPanel": {
+        "panelId": "L06_D4_ENH20_25900",
+        "ttkSec": 8.8,
+        "won": true,
+        "ptsPerHour": 1647.46
+      },
+      "lowSpecPanel": {
+        "panelId": "L12_LOW_SPEC_ENH8_0PT",
+        "ttkSec": 19.3,
+        "won": true,
+        "ptsPerHour": 871.75
+      }
+    },
+    {
+      "monsterId": "c06_elite_origin_devourer_shade",
+      "name": "噬源魔影",
+      "mapCode": "EX-01",
+      "roleTag": "elite_B",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "L02_TE_25900_D3_12",
+        "avgTtkSec": 18.67,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 1245.96
+      },
+      "highSpecPanel": {
+        "panelId": "L06_D4_ENH20_25900",
+        "ttkSec": 13.7,
+        "won": true,
+        "ptsPerHour": 1616.77
+      },
+      "lowSpecPanel": {
+        "panelId": "L12_LOW_SPEC_ENH8_0PT",
+        "ttkSec": 28.7,
+        "won": true,
+        "ptsPerHour": 851.74
+      }
+    },
+    {
+      "monsterId": "c06_mob_era_wreckage",
+      "name": "纪元残骸",
+      "mapCode": "EX-02",
+      "roleTag": "normal_A",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "G_T2_REC",
+        "avgTtkSec": 3.3,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 1875
+      },
+      "highSpecPanel": {
+        "panelId": "G_T2_HIGH",
+        "ttkSec": 2.5,
+        "won": true,
+        "ptsPerHour": 2250
+      },
+      "lowSpecPanel": {
+        "panelId": "L02_TE_25900_D3_12",
+        "ttkSec": 4.6,
+        "won": true,
+        "ptsPerHour": 1475.41
+      }
+    },
+    {
+      "monsterId": "c06_mob_myriad_corroder",
+      "name": "万界蚀灵",
+      "mapCode": "EX-02",
+      "roleTag": "normal_B",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "G_T2_REC",
+        "avgTtkSec": 5.87,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 1758.48
+      },
+      "highSpecPanel": {
+        "panelId": "G_T2_HIGH",
+        "ttkSec": 4.2,
+        "won": true,
+        "ptsPerHour": 2273.68
+      },
+      "lowSpecPanel": {
+        "panelId": "L02_TE_25900_D3_12",
+        "ttkSec": 7.7,
+        "won": true,
+        "ptsPerHour": 1408.7
+      }
+    },
+    {
+      "monsterId": "c06_mob_severed_realm_general",
+      "name": "断界魔将",
+      "mapCode": "EX-02",
+      "roleTag": "elite_A",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "G_T2_REC",
+        "avgTtkSec": 11.8,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 1775.68
+      },
+      "highSpecPanel": {
+        "panelId": "G_T2_HIGH",
+        "ttkSec": 8.4,
+        "won": true,
+        "ptsPerHour": 2305.26
+      },
+      "lowSpecPanel": {
+        "panelId": "L02_TE_25900_D3_12",
+        "ttkSec": 15.4,
+        "won": true,
+        "ptsPerHour": 1428.26
+      }
+    },
+    {
+      "monsterId": "c06_elite_sunken_dao_shadow",
+      "name": "沉沦道影",
+      "mapCode": "EX-02",
+      "roleTag": "elite_B",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "G_T2_REC",
+        "avgTtkSec": 18.1,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 1723.22
+      },
+      "highSpecPanel": {
+        "panelId": "G_T2_HIGH",
+        "ttkSec": 13.3,
+        "won": true,
+        "ptsPerHour": 2230.67
+      },
+      "lowSpecPanel": {
+        "panelId": "L02_TE_25900_D3_12",
+        "ttkSec": 23.8,
+        "won": true,
+        "ptsPerHour": 1356.72
+      }
+    },
+    {
+      "monsterId": "c06_mob_primordial_remnant_mass",
+      "name": "原初残质",
+      "mapCode": "EX-03",
+      "roleTag": "normal_A",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "G_T3_REC",
+        "avgTtkSec": 3.07,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 2678.34
+      },
+      "highSpecPanel": {
+        "panelId": "G_T3_HIGH",
+        "ttkSec": 2.5,
+        "won": true,
+        "ptsPerHour": 3060
+      },
+      "lowSpecPanel": {
+        "panelId": "G_T2_REC",
+        "ttkSec": 5.3,
+        "won": true,
+        "ptsPerHour": 1800
+      }
+    },
+    {
+      "monsterId": "c06_mob_guixu_devourer",
+      "name": "归墟噬灵",
+      "mapCode": "EX-03",
+      "roleTag": "normal_B",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "G_T3_REC",
+        "avgTtkSec": 5.87,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 2588.87
+      },
+      "highSpecPanel": {
+        "panelId": "G_T3_HIGH",
+        "ttkSec": 4.2,
+        "won": true,
+        "ptsPerHour": 3347.37
+      },
+      "lowSpecPanel": {
+        "panelId": "G_T2_REC",
+        "ttkSec": 9.5,
+        "won": true,
+        "ptsPerHour": 1734.55
+      }
+    },
+    {
+      "monsterId": "c06_mob_ownerless_law",
+      "name": "无主法则",
+      "mapCode": "EX-03",
+      "roleTag": "elite_A",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "G_T3_REC",
+        "avgTtkSec": 11.93,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 2555.93
+      },
+      "highSpecPanel": {
+        "panelId": "G_T3_HIGH",
+        "ttkSec": 8.4,
+        "won": true,
+        "ptsPerHour": 3347.37
+      },
+      "lowSpecPanel": {
+        "panelId": "G_T2_REC",
+        "ttkSec": 19.3,
+        "won": true,
+        "ptsPerHour": 1711.21
+      }
+    },
+    {
+      "monsterId": "c06_elite_chaos_dao_husk",
+      "name": "混沌道骸",
+      "mapCode": "EX-03",
+      "roleTag": "elite_B",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "G_T3_REC",
+        "avgTtkSec": 18.33,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 2497.89
+      },
+      "highSpecPanel": {
+        "panelId": "G_T3_HIGH",
+        "ttkSec": 13,
+        "won": true,
+        "ptsPerHour": 3330
+      },
+      "lowSpecPanel": {
+        "panelId": "G_T2_REC",
+        "ttkSec": 28.7,
+        "won": true,
+        "ptsPerHour": 1680.76
+      }
+    },
+    {
+      "monsterId": "c06_mob_myriad_dao_echo",
+      "name": "万道残响",
+      "mapCode": "EX-04",
+      "roleTag": "normal_A",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "G_T4_REC",
+        "avgTtkSec": 3.07,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 3938.73
+      },
+      "highSpecPanel": {
+        "panelId": "G_T4_HIGH",
+        "ttkSec": 2.5,
+        "won": true,
+        "ptsPerHour": 4500
+      },
+      "lowSpecPanel": {
+        "panelId": "G_T3_REC",
+        "ttkSec": 6.7,
+        "won": true,
+        "ptsPerHour": 2195.12
+      }
+    },
+    {
+      "monsterId": "c06_mob_annihilation_law_spirit",
+      "name": "寂灭法灵",
+      "mapCode": "EX-04",
+      "roleTag": "normal_B",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "G_T4_REC",
+        "avgTtkSec": 5.87,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 3761.19
+      },
+      "highSpecPanel": {
+        "panelId": "G_T4_HIGH",
+        "ttkSec": 3.2,
+        "won": true,
+        "ptsPerHour": 5897.87
+      },
+      "lowSpecPanel": {
+        "panelId": "G_T3_REC",
+        "ttkSec": 10.9,
+        "won": true,
+        "ptsPerHour": 2235.48
+      }
+    },
+    {
+      "monsterId": "c06_mob_disordered_origin",
+      "name": "无序本源",
+      "mapCode": "EX-04",
+      "roleTag": "elite_A",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "G_T4_REC",
+        "avgTtkSec": 11.93,
+        "winRate": "3/3",
+        "minHpRatio": 1,
+        "ptsPerHour": 3713.33
+      },
+      "highSpecPanel": {
+        "panelId": "G_T4_HIGH",
+        "ttkSec": 7,
+        "won": true,
+        "ptsPerHour": 5544
+      },
+      "lowSpecPanel": {
+        "panelId": "G_T3_REC",
+        "ttkSec": 22.8,
+        "won": true,
+        "ptsPerHour": 2148.84
+      }
+    },
+    {
+      "monsterId": "c06_elite_terminus_dao_shadow",
+      "name": "终焉道影",
+      "mapCode": "EX-04",
+      "roleTag": "elite_B",
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "recommendedPanel": {
+        "panelId": "G_T4_REC",
+        "avgTtkSec": 18.2,
+        "winRate": "3/3",
+        "minHpRatio": 0.98762,
+        "ptsPerHour": 3650.94
+      },
+      "highSpecPanel": {
+        "panelId": "G_T4_HIGH",
+        "ttkSec": 11.9,
+        "won": true,
+        "ptsPerHour": 5194.63
+      },
+      "lowSpecPanel": {
+        "panelId": "G_T3_REC",
+        "ttkSec": 35,
+        "won": true,
+        "ptsPerHour": 2036.84
+      }
+    }
+  ]
+}

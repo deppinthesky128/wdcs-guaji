@@ -1,0 +1,113 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "targetStage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D02-16",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "copperCoffinStatsFrozenInDesign02": false,
+  "terminalEquipmentStatsFrozenInDesign02": false,
+  "copperCoffinFirstClear24000ExcludedFromAllHandoffPanels": true,
+  "panels": {
+    "zeroHourLegal": {
+      "atk": 7.313208244170588e+28,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30,
+      "attackSpeed": 3.13,
+      "hitRate": 0.99,
+      "dodgeRate": 0.72,
+      "critRate": 0.85,
+      "critDmg": 1.68,
+      "armorPen": 0.65,
+      "dmgReduction": 0.55
+    },
+    "shortTerm7d8hMixed": {
+      "atk": 1.1961528244170588e+29,
+      "def": 3.0806185800106316e+29,
+      "maxHp": 3.1014679800170105e+30,
+      "split": {
+        "attack": 29052,
+        "defense": 21789,
+        "health": 21789
+      }
+    },
+    "midTerm30d8hMixed": {
+      "atk": 2.8531768244170585e+29,
+      "def": 7.11961458001063e+29,
+      "maxHp": 7.140463980017009e+30,
+      "split": {
+        "attack": 132616,
+        "defense": 99462,
+        "health": 99462
+      }
+    },
+    "longTerm90d8hMixed": {
+      "atk": 9.012520824417058e+29,
+      "def": 2.213300258001063e+30,
+      "maxHp": 2.215390398001701e+31,
+      "split": {
+        "attack": 517575,
+        "defense": 388181,
+        "health": 388182
+      }
+    },
+    "longTerm180d8hMixed": {
+      "atk": 1.8156264824417056e+30,
+      "def": 4.442087858001063e+30,
+      "maxHp": 4.444177998001701e+31,
+      "split": {
+        "attack": 1089059,
+        "defense": 816794,
+        "health": 816795
+      }
+    },
+    "noCrownMid30d": {
+      "atk": 2.8419257906698584e+29,
+      "def": 7.06058307358063e+29,
+      "maxHp": 7.081444414607009e+30,
+      "split": {
+        "attack": 132616,
+        "defense": 99462,
+        "health": 99462
+      }
+    },
+    "noNetherMid30d": {
+      "atk": 2.9175124472698584e+29,
+      "def": 7.26301179358063e+29,
+      "maxHp": 7.28671623460701e+30,
+      "split": {
+        "attack": 132616,
+        "defense": 99462,
+        "health": 99462
+      }
+    },
+    "atkLeanMid30d": {
+      "atk": 4.4445528244170586e+29,
+      "def": 4.5336025800106314e+29,
+      "maxHp": 4.5545039800170103e+30,
+      "split": {
+        "attack": 232077,
+        "defense": 49731,
+        "health": 49732
+      }
+    },
+    "defLeanMid30d": {
+      "atk": 1.7922488244170586e+29,
+      "def": 1.229163858001063e+30,
+      "maxHp": 5.416455980017011e+30,
+      "split": {
+        "attack": 66308,
+        "defense": 198924,
+        "health": 66308
+      }
+    },
+    "hpLeanMid30d": {
+      "atk": 1.7922488244170586e+29,
+      "def": 5.3956065800106315e+29,
+      "maxHp": 1.2312487980017009e+31,
+      "split": {
+        "attack": 66308,
+        "defense": 66308,
+        "health": 198924
+      }
+    }
+  }
+}

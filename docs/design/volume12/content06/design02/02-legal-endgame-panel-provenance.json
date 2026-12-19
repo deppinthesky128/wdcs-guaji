@@ -1,0 +1,626 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-02",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "legalPanelsCount": 12,
+  "isolatedGrowthFixturesCount": 9,
+  "invariants": {
+    "allComputedViaComputeDerivedStats": true,
+    "zeroForgedBaseStats": true,
+    "zeroFakeExploreBonus": true,
+    "zeroFutureCopperCoffinOrBeyondPills": true
+  },
+  "legalProductionPanels": [
+    {
+      "panelId": "L01_JUST_TE_UNCLAIMED",
+      "label": "刚通真结局未领取(D3 +12, 0点)",
+      "provenanceClass": "LEGAL_PRODUCTION_PANEL",
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "dPanelBase": "D3",
+      "enhanceLevel": 12,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 0,
+      "candidateExtraC06Points": 0,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "L02_TE_25900_D3_12",
+      "label": "真结局25,900点均衡(D3 +12 推荐起步)",
+      "provenanceClass": "LEGAL_PRODUCTION_PANEL",
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "dPanelBase": "D3",
+      "enhanceLevel": 12,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 0,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 7.313208244170588e+28,
+        "def": 1.9475905800106316e+29,
+        "maxHp": 1.9684399800170105e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "L03_C05_FULL_34730_12",
+      "label": "完整34,730点C05一次性预算(D3 +12)",
+      "provenanceClass": "LEGAL_PRODUCTION_PANEL",
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "dPanelBase": "D3",
+      "enhanceLevel": 12,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 34730,
+      "candidateExtraC06Points": 0,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 7.878328244170588e+28,
+        "def": 2.0853385800106313e+29,
+        "maxHp": 2.1061879800170107e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "L04_D4_ENH15_25900",
+      "label": "+15强化均衡(D4 +15 含冠甲)",
+      "provenanceClass": "LEGAL_PRODUCTION_PANEL",
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "dPanelBase": "D4",
+      "enhanceLevel": 15,
+      "hasCrownArmor": true,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 0,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 8.873387800170585e+28,
+        "def": 2.8483162500106314e+29,
+        "maxHp": 2.8720087500170106e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "L05_D4_ENH18_25900",
+      "label": "+18强化均衡(D4 +18 含冠甲)",
+      "provenanceClass": "LEGAL_PRODUCTION_PANEL",
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "dPanelBase": "D4",
+      "enhanceLevel": 18,
+      "hasCrownArmor": true,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 0,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 9.739282336170585e+28,
+        "def": 3.1416294000106305e+29,
+        "maxHp": 3.168165000017009e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "L06_D4_ENH20_25900",
+      "label": "+20满强化均衡(D4 +20 含冠甲)",
+      "provenanceClass": "LEGAL_PRODUCTION_PANEL",
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "dPanelBase": "D4",
+      "enhanceLevel": 20,
+      "hasCrownArmor": true,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 0,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 1.031654536017059e+29,
+        "def": 3.337171500010632e+29,
+        "maxHp": 3.36560250001701e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "L07_NO_CROWN_D5_12",
+      "label": "无始祖冠甲路线(D5 +12, 25,900点)",
+      "provenanceClass": "LEGAL_PRODUCTION_PANEL",
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "dPanelBase": "D5",
+      "enhanceLevel": 12,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": false,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 0,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 7.200697906698588e+28,
+        "def": 1.8885590735806315e+29,
+        "maxHp": 1.9094204146070105e+30,
+        "attackSpeed": 3.2,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "L08_NO_NETHER_D5_15",
+      "label": "无古地府装备路线(D5 +15, 25,900点)",
+      "provenanceClass": "LEGAL_PRODUCTION_PANEL",
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "dPanelBase": "D5",
+      "enhanceLevel": 15,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": false,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 0,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 7.956564472698586e+28,
+        "def": 2.0909877935806307e+29,
+        "maxHp": 2.1146922346070101e+30,
+        "attackSpeed": 3.2,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "L09_ATK_LEAN_70_15_15",
+      "label": "攻击倾向70/15/15(D3 +12, 25,900点)",
+      "provenanceClass": "LEGAL_PRODUCTION_PANEL",
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "dPanelBase": "D3",
+      "enhanceLevel": 12,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 0,
+      "allocationRatio": {
+        "attack": 0.7,
+        "defense": 0.15,
+        "health": 0.15
+      },
+      "stats": {
+        "atk": 8.556408244170588e+28,
+        "def": 1.7455705800106316e+29,
+        "maxHp": 1.7664199800170106e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "L10_DEF_LEAN_20_60_20",
+      "label": "防御倾向20/60/20(D3 +12, 25,900点)",
+      "provenanceClass": "LEGAL_PRODUCTION_PANEL",
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "dPanelBase": "D3",
+      "enhanceLevel": 12,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 0,
+      "allocationRatio": {
+        "attack": 0.2,
+        "defense": 0.6,
+        "health": 0.2
+      },
+      "stats": {
+        "atk": 6.484408244170588e+28,
+        "def": 2.3516305800106315e+29,
+        "maxHp": 1.8337599800170107e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "L11_HP_LEAN_20_20_60",
+      "label": "生命倾向20/20/60(D3 +12, 25,900点)",
+      "provenanceClass": "LEGAL_PRODUCTION_PANEL",
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "dPanelBase": "D3",
+      "enhanceLevel": 12,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 0,
+      "allocationRatio": {
+        "attack": 0.2,
+        "defense": 0.2,
+        "health": 0.6
+      },
+      "stats": {
+        "atk": 6.484408244170588e+28,
+        "def": 1.8129105800106314e+29,
+        "maxHp": 2.3724799800170104e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "L12_LOW_SPEC_ENH8_0PT",
+      "label": "低配未领奖(+8强化, D5无冠甲, 0点)",
+      "provenanceClass": "LEGAL_PRODUCTION_PANEL",
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "dPanelBase": "D5",
+      "enhanceLevel": 8,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": false,
+      "c05AllocatedPoints": 0,
+      "candidateExtraC06Points": 0,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 4.535275818698588e+28,
+        "def": 1.2146141135806314e+29,
+        "maxHp": 1.23168465460701e+30,
+        "attackSpeed": 3.2,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    }
+  ],
+  "isolatedCandidateGrowthFixtures": [
+    {
+      "panelId": "G_T2_REC",
+      "label": "EX-02推荐成长夹具(D3+15, C05+22,000点C06)",
+      "provenanceClass": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+      "evidenceGrade": "THEORETICAL_PROJECTION",
+      "dPanelBase": "D3",
+      "enhanceLevel": 15,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 22000,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 9.492427550170586e+28,
+        "def": 2.501274750010631e+29,
+        "maxHp": 2.52496725001701e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "G_T2_NOCROWN",
+      "label": "EX-02无冠甲/无古地府成长夹具(D5+15, C05+22,000点)",
+      "provenanceClass": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+      "evidenceGrade": "THEORETICAL_PROJECTION",
+      "dPanelBase": "D5",
+      "enhanceLevel": 15,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": false,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 22000,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 9.364564472698587e+28,
+        "def": 2.434187793580631e+29,
+        "maxHp": 2.4578922346070102e+30,
+        "attackSpeed": 3.2,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "G_T2_HIGH",
+      "label": "EX-02高配成长夹具(D4+20, C05+45,000点)",
+      "provenanceClass": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+      "evidenceGrade": "THEORETICAL_PROJECTION",
+      "dPanelBase": "D4",
+      "enhanceLevel": 20,
+      "hasCrownArmor": true,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 45000,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 1.319654536017059e+29,
+        "def": 4.039171500010631e+29,
+        "maxHp": 4.06760250001701e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "G_T3_REC",
+      "label": "EX-03推荐成长夹具(D3+18, C05+95,000点C06)",
+      "provenanceClass": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+      "evidenceGrade": "THEORETICAL_PROJECTION",
+      "dPanelBase": "D3",
+      "enhanceLevel": 18,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 95000,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 1.4935646856170584e+29,
+        "def": 3.85055892001063e+29,
+        "maxHp": 3.8770945200170094e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "G_T3_NOCROWN",
+      "label": "EX-03无冠甲/无古地府成长夹具(D5+18, C05+95,000点)",
+      "provenanceClass": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+      "evidenceGrade": "THEORETICAL_PROJECTION",
+      "dPanelBase": "D5",
+      "enhanceLevel": 18,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": false,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 95000,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 1.4792431038698584e+29,
+        "def": 3.775416513580631e+29,
+        "maxHp": 3.8019640546070097e+30,
+        "attackSpeed": 3.2,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "G_T3_HIGH",
+      "label": "EX-03高配成长夹具(D4+20, C05+180,000点)",
+      "provenanceClass": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+      "evidenceGrade": "THEORETICAL_PROJECTION",
+      "dPanelBase": "D4",
+      "enhanceLevel": 20,
+      "hasCrownArmor": true,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 180000,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 2.1836545360170585e+29,
+        "def": 6.145171500010631e+29,
+        "maxHp": 6.17360250001701e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "G_T4_REC",
+      "label": "EX-04推荐成长夹具(D3+20, C05+280,000点C06)",
+      "provenanceClass": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+      "evidenceGrade": "THEORETICAL_PROJECTION",
+      "dPanelBase": "D3",
+      "enhanceLevel": 20,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 280000,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 2.7289793060170583e+29,
+        "def": 6.87688170001063e+29,
+        "maxHp": 6.90531270001701e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "G_T4_NOCROWN",
+      "label": "EX-04无冠甲/无古地府成长夹具(D5+20, C05+280,000点)",
+      "provenanceClass": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+      "evidenceGrade": "THEORETICAL_PROJECTION",
+      "dPanelBase": "D5",
+      "enhanceLevel": 20,
+      "hasCrownArmor": false,
+      "hasNetherworldGear": false,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 280000,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 2.7136342082698585e+29,
+        "def": 6.79636899358063e+29,
+        "maxHp": 6.82481193460701e+30,
+        "attackSpeed": 3.2,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    },
+    {
+      "panelId": "G_T4_HIGH",
+      "label": "EX-04高配成长夹具(D4+20, C05+550,000点)",
+      "provenanceClass": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+      "evidenceGrade": "THEORETICAL_PROJECTION",
+      "dPanelBase": "D4",
+      "enhanceLevel": 20,
+      "hasCrownArmor": true,
+      "hasNetherworldGear": true,
+      "c05AllocatedPoints": 25900,
+      "candidateExtraC06Points": 550000,
+      "allocationRatio": {
+        "attack": 0.4,
+        "defense": 0.3,
+        "health": 0.3
+      },
+      "stats": {
+        "atk": 4.551654536017058e+29,
+        "def": 1.191717150001063e+30,
+        "maxHp": 1.1945602500017009e+31,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      }
+    }
+  ]
+}

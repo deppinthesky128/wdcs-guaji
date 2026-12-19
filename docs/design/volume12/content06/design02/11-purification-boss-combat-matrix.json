@@ -1,0 +1,2502 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-08",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "fixedSeeds": [
+    7,
+    42,
+    99,
+    12345,
+    777
+  ],
+  "matrix": [
+    {
+      "bossId": "c06_boss_ember_aggregate",
+      "name": "余烬聚合体",
+      "mapCode": "EX-01",
+      "fixedSeeds": [
+        7,
+        42,
+        99,
+        12345,
+        777
+      ],
+      "recommended": {
+        "panelId": "L02_TE_25900_D3_12",
+        "panelProvenance": "LEGAL_PRODUCTION_PANEL",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 36.88,
+          "minHpRatio": 0.904416,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 36.1,
+              "minHpRatio": 0.914509
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 36.6,
+              "minHpRatio": 0.918844
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 37.8,
+              "minHpRatio": 0.904416
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 37.1,
+              "minHpRatio": 0.916601
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 36.8,
+              "minHpRatio": 0.907745
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 41.6,
+          "minHpRatio": 0.767729,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 41.3,
+              "minHpRatio": 0.776505,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 41.7,
+              "minHpRatio": 0.781181,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 41.7,
+              "minHpRatio": 0.767729,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 42.4,
+              "minHpRatio": 0.784605,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 40.9,
+              "minHpRatio": 0.776017,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            }
+          ]
+        }
+      },
+      "noCrownArmor": {
+        "panelId": "L07_NO_CROWN_D5_12",
+        "panelProvenance": "LEGAL_PRODUCTION_PANEL",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 36.1,
+          "minHpRatio": 0.895389,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 35.7,
+              "minHpRatio": 0.912298
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 35.7,
+              "minHpRatio": 0.91696
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 36.4,
+              "minHpRatio": 0.895389
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 36.6,
+              "minHpRatio": 0.908725
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 36.1,
+              "minHpRatio": 0.899032
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 40.38,
+          "minHpRatio": 0.763356,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 40.3,
+              "minHpRatio": 0.766731,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 40.1,
+              "minHpRatio": 0.771849,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 40.3,
+              "minHpRatio": 0.763356,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 41.3,
+              "minHpRatio": 0.782436,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 39.9,
+              "minHpRatio": 0.772949,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            }
+          ]
+        }
+      },
+      "noNetherworldGear": {
+        "panelId": "L08_NO_NETHER_D5_15",
+        "panelProvenance": "LEGAL_PRODUCTION_PANEL",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 32.34,
+          "minHpRatio": 0.92895,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 32.2,
+              "minHpRatio": 0.949539
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 31.9,
+              "minHpRatio": 0.939946
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 31.9,
+              "minHpRatio": 0.92895
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 33.1,
+              "minHpRatio": 0.942642
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 32.6,
+              "minHpRatio": 0.931847
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 36.36,
+          "minHpRatio": 0.804346,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 35.4,
+              "minHpRatio": 0.816575,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 36.4,
+              "minHpRatio": 0.819946,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 36.8,
+              "minHpRatio": 0.804346,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 36.8,
+              "minHpRatio": 0.813991,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 36.4,
+              "minHpRatio": 0.806981,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 2,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            }
+          ]
+        }
+      },
+      "highSpec": {
+        "panelId": "L06_D4_ENH20_25900",
+        "panelProvenance": "LEGAL_PRODUCTION_PANEL",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 25,
+          "minHpRatio": 1,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 25.2,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 24.9,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 23.8,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 25.9,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 25.2,
+              "minHpRatio": 1
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 28.1,
+          "minHpRatio": 0.94,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 28,
+              "minHpRatio": 0.94,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 1,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 28,
+              "minHpRatio": 0.94,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 1,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 27.7,
+              "minHpRatio": 0.94,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 1,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 28.4,
+              "minHpRatio": 0.94,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 1,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 28.4,
+              "minHpRatio": 0.94,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 1,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            }
+          ]
+        }
+      },
+      "lowSpec": {
+        "panelId": "L12_LOW_SPEC_ENH8_0PT",
+        "panelProvenance": "LEGAL_PRODUCTION_PANEL",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 59.86,
+          "minHpRatio": 0.569228,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 60.2,
+              "minHpRatio": 0.611339
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 60.6,
+              "minHpRatio": 0.586909
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 60.2,
+              "minHpRatio": 0.587331
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 59.5,
+              "minHpRatio": 0.569228
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 58.8,
+              "minHpRatio": 0.575622
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 67.34,
+          "minHpRatio": 0.246854,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 68.7,
+              "minHpRatio": 0.322204,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 4,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 68.3,
+              "minHpRatio": 0.267994,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 4,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 67,
+              "minHpRatio": 0.283747,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 4,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 66.5,
+              "minHpRatio": 0.246854,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 4,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 66.2,
+              "minHpRatio": 0.304489,
+              "mechanismsTriggered": {
+                "shield": 1,
+                "pulse": 4,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bossId": "c06_boss_myriad_burial_spirit",
+      "name": "万界葬灵",
+      "mapCode": "EX-02",
+      "fixedSeeds": [
+        7,
+        42,
+        99,
+        12345,
+        777
+      ],
+      "recommended": {
+        "panelId": "G_T2_REC",
+        "panelProvenance": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 60.8,
+          "minHpRatio": 0.845448,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 60.6,
+              "minHpRatio": 0.860557
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 61.3,
+              "minHpRatio": 0.845461
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 61.3,
+              "minHpRatio": 0.851943
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 60.6,
+              "minHpRatio": 0.845448
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 60.2,
+              "minHpRatio": 0.847742
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 68.4,
+          "minHpRatio": 0.810687,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 69.3,
+              "minHpRatio": 0.842928,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 69.3,
+              "minHpRatio": 0.81765,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 68.6,
+              "minHpRatio": 0.829131,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 67.6,
+              "minHpRatio": 0.810687,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 67.2,
+              "minHpRatio": 0.836572,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            }
+          ]
+        }
+      },
+      "noCrownArmor": {
+        "panelId": "G_T2_NOCROWN",
+        "panelProvenance": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 59.34,
+          "minHpRatio": 0.83515,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 59.2,
+              "minHpRatio": 0.849024
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 59.9,
+              "minHpRatio": 0.839534
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 59.9,
+              "minHpRatio": 0.839698
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 59.2,
+              "minHpRatio": 0.838753
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 58.5,
+              "minHpRatio": 0.83515
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 66.56,
+          "minHpRatio": 0.806638,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 67.2,
+              "minHpRatio": 0.836577,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 67.2,
+              "minHpRatio": 0.808879,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 66.5,
+              "minHpRatio": 0.820824,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 65.8,
+              "minHpRatio": 0.806638,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 66.1,
+              "minHpRatio": 0.823056,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            }
+          ]
+        }
+      },
+      "noNetherworldGear": {
+        "panelId": "G_T2_NOCROWN",
+        "panelProvenance": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 59.34,
+          "minHpRatio": 0.83515,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 59.2,
+              "minHpRatio": 0.849024
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 59.9,
+              "minHpRatio": 0.839534
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 59.9,
+              "minHpRatio": 0.839698
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 59.2,
+              "minHpRatio": 0.838753
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 58.5,
+              "minHpRatio": 0.83515
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 66.56,
+          "minHpRatio": 0.806638,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 67.2,
+              "minHpRatio": 0.836577,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 67.2,
+              "minHpRatio": 0.808879,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 66.5,
+              "minHpRatio": 0.820824,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 65.8,
+              "minHpRatio": 0.806638,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 66.1,
+              "minHpRatio": 0.823056,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 3,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            }
+          ]
+        }
+      },
+      "highSpec": {
+        "panelId": "G_T2_HIGH",
+        "panelProvenance": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 41.72,
+          "minHpRatio": 1,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 41.3,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 42,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 41.3,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 42.7,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 41.3,
+              "minHpRatio": 1
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 47.56,
+          "minHpRatio": 1,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 46.6,
+              "minHpRatio": 1,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 47.9,
+              "minHpRatio": 1,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 47.3,
+              "minHpRatio": 1,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 48.7,
+              "minHpRatio": 1,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 47.3,
+              "minHpRatio": 1,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            }
+          ]
+        }
+      },
+      "lowSpec": {
+        "panelId": "L12_LOW_SPEC_ENH8_0PT",
+        "panelProvenance": "LEGAL_PRODUCTION_PANEL",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 0,
+          "total": 5,
+          "avgTtkSec": 98.66,
+          "minHpRatio": 0.000178,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": false,
+              "ttkSec": 114.8,
+              "minHpRatio": 0.002467
+            },
+            {
+              "seed": 42,
+              "won": false,
+              "ttkSec": 91.4,
+              "minHpRatio": 0.000178
+            },
+            {
+              "seed": 99,
+              "won": false,
+              "ttkSec": 90.5,
+              "minHpRatio": 0.017552
+            },
+            {
+              "seed": 12345,
+              "won": false,
+              "ttkSec": 93.1,
+              "minHpRatio": 0.017607
+            },
+            {
+              "seed": 777,
+              "won": false,
+              "ttkSec": 103.5,
+              "minHpRatio": 0.022115
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 0,
+          "total": 5,
+          "avgTtkSec": 98.66,
+          "minHpRatio": 0.000178,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": false,
+              "ttkSec": 114.8,
+              "minHpRatio": 0.002467,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 6,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 42,
+              "won": false,
+              "ttkSec": 91.4,
+              "minHpRatio": 0.000178,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 5,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 99,
+              "won": false,
+              "ttkSec": 90.5,
+              "minHpRatio": 0.017552,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 5,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 12345,
+              "won": false,
+              "ttkSec": 93.1,
+              "minHpRatio": 0.017607,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 5,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 777,
+              "won": false,
+              "ttkSec": 103.5,
+              "minHpRatio": 0.022115,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 5,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bossId": "c06_boss_primordial_guixu_beast",
+      "name": "原初归墟兽",
+      "mapCode": "EX-03",
+      "fixedSeeds": [
+        7,
+        42,
+        99,
+        12345,
+        777
+      ],
+      "recommended": {
+        "panelId": "G_T3_REC",
+        "panelProvenance": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 74.36,
+          "minHpRatio": 0.787697,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 74.9,
+              "minHpRatio": 0.827476
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 74.9,
+              "minHpRatio": 0.794266
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 76,
+              "minHpRatio": 0.806981
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 73.5,
+              "minHpRatio": 0.787697
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 72.5,
+              "minHpRatio": 0.814919
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 77.58,
+          "minHpRatio": 0.657097,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 78.8,
+              "minHpRatio": 0.701948,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 77.7,
+              "minHpRatio": 0.657097,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 79.1,
+              "minHpRatio": 0.674875,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 77,
+              "minHpRatio": 0.667697,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 75.3,
+              "minHpRatio": 0.683376,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            }
+          ]
+        }
+      },
+      "noCrownArmor": {
+        "panelId": "G_T3_NOCROWN",
+        "panelProvenance": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 72.34,
+          "minHpRatio": 0.787715,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 73.9,
+              "minHpRatio": 0.823347
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 73.2,
+              "minHpRatio": 0.788523
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 72.5,
+              "minHpRatio": 0.801622
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 71.4,
+              "minHpRatio": 0.787715
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 70.7,
+              "minHpRatio": 0.816064
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 75.46,
+          "minHpRatio": 0.655192,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 77.4,
+              "minHpRatio": 0.697314,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 75.7,
+              "minHpRatio": 0.655756,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 75.7,
+              "minHpRatio": 0.675612,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 74.6,
+              "minHpRatio": 0.655192,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 73.9,
+              "minHpRatio": 0.677943,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            }
+          ]
+        }
+      },
+      "noNetherworldGear": {
+        "panelId": "G_T3_NOCROWN",
+        "panelProvenance": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 72.34,
+          "minHpRatio": 0.787715,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 73.9,
+              "minHpRatio": 0.823347
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 73.2,
+              "minHpRatio": 0.788523
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 72.5,
+              "minHpRatio": 0.801622
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 71.4,
+              "minHpRatio": 0.787715
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 70.7,
+              "minHpRatio": 0.816064
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 75.46,
+          "minHpRatio": 0.655192,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 77.4,
+              "minHpRatio": 0.697314,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 75.7,
+              "minHpRatio": 0.655756,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 75.7,
+              "minHpRatio": 0.675612,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 74.6,
+              "minHpRatio": 0.655192,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 73.9,
+              "minHpRatio": 0.677943,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 3,
+                "phaseShift": 2
+              }
+            }
+          ]
+        }
+      },
+      "highSpec": {
+        "panelId": "G_T3_HIGH",
+        "panelProvenance": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 49.16,
+          "minHpRatio": 1,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 48.7,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 49.4,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 49,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 50.4,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 48.3,
+              "minHpRatio": 1
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 52.68,
+          "minHpRatio": 0.92,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 52.9,
+              "minHpRatio": 0.92,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 2,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 52.9,
+              "minHpRatio": 0.92,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 2,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 52.5,
+              "minHpRatio": 0.92,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 2,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 52.9,
+              "minHpRatio": 0.92,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 2,
+                "phaseShift": 2
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 52.2,
+              "minHpRatio": 0.92,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 2,
+                "counter": 2,
+                "phaseShift": 2
+              }
+            }
+          ]
+        }
+      },
+      "lowSpec": {
+        "panelId": "L02_TE_25900_D3_12",
+        "panelProvenance": "LEGAL_PRODUCTION_PANEL",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 0,
+          "total": 5,
+          "avgTtkSec": 105.96,
+          "minHpRatio": 0.001817,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": false,
+              "ttkSec": 120.1,
+              "minHpRatio": 0.023479
+            },
+            {
+              "seed": 42,
+              "won": false,
+              "ttkSec": 104.4,
+              "minHpRatio": 0.001817
+            },
+            {
+              "seed": 99,
+              "won": false,
+              "ttkSec": 98.3,
+              "minHpRatio": 0.016272
+            },
+            {
+              "seed": 12345,
+              "won": false,
+              "ttkSec": 97.4,
+              "minHpRatio": 0.014556
+            },
+            {
+              "seed": 777,
+              "won": false,
+              "ttkSec": 109.6,
+              "minHpRatio": 0.020632
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 0,
+          "total": 5,
+          "avgTtkSec": 89.62,
+          "minHpRatio": 0.000335,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": false,
+              "ttkSec": 107.9,
+              "minHpRatio": 0.000335,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 1,
+                "counter": 3,
+                "phaseShift": 1
+              }
+            },
+            {
+              "seed": 42,
+              "won": false,
+              "ttkSec": 78.3,
+              "minHpRatio": 0.014217,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 1,
+                "counter": 3,
+                "phaseShift": 1
+              }
+            },
+            {
+              "seed": 99,
+              "won": false,
+              "ttkSec": 86.1,
+              "minHpRatio": 0.010178,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 1,
+                "counter": 3,
+                "phaseShift": 1
+              }
+            },
+            {
+              "seed": 12345,
+              "won": false,
+              "ttkSec": 80.1,
+              "minHpRatio": 0.008274,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 1,
+                "counter": 3,
+                "phaseShift": 1
+              }
+            },
+            {
+              "seed": 777,
+              "won": false,
+              "ttkSec": 95.7,
+              "minHpRatio": 0.018904,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 1,
+                "counter": 3,
+                "phaseShift": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bossId": "c06_boss_myriad_annihilation_avatar",
+      "name": "万道寂灭化身",
+      "mapCode": "EX-04",
+      "fixedSeeds": [
+        7,
+        42,
+        99,
+        12345,
+        777
+      ],
+      "recommended": {
+        "panelId": "G_T4_REC",
+        "panelProvenance": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 114.68,
+          "minHpRatio": 0.691811,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 113.1,
+              "minHpRatio": 0.748323
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 116.6,
+              "minHpRatio": 0.691811
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 116.6,
+              "minHpRatio": 0.698989
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 113.1,
+              "minHpRatio": 0.708266
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 114,
+              "minHpRatio": 0.715732
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 132.82,
+          "minHpRatio": 0.618088,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 130.2,
+              "minHpRatio": 0.723706,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 135.1,
+              "minHpRatio": 0.618088,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 134.1,
+              "minHpRatio": 0.656528,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 133.1,
+              "minHpRatio": 0.672933,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 131.6,
+              "minHpRatio": 0.696465,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            }
+          ]
+        }
+      },
+      "noCrownArmor": {
+        "panelId": "G_T4_NOCROWN",
+        "panelProvenance": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 111.68,
+          "minHpRatio": 0.687207,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 111.3,
+              "minHpRatio": 0.746144
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 113.4,
+              "minHpRatio": 0.687207
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 113.1,
+              "minHpRatio": 0.694581
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 109.6,
+              "minHpRatio": 0.704608
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 111,
+              "minHpRatio": 0.725411
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 128.54,
+          "minHpRatio": 0.629422,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 127.4,
+              "minHpRatio": 0.714158,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 129.2,
+              "minHpRatio": 0.629422,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 129.9,
+              "minHpRatio": 0.657477,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 128.8,
+              "minHpRatio": 0.674264,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 127.4,
+              "minHpRatio": 0.685976,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            }
+          ]
+        }
+      },
+      "noNetherworldGear": {
+        "panelId": "G_T4_NOCROWN",
+        "panelProvenance": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 111.68,
+          "minHpRatio": 0.687207,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 111.3,
+              "minHpRatio": 0.746144
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 113.4,
+              "minHpRatio": 0.687207
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 113.1,
+              "minHpRatio": 0.694581
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 109.6,
+              "minHpRatio": 0.704608
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 111,
+              "minHpRatio": 0.725411
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 128.54,
+          "minHpRatio": 0.629422,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 127.4,
+              "minHpRatio": 0.714158,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 129.2,
+              "minHpRatio": 0.629422,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 129.9,
+              "minHpRatio": 0.657477,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 128.8,
+              "minHpRatio": 0.674264,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 127.4,
+              "minHpRatio": 0.685976,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            }
+          ]
+        }
+      },
+      "highSpec": {
+        "panelId": "G_T4_HIGH",
+        "panelProvenance": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 65.28,
+          "minHpRatio": 1,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 65.8,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 66.5,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 65.3,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 64.4,
+              "minHpRatio": 1
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 64.4,
+              "minHpRatio": 1
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 5,
+          "total": 5,
+          "avgTtkSec": 76.52,
+          "minHpRatio": 1,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": true,
+              "ttkSec": 77.4,
+              "minHpRatio": 1,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 42,
+              "won": true,
+              "ttkSec": 77,
+              "minHpRatio": 1,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 99,
+              "won": true,
+              "ttkSec": 77,
+              "minHpRatio": 1,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 12345,
+              "won": true,
+              "ttkSec": 76.3,
+              "minHpRatio": 1,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            },
+            {
+              "seed": 777,
+              "won": true,
+              "ttkSec": 74.9,
+              "minHpRatio": 1,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 1,
+                "suppress": 2,
+                "counter": 0,
+                "phaseShift": 4
+              }
+            }
+          ]
+        }
+      },
+      "lowSpec": {
+        "panelId": "G_T2_REC",
+        "panelProvenance": "ISOLATED_CANDIDATE_GROWTH_FIXTURE",
+        "candidateEngineInjected": {
+          "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+          "wins": 0,
+          "total": 5,
+          "avgTtkSec": 64.4,
+          "minHpRatio": 0.011433,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": false,
+              "ttkSec": 68.7,
+              "minHpRatio": 0.03454
+            },
+            {
+              "seed": 42,
+              "won": false,
+              "ttkSec": 62.7,
+              "minHpRatio": 0.011516
+            },
+            {
+              "seed": 99,
+              "won": false,
+              "ttkSec": 64.4,
+              "minHpRatio": 0.015561
+            },
+            {
+              "seed": 12345,
+              "won": false,
+              "ttkSec": 60.9,
+              "minHpRatio": 0.011433
+            },
+            {
+              "seed": 777,
+              "won": false,
+              "ttkSec": 65.3,
+              "minHpRatio": 0.026107
+            }
+          ]
+        },
+        "mechanismSimulationOnly": {
+          "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+          "wins": 0,
+          "total": 5,
+          "avgTtkSec": 64.4,
+          "minHpRatio": 0.011433,
+          "perSeed": [
+            {
+              "seed": 7,
+              "won": false,
+              "ttkSec": 68.7,
+              "minHpRatio": 0.03454,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 42,
+              "won": false,
+              "ttkSec": 62.7,
+              "minHpRatio": 0.011516,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 99,
+              "won": false,
+              "ttkSec": 64.4,
+              "minHpRatio": 0.015561,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 12345,
+              "won": false,
+              "ttkSec": 60.9,
+              "minHpRatio": 0.011433,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            },
+            {
+              "seed": 777,
+              "won": false,
+              "ttkSec": 65.3,
+              "minHpRatio": 0.026107,
+              "mechanismsTriggered": {
+                "shield": 0,
+                "pulse": 0,
+                "heal": 0,
+                "suppress": 0,
+                "counter": 0,
+                "phaseShift": 0
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

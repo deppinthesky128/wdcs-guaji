@@ -1,0 +1,10 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-11",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "rulingType": "REGISTRY_COVERAGE_GAP_RULING",
+  "design01RegistryModified": false,
+  "gapIdentified": "DESIGN-01 的 19-content06-reward-source-registry.json（160行）将 16 个重复探索节点登记为 16 条 repeatable=true（c06_explore_repeat），未拆分独立的首次完成 sourceId；而 WP-D02-10 正式预算包含「16重复节点首次完成：3,200点（每节点200点）」。",
+  "rulingResolution": "严格不修改 DESIGN-01 原 160 行注册表；在 DESIGN-02 数值映射（14-content06-reward-source-value-mapping.json）中对这 16 行采用双轨映射（首次完成一次性计入 3,200 点预算，后续重复走重复单次单位），并建议 IMPL 阶段以 `${sourceId}_first` 独立幂等键存证，彻底杜绝重复领取。",
+  "budgetImpact": "0 偏差，10 类 100,000 点 / 1,000,000 单位精确守恒。"
+}

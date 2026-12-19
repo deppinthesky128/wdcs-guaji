@@ -1,0 +1,758 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-14",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "evidenceGrade": "THEORETICAL_PROJECTION",
+  "rows": [
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 52200,
+      "atk": 1.0654008244170587e+29,
+      "def": 2.7619105800106316e+29,
+      "maxHp": 2.7827599800170105e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 52200,
+      "atk": 1.3159608244170587e+29,
+      "def": 2.3547505800106318e+29,
+      "maxHp": 2.3755999800170105e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 52200,
+      "atk": 8.983608244170588e+28,
+      "def": 3.5762305800106316e+29,
+      "maxHp": 2.5113199800170105e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 52200,
+      "atk": 8.983608244170588e+28,
+      "def": 2.4904705800106317e+29,
+      "maxHp": 3.59707998001701e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 52200,
+      "atk": 1.5665208244170588e+29,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 72630,
+      "atk": 1.1961528244170588e+29,
+      "def": 3.0806185800106316e+29,
+      "maxHp": 3.1014679800170105e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 72630,
+      "atk": 1.5447768244170586e+29,
+      "def": 2.5140785800106315e+29,
+      "maxHp": 2.5349799800170106e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 72630,
+      "atk": 9.637368244170588e+28,
+      "def": 4.2136465800106315e+29,
+      "maxHp": 2.7237919800170105e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 72630,
+      "atk": 9.637368244170588e+28,
+      "def": 2.7029425800106317e+29,
+      "maxHp": 4.23449598001701e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 72630,
+      "atk": 1.8934008244170587e+29,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 115768,
+      "atk": 1.4722328244170587e+29,
+      "def": 3.7535505800106316e+29,
+      "maxHp": 3.7744519800170104e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 115768,
+      "atk": 2.0279128244170586e+29,
+      "def": 2.8505705800106316e+29,
+      "maxHp": 2.8714719800170105e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 115768,
+      "atk": 1.1017688244170587e+29,
+      "def": 5.5595105800106316e+29,
+      "maxHp": 3.17249998001701e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 115768,
+      "atk": 1.1017688244170587e+29,
+      "def": 3.1515465800106314e+29,
+      "maxHp": 5.580463980017011e+30
+    },
+    {
+      "day": 7,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 115768,
+      "atk": 2.5836088244170584e+29,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 215400,
+      "atk": 2.1098808244170587e+29,
+      "def": 5.3078305800106316e+29,
+      "maxHp": 5.32867998001701e+30
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 215400,
+      "atk": 3.1438008244170583e+29,
+      "def": 3.6277105800106316e+29,
+      "maxHp": 3.6485599800170106e+30
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 215400,
+      "atk": 1.4206008244170587e+29,
+      "def": 8.668070580010631e+29,
+      "maxHp": 4.2085999800170105e+30
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 215400,
+      "atk": 1.4206008244170587e+29,
+      "def": 4.1877505800106316e+29,
+      "maxHp": 8.68891998001701e+30
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 215400,
+      "atk": 4.1777208244170586e+29,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 331540,
+      "atk": 2.8531768244170585e+29,
+      "def": 7.11961458001063e+29,
+      "maxHp": 7.140463980017009e+30
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 331540,
+      "atk": 4.4445528244170586e+29,
+      "def": 4.5336025800106314e+29,
+      "maxHp": 4.5545039800170103e+30
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 331540,
+      "atk": 1.7922488244170586e+29,
+      "def": 1.229163858001063e+30,
+      "maxHp": 5.416455980017011e+30
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 331540,
+      "atk": 1.7922488244170586e+29,
+      "def": 5.3956065800106315e+29,
+      "maxHp": 1.2312487980017009e+31
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 331540,
+      "atk": 6.0359608244170585e+29,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 579240,
+      "atk": 4.438456824417059e+29,
+      "def": 1.098373458001063e+30,
+      "maxHp": 1.100458398001701e+31
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 579240,
+      "atk": 7.218808824417058e+29,
+      "def": 6.465662580010632e+29,
+      "maxHp": 6.48651198001701e+30
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 579240,
+      "atk": 2.5848888244170585e+29,
+      "def": 2.001987858001063e+30,
+      "maxHp": 7.99253598001701e+30
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 579240,
+      "atk": 2.5848888244170585e+29,
+      "def": 7.97168658001063e+29,
+      "maxHp": 2.004072798001701e+31
+    },
+    {
+      "day": 30,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 579240,
+      "atk": 9.999160824417058e+29,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 812000,
+      "atk": 5.928120824417059e+29,
+      "def": 1.4614790580010632e+30,
+      "maxHp": 1.463563998001701e+31
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 812000,
+      "atk": 9.825720824417059e+29,
+      "def": 8.281190580010632e+29,
+      "maxHp": 8.302039980017011e+30
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 812000,
+      "atk": 3.3297208244170586e+29,
+      "def": 2.728199058001063e+30,
+      "maxHp": 1.041323998001701e+31
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 812000,
+      "atk": 3.3297208244170586e+29,
+      "def": 1.0392390580010631e+30,
+      "maxHp": 2.730283998001701e+31
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 812000,
+      "atk": 1.3723320824417055e+30,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 1293938,
+      "atk": 9.012520824417058e+29,
+      "def": 2.213300258001063e+30,
+      "maxHp": 2.215390398001701e+31
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 1293938,
+      "atk": 1.5223416824417056e+30,
+      "def": 1.2040270580010631e+30,
+      "maxHp": 1.206122398001701e+31
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 1293938,
+      "atk": 4.871912824417059e+29,
+      "def": 4.231841458001063e+30,
+      "maxHp": 1.542546798001701e+31
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 1293938,
+      "atk": 4.871912824417059e+29,
+      "def": 1.540451458001063e+30,
+      "maxHp": 4.233936798001701e+31
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 1293938,
+      "atk": 2.1434328824417054e+30,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 2326560,
+      "atk": 1.5621304824417055e+30,
+      "def": 3.8241926580010634e+30,
+      "maxHp": 3.826277598001701e+31
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 2326560,
+      "atk": 2.6788792824417056e+30,
+      "def": 2.009475858001063e+30,
+      "maxHp": 2.011560798001701e+31
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 2326560,
+      "atk": 8.176312824417058e+29,
+      "def": 7.453626258001063e+30,
+      "maxHp": 2.616466398001701e+31
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 2326560,
+      "atk": 8.176312824417058e+29,
+      "def": 2.614381458001063e+30,
+      "maxHp": 7.455711198001701e+31
+    },
+    {
+      "day": 90,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 2326560,
+      "atk": 3.7956280824417053e+30,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 1676000,
+      "atk": 1.1457720824417058e+30,
+      "def": 2.8093190580010635e+30,
+      "maxHp": 2.811403998001701e+31
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 1676000,
+      "atk": 1.9502520824417057e+30,
+      "def": 1.502039058001063e+30,
+      "maxHp": 1.5041239980017009e+31
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 1676000,
+      "atk": 6.0945208244170586e+29,
+      "def": 5.423879058001063e+30,
+      "maxHp": 1.939883998001701e+31
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 1676000,
+      "atk": 6.0945208244170586e+29,
+      "def": 1.937799058001063e+30,
+      "maxHp": 5.425963998001701e+31
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 1676000,
+      "atk": 2.7547320824417054e+30,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 2722648,
+      "atk": 1.8156264824417056e+30,
+      "def": 4.442087858001063e+30,
+      "maxHp": 4.444177998001701e+31
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 2722648,
+      "atk": 3.122496882441705e+30,
+      "def": 2.318423458001063e+30,
+      "maxHp": 2.320513598001701e+31
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 2722648,
+      "atk": 9.443784824417058e+29,
+      "def": 8.689416658001062e+30,
+      "maxHp": 3.028405198001701e+31
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 2722648,
+      "atk": 9.443784824417058e+29,
+      "def": 3.026309858001063e+30,
+      "maxHp": 8.6915119980017e+31
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 2722648,
+      "atk": 4.429368882441705e+30,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 4953119,
+      "atk": 3.2431272824417053e+30,
+      "def": 7.921621058001063e+30,
+      "maxHp": 7.923716398001701e+31
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 4953119,
+      "atk": 5.620624882441705e+30,
+      "def": 4.058187458001063e+30,
+      "maxHp": 4.060282798001701e+31
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 4953119,
+      "atk": 1.6581288824417055e+30,
+      "def": 1.5648488258001063e+31,
+      "maxHp": 5.348093998001701e+31
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 4953119,
+      "atk": 1.6581288824417055e+30,
+      "def": 5.345998658001063e+30,
+      "maxHp": 1.56505835980017e+32
+    },
+    {
+      "day": 180,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 4953119,
+      "atk": 7.998122482441706e+30,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 3452000,
+      "atk": 2.2824120824417056e+30,
+      "def": 5.579879058001062e+30,
+      "maxHp": 5.581963998001701e+31
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 3452000,
+      "atk": 3.9393720824417056e+30,
+      "def": 2.887319058001063e+30,
+      "maxHp": 2.8894039980017012e+31
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 3452000,
+      "atk": 1.1777720824417058e+30,
+      "def": 1.0964999058001063e+31,
+      "maxHp": 3.7869239980017012e+31
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 3452000,
+      "atk": 1.1777720824417058e+30,
+      "def": 3.784839058001063e+30,
+      "maxHp": 1.09670839980017e+32
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "pure_idle",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 3452000,
+      "atk": 5.596332082441706e+30,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 5659442,
+      "atk": 3.6951736824417056e+30,
+      "def": 9.023485458001062e+30,
+      "maxHp": 9.0255807980017e+31
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 5659442,
+      "atk": 6.411706482441706e+30,
+      "def": 4.609122258001063e+30,
+      "maxHp": 4.611212398001701e+31
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 5659442,
+      "atk": 1.8841528824417057e+30,
+      "def": 1.7852217058001062e+31,
+      "maxHp": 6.0826667980017005e+31
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 5659442,
+      "atk": 1.8841528824417057e+30,
+      "def": 6.080576658001063e+30,
+      "maxHp": 1.78543071980017e+32
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "mixed_activity",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 5659442,
+      "atk": 9.128239282441705e+30,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "balanced_40_30_30",
+      "totalC06EarnedPts": 10352160,
+      "atk": 6.698514482441705e+30,
+      "def": 1.6344128658001062e+31,
+      "maxHp": 1.63462135980017e+32
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "atk_70_15_15",
+      "totalC06EarnedPts": 10352160,
+      "atk": 1.1667551282441706e+31,
+      "def": 8.269443858001062e+30,
+      "maxHp": 8.271528798001701e+31
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "def_20_60_20",
+      "totalC06EarnedPts": 10352160,
+      "atk": 3.385823282441705e+30,
+      "def": 3.249349825800106e+31,
+      "maxHp": 1.09630903980017e+32
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "hp_20_20_60",
+      "totalC06EarnedPts": 10352160,
+      "atk": 3.385823282441705e+30,
+      "def": 1.0961005458001064e+31,
+      "maxHp": 3.24955831980017e+32
+    },
+    {
+      "day": 365,
+      "dailyHours": 8,
+      "activityStrategy": "pure_battle",
+      "allocationStrategy": "all_atk_100_0_0",
+      "totalC06EarnedPts": 10352160,
+      "atk": 1.6636588082441705e+31,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30
+    }
+  ]
+}

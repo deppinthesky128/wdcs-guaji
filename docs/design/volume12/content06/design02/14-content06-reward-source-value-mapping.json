@@ -1,0 +1,1517 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-02",
+  "wp": "WP-D02-11",
+  "generatedAt": "2026-12-19T12:15:00.000Z",
+  "design01RegistryUntouched": true,
+  "c05LedgerUntouched": true,
+  "totalMappedRows": 160,
+  "oneTimeMappedTotalPoints": 100000,
+  "oneTimeMappedTotalUnits": 1000000,
+  "exactBudgetConserved": true,
+  "rows": [
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_m01",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex01_m01",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_m02",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex01_m02",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_m03",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex01_m03",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_m04",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex01_m04",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_s01",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex01_s01",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_s02",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex01_s02",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_s03",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex01_s03",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_s04",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex01_s04",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_h01",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex01_h01",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_h02",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex01_h02",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_r01",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex01_r01",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex01_r01_first",
+      "repeatUnitsPerCompletion": 99,
+      "repeatPointsPerCompletion": 9.9,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_r02",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex01_r02",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex01_r02_first",
+      "repeatUnitsPerCompletion": 99,
+      "repeatPointsPerCompletion": 9.9,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_m01",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex02_m01",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_m02",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex02_m02",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_m03",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex02_m03",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_m04",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex02_m04",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_s01",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex02_s01",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_s02",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex02_s02",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_s03",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex02_s03",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_s04",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex02_s04",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_h01",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex02_h01",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_h02",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex02_h02",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_r01",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex02_r01",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex02_r01_first",
+      "repeatUnitsPerCompletion": 150,
+      "repeatPointsPerCompletion": 15,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_r02",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex02_r02",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex02_r02_first",
+      "repeatUnitsPerCompletion": 150,
+      "repeatPointsPerCompletion": 15,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_m01",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex03_m01",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_m02",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex03_m02",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_m03",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex03_m03",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_m04",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex03_m04",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_s01",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex03_s01",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_s02",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex03_s02",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_s03",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex03_s03",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_s04",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex03_s04",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_h01",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex03_h01",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_h02",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex03_h02",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_r01",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex03_r01",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex03_r01_first",
+      "repeatUnitsPerCompletion": 217,
+      "repeatPointsPerCompletion": 21.7,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_r02",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex03_r02",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex03_r02_first",
+      "repeatUnitsPerCompletion": 217,
+      "repeatPointsPerCompletion": 21.7,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_m01",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex04_m01",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_m02",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex04_m02",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_m03",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex04_m03",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_m04",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex04_m04",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_s01",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex04_s01",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_s02",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex04_s02",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_s03",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex04_s03",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_s04",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex04_s04",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_h01",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex04_h01",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_h02",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex04_h02",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_r01",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex04_r01",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex04_r01_first",
+      "repeatUnitsPerCompletion": 343,
+      "repeatPointsPerCompletion": 34.3,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_r02",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex04_r02",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex04_r02_first",
+      "repeatUnitsPerCompletion": 343,
+      "repeatPointsPerCompletion": 34.3,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_m01",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex05_m01",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_m02",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex05_m02",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_m03",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex05_m03",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_m04",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex05_m04",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_s01",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex05_s01",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_s02",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex05_s02",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_h01",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex05_h01",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_h02",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex05_h02",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_r01",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex05_r01",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex05_r01_first",
+      "repeatUnitsPerCompletion": 99,
+      "repeatPointsPerCompletion": 9.9,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_r02",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex05_r02",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex05_r02_first",
+      "repeatUnitsPerCompletion": 99,
+      "repeatPointsPerCompletion": 9.9,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_m01",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex06_m01",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_m02",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex06_m02",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_m03",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex06_m03",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_m04",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex06_m04",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_s01",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex06_s01",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_s02",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex06_s02",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_h01",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex06_h01",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_h02",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex06_h02",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_r01",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex06_r01",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex06_r01_first",
+      "repeatUnitsPerCompletion": 150,
+      "repeatPointsPerCompletion": 15,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_r02",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex06_r02",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex06_r02_first",
+      "repeatUnitsPerCompletion": 150,
+      "repeatPointsPerCompletion": 15,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_m01",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex07_m01",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_m02",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex07_m02",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_m03",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex07_m03",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_m04",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex07_m04",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_s01",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex07_s01",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_s02",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex07_s02",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_h01",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex07_h01",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_h02",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex07_h02",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_r01",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex07_r01",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex07_r01_first",
+      "repeatUnitsPerCompletion": 217,
+      "repeatPointsPerCompletion": 21.7,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_r02",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex07_r02",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex07_r02_first",
+      "repeatUnitsPerCompletion": 217,
+      "repeatPointsPerCompletion": 21.7,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_m01",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex08_m01",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_m02",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex08_m02",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_m03",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex08_m03",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_m04",
+      "category": "c06_explore_main",
+      "refId": "node_v12_c06_ex08_m04",
+      "repeatable": false,
+      "oneTimePoints": 300,
+      "oneTimeUnits": 3000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_s01",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex08_s01",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_s02",
+      "category": "c06_explore_side",
+      "refId": "node_v12_c06_ex08_s02",
+      "repeatable": false,
+      "oneTimePoints": 200,
+      "oneTimeUnits": 2000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_h01",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex08_h01",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_h02",
+      "category": "c06_explore_hidden",
+      "refId": "node_v12_c06_ex08_h02",
+      "repeatable": false,
+      "oneTimePoints": 400,
+      "oneTimeUnits": 4000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_r01",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex08_r01",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex08_r01_first",
+      "repeatUnitsPerCompletion": 343,
+      "repeatPointsPerCompletion": 34.3,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_r02",
+      "category": "c06_explore_repeat",
+      "refId": "node_v12_c06_ex08_r02",
+      "design01RepeatableFlag": true,
+      "dualTrackMapping": true,
+      "oneTimeFirstClearPoints": 200,
+      "oneTimeFirstClearUnits": 2000,
+      "recommendedImplFirstClearKey": "c06_rew_node_v12_c06_ex08_r02_first",
+      "repeatUnitsPerCompletion": 343,
+      "repeatPointsPerCompletion": 34.3,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q01",
+      "category": "c06_main_quest",
+      "refId": "EX-Q01",
+      "repeatable": false,
+      "oneTimePoints": 1000,
+      "oneTimeUnits": 10000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q02",
+      "category": "c06_main_quest",
+      "refId": "EX-Q02",
+      "repeatable": false,
+      "oneTimePoints": 1200,
+      "oneTimeUnits": 12000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q03",
+      "category": "c06_main_quest",
+      "refId": "EX-Q03",
+      "repeatable": false,
+      "oneTimePoints": 1400,
+      "oneTimeUnits": 14000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q04",
+      "category": "c06_main_quest",
+      "refId": "EX-Q04",
+      "repeatable": false,
+      "oneTimePoints": 1500,
+      "oneTimeUnits": 15000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q05",
+      "category": "c06_main_quest",
+      "refId": "EX-Q05",
+      "repeatable": false,
+      "oneTimePoints": 1500,
+      "oneTimeUnits": 15000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q06",
+      "category": "c06_main_quest",
+      "refId": "EX-Q06",
+      "repeatable": false,
+      "oneTimePoints": 1500,
+      "oneTimeUnits": 15000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q07",
+      "category": "c06_main_quest",
+      "refId": "EX-Q07",
+      "repeatable": false,
+      "oneTimePoints": 1900,
+      "oneTimeUnits": 19000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q08",
+      "category": "c06_main_quest",
+      "refId": "EX-Q08",
+      "repeatable": false,
+      "oneTimePoints": 2000,
+      "oneTimeUnits": 20000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ01",
+      "category": "c06_side_quest",
+      "refId": "EX-SQ01",
+      "repeatable": false,
+      "oneTimePoints": 500,
+      "oneTimeUnits": 5000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ02",
+      "category": "c06_side_quest",
+      "refId": "EX-SQ02",
+      "repeatable": false,
+      "oneTimePoints": 500,
+      "oneTimeUnits": 5000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ03",
+      "category": "c06_side_quest",
+      "refId": "EX-SQ03",
+      "repeatable": false,
+      "oneTimePoints": 500,
+      "oneTimeUnits": 5000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ04",
+      "category": "c06_side_quest",
+      "refId": "EX-SQ04",
+      "repeatable": false,
+      "oneTimePoints": 500,
+      "oneTimeUnits": 5000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ05",
+      "category": "c06_side_quest",
+      "refId": "EX-SQ05",
+      "repeatable": false,
+      "oneTimePoints": 500,
+      "oneTimeUnits": 5000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ06",
+      "category": "c06_side_quest",
+      "refId": "EX-SQ06",
+      "repeatable": false,
+      "oneTimePoints": 500,
+      "oneTimeUnits": 5000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ07",
+      "category": "c06_side_quest",
+      "refId": "EX-SQ07",
+      "repeatable": false,
+      "oneTimePoints": 500,
+      "oneTimeUnits": 5000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ08",
+      "category": "c06_side_quest",
+      "refId": "EX-SQ08",
+      "repeatable": false,
+      "oneTimePoints": 500,
+      "oneTimeUnits": 5000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ09",
+      "category": "c06_side_quest",
+      "refId": "EX-SQ09",
+      "repeatable": false,
+      "oneTimePoints": 500,
+      "oneTimeUnits": 5000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ10",
+      "category": "c06_side_quest",
+      "refId": "EX-SQ10",
+      "repeatable": false,
+      "oneTimePoints": 500,
+      "oneTimeUnits": 5000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ11",
+      "category": "c06_side_quest",
+      "refId": "EX-SQ11",
+      "repeatable": false,
+      "oneTimePoints": 500,
+      "oneTimeUnits": 5000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ12",
+      "category": "c06_side_quest",
+      "refId": "EX-SQ12",
+      "repeatable": false,
+      "oneTimePoints": 500,
+      "oneTimeUnits": 5000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_01",
+      "category": "c06_puzzle",
+      "refId": "puzzle_v12_c06_01",
+      "repeatable": false,
+      "oneTimePoints": 1000,
+      "oneTimeUnits": 10000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_02",
+      "category": "c06_puzzle",
+      "refId": "puzzle_v12_c06_02",
+      "repeatable": false,
+      "oneTimePoints": 1000,
+      "oneTimeUnits": 10000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_03",
+      "category": "c06_puzzle",
+      "refId": "puzzle_v12_c06_03",
+      "repeatable": false,
+      "oneTimePoints": 1000,
+      "oneTimeUnits": 10000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_04",
+      "category": "c06_puzzle",
+      "refId": "puzzle_v12_c06_04",
+      "repeatable": false,
+      "oneTimePoints": 1000,
+      "oneTimeUnits": 10000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_05",
+      "category": "c06_puzzle",
+      "refId": "puzzle_v12_c06_05",
+      "repeatable": false,
+      "oneTimePoints": 1000,
+      "oneTimeUnits": 10000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_06",
+      "category": "c06_puzzle",
+      "refId": "puzzle_v12_c06_06",
+      "repeatable": false,
+      "oneTimePoints": 1000,
+      "oneTimeUnits": 10000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_07",
+      "category": "c06_puzzle",
+      "refId": "puzzle_v12_c06_07",
+      "repeatable": false,
+      "oneTimePoints": 1000,
+      "oneTimeUnits": 10000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_08",
+      "category": "c06_puzzle",
+      "refId": "puzzle_v12_c06_08",
+      "repeatable": false,
+      "oneTimePoints": 1000,
+      "oneTimeUnits": 10000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_ember_wisp",
+      "category": "c06_battle_kill",
+      "refId": "c06_mob_ember_wisp",
+      "repeatable": true,
+      "repeatUnitsPerKill": 18,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_dark_remnant_spirit",
+      "category": "c06_battle_kill",
+      "refId": "c06_mob_dark_remnant_spirit",
+      "repeatable": true,
+      "repeatUnitsPerKill": 28,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_shattered_acolyte",
+      "category": "c06_battle_kill",
+      "refId": "c06_mob_shattered_acolyte",
+      "repeatable": true,
+      "repeatUnitsPerKill": 54,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_elite_origin_devourer_shade",
+      "category": "c06_battle_kill",
+      "refId": "c06_elite_origin_devourer_shade",
+      "repeatable": true,
+      "repeatUnitsPerKill": 75,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_era_wreckage",
+      "category": "c06_battle_kill",
+      "refId": "c06_mob_era_wreckage",
+      "repeatable": true,
+      "repeatUnitsPerKill": 25,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_myriad_corroder",
+      "category": "c06_battle_kill",
+      "refId": "c06_mob_myriad_corroder",
+      "repeatable": true,
+      "repeatUnitsPerKill": 36,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_severed_realm_general",
+      "category": "c06_battle_kill",
+      "refId": "c06_mob_severed_realm_general",
+      "repeatable": true,
+      "repeatUnitsPerKill": 73,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_elite_sunken_dao_shadow",
+      "category": "c06_battle_kill",
+      "refId": "c06_elite_sunken_dao_shadow",
+      "repeatable": true,
+      "repeatUnitsPerKill": 101,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_primordial_remnant_mass",
+      "category": "c06_battle_kill",
+      "refId": "c06_mob_primordial_remnant_mass",
+      "repeatable": true,
+      "repeatUnitsPerKill": 34,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_guixu_devourer",
+      "category": "c06_battle_kill",
+      "refId": "c06_mob_guixu_devourer",
+      "repeatable": true,
+      "repeatUnitsPerKill": 53,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_ownerless_law",
+      "category": "c06_battle_kill",
+      "refId": "c06_mob_ownerless_law",
+      "repeatable": true,
+      "repeatUnitsPerKill": 106,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_elite_chaos_dao_husk",
+      "category": "c06_battle_kill",
+      "refId": "c06_elite_chaos_dao_husk",
+      "repeatable": true,
+      "repeatUnitsPerKill": 148,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_myriad_dao_echo",
+      "category": "c06_battle_kill",
+      "refId": "c06_mob_myriad_dao_echo",
+      "repeatable": true,
+      "repeatUnitsPerKill": 50,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_annihilation_law_spirit",
+      "category": "c06_battle_kill",
+      "refId": "c06_mob_annihilation_law_spirit",
+      "repeatable": true,
+      "repeatUnitsPerKill": 77,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_disordered_origin",
+      "category": "c06_battle_kill",
+      "refId": "c06_mob_disordered_origin",
+      "repeatable": true,
+      "repeatUnitsPerKill": 154,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_elite_terminus_dao_shadow",
+      "category": "c06_battle_kill",
+      "refId": "c06_elite_terminus_dao_shadow",
+      "repeatable": true,
+      "repeatUnitsPerKill": 215,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_boss_c06_boss_ember_aggregate",
+      "category": "c06_purification_boss",
+      "refId": "c06_boss_ember_aggregate",
+      "repeatable": false,
+      "oneTimePoints": 1000,
+      "oneTimeUnits": 10000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_boss_c06_boss_myriad_burial_spirit",
+      "category": "c06_purification_boss",
+      "refId": "c06_boss_myriad_burial_spirit",
+      "repeatable": false,
+      "oneTimePoints": 2500,
+      "oneTimeUnits": 25000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_boss_c06_boss_primordial_guixu_beast",
+      "category": "c06_purification_boss",
+      "refId": "c06_boss_primordial_guixu_beast",
+      "repeatable": false,
+      "oneTimePoints": 4500,
+      "oneTimeUnits": 45000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_boss_c06_boss_myriad_annihilation_avatar",
+      "category": "c06_purification_boss",
+      "refId": "c06_boss_myriad_annihilation_avatar",
+      "repeatable": false,
+      "oneTimePoints": 8000,
+      "oneTimeUnits": 80000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_purification_idle_t1",
+      "category": "c06_purification_idle",
+      "refId": "map_v12_c06_ex01_ember_plains",
+      "repeatable": true,
+      "targetUnitsPer60Cycles": 3250,
+      "status": "TARGET_FROZEN"
+    },
+    {
+      "sourceId": "c06_rew_purification_idle_t2",
+      "category": "c06_purification_idle",
+      "refId": "map_v12_c06_ex02_ruined_realms_sea",
+      "repeatable": true,
+      "targetUnitsPer60Cycles": 5000,
+      "status": "TARGET_FROZEN"
+    },
+    {
+      "sourceId": "c06_rew_purification_idle_t3",
+      "category": "c06_purification_idle",
+      "refId": "map_v12_c06_ex03_primordial_abyss",
+      "repeatable": true,
+      "targetUnitsPer60Cycles": 8000,
+      "status": "TARGET_FROZEN"
+    },
+    {
+      "sourceId": "c06_rew_purification_idle_t4",
+      "category": "c06_purification_idle",
+      "refId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "repeatable": true,
+      "targetUnitsPer60Cycles": 12000,
+      "status": "TARGET_FROZEN"
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_1_first",
+      "category": "c06_copper_coffin_first",
+      "refId": "special_boss_copper_coffin_lord:tier_1",
+      "repeatable": false,
+      "oneTimePoints": 2000,
+      "oneTimeUnits": 20000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_1_repeat",
+      "category": "c06_copper_coffin_mark",
+      "refId": "special_boss_copper_coffin_lord:tier_1",
+      "repeatable": true,
+      "currency": "copper_coffin_mark",
+      "markCandidateNotFrozen": {
+        "value": 1,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03",
+        "note": "铜棺印记初始候选"
+      },
+      "status": "CANDIDATE_NOT_FROZEN"
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_2_first",
+      "category": "c06_copper_coffin_first",
+      "refId": "special_boss_copper_coffin_lord:tier_2",
+      "repeatable": false,
+      "oneTimePoints": 4000,
+      "oneTimeUnits": 40000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_2_repeat",
+      "category": "c06_copper_coffin_mark",
+      "refId": "special_boss_copper_coffin_lord:tier_2",
+      "repeatable": true,
+      "currency": "copper_coffin_mark",
+      "markCandidateNotFrozen": {
+        "value": 3,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03",
+        "note": "铜棺印记初始候选"
+      },
+      "status": "CANDIDATE_NOT_FROZEN"
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_3_first",
+      "category": "c06_copper_coffin_first",
+      "refId": "special_boss_copper_coffin_lord:tier_3",
+      "repeatable": false,
+      "oneTimePoints": 7000,
+      "oneTimeUnits": 70000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_3_repeat",
+      "category": "c06_copper_coffin_mark",
+      "refId": "special_boss_copper_coffin_lord:tier_3",
+      "repeatable": true,
+      "currency": "copper_coffin_mark",
+      "markCandidateNotFrozen": {
+        "value": 8,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03",
+        "note": "铜棺印记初始候选"
+      },
+      "status": "CANDIDATE_NOT_FROZEN"
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_4_first",
+      "category": "c06_copper_coffin_first",
+      "refId": "special_boss_copper_coffin_lord:tier_4",
+      "repeatable": false,
+      "oneTimePoints": 11000,
+      "oneTimeUnits": 110000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_4_repeat",
+      "category": "c06_copper_coffin_mark",
+      "refId": "special_boss_copper_coffin_lord:tier_4",
+      "repeatable": true,
+      "currency": "copper_coffin_mark",
+      "markCandidateNotFrozen": {
+        "value": 20,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03",
+        "note": "铜棺印记初始候选"
+      },
+      "status": "CANDIDATE_NOT_FROZEN"
+    },
+    {
+      "sourceId": "c06_rew_ach_01",
+      "category": "c06_achievement",
+      "refId": "ach_v12_c06_01_ember_cleared",
+      "repeatable": false,
+      "oneTimePoints": 500,
+      "oneTimeUnits": 5000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_ach_02",
+      "category": "c06_achievement",
+      "refId": "ach_v12_c06_02_ruins_calmed",
+      "repeatable": false,
+      "oneTimePoints": 600,
+      "oneTimeUnits": 6000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_ach_03",
+      "category": "c06_achievement",
+      "refId": "ach_v12_c06_03_abyss_sealed",
+      "repeatable": false,
+      "oneTimePoints": 800,
+      "oneTimeUnits": 8000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_ach_04",
+      "category": "c06_achievement",
+      "refId": "ach_v12_c06_04_purification_apex",
+      "repeatable": false,
+      "oneTimePoints": 1200,
+      "oneTimeUnits": 12000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_ach_05",
+      "category": "c06_achievement",
+      "refId": "ach_v12_c06_05_origin_hall_lit",
+      "repeatable": false,
+      "oneTimePoints": 600,
+      "oneTimeUnits": 6000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_ach_06",
+      "category": "c06_achievement",
+      "refId": "ach_v12_c06_06_three_eras_united",
+      "repeatable": false,
+      "oneTimePoints": 800,
+      "oneTimeUnits": 8000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_ach_07",
+      "category": "c06_achievement",
+      "refId": "ach_v12_c06_07_puzzle_scholar",
+      "repeatable": false,
+      "oneTimePoints": 700,
+      "oneTimeUnits": 7000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_ach_08",
+      "category": "c06_achievement",
+      "refId": "ach_v12_c06_08_coffin_tier1",
+      "repeatable": false,
+      "oneTimePoints": 600,
+      "oneTimeUnits": 6000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_ach_09",
+      "category": "c06_achievement",
+      "refId": "ach_v12_c06_09_coffin_tier2",
+      "repeatable": false,
+      "oneTimePoints": 800,
+      "oneTimeUnits": 8000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_ach_10",
+      "category": "c06_achievement",
+      "refId": "ach_v12_c06_10_coffin_tier3",
+      "repeatable": false,
+      "oneTimePoints": 1000,
+      "oneTimeUnits": 10000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_ach_11",
+      "category": "c06_achievement",
+      "refId": "ach_v12_c06_11_coffin_tier4",
+      "repeatable": false,
+      "oneTimePoints": 1400,
+      "oneTimeUnits": 14000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    },
+    {
+      "sourceId": "c06_rew_ach_12",
+      "category": "c06_achievement",
+      "refId": "ach_v12_c06_12_six_piece_set",
+      "repeatable": false,
+      "oneTimePoints": 1000,
+      "oneTimeUnits": 10000,
+      "status": "DESIGN_CALIBRATED_CANDIDATE"
+    }
+  ]
+}
