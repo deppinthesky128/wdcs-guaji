@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "xii-content05-impl-e-alloc-tx-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:19:06.574Z",
+  "records": {
+    "preview100AtkDelta": 1.6000000000000383e+26,
+    "presetsVerified": {
+      "p1": true,
+      "p1IdempotentReplay": true,
+      "p10": true,
+      "p100": true,
+      "p1000": true,
+      "allWithRemainder": true
+    },
+    "invalidRejections": {
+      "zero": "INVALID_POINTS",
+      "negative": "INVALID_POINTS",
+      "float": "INVALID_POINTS",
+      "unknownDirection": "UNKNOWN_DIRECTION"
+    },
+    "finalGrowth": {
+      "totalEarnedUnits": 70006,
+      "unallocatedUnits": 6,
+      "allocated": {
+        "attack": 1001,
+        "defense": 10,
+        "health": 5989
+      },
+      "claimedEntitlementIds": [
+        "ent_c05_ledger_v12_boss_ancestor_01_gaoyang_first",
+        "ent_c05_ledger_v12_boss_ancestor_02_cangyuan_first",
+        "ent_c05_ledger_v12_boss_ancestor_03_moshu_first",
+        "ent_c05_ledger_v12_boss_ancestor_04_qijin_first",
+        "ent_c05_ledger_v12_boss_ancestor_05_huanyou_first",
+        "ent_c05_ledger_v12_boss_ancestor_06_loushang_first",
+        "ent_c05_ledger_v12_boss_ancestor_07_mingyan_first",
+        "ent_c05_ledger_v12_boss_ancestor_08_xue_first",
+        "ent_c05_ledger_v12_boss_ancestor_09_chaoji_first",
+        "ent_c05_ledger_v12_boss_ancestor_10_kuihuang_first",
+        "ent_c05_ledger_zealot_emperor_repeat_kill:e04_z1"
+      ],
+      "processedAllocationOpIds": [
+        "e04_op1"
+      ],
+      "allocations": [
+        {
+          "operationId": "e04_op1",
+          "direction": "attack",
+          "points": 1,
+          "unitsSpent": 10,
+          "allocatedAt": 1797660003100
+        },
+        {
+          "operationId": "alloc_1797660003200_defense_10_2",
+          "direction": "defense",
+          "points": 10,
+          "unitsSpent": 100,
+          "allocatedAt": 1797660003200
+        },
+        {
+          "operationId": "alloc_1797660003300_health_100_3",
+          "direction": "health",
+          "points": 100,
+          "unitsSpent": 1000,
+          "allocatedAt": 1797660003300
+        },
+        {
+          "operationId": "alloc_1797660003400_attack_1000_4",
+          "direction": "attack",
+          "points": 1000,
+          "unitsSpent": 10000,
+          "allocatedAt": 1797660003400
+        },
+        {
+          "operationId": "alloc_1797660003600_health_5889_5",
+          "direction": "health",
+          "points": 5889,
+          "unitsSpent": 58890,
+          "allocatedAt": 1797660003600
+        }
+      ]
+    },
+    "conserved": true
+  }
+}

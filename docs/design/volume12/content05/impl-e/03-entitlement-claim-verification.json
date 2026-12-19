@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "xii-content05-impl-e-claim-verification-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:19:06.574Z",
+  "records": {
+    "pendingBeforeClaim": {
+      "count": 4,
+      "units": 1692
+    },
+    "singleClaim": {
+      "ok": true,
+      "claimedUnits": 1500,
+      "claimedCount": 1
+    },
+    "duplicateSingleClaimRejected": {
+      "ok": false,
+      "reasonCode": "ALREADY_CLAIMED"
+    },
+    "claimAllRemaining": {
+      "ok": true,
+      "claimedUnits": 192,
+      "claimedCount": 3
+    },
+    "zealotRemainderPreserved": {
+      "totalEarnedUnits": 1692,
+      "afterAlloc1RemainingUnits": 1682,
+      "remainderUnits": 2,
+      "conserved": true
+    }
+  }
+}

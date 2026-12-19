@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "xii-content05-impl-e-long-term-projection-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:19:06.574Z",
+  "records": {
+    "noHardCapAt34730": true,
+    "safeIntegerMaxUnits": 9007199254740991,
+    "projections": [
+      {
+        "profile": "casual",
+        "description": "每日约 120 点（少量重复节点+狂信诡帝+护法再战）",
+        "dailyPoints": 120,
+        "dailyUnits": 1200,
+        "horizons": [
+          {
+            "days": 7,
+            "repeatPoints": 840,
+            "totalPointsWithOnce": 35570,
+            "totalUnitsWithOnce": 355700,
+            "withinSafeInteger": true,
+            "exceeds34730WithoutCap": true
+          },
+          {
+            "days": 30,
+            "repeatPoints": 3600,
+            "totalPointsWithOnce": 38330,
+            "totalUnitsWithOnce": 383300,
+            "withinSafeInteger": true,
+            "exceeds34730WithoutCap": true
+          },
+          {
+            "days": 90,
+            "repeatPoints": 10800,
+            "totalPointsWithOnce": 45530,
+            "totalUnitsWithOnce": 455300,
+            "withinSafeInteger": true,
+            "exceeds34730WithoutCap": true
+          },
+          {
+            "days": 365,
+            "repeatPoints": 43800,
+            "totalPointsWithOnce": 78530,
+            "totalUnitsWithOnce": 785300,
+            "withinSafeInteger": true,
+            "exceeds34730WithoutCap": true
+          }
+        ]
+      },
+      {
+        "profile": "regular",
+        "description": "每日约 450 点（1轮十祖再战+护法+重复节点+诡帝）",
+        "dailyPoints": 450,
+        "dailyUnits": 4500,
+        "horizons": [
+          {
+            "days": 7,
+            "repeatPoints": 3150,
+            "totalPointsWithOnce": 37880,
+            "totalUnitsWithOnce": 378800,
+            "withinSafeInteger": true,
+            "exceeds34730WithoutCap": true
+          },
+          {
+            "days": 30,
+            "repeatPoints": 13500,
+            "totalPointsWithOnce": 48230,
+            "totalUnitsWithOnce": 482300,
+            "withinSafeInteger": true,
+            "exceeds34730WithoutCap": true
+          },
+          {
+            "days": 90,
+            "repeatPoints": 40500,
+            "totalPointsWithOnce": 75230,
+            "totalUnitsWithOnce": 752300,
+            "withinSafeInteger": true,
+            "exceeds34730WithoutCap": true
+          },
+          {
+            "days": 365,
+            "repeatPoints": 164250,
+            "totalPointsWithOnce": 198980,
+            "totalUnitsWithOnce": 1989800,
+            "withinSafeInteger": true,
+            "exceeds34730WithoutCap": true
+          }
+        ]
+      },
+      {
+        "profile": "hardcore",
+        "description": "每日约 1,200 点（多轮十祖再战+护法+高强度循环）",
+        "dailyPoints": 1200,
+        "dailyUnits": 12000,
+        "horizons": [
+          {
+            "days": 7,
+            "repeatPoints": 8400,
+            "totalPointsWithOnce": 43130,
+            "totalUnitsWithOnce": 431300,
+            "withinSafeInteger": true,
+            "exceeds34730WithoutCap": true
+          },
+          {
+            "days": 30,
+            "repeatPoints": 36000,
+            "totalPointsWithOnce": 70730,
+            "totalUnitsWithOnce": 707300,
+            "withinSafeInteger": true,
+            "exceeds34730WithoutCap": true
+          },
+          {
+            "days": 90,
+            "repeatPoints": 108000,
+            "totalPointsWithOnce": 142730,
+            "totalUnitsWithOnce": 1427300,
+            "withinSafeInteger": true,
+            "exceeds34730WithoutCap": true
+          },
+          {
+            "days": 365,
+            "repeatPoints": 438000,
+            "totalPointsWithOnce": 472730,
+            "totalUnitsWithOnce": 4727300,
+            "withinSafeInteger": true,
+            "exceeds34730WithoutCap": true
+          }
+        ]
+      }
+    ]
+  }
+}

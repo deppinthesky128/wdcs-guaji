@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "xii-content05-impl-e-budget-reconciliation-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:20:30.138Z",
+  "records": {
+    "frozenRowCount": 157,
+    "productionRowCount": 157,
+    "onceRowCount": 137,
+    "repeatRowCount": 20,
+    "totalOncePoints": 34730,
+    "totalOnceUnits": 347300,
+    "exactMatchWithFrozen": true,
+    "byCategory": {
+      "main_quest": {
+        "rows": 3,
+        "onceRows": 3,
+        "repeatRows": 0,
+        "oncePoints": 200,
+        "onceUnits": 2000
+      },
+      "explore_main": {
+        "rows": 30,
+        "onceRows": 30,
+        "repeatRows": 0,
+        "oncePoints": 376,
+        "onceUnits": 3760
+      },
+      "explore_side": {
+        "rows": 16,
+        "onceRows": 16,
+        "repeatRows": 0,
+        "oncePoints": 118,
+        "onceUnits": 1180
+      },
+      "explore_hidden": {
+        "rows": 12,
+        "onceRows": 12,
+        "repeatRows": 0,
+        "oncePoints": 142,
+        "onceUnits": 1420
+      },
+      "explore_repeat": {
+        "rows": 8,
+        "onceRows": 8,
+        "repeatRows": 0,
+        "oncePoints": 106,
+        "onceUnits": 1060
+      },
+      "explore_repeat_cycle": {
+        "rows": 8,
+        "onceRows": 0,
+        "repeatRows": 8,
+        "oncePoints": 0,
+        "onceUnits": 0
+      },
+      "puzzle_stage": {
+        "rows": 41,
+        "onceRows": 41,
+        "repeatRows": 0,
+        "oncePoints": 486,
+        "onceUnits": 4860
+      },
+      "side_quest": {
+        "rows": 10,
+        "onceRows": 10,
+        "repeatRows": 0,
+        "oncePoints": 252,
+        "onceUnits": 2520
+      },
+      "mob_repeat": {
+        "rows": 1,
+        "onceRows": 0,
+        "repeatRows": 1,
+        "oncePoints": 0,
+        "onceUnits": 0
+      },
+      "boss_first": {
+        "rows": 1,
+        "onceRows": 1,
+        "repeatRows": 0,
+        "oncePoints": 150,
+        "onceUnits": 1500
+      },
+      "boss_repeat": {
+        "rows": 1,
+        "onceRows": 0,
+        "repeatRows": 1,
+        "oncePoints": 0,
+        "onceUnits": 0
+      },
+      "ancestor_first": {
+        "rows": 10,
+        "onceRows": 10,
+        "repeatRows": 0,
+        "oncePoints": 7000,
+        "onceUnits": 70000
+      },
+      "ancestor_repeat": {
+        "rows": 10,
+        "onceRows": 0,
+        "repeatRows": 10,
+        "oncePoints": 0,
+        "onceUnits": 0
+      },
+      "altar_node_first": {
+        "rows": 4,
+        "onceRows": 4,
+        "repeatRows": 0,
+        "oncePoints": 6400,
+        "onceUnits": 64000
+      },
+      "boss_terminal_once": {
+        "rows": 1,
+        "onceRows": 1,
+        "repeatRows": 0,
+        "oncePoints": 6500,
+        "onceUnits": 65000
+      },
+      "terminal_true_ending_tx": {
+        "rows": 1,
+        "onceRows": 1,
+        "repeatRows": 0,
+        "oncePoints": 13000,
+        "onceUnits": 130000
+      }
+    }
+  }
+}

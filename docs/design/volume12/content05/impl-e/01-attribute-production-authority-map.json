@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "xii-content05-impl-e-authority-map-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:19:06.574Z",
+  "records": {
+    "systemName": "本源塑道",
+    "resourceName": "本源属性点",
+    "productionAuthority": {
+      "ledgerSource": "src/game/data/volume12Content05Data.ts (VOLUME12_C05_LEDGER, 157 rows)",
+      "entitlementStore": "state.volume12.c05.entitlements + settledSourceIds",
+      "growthStore": "state.volume12.c05AttributeGrowth",
+      "claimAndAllocEngine": "src/game/systems/volume12PrimordialAttributeSystem.ts",
+      "derivedStatsInjection": "src/game/systems/statsSystem.ts :: computeDerivedStats (strictly post-M_panel additive)",
+      "maxHpRule": "preserve currentHp absolute value; clamp only if currentHp > maxHp; never heal or revive from <= 0",
+      "respecAuthority": {
+        "enabled": false,
+        "isolatedFromOrdinaryAttr": true
+      },
+      "uiAuthority": "src/components/Volume12View.tsx (v12-c05-primordial-attribute-panel) + src/App.tsx callbacks"
+    },
+    "ledgerTotals": {
+      "totalRows": 157,
+      "onceRows": 137,
+      "repeatRows": 20,
+      "onceUnits": 347300,
+      "oncePoints": 34730
+    },
+    "activeLedgerCategories": [
+      "main_quest",
+      "explore_main",
+      "explore_side",
+      "explore_hidden",
+      "explore_repeat",
+      "explore_repeat_cycle",
+      "puzzle_stage",
+      "side_quest",
+      "mob_repeat",
+      "boss_first",
+      "boss_repeat",
+      "ancestor_first",
+      "ancestor_repeat",
+      "altar_node_first",
+      "boss_terminal_once",
+      "terminal_true_ending_tx"
+    ],
+    "implEActivatedInBuild": true
+  }
+}

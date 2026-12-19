@@ -495,7 +495,7 @@ describe('Stage XII-CONTENT-05-IMPL-E 【本源塑道·永久成长】专项验�
       assert.ok(relErr(withGrowth.maxHp - withoutGrowth.maxHp, savedGrowth!.allocated.health * 5.2e25) < 1e-11, `${label} hp`);
     };
     const savedWeapon = state.equipment.weapon;
-    state.equipment.weapon = null;
+    state.equipment.weapon = undefined;
     checkDeltaPreserved('卸下武器');
     state.equipment.weapon = savedWeapon;
 
@@ -704,7 +704,7 @@ describe('Stage XII-CONTENT-05-IMPL-E 【本源塑道·永久成长】专项验�
     // 74 在线离线属性一致性（离线结算读取同一 computeDerivedStats，且绝不自动分配）
     const offCheck = JSON.parse(JSON.stringify(prePlateau));
     const beforeOffAlloc = JSON.stringify(offCheck.volume12.c05AttributeGrowth);
-    calculateAndApplyOfflineProgress(offCheck, 600, PANEL_NOW + 40000);
+    calculateAndApplyOfflineProgress(offCheck, 600, { now: PANEL_NOW + 40000 });
     assert.equal(JSON.stringify(offCheck.volume12.c05AttributeGrowth), beforeOffAlloc);
 
     // 75 本源塑道 UI 权威接线与 SSR 渲染验证

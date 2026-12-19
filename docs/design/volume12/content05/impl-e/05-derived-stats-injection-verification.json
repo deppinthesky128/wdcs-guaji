@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "xii-content05-impl-e-stats-injection-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:19:06.574Z",
+  "records": {
+    "allocatedPoints": {
+      "attack": 1000,
+      "defense": 1000,
+      "health": 1000
+    },
+    "expectedAdditiveDelta": {
+      "atk": 1.5999999999999998e+27,
+      "def": 5.2e+27,
+      "maxHp": 5.1999999999999995e+28
+    },
+    "observedDelta": {
+      "atk": 1.600000000000003e+27,
+      "def": 5.200000000000006e+27,
+      "maxHp": 5.199999999999999e+28
+    },
+    "unequippedWeaponDeltaPreserved": {
+      "atk": 1.5999999999999987e+27,
+      "def": 5.200000000000006e+27,
+      "maxHp": 5.199999999999999e+28
+    },
+    "maxHpRuleVerified": {
+      "curHpBefore": 6.257599920068043e+29,
+      "curHpAfterHealthAlloc": 6.257599920068043e+29,
+      "unchangedAbsoluteValue": true
+    },
+    "breakdownPresent": true
+  }
+}

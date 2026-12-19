@@ -1,0 +1,189 @@
+{
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "title": "本源塑道·永久成长验证与交付总报",
+  "gitBaseline": {
+    "repository": "deppinthesky128/wdcs-guaji",
+    "branch": "test/xii-content-05-impl-e",
+    "parentBranch": "test/xii-content-05-impl-d",
+    "parentCommit": "b64e3e578b1b084230f94bb5367452b319f1a5d3",
+    "parentTree": "ba90bb5e4b992bc260289d7e3d445083c4ba1ffd",
+    "mainProtectedCommit": "c795116671eca35e4986c8c38813f89dac7d8079",
+    "mainUntouched": true,
+    "frozenConfigsUntouched": true
+  },
+  "verdict": {
+    "status": "PASS",
+    "p0Defects": 0,
+    "p1Defects": 0,
+    "p2Defects": 0,
+    "p3Defects": 0,
+    "browserVerified": false,
+    "uiVerificationMethod": "SSR renderToStaticMarkup + production callback/state closure + tsc --noEmit + vite build",
+    "respecEnabled": false,
+    "readyForGptAcceptance": true
+  },
+  "buildAndLint": {
+    "npmRunLint": {
+      "command": "npm run lint (tsc --noEmit)",
+      "exitCode": 0,
+      "errors": 0
+    },
+    "npmRunBuild": {
+      "command": "npm run build (vite build)",
+      "exitCode": 0,
+      "viteVersion": "8.4.3",
+      "modulesTransformed": 1821,
+      "bundle": "dist/assets/index-BsOnyZJa.js (6,141.55 kB)",
+      "duration": "2.37s"
+    }
+  },
+  "testMatrix": {
+    "implESuite": {
+      "file": "src/game/stage_xii_content_05_impl_e.test.ts",
+      "total": 6,
+      "pass": 6,
+      "fail": 0,
+      "coverage": "WP-E15 01~76 full matrix (schema, claim, allocation, derived stats, access gates, endings, respec prohibition, 157-row ledger, long-term growth, save migration/security, legal combat 5-seed, SSR UI, non-regression)"
+    },
+    "implDSuite": {
+      "file": "src/game/stage_xii_content_05_impl_d.test.ts",
+      "total": 8,
+      "pass": 8,
+      "fail": 0
+    },
+    "stageXiiAll": {
+      "pattern": "src/game/stage_xii_*.test.ts",
+      "files": 66,
+      "total": 567,
+      "pass": 566,
+      "fail": 1,
+      "parentBaselineTotal": 561,
+      "newImplETests": 6,
+      "soleNonPassingDetail": {
+        "file": "src/game/stage_xii_content_04_final.test.ts:329",
+        "cause": "Windows worktree core.autocrlf=true CRLF checkout on docs/design/volume12/content04/frozen/balance-estimation-report.json (working tree SHA-256 9a984edf... vs LF SHA-256 ca3501c8...)",
+        "gitBlobSha256Verified": "ca3501c8af73572f1736a1fd98177fe84b7df8e36781272cc7ff0c31c657dc68",
+        "gitDiffEmpty": true,
+        "regression": false
+      }
+    },
+    "stageXi17All": {
+      "pattern": "src/game/stage_xi17_*.test.ts",
+      "files": 19,
+      "total": 111,
+      "pass": 110,
+      "fail": 1,
+      "parentBaseline": "110/111",
+      "preExistingFailure": "src/game/stage_xi17_explore_stat_reward.test.ts:94",
+      "regression": false
+    },
+    "npmTest": {
+      "command": "npm test",
+      "total": 405,
+      "pass": 376,
+      "fail": 29,
+      "parentBaseline": "376/405 pass (29 pre-existing Stage 18/Ascension/B32-B35/R4-GATE-06 failures)",
+      "newFailures": 0,
+      "regression": false
+    }
+  },
+  "historicalTestAdaptations": [
+    {
+      "file": "src/game/stage_xii_content_05_impl_a.test.ts:779",
+      "reason": "IMPL-A pre-E placeholder asserted primordial allocation was deferred; updated for IMPL-E official activation while preserving ledger & boundary assertions."
+    },
+    {
+      "file": "src/game/stage_xii_content_05_impl_b_r1.test.ts:300",
+      "reason": "IMPL-B-R1 pre-E placeholder asserted primordial allocation inactive; updated for IMPL-E official activation while preserving R1 11-boss and balance assertions."
+    },
+    {
+      "file": "src/game/stage_xii_content_05_impl_d.test.ts:936",
+      "reason": "IMPL-D pre-E placeholder asserted c05AttributeGrowth === undefined; updated to assert totalEarnedUnits === 0 && allocated sum === 0 so pending entitlements still never auto-claim or auto-allocate."
+    }
+  ],
+  "assetInventory": [
+    {
+      "file": "docs/design/volume12/content05/impl-e/01-attribute-production-authority-map.json",
+      "bytes": 1667,
+      "sha256": "1128fa459009e6eb65625901f517baa79b6aeb9f07bd92c48790089771fe0571"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/02-attribute-growth-schema.json",
+      "bytes": 1017,
+      "sha256": "9813cb608736679b332e2f98d9d267b2a6adb5585a1b3855b82b4e33db46307d"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/03-entitlement-claim-verification.json",
+      "bytes": 715,
+      "sha256": "c53a708479c576f85268823b7117e7611041aaeb29363d4b4fc501c9f775abf9"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/04-attribute-allocation-transaction.json",
+      "bytes": 2602,
+      "sha256": "5b5791eaff47f3dcd17820aa9a88f1713f5c2ea41e3655b2558d4d3200bae5da"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/05-derived-stats-injection-verification.json",
+      "bytes": 899,
+      "sha256": "b21e9f7cd44914778b9b4ba773f736014b83ab7bbae01188e9ed7d587b064209"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/06-access-gate-and-ending-matrix.json",
+      "bytes": 899,
+      "sha256": "60cda3527caff93304dfd0546208e8e9228938ffffd714d36be6423b9a1ae7fd"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/07-respec-prohibition-and-isolation.json",
+      "bytes": 329,
+      "sha256": "b7d783da88ffd9c68c3cc5e5683a763bb892c9eae33e634d26849489e0adb667"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/08-budget-reconciliation-157-rows.json",
+      "bytes": 2887,
+      "sha256": "53ae3076f82c0abd3fa220952fdae1aa26dbc3c1a9b5d6782419a9547076a826"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/09-long-term-growth-projection.json",
+      "bytes": 3966,
+      "sha256": "ef339072c5c34c58b2c27bb0990a9298eb919faeadd05573dcae15b2d52bbbfa"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/10-save-migration-and-security-verification.json",
+      "bytes": 1067,
+      "sha256": "0d959d5c4dcf0a8e245500254ea4bb7e5515de94644e269613182dd741a689a7"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/11-theoretical-and-legal-panel-math.json",
+      "bytes": 748,
+      "sha256": "20b0cd2b33b7093c3b2bdc9e8455f674264d089e7578f077c1976776ce826f78"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/12-legal-combat-progression-matrix.json",
+      "bytes": 10791,
+      "sha256": "2d0b1e78d77bb74bcec65bade91d222bfb51a2e17e89569f40aa9fc6132ef19f"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/13-ui-authority-and-ssr-verification.json",
+      "bytes": 712,
+      "sha256": "1ed82c1d81315c48f7f6876aa9b37bc0840a144b71041cb736865fe7dbd5c196"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/14-non-regression-boundary-audit.json",
+      "bytes": 612,
+      "sha256": "3f78ef11e13e881e18e57f3055f85216f3539be3787ddee557e14fc1d6349967"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-e/15-final-audit-handoff.json",
+      "bytes": 1323,
+      "sha256": "e63123163d8c20bf327f70a1018e3d4b111f827a2a0d9f56c84d56998fdca7ef"
+    }
+  ],
+  "commitPlan": [
+    "faa9cfd feat(v12): implement primordial attribute entitlement claims",
+    "67dbd0b feat(v12): implement atomic primordial attribute allocation",
+    "c9e7556 feat(v12): integrate additive primordial growth into derived stats",
+    "9a08f51 feat(v12): complete primordial attribute allocation interface",
+    "8a6d782 test(v12): verify primordial growth ledger and legal combat progression",
+    "HEAD docs(v12): add content05 impl-e delivery and final audit handoff"
+  ]
+}

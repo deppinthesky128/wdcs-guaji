@@ -933,7 +933,13 @@ describe('Stage XII-CONTENT-05-IMPL-D 四源破灭·原初终祭', () => {
     assert.equal(once.filter((r) => !VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has(r.category)).length, 0);
     const statsBefore = computeDerivedStats(endState);
     assert.equal(Number.isFinite(statsBefore.atk), true);
-    assert.equal((endState.volume12 as any).c05AttributeGrowth, undefined, 'formal allocation not implemented in IMPL-D');
+    const growthAfterEnd = (endState.volume12 as any).c05AttributeGrowth;
+    assert.equal(growthAfterEnd?.totalEarnedUnits ?? 0, 0, 'pending entitlements must not auto-claim on ending');
+    assert.equal(
+      (growthAfterEnd?.allocated?.attack ?? 0) + (growthAfterEnd?.allocated?.defense ?? 0) + (growthAfterEnd?.allocated?.health ?? 0),
+      0,
+      'pending entitlements must not auto-allocate on ending'
+    );
     // 8300 前序 + 6400 + 6500 + 13000 = 34730 分解校验
     const sumBySrc = entAfterEnd.records.reduce((a: number, rec: any) => a + rec.amountUnits, 0);
     assert.equal(sumBySrc, entAfterEnd.totalUnits);

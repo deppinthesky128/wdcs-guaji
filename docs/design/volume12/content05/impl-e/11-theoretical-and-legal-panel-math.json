@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "xii-content05-impl-e-panel-math-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:19:06.574Z",
+  "records": {
+    "onceBudgetPoints": 34730,
+    "theoreticalAllAttack": {
+      "points": 34730,
+      "atkBonus": 5.5567999999999995e+28
+    },
+    "theoreticalAllDefense": {
+      "points": 34730,
+      "defBonus": 1.80596e+29
+    },
+    "theoreticalAllHealth": {
+      "points": 34730,
+      "hpBonus": 1.8059599999999998e+30
+    },
+    "theoreticalBalanced40_30_30": {
+      "points": {
+        "attack": 13892,
+        "defense": 10419,
+        "health": 10419
+      },
+      "atkBonus": 2.2227199999999997e+28,
+      "defBonus": 5.4178799999999995e+28,
+      "hpBonus": 5.41788e+29
+    }
+  }
+}

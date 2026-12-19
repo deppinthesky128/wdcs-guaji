@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "xii-content05-impl-e-boundary-audit-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:19:06.574Z",
+  "records": {
+    "realmsCount": 30,
+    "daoTraceMax": 150,
+    "modSchemaVersion": 9,
+    "saveSlotsCount": 6,
+    "sideQuestsCount": 10,
+    "ledgerRowsCount": 157,
+    "plateauConsciousnessStats": {
+      "hp": 5.2e+30,
+      "atk": 4.4e+28,
+      "def": 1e+29
+    },
+    "fourPillarHps": [
+      1.6e+30,
+      1.7e+30,
+      1.7e+30,
+      1.6e+30
+    ],
+    "beyondJidaoOpened": false,
+    "content06Implemented": false,
+    "respecEnabled": false
+  }
+}

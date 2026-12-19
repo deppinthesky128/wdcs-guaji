@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "xii-content05-impl-e-save-security-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:19:06.574Z",
+  "records": {
+    "schemaVersion": 9,
+    "saveSlotCount": 6,
+    "wdcs1ExportPrefixValid": true,
+    "wdcs1RoundTripOk": true,
+    "wdcs1PreservedGrowth": {
+      "totalEarnedUnits": 1500,
+      "unallocatedUnits": 500,
+      "allocated": {
+        "attack": 100,
+        "defense": 0,
+        "health": 0
+      },
+      "claimedEntitlementIds": [
+        "ent_c05_ledger_altar_protector_first"
+      ],
+      "processedAllocationOpIds": [],
+      "allocations": [
+        {
+          "operationId": "alloc_1797660001200_attack_100_1",
+          "direction": "attack",
+          "points": 100,
+          "unitsSpent": 1000,
+          "allocatedAt": 1797660001200
+        }
+      ]
+    },
+    "forgedLedgerSanitizedFailClosed": {
+      "totalEarnedUnits": 0,
+      "unallocatedUnits": 0,
+      "allocated": {
+        "attack": 0,
+        "defense": 0,
+        "health": 0
+      },
+      "conserved": true
+    }
+  }
+}

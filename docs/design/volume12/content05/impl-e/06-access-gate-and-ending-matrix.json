@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "xii-content05-impl-e-access-gate-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:19:06.574Z",
+  "records": {
+    "volumes1to11": {
+      "eligible": false,
+      "reasonCode": "MOD_DISABLED"
+    },
+    "sealDarkness": {
+      "eligible": false,
+      "reasonCode": "INSUFFICIENT_BALANCE"
+    },
+    "shatterOriginPostEnding": {
+      "endingReached": "shatter_origin",
+      "claimedUnits": 259000,
+      "allocated13000Ok": true
+    },
+    "corruptionEndingReadOnly": {
+      "eligible": false,
+      "reasonCode": "WRITE_LOCKED"
+    },
+    "inCombatBlocked": {
+      "eligible": false,
+      "reasonCode": "IN_COMBAT"
+    },
+    "inTerminalBattleBlocked": {
+      "eligible": false,
+      "reasonCode": "IN_TERMINAL_BATTLE"
+    },
+    "inOfflineSettlementBlocked": {
+      "eligible": false,
+      "reasonCode": "OFFLINE_FORBIDDEN"
+    }
+  }
+}

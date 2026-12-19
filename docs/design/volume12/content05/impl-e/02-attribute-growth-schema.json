@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "xii-content05-impl-e-growth-schema-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:19:06.574Z",
+  "records": {
+    "defaultState": {
+      "totalEarnedUnits": 0,
+      "unallocatedUnits": 0,
+      "allocated": {
+        "attack": 0,
+        "defense": 0,
+        "health": 0
+      },
+      "claimedEntitlementIds": [],
+      "processedAllocationOpIds": [],
+      "allocations": []
+    },
+    "unitsPerPoint": 10,
+    "minAllocationPoints": 1,
+    "minAllocationUnits": 10,
+    "perPointValues": {
+      "attack": 1.6e+24,
+      "defense": 5.2e+24,
+      "health": 5.2e+25
+    },
+    "conservationFormula": "totalEarnedUnits === unallocatedUnits + 10 * (allocated.attack + allocated.defense + allocated.health)",
+    "hardCapOnTotalGrowth": null,
+    "onceBudgetReferencePoints": 34730,
+    "onceBudgetReferenceUnits": 347300,
+    "decayOrDynamicPricing": false,
+    "safeIntegerGuard": "Number.MAX_SAFE_INTEGER with explicit SAFE_INTEGER_OVERFLOW rejection"
+  }
+}

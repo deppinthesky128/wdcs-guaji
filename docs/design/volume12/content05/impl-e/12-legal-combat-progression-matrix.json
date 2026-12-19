@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "xii-content05-impl-e-combat-matrix-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:19:06.574Z",
+  "records": {
+    "engine": "src/game/systems/combatSystem.ts :: startCombatActivity + tickCombat",
+    "seeds": [
+      11,
+      23,
+      37,
+      42,
+      79
+    ],
+    "zeroFutureRewardInjection": true,
+    "noNetherworldPanelVerified": "D5",
+    "matrix": [
+      {
+        "panelId": "D3",
+        "allocationPlan": "zero",
+        "legalPointsUsed": 0,
+        "futureRewardsInjected": 0,
+        "targetBoss": "v12_boss_anlan_altar_protector",
+        "derivedStats": {
+          "atk": 5.655608244170588e+28,
+          "def": 1.5435505800106315e+29,
+          "maxHp": 1.5643999800170106e+30
+        },
+        "seedCount": 5,
+        "winRate": 1,
+        "avgTtkSec": 1.95,
+        "avgHpRemainRatio": 1,
+        "runs": [
+          {
+            "seed": 11,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 2,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 23,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 2,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 37,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 42,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 2.25,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 79,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          }
+        ]
+      },
+      {
+        "panelId": "D3",
+        "allocationPlan": "balanced",
+        "legalPointsUsed": 7150,
+        "futureRewardsInjected": 0,
+        "targetBoss": "v12_boss_anlan_altar_protector",
+        "derivedStats": {
+          "atk": 6.113208244170588e+28,
+          "def": 1.6550905800106314e+29,
+          "maxHp": 1.6759399800170107e+30
+        },
+        "seedCount": 5,
+        "winRate": 1,
+        "avgTtkSec": 1.8,
+        "avgHpRemainRatio": 1,
+        "runs": [
+          {
+            "seed": 11,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 23,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 2,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 37,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 42,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 79,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          }
+        ]
+      },
+      {
+        "panelId": "D3",
+        "allocationPlan": "max_atk",
+        "legalPointsUsed": 7150,
+        "futureRewardsInjected": 0,
+        "targetBoss": "v12_boss_anlan_altar_protector",
+        "derivedStats": {
+          "atk": 6.799608244170588e+28,
+          "def": 1.5435505800106315e+29,
+          "maxHp": 1.5643999800170106e+30
+        },
+        "seedCount": 5,
+        "winRate": 1,
+        "avgTtkSec": 1.7,
+        "avgHpRemainRatio": 1,
+        "runs": [
+          {
+            "seed": 11,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 23,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 2,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 37,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 42,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.25,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 79,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          }
+        ]
+      },
+      {
+        "panelId": "D3",
+        "allocationPlan": "max_surv",
+        "legalPointsUsed": 7150,
+        "futureRewardsInjected": 0,
+        "targetBoss": "v12_boss_anlan_altar_protector",
+        "derivedStats": {
+          "atk": 5.655608244170588e+28,
+          "def": 1.7294505800106313e+29,
+          "maxHp": 1.7502999800170106e+30
+        },
+        "seedCount": 5,
+        "winRate": 1,
+        "avgTtkSec": 1.95,
+        "avgHpRemainRatio": 1,
+        "runs": [
+          {
+            "seed": 11,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 2,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 23,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 2,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 37,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 42,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 2.25,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 79,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          }
+        ]
+      },
+      {
+        "panelId": "D5",
+        "allocationPlan": "zero",
+        "legalPointsUsed": 0,
+        "futureRewardsInjected": 0,
+        "targetBoss": "v12_boss_anlan_altar_protector",
+        "derivedStats": {
+          "atk": 5.543097906698587e+28,
+          "def": 1.4845190735806315e+29,
+          "maxHp": 1.5053804146070106e+30
+        },
+        "seedCount": 5,
+        "winRate": 1,
+        "avgTtkSec": 1.7,
+        "avgHpRemainRatio": 1,
+        "runs": [
+          {
+            "seed": 11,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 23,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 37,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 42,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 79,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.5,
+            "hpRemainRatio": 1
+          }
+        ]
+      },
+      {
+        "panelId": "D5",
+        "allocationPlan": "balanced",
+        "legalPointsUsed": 7150,
+        "futureRewardsInjected": 0,
+        "targetBoss": "v12_boss_anlan_altar_protector",
+        "derivedStats": {
+          "atk": 6.000697906698587e+28,
+          "def": 1.5960590735806316e+29,
+          "maxHp": 1.6169204146070106e+30
+        },
+        "seedCount": 5,
+        "winRate": 1,
+        "avgTtkSec": 1.7,
+        "avgHpRemainRatio": 1,
+        "runs": [
+          {
+            "seed": 11,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 23,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 37,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 42,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 79,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.5,
+            "hpRemainRatio": 1
+          }
+        ]
+      },
+      {
+        "panelId": "D5",
+        "allocationPlan": "max_atk",
+        "legalPointsUsed": 7150,
+        "futureRewardsInjected": 0,
+        "targetBoss": "v12_boss_anlan_altar_protector",
+        "derivedStats": {
+          "atk": 6.687097906698587e+28,
+          "def": 1.4845190735806315e+29,
+          "maxHp": 1.5053804146070106e+30
+        },
+        "seedCount": 5,
+        "winRate": 1,
+        "avgTtkSec": 1.55,
+        "avgHpRemainRatio": 1,
+        "runs": [
+          {
+            "seed": 11,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 23,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 37,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.5,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 42,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.25,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 79,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.5,
+            "hpRemainRatio": 1
+          }
+        ]
+      },
+      {
+        "panelId": "D5",
+        "allocationPlan": "max_surv",
+        "legalPointsUsed": 7150,
+        "futureRewardsInjected": 0,
+        "targetBoss": "v12_boss_anlan_altar_protector",
+        "derivedStats": {
+          "atk": 5.543097906698587e+28,
+          "def": 1.6704190735806315e+29,
+          "maxHp": 1.6912804146070106e+30
+        },
+        "seedCount": 5,
+        "winRate": 1,
+        "avgTtkSec": 1.7,
+        "avgHpRemainRatio": 1,
+        "runs": [
+          {
+            "seed": 11,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 23,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 37,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 42,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.75,
+            "hpRemainRatio": 1
+          },
+          {
+            "seed": 79,
+            "ok": true,
+            "won": true,
+            "elapsedSec": 1.5,
+            "hpRemainRatio": 1
+          }
+        ]
+      }
+    ]
+  }
+}

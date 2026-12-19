@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "xii-content05-impl-e-respec-policy-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:19:06.574Z",
+  "records": {
+    "respecEnabled": false,
+    "hiddenResetApiPresent": false,
+    "ordinaryAttributeAllocationOk": true,
+    "primordialGrowthUnchangedByOrdinaryAttr": true
+  }
+}

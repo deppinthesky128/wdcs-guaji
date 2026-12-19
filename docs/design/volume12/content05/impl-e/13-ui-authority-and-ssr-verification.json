@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "xii-content05-impl-e-ui-ssr-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-E",
+  "generatedAt": "2026-12-19T10:19:06.574Z",
+  "records": {
+    "browserVerified": false,
+    "verificationMethod": "React renderToStaticMarkup SSR + App.tsx production callback wiring + lint/vite build",
+    "panelId": "v12-c05-primordial-attribute-panel",
+    "renderedHtmlBytes": 202848,
+    "markersPresent": {
+      "v12-c05-primordial-attribute-panel": true,
+      "本源塑道": true,
+      "本源杀伐": true,
+      "本源御道": true,
+      "本源命轮": true,
+      "本阶段不开放洗点": true,
+      "全部领取": true,
+      "确认分配": true
+    },
+    "allMarkersPresent": true
+  }
+}
