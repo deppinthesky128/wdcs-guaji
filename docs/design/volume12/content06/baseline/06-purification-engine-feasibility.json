@@ -1,0 +1,80 @@
+{
+  "stage": "Stage XII-CONTENT-06-AUDIT-01",
+  "wp": "WP-05",
+  "generatedAt": "2026-12-19T11:35:19.095Z",
+  "status": "READ_ONLY_ENGINEERING_FEASIBILITY_NOT_IMPLEMENTED",
+  "firstTierTargetRangePointsPerHour": [
+    300,
+    350
+  ],
+  "higherTiersStatus": "CANDIDATE_NOT_FROZEN",
+  "existingSystemsAudit": {
+    "mapSystem": "src/game/data/maps.ts + volume12WorldData.ts 支持独立地图与 unlockedMaps/checkV12OperationAuthority 门控。",
+    "dungeonSystem": "当前无独立副本实例状态机，所有战斗均绑定 mapId + monsterId 与单槽 state.activity。",
+    "combatSystem": "startCombatActivity + tickCombat 支持普通/精英/Boss，复用度最高。",
+    "bossPhaseEngine": "bossPhaseEngine.ts 为在线/离线共享的多阶段确定性战斗引擎，支持护盾、阶段切换、周期回血与技能冷却。",
+    "repeatableExploration": "explorationSystem.ts 仅支持在线计时，offlineSystem.ts 不结算重复探索循环。",
+    "activityScheduler": "state.activity 为全局单槽互斥结构（combat | gathering | exploration | idle）。",
+    "offlineSystem": "offlineSystem.ts 支持战斗与采集离线模拟，但第 1623 行对 V12 怪物 C05 权益结算有 Math.min(kills, 10) 硬截断（需在 CONTENT-06 净化通道中采用聚合事件或独立离线结算器规避，不修改旧 C05 行为）。",
+    "entitlementLedger": "volume12PrimordialAttributeSystem.ts 支持 repeat 类别按独立 eventId 原子入账（10 内部单位/点），无需新建第二套属性系统。",
+    "authorityAndEndingGate": "checkV12CopperCoffinLordUnlock 与 endingReached === shatter_origin 可作为真结局后严格前置门控，零污染真结局前体验。"
+  },
+  "candidateArchitectures": [
+    {
+      "option": "A",
+      "name": "现有第十二卷地图新增净化活动",
+      "engineeringReuse": "高（复用现有地图与战斗入口）",
+      "realCombatFeasibility": "中（与既有 XII-22/23/24 怪物列表混杂）",
+      "offlineFeasibility": "中（仍受 offlineSystem.ts:1623 Math.min(kills, 10) 约束，需特判）",
+      "resourceLoop": "中（容易与旧地图材料产出混淆）",
+      "uiEntry": "低-中（挤占已封板 V12 地图视图）",
+      "savePersistence": "高（无需新地图字段）",
+      "isolationFromExistingV12Maps": "差（直接触碰已封板 28 张地图）",
+      "repeatableEntitlementSettlement": "中（需新增账本行）",
+      "verdict": "NOT_RECOMMENDED"
+    },
+    {
+      "option": "B",
+      "name": "独立净化地图群（真结局后解锁）",
+      "engineeringReuse": "高（完整复用 MAPS / MONSTERS / combatSystem / offlineSystem）",
+      "realCombatFeasibility": "高（每张图对应固定难度残余敌人与首领）",
+      "offlineFeasibility": "高（使用聚合离线结算接口可天然对齐在线/离线 300-350 点/h）",
+      "resourceLoop": "高（独立产出净化材料与本源属性点，消化闲置材料）",
+      "uiEntry": "高（世界地图独立区块 + Volume12View 真结局后页签）",
+      "savePersistence": "高（沿用 Schema 9 unlockedMaps 与 c05AttributeGrowth）",
+      "isolationFromExistingV12Maps": "极佳（28 张封板地图零改动）",
+      "repeatableEntitlementSettlement": "极佳（按独立净化账本源写入既有 c05AttributeGrowth）",
+      "verdict": "STRONG_CANDIDATE"
+    },
+    {
+      "option": "C",
+      "name": "独立长期挂机副本（无地图实体）",
+      "engineeringReuse": "中（需新建副本 activity 类型、UI 与离线分支）",
+      "realCombatFeasibility": "中-高",
+      "offlineFeasibility": "中（需在 offlineSystem.ts 新增独立 activity 分支）",
+      "resourceLoop": "中",
+      "uiEntry": "中（独立入口，脱离世界地图探索感）",
+      "savePersistence": "中（需新增副本状态结构）",
+      "isolationFromExistingV12Maps": "极佳",
+      "repeatableEntitlementSettlement": "高",
+      "verdict": "FEASIBLE_HIGHER_COST"
+    },
+    {
+      "option": "D",
+      "name": "分层固定难度挑战 + 独立净化地图挂机结合（推荐）",
+      "engineeringReuse": "极高（挂机层完全复用 B 方案的独立地图+常规战斗+离线结算；挑战层复用 bossPhaseEngine 固定难度首领）",
+      "realCombatFeasibility": "极高（挂机怪平滑稳定，分层首领检验阶段成长，绝不动态缩放）",
+      "offlineFeasibility": "极高（常规净化残余完全支持在线/离线同速 300-350 点/h；高阶首领挑战可设在线专项）",
+      "resourceLoop": "极高（日常挂机产出本源属性点 + 净化精华，万道归源消耗闲置材料换取挑战准备物）",
+      "uiEntry": "极佳（独立“诸世净化”战区地图 + 清晰分层进度面板）",
+      "savePersistence": "高（保持 Schema 9 兼容，新增可选 c06Purification 子状态）",
+      "isolationFromExistingV12Maps": "极佳（与已封板 V12 28 图及十祖永久寂灭状态完全隔离）",
+      "repeatableEntitlementSettlement": "极佳（聚合 eventId 结算至既有 c05AttributeGrowth，避免单次离线 10 杀截断）",
+      "verdict": "RECOMMENDED"
+    }
+  ],
+  "recommendation": {
+    "chosenOption": "D",
+    "summary": "推荐方案 D（独立真结局后净化地图群 + 分层固定难度挑战结合）：既保持与已封板 28 张 V12 地图和十祖永久寂灭态的 100% 物理隔离，又最大化复用 MAPS / combatSystem / bossPhaseEngine / c05AttributeGrowth，并在离线结算层以聚合事件解决当前 offlineSystem.ts:1623 的 10 杀封顶瓶颈，首档稳态目标对齐 300-350 本源属性点/h。"
+  }
+}

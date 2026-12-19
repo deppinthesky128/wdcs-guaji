@@ -1,0 +1,323 @@
+{
+  "stage": "Stage XII-CONTENT-06-AUDIT-01",
+  "wp": "WP-12",
+  "generatedAt": "2026-12-19T11:35:19.320Z",
+  "copperCoffinEquipment": {
+    "itemId": "eq_mod_three_era_copper_coffin",
+    "name": "三世铜棺【祭道之上武器】",
+    "slot": "weapon",
+    "weaponType": "hidden",
+    "rarity": "primordial",
+    "reqRealmIndex": 29,
+    "baseStats": {
+      "atk": 4.8e+21,
+      "def": 2.2e+21,
+      "maxHp": 3.6e+22,
+      "maxQi": 2.4e+22,
+      "critRate": 0.35,
+      "armorPen": 0.4,
+      "dmgReduction": 0.28
+    },
+    "v12GearResonanceTier": null,
+    "registeredInV12Strengthening": false,
+    "setEffect": null,
+    "specialEffect": null,
+    "equipRestriction": "reqRealmIndex >= 29, modId=perfect_zhetian",
+    "comparisonVsV12T3Sword": {
+      "v12T3SwordId": "eq_v12_t3_jidao_origin_sword",
+      "v12T3SwordBaseStats": {
+        "atk": 4.2e+23,
+        "def": 9e+22,
+        "maxHp": 9e+23,
+        "critRate": 0.42,
+        "armorPen": 0.48,
+        "comboRate": 0.25
+      },
+      "v12T3SwordResonanceTier": 3,
+      "swapOnT1": {
+        "baseLabel": "T1 (D3 +12)",
+        "equipOk": true,
+        "beforeWeaponId": "eq_v12_t3_jidao_origin_sword",
+        "beforeWeaponEnhance": 12,
+        "beforeMGear": 12.5,
+        "afterMGear": 12.5,
+        "beforeStats": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "combatPower": 1.1345197314197532e+30
+        },
+        "afterStats": {
+          "atk": 4.177155220170587e+28,
+          "def": 1.8857373600106314e+29,
+          "maxHp": 1.9070290200170104e+30,
+          "combatPower": 1.0058108880917529e+30
+        },
+        "atkChangePct": -42.88,
+        "defChangePct": -3.18,
+        "hpChangePct": -3.12,
+        "isWeakerThanV12T3": true
+      },
+      "swapOnT3": {
+        "baseLabel": "T3 (D4 +20)",
+        "equipOk": true,
+        "beforeWeaponId": "eq_v12_t3_jidao_origin_sword",
+        "beforeWeaponEnhance": 20,
+        "beforeMGear": 12.5,
+        "afterMGear": 12.5,
+        "beforeStats": {
+          "atk": 1.031654536017059e+29,
+          "def": 3.337171500010632e+29,
+          "maxHp": 3.36560250001701e+30,
+          "combatPower": 1.8715084335317527e+30
+        },
+        "afterStats": {
+          "atk": 6.0341544161705875e+28,
+          "def": 3.252573480010632e+29,
+          "maxHp": 3.2814467400170104e+30,
+          "combatPower": 1.695654168763753e+30
+        },
+        "atkChangePct": -41.51,
+        "defChangePct": -2.54,
+        "hpChangePct": -2.5,
+        "isWeakerThanV12T3": true
+      },
+      "criticalFinding": "【严重倒挂】eq_mod_three_era_copper_coffin 不仅缺少 v12GearResonanceTier（装备后直接拉低 V12 M_gear 乘区），且未注册 V12 强化（无法 +12/+20），实测换装后 T1/T3 玩家攻击与综合战力显著倒退，明显弱于第十二卷现有 T3 武器！"
+    },
+    "acquisitionCycleAnalysis": {
+      "dropChance": 0.02,
+      "noPity": true,
+      "respawnSec": 21600,
+      "respawnHours": 6,
+      "expectedKills": 50,
+      "expectedMinHoursNonstop": 300,
+      "expectedMinDaysNonstop": 12.5,
+      "killsFor50PctConfidence": 35,
+      "killsFor90PctConfidence": 114,
+      "killsFor99PctConfidence": 228,
+      "daysFor90PctAt2KillsPerDay": 57,
+      "daysFor99PctAt2KillsPerDay": 114
+    }
+  },
+  "beyondDaoPills": {
+    "count": 7,
+    "formulaLocation": "statsSystem.ts:866-876 (Step 12, pre-DaoTree & pre-M_panel)",
+    "relationToNormalAttributes": "乘算包含普通属性与装备在内的 basePanel，随后再乘 M_panel。",
+    "relationToPrimordialGrowth": "不乘算 c05AttributeGrowth（后置固定加区），两者严格分离。",
+    "pills": [
+      {
+        "itemId": "pill_beyond_atk",
+        "name": "【祭道之上】焚道破灭丹",
+        "rarity": "primordial",
+        "stackable": true,
+        "consumeEffect": {
+          "beyondDaoBonus": "atkPct"
+        },
+        "dropChanceOnCopperCoffinLord": 0.35,
+        "unlimitedReuse": true,
+        "use1Ok": true,
+        "use10TotalOk": true,
+        "bonusFieldValueAfter10": 0.1,
+        "deltaAfter10PillsOnT1": {
+          "atkDelta": 5.655608244170593e+27,
+          "defDelta": 0,
+          "maxHpDelta": 0,
+          "maxQiDelta": 0,
+          "critDmgDelta": 0,
+          "hitRateDelta": 0,
+          "dodgeRateDelta": 0
+        },
+        "deltaAfter1PillOnT1": {
+          "atkDelta": 5.6556082441706284e+26,
+          "defDelta": 0,
+          "maxHpDelta": 0
+        },
+        "interactionWithC05Primordial": "beyondDaoBonuses 在 statsSystem.ts:866-876 乘于 basePanel（随后经 M_panel 放大），不乘算位于 M_panel 之后的 c05AttributeGrowth；因此随着长期本源塑道占比上升，单颗 +1% 丹药对总面板的相对边际增幅递减，但无硬上限且可无限叠加。"
+      },
+      {
+        "itemId": "pill_beyond_def",
+        "name": "【祭道之上】镇古玄壁丹",
+        "rarity": "primordial",
+        "stackable": true,
+        "consumeEffect": {
+          "beyondDaoBonus": "defPct"
+        },
+        "dropChanceOnCopperCoffinLord": 0.35,
+        "unlimitedReuse": true,
+        "use1Ok": true,
+        "use10TotalOk": true,
+        "bonusFieldValueAfter10": 0.1,
+        "deltaAfter10PillsOnT1": {
+          "atkDelta": 0,
+          "defDelta": 1.5435505800106336e+28,
+          "maxHpDelta": 0,
+          "maxQiDelta": 0,
+          "critDmgDelta": 0,
+          "hitRateDelta": 0,
+          "dodgeRateDelta": 0
+        },
+        "deltaAfter1PillOnT1": {
+          "atkDelta": 0,
+          "defDelta": 1.5435505800106054e+27,
+          "maxHpDelta": 0
+        },
+        "interactionWithC05Primordial": "beyondDaoBonuses 在 statsSystem.ts:866-876 乘于 basePanel（随后经 M_panel 放大），不乘算位于 M_panel 之后的 c05AttributeGrowth；因此随着长期本源塑道占比上升，单颗 +1% 丹药对总面板的相对边际增幅递减，但无硬上限且可无限叠加。"
+      },
+      {
+        "itemId": "pill_beyond_hp",
+        "name": "【祭道之上】原初长生丹",
+        "rarity": "primordial",
+        "stackable": true,
+        "consumeEffect": {
+          "beyondDaoBonus": "maxHpPct"
+        },
+        "dropChanceOnCopperCoffinLord": 0.35,
+        "unlimitedReuse": true,
+        "use1Ok": true,
+        "use10TotalOk": true,
+        "bonusFieldValueAfter10": 0.1,
+        "deltaAfter10PillsOnT1": {
+          "atkDelta": 0,
+          "defDelta": 0,
+          "maxHpDelta": 1.5643999800170123e+29,
+          "maxQiDelta": 0,
+          "critDmgDelta": 0,
+          "hitRateDelta": 0,
+          "dodgeRateDelta": 0
+        },
+        "deltaAfter1PillOnT1": {
+          "atkDelta": 0,
+          "defDelta": 0,
+          "maxHpDelta": 1.5643999800169926e+28
+        },
+        "interactionWithC05Primordial": "beyondDaoBonuses 在 statsSystem.ts:866-876 乘于 basePanel（随后经 M_panel 放大），不乘算位于 M_panel 之后的 c05AttributeGrowth；因此随着长期本源塑道占比上升，单颗 +1% 丹药对总面板的相对边际增幅递减，但无硬上限且可无限叠加。"
+      },
+      {
+        "itemId": "pill_beyond_qi",
+        "name": "【祭道之上】瀚海灵源丹",
+        "rarity": "primordial",
+        "stackable": true,
+        "consumeEffect": {
+          "beyondDaoBonus": "maxQiPct"
+        },
+        "dropChanceOnCopperCoffinLord": 0.35,
+        "unlimitedReuse": true,
+        "use1Ok": true,
+        "use10TotalOk": true,
+        "bonusFieldValueAfter10": 0.1,
+        "deltaAfter10PillsOnT1": {
+          "atkDelta": 0,
+          "defDelta": 0,
+          "maxHpDelta": 0,
+          "maxQiDelta": 6.177600000120006e+24,
+          "critDmgDelta": 0,
+          "hitRateDelta": 0,
+          "dodgeRateDelta": 0
+        },
+        "deltaAfter1PillOnT1": {
+          "atkDelta": 0,
+          "defDelta": 0,
+          "maxHpDelta": 0
+        },
+        "interactionWithC05Primordial": "beyondDaoBonuses 在 statsSystem.ts:866-876 乘于 basePanel（随后经 M_panel 放大），不乘算位于 M_panel 之后的 c05AttributeGrowth；因此随着长期本源塑道占比上升，单颗 +1% 丹药对总面板的相对边际增幅递减，但无硬上限且可无限叠加。"
+      },
+      {
+        "itemId": "pill_beyond_critdmg",
+        "name": "【祭道之上】寂灭劫雷丹",
+        "rarity": "primordial",
+        "stackable": true,
+        "consumeEffect": {
+          "beyondDaoBonus": "critDmgPct"
+        },
+        "dropChanceOnCopperCoffinLord": 0.35,
+        "unlimitedReuse": true,
+        "use1Ok": true,
+        "use10TotalOk": true,
+        "bonusFieldValueAfter10": 0.1,
+        "deltaAfter10PillsOnT1": {
+          "atkDelta": 0,
+          "defDelta": 0,
+          "maxHpDelta": 0,
+          "maxQiDelta": 0,
+          "critDmgDelta": 0.17,
+          "hitRateDelta": 0,
+          "dodgeRateDelta": 0
+        },
+        "deltaAfter1PillOnT1": {
+          "atkDelta": 0,
+          "defDelta": 0,
+          "maxHpDelta": 0
+        },
+        "interactionWithC05Primordial": "beyondDaoBonuses 在 statsSystem.ts:866-876 乘于 basePanel（随后经 M_panel 放大），不乘算位于 M_panel 之后的 c05AttributeGrowth；因此随着长期本源塑道占比上升，单颗 +1% 丹药对总面板的相对边际增幅递减，但无硬上限且可无限叠加。"
+      },
+      {
+        "itemId": "pill_beyond_hit",
+        "name": "【祭道之上】因果必中丹",
+        "rarity": "primordial",
+        "stackable": true,
+        "consumeEffect": {
+          "beyondDaoBonus": "hitRatePct"
+        },
+        "dropChanceOnCopperCoffinLord": 0.35,
+        "unlimitedReuse": true,
+        "use1Ok": true,
+        "use10TotalOk": true,
+        "bonusFieldValueAfter10": 0.1,
+        "deltaAfter10PillsOnT1": {
+          "atkDelta": 0,
+          "defDelta": 0,
+          "maxHpDelta": 0,
+          "maxQiDelta": 0,
+          "critDmgDelta": 0,
+          "hitRateDelta": 0.099,
+          "dodgeRateDelta": 0
+        },
+        "deltaAfter1PillOnT1": {
+          "atkDelta": 0,
+          "defDelta": 0,
+          "maxHpDelta": 0
+        },
+        "interactionWithC05Primordial": "beyondDaoBonuses 在 statsSystem.ts:866-876 乘于 basePanel（随后经 M_panel 放大），不乘算位于 M_panel 之后的 c05AttributeGrowth；因此随着长期本源塑道占比上升，单颗 +1% 丹药对总面板的相对边际增幅递减，但无硬上限且可无限叠加。"
+      },
+      {
+        "itemId": "pill_beyond_dodge",
+        "name": "【祭道之上】超脱虚无丹",
+        "rarity": "primordial",
+        "stackable": true,
+        "consumeEffect": {
+          "beyondDaoBonus": "dodgeRatePct"
+        },
+        "dropChanceOnCopperCoffinLord": 0.35,
+        "unlimitedReuse": true,
+        "use1Ok": true,
+        "use10TotalOk": true,
+        "bonusFieldValueAfter10": 0.1,
+        "deltaAfter10PillsOnT1": {
+          "atkDelta": 0,
+          "defDelta": 0,
+          "maxHpDelta": 0,
+          "maxQiDelta": 0,
+          "critDmgDelta": 0,
+          "hitRateDelta": 0,
+          "dodgeRateDelta": 0.072
+        },
+        "deltaAfter1PillOnT1": {
+          "atkDelta": 0,
+          "defDelta": 0,
+          "maxHpDelta": 0
+        },
+        "interactionWithC05Primordial": "beyondDaoBonuses 在 statsSystem.ts:866-876 乘于 basePanel（随后经 M_panel 放大），不乘算位于 M_panel 之后的 c05AttributeGrowth；因此随着长期本源塑道占比上升，单颗 +1% 丹药对总面板的相对边际增幅递减，但无硬上限且可无限叠加。"
+      }
+    ]
+  },
+  "rewardRedesignCandidates": {
+    "status": "CANDIDATE_NOT_FROZEN",
+    "equipmentCandidates": [
+      "为三世铜棺引入独立 V12 终极共鸣档位或专属词条/特技，并纳入终局强化体系，确保绝对强于 T3 +20 武器。",
+      "取消纯 2% 无保底极端随机，改为“低概率直掉 + 击败掉落【铜棺残印】可确定性合成/保底”。"
+    ],
+    "pillCandidates": [
+      "保留七类超脱丹药作为终极长期收藏/微幅百分比成长激励，明确设定命中/闪避溢出软帽或转化为穿透/减伤，防止高数量叠加破坏战斗公式。"
+    ]
+  }
+}

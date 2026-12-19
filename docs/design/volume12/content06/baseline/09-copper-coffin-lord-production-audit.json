@@ -1,0 +1,132 @@
+{
+  "stage": "Stage XII-CONTENT-06-AUDIT-01",
+  "wp": "WP-08",
+  "generatedAt": "2026-12-19T11:35:19.188Z",
+  "bossId": "special_boss_copper_coffin_lord",
+  "productionStats": {
+    "name": "三世铜棺之主",
+    "title": "万古终极特殊首领 · 祭道之上 [中值校准]",
+    "tier": "boss",
+    "level": 360,
+    "hp": 3.14e+39,
+    "atk": 8.57e+36,
+    "def": 3.95e+36,
+    "attackSpeed": 1.7,
+    "hitRate": 0.99,
+    "dodgeRate": 0.45,
+    "critRate": 0,
+    "critDmg": 1.5,
+    "ignoreDefRate": 0.5,
+    "ignoreDodgeRate": 0.7,
+    "critDmgReduction": 0.6,
+    "maxHitDamageCap": null,
+    "phases": null,
+    "hasShieldMechanism": false,
+    "hasHealMechanism": false,
+    "hasPhaseMechanism": false,
+    "bossCategory": "beyond_jidao",
+    "bossRealmLabel": "祭道之上 · 万古终极",
+    "isSpecialBoss": true,
+    "respawnSec": 21600,
+    "xpReward": 100000000000000000000,
+    "petXpReward": "125000000000000000000",
+    "cultivationReward": 1e+24,
+    "copperReward": [
+      500000000,
+      999999999
+    ],
+    "drops": [
+      {
+        "itemId": "eq_mod_three_era_copper_coffin",
+        "chance": 0.02,
+        "minQty": 1,
+        "maxQty": 1,
+        "noPity": true
+      },
+      {
+        "itemId": "pill_beyond_atk",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "pill_beyond_def",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "pill_beyond_hp",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "pill_beyond_qi",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "pill_beyond_critdmg",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "pill_beyond_hit",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "pill_beyond_dodge",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  "mapAndEntryAudit": {
+    "mapId": "endgame_beyond_jidao_domain",
+    "mapName": "超脱祭道源海",
+    "isEndgameBossMap": true,
+    "mapUnlockCondition": {
+      "minRealmIndex": 29,
+      "defeatBossId": "end_jidao_10",
+      "requireImmortal": true
+    },
+    "prereqUnlockMode": "OR(beyond_dao_1..10 all defeated, V12 true ending shatter_origin corroborated)",
+    "prereqBossIdsOnMonster": [
+      "beyond_dao_1",
+      "beyond_dao_2",
+      "beyond_dao_3",
+      "beyond_dao_4",
+      "beyond_dao_5",
+      "beyond_dao_6",
+      "beyond_dao_7",
+      "beyond_dao_8",
+      "beyond_dao_9",
+      "beyond_dao_10"
+    ],
+    "actualPostV12TrueEndingBehavior": {
+      "copperCoffinLordPrereqUnlocked": true,
+      "mapAutoUnlockedBySyncVolume12Progress": true,
+      "checkBossAvailabilityReturnsTrue": true,
+      "startCombatActivityReturnsOk": true,
+      "listedInBreakthroughBossSources": true,
+      "onlineAndOfflineAllowedByBackend": true,
+      "offline1hOutcomeWithT0Panel": {
+        "startOk": true,
+        "offlineKills": 0,
+        "offlineRetreatedSafely": true,
+        "retreatReason": "离线迎战【三世铜棺之主】气血耗尽，已自动安全撤回【青溪新手村】休整。"
+      }
+    },
+    "prereqVsFormalOpenDistinction": "生产代码中“前置解锁”与“挑战入口开放”当前未分离：syncVolume12Progress(volume12System.ts:9094-9104) 与 combatSystem.ts:253-260, 426-431 在真结局后直接允许进入 endgame_beyond_jidao_domain 挑战 special_boss_copper_coffin_lord。但该 Boss 属于旧 Stage 18 数值体系（3.14e39 HP / 8.57e36 ATK），玩家实际进场必被瞬杀。",
+    "historicalEntries": [
+      "路径A（旧Stage18超脱线）：击败 beyond_dao_1..10（十尊祭道之上源主）后进入 endgame_beyond_jidao_domain",
+      "路径B（第十二卷真结局线）：达成 shatter_origin 后由 checkV12CopperCoffinLordUnlock OR 分支放行"
+    ]
+  }
+}

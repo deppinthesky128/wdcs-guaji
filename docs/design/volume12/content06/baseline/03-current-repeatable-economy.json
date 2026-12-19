@@ -1,0 +1,357 @@
+{
+  "stage": "Stage XII-CONTENT-06-AUDIT-01",
+  "wp": "WP-02",
+  "generatedAt": "2026-12-19T11:35:07.462Z",
+  "verificationMethod": "REAL_PRODUCTION_ENGINE_MEASUREMENT",
+  "ancestorsPostTrueEnding": {
+    "status": "PERMANENTLY_CLOSED",
+    "preEndingCyclePoints": 345,
+    "postEndingRatePerHour": 0,
+    "revivalProhibited": true
+  },
+  "combatSources": {
+    "altarProtector": {
+      "monsterId": "v12_boss_anlan_altar_protector",
+      "name": "祭道·安澜（祭坛护法）",
+      "measuredOnlineTtkSec": 2.5,
+      "won": true,
+      "minHpRatio": 1,
+      "respawnSec": 2400,
+      "pointsPerKill": 18,
+      "unitsPerKill": 180,
+      "effectivePointsPerHourOnline": 26.9719,
+      "offline1hKills": 1,
+      "offline1hUnitsSettled": 180,
+      "offline1hPointsSettled": 18,
+      "note": "生产实际 respawnSec=2400s（40 分钟，非历史文档中的 3600s）；18点/杀，在线有效时薪 26.97 点/h。"
+    },
+    "zealotEmperor": {
+      "monsterId": "v12_mob_altar_zealot_emperor",
+      "name": "祭坛狂信诡帝",
+      "measuredOnlineTtkSec": 0.4,
+      "assumedBetweenKillRespawnSec": 1.5,
+      "won": true,
+      "minHpRatio": 1,
+      "pointsPerKill": 0.6,
+      "unitsPerKill": 6,
+      "onlineKillsPerHourEstimate": 1894.74,
+      "effectivePointsPerHourOnline": 1136.84,
+      "offline1hKills": 75131,
+      "offline1hUnitsSettled": 60,
+      "offline1hPointsSettled": 6,
+      "offlineCapBugEvidence": "offlineSystem.ts:1623 循环上限为 Math.min(kills, 10)，导致狂信诡帝即使 1 小时离线击杀数百次，单次离线登录最多仅结算 10 杀 = 6.0 本源属性点！"
+    },
+    "otherV12MonstersWithPrimordialReward": [
+      {
+        "sourceId": "c05_ledger_zealot_emperor_repeat",
+        "category": "mob_repeat",
+        "attrPoints": 0.6
+      },
+      {
+        "sourceId": "c05_ledger_altar_protector_repeat",
+        "category": "boss_repeat",
+        "attrPoints": 18
+      }
+    ]
+  },
+  "repeatableExploration": {
+    "nodeCount": 8,
+    "nodes": [
+      {
+        "sourceId": "c05_ledger_node_node_v12_c05_m22_16_repeat",
+        "nodeId": "node_v12_c05_m22_16",
+        "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+        "name": "祭坛外围灰雾采集",
+        "durationSec": 50,
+        "cooldownSec": 240,
+        "pointsPerRun": 8,
+        "unitsPerRun": 80,
+        "pointsPerActiveHour": 576,
+        "pointsPerSingleNodeCycleHour": 99.31,
+        "offlineSupported": false
+      },
+      {
+        "sourceId": "c05_ledger_node_node_v12_c05_m22_17_repeat",
+        "nodeId": "node_v12_c05_m22_17",
+        "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+        "name": "先贤碑林默想台",
+        "durationSec": 55,
+        "cooldownSec": 300,
+        "pointsPerRun": 8,
+        "unitsPerRun": 80,
+        "pointsPerActiveHour": 523.64,
+        "pointsPerSingleNodeCycleHour": 81.13,
+        "offlineSupported": false
+      },
+      {
+        "sourceId": "c05_ledger_node_node_v12_c05_m22_18_repeat",
+        "nodeId": "node_v12_c05_m22_18",
+        "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+        "name": "残破阵基修补点",
+        "durationSec": 45,
+        "cooldownSec": 300,
+        "pointsPerRun": 8,
+        "unitsPerRun": 80,
+        "pointsPerActiveHour": 640,
+        "pointsPerSingleNodeCycleHour": 83.48,
+        "offlineSupported": false
+      },
+      {
+        "sourceId": "c05_ledger_node_node_v12_c05_m23_26_repeat",
+        "nodeId": "node_v12_c05_m23_26",
+        "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+        "name": "寂灭殿灰雾采集",
+        "durationSec": 55,
+        "cooldownSec": 240,
+        "pointsPerRun": 10,
+        "unitsPerRun": 100,
+        "pointsPerActiveHour": 654.55,
+        "pointsPerSingleNodeCycleHour": 122.03,
+        "offlineSupported": false
+      },
+      {
+        "sourceId": "c05_ledger_node_node_v12_c05_m23_27_repeat",
+        "nodeId": "node_v12_c05_m23_27",
+        "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+        "name": "王座前庭演武台",
+        "durationSec": 45,
+        "cooldownSec": 300,
+        "pointsPerRun": 10,
+        "unitsPerRun": 100,
+        "pointsPerActiveHour": 800,
+        "pointsPerSingleNodeCycleHour": 104.35,
+        "offlineSupported": false
+      },
+      {
+        "sourceId": "c05_ledger_node_node_v12_c05_m23_28_repeat",
+        "nodeId": "node_v12_c05_m23_28",
+        "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+        "name": "复生轨迹观测点",
+        "durationSec": 50,
+        "cooldownSec": 300,
+        "pointsPerRun": 10,
+        "unitsPerRun": 100,
+        "pointsPerActiveHour": 720,
+        "pointsPerSingleNodeCycleHour": 102.86,
+        "offlineSupported": false
+      },
+      {
+        "sourceId": "c05_ledger_node_node_v12_c05_m24_19_repeat",
+        "nodeId": "node_v12_c05_m24_19",
+        "mapId": "xii_m24_primordial_ultimate_altar",
+        "name": "原初祭坛灰烬采集",
+        "durationSec": 50,
+        "cooldownSec": 240,
+        "pointsPerRun": 12,
+        "unitsPerRun": 120,
+        "pointsPerActiveHour": 864,
+        "pointsPerSingleNodeCycleHour": 148.97,
+        "offlineSupported": false
+      },
+      {
+        "sourceId": "c05_ledger_node_node_v12_c05_m24_20_repeat",
+        "nodeId": "node_v12_c05_m24_20",
+        "mapId": "xii_m24_primordial_ultimate_altar",
+        "name": "终极祭坛铭文拓印",
+        "durationSec": 55,
+        "cooldownSec": 300,
+        "pointsPerRun": 12,
+        "unitsPerRun": 120,
+        "pointsPerActiveHour": 785.45,
+        "pointsPerSingleNodeCycleHour": 121.69,
+        "offlineSupported": false
+      }
+    ],
+    "totalDurationSecAll8": 405,
+    "maxCooldownSec": 300,
+    "effectiveRotationCycleSec": 405,
+    "totalPointsPerRotation": 78,
+    "singleSlotRotationPointsPerHourOnline": 693.33,
+    "offlineSupported": false
+  },
+  "gatheringSources": [
+    {
+      "actionId": "gather_v12_soul_sand",
+      "name": "黑水捞魂（魂河）",
+      "mapId": "xii_m01_wan_hun_ferry",
+      "isL2Station": false,
+      "durationSec": 6,
+      "primordialPointsPerHour": 0,
+      "actionsPerHour": 600,
+      "rewards": [
+        {
+          "itemId": "mat_v12_soul_sand",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "qty": 1,
+          "chance": 0.18
+        }
+      ],
+      "offlineSupported": true
+    },
+    {
+      "actionId": "gather_v12_burial_iron",
+      "name": "采掘葬土玄铁",
+      "mapId": "xii_m04_emperor_burial_waste",
+      "isL2Station": false,
+      "durationSec": 6.2,
+      "primordialPointsPerHour": 0,
+      "actionsPerHour": 580.65,
+      "rewards": [
+        {
+          "itemId": "mat_v12_burial_iron",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "qty": 1,
+          "chance": 0.2
+        }
+      ],
+      "offlineSupported": true
+    },
+    {
+      "actionId": "gather_v12_star_vein_gold",
+      "name": "开采沉星地脉金",
+      "mapId": "xii_m07_east_pole_sunken_star",
+      "isL2Station": false,
+      "durationSec": 6.5,
+      "primordialPointsPerHour": 0,
+      "actionsPerHour": 553.85,
+      "rewards": [
+        {
+          "itemId": "mat_v12_star_vein_gold",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "qty": 1,
+          "chance": 0.22
+        }
+      ],
+      "offlineSupported": true
+    },
+    {
+      "actionId": "gather_v12_grey_fog_wood",
+      "name": "采伐驱雾灵木",
+      "mapId": "xii_m10_grey_fog_border",
+      "isL2Station": false,
+      "durationSec": 6.8,
+      "primordialPointsPerHour": 0,
+      "actionsPerHour": 529.41,
+      "rewards": [
+        {
+          "itemId": "mat_v12_grey_fog_wood",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        }
+      ],
+      "offlineSupported": true
+    },
+    {
+      "actionId": "gather_v12_spirit_herb",
+      "name": "采撷镇魂清心草",
+      "mapId": "xii_m12_era_samsara_sea",
+      "isL2Station": false,
+      "durationSec": 7,
+      "primordialPointsPerHour": 0,
+      "actionsPerHour": 514.29,
+      "rewards": [
+        {
+          "itemId": "herb_v12_soul_calming_grass",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        }
+      ],
+      "offlineSupported": true
+    },
+    {
+      "actionId": "gather_v12_demon_core_hunt",
+      "name": "狩猎堕化凶兽收集道骨",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "isL2Station": false,
+      "durationSec": 7.2,
+      "primordialPointsPerHour": 0,
+      "actionsPerHour": 500,
+      "rewards": [
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        }
+      ],
+      "offlineSupported": true
+    },
+    {
+      "actionId": "gather_v12_core_black_gold",
+      "name": "提炼万帝黑金",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "isL2Station": false,
+      "durationSec": 7.5,
+      "primordialPointsPerHour": 0,
+      "actionsPerHour": 480,
+      "rewards": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        }
+      ],
+      "offlineSupported": true
+    }
+  ],
+  "singleSlotComparisonSummary": {
+    "note": "严格遵守单槽互斥原则，不直接相加互斥挂机活动的小时收益。",
+    "preEndingTheoreticalOptimalMixedRate": 332.21,
+    "postEndingBestSingleActivityOnline": {
+      "activity": "狂信诡帝连续在线刷怪 (v12_mob_altar_zealot_emperor)",
+      "pointsPerHour": 1136.84,
+      "zealotOnlinePtsPerHour": 1136.84,
+      "explore8NodeRotationPtsPerHour": 693.33,
+      "protectorAlonePtsPerHour": 26.9719
+    },
+    "postEndingRepresentativeMixedOnline": {
+      "protectorPlusZealotPtsPerHour": 1152.47,
+      "protectorPlusExplore8NodePtsPerHour": 709.89,
+      "bestMixedOnlinePtsPerHour": 1152.47,
+      "activitySwitchOverheadSecPerSwap": 5
+    },
+    "postEndingOfflineReality": {
+      "protectorOffline1hPts": 18,
+      "zealotOffline1hPts": 6,
+      "zealotOfflineMaxPerSessionPts": 6,
+      "exploreOfflinePts": 0,
+      "conclusion": "离线挂机收益严重断崖：祭坛护法 1h 最多 18 点；狂信诡帝受 offlineSystem.ts:1623 每次离线最多结算 10 杀限制，单次离线无论时长最多仅得 6.0 点；重复探索不支持离线。"
+    },
+    "preVsPostEndingGap": {
+      "onlineBestMixedRatio": 0.29,
+      "offlineEffectiveGap": "离线挂机与 300-350 点/h 目标存在 16x-55x 缺口。"
+    }
+  }
+}

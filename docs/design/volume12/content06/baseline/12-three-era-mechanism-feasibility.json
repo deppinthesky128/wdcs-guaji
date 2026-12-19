@@ -1,0 +1,60 @@
+{
+  "stage": "Stage XII-CONTENT-06-AUDIT-01",
+  "wp": "WP-11",
+  "generatedAt": "2026-12-19T11:35:19.300Z",
+  "status": "CANDIDATE_NOT_FROZEN",
+  "wiredToProduction": false,
+  "boundariesRespected": {
+    "noNewPlayerRealm": true,
+    "noBeyondJidaoBreakthrough": true,
+    "noUnfrozenAuthoritySystem": true,
+    "realmsLengthFixedAt30": true
+  },
+  "phaseBlueprint": [
+    {
+      "phase": 1,
+      "name": "过去之棺（纪元残响）",
+      "hpBand": "100% -> 75%",
+      "lawShift": "高护盾 + 历史回响减伤，利好高攻破盾流与均衡流",
+      "finiteMechanics": "1 次 12% MaxHP 护盾"
+    },
+    {
+      "phase": 2,
+      "name": "现在之棺（现世镇压）",
+      "hpBand": "75% -> 45%",
+      "lawShift": "现世法则压制（输出 -15%）+ 有限反击（封顶），利好防御/生命流稳定换血",
+      "finiteMechanics": "周期技能 + 封顶反击"
+    },
+    {
+      "phase": 3,
+      "name": "未来之棺（寂灭预演）",
+      "hpBand": "45% -> 18%",
+      "lawShift": "高攻频节奏 + 1 次有限重聚（最多回复 12% MaxHP），检验持续生存与爆发窗口",
+      "finiteMechanics": "1 次有限重聚 + 护盾"
+    },
+    {
+      "phase": 4,
+      "name": "三世归一（终极对决）",
+      "hpBand": "18% -> 0%",
+      "lawShift": "三世法则合流，解除部分压制进入双向高烈度决胜，无无限回血与无敌死锁",
+      "finiteMechanics": "最终护盾 + 终结判定"
+    }
+  ],
+  "engineeringArchitectureRecommendation": {
+    "reuseBossPhaseEngine": true,
+    "needIndependentMechHookModule": true,
+    "suggestedModuleName": "src/game/systems/volume12C06ThreeEraMech.ts (未来 IMPL 阶段，本阶段不创建)",
+    "needIndependentChallengeState": true,
+    "rationale": [
+      "bossPhaseEngine.ts 已成熟支持 phases[]、shieldHpRatio、periodicHeal、playerOutputDebuff、bossSkillCooldowns 及确定性快照，可直接作为阶段骨架。",
+      "参照 volume12C05CombatMech.ts 的解耦模式，新增独立钩子模块处理三世法则切换、流派差异化反馈与有限反击，避免污染旧 V11/V12 Boss 逻辑。",
+      "独立挑战状态（如 volume12.c06ThreeEraChallenge）记录当前层级、失败重试计数与准备物消耗，严禁复用已封板的 altarFinalBattle 状态机。"
+    ],
+    "buildDiversitySupport": {
+      "allAttackBuild": "快速击穿过去之棺护盾与未来之棺重聚窗口，需通过准备物与闪避/丹药渡过现在之棺反击。",
+      "allDefenseBuild": "极高减伤稳吃现在/未来之棺高压输出，靠持久战在 TTK 上限内稳定取胜。",
+      "allHealthBuild": "高血池容错吸收爆发与反击，配合百分比/固定恢复稳步消耗。",
+      "balancedBuild": "全阶段平滑无明显短板，为默认推荐胜路。"
+    }
+  }
+}

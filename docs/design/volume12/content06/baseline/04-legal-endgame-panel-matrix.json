@@ -1,0 +1,493 @@
+{
+  "stage": "Stage XII-CONTENT-06-AUDIT-01",
+  "wp": "WP-03",
+  "generatedAt": "2026-12-19T11:35:19.085Z",
+  "verificationMethod": "REAL_PRODUCTION_ENGINE_SOURCE_ACCOUNTED",
+  "onceEntitlementBudgetReconciliation": {
+    "theoreticalFullOnceBudgetPoints": 34730,
+    "theoreticalFullOnceBudgetUnits": 347300,
+    "theoreticalFullOnceRowCount": 137,
+    "d3TerminalReplayClaimedPoints": 25900,
+    "d3TerminalReplayClaimedUnits": 259000,
+    "d3TerminalReplayBreakdown": "四源祭柱首破 6,400 + 高原意识首败 6,500 + 永久寂灭与真结局联合事务 13,000 = 25,900 点",
+    "preTerminalOnceBudgetPoints": 8830,
+    "preTerminalOnceNote": "其余 8,830 点来自 C05 主线/支线任务、探索节点、终局机关推演、护法首杀与十祖首压（在完整自然流程中均可合法结算，但在 D3 零预付终局快照中未预先注入，保持严格零虚构对账）。",
+    "categoryBreakdown": {
+      "main_quest": {
+        "count": 3,
+        "points": 200,
+        "units": 2000
+      },
+      "explore_main": {
+        "count": 30,
+        "points": 376,
+        "units": 3760
+      },
+      "explore_side": {
+        "count": 16,
+        "points": 118,
+        "units": 1180
+      },
+      "explore_hidden": {
+        "count": 12,
+        "points": 142,
+        "units": 1420
+      },
+      "explore_repeat": {
+        "count": 8,
+        "points": 106,
+        "units": 1060
+      },
+      "puzzle_stage": {
+        "count": 41,
+        "points": 486,
+        "units": 4860
+      },
+      "side_quest": {
+        "count": 10,
+        "points": 252,
+        "units": 2520
+      },
+      "boss_first": {
+        "count": 1,
+        "points": 150,
+        "units": 1500
+      },
+      "ancestor_first": {
+        "count": 10,
+        "points": 7000,
+        "units": 70000
+      },
+      "altar_node_first": {
+        "count": 4,
+        "points": 6400,
+        "units": 64000
+      },
+      "boss_terminal_once": {
+        "count": 1,
+        "points": 6500,
+        "units": 65000
+      },
+      "terminal_true_ending_tx": {
+        "count": 1,
+        "points": 13000,
+        "units": 130000
+      }
+    },
+    "full34730BalancedReferenceOnT1Base": {
+      "note": "若玩家完整清空全部 137 条一次性来源（34,730点）按 40/30/30 分配，在 T0 基础上的增量参考：",
+      "addedAtk": 2.2227199999999997e+28,
+      "addedDef": 5.4178799999999995e+28,
+      "addedHp": 5.41788e+29,
+      "resultingAtk": 7.878328244170588e+28,
+      "resultingDef": 2.0853385800106313e+29,
+      "resultingMaxHp": 2.1061879800170107e+30
+    }
+  },
+  "t0OverviewUnclaimed": {
+    "claimableUnits": 259000,
+    "claimablePoints": 25900
+  },
+  "panels": [
+    {
+      "tierId": "T0",
+      "label": "刚完成真结局，未分配本源属性（推荐D3 +12，无冠甲）",
+      "dPanelBase": "D3",
+      "strategy": "none",
+      "strengtheningLevel": 12,
+      "hasCrownArmor": false,
+      "hasNetherworldRing": true,
+      "hasCopperCoffinDrops": false,
+      "exploreBonusZeroed": true,
+      "claimedOnceUnits": 0,
+      "claimedOncePoints": 0,
+      "allocatedPoints": 0,
+      "allocatedSplit": {
+        "attack": 0,
+        "defense": 0,
+        "health": 0
+      },
+      "ledgerConserved": true,
+      "multipliers": {
+        "mRealm": 300,
+        "mGear": 12.5,
+        "mSys": 1.62,
+        "mPanel": 6075
+      },
+      "stats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55,
+        "combatPower": 8.956181314197531e+29
+      },
+      "c05PrimordialBonus": {
+        "atk": 0,
+        "def": 0,
+        "maxHp": 0,
+        "allocated": {
+          "attack": 0,
+          "defense": 0,
+          "health": 0
+        }
+      }
+    },
+    {
+      "tierId": "T1",
+      "label": "推荐装备D3(+12)，已领取实际合法一次性权益，40/30/30均衡分配",
+      "dPanelBase": "D3",
+      "strategy": "balanced_40_30_30",
+      "strengtheningLevel": 12,
+      "hasCrownArmor": false,
+      "hasNetherworldRing": true,
+      "hasCopperCoffinDrops": false,
+      "exploreBonusZeroed": true,
+      "claimedOnceUnits": 259000,
+      "claimedOncePoints": 25900,
+      "allocatedPoints": 25900,
+      "allocatedSplit": {
+        "attack": 10360,
+        "defense": 7770,
+        "health": 7770
+      },
+      "ledgerConserved": true,
+      "multipliers": {
+        "mRealm": 300,
+        "mGear": 12.5,
+        "mSys": 1.62,
+        "mPanel": 6075
+      },
+      "stats": {
+        "atk": 7.313208244170588e+28,
+        "def": 1.9475905800106316e+29,
+        "maxHp": 1.9684399800170105e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55,
+        "combatPower": 1.1345197314197532e+30
+      },
+      "c05PrimordialBonus": {
+        "atk": 1.6576e+28,
+        "def": 4.0404e+28,
+        "maxHp": 4.0403999999999996e+29,
+        "allocated": {
+          "attack": 10360,
+          "defense": 7770,
+          "health": 7770
+        }
+      }
+    },
+    {
+      "tierId": "T2",
+      "label": "高配装备D4(+15含合法冠甲)，已领取实际合法一次性权益，40/30/30均衡分配",
+      "dPanelBase": "D4",
+      "strategy": "balanced_40_30_30",
+      "strengtheningLevel": 15,
+      "hasCrownArmor": true,
+      "hasNetherworldRing": true,
+      "hasCopperCoffinDrops": false,
+      "exploreBonusZeroed": true,
+      "claimedOnceUnits": 259000,
+      "claimedOncePoints": 25900,
+      "allocatedPoints": 25900,
+      "allocatedSplit": {
+        "attack": 10360,
+        "defense": 7770,
+        "health": 7770
+      },
+      "ledgerConserved": true,
+      "multipliers": {
+        "mRealm": 300,
+        "mGear": 12.5,
+        "mSys": 1.62,
+        "mPanel": 6075
+      },
+      "stats": {
+        "atk": 8.873387800170585e+28,
+        "def": 2.8483162500106314e+29,
+        "maxHp": 2.8720087500170106e+30,
+        "maxQi": 7.0200000001200005e+25,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55,
+        "combatPower": 1.599407294611753e+30
+      },
+      "c05PrimordialBonus": {
+        "atk": 1.6576e+28,
+        "def": 4.0404e+28,
+        "maxHp": 4.0403999999999996e+29,
+        "allocated": {
+          "attack": 10360,
+          "defense": 7770,
+          "health": 7770
+        }
+      }
+    },
+    {
+      "tierId": "T3",
+      "label": "合法+20装备终局面板(D4+20)，已领取实际合法一次性权益，40/30/30均衡分配",
+      "dPanelBase": "D4",
+      "strategy": "balanced_40_30_30",
+      "strengtheningLevel": 20,
+      "hasCrownArmor": true,
+      "hasNetherworldRing": true,
+      "hasCopperCoffinDrops": false,
+      "exploreBonusZeroed": true,
+      "claimedOnceUnits": 259000,
+      "claimedOncePoints": 25900,
+      "allocatedPoints": 25900,
+      "allocatedSplit": {
+        "attack": 10360,
+        "defense": 7770,
+        "health": 7770
+      },
+      "ledgerConserved": true,
+      "multipliers": {
+        "mRealm": 300,
+        "mGear": 12.5,
+        "mSys": 1.62,
+        "mPanel": 6075
+      },
+      "stats": {
+        "atk": 1.031654536017059e+29,
+        "def": 3.337171500010632e+29,
+        "maxHp": 3.36560250001701e+30,
+        "maxQi": 8.42400000012e+25,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55,
+        "combatPower": 1.8715084335317527e+30
+      },
+      "c05PrimordialBonus": {
+        "atk": 1.6576e+28,
+        "def": 4.0404e+28,
+        "maxHp": 4.0403999999999996e+29,
+        "allocated": {
+          "attack": 10360,
+          "defense": 7770,
+          "health": 7770
+        }
+      }
+    },
+    {
+      "tierId": "T4",
+      "label": "无古地府、无冠甲合法替代终局面板(D5+12)，已领取实际合法一次性权益，40/30/30均衡分配",
+      "dPanelBase": "D5",
+      "strategy": "balanced_40_30_30",
+      "strengtheningLevel": 12,
+      "hasCrownArmor": false,
+      "hasNetherworldRing": false,
+      "hasCopperCoffinDrops": false,
+      "exploreBonusZeroed": true,
+      "claimedOnceUnits": 259000,
+      "claimedOncePoints": 25900,
+      "allocatedPoints": 25900,
+      "allocatedSplit": {
+        "attack": 10360,
+        "defense": 7770,
+        "health": 7770
+      },
+      "ledgerConserved": true,
+      "multipliers": {
+        "mRealm": 300,
+        "mGear": 12.5,
+        "mSys": 1.62,
+        "mPanel": 6075
+      },
+      "stats": {
+        "atk": 7.200697906698588e+28,
+        "def": 1.8885590735806315e+29,
+        "maxHp": 1.9094204146070105e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "attackSpeed": 3.2,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55,
+        "combatPower": 1.1037675346872492e+30
+      },
+      "c05PrimordialBonus": {
+        "atk": 1.6576e+28,
+        "def": 4.0404e+28,
+        "maxHp": 4.0403999999999996e+29,
+        "allocated": {
+          "attack": 10360,
+          "defense": 7770,
+          "health": 7770
+        }
+      }
+    },
+    {
+      "tierId": "T5",
+      "label": "一次性权益全攻击分配对照（基于T1推荐装备）",
+      "dPanelBase": "D3",
+      "strategy": "all_attack",
+      "strengtheningLevel": 12,
+      "hasCrownArmor": false,
+      "hasNetherworldRing": true,
+      "hasCopperCoffinDrops": false,
+      "exploreBonusZeroed": true,
+      "claimedOnceUnits": 259000,
+      "claimedOncePoints": 25900,
+      "allocatedPoints": 25900,
+      "allocatedSplit": {
+        "attack": 25900,
+        "defense": 0,
+        "health": 0
+      },
+      "ledgerConserved": true,
+      "multipliers": {
+        "mRealm": 300,
+        "mGear": 12.5,
+        "mSys": 1.62,
+        "mPanel": 6075
+      },
+      "stats": {
+        "atk": 9.799608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55,
+        "combatPower": 1.0282261314197531e+30
+      },
+      "c05PrimordialBonus": {
+        "atk": 4.144e+28,
+        "def": 0,
+        "maxHp": 0,
+        "allocated": {
+          "attack": 25900,
+          "defense": 0,
+          "health": 0
+        }
+      }
+    },
+    {
+      "tierId": "T6",
+      "label": "一次性权益全防御分配对照（基于T1推荐装备）",
+      "dPanelBase": "D3",
+      "strategy": "all_defense",
+      "strengtheningLevel": 12,
+      "hasCrownArmor": false,
+      "hasNetherworldRing": true,
+      "hasCopperCoffinDrops": false,
+      "exploreBonusZeroed": true,
+      "claimedOnceUnits": 259000,
+      "claimedOncePoints": 25900,
+      "allocatedPoints": 25900,
+      "allocatedSplit": {
+        "attack": 0,
+        "defense": 25900,
+        "health": 0
+      },
+      "ledgerConserved": true,
+      "multipliers": {
+        "mRealm": 300,
+        "mGear": 12.5,
+        "mSys": 1.62,
+        "mPanel": 6075
+      },
+      "stats": {
+        "atk": 5.655608244170588e+28,
+        "def": 2.8903505800106316e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55,
+        "combatPower": 1.2188501314197531e+30
+      },
+      "c05PrimordialBonus": {
+        "atk": 0,
+        "def": 1.3468e+29,
+        "maxHp": 0,
+        "allocated": {
+          "attack": 0,
+          "defense": 25900,
+          "health": 0
+        }
+      }
+    },
+    {
+      "tierId": "T7",
+      "label": "一次性权益全生命分配对照（基于T1推荐装备）",
+      "dPanelBase": "D3",
+      "strategy": "all_health",
+      "strengtheningLevel": 12,
+      "hasCrownArmor": false,
+      "hasNetherworldRing": true,
+      "hasCopperCoffinDrops": false,
+      "exploreBonusZeroed": true,
+      "claimedOnceUnits": 259000,
+      "claimedOncePoints": 25900,
+      "allocatedPoints": 25900,
+      "allocatedSplit": {
+        "attack": 0,
+        "defense": 0,
+        "health": 25900
+      },
+      "ledgerConserved": true,
+      "multipliers": {
+        "mRealm": 300,
+        "mGear": 12.5,
+        "mSys": 1.62,
+        "mPanel": 6075
+      },
+      "stats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 2.9111999800170105e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55,
+        "combatPower": 1.191914131419753e+30
+      },
+      "c05PrimordialBonus": {
+        "atk": 0,
+        "def": 0,
+        "maxHp": 1.3467999999999998e+30,
+        "allocated": {
+          "attack": 0,
+          "defense": 0,
+          "health": 25900
+        }
+      }
+    }
+  ]
+}

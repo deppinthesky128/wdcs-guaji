@@ -1,0 +1,111 @@
+{
+  "stage": "Stage XII-CONTENT-06-AUDIT-01",
+  "wp": "WP-10",
+  "generatedAt": "2026-12-19T11:35:19.299Z",
+  "status": "CANDIDATE_NOT_FROZEN",
+  "wiredToProduction": false,
+  "designPrinciples": [
+    "严禁以自然日/固定挂机天数作为强制解锁条件（仅作为有效挂机时长下的成长参考锚点）。",
+    "严禁根据玩家当前属性动态无限缩放 Boss 数值；采用固定难度层级。",
+    "无古地府路线与无始祖冠甲路线在每档均保留合法胜路。"
+  ],
+  "tiers": [
+    {
+      "tier": "TIER_1_POST_ENDING_ENTRY",
+      "name": "一阶·初窥铜棺（完成真结局即可尝试）",
+      "effectiveIdleHoursAssumed": 0,
+      "calendarAssumption": "0 额外挂机时长（真结局 T1/T2 基线）",
+      "recommendedPlayer": {
+        "atk": 7.5e+28,
+        "def": 2e+29,
+        "maxHp": 2e+30
+      },
+      "candidateBoss": {
+        "hp": 8.5e+30,
+        "atk": 6.2e+28,
+        "def": 1.4e+29
+      },
+      "targetTtkSec": [
+        45,
+        75
+      ],
+      "targetMinHpRatio": 0.45,
+      "healDemand": "基础自愈 + 常规战斗丹药即可，无需极端堆血",
+      "mechanismComplexity": "单核心机制（过去之棺投影：有限护盾 15% + 周期法则波）",
+      "noNetherworldRoute": "可行（T4 面板配 1-2 天净化或合理攻防分配即可通关）",
+      "noCrownArmorRoute": "可行（D3/D6 面板原生达标）"
+    },
+    {
+      "tier": "TIER_2_SHORT_TERM_GROWTH",
+      "name": "二阶·溯古镇渊（7-14天有效成长）",
+      "effectiveIdleHoursAssumed": "56-112 小时（按每日 8h 有效挂机 × 7-14 天，325点/h -> 新增 18,200~36,400 点）",
+      "recommendedPlayer": {
+        "atk": 9.5e+28,
+        "def": 2.5e+29,
+        "maxHp": 2.6e+30
+      },
+      "candidateBoss": {
+        "hp": 1.6e+31,
+        "atk": 8.5e+28,
+        "def": 1.9e+29
+      },
+      "targetTtkSec": [
+        55,
+        90
+      ],
+      "targetMinHpRatio": 0.38,
+      "healDemand": "需一定防御/生命分配或中阶恢复丹药",
+      "mechanismComplexity": "双阶段（过去之棺 -> 现在之棺，含有限护盾与轻度法则压制 15%）",
+      "noNetherworldRoute": "可行（约多需 12-18 小时有效成长补齐幽冥戒差值）",
+      "noCrownArmorRoute": "可行（+15/+20 非冠甲胸甲配合本源塑道完全达标）"
+    },
+    {
+      "tier": "TIER_3_MID_TERM_GROWTH",
+      "name": "三阶·断今截道（30-60天有效成长）",
+      "effectiveIdleHoursAssumed": "240-480 小时（按每日 8h 有效挂机 × 30-60 天，325点/h -> 新增 78,000~156,000 点）",
+      "recommendedPlayer": {
+        "atk": 1.5e+29,
+        "def": 4.2e+29,
+        "maxHp": 4.3e+30
+      },
+      "candidateBoss": {
+        "hp": 3.5e+31,
+        "atk": 1.4e+29,
+        "def": 3e+29
+      },
+      "targetTtkSec": [
+        65,
+        110
+      ],
+      "targetMinHpRatio": 0.32,
+      "healDemand": "要求攻防血三围均衡或携带高阶恢复与减伤准备",
+      "mechanismComplexity": "三阶段（过去/现在/未来三棺轮转 + 1 次有限重聚 15%HP + 有限反击）",
+      "noNetherworldRoute": "可行（本源塑道增量已远超幽冥戒面板差，差距 < 5%）",
+      "noCrownArmorRoute": "可行（本源塑道主导面板，无冠甲差距 < 8%）"
+    },
+    {
+      "tier": "TIER_4_LONG_TERM_PINNACLE",
+      "name": "四阶·三世归一（90天以上长期成长）",
+      "effectiveIdleHoursAssumed": "720-1,440 小时（按每日 8h 有效挂机 × 90-180 天，325-500点/h -> 新增 234,000~720,000 点）",
+      "recommendedPlayer": {
+        "atk": 3e+29,
+        "def": 8.5e+29,
+        "maxHp": 8.5e+30
+      },
+      "candidateBoss": {
+        "hp": 9e+31,
+        "atk": 2.8e+29,
+        "def": 6e+29
+      },
+      "targetTtkSec": [
+        75,
+        130
+      ],
+      "targetMinHpRatio": 0.28,
+      "healDemand": "要求完整终局准备（万道归源准备物 + 合理三围配比）",
+      "mechanismComplexity": "完整四阶段（过去之棺 -> 现在之棺 -> 未来之棺 -> 三世归一，阶段法则切换 + 有限护盾/恢复/反击）",
+      "noNetherworldRoute": "完全可行（90天+ 本源塑道占比 > 70%，装备细微差异可被完全覆盖）",
+      "noCrownArmorRoute": "完全可行（+20 替代胸甲 + 本源塑道完全达标）"
+    }
+  ]
+}

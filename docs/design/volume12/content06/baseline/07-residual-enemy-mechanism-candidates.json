@@ -1,0 +1,104 @@
+{
+  "stage": "Stage XII-CONTENT-06-AUDIT-01",
+  "wp": "WP-06",
+  "generatedAt": "2026-12-19T11:35:19.096Z",
+  "status": "CANDIDATE_NOT_FROZEN",
+  "loreConstraints": {
+    "forbidTenAncestors": true,
+    "forbidPlateauConsciousness": true,
+    "forbidRevivingTerminatedCharacters": true,
+    "allowedEnemyArchetypes": [
+      "无主黑暗物质",
+      "破碎原初法则",
+      "残余本源",
+      "失控祭祀力量"
+    ]
+  },
+  "mechanismCatalog": [
+    {
+      "id": "finite_shield",
+      "name": "有限护盾",
+      "existingEngine": "bossPhaseEngine.ts (shieldHpRatio)",
+      "idleSuitability": "SUITABLE_FOR_IDLE",
+      "onlineOnly": false,
+      "note": "固定次数/比例护盾，离线与在线共享同一确定性扣减公式。"
+    },
+    {
+      "id": "finite_heal",
+      "name": "有限恢复",
+      "existingEngine": "bossPhaseEngine.ts (periodicHeal + channelTotals)",
+      "idleSuitability": "SUITABLE_WITH_CAP",
+      "onlineOnly": false,
+      "note": "必须有严格总回复上限（例如 <= 20% MaxHP），严禁无限回血导致挂机死锁。"
+    },
+    {
+      "id": "phase_switch",
+      "name": "多阶段切换",
+      "existingEngine": "bossPhaseEngine.ts (phases[])",
+      "idleSuitability": "SUITABLE_FOR_BOSS_IDLE_OR_ONLINE",
+      "onlineOnly": false,
+      "note": "适合分层残余精英首领，在线/离线引擎已原生支持。"
+    },
+    {
+      "id": "erosion",
+      "name": "残余侵蚀",
+      "existingEngine": "volume12C05CombatMech.ts / darkErosionSystem.ts",
+      "idleSuitability": "SUITABLE_IF_BOUNDED_IN_COMBAT",
+      "onlineOnly": false,
+      "note": "仅限单场战斗内可衰减/可抵御的数值侵蚀，不得触发全局不可逆堕化结局。"
+    },
+    {
+      "id": "law_suppression",
+      "name": "破碎法则压制",
+      "existingEngine": "bossPhaseEngine.ts (playerOutputDebuff)",
+      "idleSuitability": "SUITABLE_FOR_FIXED_TIER",
+      "onlineOnly": false,
+      "note": "固定比例压制（如 10%-25%），检验玩家本源属性与防御配比。"
+    },
+    {
+      "id": "counterattack",
+      "name": "有限反击/反伤",
+      "existingEngine": "combatSystem.ts / volume12C05CombatMech.ts",
+      "idleSuitability": "SUITABLE_IF_CAPPED",
+      "onlineOnly": false,
+      "note": "需封顶单次反击伤害，检验生命/防御流派价值。"
+    },
+    {
+      "id": "periodic_skills",
+      "name": "周期技能轮转",
+      "existingEngine": "bossPhaseEngine.ts (bossSkillCooldowns)",
+      "idleSuitability": "SUITABLE_FOR_IDLE",
+      "onlineOnly": false,
+      "note": "确定性冷却轮转，在线与离线完全同构。"
+    },
+    {
+      "id": "finite_in_combat_recondensation",
+      "name": "有限战斗内重聚",
+      "existingEngine": "bossPhaseEngine.ts (revivalHeal + maxRevivals=1)",
+      "idleSuitability": "ONLINE_RECOMMENDED_OR_CAPPED_BOSS",
+      "onlineOnly": true,
+      "note": "单场最多 1 次有限重聚（非始祖复活，属无主暗质回流），适合分层首领检验爆发。"
+    },
+    {
+      "id": "fixed_difficulty_tiers",
+      "name": "固定难度层级（T1-T4）",
+      "existingEngine": "MONSTERS 独立静态定义",
+      "idleSuitability": "SUITABLE_FOR_IDLE",
+      "onlineOnly": false,
+      "note": "严禁随玩家属性动态缩放，玩家通过本源塑道成长直观碾压低层、进阶高层。"
+    }
+  ],
+  "splitSummary": {
+    "suitableForLongTermIdle": [
+      "finite_shield",
+      "finite_heal (strict cap)",
+      "law_suppression (mild fixed)",
+      "periodic_skills",
+      "fixed_difficulty_tiers"
+    ],
+    "requiresOnlineOperation": [
+      "interactive_window_break (若引入类似破源窗口的主动打断)",
+      "finite_in_combat_recondensation (高危爆发窗口)"
+    ]
+  }
+}

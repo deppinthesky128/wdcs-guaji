@@ -1,0 +1,529 @@
+{
+  "stage": "Stage XII-CONTENT-06-AUDIT-01",
+  "wp": "WP-09",
+  "generatedAt": "2026-12-19T11:35:19.298Z",
+  "targetBoss": {
+    "id": "special_boss_copper_coffin_lord",
+    "hp": 3.14e+39,
+    "atk": 8.57e+36,
+    "def": 3.95e+36,
+    "productionValuesUntouched": true
+  },
+  "verdict": {
+    "reachableWinRouteExistsUnderCurrentNumbers": false,
+    "orderOfMagnitudeGap": {
+      "hpRatioBossToT3Player": 933000000,
+      "atkRatioBossToT3PlayerHp": 2546000,
+      "defRatioBossToT3PlayerAtk": 38290000
+    },
+    "conclusion": "存在不可跨越的 10^7 至 10^9 量级数值断层：T3(+20) 玩家攻击约 10^29、气血约 10^30，而三世铜棺之主 HP=3.14e39、ATK=8.57e36、DEF=3.95e36。实测 T0-T7 全部被秒杀（生存 <= 1s）；即便以 1200 点/h × 24h/d 满挂 365 天（10,512,000 点全攻击），攻击也仅 1.69e31，仍比 Boss 防御 3.95e36 低 233,000 倍，不存在任何长期可达胜路。"
+  },
+  "t0ToT7Matrix": [
+    {
+      "label": "T0 (刚完成真结局，未分配本源属性（推荐D3 +12，无冠甲）)",
+      "verificationLayer": "ISOLATED_PRODUCTION_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 1.016859987011057e+30,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 1.6947666450184286e+30,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 7.717752900053157e+28,
+        "atkToBossDefRatio": 1.4317995554862248e-8,
+        "bossAtkToPlayerHpRatio": 5478138.65345793,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    },
+    {
+      "label": "T1 (推荐装备D3(+12)，已领取实际合法一次性权益，40/30/30均衡分配)",
+      "verificationLayer": "ISOLATED_PRODUCTION_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 7.313208244170588e+28,
+        "def": 1.9475905800106316e+29,
+        "maxHp": 1.9684399800170105e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 1.279485987011057e+30,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 2.1324766450184282e+30,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 9.737952900053158e+28,
+        "atkToBossDefRatio": 1.851445125106478e-8,
+        "bossAtkToPlayerHpRatio": 4353701.45241916,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    },
+    {
+      "label": "T2 (高配装备D4(+15含合法冠甲)，已领取实际合法一次性权益，40/30/30均衡分配)",
+      "verificationLayer": "ISOLATED_PRODUCTION_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 8.873387800170585e+28,
+        "def": 2.8483162500106314e+29,
+        "maxHp": 2.8720087500170106e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 1.866805687511057e+30,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 3.1113428125184287e+30,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 1.4241581250053157e+29,
+        "atkToBossDefRatio": 2.2464272911824267e-8,
+        "bossAtkToPlayerHpRatio": 2983974.195743394,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    },
+    {
+      "label": "T3 (合法+20装备终局面板(D4+20)，已领取实际合法一次性权益，40/30/30均衡分配)",
+      "verificationLayer": "ISOLATED_PRODUCTION_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 1.031654536017059e+29,
+        "def": 3.337171500010632e+29,
+        "maxHp": 3.36560250001701e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 2.1876416250110564e+30,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 3.646069375018427e+30,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 1.668585750005316e+29,
+        "atkToBossDefRatio": 2.611783635486225e-8,
+        "bossAtkToPlayerHpRatio": 2546349.4277641783,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    },
+    {
+      "label": "T4 (无古地府、无冠甲合法替代终局面板(D5+12)，已领取实际合法一次性权益，40/30/30均衡分配)",
+      "verificationLayer": "ISOLATED_PRODUCTION_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 7.200697906698588e+28,
+        "def": 1.8885590735806315e+29,
+        "maxHp": 1.9094204146070105e+30,
+        "attackSpeed": 3.2,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 1.2411232694945568e+30,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 2.068538782490928e+30,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 9.442795367903157e+28,
+        "atkToBossDefRatio": 1.822961495366731e-8,
+        "bossAtkToPlayerHpRatio": 4488272.951540557,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    },
+    {
+      "label": "T5 (一次性权益全攻击分配对照（基于T1推荐装备）)",
+      "verificationLayer": "ISOLATED_PRODUCTION_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 9.799608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 1.016859987011057e+30,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 1.6947666450184286e+30,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 7.717752900053157e+28,
+        "atkToBossDefRatio": 2.4809134795368577e-8,
+        "bossAtkToPlayerHpRatio": 5478138.65345793,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    },
+    {
+      "label": "T6 (一次性权益全防御分配对照（基于T1推荐装备）)",
+      "verificationLayer": "ISOLATED_PRODUCTION_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 2.8903505800106316e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 1.016859987011057e+30,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 1.6947666450184286e+30,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 1.4451752900053158e+29,
+        "atkToBossDefRatio": 1.4317995554862248e-8,
+        "bossAtkToPlayerHpRatio": 5478138.65345793,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    },
+    {
+      "label": "T7 (一次性权益全生命分配对照（基于T1推荐装备）)",
+      "verificationLayer": "ISOLATED_PRODUCTION_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 2.9111999800170105e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 1.892279987011057e+30,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 3.153799978351762e+30,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 7.717752900053157e+28,
+        "atkToBossDefRatio": 1.4317995554862248e-8,
+        "bossAtkToPlayerHpRatio": 2943803.2628558637,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    }
+  ],
+  "longTermGrowthMatrix": [
+    {
+      "label": "7天成长 (325点/h × 8h/d = 18,200点, 40/30/30)",
+      "verificationLayer": "SIMULATED_ENTITLEMENT_ISOLATED_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 1.1481345360170588e+29,
+        "def": 3.6210915000106316e+29,
+        "maxHp": 3.64952250001701e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 2.3721896250110564e+30,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 3.953649375018427e+30,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 1.8105457500053158e+29,
+        "atkToBossDefRatio": 2.9066697114355917e-8,
+        "bossAtkToPlayerHpRatio": 2348252.408352067,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    },
+    {
+      "label": "30天成长 (325点/h × 8h/d = 78,000点, 40/30/30)",
+      "verificationLayer": "SIMULATED_ENTITLEMENT_ISOLATED_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 1.5308545360170588e+29,
+        "def": 4.553971500010631e+29,
+        "maxHp": 4.58240250001701e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 2.9785616250110563e+30,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 4.964269375018427e+30,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 2.2769857500053156e+29,
+        "atkToBossDefRatio": 3.875581103840655e-8,
+        "bossAtkToPlayerHpRatio": 1870198.002023652,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    },
+    {
+      "label": "90天成长 (325点/h × 8h/d = 234,000点, 40/30/30)",
+      "verificationLayer": "SIMULATED_ENTITLEMENT_ISOLATED_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 2.529254536017059e+29,
+        "def": 6.987571500010631e+29,
+        "maxHp": 7.01600250001701e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 4.560401625011057e+30,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 7.600669375018428e+30,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 3.493785750005316e+29,
+        "atkToBossDefRatio": 6.403176040549516e-8,
+        "bossAtkToPlayerHpRatio": 1221493.2933645935,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    },
+    {
+      "label": "180天成长 (325点/h × 8h/d = 468,000点, 40/30/30)",
+      "verificationLayer": "SIMULATED_ENTITLEMENT_ISOLATED_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 4.026854536017058e+29,
+        "def": 1.063797150001063e+30,
+        "maxHp": 1.066640250001701e+31,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 6.933161625011056e+30,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 1.1555269375018427e+31,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 5.318985750005315e+29,
+        "atkToBossDefRatio": 1.0194568445612806e-7,
+        "bossAtkToPlayerHpRatio": 803457.3981233442,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    },
+    {
+      "label": "365天成长 (325点/h × 8h/d = 949,000点, 40/30/30)",
+      "verificationLayer": "SIMULATED_ENTITLEMENT_ISOLATED_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 7.105254536017058e+29,
+        "def": 1.814157150001063e+30,
+        "maxHp": 1.817000250001701e+31,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 1.1810501625011055e+31,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 1.9684169375018427e+31,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 9.070785750005315e+29,
+        "atkToBossDefRatio": 1.7987986167131791e-7,
+        "bossAtkToPlayerHpRatio": 471656.5118795101,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    },
+    {
+      "label": "365天极限上限 (1200点/h × 24h/d = 10,512,000点, 全攻击)",
+      "verificationLayer": "SIMULATED_ENTITLEMENT_ISOLATED_ENGINE_SIMULATION",
+      "playerStats": {
+        "atk": 1.6922365453601704e+31,
+        "def": 3.337171500010632e+29,
+        "maxHp": 3.36560250001701e+30,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65
+      },
+      "isolatedEngineSim": {
+        "won": false,
+        "reason": "PLAYER_DEFEATED",
+        "survivalSec": 0.6,
+        "totalPlayerDamage": 0,
+        "totalBossDamage": 2.1876416250110564e+30,
+        "effectivePlayerDps": 0,
+        "effectiveBossDps": 3.646069375018427e+30,
+        "bossHpDepletedRatio": 0,
+        "phasesTriggered": [
+          1
+        ]
+      },
+      "formulaDiagnostics": {
+        "effectivePlayerHitChance": 0.54,
+        "effectiveBossHitChance": 0.774,
+        "bossEffectiveDefAfterArmorPen": 1.3825e+36,
+        "playerEffectiveDefAfterBossIgnoreDef": 1.668585750005316e+29,
+        "atkToBossDefRatio": 0.000004284143152810558,
+        "bossAtkToPlayerHpRatio": 2546349.4277641783,
+        "theoreticalTtkSecFromMeasuredDps": null,
+        "theoreticalTtkYearsFromMeasuredDps": null
+      }
+    }
+  ]
+}

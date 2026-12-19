@@ -1,0 +1,253 @@
+{
+  "stage": "Stage XII-CONTENT-06-AUDIT-01",
+  "wp": "WP-07",
+  "generatedAt": "2026-12-19T11:35:19.108Z",
+  "designConstraints": {
+    "doNotFixExchangeRatios": true,
+    "keepDaoTraceCap150": true,
+    "doNotConsumePermanentAuthority": true,
+    "noMandatoryNetherworldDependency": true
+  },
+  "daoTraceOverflowLedger": {
+    "daoTraceCap": 150,
+    "registeredDaoTraceSourcesCount": 72,
+    "totalDaoTracePointsRegistered": 150,
+    "theoreticalOverflowPointsAbove150": 0,
+    "overflowItemId": "mat_v12_dao_trace_residue",
+    "currentProductionSinkCount": 0,
+    "note": "道痕满 150 后溢出自动转化为 mat_v12_dao_trace_residue，当前在生产中为 0 消费纯闲置材料。"
+  },
+  "summary": {
+    "totalAuditedMaterials": 11,
+    "noSinkCount": 4,
+    "exhaustibleSinkCount": 2,
+    "activeSinkCount": 5
+  },
+  "materials": [
+    {
+      "itemId": "item_v12_netherworld_broken_seal",
+      "name": "轮回破妄印",
+      "bucket": "netherworld_material",
+      "rarity": "primordial",
+      "stackable": false,
+      "inventoryCap": "Number.MAX_SAFE_INTEGER (stackable, no per-item hard cap)",
+      "sourceHint": "XII-H04 轮回源室唯一获取",
+      "gatheringSourcesCount": 0,
+      "monsterDropSourcesCount": 0,
+      "repeatableProductionCapable": false,
+      "recipeConsumers": [],
+      "usedInV12Strengthening": false,
+      "sinkStatus": "CURRENTLY_NO_SINK",
+      "candidateContent06Uses": [
+        "万道归源转化",
+        "本源凝炼辅材",
+        "终极挑战准备消耗"
+      ]
+    },
+    {
+      "itemId": "mat_beyond_jidao_spark",
+      "name": "超脱原初之火",
+      "bucket": "other_endgame",
+      "rarity": "primordial",
+      "stackable": true,
+      "inventoryCap": "Number.MAX_SAFE_INTEGER (stackable, no per-item hard cap)",
+      "sourceHint": "高原祭道厄土十尊诡异始祖掉落",
+      "gatheringSourcesCount": 0,
+      "monsterDropSourcesCount": 20,
+      "repeatableProductionCapable": true,
+      "recipeConsumers": [],
+      "usedInV12Strengthening": false,
+      "sinkStatus": "CURRENTLY_NO_SINK",
+      "candidateContent06Uses": [
+        "万道归源转化",
+        "本源凝炼辅材",
+        "终极挑战准备消耗"
+      ]
+    },
+    {
+      "itemId": "mat_jidao_ash",
+      "name": "祭道源灰",
+      "bucket": "other_endgame",
+      "rarity": "primordial",
+      "stackable": true,
+      "inventoryCap": "Number.MAX_SAFE_INTEGER (stackable, no per-item hard cap)",
+      "sourceHint": "诡异仙帝荒墟十尊首领掉落",
+      "gatheringSourcesCount": 0,
+      "monsterDropSourcesCount": 17,
+      "repeatableProductionCapable": true,
+      "recipeConsumers": [],
+      "usedInV12Strengthening": false,
+      "sinkStatus": "CURRENTLY_NO_SINK",
+      "candidateContent06Uses": [
+        "万道归源转化",
+        "本源凝炼辅材",
+        "终极挑战准备消耗"
+      ]
+    },
+    {
+      "itemId": "mat_v12_burial_iron",
+      "name": "葬土玄铁",
+      "bucket": "v12_core_or_channel_material",
+      "rarity": "immortal",
+      "stackable": true,
+      "inventoryCap": "Number.MAX_SAFE_INTEGER (stackable, no per-item hard cap)",
+      "sourceHint": "天帝葬坑（XII-04~05）采矿",
+      "gatheringSourcesCount": 1,
+      "monsterDropSourcesCount": 3,
+      "repeatableProductionCapable": true,
+      "recipeConsumers": [
+        "craft_v12_t1_soul_river_blade"
+      ],
+      "usedInV12Strengthening": false,
+      "sinkStatus": "ONE_TIME_CRAFT_EXHAUSTIBLE_SINK",
+      "candidateContent06Uses": [
+        "长期强化/终极装备铸造/终极丹药辅材"
+      ]
+    },
+    {
+      "itemId": "mat_v12_core_black_gold",
+      "name": "万帝黑金",
+      "bucket": "v12_core_or_channel_material",
+      "rarity": "primordial",
+      "stackable": true,
+      "inventoryCap": "Number.MAX_SAFE_INTEGER (stackable, no per-item hard cap)",
+      "sourceHint": "高原核心（XII-18~19）采矿与军团首领",
+      "gatheringSourcesCount": 1,
+      "monsterDropSourcesCount": 14,
+      "repeatableProductionCapable": true,
+      "recipeConsumers": [
+        "craft_v12_t3_jidao_origin_sword",
+        "craft_v12_t3_void_step_greaves"
+      ],
+      "usedInV12Strengthening": true,
+      "sinkStatus": "ACTIVE_STRENGTHENING_OR_CRAFT_SINK",
+      "candidateContent06Uses": [
+        "长期强化/终极装备铸造/终极丹药辅材"
+      ]
+    },
+    {
+      "itemId": "mat_v12_fiend_bone_shard",
+      "name": "十凶扭曲道骨",
+      "bucket": "v12_core_or_channel_material",
+      "rarity": "primordial",
+      "stackable": true,
+      "inventoryCap": "Number.MAX_SAFE_INTEGER (stackable, no per-item hard cap)",
+      "sourceHint": "缓冲地带（XII-14~16）猎取或击败十凶",
+      "gatheringSourcesCount": 1,
+      "monsterDropSourcesCount": 11,
+      "repeatableProductionCapable": true,
+      "recipeConsumers": [
+        "craft_v12_t2_ten_fiends_halberd",
+        "craft_v12_t3_jidao_origin_sword"
+      ],
+      "usedInV12Strengthening": true,
+      "sinkStatus": "ACTIVE_STRENGTHENING_OR_CRAFT_SINK",
+      "candidateContent06Uses": [
+        "长期强化/终极装备铸造/终极丹药辅材"
+      ]
+    },
+    {
+      "itemId": "mat_v12_grey_fog_wood",
+      "name": "驱雾灵木",
+      "bucket": "v12_core_or_channel_material",
+      "rarity": "primordial",
+      "stackable": true,
+      "inventoryCap": "Number.MAX_SAFE_INTEGER (stackable, no per-item hard cap)",
+      "sourceHint": "高原外围（XII-10~11）伐木",
+      "gatheringSourcesCount": 1,
+      "monsterDropSourcesCount": 3,
+      "repeatableProductionCapable": true,
+      "recipeConsumers": [
+        "craft_v12_t2_ten_fiends_halberd",
+        "craft_v12_t3_void_step_greaves"
+      ],
+      "usedInV12Strengthening": true,
+      "sinkStatus": "ACTIVE_STRENGTHENING_OR_CRAFT_SINK",
+      "candidateContent06Uses": [
+        "长期强化/终极装备铸造/终极丹药辅材"
+      ]
+    },
+    {
+      "itemId": "mat_v12_primordial_l1_fragment",
+      "name": "普通污染碎片（L1）",
+      "bucket": "l1_material",
+      "rarity": "immortal",
+      "stackable": true,
+      "inventoryCap": "Number.MAX_SAFE_INTEGER (stackable, no per-item hard cap)",
+      "sourceHint": "三条主通道/高原外围精英或探索节点",
+      "gatheringSourcesCount": 3,
+      "monsterDropSourcesCount": 17,
+      "repeatableProductionCapable": true,
+      "recipeConsumers": [
+        "craft_v12_pure_lotus_dew"
+      ],
+      "usedInV12Strengthening": true,
+      "sinkStatus": "ACTIVE_STRENGTHENING_OR_CRAFT_SINK",
+      "candidateContent06Uses": [
+        "长期强化/终极装备铸造/终极丹药辅材"
+      ]
+    },
+    {
+      "itemId": "mat_v12_primordial_l2_sample",
+      "name": "高浓度原初物质样本（L2）",
+      "bucket": "l2_material",
+      "rarity": "primordial",
+      "stackable": true,
+      "inventoryCap": "Number.MAX_SAFE_INTEGER (stackable, no per-item hard cap)",
+      "sourceHint": "缓冲地带/高原核心研究节点与安澜/十凶战",
+      "gatheringSourcesCount": 0,
+      "monsterDropSourcesCount": 5,
+      "repeatableProductionCapable": true,
+      "recipeConsumers": [],
+      "usedInV12Strengthening": false,
+      "sinkStatus": "CURRENTLY_NO_SINK",
+      "candidateContent06Uses": [
+        "万道归源转化",
+        "本源凝炼辅材",
+        "终极挑战准备消耗"
+      ]
+    },
+    {
+      "itemId": "mat_v12_soul_sand",
+      "name": "沉魂砂",
+      "bucket": "v12_core_or_channel_material",
+      "rarity": "immortal",
+      "stackable": true,
+      "inventoryCap": "Number.MAX_SAFE_INTEGER (stackable, no per-item hard cap)",
+      "sourceHint": "魂河（XII-01~02）采集或击败魂河守卫",
+      "gatheringSourcesCount": 1,
+      "monsterDropSourcesCount": 3,
+      "repeatableProductionCapable": true,
+      "recipeConsumers": [
+        "craft_v12_clear_origin_elixir",
+        "craft_v12_h_mingxin_lotus_pill",
+        "craft_v12_t1_soul_river_blade"
+      ],
+      "usedInV12Strengthening": false,
+      "sinkStatus": "ONE_TIME_CRAFT_EXHAUSTIBLE_SINK",
+      "candidateContent06Uses": [
+        "长期强化/终极装备铸造/终极丹药辅材"
+      ]
+    },
+    {
+      "itemId": "mat_v12_star_vein_gold",
+      "name": "沉星地脉金",
+      "bucket": "v12_core_or_channel_material",
+      "rarity": "immortal",
+      "stackable": true,
+      "inventoryCap": "Number.MAX_SAFE_INTEGER (stackable, no per-item hard cap)",
+      "sourceHint": "四极浮土（XII-07~08）采矿",
+      "gatheringSourcesCount": 1,
+      "monsterDropSourcesCount": 3,
+      "repeatableProductionCapable": true,
+      "recipeConsumers": [
+        "craft_v12_t1_soul_river_blade"
+      ],
+      "usedInV12Strengthening": true,
+      "sinkStatus": "ACTIVE_STRENGTHENING_OR_CRAFT_SINK",
+      "candidateContent06Uses": [
+        "长期强化/终极装备铸造/终极丹药辅材"
+      ]
+    }
+  ]
+}

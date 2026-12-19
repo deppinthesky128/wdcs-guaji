@@ -1,0 +1,849 @@
+{
+  "stage": "Stage XII-CONTENT-06-AUDIT-01",
+  "wp": "WP-01",
+  "generatedAt": "2026-12-19T11:35:07.148Z",
+  "trueEndingStateSummary": {
+    "endingReached": "shatter_origin",
+    "endingLocked": true,
+    "authorityLevel": "P10",
+    "r29StageId": "r29_jidao_deep",
+    "daoTraceInsight": 150,
+    "globalWriteGateAllowed": true,
+    "globalWriteGateReason": null,
+    "tenAncestorsAllPermanentlyTerminated": true,
+    "copperCoffinLordPrereqUnlocked": true,
+    "endgameBeyondJidaoMapUnlocked": true
+  },
+  "counts": {
+    "v12MapsTotal": 28,
+    "v12MapsAccessiblePostEnding": 11,
+    "v12MainlineMaps": 24,
+    "v12NetherworldMaps": 4,
+    "v12GatheringActionsTotal": 7,
+    "v12GatheringActionsUsable": 4,
+    "v12RepeatableNodesTotal": 17,
+    "v12C05PrimordialRepeatNodes": 8,
+    "v12RecipesTotal": 7,
+    "v12StrengtheningRegisteredItems": 12,
+    "v12AncestorsTerminated": 10
+  },
+  "handoffClaimVerification": {
+    "finalHandoffFile": "docs/design/volume12/content05/final/21-content06-design-handoff.json",
+    "maps28Accessible": false,
+    "zealotEmperorExecutable": true,
+    "altarProtectorExecutable": true,
+    "tenAncestorsPermanentlyClosed": true,
+    "gatheringActionsExecutable": false,
+    "criticalCorrectionToHandoff": "FINAL 交接声明“铜棺之主挑战前置已开启但正式挑战未开放(formalChallengeAndBeyondJidaoRealmOpen: false)”与生产实际存在偏差：syncVolume12Progress(volume12System.ts:9094-9104)在真结局后已自动解锁 endgame_beyond_jidao_domain，且 checkBossAvailability 与 startCombatActivity 对 special_boss_copper_coffin_lord 均返回可用(true)。真正“未开放”的是祭道之上玩家境界突破，而非铜棺之主战斗入口。"
+  },
+  "mapAccessMatrix": [
+    {
+      "mapId": "xii_m01_wan_hun_ferry",
+      "name": "XII-01 万魂渡口",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": true,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "mapId": "xii_m02_jiu_qu_soul_river",
+      "name": "XII-02 九曲沉魂河",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_m03_counterflow_abyss",
+      "name": "XII-03 逆流古阵渊",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_m04_emperor_burial_waste",
+      "name": "XII-04 葬帝荒原",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": true,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "mapId": "xii_m05_myriad_emperor_mausoleum",
+      "name": "XII-05 万帝沉眠陵",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_m06_black_coffin_sacrifice_cavern",
+      "name": "XII-06 黑棺献祭窟",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_m07_east_pole_sunken_star",
+      "name": "XII-07 东极沉星土",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": true,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "mapId": "xii_m08_four_poles_broken_plain",
+      "name": "XII-08 四极断界原",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_m09_prison_pillar_abyss",
+      "name": "XII-09 镇狱天柱渊",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_m10_grey_fog_border",
+      "name": "XII-10 灰雾边境",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "name": "XII-11 万古祭战原",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_m12_era_samsara_sea",
+      "name": "XII-12 纪元轮回海",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "name": "XII-13 荒帝独战遗址",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_m14_ominous_infection_plain",
+      "name": "XII-14 不祥侵染原",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "name": "XII-15 十凶堕化域",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "name": "XII-16 祭道断界山",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "name": "XII-17 始祖沉眠门庭",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": true,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "name": "XII-18 万帝镇守城",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": true,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "mapId": "xii_m19_dark_stone_palaces",
+      "name": "XII-19 黑暗石殿群",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": true,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "name": "XII-20 始祖沉眠之庭",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": true,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "name": "XII-21 高原意识深渊",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": true,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "name": "XII-22 万祖祭坛外围",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": true,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+      "name": "XII-23 十祖寂灭殿",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": true,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "mapId": "xii_m24_primordial_ultimate_altar",
+      "name": "XII-24 原初终极祭坛",
+      "isNetherworld": false,
+      "definedInProduction": true,
+      "unlockedInState": true,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "mapId": "xii_h01_netherworld_ancient_gate",
+      "name": "XII-H01 幽冥古门",
+      "isNetherworld": true,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_h02_dead_heavenly_city",
+      "name": "XII-H02 亡者天城",
+      "isNetherworld": true,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_h03_corpse_transport_passage",
+      "name": "XII-H03 尸骸转运道",
+      "isNetherworld": true,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "mapId": "xii_h04_samsara_source_chamber",
+      "name": "XII-H04 轮回源室",
+      "isNetherworld": true,
+      "definedInProduction": true,
+      "unlockedInState": false,
+      "authorityAllowed": true,
+      "authorityReason": null,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    }
+  ],
+  "repeatableNodes": [
+    {
+      "nodeId": "node_v12_m01_soul_sand_shoal",
+      "mapId": "xii_m01_wan_hun_ferry",
+      "durationSec": 0,
+      "cooldownSec": 60,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": false,
+      "repeatAttrPoints": 0,
+      "repeatAttrUnits": 0
+    },
+    {
+      "nodeId": "node_v12_m02_remnant_cluster",
+      "mapId": "xii_m02_jiu_qu_soul_river",
+      "durationSec": 0,
+      "cooldownSec": 75,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": false,
+      "repeatAttrPoints": 0,
+      "repeatAttrUnits": 0
+    },
+    {
+      "nodeId": "node_v12_m03_array_rune_residue",
+      "mapId": "xii_m03_counterflow_abyss",
+      "durationSec": 0,
+      "cooldownSec": 90,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": false,
+      "repeatAttrPoints": 0,
+      "repeatAttrUnits": 0
+    },
+    {
+      "nodeId": "node_v12_m04_burial_soil_stratum",
+      "mapId": "xii_m04_emperor_burial_waste",
+      "durationSec": 0,
+      "cooldownSec": 60,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": false,
+      "repeatAttrPoints": 0,
+      "repeatAttrUnits": 0
+    },
+    {
+      "nodeId": "node_v12_m05_coffin_periphery",
+      "mapId": "xii_m05_myriad_emperor_mausoleum",
+      "durationSec": 0,
+      "cooldownSec": 75,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": false,
+      "repeatAttrPoints": 0,
+      "repeatAttrUnits": 0
+    },
+    {
+      "nodeId": "node_v12_m06_black_coffin_residue",
+      "mapId": "xii_m06_black_coffin_sacrifice_cavern",
+      "durationSec": 0,
+      "cooldownSec": 90,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": false,
+      "repeatAttrPoints": 0,
+      "repeatAttrUnits": 0
+    },
+    {
+      "nodeId": "node_v12_m07_sunken_star_ore",
+      "mapId": "xii_m07_east_pole_sunken_star",
+      "durationSec": 0,
+      "cooldownSec": 60,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": false,
+      "repeatAttrPoints": 0,
+      "repeatAttrUnits": 0
+    },
+    {
+      "nodeId": "node_v12_m08_domain_rift",
+      "mapId": "xii_m08_four_poles_broken_plain",
+      "durationSec": 0,
+      "cooldownSec": 75,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": false,
+      "repeatAttrPoints": 0,
+      "repeatAttrUnits": 0
+    },
+    {
+      "nodeId": "node_v12_m09_pillar_law_residue",
+      "mapId": "xii_m09_prison_pillar_abyss",
+      "durationSec": 0,
+      "cooldownSec": 90,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": false,
+      "repeatAttrPoints": 0,
+      "repeatAttrUnits": 0
+    },
+    {
+      "nodeId": "node_v12_c05_m22_16",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "name": "祭坛外围灰雾采集",
+      "durationSec": 50,
+      "cooldownSec": 240,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": true,
+      "repeatAttrPoints": 8,
+      "repeatAttrUnits": 80
+    },
+    {
+      "nodeId": "node_v12_c05_m22_17",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "name": "先贤碑林默想台",
+      "durationSec": 55,
+      "cooldownSec": 300,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": true,
+      "repeatAttrPoints": 8,
+      "repeatAttrUnits": 80
+    },
+    {
+      "nodeId": "node_v12_c05_m22_18",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "name": "残破阵基修补点",
+      "durationSec": 45,
+      "cooldownSec": 300,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": true,
+      "repeatAttrPoints": 8,
+      "repeatAttrUnits": 80
+    },
+    {
+      "nodeId": "node_v12_c05_m23_26",
+      "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+      "name": "寂灭殿灰雾采集",
+      "durationSec": 55,
+      "cooldownSec": 240,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": true,
+      "repeatAttrPoints": 10,
+      "repeatAttrUnits": 100
+    },
+    {
+      "nodeId": "node_v12_c05_m23_27",
+      "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+      "name": "王座前庭演武台",
+      "durationSec": 45,
+      "cooldownSec": 300,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": true,
+      "repeatAttrPoints": 10,
+      "repeatAttrUnits": 100
+    },
+    {
+      "nodeId": "node_v12_c05_m23_28",
+      "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+      "name": "复生轨迹观测点",
+      "durationSec": 50,
+      "cooldownSec": 300,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": true,
+      "repeatAttrPoints": 10,
+      "repeatAttrUnits": 100
+    },
+    {
+      "nodeId": "node_v12_c05_m24_19",
+      "mapId": "xii_m24_primordial_ultimate_altar",
+      "name": "原初祭坛灰烬采集",
+      "durationSec": 50,
+      "cooldownSec": 240,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": true,
+      "repeatAttrPoints": 12,
+      "repeatAttrUnits": 120
+    },
+    {
+      "nodeId": "node_v12_c05_m24_20",
+      "mapId": "xii_m24_primordial_ultimate_altar",
+      "name": "终极祭坛铭文拓印",
+      "durationSec": 55,
+      "cooldownSec": 300,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "hasPrimordialRepeatLedger": true,
+      "repeatAttrPoints": 12,
+      "repeatAttrUnits": 120
+    }
+  ],
+  "gatheringActions": [
+    {
+      "actionId": "gather_v12_soul_sand",
+      "name": "黑水捞魂（魂河）",
+      "mapId": "xii_m01_wan_hun_ferry",
+      "durationSec": 6,
+      "isL2Station": false,
+      "rewards": [
+        {
+          "itemId": "mat_v12_soul_sand",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "qty": 1,
+          "chance": 0.18
+        }
+      ],
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "actionId": "gather_v12_burial_iron",
+      "name": "采掘葬土玄铁",
+      "mapId": "xii_m04_emperor_burial_waste",
+      "durationSec": 6.2,
+      "isL2Station": false,
+      "rewards": [
+        {
+          "itemId": "mat_v12_burial_iron",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "qty": 1,
+          "chance": 0.2
+        }
+      ],
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "actionId": "gather_v12_star_vein_gold",
+      "name": "开采沉星地脉金",
+      "mapId": "xii_m07_east_pole_sunken_star",
+      "durationSec": 6.5,
+      "isL2Station": false,
+      "rewards": [
+        {
+          "itemId": "mat_v12_star_vein_gold",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "qty": 1,
+          "chance": 0.22
+        }
+      ],
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    },
+    {
+      "actionId": "gather_v12_grey_fog_wood",
+      "name": "采伐驱雾灵木",
+      "mapId": "xii_m10_grey_fog_border",
+      "durationSec": 6.8,
+      "isL2Station": false,
+      "rewards": [
+        {
+          "itemId": "mat_v12_grey_fog_wood",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        }
+      ],
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "actionId": "gather_v12_spirit_herb",
+      "name": "采撷镇魂清心草",
+      "mapId": "xii_m12_era_samsara_sea",
+      "durationSec": 7,
+      "isL2Station": false,
+      "rewards": [
+        {
+          "itemId": "herb_v12_soul_calming_grass",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        }
+      ],
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "actionId": "gather_v12_demon_core_hunt",
+      "name": "狩猎堕化凶兽收集道骨",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "durationSec": 7.2,
+      "isL2Station": false,
+      "rewards": [
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        }
+      ],
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "productionEntryUsable": false,
+      "uiOperable": false
+    },
+    {
+      "actionId": "gather_v12_core_black_gold",
+      "name": "提炼万帝黑金",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "durationSec": 7.5,
+      "isL2Station": false,
+      "rewards": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1
+        }
+      ],
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "productionEntryUsable": true,
+      "uiOperable": true
+    }
+  ],
+  "keyCombatTargets": {
+    "altarProtector": {
+      "monsterId": "v12_boss_anlan_altar_protector",
+      "name": "祭道·安澜（祭坛护法）",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "respawnSec": 2400,
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "bossAvailable": true,
+      "productionEntryUsable": true,
+      "uiOperable": true,
+      "reason": null
+    },
+    "zealotEmperor": {
+      "monsterId": "v12_mob_altar_zealot_emperor",
+      "name": "祭坛狂信诡帝",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "tier": "normal",
+      "definedInProduction": true,
+      "authorityAllowed": true,
+      "bossAvailable": true,
+      "productionEntryUsable": true,
+      "uiOperable": true,
+      "reason": null
+    },
+    "plateauConsciousness": {
+      "monsterId": "v12_boss_plateau_consciousness",
+      "name": "高原意识（原初终极祭坛）",
+      "bossAvailable": false,
+      "startCombatOk": false,
+      "retriggerAltarOk": false,
+      "denialReason": "需在【XII-24 原初终极祭坛】主动开启最终决战并击碎全部 4 枚本源节点，方能直面【高原意识】！"
+    },
+    "copperCoffinLord": {
+      "monsterId": "special_boss_copper_coffin_lord",
+      "mapId": "endgame_beyond_jidao_domain",
+      "mapUnlockedInState": true,
+      "prereqUnlockedViaV12TrueEnding": true,
+      "prereqUnlockedViaBeyondJidao": false,
+      "bossAvailable": true,
+      "startCombatOk": true,
+      "startCombatReason": null,
+      "listedInBeyondJidaoBossSources": true,
+      "uiMapEntryExists": true,
+      "uiNote": "WorldMapView.tsx:1862 & CombatView.tsx:1085 渲染 isEndgameBossMap/isSpecialBoss；syncVolume12Progress 在真结局后已自动解锁 endgame_beyond_jidao_domain，导致后端与前端均可直接进入挑战，但数值存在 10^7-10^8 级断层。"
+    },
+    "tenAncestors": [
+      {
+        "bossId": "v12_boss_ancestor_01_gaoyang",
+        "name": "诡异始祖·高阳",
+        "permanentlyTerminated": true,
+        "authorityAllowed": true,
+        "bossAvailable": false,
+        "startCombatOk": false,
+        "denialReason": "该始祖已永久寂灭，无法再次挑战或复生。"
+      },
+      {
+        "bossId": "v12_boss_ancestor_02_cangyuan",
+        "name": "诡异始祖·沧渊",
+        "permanentlyTerminated": true,
+        "authorityAllowed": true,
+        "bossAvailable": false,
+        "startCombatOk": false,
+        "denialReason": "该始祖已永久寂灭，无法再次挑战或复生。"
+      },
+      {
+        "bossId": "v12_boss_ancestor_03_moshu",
+        "name": "诡异始祖·墨殊",
+        "permanentlyTerminated": true,
+        "authorityAllowed": true,
+        "bossAvailable": false,
+        "startCombatOk": false,
+        "denialReason": "该始祖已永久寂灭，无法再次挑战或复生。"
+      },
+      {
+        "bossId": "v12_boss_ancestor_04_qijin",
+        "name": "诡异始祖·祁烬",
+        "permanentlyTerminated": true,
+        "authorityAllowed": true,
+        "bossAvailable": false,
+        "startCombatOk": false,
+        "denialReason": "该始祖已永久寂灭，无法再次挑战或复生。"
+      },
+      {
+        "bossId": "v12_boss_ancestor_05_huanyou",
+        "name": "诡异始祖·桓幽",
+        "permanentlyTerminated": true,
+        "authorityAllowed": true,
+        "bossAvailable": false,
+        "startCombatOk": false,
+        "denialReason": "该始祖已永久寂灭，无法再次挑战或复生。"
+      },
+      {
+        "bossId": "v12_boss_ancestor_06_loushang",
+        "name": "诡异始祖·娄殇",
+        "permanentlyTerminated": true,
+        "authorityAllowed": true,
+        "bossAvailable": false,
+        "startCombatOk": false,
+        "denialReason": "该始祖已永久寂灭，无法再次挑战或复生。"
+      },
+      {
+        "bossId": "v12_boss_ancestor_07_mingyan",
+        "name": "诡异始祖·冥衍",
+        "permanentlyTerminated": true,
+        "authorityAllowed": true,
+        "bossAvailable": false,
+        "startCombatOk": false,
+        "denialReason": "该始祖已永久寂灭，无法再次挑战或复生。"
+      },
+      {
+        "bossId": "v12_boss_ancestor_08_xue",
+        "name": "诡异始祖·胥厄",
+        "permanentlyTerminated": true,
+        "authorityAllowed": true,
+        "bossAvailable": false,
+        "startCombatOk": false,
+        "denialReason": "该始祖已永久寂灭，无法再次挑战或复生。"
+      },
+      {
+        "bossId": "v12_boss_ancestor_09_chaoji",
+        "name": "诡异始祖·晁寂",
+        "permanentlyTerminated": true,
+        "authorityAllowed": true,
+        "bossAvailable": false,
+        "startCombatOk": false,
+        "denialReason": "该始祖已永久寂灭，无法再次挑战或复生。"
+      },
+      {
+        "bossId": "v12_boss_ancestor_10_kuihuang",
+        "name": "诡异始祖·夔荒",
+        "permanentlyTerminated": true,
+        "authorityAllowed": true,
+        "bossAvailable": false,
+        "startCombatOk": false,
+        "denialReason": "该始祖已永久寂灭，无法再次挑战或复生。"
+      }
+    ]
+  }
+}

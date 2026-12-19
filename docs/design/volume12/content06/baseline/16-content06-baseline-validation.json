@@ -1,0 +1,125 @@
+{
+  "stage": "Stage XII-CONTENT-06-AUDIT-01",
+  "title": "【诸世长生】真结局后长期成长与三世铜棺终极挑战生产基线审计总单",
+  "generatedAt": "2026-12-19T11:35:19.321Z",
+  "verdict": "AUDIT_BASELINE_COMPLETE_READY_FOR_GPT_DESIGN",
+  "productionCodeModified": false,
+  "newGameplayImplemented": false,
+  "candidateNumbersFrozen": false,
+  "gitBaseline": {
+    "parentBranch": "audit/xii-content-05-final",
+    "parentCommit": "19a8a9b80a941701ae9dd1a45cb3e3420acbfdf1",
+    "parentTree": "b52d9c8d685d747f6bd1ebcf8b3d2a41afebd73f",
+    "auditBranch": "audit/xii-content-06-baseline-01",
+    "currentHeadAtGeneration": "19a8a9b80a941701ae9dd1a45cb3e3420acbfdf1",
+    "currentTreeAtGeneration": "b52d9c8d685d747f6bd1ebcf8b3d2a41afebd73f",
+    "protectedMainCommit": "c795116671eca35e4986c8c38813f89dac7d8079",
+    "mainProtectedOk": true
+  },
+  "boundaryInvariants": {
+    "realmsLengthIs30": true,
+    "r29CanonicalStagesIs13": true,
+    "schemaVersionIs9": true,
+    "saveSlotCountIs6": true,
+    "daoTraceMaxIs150": true,
+    "c05OnceBudgetIs34730": true,
+    "primordialAttrValuesFixed": true,
+    "respecDisabled": true,
+    "allocationPresetsFixed": true,
+    "altarSourceTotalHpUntouched": true,
+    "altarSourceMaxHpUntouched": true,
+    "altarBreakWindowUntouched": true,
+    "copperCoffinLordStatsUntouched": true,
+    "tenAncestorsPermanentlyTerminated": true
+  },
+  "keyFindingsSummary": {
+    "postEndingV12MapsAccessible": "28/28",
+    "postEndingBestSingleOnlinePtsPerHour": 1136.84,
+    "postEndingBestMixedOnlinePtsPerHour": 1152.47,
+    "postEndingOfflineZealotCapPerSessionPts": 6,
+    "t0Atk": 5.655608244170588e+28,
+    "t1Atk": 7.313208244170588e+28,
+    "t3Atk": 1.031654536017059e+29,
+    "copperCoffinLordReachableWithCurrentNumbers": false,
+    "copperCoffinWeaponWeakerThanV12T3": true,
+    "unpaidV12BaseAchievementsCount": 4,
+    "unusedNoSinkMaterialsCount": 4
+  },
+  "assets01To15": [
+    {
+      "file": "docs/design/volume12/content06/baseline/01-post-ending-production-inventory.json",
+      "bytes": 25813,
+      "sha256": "41bf7eeb0ff21d11f13de593ddf436677a58514c58cb632716125f9ac045c57b"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/02-post-ending-access-authority-matrix.json",
+      "bytes": 14331,
+      "sha256": "4d66cbd238bd719fa55e6d6716f18f9055db0719cd855805e32b98364a890cd4"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/03-current-repeatable-economy.json",
+      "bytes": 10862,
+      "sha256": "d8218e036c6b463c17933fa6692f15c25041da085e7482cf72d4de52eea4fdf8"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/04-legal-endgame-panel-matrix.json",
+      "bytes": 13615,
+      "sha256": "77390345ce6864a122e3959a33e9dfb470c0d56e917e9ce5b84b28721e65dcff"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/05-long-term-growth-projection.json",
+      "bytes": 708606,
+      "sha256": "e44e7b5645b5630ad333fb639b20daa499e04c0fef685af5ba77af2d32b72375"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/06-purification-engine-feasibility.json",
+      "bytes": 5685,
+      "sha256": "966e5ec34fea73a1d52508af613bce013fc71ba6fa449114d2f0d8ddb1388a8a"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/07-residual-enemy-mechanism-candidates.json",
+      "bytes": 3799,
+      "sha256": "d8b2a67e03da6446738affb9dd969dbc9f771e1db588afeabc6b711c2f1d7495"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/08-unused-material-inventory.json",
+      "bytes": 8903,
+      "sha256": "a76fa0dbaa2fbf5fa3910f2feb56f3e46f9ae3aee4f215efa08cfd5e7453e37e"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/09-copper-coffin-lord-production-audit.json",
+      "bytes": 4007,
+      "sha256": "d0439c8dc5e3fda435bd261cb3f232f394ccf51e98bbe982958d362095c43094"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/10-copper-coffin-lord-power-gap.json",
+      "bytes": 18639,
+      "sha256": "362e05258fbbd88275079214c80f2fb05768189a77fa852814727bde7d8706a0"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/11-terminal-balance-candidates.json",
+      "bytes": 4369,
+      "sha256": "6ca01432e41e254de25c11bef97e334fdaa2f225bfe42d37eda007dc71e233e3"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/12-three-era-mechanism-feasibility.json",
+      "bytes": 2837,
+      "sha256": "e31a50a3ffe421c619e41280725e66fea136eac3bc7befde8d969b749174dac9"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/13-terminal-equipment-and-pill-audit.json",
+      "bytes": 12242,
+      "sha256": "acabcbbeb942c0246c30a4979fc423d4db8e64d8b68102bf02f2ff860837b86d"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/14-achievement-and-memorial-backlog.json",
+      "bytes": 5729,
+      "sha256": "85ae854fd315357dabac6da2b631d67e7c1bf20ae8d7753e7835244cc17bef66"
+    },
+    {
+      "file": "docs/design/volume12/content06/baseline/15-content06-structure-candidates.json",
+      "bytes": 3282,
+      "sha256": "3e49167963edd31891861e76507a300a3249da15c60f0b6ad2018cd0fa7aecad"
+    }
+  ]
+}

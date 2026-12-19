@@ -1,0 +1,114 @@
+{
+  "stage": "Stage XII-CONTENT-06-AUDIT-01",
+  "wp": "WP-13",
+  "generatedAt": "2026-12-19T11:35:19.321Z",
+  "status": "READ_ONLY_BACKLOG_NO_PAYOUT_EXECUTED",
+  "frozenBudgetIntegrity": {
+    "content05OnceBudgetUntouched": 34730,
+    "noRetroactiveCopperConversion": true,
+    "noDirectBackfillExecuted": true
+  },
+  "volume12BaseAchievementsAudit": [
+    {
+      "achievementId": "ach_v12_three_channels_done",
+      "title": "三道合流 · 直面高原",
+      "rewardCopper": 20000000,
+      "rewardAttrPoints": 50,
+      "grantedInStateAfterTrueEnding": true,
+      "recordedInV12Achievements": true,
+      "statusClassification": "ACHIEVED_UNPAID",
+      "evidence": "volume12System.ts:9107-9126 的 grantV12Ach 仅将 ID 推入 state.achievements 与 v12.v12Achievements，从未发放 rewardCopper 与 rewardAttrPoints；questSystem.ts:431-456 的 checkAndGrantAchievements 亦仅处理 6 条早期成就。",
+      "duplicatePaymentRiskIfNaiveBackfill": "HIGH_IF_NO_SEPARATE_PAID_FLAG (旧档 state.achievements 已含该 ID，必须引入独立已领奖账本键，严禁直接按未达成重放)"
+    },
+    {
+      "achievementId": "ach_v12_netherworld_archive",
+      "title": "地府破妄 · 大祭遗痕",
+      "rewardCopper": 25000000,
+      "rewardAttrPoints": 60,
+      "grantedInStateAfterTrueEnding": false,
+      "recordedInV12Achievements": false,
+      "statusClassification": "ACHIEVED_UNPAID",
+      "evidence": "volume12System.ts:9107-9126 的 grantV12Ach 仅将 ID 推入 state.achievements 与 v12.v12Achievements，从未发放 rewardCopper 与 rewardAttrPoints；questSystem.ts:431-456 的 checkAndGrantAchievements 亦仅处理 6 条早期成就。",
+      "duplicatePaymentRiskIfNaiveBackfill": "HIGH_IF_NO_SEPARATE_PAID_FLAG (旧档 state.achievements 已含该 ID，必须引入独立已领奖账本键，严禁直接按未达成重放)"
+    },
+    {
+      "achievementId": "ach_v12_ten_fiends_and_anlan",
+      "title": "断界斩凶 · 祭道安澜",
+      "rewardCopper": 50000000,
+      "rewardAttrPoints": 100,
+      "grantedInStateAfterTrueEnding": true,
+      "recordedInV12Achievements": true,
+      "statusClassification": "ACHIEVED_UNPAID",
+      "evidence": "volume12System.ts:9107-9126 的 grantV12Ach 仅将 ID 推入 state.achievements 与 v12.v12Achievements，从未发放 rewardCopper 与 rewardAttrPoints；questSystem.ts:431-456 的 checkAndGrantAchievements 亦仅处理 6 条早期成就。",
+      "duplicatePaymentRiskIfNaiveBackfill": "HIGH_IF_NO_SEPARATE_PAID_FLAG (旧档 state.achievements 已含该 ID，必须引入独立已领奖账本键，严禁直接按未达成重放)"
+    },
+    {
+      "achievementId": "ach_v12_true_ending_shatter_origin",
+      "title": "重创本源 · 寂灭十祖",
+      "rewardCopper": 200000000,
+      "rewardAttrPoints": 300,
+      "grantedInStateAfterTrueEnding": true,
+      "recordedInV12Achievements": true,
+      "statusClassification": "ACHIEVED_UNPAID",
+      "evidence": "volume12System.ts:9107-9126 的 grantV12Ach 仅将 ID 推入 state.achievements 与 v12.v12Achievements，从未发放 rewardCopper 与 rewardAttrPoints；questSystem.ts:431-456 的 checkAndGrantAchievements 亦仅处理 6 条早期成就。",
+      "duplicatePaymentRiskIfNaiveBackfill": "HIGH_IF_NO_SEPARATE_PAID_FLAG (旧档 state.achievements 已含该 ID，必须引入独立已领奖账本键，严禁直接按未达成重放)"
+    }
+  ],
+  "otherAchievementSystemsSummary": [
+    {
+      "group": "V12 收藏成就 (xiiCollectionAchievements, 4项)",
+      "status": "LEGALLY_PAID",
+      "note": "拥有独立 rewarded 布尔标记与幂等结算路径。"
+    },
+    {
+      "group": "C03 成就 (3项)",
+      "status": "LEGALLY_PAID",
+      "note": "拥有独立 flag_v12_c03_*_rewarded 标记。"
+    },
+    {
+      "group": "C04 成就 (3项)",
+      "status": "LEGALLY_PAID",
+      "note": "拥有独立 settlementSourceId 幂等记录。"
+    }
+  ],
+  "evaluationOptions": [
+    {
+      "option": "保留原奖励定义",
+      "pros": "兼容历史展示文本",
+      "cons": "对 R29 终局而言 200M 铜钱与 300 普通属性点数值感知极弱",
+      "recommendation": "作为历史兜底保留"
+    },
+    {
+      "option": "幂等补发原奖励",
+      "pros": "兑现历史面板承诺，修复漏发缺陷",
+      "cons": "需独立 paidAchievementIds 幂等键防重复发放",
+      "recommendation": "推荐在 CONTENT-06 统一补发通道处理"
+    },
+    {
+      "option": "新增真结局纪念称号",
+      "pros": "零数值通胀风险、强荣誉感（如“祭道终章·诸世长明”）",
+      "cons": "需新增称号定义",
+      "recommendation": "强烈推荐（独立预算：0 属性点）"
+    },
+    {
+      "option": "新增零属性纪念道具",
+      "pros": "背包/收藏永久留念（如“诸世长明印”），零数值破坏",
+      "cons": "需占 1 收藏位/不可售出锁",
+      "recommendation": "强烈推荐（独立预算：0 属性点）"
+    },
+    {
+      "option": "新增独立本源属性纪念奖励",
+      "pros": "给予真结局玩家明确感知的 CONTENT-06 启程激励",
+      "cons": "必须单列 CONTENT-06 独立预算，严禁计入 CONTENT-05 原 34,730 预算",
+      "recommendation": "可选候选（建议独立预算 500-1,000 点，待 GPT 裁决）"
+    }
+  ],
+  "separateProposedBudget": {
+    "status": "CANDIDATE_NOT_FROZEN",
+    "content05FrozenBudget": 34730,
+    "content06MemorialIndependentBudgetCandidatePoints": 1000,
+    "legacyBackfillCopper": 295000000,
+    "legacyBackfillNormalAttrPoints": 510,
+    "note": "4 项 V12 基础成就合计漏发 295M 铜钱与 510 普通属性点（其中真结局占 200M / 300）。"
+  }
+}
