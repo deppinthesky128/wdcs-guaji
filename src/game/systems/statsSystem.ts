@@ -19,6 +19,7 @@ import { evaluateAboveHeavensBonuses } from './aboveHeavensSystem';
 import { computeTitleStatBonuses } from './titlesSystem';
 import { DAO_KS, evaluateDaoTreeBonuses } from './daoTreeSystem';
 import { evaluateV12PanelMultipliers } from './v12ScalingMath';
+import { getV12C05PrimordialStatBonusesFromGrowth } from './volume12Content05State';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
@@ -1167,11 +1168,17 @@ export function computeDerivedStats(state: GameState): DerivedStats {
       ? Math.floor(v12Bag.maxHp)
       : 0;
 
-  // 4. finalPanel = basePanel * (M_realm * M_gear * M_sys) + v11FixedDelta + v12ExploreStatBonuses
+  // 4. IMPL-E: Independent post-M_panel permanent additive channel for 本源塑道 (c05AttributeGrowth)
+  // Never multiplied by M_realm / M_gear / M_sys / M_panel; never written back to baseAttributes or v12ExploreStatBonuses.
+  const c05PrimordialBonus = state.volume12?.enteredAt
+    ? getV12C05PrimordialStatBonusesFromGrowth(state.volume12.c05AttributeGrowth)
+    : { atk: 0, def: 0, maxHp: 0, allocated: { attack: 0, defense: 0, health: 0 } };
+
+  // 5. finalPanel = basePanel * (M_realm * M_gear * M_sys) + v11FixedDelta + v12ExploreStatBonuses + c05PrimordialBonus
   const mPanel = v12Mults.mPanel;
-  const atk = Math.round(basePanel.atk * mPanel) + v11FixedDelta.atk + v12ExploreAtk;
-  const def = Math.round(basePanel.def * mPanel) + v11FixedDelta.def + v12ExploreDef;
-  const maxHp = Math.round(basePanel.maxHp * mPanel) + v11FixedDelta.maxHp + v12ExploreMaxHp;
+  const atk = Math.round(basePanel.atk * mPanel) + v11FixedDelta.atk + v12ExploreAtk + c05PrimordialBonus.atk;
+  const def = Math.round(basePanel.def * mPanel) + v11FixedDelta.def + v12ExploreDef + c05PrimordialBonus.def;
+  const maxHp = Math.round(basePanel.maxHp * mPanel) + v11FixedDelta.maxHp + v12ExploreMaxHp + c05PrimordialBonus.maxHp;
   const swordQiDmg = Math.round(coreNoV11.swordQiDmg * mPanel);
   const elementDmg: Record<ElementType, number> = {
     metal: Math.round(coreNoV11.elementDmg.metal * mPanel),
@@ -1218,6 +1225,7 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     basePanel,
     v11FixedDelta,
     finalPanel: { atk, def, maxHp },
+    c05PrimordialBonus,
     snapshotStatus: hasValidSnapshot ? 'captured' : 'missing_safe_zero',
   };
 
