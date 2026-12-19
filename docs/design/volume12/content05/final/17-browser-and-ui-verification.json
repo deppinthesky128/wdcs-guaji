@@ -1,0 +1,19 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F16",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "browserVerified": false,
+  "browserEnvironmentNote": "本 Windows 工作站运行器未安装 Edge/Chrome/Playwright 无头浏览器可执行文件，严格遵守诚实原则标记 browserVerified=false，不伪造截图，不将 SSR 冒充为真实浏览器点击。",
+  "ssrVerification": {
+    "renderedBytes": 176408,
+    "containsPrimordialPanel": true,
+    "containsPreset1": true,
+    "containsPreset10": true,
+    "containsPreset100": true,
+    "containsPreset1000": true,
+    "containsCustomInput": true,
+    "containsAllocateAll": true,
+    "containsNoRespecNotice": true,
+    "zeroRespecButton": true
+  }
+}

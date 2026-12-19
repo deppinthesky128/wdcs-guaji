@@ -1,0 +1,64 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F19",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "overallGrade": "A-",
+  "playableCompleteChapterExperience": true,
+  "mapRatingDistribution": {
+    "A": 5,
+    "B": 3,
+    "C": 10,
+    "D": 10
+  },
+  "chapterRatings": [
+    {
+      "arc": "第一篇·魂河",
+      "mapCount": 3,
+      "avgDensityScore": 16.3,
+      "grade": "C"
+    },
+    {
+      "arc": "第二篇·天帝葬坑",
+      "mapCount": 3,
+      "avgDensityScore": 15,
+      "grade": "C"
+    },
+    {
+      "arc": "第三篇·四极浮土",
+      "mapCount": 3,
+      "avgDensityScore": 17,
+      "grade": "C"
+    },
+    {
+      "arc": "第四篇·高原外围",
+      "mapCount": 4,
+      "avgDensityScore": 5.5,
+      "grade": "D"
+    },
+    {
+      "arc": "第五篇·高原缓冲",
+      "mapCount": 4,
+      "avgDensityScore": 18,
+      "grade": "B"
+    },
+    {
+      "arc": "第六篇·高原核心",
+      "mapCount": 4,
+      "avgDensityScore": 21.3,
+      "grade": "B"
+    },
+    {
+      "arc": "第七篇·黑暗祭坛与终局",
+      "mapCount": 3,
+      "avgDensityScore": 48,
+      "grade": "A"
+    },
+    {
+      "arc": "独立副线·古地府",
+      "mapCount": 4,
+      "avgDensityScore": 4.8,
+      "grade": "D"
+    }
+  ],
+  "releaseRecommendation": "第十二卷（28 张地图、7 大主线篇章 + 古地府独立副线、本源淬炼、十祖生灭录、四源祭坛与高原意识终局、双结局及本源塑道永久成长）已具备完整可玩的终章体验，建议以 PASS WITH ANCHORS 口径准予发布，并在后续版本推进 CONTENT-06。"
+}

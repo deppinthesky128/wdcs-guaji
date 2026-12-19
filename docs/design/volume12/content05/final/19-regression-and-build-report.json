@@ -1,0 +1,59 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F18",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "environment": {
+    "os": "Microsoft Windows 11 专业工作站版",
+    "nodeVersion": "v24.11.1",
+    "npmVersion": "11.6.2",
+    "worktreeLfNormalized": true
+  },
+  "results": {
+    "stageXiiAll": {
+      "files": 66,
+      "total": 567,
+      "pass": 567,
+      "fail": 0,
+      "exitCode": 0,
+      "elapsedMs": 171890,
+      "parentBaseline": "566/567 (CRLF env diff resolved -> 567/567)"
+    },
+    "stageXi17All": {
+      "files": 19,
+      "total": 111,
+      "pass": 110,
+      "fail": 1,
+      "exitCode": 1,
+      "elapsedMs": 30762,
+      "parentBaseline": "110/111",
+      "preExistingFailure": "V11 Explore Stat Reward Scope (stage_xi17_explore_stat_reward.test.ts:94)",
+      "newFailures": 0
+    },
+    "npmTest": {
+      "total": 405,
+      "pass": 376,
+      "fail": 29,
+      "parentBaseline": "376/405 (29 pre-existing Stage 18/Ascension/B32-B35/R4-GATE-06 failures)",
+      "newFailures": 0
+    },
+    "npmRunLint": {
+      "command": "npm run lint (tsc --noEmit)",
+      "exitCode": 0,
+      "elapsedMs": 28335
+    },
+    "npmRunBuild": {
+      "command": "npm run build (vite build)",
+      "exitCode": 0,
+      "viteVersion": "8.4.3",
+      "modulesTransformed": 1821,
+      "bundle": "dist/assets/index-BsOnyZJa.js (6,141.55 kB)",
+      "buildSec": 3.84,
+      "totalElapsedMs": 9793
+    }
+  },
+  "historicalTestAdaptationsAudited": [
+    "src/game/stage_xii_content_05_impl_a.test.ts:779",
+    "src/game/stage_xii_content_05_impl_b_r1.test.ts:300",
+    "src/game/stage_xii_content_05_impl_d.test.ts:936"
+  ]
+}

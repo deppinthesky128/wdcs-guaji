@@ -1,0 +1,139 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "title": "【祭道终章·诸世长明】第十二卷最终综合验收总单",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "verdict": "PASS WITH ANCHORS",
+  "defects": {
+    "p0": 0,
+    "p1": 0,
+    "p2": 3,
+    "p3": 4
+  },
+  "browserVerified": false,
+  "naturalProgressionFullLv1ToEndingVerified": false,
+  "gitBaseline": {
+    "parentBranch": "test/xii-content-05-impl-e",
+    "parentCommit": "7038d0043d0a0210a3aac2a65592a5330d40c138",
+    "parentTree": "8ea700dc8fac4f479b7ee8e16ada5e9452309cdd",
+    "mainCommit": "c795116671eca35e4986c8c38813f89dac7d8079",
+    "auditBranch": "audit/xii-content-05-final"
+  },
+  "keyMetrics": {
+    "maps": 28,
+    "stageXiiTests": "567/567 PASS",
+    "stageXi17Tests": "110/111 PASS (0 new)",
+    "npmTest": "376/405 PASS (0 new)",
+    "lintExit": 0,
+    "buildExit": 0,
+    "ledgerRows": 157,
+    "onceBudgetPoints": 34730,
+    "respecEnabled": false
+  },
+  "assets01To21": [
+    {
+      "file": "docs/design/volume12/content05/final/01-git-and-frozen-integrity.json",
+      "bytes": 7143,
+      "sha256": "b4807dbf052af0b5a7e78d9f95d89c1f9e6e51c6a59aa531906fc6ac3b40e496"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/02-full-volume-production-inventory.json",
+      "bytes": 23337,
+      "sha256": "d204855ddaf8c49004613cc22addd1c8c3ab6f1ca17845a476b87a19daaffb90"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/03-map-content-density-rating.json",
+      "bytes": 8263,
+      "sha256": "a2f8d9727a09b0a79cc89c818d1faacdf8c6e67ba246ebe89b466873fef6be78"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/04-main-progression-dependency-graph.json",
+      "bytes": 1703,
+      "sha256": "37c35814e60f297d0ce1bffd60cad76a3dbe6d713b334967f5701848937747f3"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/05-natural-progression-replay.json",
+      "bytes": 5797,
+      "sha256": "aca697a74e96c545d7c5063fac27cadf83d3f8a6f0d01d1d17b3a3d511b48c69"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/06-realm-growth-continuity.json",
+      "bytes": 1630,
+      "sha256": "ffb3bee08e8c8f3cee0406cef2082ed38f5224614f4e2fd66222e667f0e7b249"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/07-resource-economy-and-l2-route.json",
+      "bytes": 2434,
+      "sha256": "7b3e22fac3aa27820d94aa6d84aa8dc972828ff9ffe9567e3d669643c466d4d3"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/08-authority-and-research-verification.json",
+      "bytes": 705,
+      "sha256": "c8814bacb082e57915533a5a8500b26124fa4b362e38feed8ca4ed7e6f79a81d"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/09-strengthening-final-verification.json",
+      "bytes": 1106,
+      "sha256": "0b1478e368ccdda9505ef5709b194ed272c206e9bbce14f27834d4ebf0b7cba8"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/10-ancestor-combat-final-matrix.json",
+      "bytes": 2484,
+      "sha256": "1ce494992170a91841ee21ff6666db7302ac6c223398f70b3b326e452747b783"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/11-ancestor-lifecycle-final-verification.json",
+      "bytes": 501,
+      "sha256": "f9945f119fd1423d7297591512ba2b0e710f0cd15aa826b2af3ea7f13edcb659"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/12-four-source-and-window-verification.json",
+      "bytes": 3726,
+      "sha256": "db11cff18c1e5e948385a0e0e8a00543bb2d01ee346307bc9e983b209a8825e1"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/13-plateau-consciousness-final-matrix.json",
+      "bytes": 3190,
+      "sha256": "d49640677f7becbef7d7f0768ac38e0b2ae2cfba9924b2c570b64f4fbf7f6081"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/14-dual-ending-final-verification.json",
+      "bytes": 724,
+      "sha256": "13b35a580ecc9abcdfd9ebe4e8884818591d195e567359a9e4aa1228b4550af1"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/15-primordial-attribute-final-ledger.json",
+      "bytes": 868,
+      "sha256": "0fc2a01fdd5e6863515bf288ec023abfc83c216852c1ae393eaade1d5b2e4671"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/16-save-offline-and-migration-matrix.json",
+      "bytes": 515,
+      "sha256": "47b164a48818daac42e9d1b6be766f9c227c6034c1e0f6c8330b499fa2fdb753"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/17-browser-and-ui-verification.json",
+      "bytes": 727,
+      "sha256": "92196e318aeed7d8df9982dd569455fcdb3a63465c2e07e41ca12626af8fe501"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/18-historical-anchor-closure-ledger.json",
+      "bytes": 7379,
+      "sha256": "eaaaf8f8d34332f19c793a46cc34c6e3712dba89dd0c0131c101ca2e0a48d694"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/19-regression-and-build-report.json",
+      "bytes": 1646,
+      "sha256": "a9549e935a01f58f2759cfe3f0c44bab15ffe4c303e1f1ba5aa8539b4ac5596a"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/20-volume12-final-content-rating.json",
+      "bytes": 1609,
+      "sha256": "ad6f1af46d7d52f9420b65cf65323ed8b796ac5c08bc5a32f79577bf87a037d5"
+    },
+    {
+      "file": "docs/design/volume12/content05/final/21-content06-design-handoff.json",
+      "bytes": 2728,
+      "sha256": "f23e9b7620b1428d40345601fb5ba84adaafe90bd4c31d70dff1747eca8a3352"
+    }
+  ]
+}

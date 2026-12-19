@@ -1,0 +1,101 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F20",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "implementationStatus": "READ_ONLY_HANDOFF_NOT_IMPLEMENTED",
+  "nextThemes": [
+    "【诸世净化·黑暗本源残余】",
+    "【祭道之上·三世铜棺之主】"
+  ],
+  "postTrueEndingAvailable": {
+    "maps": 28,
+    "combatSources": "常规怪、精英怪（含狂信诡帝 0.6点/杀）、祭坛护法（18点/3600s）；十大始祖已永久寂灭不可再战。",
+    "gatheringSources": "3 处 L2 采集站及全部常规采集点保留。",
+    "ancestorLossAfterTrueEnding": "十祖重复轮转 345 点/轮永久关闭，严禁复活十祖恢复收益。"
+  },
+  "playerPanelReference": {
+    "recommendedEndgameD3": {
+      "atk": 5.655608244170588e+28,
+      "def": 1.5435505800106315e+29,
+      "maxHp": 1.5643999800170106e+30
+    },
+    "highEndD6": {
+      "atk": 6.426827550170586e+28,
+      "def": 1.754034750010631e+29,
+      "maxHp": 1.7777272500170101e+30
+    },
+    "strengtheningMax": "+20 (12 registered items)"
+  },
+  "copperCoffinLordProductionState": {
+    "id": "special_boss_copper_coffin_lord",
+    "name": "三世铜棺之主",
+    "hp": 3.14e+39,
+    "atk": 8.57e+36,
+    "def": 3.95e+36,
+    "respawnSec": 21600,
+    "drops": [
+      {
+        "itemId": "eq_mod_three_era_copper_coffin",
+        "chance": 0.02,
+        "minQty": 1,
+        "maxQty": 1,
+        "noPity": true
+      },
+      {
+        "itemId": "pill_beyond_atk",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "pill_beyond_def",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "pill_beyond_hp",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "pill_beyond_qi",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "pill_beyond_critdmg",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "pill_beyond_hit",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "pill_beyond_dodge",
+        "chance": 0.35,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ],
+    "challengePrereqUnlockedByTrueEnding": true,
+    "formalChallengeAndBeyondJidaoRealmOpen": false
+  },
+  "purificationInitialDesignTarget": {
+    "pointsPerHourRange": [
+      300,
+      350
+    ],
+    "note": "仅作 CONTENT-06 后续设计输入，不是当前生产承诺；不得复活十祖。"
+  },
+  "unusedMaterialsAndBacklog": [
+    "mat_v12_dao_trace_residue（道痕溢出残渣）",
+    "历史成就补发与真结局纪念奖励"
+  ]
+}

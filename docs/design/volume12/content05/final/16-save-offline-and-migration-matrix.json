@@ -1,0 +1,15 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F15",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "schemaVersion": 9,
+  "slotCount": 6,
+  "saveFormat": "WDCS1",
+  "wdcs1RoundtripOk": true,
+  "offlineSample3600sOk": true,
+  "offlineErosionCap": 60,
+  "onlineBadEndingErosionThreshold": 100,
+  "antiErosionTotalCap": 0.85,
+  "offlineEndgameBypassBlocked": true,
+  "localSaveSecurityModelHonestNote": "遵循现有本地存档安全模型（WDCS1 校验 + 归一化清洗），不宣称绝对防篡改。"
+}
