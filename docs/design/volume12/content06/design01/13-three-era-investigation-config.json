@@ -1,0 +1,41 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D02/D04/D11",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "freezeStatus": "STRUCTURE_FROZEN",
+  "orderFlexible": true,
+  "eras": [
+    {
+      "era": "past",
+      "mapCode": "EX-06",
+      "mapId": "map_v12_c06_ex06_past_burial_river",
+      "questId": "EX-Q04",
+      "puzzleId": "puzzle_v12_c06_05",
+      "finalNodeId": "node_v12_c06_ex06_m04",
+      "proofKey": "c06.threeEraProofs.past",
+      "unlocksCopperCoffinTier": 2
+    },
+    {
+      "era": "present",
+      "mapCode": "EX-07",
+      "mapId": "map_v12_c06_ex07_present_heavens_silence",
+      "questId": "EX-Q05",
+      "puzzleId": "puzzle_v12_c06_06",
+      "finalNodeId": "node_v12_c06_ex07_m04",
+      "proofKey": "c06.threeEraProofs.present",
+      "unlocksCopperCoffinTier": 3
+    },
+    {
+      "era": "future",
+      "mapCode": "EX-08",
+      "mapId": "map_v12_c06_ex08_future_originless_shore",
+      "questId": "EX-Q06",
+      "puzzleId": "puzzle_v12_c06_07",
+      "finalNodeId": "node_v12_c06_ex08_m04",
+      "proofKey": "c06.threeEraProofs.future",
+      "unlocksCopperCoffinTier": 4
+    }
+  ],
+  "convergenceQuestId": "EX-Q07",
+  "fullTrialUnlockQuestId": "EX-Q08"
+}

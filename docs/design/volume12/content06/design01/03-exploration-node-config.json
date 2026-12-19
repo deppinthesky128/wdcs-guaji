@@ -1,0 +1,2724 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D03",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "structureFreezeStatus": "STRUCTURE_FROZEN",
+  "rewardValuesFreezeStatus": "CANDIDATE_NOT_FROZEN",
+  "totalNodes": 88,
+  "countByCategory": {
+    "main": 32,
+    "side": 24,
+    "hidden": 16,
+    "repeat": 16
+  },
+  "countByMap": {
+    "EX-01": 12,
+    "EX-02": 12,
+    "EX-03": 12,
+    "EX-04": 12,
+    "EX-05": 10,
+    "EX-06": 10,
+    "EX-07": 10,
+    "EX-08": 10,
+    "EX-B01": 0
+  },
+  "arenaExcludedFromExplorationCount": true,
+  "nodes": [
+    {
+      "nodeId": "node_v12_c06_ex01_m01",
+      "name": "余烬初勘",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "nodeCategory": "main",
+      "storyText": "踏入高原崩塌后的余烬荒原，记录第一道残余黑暗裂隙的脉动。",
+      "legalPrerequisites": [
+        "map_access:EX-01"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex01_m01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex01_m01.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex01_m02",
+      "name": "厄灰封脉",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "nodeCategory": "main",
+      "storyText": "顺着灰雾残流定位无主厄气聚集节点，布设净世锚桩。",
+      "legalPrerequisites": [
+        "map_access:EX-01",
+        "node_complete:node_v12_c06_ex01_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex01_m02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex01_m02.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex01_m03",
+      "name": "残祭断碑",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "nodeCategory": "main",
+      "storyText": "勘察崩毁祭坛飞溅至此的断裂道碑，确认十祖气息已彻底寂灭。",
+      "legalPrerequisites": [
+        "map_access:EX-01",
+        "node_complete:node_v12_c06_ex01_m02"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex01_m03",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex01_m03.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex01_m04",
+      "name": "灰原净心",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "nodeCategory": "main",
+      "storyText": "汇拢余烬原外围净世灵脉，为直面余烬聚合体扫清外围干扰。",
+      "legalPrerequisites": [
+        "map_access:EX-01",
+        "node_complete:node_v12_c06_ex01_m03"
+      ],
+      "durationSecCandidate": {
+        "value": 60,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex01_m04",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex01_m04.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex01_s01",
+      "name": "孤界遗火",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "nodeCategory": "side",
+      "storyText": "从焚毁的边荒古界遗骸中拾取尚存暖意的长生火种。",
+      "legalPrerequisites": [
+        "map_access:EX-01"
+      ],
+      "durationSecCandidate": {
+        "value": 40,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex01_s01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex01_s01.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex01_s02",
+      "name": "残灵渡化",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "nodeCategory": "side",
+      "storyText": "安抚被无主厄气裹挟的破碎执念，引导其归于虚无。",
+      "legalPrerequisites": [
+        "map_access:EX-01"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex01_s02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex01_s02.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex01_s03",
+      "name": "灰原测录",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "nodeCategory": "side",
+      "storyText": "绘制诸世余烬原的厄气潮汐规律，补全诸世长生初期观测志。",
+      "legalPrerequisites": [
+        "map_access:EX-01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex01_s03",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex01_s03.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex01_s04",
+      "name": "余烬阵桩校准",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "nodeCategory": "side",
+      "storyText": "复核余烬原外围净世桩阵的灵脉回流精度，稳固一阶战区边界。",
+      "legalPrerequisites": [
+        "map_access:EX-01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex01_s04",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex01_s04.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex01_h01",
+      "name": "灰烬古坛隐刻",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "nodeCategory": "hidden",
+      "storyText": "在灰尘覆盖的断裂石柱背面发现古纪元净世阵纹残片。",
+      "legalPrerequisites": [
+        "map_access:EX-01",
+        "node_complete:node_v12_c06_ex01_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex01_h01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex01_h01.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-01 主线节点「残祭断碑」后在余烬原风蚀裂隙触发勘察。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex01_h02",
+      "name": "寂灭余响残卷",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "nodeCategory": "hidden",
+      "storyText": "于无风灰渊深处拾获记录大祭余波衰减曲线的残卷。",
+      "legalPrerequisites": [
+        "map_access:EX-01",
+        "node_complete:node_v12_c06_ex01_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex01_h02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex01_h02.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-01 任意 2 个支线节点后由神识共鸣显露。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex01_r01",
+      "name": "余烬原巡净",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "nodeCategory": "repeat",
+      "storyText": "定期巡查诸世余烬原外围，清理新近凝结的无主厄灰。",
+      "legalPrerequisites": [
+        "map_access:EX-01",
+        "node_complete:node_v12_c06_ex01_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex01_r01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex01_r01.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex01_r02",
+      "name": "残火收束",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "nodeCategory": "repeat",
+      "storyText": "反复收束余烬地脉散逸的本源微光，转化为可分配成长积淀。",
+      "legalPrerequisites": [
+        "map_access:EX-01",
+        "node_complete:node_v12_c06_ex01_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex01_r02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex01_r02.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex02_m01",
+      "name": "残墟启航",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "nodeCategory": "main",
+      "storyText": "横渡万界残墟海边缘，标定漂浮纪元残片的稳定航道。",
+      "legalPrerequisites": [
+        "map_access:EX-02"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex02_m01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex02_m01.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex02_m02",
+      "name": "断界锚定",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "nodeCategory": "main",
+      "storyText": "修补被残余黑暗侵蚀的界海断口，防止虚空潮汐倒灌。",
+      "legalPrerequisites": [
+        "map_access:EX-02",
+        "node_complete:node_v12_c06_ex02_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex02_m02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex02_m02.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex02_m03",
+      "name": "葬海回响",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "nodeCategory": "main",
+      "storyText": "辨识残墟深处回荡的纪元哀鸣，剥离无主法则与真实记忆。",
+      "legalPrerequisites": [
+        "map_access:EX-02",
+        "node_complete:node_v12_c06_ex02_m02"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex02_m03",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex02_m03.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex02_m04",
+      "name": "海眼锁灵",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "nodeCategory": "main",
+      "storyText": "锁定万界葬灵栖身的残墟海眼，建立稳定净世战阵。",
+      "legalPrerequisites": [
+        "map_access:EX-02",
+        "node_complete:node_v12_c06_ex02_m03"
+      ],
+      "durationSecCandidate": {
+        "value": 60,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex02_m04",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex02_m04.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex02_s01",
+      "name": "沉界漂碑",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "nodeCategory": "side",
+      "storyText": "打捞沉没古界留下的铭文界碑，收录诸天文明余韵。",
+      "legalPrerequisites": [
+        "map_access:EX-02"
+      ],
+      "durationSecCandidate": {
+        "value": 40,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex02_s01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex02_s01.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex02_s02",
+      "name": "蚀流疏导",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "nodeCategory": "side",
+      "storyText": "将狂暴的断界蚀流引入净化阵眼，减缓周边残界崩塌。",
+      "legalPrerequisites": [
+        "map_access:EX-02"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex02_s02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex02_s02.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex02_s03",
+      "name": "残舟遗匣",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "nodeCategory": "side",
+      "storyText": "在破碎渡海古舟中寻回尚可辨识的古修手札。",
+      "legalPrerequisites": [
+        "map_access:EX-02"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex02_s03",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex02_s03.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex02_s04",
+      "name": "界海暗潮测绘",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "nodeCategory": "side",
+      "storyText": "标定万界残墟海深层暗潮周期，为二阶征战提供安全航标。",
+      "legalPrerequisites": [
+        "map_access:EX-02"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex02_s04",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex02_s04.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex02_h01",
+      "name": "沉海星图残角",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "nodeCategory": "hidden",
+      "storyText": "在双界碰撞形成的静水夹缝中发现古星图残角。",
+      "legalPrerequisites": [
+        "map_access:EX-02",
+        "node_complete:node_v12_c06_ex02_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex02_h01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex02_h01.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-02 主线节点「断界锚定」后于残墟静水区触发。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex02_h02",
+      "name": "纪元回声礁",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "nodeCategory": "hidden",
+      "storyText": "贴近一座凝固时间波纹的暗礁，听见无主大道的自发共鸣。",
+      "legalPrerequisites": [
+        "map_access:EX-02",
+        "node_complete:node_v12_c06_ex02_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex02_h02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex02_h02.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "在 EX-02 击败任意精英敌人后由法则余波显现。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex02_r01",
+      "name": "残墟海扫荡",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "nodeCategory": "repeat",
+      "storyText": "周期性清扫万界残墟海漂流厄潮，回收散逸纪元本源碎片。",
+      "legalPrerequisites": [
+        "map_access:EX-02",
+        "node_complete:node_v12_c06_ex02_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex02_r01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex02_r01.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex02_r02",
+      "name": "界海归流巡演",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "nodeCategory": "repeat",
+      "storyText": "沿既定航道复查界海锚点，稳固诸天残片并积蓄本源成长。",
+      "legalPrerequisites": [
+        "map_access:EX-02",
+        "node_complete:node_v12_c06_ex02_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex02_r02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex02_r02.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex03_m01",
+      "name": "归墟降渊",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "nodeCategory": "main",
+      "storyText": "深入原初归墟渊上层，适应高密度无主原初残质的法则压迫。",
+      "legalPrerequisites": [
+        "map_access:EX-03"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex03_m01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex03_m01.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex03_m02",
+      "name": "失序道纹",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "nodeCategory": "main",
+      "storyText": "解析渊壁上自行演化却毫无主宰的破碎大道纹路。",
+      "legalPrerequisites": [
+        "map_access:EX-03",
+        "node_complete:node_v12_c06_ex03_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex03_m02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex03_m02.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex03_m03",
+      "name": "原初凝核",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "nodeCategory": "main",
+      "storyText": "探查原初残质在渊底汇成的法则结晶矿脉。",
+      "legalPrerequisites": [
+        "map_access:EX-03",
+        "node_complete:node_v12_c06_ex03_m02"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex03_m03",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex03_m03.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex03_m04",
+      "name": "渊底定标",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "nodeCategory": "main",
+      "storyText": "在原初归墟兽盘踞的裂谷前立下稳态法标，封堵法则乱流。",
+      "legalPrerequisites": [
+        "map_access:EX-03",
+        "node_complete:node_v12_c06_ex03_m03"
+      ],
+      "durationSecCandidate": {
+        "value": 60,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex03_m04",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex03_m04.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex03_s01",
+      "name": "混沌裂隙观测",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "nodeCategory": "side",
+      "storyText": "记录归墟渊中无主法则相互碰撞湮灭的频谱。",
+      "legalPrerequisites": [
+        "map_access:EX-03"
+      ],
+      "durationSecCandidate": {
+        "value": 40,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex03_s01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex03_s01.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex03_s02",
+      "name": "原初微尘采录",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "nodeCategory": "side",
+      "storyText": "收集渊风裹挟的原初微尘，供万道归源殿推演之用。",
+      "legalPrerequisites": [
+        "map_access:EX-03"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex03_s02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex03_s02.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex03_s03",
+      "name": "古渊静壁",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "nodeCategory": "side",
+      "storyText": "在罕见的无厄静壁前冥想，理顺祭道境深层道韵。",
+      "legalPrerequisites": [
+        "map_access:EX-03"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex03_s03",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex03_s03.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex03_s04",
+      "name": "归墟晶脉勘测",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "nodeCategory": "side",
+      "storyText": "测绘原初法则结晶在渊壁的分布走向，完善三阶资源图谱。",
+      "legalPrerequisites": [
+        "map_access:EX-03"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex03_s04",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex03_s04.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex03_h01",
+      "name": "无主道心镜",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "nodeCategory": "hidden",
+      "storyText": "于渊底结晶折射出的倒影中窥见纯粹法则的原始形态。",
+      "legalPrerequisites": [
+        "map_access:EX-03",
+        "node_complete:node_v12_c06_ex03_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex03_h01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex03_h01.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-03 主线节点「失序道纹」并在静壁处二次探查解锁。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex03_h02",
+      "name": "归墟暗泉眼",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "nodeCategory": "hidden",
+      "storyText": "发掘藏于混沌道骸之下的清澈原初泉眼。",
+      "legalPrerequisites": [
+        "map_access:EX-03",
+        "node_complete:node_v12_c06_ex03_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex03_h02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex03_h02.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-03 全部 3 个支线节点后自动显露。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex03_r01",
+      "name": "归墟渊净析",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "nodeCategory": "repeat",
+      "storyText": "反复净化渊底滋生的混沌残质，提纯原初法则结晶。",
+      "legalPrerequisites": [
+        "map_access:EX-03",
+        "node_complete:node_v12_c06_ex03_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex03_r01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex03_r01.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex03_r02",
+      "name": "无主道脉疏通",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "nodeCategory": "repeat",
+      "storyText": "周期性梳理归墟渊失序道脉，沉淀持续本源属性成长。",
+      "legalPrerequisites": [
+        "map_access:EX-03",
+        "node_complete:node_v12_c06_ex03_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex03_r02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex03_r02.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex04_m01",
+      "name": "寂灭登天",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "nodeCategory": "main",
+      "storyText": "踏足万道寂灭天外穹，抵御层层叠叠的残余寂灭法则风暴。",
+      "legalPrerequisites": [
+        "map_access:EX-04"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex04_m01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex04_m01.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex04_m02",
+      "name": "万道残响录",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "nodeCategory": "main",
+      "storyText": "从破碎天穹中剥离不同纪元残留的大道法则回响。",
+      "legalPrerequisites": [
+        "map_access:EX-04",
+        "node_complete:node_v12_c06_ex04_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex04_m02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex04_m02.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex04_m03",
+      "name": "无序源核",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "nodeCategory": "main",
+      "storyText": "逼近寂灭天核心的无序本源漩涡，切断其对外围诸天的侵蚀链。",
+      "legalPrerequisites": [
+        "map_access:EX-04",
+        "node_complete:node_v12_c06_ex04_m02"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex04_m03",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex04_m03.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex04_m04",
+      "name": "天穹终净",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "nodeCategory": "main",
+      "storyText": "为迎战万道寂灭化身铺设最终净世道场。",
+      "legalPrerequisites": [
+        "map_access:EX-04",
+        "node_complete:node_v12_c06_ex04_m03"
+      ],
+      "durationSecCandidate": {
+        "value": 60,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex04_m04",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex04_m04.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex04_s01",
+      "name": "寂灭星陨",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "nodeCategory": "side",
+      "storyText": "收集坠落天穹的法则陨铁残片，检验其与祭道装备的共鸣。",
+      "legalPrerequisites": [
+        "map_access:EX-04"
+      ],
+      "durationSecCandidate": {
+        "value": 40,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex04_s01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex04_s01.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex04_s02",
+      "name": "断穹补天",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "nodeCategory": "side",
+      "storyText": "修补万道寂灭天边缘一道濒临扩张的虚无裂缝。",
+      "legalPrerequisites": [
+        "map_access:EX-04"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex04_s02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex04_s02.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex04_s03",
+      "name": "终焉道影观测",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "nodeCategory": "side",
+      "storyText": "远距记录终焉道影的法则切换规律，为高阶征战提供参考。",
+      "legalPrerequisites": [
+        "map_access:EX-04"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex04_s03",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex04_s03.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex04_s04",
+      "name": "万道天穹定标",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "nodeCategory": "side",
+      "storyText": "在四阶绝域边缘立下稳定空间信标，便于往返万道归源殿。",
+      "legalPrerequisites": [
+        "map_access:EX-04"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex04_s04",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex04_s04.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex04_h01",
+      "name": "寂灭天心残印",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "nodeCategory": "hidden",
+      "storyText": "在风暴眼静止瞬息间拓下万道寂灭的逆向生机印记。",
+      "legalPrerequisites": [
+        "map_access:EX-04",
+        "node_complete:node_v12_c06_ex04_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex04_h01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex04_h01.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-04 主线节点「无序源核」后触发静默天象事件。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex04_h02",
+      "name": "诸世长生初光",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "nodeCategory": "hidden",
+      "storyText": "于至暗寂灭穹顶边缘目睹新纪元诞生的第一缕清光。",
+      "legalPrerequisites": [
+        "map_access:EX-04",
+        "node_complete:node_v12_c06_ex04_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex04_h02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex04_h02.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-04 任意 2 个支线并完成「原初法则推演」谜题后显现。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex04_r01",
+      "name": "寂灭天巡伐",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "nodeCategory": "repeat",
+      "storyText": "周期性清肃万道寂灭天再生残响，稳固四阶净世成果。",
+      "legalPrerequisites": [
+        "map_access:EX-04",
+        "node_complete:node_v12_c06_ex04_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex04_r01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex04_r01.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex04_r02",
+      "name": "天穹万道归流",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "nodeCategory": "repeat",
+      "storyText": "引导寂灭天残余法则归入正轨，稳定获取高阶成长收益。",
+      "legalPrerequisites": [
+        "map_access:EX-04",
+        "node_complete:node_v12_c06_ex04_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex04_r02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex04_r02.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex05_m01",
+      "name": "归源启殿",
+      "mapCode": "EX-05",
+      "mapId": "map_v12_c06_ex05_wan_dao_origin_hall",
+      "nodeCategory": "main",
+      "storyText": "激活万道归源殿中央法坛，打通诸世净化材料的归流通道。",
+      "legalPrerequisites": [
+        "map_access:EX-05"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex05_m01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex05_m01.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex05_m02",
+      "name": "万道熔炉",
+      "mapCode": "EX-05",
+      "mapId": "map_v12_c06_ex05_wan_dao_origin_hall",
+      "nodeCategory": "main",
+      "storyText": "校准殿内归源熔炉，验证残余材料向纯粹本源转化的安全边界。",
+      "legalPrerequisites": [
+        "map_access:EX-05",
+        "node_complete:node_v12_c06_ex05_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex05_m02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex05_m02.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex05_m03",
+      "name": "三世星盘",
+      "mapCode": "EX-05",
+      "mapId": "map_v12_c06_ex05_wan_dao_origin_hall",
+      "nodeCategory": "main",
+      "storyText": "修复殿堂深处的三世星盘，映照出过去、现在、未来三条调查脉络。",
+      "legalPrerequisites": [
+        "map_access:EX-05",
+        "node_complete:node_v12_c06_ex05_m02"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex05_m03",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex05_m03.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex05_m04",
+      "name": "诸世盟碑",
+      "mapCode": "EX-05",
+      "mapId": "map_v12_c06_ex05_wan_dao_origin_hall",
+      "nodeCategory": "main",
+      "storyText": "在归源殿立下诸世长生之碑，确认后续调查与试炼皆出于守护而非大祭。",
+      "legalPrerequisites": [
+        "map_access:EX-05",
+        "node_complete:node_v12_c06_ex05_m03"
+      ],
+      "durationSecCandidate": {
+        "value": 60,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex05_m04",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex05_m04.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex05_s01",
+      "name": "归源典籍整理",
+      "mapCode": "EX-05",
+      "mapId": "map_v12_c06_ex05_wan_dao_origin_hall",
+      "nodeCategory": "side",
+      "storyText": "归档大祭之后各域回传的净世观测卷宗。",
+      "legalPrerequisites": [
+        "map_access:EX-05"
+      ],
+      "durationSecCandidate": {
+        "value": 40,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex05_s01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex05_s01.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex05_s02",
+      "name": "余烬余温校验",
+      "mapCode": "EX-05",
+      "mapId": "map_v12_c06_ex05_wan_dao_origin_hall",
+      "nodeCategory": "side",
+      "storyText": "测试既有终局材料在归源熔炉中的无损反应。",
+      "legalPrerequisites": [
+        "map_access:EX-05"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex05_s02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex05_s02.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex05_h01",
+      "name": "殿底古铜纹",
+      "mapCode": "EX-05",
+      "mapId": "map_v12_c06_ex05_wan_dao_origin_hall",
+      "nodeCategory": "hidden",
+      "storyText": "在归源殿基座缝隙发现与三世铜棺同源的极简铜纹。",
+      "legalPrerequisites": [
+        "map_access:EX-05",
+        "node_complete:node_v12_c06_ex05_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex05_h01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex05_h01.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-05 主线节点「三世星盘」后检查殿基触发。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex05_h02",
+      "name": "长生道韵秘室",
+      "mapCode": "EX-05",
+      "mapId": "map_v12_c06_ex05_wan_dao_origin_hall",
+      "nodeCategory": "hidden",
+      "storyText": "于万道归源殿侧廊发现尘封的长生道韵共振室。",
+      "legalPrerequisites": [
+        "map_access:EX-05",
+        "node_complete:node_v12_c06_ex05_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex05_h02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex05_h02.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-05 全部 2 个支线节点后由归源熔炉余光显现。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex05_r01",
+      "name": "万道归源演法",
+      "mapCode": "EX-05",
+      "mapId": "map_v12_c06_ex05_wan_dao_origin_hall",
+      "nodeCategory": "repeat",
+      "storyText": "周期性主持归源殿万道合流仪轨，稳固诸世灵脉。",
+      "legalPrerequisites": [
+        "map_access:EX-05",
+        "node_complete:node_v12_c06_ex05_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex05_r01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex05_r01.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex05_r02",
+      "name": "归源殿脉络巡检",
+      "mapCode": "EX-05",
+      "mapId": "map_v12_c06_ex05_wan_dao_origin_hall",
+      "nodeCategory": "repeat",
+      "storyText": "复核熔炉与星盘灵路，回收溢散的纯净本源。",
+      "legalPrerequisites": [
+        "map_access:EX-05",
+        "node_complete:node_v12_c06_ex05_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex05_r02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex05_r02.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex06_m01",
+      "name": "逆溯葬河",
+      "mapCode": "EX-06",
+      "mapId": "map_v12_c06_ex06_past_burial_river",
+      "nodeCategory": "main",
+      "storyText": "踏入过去·葬世长河，追溯病者焚道前的纪元倒影。",
+      "legalPrerequisites": [
+        "map_access:EX-06"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex06_m01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex06_m01.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex06_m02",
+      "name": "古棺沉影",
+      "mapCode": "EX-06",
+      "mapId": "map_v12_c06_ex06_past_burial_river",
+      "nodeCategory": "main",
+      "storyText": "在长河断流处观测过去之棺留下的苍古道痕。",
+      "legalPrerequisites": [
+        "map_access:EX-06",
+        "node_complete:node_v12_c06_ex06_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex06_m02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex06_m02.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex06_m03",
+      "name": "旧世遗愿",
+      "mapCode": "EX-06",
+      "mapId": "map_v12_c06_ex06_past_burial_river",
+      "nodeCategory": "main",
+      "storyText": "厘清古老纪元毁灭与铜棺留世之间的因果边界。",
+      "legalPrerequisites": [
+        "map_access:EX-06",
+        "node_complete:node_v12_c06_ex06_m02"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex06_m03",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex06_m03.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex06_m04",
+      "name": "过去之证",
+      "mapCode": "EX-06",
+      "mapId": "map_v12_c06_ex06_past_burial_river",
+      "nodeCategory": "main",
+      "storyText": "凝聚「过去之棺调查证据」，为三世同源与高阶铜棺试炼奠基。",
+      "legalPrerequisites": [
+        "map_access:EX-06",
+        "node_complete:node_v12_c06_ex06_m03"
+      ],
+      "durationSecCandidate": {
+        "value": 60,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex06_m04",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex06_m04.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex06_s01",
+      "name": "古纪残碑",
+      "mapCode": "EX-06",
+      "mapId": "map_v12_c06_ex06_past_burial_river",
+      "nodeCategory": "side",
+      "storyText": "解读河床中半埋的远古纪元碑文。",
+      "legalPrerequisites": [
+        "map_access:EX-06"
+      ],
+      "durationSecCandidate": {
+        "value": 40,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex06_s01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex06_s01.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex06_s02",
+      "name": "河雾溯源",
+      "mapCode": "EX-06",
+      "mapId": "map_v12_c06_ex06_past_burial_river",
+      "nodeCategory": "side",
+      "storyText": "驱散缠绕在历史倒影上的残余黑暗杂音。",
+      "legalPrerequisites": [
+        "map_access:EX-06"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex06_s02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex06_s02.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex06_h01",
+      "name": "焚道初灰影",
+      "mapCode": "EX-06",
+      "mapId": "map_v12_c06_ex06_past_burial_river",
+      "nodeCategory": "hidden",
+      "storyText": "在长河源头雾障深处瞥见病者焚道那一瞬的残影。",
+      "legalPrerequisites": [
+        "map_access:EX-06",
+        "node_complete:node_v12_c06_ex06_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex06_h01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex06_h01.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-06 主线节点「古棺沉影」并解开「过去之棺印记」前两阶后显现。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex06_h02",
+      "name": "旧道回声滩",
+      "mapCode": "EX-06",
+      "mapId": "map_v12_c06_ex06_past_burial_river",
+      "nodeCategory": "hidden",
+      "storyText": "在逆流长河回水浅滩聆听早已消逝的古仙帝微弱道音。",
+      "legalPrerequisites": [
+        "map_access:EX-06",
+        "node_complete:node_v12_c06_ex06_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex06_h02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex06_h02.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-06 全部 2 个支线节点后于浅滩处触发。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex06_r01",
+      "name": "葬世河溯影",
+      "mapCode": "EX-06",
+      "mapId": "map_v12_c06_ex06_past_burial_river",
+      "nodeCategory": "repeat",
+      "storyText": "定期巡查过去长河倒影，防止残余厄念扭曲历史记忆。",
+      "legalPrerequisites": [
+        "map_access:EX-06",
+        "node_complete:node_v12_c06_ex06_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex06_r01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex06_r01.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex06_r02",
+      "name": "古道余韵采集",
+      "mapCode": "EX-06",
+      "mapId": "map_v12_c06_ex06_past_burial_river",
+      "nodeCategory": "repeat",
+      "storyText": "从稳定河段采集无主古道余韵，沉淀本源属性积淀。",
+      "legalPrerequisites": [
+        "map_access:EX-06",
+        "node_complete:node_v12_c06_ex06_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex06_r02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex06_r02.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex07_m01",
+      "name": "踏入归寂",
+      "mapCode": "EX-07",
+      "mapId": "map_v12_c06_ex07_present_heavens_silence",
+      "nodeCategory": "main",
+      "storyText": "进入现在·诸天归寂断层，审视十祖寂灭后的诸天真貌。",
+      "legalPrerequisites": [
+        "map_access:EX-07"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex07_m01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex07_m01.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex07_m02",
+      "name": "今世锚点",
+      "mapCode": "EX-07",
+      "mapId": "map_v12_c06_ex07_present_heavens_silence",
+      "nodeCategory": "main",
+      "storyText": "探查现在之棺如何以绝对现实法则稳住诸天平衡。",
+      "legalPrerequisites": [
+        "map_access:EX-07",
+        "node_complete:node_v12_c06_ex07_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex07_m02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex07_m02.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex07_m03",
+      "name": "现世无厄",
+      "mapCode": "EX-07",
+      "mapId": "map_v12_c06_ex07_present_heavens_silence",
+      "nodeCategory": "main",
+      "storyText": "核验当下诸界已彻底脱离高原意识与大祭轮回。",
+      "legalPrerequisites": [
+        "map_access:EX-07",
+        "node_complete:node_v12_c06_ex07_m02"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex07_m03",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex07_m03.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex07_m04",
+      "name": "现在之证",
+      "mapCode": "EX-07",
+      "mapId": "map_v12_c06_ex07_present_heavens_silence",
+      "nodeCategory": "main",
+      "storyText": "凝聚「现在之棺调查证据」，确立今世守护者的试炼资格。",
+      "legalPrerequisites": [
+        "map_access:EX-07",
+        "node_complete:node_v12_c06_ex07_m03"
+      ],
+      "durationSecCandidate": {
+        "value": 60,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex07_m04",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex07_m04.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex07_s01",
+      "name": "诸天现状录",
+      "mapCode": "EX-07",
+      "mapId": "map_v12_c06_ex07_present_heavens_silence",
+      "nodeCategory": "side",
+      "storyText": "记录大祭平息后诸天万域缓慢复苏的脉象。",
+      "legalPrerequisites": [
+        "map_access:EX-07"
+      ],
+      "durationSecCandidate": {
+        "value": 40,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex07_s01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex07_s01.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex07_s02",
+      "name": "现世断层修补",
+      "mapCode": "EX-07",
+      "mapId": "map_v12_c06_ex07_present_heavens_silence",
+      "nodeCategory": "side",
+      "storyText": "平复归寂边缘因剧烈终战留下的空间褶皱。",
+      "legalPrerequisites": [
+        "map_access:EX-07"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex07_s02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex07_s02.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex07_h01",
+      "name": "今世明镜纹",
+      "mapCode": "EX-07",
+      "mapId": "map_v12_c06_ex07_present_heavens_silence",
+      "nodeCategory": "hidden",
+      "storyText": "在现世断层核心发现映照自身终战历程的铜镜纹路。",
+      "legalPrerequisites": [
+        "map_access:EX-07",
+        "node_complete:node_v12_c06_ex07_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex07_h01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex07_h01.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-07 主线节点「今世锚点」后于镜面静域触发。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex07_h02",
+      "name": "静域观心台",
+      "mapCode": "EX-07",
+      "mapId": "map_v12_c06_ex07_present_heavens_silence",
+      "nodeCategory": "hidden",
+      "storyText": "在绝对寂静的现世镜面深处显露反观己身祭道之路的观心台。",
+      "legalPrerequisites": [
+        "map_access:EX-07",
+        "node_complete:node_v12_c06_ex07_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex07_h02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex07_h02.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-07 全部 2 个支线节点后自动显现。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex07_r01",
+      "name": "诸天归寂巡守",
+      "mapCode": "EX-07",
+      "mapId": "map_v12_c06_ex07_present_heavens_silence",
+      "nodeCategory": "repeat",
+      "storyText": "周期性巡视现世断层，维持大祭终结后的稳态边界。",
+      "legalPrerequisites": [
+        "map_access:EX-07",
+        "node_complete:node_v12_c06_ex07_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex07_r01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex07_r01.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex07_r02",
+      "name": "现世法则调谐",
+      "mapCode": "EX-07",
+      "mapId": "map_v12_c06_ex07_present_heavens_silence",
+      "nodeCategory": "repeat",
+      "storyText": "反复调谐归寂镜面中的现实法则，积蓄本源成长。",
+      "legalPrerequisites": [
+        "map_access:EX-07",
+        "node_complete:node_v12_c06_ex07_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex07_r02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex07_r02.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex08_m01",
+      "name": "远眺彼岸",
+      "mapCode": "EX-08",
+      "mapId": "map_v12_c06_ex08_future_originless_shore",
+      "nodeCategory": "main",
+      "storyText": "步入未来·无始彼岸，直面尚未写定的无数因果分支。",
+      "legalPrerequisites": [
+        "map_access:EX-08"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex08_m01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex08_m01.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex08_m02",
+      "name": "未来预演",
+      "mapCode": "EX-08",
+      "mapId": "map_v12_c06_ex08_future_originless_shore",
+      "nodeCategory": "main",
+      "storyText": "解析未来之棺在彼岸投影出的多重试炼幻象。",
+      "legalPrerequisites": [
+        "map_access:EX-08",
+        "node_complete:node_v12_c06_ex08_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex08_m02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex08_m02.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex08_m03",
+      "name": "无始长明",
+      "mapCode": "EX-08",
+      "mapId": "map_v12_c06_ex08_future_originless_shore",
+      "nodeCategory": "main",
+      "storyText": "在无尽分支中锚定「诸世长生、永无大祭」的未来愿景。",
+      "legalPrerequisites": [
+        "map_access:EX-08",
+        "node_complete:node_v12_c06_ex08_m02"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex08_m03",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex08_m03.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex08_m04",
+      "name": "未来之证",
+      "mapCode": "EX-08",
+      "mapId": "map_v12_c06_ex08_future_originless_shore",
+      "nodeCategory": "main",
+      "storyText": "凝聚「未来之棺调查证据」，完成三世调查最后一块拼图。",
+      "legalPrerequisites": [
+        "map_access:EX-08",
+        "node_complete:node_v12_c06_ex08_m03"
+      ],
+      "durationSecCandidate": {
+        "value": 60,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线探索耗时候选，待 DESIGN-02 节奏校准"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex08_m04",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性主线探索本源属性奖励待 DESIGN-02/03 校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex08_m04.completed",
+      "failureAndRecoveryRule": "探索中断时不写入完成状态，不扣除材料，可随时从单活动槽重新发起。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex08_s01",
+      "name": "因果沙洲",
+      "mapCode": "EX-08",
+      "mapId": "map_v12_c06_ex08_future_originless_shore",
+      "nodeCategory": "side",
+      "storyText": "拾取无始彼岸潮汐冲刷出的因果晶砂。",
+      "legalPrerequisites": [
+        "map_access:EX-08"
+      ],
+      "durationSecCandidate": {
+        "value": 40,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex08_s01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex08_s01.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex08_s02",
+      "name": "彼岸灯火",
+      "mapCode": "EX-08",
+      "mapId": "map_v12_c06_ex08_future_originless_shore",
+      "nodeCategory": "side",
+      "storyText": "点亮指引迷失道念回归诸天的长明灯标。",
+      "legalPrerequisites": [
+        "map_access:EX-08"
+      ],
+      "durationSecCandidate": {
+        "value": 45,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex08_s02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "一次性支线探索奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex08_s02.completed",
+      "failureAndRecoveryRule": "中断可无损重试；不阻塞任何主线任务与区域解锁。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex08_h01",
+      "name": "无始铜钟鸣",
+      "mapCode": "EX-08",
+      "mapId": "map_v12_c06_ex08_future_originless_shore",
+      "nodeCategory": "hidden",
+      "storyText": "在彼岸尽头听见跨越三世的微弱铜棺共鸣之音。",
+      "legalPrerequisites": [
+        "map_access:EX-08",
+        "node_complete:node_v12_c06_ex08_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex08_h01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex08_h01.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-08 主线节点「未来预演」并完成任意 1 个 EX-08 支线后显现。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex08_h02",
+      "name": "未来残卷亭",
+      "mapCode": "EX-08",
+      "mapId": "map_v12_c06_ex08_future_originless_shore",
+      "nodeCategory": "hidden",
+      "storyText": "在彼岸幻象消散后的礁亭中寻获记录多重因果分支的推演手记。",
+      "legalPrerequisites": [
+        "map_access:EX-08",
+        "node_complete:node_v12_c06_ex08_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 55,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索耗时候选"
+      },
+      "repeatable": false,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex08_h02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "隐藏探索一次性奖励待校准"
+      },
+      "eventProofKey": "c06.nodes.node_v12_c06_ex08_h02.completed",
+      "failureAndRecoveryRule": "已发现但未完成时保留发现状态，中断后可随时重试。",
+      "hiddenDiscoveryMethod": "完成 EX-08 全部 2 个支线节点后于彼岸尽头显现。",
+      "repeatCooldownRule": null,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex08_r01",
+      "name": "无始彼岸巡望",
+      "mapCode": "EX-08",
+      "mapId": "map_v12_c06_ex08_future_originless_shore",
+      "nodeCategory": "repeat",
+      "storyText": "定期巡望未来分支潮汐，驱散偶发虚无杂念。",
+      "legalPrerequisites": [
+        "map_access:EX-08",
+        "node_complete:node_v12_c06_ex08_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex08_r01",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex08_r01.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "nodeId": "node_v12_c06_ex08_r02",
+      "name": "彼岸道韵凝炼",
+      "mapCode": "EX-08",
+      "mapId": "map_v12_c06_ex08_future_originless_shore",
+      "nodeCategory": "repeat",
+      "storyText": "周期性凝炼彼岸清光，稳定积累长期成长收益。",
+      "legalPrerequisites": [
+        "map_access:EX-08",
+        "node_complete:node_v12_c06_ex08_m01"
+      ],
+      "durationSecCandidate": {
+        "value": 50,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索耗时候选"
+      },
+      "repeatable": true,
+      "rewardSourceId": "c06_rew_node_v12_c06_ex08_r02",
+      "rewardPointsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "重复探索单次收益待 DESIGN-02 校准，不得破坏净世双模式定位"
+      },
+      "eventProofKey": "c06.repeatNodes.node_v12_c06_ex08_r02.lastCompletedAt",
+      "failureAndRecoveryRule": "在线手动中断不进入冷却且不发放奖励；遵循全局单活动槽，不与挂机/征战并行。",
+      "hiddenDiscoveryMethod": null,
+      "repeatCooldownRule": "独立节点冷却计时器（候选冷却 300s，由 DESIGN-02 校准），仅在真实完成后写入水位线，时钟回拨不重置已记录冷却。",
+      "status": "STRUCTURE_FROZEN"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D15",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "freezeStatus": "STRUCTURE_FROZEN",
+  "schemaCompatibility": {
+    "schemaVersionPreserved": 9,
+    "sixSlotsPreserved": [
+      "slot_1",
+      "slot_2",
+      "slot_3",
+      "slot_4",
+      "slot_5",
+      "slot_6"
+    ],
+    "wdcs1Preserved": true,
+    "optionalExtensionPath": "state.volume12.c06?: Volume12C06State",
+    "finalTsTypeDecisionDeferredToImpl": true
+  },
+  "candidateStateFields": [
+    "mapAccessProofs: Record<string, { unlockedAt: number; proofSource: string }>",
+    "purificationCerts: Record<1|2|3|4, { zoneAccess: boolean; zoneCombat: boolean; idleCertified: boolean; certifiedAt: number }>",
+    "bossDefeats: Record<string, { firstDefeatedAt: number; count: number; lastProofId: string }>",
+    "copperCoffinClears: Record<1|2|3|4, { firstClearedAt: number; count: number; bestDurationSec: number }>",
+    "purificationIdleLedger: { activeTier: number|null; startedAtMs: number|null; completedCycles: number; remainderNumerator: number; lastSettledAtMs: number; settledBatchIds: string[] }",
+    "completedNodes: string[]",
+    "repeatNodeCooldowns: Record<string, number>",
+    "quests: Record<string, { status: string; completedAt?: number }>",
+    "puzzles: Record<string, { completedStages: number[]; completed: boolean }>",
+    "threeEraProofs: { past: boolean; present: boolean; future: boolean }",
+    "legacyAchievementPayoutIds: string[]",
+    "memorialClaimed: { titleEternalWorlds: boolean; itemAnnihilationSeal: boolean }"
+  ],
+  "invariants": {
+    "singlePermanentAttributeAuthority": "volume12.c05AttributeGrowth",
+    "addsSecondPermanentAttributeCurrency": false,
+    "freeRespecEnabled": false,
+    "corrosionResistTotalCap": 0.85,
+    "badEndingReadOnlyPreserved": true,
+    "crossSlotIsolationPreserved": true,
+    "legacyCopperCoffinEntryCompatible": true
+  }
+}

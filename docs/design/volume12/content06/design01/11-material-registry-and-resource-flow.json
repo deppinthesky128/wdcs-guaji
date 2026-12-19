@@ -1,0 +1,176 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D10",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "structureFreezeStatus": "STRUCTURE_FROZEN",
+  "exchangeRatiosFreezeStatus": "CANDIDATE_NOT_FROZEN",
+  "protectedLegacyInvariants": {
+    "consumesPermanentDaoTraceAuthority": false,
+    "daoTraceMaxPreserved": 150,
+    "l2RequirementPreserved": 199,
+    "allowsArbitrageCycle": false,
+    "forcesNetherworldMaterialsInMainQuest": false
+  },
+  "existingMaterials": [
+    {
+      "itemId": "mat_v12_dao_trace_residue",
+      "origin": "EXISTING_PRODUCTION",
+      "existsInProduction": true,
+      "productionName": "余痕精魄",
+      "productionRarity": "primordial",
+      "productionStackable": true,
+      "netherworldOnly": false,
+      "mandatoryForMainQuest": false,
+      "c06UsageScope": "纳入万道归源殿单向安全转化候选（不消耗永久道痕、不修改 150 上限与 L2 199 需求）。"
+    },
+    {
+      "itemId": "item_v12_netherworld_broken_seal",
+      "origin": "EXISTING_PRODUCTION",
+      "existsInProduction": true,
+      "productionName": "轮回破妄印",
+      "productionRarity": "primordial",
+      "productionStackable": false,
+      "netherworldOnly": true,
+      "mandatoryForMainQuest": false,
+      "c06UsageScope": "不可堆叠（stackable: false）古地府遗物；仅允许作为可选非主线典藏/纪念/附加配方，绝不阻塞任何主线或净世解锁。"
+    },
+    {
+      "itemId": "mat_jidao_ash",
+      "origin": "EXISTING_PRODUCTION",
+      "existsInProduction": true,
+      "productionName": "祭道源灰",
+      "productionRarity": "primordial",
+      "productionStackable": true,
+      "netherworldOnly": false,
+      "mandatoryForMainQuest": false,
+      "c06UsageScope": "纳入万道归源殿单向安全转化候选（不消耗永久道痕、不修改 150 上限与 L2 199 需求）。"
+    },
+    {
+      "itemId": "mat_beyond_jidao_spark",
+      "origin": "EXISTING_PRODUCTION",
+      "existsInProduction": true,
+      "productionName": "超脱原初之火",
+      "productionRarity": "primordial",
+      "productionStackable": true,
+      "netherworldOnly": false,
+      "mandatoryForMainQuest": false,
+      "c06UsageScope": "纳入万道归源殿单向安全转化候选（不消耗永久道痕、不修改 150 上限与 L2 199 需求）。"
+    }
+  ],
+  "newMaterials": [
+    {
+      "itemId": "mat_v12_c06_purification_essence",
+      "name": "净世精华",
+      "stackable": true,
+      "rarity": "primordial",
+      "primarySources": [
+        "EX-01~EX-04 净世挂机/征战",
+        "四尊区域首领"
+      ],
+      "sinks": [
+        "万道归源基础淬炼",
+        "高阶材料定向合成"
+      ],
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "itemId": "mat_v12_c06_era_origin_shard",
+      "name": "纪元本源碎片",
+      "stackable": true,
+      "rarity": "primordial",
+      "primarySources": [
+        "EX-02 万界残墟海敌人/首领",
+        "EX-06~EX-08 调查"
+      ],
+      "sinks": [
+        "万道归源中阶合成",
+        "超脱丹药候选原料"
+      ],
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "itemId": "mat_v12_c06_primordial_law_crystal",
+      "name": "原初法则结晶",
+      "stackable": true,
+      "rarity": "primordial",
+      "primarySources": [
+        "EX-03 原初归墟渊敌人/首领"
+      ],
+      "sinks": [
+        "万道归源高阶合成",
+        "终极装备强化/铸造辅材"
+      ],
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "itemId": "mat_v12_c06_wan_dao_crystal",
+      "name": "万道归源晶",
+      "stackable": true,
+      "rarity": "primordial",
+      "primarySources": [
+        "EX-04 万道寂灭天敌人/首领",
+        "EX-05 归源殿配方"
+      ],
+      "sinks": [
+        "终极装备部件候选兑换辅材",
+        "超脱丹药高阶淬炼"
+      ],
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "itemId": "mat_v12_c06_copper_coffin_mark",
+      "name": "三世铜棺印记",
+      "stackable": true,
+      "rarity": "primordial",
+      "primarySources": [
+        "三世铜棺之主 I~IV 档试炼击败奖励"
+      ],
+      "sinks": [
+        "三世归一·超脱道装六件套确定性兑换"
+      ],
+      "status": "STRUCTURE_FROZEN"
+    }
+  ],
+  "resourceFlowDagEdges": [
+    {
+      "from": "mat_v12_dao_trace_residue",
+      "to": "mat_v12_c06_purification_essence",
+      "direction": "one_way"
+    },
+    {
+      "from": "mat_jidao_ash",
+      "to": "mat_v12_c06_era_origin_shard",
+      "direction": "one_way"
+    },
+    {
+      "from": "mat_beyond_jidao_spark",
+      "to": "mat_v12_c06_wan_dao_crystal",
+      "direction": "one_way"
+    },
+    {
+      "from": "mat_v12_c06_purification_essence",
+      "to": "mat_v12_c06_era_origin_shard",
+      "direction": "one_way"
+    },
+    {
+      "from": "mat_v12_c06_era_origin_shard",
+      "to": "mat_v12_c06_primordial_law_crystal",
+      "direction": "one_way"
+    },
+    {
+      "from": "mat_v12_c06_primordial_law_crystal",
+      "to": "mat_v12_c06_wan_dao_crystal",
+      "direction": "one_way"
+    },
+    {
+      "from": "mat_v12_c06_wan_dao_crystal",
+      "to": "pill_beyond_series",
+      "direction": "one_way"
+    },
+    {
+      "from": "mat_v12_c06_copper_coffin_mark",
+      "to": "three_era_equipment_set",
+      "direction": "one_way"
+    }
+  ]
+}

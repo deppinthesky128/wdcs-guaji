@@ -1,0 +1,92 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "freezeStatus": "STRUCTURE_FROZEN",
+  "preservedProductionIds": {
+    "boss": [
+      "special_boss_copper_coffin_lord"
+    ],
+    "equipment": [
+      "eq_mod_three_era_copper_coffin"
+    ],
+    "legacyArenaMapAlias": [
+      "endgame_beyond_jidao_domain"
+    ],
+    "beyondPills": [
+      "pill_beyond_atk",
+      "pill_beyond_def",
+      "pill_beyond_hp",
+      "pill_beyond_qi",
+      "pill_beyond_critdmg",
+      "pill_beyond_hit",
+      "pill_beyond_dodge"
+    ],
+    "existingMaterials": [
+      "mat_v12_dao_trace_residue",
+      "item_v12_netherworld_broken_seal",
+      "mat_jidao_ash",
+      "mat_beyond_jidao_spark"
+    ],
+    "legacyAchievements": [
+      "ach_v12_three_channels_done",
+      "ach_v12_netherworld_archive",
+      "ach_v12_ten_fiends_and_anlan",
+      "ach_v12_true_ending_shatter_origin"
+    ]
+  },
+  "newCandidateIdCounts": {
+    "maps": 9,
+    "nodes": 88,
+    "quests": 20,
+    "puzzles": 8,
+    "monstersAndBosses": 20,
+    "itemsAndEquipment": 11,
+    "achievements": 12,
+    "titles": 4,
+    "rewardSources": 160
+  },
+  "collisions": {
+    "maps": [],
+    "nodes": [],
+    "quests": [],
+    "puzzles": [],
+    "monsters": [],
+    "items": [],
+    "achievements": [],
+    "titles": [],
+    "rewardSources": []
+  },
+  "totalCollisions": 0,
+  "productionFactsReconciled": {
+    "schemaVersion": 9,
+    "saveSlots": 6,
+    "v12StrengtheningRegisteredCount": 12,
+    "netherworldBrokenSealStackable": false,
+    "validEquipmentSlotsUsed": [
+      {
+        "itemId": "eq_mod_three_era_copper_coffin",
+        "slot": "weapon"
+      },
+      {
+        "itemId": "eq_v12_c06_past_dao_crown",
+        "slot": "helmet"
+      },
+      {
+        "itemId": "eq_v12_c06_present_dao_robe",
+        "slot": "top"
+      },
+      {
+        "itemId": "eq_v12_c06_future_dao_boots",
+        "slot": "shoes"
+      },
+      {
+        "itemId": "eq_v12_c06_wan_dao_origin_ring",
+        "slot": "ring1"
+      },
+      {
+        "itemId": "eq_v12_c06_three_era_origin_pendant",
+        "slot": "necklace"
+      }
+    ]
+  }
+}

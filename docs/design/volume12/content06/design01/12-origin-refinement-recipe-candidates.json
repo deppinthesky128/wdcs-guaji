@@ -1,0 +1,181 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D10",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "structureFreezeStatus": "STRUCTURE_FROZEN",
+  "ratioFreezeStatus": "CANDIDATE_NOT_FROZEN",
+  "calibrationStage": "DESIGN-03",
+  "noArbitrageCycleGuarantee": true,
+  "recipes": [
+    {
+      "recipeId": "rec_v12_c06_residue_to_essence",
+      "name": "余痕归净",
+      "inputs": [
+        {
+          "itemId": "mat_v12_dao_trace_residue",
+          "qtyCandidate": {
+            "value": null,
+            "status": "CANDIDATE_NOT_FROZEN",
+            "calibrationStage": "DESIGN-03"
+          }
+        }
+      ],
+      "output": {
+        "itemId": "mat_v12_c06_purification_essence",
+        "qtyCandidate": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-03"
+        }
+      },
+      "oneWayOnly": true,
+      "consumesDaoTrace": false
+    },
+    {
+      "recipeId": "rec_v12_c06_ash_to_era_shard",
+      "name": "源灰凝纪",
+      "inputs": [
+        {
+          "itemId": "mat_jidao_ash",
+          "qtyCandidate": {
+            "value": null,
+            "status": "CANDIDATE_NOT_FROZEN",
+            "calibrationStage": "DESIGN-03"
+          }
+        },
+        {
+          "itemId": "mat_v12_c06_purification_essence",
+          "qtyCandidate": {
+            "value": null,
+            "status": "CANDIDATE_NOT_FROZEN",
+            "calibrationStage": "DESIGN-03"
+          }
+        }
+      ],
+      "output": {
+        "itemId": "mat_v12_c06_era_origin_shard",
+        "qtyCandidate": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-03"
+        }
+      },
+      "oneWayOnly": true,
+      "consumesDaoTrace": false
+    },
+    {
+      "recipeId": "rec_v12_c06_shard_to_law_crystal",
+      "name": "纪元析法",
+      "inputs": [
+        {
+          "itemId": "mat_v12_c06_era_origin_shard",
+          "qtyCandidate": {
+            "value": null,
+            "status": "CANDIDATE_NOT_FROZEN",
+            "calibrationStage": "DESIGN-03"
+          }
+        }
+      ],
+      "output": {
+        "itemId": "mat_v12_c06_primordial_law_crystal",
+        "qtyCandidate": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-03"
+        }
+      },
+      "oneWayOnly": true,
+      "consumesDaoTrace": false
+    },
+    {
+      "recipeId": "rec_v12_c06_spark_to_wandao",
+      "name": "原初合晶",
+      "inputs": [
+        {
+          "itemId": "mat_beyond_jidao_spark",
+          "qtyCandidate": {
+            "value": null,
+            "status": "CANDIDATE_NOT_FROZEN",
+            "calibrationStage": "DESIGN-03"
+          }
+        },
+        {
+          "itemId": "mat_v12_c06_primordial_law_crystal",
+          "qtyCandidate": {
+            "value": null,
+            "status": "CANDIDATE_NOT_FROZEN",
+            "calibrationStage": "DESIGN-03"
+          }
+        }
+      ],
+      "output": {
+        "itemId": "mat_v12_c06_wan_dao_crystal",
+        "qtyCandidate": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-03"
+        }
+      },
+      "oneWayOnly": true,
+      "consumesDaoTrace": false
+    },
+    {
+      "recipeId": "rec_v12_c06_refine_beyond_pills",
+      "name": "万道淬超脱丹",
+      "inputs": [
+        {
+          "itemId": "mat_v12_c06_wan_dao_crystal",
+          "qtyCandidate": {
+            "value": null,
+            "status": "CANDIDATE_NOT_FROZEN",
+            "calibrationStage": "DESIGN-03"
+          }
+        },
+        {
+          "itemId": "mat_v12_c06_purification_essence",
+          "qtyCandidate": {
+            "value": null,
+            "status": "CANDIDATE_NOT_FROZEN",
+            "calibrationStage": "DESIGN-03"
+          }
+        }
+      ],
+      "output": {
+        "itemId": "pill_beyond_* (7选1定向炼制)",
+        "qtyCandidate": {
+          "value": 1,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-03"
+        }
+      },
+      "oneWayOnly": true,
+      "consumesDaoTrace": false
+    },
+    {
+      "recipeId": "rec_v12_c06_optional_netherworld_relic_display",
+      "name": "轮回破妄印·可选考据共鸣",
+      "inputs": [
+        {
+          "itemId": "item_v12_netherworld_broken_seal",
+          "qtyCandidate": {
+            "value": 0,
+            "status": "CANDIDATE_NOT_FROZEN",
+            "calibrationStage": "DESIGN-03",
+            "note": "只读查验不销毁或可选非主线收藏，绝不强制主线"
+          }
+        }
+      ],
+      "output": {
+        "itemId": "optional_lore_archive_entry",
+        "qtyCandidate": {
+          "value": 1,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-03"
+        }
+      },
+      "oneWayOnly": true,
+      "optionalNonMainline": true,
+      "consumesDaoTrace": false
+    }
+  ]
+}

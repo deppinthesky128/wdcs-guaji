@@ -1,0 +1,392 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D09",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "structureFreezeStatus": "STRUCTURE_FROZEN",
+  "statsFreezeStatus": "CANDIDATE_NOT_FROZEN",
+  "totalPurificationBosses": 4,
+  "reusesTenAncestorsRespawnAuthority": false,
+  "addsDynamicStatScaling": false,
+  "bosses": [
+    {
+      "bossId": "c06_boss_ember_aggregate",
+      "name": "余烬聚合体",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "purificationTier": 1,
+      "unlocksNextTier": 2,
+      "reusesTenAncestorsAuthority": false,
+      "dynamicStatScaling": false,
+      "loreOrigin": "诸世余烬原残余黑暗灰烬自发聚成的无主厄体，绝非始祖复活。",
+      "stateMachine": {
+        "machineId": "sm_c06_boss_ember_aggregate",
+        "phases": [
+          {
+            "phase": 1,
+            "hpRangePct": [
+              100,
+              50
+            ],
+            "label": "余烬凝壳",
+            "activeMechanisms": [
+              "finite_ember_shield",
+              "periodic_erosion"
+            ]
+          },
+          {
+            "phase": 2,
+            "hpRangePct": [
+              50,
+              0
+            ],
+            "label": "残灰溃散",
+            "activeMechanisms": [
+              "finite_ember_shield",
+              "periodic_erosion_intensified"
+            ]
+          }
+        ],
+        "mechanisms": [
+          {
+            "id": "finite_ember_shield",
+            "name": "有限护盾",
+            "triggerCondition": "血量首次降至 70% 与 35% 时触发",
+            "maxTriggersPerFight": 2,
+            "shieldRatioCandidate": {
+              "value": 0.12,
+              "status": "CANDIDATE_NOT_FROZEN",
+              "calibrationStage": "DESIGN-02",
+              "note": "护盾占最大生命比例候选"
+            },
+            "durationSecCandidate": {
+              "value": 12,
+              "status": "CANDIDATE_NOT_FROZEN",
+              "calibrationStage": "DESIGN-02"
+            }
+          },
+          {
+            "id": "periodic_erosion",
+            "name": "周期侵蚀",
+            "triggerCondition": "每 15 秒施加一次可控余烬侵蚀脉冲（受 0.85 抗蚀总上限保护）",
+            "maxTriggersPerFight": 20,
+            "erosionMagnitudeCandidate": {
+              "value": null,
+              "status": "CANDIDATE_NOT_FROZEN",
+              "calibrationStage": "DESIGN-02"
+            }
+          }
+        ],
+        "recoveryRule": "撤退或战败后首领状态机完整重置，不保留跨场残余护盾，不扣除玩家永久属性或强化等级。",
+        "retryRule": "随时可重新发起挑战，无冷却锁死，不消耗不可逆门票。"
+      },
+      "rewardProofKey": "c06.bossDefeats.c06_boss_ember_aggregate",
+      "rewardSourceId": "c06_rew_boss_c06_boss_ember_aggregate",
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "bossId": "c06_boss_myriad_burial_spirit",
+      "name": "万界葬灵",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "purificationTier": 2,
+      "unlocksNextTier": 3,
+      "reusesTenAncestorsAuthority": false,
+      "dynamicStatScaling": false,
+      "loreOrigin": "万界残墟海破碎纪元执念与无主残法凝聚而成的海眼葬灵。",
+      "stateMachine": {
+        "machineId": "sm_c06_boss_myriad_burial_spirit",
+        "phases": [
+          {
+            "phase": 1,
+            "hpRangePct": [
+              100,
+              60
+            ],
+            "label": "残界漂流",
+            "activeMechanisms": [
+              "shattered_law_shift"
+            ]
+          },
+          {
+            "phase": 2,
+            "hpRangePct": [
+              60,
+              0
+            ],
+            "label": "葬海回流",
+            "activeMechanisms": [
+              "shattered_law_shift",
+              "finite_burial_heal"
+            ]
+          }
+        ],
+        "mechanisms": [
+          {
+            "id": "shattered_law_shift",
+            "name": "破碎法则",
+            "triggerCondition": "每 18 秒在「断界破防」与「残壳减伤」间交替 6 秒",
+            "maxTriggersPerFight": 15,
+            "modifierCandidate": {
+              "value": 0.18,
+              "status": "CANDIDATE_NOT_FROZEN",
+              "calibrationStage": "DESIGN-02"
+            }
+          },
+          {
+            "id": "finite_burial_heal",
+            "name": "有限恢复",
+            "triggerCondition": "血量首次降至 55% 与 25% 时各触发一次残界回流回复",
+            "maxTriggersPerFight": 2,
+            "healPctCandidate": {
+              "value": 0.08,
+              "status": "CANDIDATE_NOT_FROZEN",
+              "calibrationStage": "DESIGN-02",
+              "note": "单次回复上限候选，严格封顶 2 次"
+            }
+          }
+        ],
+        "recoveryRule": "撤退或战败后重置阶段与恢复计数。",
+        "retryRule": "无门票损耗，支持直接重试。"
+      },
+      "rewardProofKey": "c06.bossDefeats.c06_boss_myriad_burial_spirit",
+      "rewardSourceId": "c06_rew_boss_c06_boss_myriad_burial_spirit",
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "bossId": "c06_boss_primordial_guixu_beast",
+      "name": "原初归墟兽",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "purificationTier": 3,
+      "unlocksNextTier": 4,
+      "reusesTenAncestorsAuthority": false,
+      "dynamicStatScaling": false,
+      "loreOrigin": "原初归墟渊失序残质吞并无主法则后显化的混沌巨兽。",
+      "stateMachine": {
+        "machineId": "sm_c06_boss_primordial_guixu_beast",
+        "phases": [
+          {
+            "phase": 1,
+            "hpRangePct": [
+              100,
+              65
+            ],
+            "label": "渊压初临",
+            "activeMechanisms": [
+              "damage_suppression"
+            ]
+          },
+          {
+            "phase": 2,
+            "hpRangePct": [
+              65,
+              30
+            ],
+            "label": "归墟反震",
+            "activeMechanisms": [
+              "damage_suppression",
+              "finite_counter_pulse"
+            ]
+          },
+          {
+            "phase": 3,
+            "hpRangePct": [
+              30,
+              0
+            ],
+            "label": "残质狂潮",
+            "activeMechanisms": [
+              "finite_counter_pulse"
+            ]
+          }
+        ],
+        "mechanisms": [
+          {
+            "id": "damage_suppression",
+            "name": "伤害压制",
+            "triggerCondition": "血量 80%/50% 时开启短暂归墟压制窗，降低外来伤害比例",
+            "maxTriggersPerFight": 3,
+            "suppressionPctCandidate": {
+              "value": 0.25,
+              "status": "CANDIDATE_NOT_FROZEN",
+              "calibrationStage": "DESIGN-02"
+            },
+            "durationSecCandidate": {
+              "value": 8,
+              "status": "CANDIDATE_NOT_FROZEN",
+              "calibrationStage": "DESIGN-02"
+            }
+          },
+          {
+            "id": "finite_counter_pulse",
+            "name": "有限反击",
+            "triggerCondition": "每承受一定连击后触发一次可控反击（有严格冷却与总次数上限）",
+            "maxTriggersPerFight": 6,
+            "counterMultiplierCandidate": {
+              "value": 0.65,
+              "status": "CANDIDATE_NOT_FROZEN",
+              "calibrationStage": "DESIGN-02"
+            }
+          }
+        ],
+        "recoveryRule": "撤退或战败完整清空反击与压制计数。",
+        "retryRule": "无限制重试。"
+      },
+      "rewardProofKey": "c06.bossDefeats.c06_boss_primordial_guixu_beast",
+      "rewardSourceId": "c06_rew_boss_c06_boss_primordial_guixu_beast",
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "bossId": "c06_boss_myriad_annihilation_avatar",
+      "name": "万道寂灭化身",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "purificationTier": 4,
+      "unlocksNextTier": null,
+      "grantsApexAchievementId": "ach_v12_c06_04_purification_apex",
+      "reusesTenAncestorsAuthority": false,
+      "dynamicStatScaling": false,
+      "loreOrigin": "万道寂灭天全部残余寂灭法则交汇而成的无主终极化身，击败后授予净化极境成就。",
+      "stateMachine": {
+        "machineId": "sm_c06_boss_myriad_annihilation_avatar",
+        "phases": [
+          {
+            "phase": 1,
+            "hpRangePct": [
+              100,
+              70
+            ],
+            "label": "初寂·法则凝壁",
+            "activeMechanisms": [
+              "three_phase_law_shift_shield"
+            ]
+          },
+          {
+            "phase": 2,
+            "hpRangePct": [
+              70,
+              35
+            ],
+            "label": "中寂·万道反演",
+            "activeMechanisms": [
+              "three_phase_law_shift_suppress",
+              "finite_reformation"
+            ]
+          },
+          {
+            "phase": 3,
+            "hpRangePct": [
+              35,
+              0
+            ],
+            "label": "终寂·残响归零",
+            "activeMechanisms": [
+              "three_phase_law_shift_burst"
+            ]
+          }
+        ],
+        "mechanisms": [
+          {
+            "id": "three_phase_law_shift",
+            "name": "三阶段法则变化",
+            "triggerCondition": "随 70% / 35% 血量阈值切换攻防节奏与有限护盾/压制特性",
+            "maxTriggersPerFight": 3,
+            "phaseThresholdPctCandidate": [
+              70,
+              35
+            ]
+          },
+          {
+            "id": "finite_reformation",
+            "name": "有限重聚",
+            "triggerCondition": "二阶段血量跌破 40% 时触发一次有限法则重聚（护盾 + 少量回复），全场至多 1 次",
+            "maxTriggersPerFight": 1,
+            "healPctCandidate": {
+              "value": 0.1,
+              "status": "CANDIDATE_NOT_FROZEN",
+              "calibrationStage": "DESIGN-02"
+            },
+            "shieldPctCandidate": {
+              "value": 0.15,
+              "status": "CANDIDATE_NOT_FROZEN",
+              "calibrationStage": "DESIGN-02"
+            }
+          }
+        ],
+        "recoveryRule": "撤退或战败完整重置三阶段状态与重聚次数。",
+        "retryRule": "无限制重试。"
+      },
+      "rewardProofKey": "c06.bossDefeats.c06_boss_myriad_annihilation_avatar",
+      "rewardSourceId": "c06_rew_boss_c06_boss_myriad_annihilation_avatar",
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    }
+  ]
+}

@@ -1,0 +1,1952 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D14",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "structureFreezeStatus": "STRUCTURE_FROZEN",
+  "budgetFreezeStatus": "CANDIDATE_NOT_FROZEN",
+  "legacyC05LedgerUntouched": {
+    "rows": 157,
+    "oncePoints": 34730,
+    "onceUnits": 347300,
+    "mutated": false
+  },
+  "c06OneTimeBudgetCandidate": {
+    "value": null,
+    "status": "CANDIDATE_NOT_FROZEN",
+    "calibrationStage": "DESIGN-02",
+    "note": "C06 一次性总预算暂不冻结，待 DESIGN-02/03 校准"
+  },
+  "totalRegisteredSources": 160,
+  "onceSourcesCount": 120,
+  "repeatSourcesCount": 40,
+  "sources": [
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_m01",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex01_m01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_m02",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex01_m02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_m03",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex01_m03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_m04",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex01_m04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_s01",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex01_s01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_s02",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex01_s02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_s03",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex01_s03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_s04",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex01_s04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_h01",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex01_h01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_h02",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex01_h02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_r01",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex01_r01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex01_r02",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex01_r02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_m01",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex02_m01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_m02",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex02_m02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_m03",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex02_m03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_m04",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex02_m04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_s01",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex02_s01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_s02",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex02_s02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_s03",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex02_s03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_s04",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex02_s04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_h01",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex02_h01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_h02",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex02_h02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_r01",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex02_r01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex02_r02",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex02_r02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_m01",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex03_m01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_m02",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex03_m02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_m03",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex03_m03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_m04",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex03_m04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_s01",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex03_s01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_s02",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex03_s02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_s03",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex03_s03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_s04",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex03_s04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_h01",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex03_h01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_h02",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex03_h02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_r01",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex03_r01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex03_r02",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex03_r02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_m01",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex04_m01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_m02",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex04_m02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_m03",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex04_m03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_m04",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex04_m04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_s01",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex04_s01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_s02",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex04_s02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_s03",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex04_s03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_s04",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex04_s04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_h01",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex04_h01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_h02",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex04_h02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_r01",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex04_r01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex04_r02",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex04_r02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_m01",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex05_m01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_m02",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex05_m02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_m03",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex05_m03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_m04",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex05_m04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_s01",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex05_s01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_s02",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex05_s02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_h01",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex05_h01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_h02",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex05_h02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_r01",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex05_r01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex05_r02",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex05_r02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_m01",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex06_m01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_m02",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex06_m02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_m03",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex06_m03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_m04",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex06_m04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_s01",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex06_s01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_s02",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex06_s02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_h01",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex06_h01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_h02",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex06_h02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_r01",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex06_r01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex06_r02",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex06_r02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_m01",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex07_m01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_m02",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex07_m02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_m03",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex07_m03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_m04",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex07_m04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_s01",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex07_s01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_s02",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex07_s02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_h01",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex07_h01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_h02",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex07_h02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_r01",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex07_r01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex07_r02",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex07_r02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_m01",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex08_m01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_m02",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex08_m02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_m03",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex08_m03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_m04",
+      "category": "c06_explore_main",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex08_m04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_s01",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex08_s01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_s02",
+      "category": "c06_explore_side",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex08_s02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_h01",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex08_h01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_h02",
+      "category": "c06_explore_hidden",
+      "repeatable": false,
+      "refId": "node_v12_c06_ex08_h02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_r01",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex08_r01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_node_v12_c06_ex08_r02",
+      "category": "c06_explore_repeat",
+      "repeatable": true,
+      "refId": "node_v12_c06_ex08_r02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q01",
+      "category": "c06_main_quest",
+      "repeatable": false,
+      "refId": "EX-Q01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q02",
+      "category": "c06_main_quest",
+      "repeatable": false,
+      "refId": "EX-Q02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q03",
+      "category": "c06_main_quest",
+      "repeatable": false,
+      "refId": "EX-Q03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q04",
+      "category": "c06_main_quest",
+      "repeatable": false,
+      "refId": "EX-Q04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q05",
+      "category": "c06_main_quest",
+      "repeatable": false,
+      "refId": "EX-Q05",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q06",
+      "category": "c06_main_quest",
+      "repeatable": false,
+      "refId": "EX-Q06",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q07",
+      "category": "c06_main_quest",
+      "repeatable": false,
+      "refId": "EX-Q07",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_quest_EX-Q08",
+      "category": "c06_main_quest",
+      "repeatable": false,
+      "refId": "EX-Q08",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ01",
+      "category": "c06_side_quest",
+      "repeatable": false,
+      "refId": "EX-SQ01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ02",
+      "category": "c06_side_quest",
+      "repeatable": false,
+      "refId": "EX-SQ02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ03",
+      "category": "c06_side_quest",
+      "repeatable": false,
+      "refId": "EX-SQ03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ04",
+      "category": "c06_side_quest",
+      "repeatable": false,
+      "refId": "EX-SQ04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ05",
+      "category": "c06_side_quest",
+      "repeatable": false,
+      "refId": "EX-SQ05",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ06",
+      "category": "c06_side_quest",
+      "repeatable": false,
+      "refId": "EX-SQ06",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ07",
+      "category": "c06_side_quest",
+      "repeatable": false,
+      "refId": "EX-SQ07",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ08",
+      "category": "c06_side_quest",
+      "repeatable": false,
+      "refId": "EX-SQ08",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ09",
+      "category": "c06_side_quest",
+      "repeatable": false,
+      "refId": "EX-SQ09",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ10",
+      "category": "c06_side_quest",
+      "repeatable": false,
+      "refId": "EX-SQ10",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ11",
+      "category": "c06_side_quest",
+      "repeatable": false,
+      "refId": "EX-SQ11",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_side_EX-SQ12",
+      "category": "c06_side_quest",
+      "repeatable": false,
+      "refId": "EX-SQ12",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_01",
+      "category": "c06_puzzle",
+      "repeatable": false,
+      "refId": "puzzle_v12_c06_01",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_02",
+      "category": "c06_puzzle",
+      "repeatable": false,
+      "refId": "puzzle_v12_c06_02",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_03",
+      "category": "c06_puzzle",
+      "repeatable": false,
+      "refId": "puzzle_v12_c06_03",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_04",
+      "category": "c06_puzzle",
+      "repeatable": false,
+      "refId": "puzzle_v12_c06_04",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_05",
+      "category": "c06_puzzle",
+      "repeatable": false,
+      "refId": "puzzle_v12_c06_05",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_06",
+      "category": "c06_puzzle",
+      "repeatable": false,
+      "refId": "puzzle_v12_c06_06",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_07",
+      "category": "c06_puzzle",
+      "repeatable": false,
+      "refId": "puzzle_v12_c06_07",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_puzzle_v12_c06_08",
+      "category": "c06_puzzle",
+      "repeatable": false,
+      "refId": "puzzle_v12_c06_08",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_ember_wisp",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_mob_ember_wisp",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_dark_remnant_spirit",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_mob_dark_remnant_spirit",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_shattered_acolyte",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_mob_shattered_acolyte",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_elite_origin_devourer_shade",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_elite_origin_devourer_shade",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_era_wreckage",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_mob_era_wreckage",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_myriad_corroder",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_mob_myriad_corroder",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_severed_realm_general",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_mob_severed_realm_general",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_elite_sunken_dao_shadow",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_elite_sunken_dao_shadow",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_primordial_remnant_mass",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_mob_primordial_remnant_mass",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_guixu_devourer",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_mob_guixu_devourer",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_ownerless_law",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_mob_ownerless_law",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_elite_chaos_dao_husk",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_elite_chaos_dao_husk",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_myriad_dao_echo",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_mob_myriad_dao_echo",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_annihilation_law_spirit",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_mob_annihilation_law_spirit",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_mob_disordered_origin",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_mob_disordered_origin",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_kill_c06_elite_terminus_dao_shadow",
+      "category": "c06_battle_kill",
+      "repeatable": true,
+      "refId": "c06_elite_terminus_dao_shadow",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_boss_c06_boss_ember_aggregate",
+      "category": "c06_purification_boss",
+      "repeatable": false,
+      "refId": "c06_boss_ember_aggregate",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_boss_c06_boss_myriad_burial_spirit",
+      "category": "c06_purification_boss",
+      "repeatable": false,
+      "refId": "c06_boss_myriad_burial_spirit",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_boss_c06_boss_primordial_guixu_beast",
+      "category": "c06_purification_boss",
+      "repeatable": false,
+      "refId": "c06_boss_primordial_guixu_beast",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_boss_c06_boss_myriad_annihilation_avatar",
+      "category": "c06_purification_boss",
+      "repeatable": false,
+      "refId": "c06_boss_myriad_annihilation_avatar",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_purification_idle_t1",
+      "category": "c06_purification_idle",
+      "repeatable": true,
+      "refId": "map_v12_c06_ex01_ember_plains",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": 3250,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "每60周期目标单位数"
+      }
+    },
+    {
+      "sourceId": "c06_rew_purification_idle_t2",
+      "category": "c06_purification_idle",
+      "repeatable": true,
+      "refId": "map_v12_c06_ex02_ruined_realms_sea",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": 5000,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "每60周期目标单位数"
+      }
+    },
+    {
+      "sourceId": "c06_rew_purification_idle_t3",
+      "category": "c06_purification_idle",
+      "repeatable": true,
+      "refId": "map_v12_c06_ex03_primordial_abyss",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": 8000,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "每60周期目标单位数"
+      }
+    },
+    {
+      "sourceId": "c06_rew_purification_idle_t4",
+      "category": "c06_purification_idle",
+      "repeatable": true,
+      "refId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": 12000,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "每60周期目标单位数"
+      }
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_1_first",
+      "category": "c06_copper_coffin_first",
+      "repeatable": false,
+      "refId": "special_boss_copper_coffin_lord:tier_1",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04"
+      }
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_1_repeat",
+      "category": "c06_copper_coffin_mark",
+      "repeatable": true,
+      "refId": "special_boss_copper_coffin_lord:tier_1",
+      "currency": "copper_coffin_mark",
+      "amountCandidate": {
+        "value": 1,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03",
+        "note": "铜棺印记初始候选"
+      }
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_2_first",
+      "category": "c06_copper_coffin_first",
+      "repeatable": false,
+      "refId": "special_boss_copper_coffin_lord:tier_2",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04"
+      }
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_2_repeat",
+      "category": "c06_copper_coffin_mark",
+      "repeatable": true,
+      "refId": "special_boss_copper_coffin_lord:tier_2",
+      "currency": "copper_coffin_mark",
+      "amountCandidate": {
+        "value": 3,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03",
+        "note": "铜棺印记初始候选"
+      }
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_3_first",
+      "category": "c06_copper_coffin_first",
+      "repeatable": false,
+      "refId": "special_boss_copper_coffin_lord:tier_3",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04"
+      }
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_3_repeat",
+      "category": "c06_copper_coffin_mark",
+      "repeatable": true,
+      "refId": "special_boss_copper_coffin_lord:tier_3",
+      "currency": "copper_coffin_mark",
+      "amountCandidate": {
+        "value": 8,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03",
+        "note": "铜棺印记初始候选"
+      }
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_4_first",
+      "category": "c06_copper_coffin_first",
+      "repeatable": false,
+      "refId": "special_boss_copper_coffin_lord:tier_4",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04"
+      }
+    },
+    {
+      "sourceId": "c06_rew_coffin_tier_4_repeat",
+      "category": "c06_copper_coffin_mark",
+      "repeatable": true,
+      "refId": "special_boss_copper_coffin_lord:tier_4",
+      "currency": "copper_coffin_mark",
+      "amountCandidate": {
+        "value": 20,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03",
+        "note": "铜棺印记初始候选"
+      }
+    },
+    {
+      "sourceId": "c06_rew_ach_01",
+      "category": "c06_achievement",
+      "repeatable": false,
+      "refId": "ach_v12_c06_01_ember_cleared",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_ach_02",
+      "category": "c06_achievement",
+      "repeatable": false,
+      "refId": "ach_v12_c06_02_ruins_calmed",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_ach_03",
+      "category": "c06_achievement",
+      "repeatable": false,
+      "refId": "ach_v12_c06_03_abyss_sealed",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_ach_04",
+      "category": "c06_achievement",
+      "repeatable": false,
+      "refId": "ach_v12_c06_04_purification_apex",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_ach_05",
+      "category": "c06_achievement",
+      "repeatable": false,
+      "refId": "ach_v12_c06_05_origin_hall_lit",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_ach_06",
+      "category": "c06_achievement",
+      "repeatable": false,
+      "refId": "ach_v12_c06_06_three_eras_united",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_ach_07",
+      "category": "c06_achievement",
+      "repeatable": false,
+      "refId": "ach_v12_c06_07_puzzle_scholar",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_ach_08",
+      "category": "c06_achievement",
+      "repeatable": false,
+      "refId": "ach_v12_c06_08_coffin_tier1",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_ach_09",
+      "category": "c06_achievement",
+      "repeatable": false,
+      "refId": "ach_v12_c06_09_coffin_tier2",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_ach_10",
+      "category": "c06_achievement",
+      "repeatable": false,
+      "refId": "ach_v12_c06_10_coffin_tier3",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_ach_11",
+      "category": "c06_achievement",
+      "repeatable": false,
+      "refId": "ach_v12_c06_11_coffin_tier4",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "sourceId": "c06_rew_ach_12",
+      "category": "c06_achievement",
+      "repeatable": false,
+      "refId": "ach_v12_c06_12_six_piece_set",
+      "currency": "primordial_attribute_units",
+      "amountCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    }
+  ]
+}

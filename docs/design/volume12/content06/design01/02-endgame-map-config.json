@@ -1,0 +1,192 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D02",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "freezeStatus": "STRUCTURE_FROZEN",
+  "independentCollectionName": "VOLUME12_CONTENT06_MAPS",
+  "legacyVolume12MapCountPreserved": {
+    "mainline": 24,
+    "netherworld": 4,
+    "total": 28,
+    "mutatesC05MapAuthority": false
+  },
+  "totalEndgameMaps": 9,
+  "threeEraFreeOrderCodes": [
+    "EX-06",
+    "EX-07",
+    "EX-08"
+  ],
+  "globalEntryPrerequisite": "v12_true_ending_shatter_origin",
+  "addsP11OrC12": false,
+  "maps": [
+    {
+      "code": "EX-01",
+      "candidateMapId": "map_v12_c06_ex01_ember_plains",
+      "name": "诸世余烬原",
+      "regionGroup": "purification_cluster",
+      "purificationTier": 1,
+      "orderFlexible": false,
+      "entryPrerequisites": [
+        "v12_true_ending_shatter_origin"
+      ],
+      "productionCompatibility": {
+        "legacyProductionMapId": null,
+        "strategy": "独立注册于 CONTENT-06 地图集合，不修改原 VOLUME12_MAPS (24+4) 计数权威。"
+      },
+      "explorationNodeQuota": 12,
+      "themeSummary": "高原四柱崩解后散落诸天的残余黑暗余烬汇成广袤灰原，无主厄气仍在灼蚀界壁。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "code": "EX-02",
+      "candidateMapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "name": "万界残墟海",
+      "regionGroup": "purification_cluster",
+      "purificationTier": 2,
+      "orderFlexible": false,
+      "entryPrerequisites": [
+        "v12_true_ending_shatter_origin",
+        "boss_defeat:c06_boss_ember_aggregate"
+      ],
+      "productionCompatibility": {
+        "legacyProductionMapId": null,
+        "strategy": "独立注册于 CONTENT-06 地图集合，解锁依赖一阶区域首领真实击败记录。"
+      },
+      "explorationNodeQuota": 12,
+      "themeSummary": "无数被大祭吞噬的破碎纪元残片漂浮成海，断界魔气在残骸缝隙间滋生。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "code": "EX-03",
+      "candidateMapId": "map_v12_c06_ex03_primordial_abyss",
+      "name": "原初归墟渊",
+      "regionGroup": "purification_cluster",
+      "purificationTier": 3,
+      "orderFlexible": false,
+      "entryPrerequisites": [
+        "v12_true_ending_shatter_origin",
+        "boss_defeat:c06_boss_myriad_burial_spirit"
+      ],
+      "productionCompatibility": {
+        "legacyProductionMapId": null,
+        "strategy": "独立注册于 CONTENT-06 地图集合，解锁依赖二阶区域首领真实击败记录。"
+      },
+      "explorationNodeQuota": 12,
+      "themeSummary": "无主原初残质沉降而成的深渊裂谷，失控的破碎大道在此自行凝形。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "code": "EX-04",
+      "candidateMapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "name": "万道寂灭天",
+      "regionGroup": "purification_cluster",
+      "purificationTier": 4,
+      "orderFlexible": false,
+      "entryPrerequisites": [
+        "v12_true_ending_shatter_origin",
+        "boss_defeat:c06_boss_primordial_guixu_beast"
+      ],
+      "productionCompatibility": {
+        "legacyProductionMapId": null,
+        "strategy": "独立注册于 CONTENT-06 地图集合，解锁依赖三阶区域首领真实击败记录。"
+      },
+      "explorationNodeQuota": 12,
+      "themeSummary": "残余寂灭法则交织的穹顶绝域，是诸世净化的最高烈度战区。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "code": "EX-05",
+      "candidateMapId": "map_v12_c06_ex05_wan_dao_origin_hall",
+      "name": "万道归源殿",
+      "regionGroup": "origin_sanctum",
+      "purificationTier": null,
+      "orderFlexible": false,
+      "entryPrerequisites": [
+        "v12_true_ending_shatter_origin",
+        "quest_complete:EX-Q02"
+      ],
+      "productionCompatibility": {
+        "legacyProductionMapId": null,
+        "strategy": "独立注册于 CONTENT-06 地图集合，作为万道归源淬炼、法则归流与三世调查枢纽。"
+      },
+      "explorationNodeQuota": 10,
+      "themeSummary": "诸天残余大道重新汇聚成秩序的殿堂，亦是通往三世长河的中转圣枢。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "code": "EX-06",
+      "candidateMapId": "map_v12_c06_ex06_past_burial_river",
+      "name": "过去·葬世长河",
+      "regionGroup": "three_era_investigation",
+      "purificationTier": null,
+      "orderFlexible": true,
+      "entryPrerequisites": [
+        "v12_true_ending_shatter_origin",
+        "quest_complete:EX-Q03"
+      ],
+      "productionCompatibility": {
+        "legacyProductionMapId": null,
+        "strategy": "独立注册于 CONTENT-06 地图集合，与 EX-07/EX-08 允许自由探索顺序。"
+      },
+      "explorationNodeQuota": 10,
+      "themeSummary": "映照病者焚道之前古老纪元葬灭痕迹的逆流长河，残存过去之棺的道韵印记。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "code": "EX-07",
+      "candidateMapId": "map_v12_c06_ex07_present_heavens_silence",
+      "name": "现在·诸天归寂",
+      "regionGroup": "three_era_investigation",
+      "purificationTier": null,
+      "orderFlexible": true,
+      "entryPrerequisites": [
+        "v12_true_ending_shatter_origin",
+        "quest_complete:EX-Q03"
+      ],
+      "productionCompatibility": {
+        "legacyProductionMapId": null,
+        "strategy": "独立注册于 CONTENT-06 地图集合，与 EX-06/EX-08 允许自由探索顺序。"
+      },
+      "explorationNodeQuota": 10,
+      "themeSummary": "当下大祭终结、十祖寂灭后的诸天实相断层，映照现在之棺对现实法则的锚定。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "code": "EX-08",
+      "candidateMapId": "map_v12_c06_ex08_future_originless_shore",
+      "name": "未来·无始彼岸",
+      "regionGroup": "three_era_investigation",
+      "purificationTier": null,
+      "orderFlexible": true,
+      "entryPrerequisites": [
+        "v12_true_ending_shatter_origin",
+        "quest_complete:EX-Q03"
+      ],
+      "productionCompatibility": {
+        "legacyProductionMapId": null,
+        "strategy": "独立注册于 CONTENT-06 地图集合，与 EX-06/EX-07 允许自由探索顺序。"
+      },
+      "explorationNodeQuota": 10,
+      "themeSummary": "诸世长生之后尚未落定的无限可能彼岸，回荡着未来之棺的因果预演。",
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "code": "EX-B01",
+      "candidateMapId": "map_v12_c06_exb01_copper_coffin_arena",
+      "name": "三世铜棺终极试炼场",
+      "regionGroup": "copper_coffin_arena",
+      "purificationTier": null,
+      "orderFlexible": false,
+      "entryPrerequisites": [
+        "v12_true_ending_shatter_origin"
+      ],
+      "productionCompatibility": {
+        "legacyProductionMapId": "endgame_beyond_jidao_domain",
+        "strategy": "保留既有生产地图 endgame_beyond_jidao_domain 作为旧档兼容别名/入口映射；已持有合法真结局与 copperCoffinLordPrereqUnlocked 的旧档可直接进入 I 档试炼，完整 II~IV 档由 EX-Q08 与前档击败证据开放，绝不清除既有真结局资格。"
+      },
+      "explorationNodeQuota": 0,
+      "themeSummary": "横亘过去、现在、未来的铜棺显化试炼场，承载三世铜棺之主四档终极试炼，不计入 88 个探索节点。",
+      "status": "STRUCTURE_FROZEN"
+    }
+  ]
+}

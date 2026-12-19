@@ -1,0 +1,346 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D04",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "structureFreezeStatus": "STRUCTURE_FROZEN",
+  "rewardValuesFreezeStatus": "CANDIDATE_NOT_FROZEN",
+  "totalMainQuests": 8,
+  "parallelAllowedQuestIds": [
+    "EX-Q04",
+    "EX-Q05",
+    "EX-Q06"
+  ],
+  "netherworldHardGateCount": 0,
+  "replayV12OrPlateauRequiredCount": 0,
+  "quests": [
+    {
+      "questId": "EX-Q01",
+      "candidateId": "quest_v12_c06_ex_q01",
+      "name": "黑暗终尽",
+      "prerequisites": [
+        "v12_true_ending_shatter_origin"
+      ],
+      "parallelGroup": null,
+      "targetMapCodes": [
+        "EX-01"
+      ],
+      "storySummary": "高原四柱碎裂、十祖永久寂灭后，诸天迎来久违清朗，但残余黑暗物质仍在边荒凝结为诸世余烬原。前往 EX-01 确认大祭终结后的真实世界状态，开启诸世净化序幕。",
+      "objectives": [
+        {
+          "type": "map_visit",
+          "targetId": "map_v12_c06_ex01_ember_plains",
+          "description": "踏入 EX-01 诸世余烬原"
+        },
+        {
+          "type": "explore_node",
+          "targetId": "node_v12_c06_ex01_m04",
+          "description": "完成诸世余烬原主线探索「灰原净心」"
+        },
+        {
+          "type": "puzzle_complete",
+          "targetId": "puzzle_v12_c06_01",
+          "description": "完成机关「余烬净化阵」（可选或引导，具体绑定以非终极硬门槛为原则）"
+        }
+      ],
+      "productionProofs": [
+        "volume12.endingReached === shatter_origin",
+        "c06.nodes.node_v12_c06_ex01_m04.completed"
+      ],
+      "rewardSourceId": "c06_rew_quest_EX-Q01",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线一次性本源属性及纪念道具发放待校准"
+      },
+      "requiresNetherworld": false,
+      "requiresReplayingV12OrPlateau": false,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-Q02",
+      "candidateId": "quest_v12_c06_ex_q02",
+      "name": "余烬不灭",
+      "prerequisites": [
+        "quest_complete:EX-Q01"
+      ],
+      "parallelGroup": null,
+      "targetMapCodes": [
+        "EX-01",
+        "EX-02"
+      ],
+      "storySummary": "余烬原深处凝聚出第一尊残余黑暗聚合体。将其彻底净化并跨越至万界残墟海，验证诸世净化体系的长期运转，同时唤醒万道归源殿的坐标。",
+      "objectives": [
+        {
+          "type": "boss_defeat",
+          "targetId": "c06_boss_ember_aggregate",
+          "description": "击败 EX-01 净化区域首领「余烬聚合体」"
+        },
+        {
+          "type": "map_visit",
+          "targetId": "map_v12_c06_ex02_ruined_realms_sea",
+          "description": "解锁并踏入 EX-02 万界残墟海"
+        },
+        {
+          "type": "explore_node",
+          "targetId": "node_v12_c06_ex02_m02",
+          "description": "完成万界残墟海主线探索「断界锚定」"
+        }
+      ],
+      "productionProofs": [
+        "c06.bossDefeats.c06_boss_ember_aggregate.count >= 1",
+        "c06.nodes.node_v12_c06_ex02_m02.completed"
+      ],
+      "rewardSourceId": "c06_rew_quest_EX-Q02",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线一次性奖励待校准"
+      },
+      "requiresNetherworld": false,
+      "requiresReplayingV12OrPlateau": false,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-Q03",
+      "candidateId": "quest_v12_c06_ex_q03",
+      "name": "万道归源",
+      "prerequisites": [
+        "quest_complete:EX-Q02"
+      ],
+      "parallelGroup": null,
+      "targetMapCodes": [
+        "EX-05"
+      ],
+      "storySummary": "进入万道归源殿，重启归源熔炉与三世星盘，将残余黑暗材料转化为诸世秩序资粮，并同时开启过去、现在、未来三条自由调查通道。",
+      "objectives": [
+        {
+          "type": "map_visit",
+          "targetId": "map_v12_c06_ex05_wan_dao_origin_hall",
+          "description": "踏入 EX-05 万道归源殿"
+        },
+        {
+          "type": "explore_node",
+          "targetId": "node_v12_c06_ex05_m03",
+          "description": "修复三世星盘（完成节点「三世星盘」）"
+        },
+        {
+          "type": "explore_node",
+          "targetId": "node_v12_c06_ex05_m04",
+          "description": "立下诸世盟碑（完成节点「诸世盟碑」）"
+        }
+      ],
+      "productionProofs": [
+        "c06.nodes.node_v12_c06_ex05_m03.completed",
+        "c06.nodes.node_v12_c06_ex05_m04.completed"
+      ],
+      "rewardSourceId": "c06_rew_quest_EX-Q03",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线一次性奖励待校准"
+      },
+      "requiresNetherworld": false,
+      "requiresReplayingV12OrPlateau": false,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-Q04",
+      "candidateId": "quest_v12_c06_ex_q04",
+      "name": "过去之棺",
+      "prerequisites": [
+        "quest_complete:EX-Q03"
+      ],
+      "parallelGroup": "three_era_parallel",
+      "targetMapCodes": [
+        "EX-06"
+      ],
+      "storySummary": "逆溯过去·葬世长河，探查病者焚道前的纪元葬灭痕迹，凝聚「过去之棺调查证据」（可与 EX-Q05、EX-Q06 任意顺序并行）。",
+      "objectives": [
+        {
+          "type": "map_visit",
+          "targetId": "map_v12_c06_ex06_past_burial_river",
+          "description": "踏入 EX-06 过去·葬世长河"
+        },
+        {
+          "type": "explore_node",
+          "targetId": "node_v12_c06_ex06_m04",
+          "description": "完成节点「过去之证」"
+        }
+      ],
+      "productionProofs": [
+        "c06.nodes.node_v12_c06_ex06_m04.completed",
+        "c06.threeEraProofs.past === true"
+      ],
+      "rewardSourceId": "c06_rew_quest_EX-Q04",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "三世主线一次性奖励待校准"
+      },
+      "requiresNetherworld": false,
+      "requiresReplayingV12OrPlateau": false,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-Q05",
+      "candidateId": "quest_v12_c06_ex_q05",
+      "name": "现在之棺",
+      "prerequisites": [
+        "quest_complete:EX-Q03"
+      ],
+      "parallelGroup": "three_era_parallel",
+      "targetMapCodes": [
+        "EX-07"
+      ],
+      "storySummary": "进入现在·诸天归寂断层，验证大祭彻底终结后的现实法则稳态，凝聚「现在之棺调查证据」（可与 EX-Q04、EX-Q06 任意顺序并行）。",
+      "objectives": [
+        {
+          "type": "map_visit",
+          "targetId": "map_v12_c06_ex07_present_heavens_silence",
+          "description": "踏入 EX-07 现在·诸天归寂"
+        },
+        {
+          "type": "explore_node",
+          "targetId": "node_v12_c06_ex07_m04",
+          "description": "完成节点「现在之证」"
+        }
+      ],
+      "productionProofs": [
+        "c06.nodes.node_v12_c06_ex07_m04.completed",
+        "c06.threeEraProofs.present === true"
+      ],
+      "rewardSourceId": "c06_rew_quest_EX-Q05",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "三世主线一次性奖励待校准"
+      },
+      "requiresNetherworld": false,
+      "requiresReplayingV12OrPlateau": false,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-Q06",
+      "candidateId": "quest_v12_c06_ex_q06",
+      "name": "未来之棺",
+      "prerequisites": [
+        "quest_complete:EX-Q03"
+      ],
+      "parallelGroup": "three_era_parallel",
+      "targetMapCodes": [
+        "EX-08"
+      ],
+      "storySummary": "步入未来·无始彼岸，穿越多重因果预演，锚定诸世长生愿景并凝聚「未来之棺调查证据」（可与 EX-Q04、EX-Q05 任意顺序并行）。",
+      "objectives": [
+        {
+          "type": "map_visit",
+          "targetId": "map_v12_c06_ex08_future_originless_shore",
+          "description": "踏入 EX-08 未来·无始彼岸"
+        },
+        {
+          "type": "explore_node",
+          "targetId": "node_v12_c06_ex08_m04",
+          "description": "完成节点「未来之证」"
+        }
+      ],
+      "productionProofs": [
+        "c06.nodes.node_v12_c06_ex08_m04.completed",
+        "c06.threeEraProofs.future === true"
+      ],
+      "rewardSourceId": "c06_rew_quest_EX-Q06",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "三世主线一次性奖励待校准"
+      },
+      "requiresNetherworld": false,
+      "requiresReplayingV12OrPlateau": false,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-Q07",
+      "candidateId": "quest_v12_c06_ex_q07",
+      "name": "三世同源",
+      "prerequisites": [
+        "quest_complete:EX-Q04",
+        "quest_complete:EX-Q05",
+        "quest_complete:EX-Q06"
+      ],
+      "parallelGroup": null,
+      "targetMapCodes": [
+        "EX-05"
+      ],
+      "storySummary": "携过去、现在、未来三份调查证据重返万道归源殿，在三世星盘中拼合三世铜棺的真实源流：它并非新的黑暗灾厄，而是跨越纪元的终极试炼与本源显化。",
+      "objectives": [
+        {
+          "type": "proof_check",
+          "targetId": "c06_three_era_all_proved",
+          "description": "核验过去/现在/未来三世调查证据齐备"
+        },
+        {
+          "type": "map_visit",
+          "targetId": "map_v12_c06_ex05_wan_dao_origin_hall",
+          "description": "在 EX-05 万道归源殿汇聚三世同源印记"
+        }
+      ],
+      "productionProofs": [
+        "c06.threeEraProofs.past && c06.threeEraProofs.present && c06.threeEraProofs.future"
+      ],
+      "rewardSourceId": "c06_rew_quest_EX-Q07",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "主线一次性奖励待校准"
+      },
+      "requiresNetherworld": false,
+      "requiresReplayingV12OrPlateau": false,
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-Q08",
+      "candidateId": "quest_v12_c06_ex_q08",
+      "name": "终极之门",
+      "prerequisites": [
+        "quest_complete:EX-Q07"
+      ],
+      "parallelGroup": null,
+      "targetMapCodes": [
+        "EX-B01"
+      ],
+      "storySummary": "正式开启三世铜棺终极试炼场的完整四档试炼权限（I 档始终保留真结局后直通路径；完成 EX-Q08 并击败前档后依次开放 II~IV 档）。",
+      "objectives": [
+        {
+          "type": "map_visit",
+          "targetId": "map_v12_c06_exb01_copper_coffin_arena",
+          "description": "步入 EX-B01 三世铜棺终极试炼场"
+        },
+        {
+          "type": "boss_tier_clear",
+          "targetId": "special_boss_copper_coffin_lord:tier_1",
+          "description": "完成 I 档「初窥铜棺」试炼以确立完整试炼资格"
+        }
+      ],
+      "productionProofs": [
+        "c06.copperCoffinClears.tier1.count >= 1",
+        "c06.quests.EX-Q07.completed"
+      ],
+      "rewardSourceId": "c06_rew_quest_EX-Q08",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "终局主线一次性奖励待校准"
+      },
+      "requiresNetherworld": false,
+      "requiresReplayingV12OrPlateau": false,
+      "status": "STRUCTURE_FROZEN"
+    }
+  ]
+}

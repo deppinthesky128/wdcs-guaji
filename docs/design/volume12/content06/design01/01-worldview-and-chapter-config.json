@@ -1,0 +1,54 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D01",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "freezeStatus": "STRUCTURE_FROZEN",
+  "theme": "祭道终极篇·诸世长生",
+  "fiveCoreSystems": [
+    {
+      "id": "sys_c06_purification",
+      "index": 1,
+      "name": "诸世净化",
+      "role": "真结局后四阶独立净世地图群、挂机/征战双模式与固定难度区域首领认证体系"
+    },
+    {
+      "id": "sys_c06_dark_remnants",
+      "index": 2,
+      "name": "黑暗本源残余",
+      "role": "16种常规/精英无主残余敌人与4尊净化区域首领，承载后大祭时代战斗生态"
+    },
+    {
+      "id": "sys_c06_origin_refinement",
+      "index": 3,
+      "name": "万道归源",
+      "role": "4种既有终局余材与5种新增材料的单向安全转化与终极养成资源枢纽"
+    },
+    {
+      "id": "sys_c06_three_era_mystery",
+      "index": 4,
+      "name": "三世铜棺之谜",
+      "role": "过去/现在/未来三张自由顺序调查地图、主线 EX-Q04~Q07 与机关考据"
+    },
+    {
+      "id": "sys_c06_copper_coffin_trial",
+      "index": 5,
+      "name": "祭道之上·三世铜棺之主",
+      "role": "四档阶段化本源显化终极试炼、六件超脱道装双路线获取与7类超脱丹药"
+    }
+  ],
+  "canonicalInvariants": {
+    "tenAncestorsPermanentlyTerminated": true,
+    "plateauConsciousnessPermanentlyLocked": true,
+    "newEnemiesAreOwnerlessRemnantsOnly": true,
+    "forbiddenLoreExplanations": [
+      "十大始祖复活",
+      "高原意识复活",
+      "开启新一轮黑暗大祭"
+    ],
+    "copperCoffinTrialInterpretation": "不同程度的本源显化与终极试炼，非反派复活",
+    "playerRealmRemainsDeepJidao": true,
+    "noNewBeyondJidaoPlayerRealm": true,
+    "globalEntryPrerequisite": "v12_true_ending_shatter_origin",
+    "noP11OrC12Added": true
+  }
+}

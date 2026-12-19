@@ -1,0 +1,98 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D11",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "structureFreezeStatus": "STRUCTURE_FROZEN",
+  "balanceFreezeStatus": "CANDIDATE_NOT_FROZEN",
+  "canonicalProductionBossId": "special_boss_copper_coffin_lord",
+  "preservesCanonicalBossId": true,
+  "legacyEntryCompatibility": {
+    "legacyMapId": "endgame_beyond_jidao_domain",
+    "canonicalArenaMapId": "map_v12_c06_exb01_copper_coffin_arena",
+    "preservesLegacyTrueEndingEligibility": true,
+    "legacySaveDirectEntryTier": 1,
+    "duplicateRewardGuard": "四档各自维护独立首次击败记录（tier1~tier4）与独立重复印记结算事务ID，防止旧入口与新试炼场重复领奖。"
+  },
+  "fixedIdleDaysGate": false,
+  "fullTrialGateQuestId": "EX-Q08",
+  "tiers": [
+    {
+      "tier": 1,
+      "code": "I",
+      "name": "初窥铜棺",
+      "stageCount": 1,
+      "prerequisites": [
+        "v12_true_ending_shatter_origin"
+      ],
+      "directPostTrueEndingEntry": true,
+      "markRewardCandidate": {
+        "value": 1,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03",
+        "note": "铜棺印记初始候选"
+      },
+      "firstClearRewardSourceId": "c06_rew_coffin_tier_1_first",
+      "repeatRewardSourceId": "c06_rew_coffin_tier_1_repeat"
+    },
+    {
+      "tier": 2,
+      "code": "II",
+      "name": "溯古镇渊",
+      "stageCount": 2,
+      "prerequisites": [
+        "quest_complete:EX-Q08",
+        "boss_tier_clear:tier_1",
+        "three_era_proof:past"
+      ],
+      "directPostTrueEndingEntry": false,
+      "markRewardCandidate": {
+        "value": 3,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03",
+        "note": "铜棺印记初始候选"
+      },
+      "firstClearRewardSourceId": "c06_rew_coffin_tier_2_first",
+      "repeatRewardSourceId": "c06_rew_coffin_tier_2_repeat"
+    },
+    {
+      "tier": 3,
+      "code": "III",
+      "name": "断今截道",
+      "stageCount": 3,
+      "prerequisites": [
+        "quest_complete:EX-Q08",
+        "boss_tier_clear:tier_2",
+        "three_era_proof:present"
+      ],
+      "directPostTrueEndingEntry": false,
+      "markRewardCandidate": {
+        "value": 8,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03",
+        "note": "铜棺印记初始候选"
+      },
+      "firstClearRewardSourceId": "c06_rew_coffin_tier_3_first",
+      "repeatRewardSourceId": "c06_rew_coffin_tier_3_repeat"
+    },
+    {
+      "tier": 4,
+      "code": "IV",
+      "name": "三世归一",
+      "stageCount": 4,
+      "prerequisites": [
+        "quest_complete:EX-Q08",
+        "boss_tier_clear:tier_3",
+        "three_era_proof:future"
+      ],
+      "directPostTrueEndingEntry": false,
+      "markRewardCandidate": {
+        "value": 20,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03",
+        "note": "铜棺印记初始候选"
+      },
+      "firstClearRewardSourceId": "c06_rew_coffin_tier_4_first",
+      "repeatRewardSourceId": "c06_rew_coffin_tier_4_repeat"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D13",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "structureFreezeStatus": "STRUCTURE_FROZEN",
+  "effectAndCostFreezeStatus": "CANDIDATE_NOT_FROZEN",
+  "calibrationStage": "DESIGN-03/04",
+  "preservesAllSevenProductionIds": true,
+  "amplifiesPostMPanelPrimordialGrowth": false,
+  "pills": [
+    {
+      "itemId": "pill_beyond_atk",
+      "existsInProduction": true,
+      "productionName": "【祭道之上】焚道破灭丹",
+      "beyondDaoBonusKey": "atkPct",
+      "calibrationBaselinePctPerPill": 0.01,
+      "finalEffectCandidate": {
+        "value": 0.01,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04",
+        "note": "以原每枚 +1% 为校准基线，最终增幅/上限待 DESIGN-03/04 冻结"
+      },
+      "exchangeCostCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      }
+    },
+    {
+      "itemId": "pill_beyond_def",
+      "existsInProduction": true,
+      "productionName": "【祭道之上】镇古玄壁丹",
+      "beyondDaoBonusKey": "defPct",
+      "calibrationBaselinePctPerPill": 0.01,
+      "finalEffectCandidate": {
+        "value": 0.01,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04",
+        "note": "以原每枚 +1% 为校准基线，最终增幅/上限待 DESIGN-03/04 冻结"
+      },
+      "exchangeCostCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      }
+    },
+    {
+      "itemId": "pill_beyond_hp",
+      "existsInProduction": true,
+      "productionName": "【祭道之上】原初长生丹",
+      "beyondDaoBonusKey": "maxHpPct",
+      "calibrationBaselinePctPerPill": 0.01,
+      "finalEffectCandidate": {
+        "value": 0.01,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04",
+        "note": "以原每枚 +1% 为校准基线，最终增幅/上限待 DESIGN-03/04 冻结"
+      },
+      "exchangeCostCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      }
+    },
+    {
+      "itemId": "pill_beyond_qi",
+      "existsInProduction": true,
+      "productionName": "【祭道之上】瀚海灵源丹",
+      "beyondDaoBonusKey": "maxQiPct",
+      "calibrationBaselinePctPerPill": 0.01,
+      "finalEffectCandidate": {
+        "value": 0.01,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04",
+        "note": "以原每枚 +1% 为校准基线，最终增幅/上限待 DESIGN-03/04 冻结"
+      },
+      "exchangeCostCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      }
+    },
+    {
+      "itemId": "pill_beyond_critdmg",
+      "existsInProduction": true,
+      "productionName": "【祭道之上】寂灭劫雷丹",
+      "beyondDaoBonusKey": "critDmgPct",
+      "calibrationBaselinePctPerPill": 0.01,
+      "finalEffectCandidate": {
+        "value": 0.01,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04",
+        "note": "以原每枚 +1% 为校准基线，最终增幅/上限待 DESIGN-03/04 冻结"
+      },
+      "exchangeCostCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      }
+    },
+    {
+      "itemId": "pill_beyond_hit",
+      "existsInProduction": true,
+      "productionName": "【祭道之上】因果必中丹",
+      "beyondDaoBonusKey": "hitRatePct",
+      "calibrationBaselinePctPerPill": 0.01,
+      "finalEffectCandidate": {
+        "value": 0.01,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04",
+        "note": "以原每枚 +1% 为校准基线，最终增幅/上限待 DESIGN-03/04 冻结"
+      },
+      "exchangeCostCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      }
+    },
+    {
+      "itemId": "pill_beyond_dodge",
+      "existsInProduction": true,
+      "productionName": "【祭道之上】超脱虚无丹",
+      "beyondDaoBonusKey": "dodgeRatePct",
+      "calibrationBaselinePctPerPill": 0.01,
+      "finalEffectCandidate": {
+        "value": 0.01,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04",
+        "note": "以原每枚 +1% 为校准基线，最终增幅/上限待 DESIGN-03/04 冻结"
+      },
+      "exchangeCostCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      }
+    }
+  ]
+}

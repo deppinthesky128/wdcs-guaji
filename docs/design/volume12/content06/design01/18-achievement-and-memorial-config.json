@@ -1,0 +1,258 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D14",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "structureFreezeStatus": "STRUCTURE_FROZEN",
+  "rewardValuesFreezeStatus": "CANDIDATE_NOT_FROZEN",
+  "newAchievementsCount": 12,
+  "newAchievements": [
+    {
+      "id": "ach_v12_c06_01_ember_cleared",
+      "title": "余烬初净",
+      "condition": "击败 EX-01 区域首领余烬聚合体",
+      "rewardSourceId": "c06_rew_ach_01",
+      "rewardType": "primordial_attribute_points",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "C06 新增成就以本源属性为主，具体点数待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "id": "ach_v12_c06_02_ruins_calmed",
+      "title": "残墟定海",
+      "condition": "击败 EX-02 区域首领万界葬灵",
+      "rewardSourceId": "c06_rew_ach_02",
+      "rewardType": "primordial_attribute_points",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "C06 新增成就以本源属性为主，具体点数待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "id": "ach_v12_c06_03_abyss_sealed",
+      "title": "归墟镇渊",
+      "condition": "击败 EX-03 区域首领原初归墟兽",
+      "rewardSourceId": "c06_rew_ach_03",
+      "rewardType": "primordial_attribute_points",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "C06 新增成就以本源属性为主，具体点数待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "id": "ach_v12_c06_04_purification_apex",
+      "title": "诸世极境·万道寂灭",
+      "condition": "击败 EX-04 区域首领万道寂灭化身（净世极境成就）",
+      "rewardSourceId": "c06_rew_ach_04",
+      "rewardType": "primordial_attribute_points",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "C06 新增成就以本源属性为主，具体点数待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "id": "ach_v12_c06_05_origin_hall_lit",
+      "title": "万道归流",
+      "condition": "完成主线 EX-Q03 万道归源",
+      "rewardSourceId": "c06_rew_ach_05",
+      "rewardType": "primordial_attribute_points",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "C06 新增成就以本源属性为主，具体点数待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "id": "ach_v12_c06_06_three_eras_united",
+      "title": "三世同源考",
+      "condition": "完成 EX-Q04/Q05/Q06 并汇聚 EX-Q07 三世同源",
+      "rewardSourceId": "c06_rew_ach_06",
+      "rewardType": "primordial_attribute_points",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "C06 新增成就以本源属性为主，具体点数待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "id": "ach_v12_c06_07_puzzle_scholar",
+      "title": "万象明理",
+      "condition": "完成全部 8 套 CONTENT-06 机关谜题（可选成就，非终极挑战硬门槛）",
+      "rewardSourceId": "c06_rew_ach_07",
+      "rewardType": "primordial_attribute_points",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "C06 新增成就以本源属性为主，具体点数待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "id": "ach_v12_c06_08_coffin_tier1",
+      "title": "初窥铜棺",
+      "condition": "通过三世铜棺 I 档试炼",
+      "rewardSourceId": "c06_rew_ach_08",
+      "rewardType": "primordial_attribute_points",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "C06 新增成就以本源属性为主，具体点数待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "id": "ach_v12_c06_09_coffin_tier2",
+      "title": "溯古镇渊",
+      "condition": "通过三世铜棺 II 档试炼",
+      "rewardSourceId": "c06_rew_ach_09",
+      "rewardType": "primordial_attribute_points",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "C06 新增成就以本源属性为主，具体点数待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "id": "ach_v12_c06_10_coffin_tier3",
+      "title": "断今截道",
+      "condition": "通过三世铜棺 III 档试炼",
+      "rewardSourceId": "c06_rew_ach_10",
+      "rewardType": "primordial_attribute_points",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "C06 新增成就以本源属性为主，具体点数待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "id": "ach_v12_c06_11_coffin_tier4",
+      "title": "三世归一·超脱之证",
+      "condition": "通过三世铜棺 IV 档终极试炼",
+      "rewardSourceId": "c06_rew_ach_11",
+      "rewardType": "primordial_attribute_points",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "C06 新增成就以本源属性为主，具体点数待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "id": "ach_v12_c06_12_six_piece_set",
+      "title": "超脱道装全集",
+      "condition": "集齐三世归一·超脱道装全部六件装备",
+      "rewardSourceId": "c06_rew_ach_12",
+      "rewardType": "primordial_attribute_points",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "C06 新增成就以本源属性为主，具体点数待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    }
+  ],
+  "newTitlesCount": 4,
+  "newTitles": [
+    {
+      "id": "title_v12_c06_eternal_worlds",
+      "name": "诸世长明",
+      "category": "true_ending_memorial",
+      "zeroStats": true,
+      "equippedBonuses": {},
+      "unlockCondition": "达成合法第十二卷真结局"
+    },
+    {
+      "id": "title_v12_c06_world_purifier",
+      "name": "诸世净源者",
+      "category": "purification_apex",
+      "zeroStats": true,
+      "equippedBonuses": {},
+      "unlockCondition": "击败四阶区域首领万道寂灭化身"
+    },
+    {
+      "id": "title_v12_c06_three_era_witness",
+      "name": "三世见证者",
+      "category": "three_era_story",
+      "zeroStats": true,
+      "equippedBonuses": {},
+      "unlockCondition": "完成主线 EX-Q07 三世同源"
+    },
+    {
+      "id": "title_v12_c06_coffin_transcendent",
+      "name": "铜棺问鼎",
+      "category": "copper_coffin_tier4",
+      "zeroStats": true,
+      "equippedBonuses": {},
+      "unlockCondition": "通过三世铜棺 IV 档「三世归一」"
+    }
+  ],
+  "trueEndingMemorialItem": {
+    "itemId": "item_v12_c06_memorial_annihilation_seal",
+    "name": "万古终祭·寂灭之证",
+    "zeroStats": true,
+    "stackable": false,
+    "sellable": false,
+    "unlockCondition": "合法第十二卷真结局（幂等发放 1 件）"
+  },
+  "legacyAchievementBackfill": {
+    "achievementsCount": 4,
+    "totalRewardCopper": 295000000,
+    "totalRewardNormalAttrPoints": 510,
+    "convertsCopperToPrimordialAttr": false,
+    "idempotentLedgerField": "volume12.c06.legacyAchievementPayoutIds",
+    "entries": [
+      {
+        "achievementId": "ach_v12_three_channels_done",
+        "title": "三道合流 · 直面高原",
+        "rewardCopper": 20000000,
+        "rewardAttrPoints": 50,
+        "proofRequirement": "volume12.v12Achievements.includes('ach_v12_three_channels_done') 且对应里程碑真实完成"
+      },
+      {
+        "achievementId": "ach_v12_netherworld_archive",
+        "title": "地府破妄 · 大祭遗痕",
+        "rewardCopper": 25000000,
+        "rewardAttrPoints": 60,
+        "proofRequirement": "volume12.v12Achievements.includes('ach_v12_netherworld_archive') 且对应里程碑真实完成"
+      },
+      {
+        "achievementId": "ach_v12_ten_fiends_and_anlan",
+        "title": "断界斩凶 · 祭道安澜",
+        "rewardCopper": 50000000,
+        "rewardAttrPoints": 100,
+        "proofRequirement": "volume12.v12Achievements.includes('ach_v12_ten_fiends_and_anlan') 且对应里程碑真实完成"
+      },
+      {
+        "achievementId": "ach_v12_true_ending_shatter_origin",
+        "title": "重创本源 · 寂灭十祖",
+        "rewardCopper": 200000000,
+        "rewardAttrPoints": 300,
+        "proofRequirement": "volume12.v12Achievements.includes('ach_v12_true_ending_shatter_origin') 且对应里程碑真实完成"
+      }
+    ]
+  }
+}

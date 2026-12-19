@@ -1,0 +1,197 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D17",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "verdict": "DESIGN_01_VALIDATED_READY_FOR_GPT_REVIEW",
+  "productionCodeModified": false,
+  "existingTestsModified": false,
+  "frozenC05ConfigsModified": false,
+  "historicalReportsModified": false,
+  "candidateNumbersFrozen": false,
+  "gitBaseline": {
+    "branch": "test/xii-content-06-design-01",
+    "parentCommit": "947a9c636bcc5c163c681411a62956584a335697",
+    "parentTree": "134d6d46c94b41ce151bfc665e6fe28deb04249a",
+    "mainBaseline": "c795116671eca35e4986c8c38813f89dac7d8079"
+  },
+  "invariantSummary": {
+    "totalChecked": 45,
+    "passed": 45,
+    "failed": 0,
+    "failedKeys": []
+  },
+  "invariants": {
+    "inv01_gitParentHeadMatches": true,
+    "inv02_gitParentTreeMatches": true,
+    "inv03_gitMainProtectedUntouched": true,
+    "inv04_onDesign01Branch": true,
+    "inv05_fiveCoreSystemsDefined": true,
+    "inv06_tenAncestorsAndPlateauLocked": true,
+    "inv07_noBeyondJidaoPlayerRealm": true,
+    "inv08_nineEndgameMapsExact": true,
+    "inv09_legacy28MapsUnchanged": true,
+    "inv10_threeEraMapsFreeOrder": true,
+    "inv11_noP11OrC12Added": true,
+    "inv12_88ExplorationNodesTotal": true,
+    "inv13_nodeCategoryQuotasExact": true,
+    "inv14_nodeMapDistributionExact": true,
+    "inv15_allNodesHave13RequiredFieldsAndCandidateRewards": true,
+    "inv16_eightMainQuestsExact": true,
+    "inv17_mainQuestsQ04ToQ06Parallel": true,
+    "inv18_twelveSideQuestsNonBlocking": true,
+    "inv19_eightPuzzles32StagesFourOptions": true,
+    "inv20_puzzleAnswerDistributionBalanced": true,
+    "inv21_puzzlesNotUltimateHardGate": true,
+    "inv22_purificationTargetsMatchGptRuling": true,
+    "inv23_purification60CycleExactIntegerConservation": true,
+    "inv24_globalSingleActivitySlotAndLegacyOfflineCapPreserved": true,
+    "inv25_purificationFourCertificatesSeparated": true,
+    "inv26_noForbiddenPurificationGates": true,
+    "inv27_16ResidualMonstersNoInfiniteOrManualMechanics": true,
+    "inv28_4PurificationBossesNoTenAncestorsOrDynamicScaling": true,
+    "inv29_existing4MaterialsVerifiedInProduction": true,
+    "inv30_new5MaterialsDefinedAndDaoTraceProtected": true,
+    "inv31_allRefinementRatiosCandidateNotFrozen": true,
+    "inv32_copperCoffin4TiersPreserveBossIdAndDirectTier1": true,
+    "inv33_copperCoffinPhasesCover100To0AndCandidateStats": true,
+    "inv34_sixTerminalEquipmentsValidSlotsAndPreserveCopperCoffinId": true,
+    "inv35_sevenBeyondPillsPreservedInProduction": true,
+    "inv36_12Achievements4TitlesZeroStatMemorialAndLegacyBackfill": true,
+    "inv37_c05Ledger157Rows34730PtsUntouched": true,
+    "inv38_allC06IdsGloballyUnique": true,
+    "inv39_zeroProductionIdCollisions": true,
+    "inv40_allCrossReferencesResolvable": true,
+    "inv41_progressionDagIsAcyclic": true,
+    "inv42_schema9SixSlotsWdcs1SingleCurrencyRespecFalse": true,
+    "inv43_uiHasSevenSubpagesAndSingleCountdownAuthority": true,
+    "inv44_noC05OrProductionSourceModified": true,
+    "inv45_all25SiblingAssetsGeneratedBeforeValidation": true
+  },
+  "assetsManifest01To24And26": [
+    {
+      "file": "01-worldview-and-chapter-config.json",
+      "bytes": 1899,
+      "sha256": "ae95b8193754444380338a8853830e3811926c5d0a03b7ccb1a0cfc43429100a"
+    },
+    {
+      "file": "02-endgame-map-config.json",
+      "bytes": 7478,
+      "sha256": "7e5e922b33dcd207e784e42be138766d265ceed8cc61591fd303249f6f8c913a"
+    },
+    {
+      "file": "03-exploration-node-config.json",
+      "bytes": 108698,
+      "sha256": "bece950366e8e32d019c99de61ac696879063fe647b304fb634f063132f0158a"
+    },
+    {
+      "file": "04-main-quest-config.json",
+      "bytes": 11967,
+      "sha256": "cdf8082bab7ae141f00eaec51a5b1f23d9d91e787e8d08b0d1f7d30db2654f75"
+    },
+    {
+      "file": "05-side-quest-config.json",
+      "bytes": 11873,
+      "sha256": "3d723127717ffaf78e7cf0e57bd9742e5dd64ad89da78da8d5e6639af53a8f51"
+    },
+    {
+      "file": "06-puzzle-question-bank.json",
+      "bytes": 29296,
+      "sha256": "bdc555989e769d236b9609c7eab3c6116a7965b85caa2e55a27274ca3f31f4f2"
+    },
+    {
+      "file": "07-purification-mode-design.json",
+      "bytes": 4709,
+      "sha256": "cc6a185cb7fb109bfd65ed51c612a775ef609a0ee68dd8f01102a1b7fa795949"
+    },
+    {
+      "file": "08-purification-unlock-and-certification.json",
+      "bytes": 2269,
+      "sha256": "fa05785d5654229572c9caf9a86615f49e96c7484139f9330eaccbaa67f9ac79"
+    },
+    {
+      "file": "09-residual-monster-config.json",
+      "bytes": 31324,
+      "sha256": "862739682d48f949e143ac4c12ea5d76af06e788ec11372a4d0892e3e0df5bcf"
+    },
+    {
+      "file": "10-purification-boss-mechanism-design.json",
+      "bytes": 12572,
+      "sha256": "dff21149687e512db9b373a0abc6655defdd4cb8543b4521066aa1e23be310ee"
+    },
+    {
+      "file": "11-material-registry-and-resource-flow.json",
+      "bytes": 5375,
+      "sha256": "f44b09a4ae66887bec19015e995faf189cf5d80da56b660a646c3de8b9179894"
+    },
+    {
+      "file": "12-origin-refinement-recipe-candidates.json",
+      "bytes": 4949,
+      "sha256": "3140cf6447b1fc2801721476e34f2373b145a65e05c91e1e351c1f2d504bf893"
+    },
+    {
+      "file": "13-three-era-investigation-config.json",
+      "bytes": 1207,
+      "sha256": "bec61ff52a733549c3d6c5dacc8ee59f8b9e24478d294b54bda22fd4b5339c3f"
+    },
+    {
+      "file": "14-copper-coffin-challenge-structure.json",
+      "bytes": 3110,
+      "sha256": "e42733bfcf101cbb22dca8e2fc266f7b2e3545b87814194555b573d6a02dc9ed"
+    },
+    {
+      "file": "15-copper-coffin-mechanism-candidates.json",
+      "bytes": 5117,
+      "sha256": "cd8c7574647050882625ea50f9e2bf3d25dc6167cf103a5ae1527f2efa1a43ff"
+    },
+    {
+      "file": "16-terminal-equipment-candidates.json",
+      "bytes": 4422,
+      "sha256": "11adc368824c591966d8155cfa1cb18f0fd7040fec72641ce0444491cd6a640f"
+    },
+    {
+      "file": "17-beyond-pill-design.json",
+      "bytes": 4678,
+      "sha256": "257690c46a45b73eab0458e4129f2cbc04db26ba2ddea9e1253a0010d35896f4"
+    },
+    {
+      "file": "18-achievement-and-memorial-config.json",
+      "bytes": 9257,
+      "sha256": "1d43c98d01d1fa6ab266dc654b4e31f52c7674d54bca64c942247d4645ec3076"
+    },
+    {
+      "file": "19-content06-reward-source-registry.json",
+      "bytes": 57942,
+      "sha256": "345ff42983db81489b70fe1153c9522feb81fddd704f3fe2650dda7fc9a12eb5"
+    },
+    {
+      "file": "20-save-and-authority-design.json",
+      "bytes": 1923,
+      "sha256": "fcdc632ca7669eb804f043db6ab0161356b9ca7b3e6a8259591dd5be86581572"
+    },
+    {
+      "file": "21-online-offline-settlement-design.json",
+      "bytes": 1583,
+      "sha256": "e00656ebf60a5dfab2b97122467a51662ea10bc1fee3603c403c94b017713897"
+    },
+    {
+      "file": "22-ui-structure-design.json",
+      "bytes": 2354,
+      "sha256": "a82bb58d42d82687adf8a7eb5834552260777790a1e0f39f535bfc14769a05f7"
+    },
+    {
+      "file": "23-production-id-reconciliation.json",
+      "bytes": 2132,
+      "sha256": "12fa0235b0c3dbae764e7081112f6abe839f3ec5381235707fd2c11593140187"
+    },
+    {
+      "file": "24-progression-dependency-graph.json",
+      "bytes": 19373,
+      "sha256": "5399936d9762ad3a0efa55a2fd9f934ae6070ca991685c50344b24959856938c"
+    },
+    {
+      "file": "26-design02-handoff.json",
+      "bytes": 2718,
+      "sha256": "355dd7c8650abedd0df2dfd7d6a02243361d4989599bfd213b9befc34a96adc4"
+    }
+  ]
+}

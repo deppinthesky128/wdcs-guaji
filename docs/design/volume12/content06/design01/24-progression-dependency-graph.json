@@ -1,0 +1,764 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D17",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "freezeStatus": "STRUCTURE_FROZEN",
+  "totalDagNodes": 117,
+  "totalDagEdges": 187,
+  "topologicalVisitedCount": 117,
+  "isAcyclic": true,
+  "hasNetherworldHardGate": false,
+  "hasCrownArmorHardGate": false,
+  "hasFixedIdleDaysHardGate": false,
+  "hasFutureSelfPrerequisite": false,
+  "edges": [
+    {
+      "from": "v12_true_ending_shatter_origin",
+      "to": "map_access:EX-01"
+    },
+    {
+      "from": "v12_true_ending_shatter_origin",
+      "to": "map_access:EX-02"
+    },
+    {
+      "from": "boss_defeat:c06_boss_ember_aggregate",
+      "to": "map_access:EX-02"
+    },
+    {
+      "from": "v12_true_ending_shatter_origin",
+      "to": "map_access:EX-03"
+    },
+    {
+      "from": "boss_defeat:c06_boss_myriad_burial_spirit",
+      "to": "map_access:EX-03"
+    },
+    {
+      "from": "v12_true_ending_shatter_origin",
+      "to": "map_access:EX-04"
+    },
+    {
+      "from": "boss_defeat:c06_boss_primordial_guixu_beast",
+      "to": "map_access:EX-04"
+    },
+    {
+      "from": "v12_true_ending_shatter_origin",
+      "to": "map_access:EX-05"
+    },
+    {
+      "from": "quest_complete:EX-Q02",
+      "to": "map_access:EX-05"
+    },
+    {
+      "from": "v12_true_ending_shatter_origin",
+      "to": "map_access:EX-06"
+    },
+    {
+      "from": "quest_complete:EX-Q03",
+      "to": "map_access:EX-06"
+    },
+    {
+      "from": "v12_true_ending_shatter_origin",
+      "to": "map_access:EX-07"
+    },
+    {
+      "from": "quest_complete:EX-Q03",
+      "to": "map_access:EX-07"
+    },
+    {
+      "from": "v12_true_ending_shatter_origin",
+      "to": "map_access:EX-08"
+    },
+    {
+      "from": "quest_complete:EX-Q03",
+      "to": "map_access:EX-08"
+    },
+    {
+      "from": "v12_true_ending_shatter_origin",
+      "to": "map_access:EX-B01"
+    },
+    {
+      "from": "map_access:EX-01",
+      "to": "boss_defeat:c06_boss_ember_aggregate"
+    },
+    {
+      "from": "map_access:EX-02",
+      "to": "boss_defeat:c06_boss_myriad_burial_spirit"
+    },
+    {
+      "from": "map_access:EX-03",
+      "to": "boss_defeat:c06_boss_primordial_guixu_beast"
+    },
+    {
+      "from": "map_access:EX-04",
+      "to": "boss_defeat:c06_boss_myriad_annihilation_avatar"
+    },
+    {
+      "from": "map_access:EX-01",
+      "to": "node_complete:node_v12_c06_ex01_m01"
+    },
+    {
+      "from": "map_access:EX-01",
+      "to": "node_complete:node_v12_c06_ex01_m02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex01_m01",
+      "to": "node_complete:node_v12_c06_ex01_m02"
+    },
+    {
+      "from": "map_access:EX-01",
+      "to": "node_complete:node_v12_c06_ex01_m03"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex01_m02",
+      "to": "node_complete:node_v12_c06_ex01_m03"
+    },
+    {
+      "from": "map_access:EX-01",
+      "to": "node_complete:node_v12_c06_ex01_m04"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex01_m03",
+      "to": "node_complete:node_v12_c06_ex01_m04"
+    },
+    {
+      "from": "map_access:EX-01",
+      "to": "node_complete:node_v12_c06_ex01_s01"
+    },
+    {
+      "from": "map_access:EX-01",
+      "to": "node_complete:node_v12_c06_ex01_s02"
+    },
+    {
+      "from": "map_access:EX-01",
+      "to": "node_complete:node_v12_c06_ex01_s03"
+    },
+    {
+      "from": "map_access:EX-01",
+      "to": "node_complete:node_v12_c06_ex01_s04"
+    },
+    {
+      "from": "map_access:EX-01",
+      "to": "node_complete:node_v12_c06_ex01_h01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex01_m01",
+      "to": "node_complete:node_v12_c06_ex01_h01"
+    },
+    {
+      "from": "map_access:EX-01",
+      "to": "node_complete:node_v12_c06_ex01_h02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex01_m01",
+      "to": "node_complete:node_v12_c06_ex01_h02"
+    },
+    {
+      "from": "map_access:EX-01",
+      "to": "node_complete:node_v12_c06_ex01_r01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex01_m01",
+      "to": "node_complete:node_v12_c06_ex01_r01"
+    },
+    {
+      "from": "map_access:EX-01",
+      "to": "node_complete:node_v12_c06_ex01_r02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex01_m01",
+      "to": "node_complete:node_v12_c06_ex01_r02"
+    },
+    {
+      "from": "map_access:EX-02",
+      "to": "node_complete:node_v12_c06_ex02_m01"
+    },
+    {
+      "from": "map_access:EX-02",
+      "to": "node_complete:node_v12_c06_ex02_m02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex02_m01",
+      "to": "node_complete:node_v12_c06_ex02_m02"
+    },
+    {
+      "from": "map_access:EX-02",
+      "to": "node_complete:node_v12_c06_ex02_m03"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex02_m02",
+      "to": "node_complete:node_v12_c06_ex02_m03"
+    },
+    {
+      "from": "map_access:EX-02",
+      "to": "node_complete:node_v12_c06_ex02_m04"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex02_m03",
+      "to": "node_complete:node_v12_c06_ex02_m04"
+    },
+    {
+      "from": "map_access:EX-02",
+      "to": "node_complete:node_v12_c06_ex02_s01"
+    },
+    {
+      "from": "map_access:EX-02",
+      "to": "node_complete:node_v12_c06_ex02_s02"
+    },
+    {
+      "from": "map_access:EX-02",
+      "to": "node_complete:node_v12_c06_ex02_s03"
+    },
+    {
+      "from": "map_access:EX-02",
+      "to": "node_complete:node_v12_c06_ex02_s04"
+    },
+    {
+      "from": "map_access:EX-02",
+      "to": "node_complete:node_v12_c06_ex02_h01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex02_m01",
+      "to": "node_complete:node_v12_c06_ex02_h01"
+    },
+    {
+      "from": "map_access:EX-02",
+      "to": "node_complete:node_v12_c06_ex02_h02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex02_m01",
+      "to": "node_complete:node_v12_c06_ex02_h02"
+    },
+    {
+      "from": "map_access:EX-02",
+      "to": "node_complete:node_v12_c06_ex02_r01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex02_m01",
+      "to": "node_complete:node_v12_c06_ex02_r01"
+    },
+    {
+      "from": "map_access:EX-02",
+      "to": "node_complete:node_v12_c06_ex02_r02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex02_m01",
+      "to": "node_complete:node_v12_c06_ex02_r02"
+    },
+    {
+      "from": "map_access:EX-03",
+      "to": "node_complete:node_v12_c06_ex03_m01"
+    },
+    {
+      "from": "map_access:EX-03",
+      "to": "node_complete:node_v12_c06_ex03_m02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex03_m01",
+      "to": "node_complete:node_v12_c06_ex03_m02"
+    },
+    {
+      "from": "map_access:EX-03",
+      "to": "node_complete:node_v12_c06_ex03_m03"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex03_m02",
+      "to": "node_complete:node_v12_c06_ex03_m03"
+    },
+    {
+      "from": "map_access:EX-03",
+      "to": "node_complete:node_v12_c06_ex03_m04"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex03_m03",
+      "to": "node_complete:node_v12_c06_ex03_m04"
+    },
+    {
+      "from": "map_access:EX-03",
+      "to": "node_complete:node_v12_c06_ex03_s01"
+    },
+    {
+      "from": "map_access:EX-03",
+      "to": "node_complete:node_v12_c06_ex03_s02"
+    },
+    {
+      "from": "map_access:EX-03",
+      "to": "node_complete:node_v12_c06_ex03_s03"
+    },
+    {
+      "from": "map_access:EX-03",
+      "to": "node_complete:node_v12_c06_ex03_s04"
+    },
+    {
+      "from": "map_access:EX-03",
+      "to": "node_complete:node_v12_c06_ex03_h01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex03_m01",
+      "to": "node_complete:node_v12_c06_ex03_h01"
+    },
+    {
+      "from": "map_access:EX-03",
+      "to": "node_complete:node_v12_c06_ex03_h02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex03_m01",
+      "to": "node_complete:node_v12_c06_ex03_h02"
+    },
+    {
+      "from": "map_access:EX-03",
+      "to": "node_complete:node_v12_c06_ex03_r01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex03_m01",
+      "to": "node_complete:node_v12_c06_ex03_r01"
+    },
+    {
+      "from": "map_access:EX-03",
+      "to": "node_complete:node_v12_c06_ex03_r02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex03_m01",
+      "to": "node_complete:node_v12_c06_ex03_r02"
+    },
+    {
+      "from": "map_access:EX-04",
+      "to": "node_complete:node_v12_c06_ex04_m01"
+    },
+    {
+      "from": "map_access:EX-04",
+      "to": "node_complete:node_v12_c06_ex04_m02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex04_m01",
+      "to": "node_complete:node_v12_c06_ex04_m02"
+    },
+    {
+      "from": "map_access:EX-04",
+      "to": "node_complete:node_v12_c06_ex04_m03"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex04_m02",
+      "to": "node_complete:node_v12_c06_ex04_m03"
+    },
+    {
+      "from": "map_access:EX-04",
+      "to": "node_complete:node_v12_c06_ex04_m04"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex04_m03",
+      "to": "node_complete:node_v12_c06_ex04_m04"
+    },
+    {
+      "from": "map_access:EX-04",
+      "to": "node_complete:node_v12_c06_ex04_s01"
+    },
+    {
+      "from": "map_access:EX-04",
+      "to": "node_complete:node_v12_c06_ex04_s02"
+    },
+    {
+      "from": "map_access:EX-04",
+      "to": "node_complete:node_v12_c06_ex04_s03"
+    },
+    {
+      "from": "map_access:EX-04",
+      "to": "node_complete:node_v12_c06_ex04_s04"
+    },
+    {
+      "from": "map_access:EX-04",
+      "to": "node_complete:node_v12_c06_ex04_h01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex04_m01",
+      "to": "node_complete:node_v12_c06_ex04_h01"
+    },
+    {
+      "from": "map_access:EX-04",
+      "to": "node_complete:node_v12_c06_ex04_h02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex04_m01",
+      "to": "node_complete:node_v12_c06_ex04_h02"
+    },
+    {
+      "from": "map_access:EX-04",
+      "to": "node_complete:node_v12_c06_ex04_r01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex04_m01",
+      "to": "node_complete:node_v12_c06_ex04_r01"
+    },
+    {
+      "from": "map_access:EX-04",
+      "to": "node_complete:node_v12_c06_ex04_r02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex04_m01",
+      "to": "node_complete:node_v12_c06_ex04_r02"
+    },
+    {
+      "from": "map_access:EX-05",
+      "to": "node_complete:node_v12_c06_ex05_m01"
+    },
+    {
+      "from": "map_access:EX-05",
+      "to": "node_complete:node_v12_c06_ex05_m02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex05_m01",
+      "to": "node_complete:node_v12_c06_ex05_m02"
+    },
+    {
+      "from": "map_access:EX-05",
+      "to": "node_complete:node_v12_c06_ex05_m03"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex05_m02",
+      "to": "node_complete:node_v12_c06_ex05_m03"
+    },
+    {
+      "from": "map_access:EX-05",
+      "to": "node_complete:node_v12_c06_ex05_m04"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex05_m03",
+      "to": "node_complete:node_v12_c06_ex05_m04"
+    },
+    {
+      "from": "map_access:EX-05",
+      "to": "node_complete:node_v12_c06_ex05_s01"
+    },
+    {
+      "from": "map_access:EX-05",
+      "to": "node_complete:node_v12_c06_ex05_s02"
+    },
+    {
+      "from": "map_access:EX-05",
+      "to": "node_complete:node_v12_c06_ex05_h01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex05_m01",
+      "to": "node_complete:node_v12_c06_ex05_h01"
+    },
+    {
+      "from": "map_access:EX-05",
+      "to": "node_complete:node_v12_c06_ex05_h02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex05_m01",
+      "to": "node_complete:node_v12_c06_ex05_h02"
+    },
+    {
+      "from": "map_access:EX-05",
+      "to": "node_complete:node_v12_c06_ex05_r01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex05_m01",
+      "to": "node_complete:node_v12_c06_ex05_r01"
+    },
+    {
+      "from": "map_access:EX-05",
+      "to": "node_complete:node_v12_c06_ex05_r02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex05_m01",
+      "to": "node_complete:node_v12_c06_ex05_r02"
+    },
+    {
+      "from": "map_access:EX-06",
+      "to": "node_complete:node_v12_c06_ex06_m01"
+    },
+    {
+      "from": "map_access:EX-06",
+      "to": "node_complete:node_v12_c06_ex06_m02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex06_m01",
+      "to": "node_complete:node_v12_c06_ex06_m02"
+    },
+    {
+      "from": "map_access:EX-06",
+      "to": "node_complete:node_v12_c06_ex06_m03"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex06_m02",
+      "to": "node_complete:node_v12_c06_ex06_m03"
+    },
+    {
+      "from": "map_access:EX-06",
+      "to": "node_complete:node_v12_c06_ex06_m04"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex06_m03",
+      "to": "node_complete:node_v12_c06_ex06_m04"
+    },
+    {
+      "from": "map_access:EX-06",
+      "to": "node_complete:node_v12_c06_ex06_s01"
+    },
+    {
+      "from": "map_access:EX-06",
+      "to": "node_complete:node_v12_c06_ex06_s02"
+    },
+    {
+      "from": "map_access:EX-06",
+      "to": "node_complete:node_v12_c06_ex06_h01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex06_m01",
+      "to": "node_complete:node_v12_c06_ex06_h01"
+    },
+    {
+      "from": "map_access:EX-06",
+      "to": "node_complete:node_v12_c06_ex06_h02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex06_m01",
+      "to": "node_complete:node_v12_c06_ex06_h02"
+    },
+    {
+      "from": "map_access:EX-06",
+      "to": "node_complete:node_v12_c06_ex06_r01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex06_m01",
+      "to": "node_complete:node_v12_c06_ex06_r01"
+    },
+    {
+      "from": "map_access:EX-06",
+      "to": "node_complete:node_v12_c06_ex06_r02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex06_m01",
+      "to": "node_complete:node_v12_c06_ex06_r02"
+    },
+    {
+      "from": "map_access:EX-07",
+      "to": "node_complete:node_v12_c06_ex07_m01"
+    },
+    {
+      "from": "map_access:EX-07",
+      "to": "node_complete:node_v12_c06_ex07_m02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex07_m01",
+      "to": "node_complete:node_v12_c06_ex07_m02"
+    },
+    {
+      "from": "map_access:EX-07",
+      "to": "node_complete:node_v12_c06_ex07_m03"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex07_m02",
+      "to": "node_complete:node_v12_c06_ex07_m03"
+    },
+    {
+      "from": "map_access:EX-07",
+      "to": "node_complete:node_v12_c06_ex07_m04"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex07_m03",
+      "to": "node_complete:node_v12_c06_ex07_m04"
+    },
+    {
+      "from": "map_access:EX-07",
+      "to": "node_complete:node_v12_c06_ex07_s01"
+    },
+    {
+      "from": "map_access:EX-07",
+      "to": "node_complete:node_v12_c06_ex07_s02"
+    },
+    {
+      "from": "map_access:EX-07",
+      "to": "node_complete:node_v12_c06_ex07_h01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex07_m01",
+      "to": "node_complete:node_v12_c06_ex07_h01"
+    },
+    {
+      "from": "map_access:EX-07",
+      "to": "node_complete:node_v12_c06_ex07_h02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex07_m01",
+      "to": "node_complete:node_v12_c06_ex07_h02"
+    },
+    {
+      "from": "map_access:EX-07",
+      "to": "node_complete:node_v12_c06_ex07_r01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex07_m01",
+      "to": "node_complete:node_v12_c06_ex07_r01"
+    },
+    {
+      "from": "map_access:EX-07",
+      "to": "node_complete:node_v12_c06_ex07_r02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex07_m01",
+      "to": "node_complete:node_v12_c06_ex07_r02"
+    },
+    {
+      "from": "map_access:EX-08",
+      "to": "node_complete:node_v12_c06_ex08_m01"
+    },
+    {
+      "from": "map_access:EX-08",
+      "to": "node_complete:node_v12_c06_ex08_m02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex08_m01",
+      "to": "node_complete:node_v12_c06_ex08_m02"
+    },
+    {
+      "from": "map_access:EX-08",
+      "to": "node_complete:node_v12_c06_ex08_m03"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex08_m02",
+      "to": "node_complete:node_v12_c06_ex08_m03"
+    },
+    {
+      "from": "map_access:EX-08",
+      "to": "node_complete:node_v12_c06_ex08_m04"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex08_m03",
+      "to": "node_complete:node_v12_c06_ex08_m04"
+    },
+    {
+      "from": "map_access:EX-08",
+      "to": "node_complete:node_v12_c06_ex08_s01"
+    },
+    {
+      "from": "map_access:EX-08",
+      "to": "node_complete:node_v12_c06_ex08_s02"
+    },
+    {
+      "from": "map_access:EX-08",
+      "to": "node_complete:node_v12_c06_ex08_h01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex08_m01",
+      "to": "node_complete:node_v12_c06_ex08_h01"
+    },
+    {
+      "from": "map_access:EX-08",
+      "to": "node_complete:node_v12_c06_ex08_h02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex08_m01",
+      "to": "node_complete:node_v12_c06_ex08_h02"
+    },
+    {
+      "from": "map_access:EX-08",
+      "to": "node_complete:node_v12_c06_ex08_r01"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex08_m01",
+      "to": "node_complete:node_v12_c06_ex08_r01"
+    },
+    {
+      "from": "map_access:EX-08",
+      "to": "node_complete:node_v12_c06_ex08_r02"
+    },
+    {
+      "from": "node_complete:node_v12_c06_ex08_m01",
+      "to": "node_complete:node_v12_c06_ex08_r02"
+    },
+    {
+      "from": "v12_true_ending_shatter_origin",
+      "to": "quest_complete:EX-Q01"
+    },
+    {
+      "from": "quest_complete:EX-Q01",
+      "to": "quest_complete:EX-Q02"
+    },
+    {
+      "from": "quest_complete:EX-Q02",
+      "to": "quest_complete:EX-Q03"
+    },
+    {
+      "from": "quest_complete:EX-Q03",
+      "to": "quest_complete:EX-Q04"
+    },
+    {
+      "from": "quest_complete:EX-Q03",
+      "to": "quest_complete:EX-Q05"
+    },
+    {
+      "from": "quest_complete:EX-Q03",
+      "to": "quest_complete:EX-Q06"
+    },
+    {
+      "from": "quest_complete:EX-Q04",
+      "to": "quest_complete:EX-Q07"
+    },
+    {
+      "from": "quest_complete:EX-Q05",
+      "to": "quest_complete:EX-Q07"
+    },
+    {
+      "from": "quest_complete:EX-Q06",
+      "to": "quest_complete:EX-Q07"
+    },
+    {
+      "from": "quest_complete:EX-Q07",
+      "to": "quest_complete:EX-Q08"
+    },
+    {
+      "from": "quest_complete:EX-Q04",
+      "to": "three_era_proof:past"
+    },
+    {
+      "from": "quest_complete:EX-Q05",
+      "to": "three_era_proof:present"
+    },
+    {
+      "from": "quest_complete:EX-Q06",
+      "to": "three_era_proof:future"
+    },
+    {
+      "from": "map_access:EX-B01",
+      "to": "boss_tier_clear:tier_1"
+    },
+    {
+      "from": "quest_complete:EX-Q08",
+      "to": "boss_tier_clear:tier_2"
+    },
+    {
+      "from": "boss_tier_clear:tier_1",
+      "to": "boss_tier_clear:tier_2"
+    },
+    {
+      "from": "three_era_proof:past",
+      "to": "boss_tier_clear:tier_2"
+    },
+    {
+      "from": "quest_complete:EX-Q08",
+      "to": "boss_tier_clear:tier_3"
+    },
+    {
+      "from": "boss_tier_clear:tier_2",
+      "to": "boss_tier_clear:tier_3"
+    },
+    {
+      "from": "three_era_proof:present",
+      "to": "boss_tier_clear:tier_3"
+    },
+    {
+      "from": "quest_complete:EX-Q08",
+      "to": "boss_tier_clear:tier_4"
+    },
+    {
+      "from": "boss_tier_clear:tier_3",
+      "to": "boss_tier_clear:tier_4"
+    },
+    {
+      "from": "three_era_proof:future",
+      "to": "boss_tier_clear:tier_4"
+    }
+  ]
+}

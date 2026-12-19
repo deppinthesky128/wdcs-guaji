@@ -1,0 +1,32 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D06/D15",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "freezeStatus": "STRUCTURE_FROZEN",
+  "activitySnapshotContract": {
+    "capturedAtStart": [
+      "tier",
+      "mapId",
+      "purificationIdleCertVerified",
+      "startedAtMs",
+      "targetUnitsPerHour",
+      "baseUnitsPerCycle",
+      "remainderNumeratorPerCycle"
+    ],
+    "preventsMidRunTampering": true
+  },
+  "cycleAndRemainderContract": {
+    "cycleDurationSec": 60,
+    "remainderDenominator": 60,
+    "exact60CycleConservationVerified": true,
+    "perCycleRoundingForbidden": true
+  },
+  "edgeCaseHandling": {
+    "onlineToOfflineSwitch": "无缝承接同一 startedAtMs 与 remainderNumerator，基于 lastSettledAtMs 水位线推进完整 60s 周期，不重算已结算区间。",
+    "activityInterruption": "手动切换至征战/采集/探索时先按当前水位线结算已完成整周期，保留 remainderNumerator，不足 60s 的残余时间不提前折现。",
+    "clockRollback": "若 now < lastSettledAtMs，拒绝结算 0 周期且不回退水位线与余数，仅记录时钟回拨审计日志。",
+    "saveReloadAndDuplicateRequest": "每次聚合结算生成确定性 settlementBatchId（基于 slotId + startedAtMs + cycleFrom + cycleTo），已入账 batchId 直接幂等忽略。",
+    "crossSlotIsolation": "slot_1~slot_6 各自独立持有 c06 状态与水位线，切槽时清空运行时暂存快照。",
+    "globalOfflineDurationCap": "严格服从全局离线时长上限，绝不绕过既有离线截断保护。"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D12",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "structureFreezeStatus": "STRUCTURE_FROZEN",
+  "numbersFreezeStatus": "CANDIDATE_NOT_FROZEN",
+  "calibrationStage": "DESIGN-04",
+  "writtenToProduction": false,
+  "phaseLibrary": [
+    {
+      "phaseId": "phase_past_coffin",
+      "name": "过去之棺",
+      "coreMechanisms": [
+        "古老法则护盾（有限次数与护盾值上限）",
+        "有限恢复（严格次数封顶）"
+      ]
+    },
+    {
+      "phaseId": "phase_present_coffin",
+      "name": "现在之棺",
+      "coreMechanisms": [
+        "现实法则压制（可控窗口期减伤/压制）",
+        "周期重击（可预期间隔，非无条件秒杀）"
+      ]
+    },
+    {
+      "phaseId": "phase_future_coffin",
+      "name": "未来之棺",
+      "coreMechanisms": [
+        "未来预演（机制前兆提示与节奏变化）",
+        "有限反击（受总次数与单次倍率上限约束）"
+      ]
+    },
+    {
+      "phaseId": "phase_three_era_unity",
+      "name": "三世归一",
+      "coreMechanisms": [
+        "三世法则交替（过去/现在/未来有限轮转）",
+        "最终归一（决胜阶段有限爆发与收束窗口）"
+      ]
+    }
+  ],
+  "tierConfigurations": [
+    {
+      "tier": 1,
+      "code": "I",
+      "name": "初窥铜棺",
+      "phaseCount": 1,
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "phaseId": "phase_past_coffin",
+          "hpFromPct": 100,
+          "hpToPct": 0
+        }
+      ],
+      "calibrationStartCandidate": {
+        "hp": {
+          "value": 8.5e+30,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-04"
+        },
+        "atk": {
+          "value": 6.2e+28,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-04"
+        },
+        "def": {
+          "value": 1.4e+29,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-04"
+        }
+      }
+    },
+    {
+      "tier": 2,
+      "code": "II",
+      "name": "溯古镇渊",
+      "phaseCount": 2,
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "phaseId": "phase_past_coffin",
+          "hpFromPct": 100,
+          "hpToPct": 50
+        },
+        {
+          "phaseIndex": 2,
+          "phaseId": "phase_present_coffin",
+          "hpFromPct": 50,
+          "hpToPct": 0
+        }
+      ],
+      "calibrationStartCandidate": {
+        "hp": {
+          "value": 3e+31,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-04"
+        },
+        "atk": {
+          "value": 1.2e+29,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-04"
+        },
+        "def": {
+          "value": 3e+29,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-04"
+        }
+      }
+    },
+    {
+      "tier": 3,
+      "code": "III",
+      "name": "断今截道",
+      "phaseCount": 3,
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "phaseId": "phase_past_coffin",
+          "hpFromPct": 100,
+          "hpToPct": 67
+        },
+        {
+          "phaseIndex": 2,
+          "phaseId": "phase_present_coffin",
+          "hpFromPct": 67,
+          "hpToPct": 33
+        },
+        {
+          "phaseIndex": 3,
+          "phaseId": "phase_future_coffin",
+          "hpFromPct": 33,
+          "hpToPct": 0
+        }
+      ],
+      "calibrationStartCandidate": {
+        "hp": {
+          "value": 1.2e+32,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-04"
+        },
+        "atk": {
+          "value": 3.5e+29,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-04"
+        },
+        "def": {
+          "value": 8e+29,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-04"
+        }
+      }
+    },
+    {
+      "tier": 4,
+      "code": "IV",
+      "name": "三世归一",
+      "phaseCount": 4,
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "phaseId": "phase_past_coffin",
+          "hpFromPct": 100,
+          "hpToPct": 75
+        },
+        {
+          "phaseIndex": 2,
+          "phaseId": "phase_present_coffin",
+          "hpFromPct": 75,
+          "hpToPct": 50
+        },
+        {
+          "phaseIndex": 3,
+          "phaseId": "phase_future_coffin",
+          "hpFromPct": 50,
+          "hpToPct": 25
+        },
+        {
+          "phaseIndex": 4,
+          "phaseId": "phase_three_era_unity",
+          "hpFromPct": 25,
+          "hpToPct": 0
+        }
+      ],
+      "calibrationStartCandidate": {
+        "hp": {
+          "value": 5e+32,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-04"
+        },
+        "atk": {
+          "value": 1.2e+30,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-04"
+        },
+        "def": {
+          "value": 2.5e+30,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-04"
+        }
+      }
+    }
+  ]
+}

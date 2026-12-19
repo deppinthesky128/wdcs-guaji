@@ -1,0 +1,139 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D06",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "architectureDecision": "OPTION_D_INDEPENDENT_PURIFICATION_CLUSTER",
+  "structureFreezeStatus": "STRUCTURE_FROZEN",
+  "rateTargetsFreezeStatus": "TARGET_FROZEN",
+  "productionCalibrationStatus": "CANDIDATE_NOT_FROZEN",
+  "noteOnSupersededAudit01Candidate": "已废止 AUDIT-01 中旧的 300~350 点/h 在线统一收益候选；正式采用 GPT 本任务书四阶双模式目标。",
+  "globalSingleActivitySlot": {
+    "enforced": true,
+    "mutuallyExclusiveActivities": [
+      "c06_purification_idle",
+      "combat",
+      "gathering",
+      "exploration"
+    ],
+    "simultaneousExecutionAllowed": false
+  },
+  "legacyBoundaryGuards": {
+    "modifiesLegacyC05Offline10KillCap": false,
+    "bypassesGlobalOfflineDurationLimit": false,
+    "requiresRealIdleCertification": true
+  },
+  "tiers": [
+    {
+      "tier": 1,
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "idleMode": {
+        "cycleSec": 60,
+        "targetPointsPerHour": 325,
+        "targetStatus": "TARGET_FROZEN",
+        "internalUnitsPerPoint": 10,
+        "targetUnitsPerHour": 3250,
+        "baseUnitsPerCycle": 54,
+        "remainderNumeratorPerCycle": 10,
+        "remainderDenominator": 60,
+        "verified60CycleUnits": 3250,
+        "verified60CycleExactMatch": true,
+        "onlineEqualsOfflineRate": true,
+        "productionParamsStatus": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      },
+      "battleMode": {
+        "targetPointsPerHourOnline": 1300,
+        "targetStatus": "TARGET_FROZEN",
+        "settledViaRealCombatEngine": true,
+        "offlineTreatedAsOnlineBattle": false,
+        "monsterKillParamsStatus": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "tier": 2,
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "idleMode": {
+        "cycleSec": 60,
+        "targetPointsPerHour": 500,
+        "targetStatus": "TARGET_FROZEN",
+        "internalUnitsPerPoint": 10,
+        "targetUnitsPerHour": 5000,
+        "baseUnitsPerCycle": 83,
+        "remainderNumeratorPerCycle": 20,
+        "remainderDenominator": 60,
+        "verified60CycleUnits": 5000,
+        "verified60CycleExactMatch": true,
+        "onlineEqualsOfflineRate": true,
+        "productionParamsStatus": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      },
+      "battleMode": {
+        "targetPointsPerHourOnline": 1800,
+        "targetStatus": "TARGET_FROZEN",
+        "settledViaRealCombatEngine": true,
+        "offlineTreatedAsOnlineBattle": false,
+        "monsterKillParamsStatus": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "tier": 3,
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "idleMode": {
+        "cycleSec": 60,
+        "targetPointsPerHour": 800,
+        "targetStatus": "TARGET_FROZEN",
+        "internalUnitsPerPoint": 10,
+        "targetUnitsPerHour": 8000,
+        "baseUnitsPerCycle": 133,
+        "remainderNumeratorPerCycle": 20,
+        "remainderDenominator": 60,
+        "verified60CycleUnits": 8000,
+        "verified60CycleExactMatch": true,
+        "onlineEqualsOfflineRate": true,
+        "productionParamsStatus": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      },
+      "battleMode": {
+        "targetPointsPerHourOnline": 2600,
+        "targetStatus": "TARGET_FROZEN",
+        "settledViaRealCombatEngine": true,
+        "offlineTreatedAsOnlineBattle": false,
+        "monsterKillParamsStatus": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    },
+    {
+      "tier": 4,
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "idleMode": {
+        "cycleSec": 60,
+        "targetPointsPerHour": 1200,
+        "targetStatus": "TARGET_FROZEN",
+        "internalUnitsPerPoint": 10,
+        "targetUnitsPerHour": 12000,
+        "baseUnitsPerCycle": 200,
+        "remainderNumeratorPerCycle": 0,
+        "remainderDenominator": 60,
+        "verified60CycleUnits": 12000,
+        "verified60CycleExactMatch": true,
+        "onlineEqualsOfflineRate": true,
+        "productionParamsStatus": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      },
+      "battleMode": {
+        "targetPointsPerHourOnline": 3800,
+        "targetStatus": "TARGET_FROZEN",
+        "settledViaRealCombatEngine": true,
+        "offlineTreatedAsOnlineBattle": false,
+        "monsterKillParamsStatus": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02"
+      }
+    }
+  ]
+}

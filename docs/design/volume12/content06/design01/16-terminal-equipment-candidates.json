@@ -1,0 +1,149 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D13",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "structureFreezeStatus": "STRUCTURE_FROZEN",
+  "statsAndCostFreezeStatus": "CANDIDATE_NOT_FROZEN",
+  "setName": "三世归一·超脱道装",
+  "strengtheningBounds": {
+    "minLevel": 0,
+    "maxLevel": 20,
+    "addsPlus21OrHigher": false,
+    "amplifiesPostMPanelPrimordialGrowth": false
+  },
+  "dualAcquisitionRoutes": {
+    "randomDropRetained": true,
+    "deterministicMarkExchangeEnabled": true,
+    "copperCoffinMarkCostInitialCandidate": {
+      "value": 60,
+      "status": "CANDIDATE_NOT_FROZEN",
+      "calibrationStage": "DESIGN-03",
+      "note": "三世铜棺 60 枚印记兑换初始候选，其他 5 件成本由 DESIGN-03/04 校准"
+    },
+    "tierMarkRewardsCandidate": {
+      "I": {
+        "value": 1,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      },
+      "II": {
+        "value": 3,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      },
+      "III": {
+        "value": 8,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      },
+      "IV": {
+        "value": 20,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      }
+    }
+  },
+  "legacyInstanceCompatibility": {
+    "preservedItemId": "eq_mod_three_era_copper_coffin",
+    "strategy": "旧档背包/已装备的 eq_mod_three_era_copper_coffin 实例在 IMPL 阶段通过模板查表自动继承新合法三围与 V12 强化注册资格，不销毁历史实例、保留原 uid 与已有强化等级。"
+  },
+  "pieces": [
+    {
+      "itemId": "eq_mod_three_era_copper_coffin",
+      "name": "三世铜棺",
+      "productionSlot": "weapon",
+      "preservesLegacyId": true,
+      "markCostCandidate": {
+        "value": 60,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      },
+      "statsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04"
+      }
+    },
+    {
+      "itemId": "eq_v12_c06_past_dao_crown",
+      "name": "过去道冠",
+      "productionSlot": "helmet",
+      "preservesLegacyId": false,
+      "markCostCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      },
+      "statsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04"
+      }
+    },
+    {
+      "itemId": "eq_v12_c06_present_dao_robe",
+      "name": "现在道衣",
+      "productionSlot": "top",
+      "preservesLegacyId": false,
+      "markCostCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      },
+      "statsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04"
+      }
+    },
+    {
+      "itemId": "eq_v12_c06_future_dao_boots",
+      "name": "未来道靴",
+      "productionSlot": "shoes",
+      "preservesLegacyId": false,
+      "markCostCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      },
+      "statsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04"
+      }
+    },
+    {
+      "itemId": "eq_v12_c06_wan_dao_origin_ring",
+      "name": "万道归源戒",
+      "productionSlot": "ring1",
+      "preservesLegacyId": false,
+      "note": "使用 ring1，与古地府 ring2（eq_v12_t2_nether_account_ring）天然错槽不冲突",
+      "markCostCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      },
+      "statsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04"
+      }
+    },
+    {
+      "itemId": "eq_v12_c06_three_era_origin_pendant",
+      "name": "三世同源坠",
+      "productionSlot": "necklace",
+      "preservesLegacyId": false,
+      "markCostCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-03"
+      },
+      "statsCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-04"
+      }
+    }
+  ]
+}

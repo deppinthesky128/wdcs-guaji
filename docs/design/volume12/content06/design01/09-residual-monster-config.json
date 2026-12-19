@@ -1,0 +1,860 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-01",
+  "wp": "WP-D08",
+  "generatedAt": "2026-12-19T11:45:00.000Z",
+  "structureFreezeStatus": "STRUCTURE_FROZEN",
+  "statsFreezeStatus": "CANDIDATE_NOT_FROZEN",
+  "totalMonsters": 16,
+  "countByMap": {
+    "EX-01": 4,
+    "EX-02": 4,
+    "EX-03": 4,
+    "EX-04": 4
+  },
+  "monsters": [
+    {
+      "monsterId": "c06_mob_ember_wisp",
+      "name": "余烬游魂",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "monsterCategory": "normal",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "一阶速刷常规残余体",
+      "mechanismCandidate": "低防轻击，无护盾无回血，适配稳态挂机与征战节奏",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_purification_essence",
+        "mat_v12_dao_trace_residue"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_mob_ember_wisp",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 1.5,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_mob_dark_remnant_spirit",
+      "name": "黑暗残灵",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "monsterCategory": "normal",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "一阶均衡残余体",
+      "mechanismCandidate": "稳定攻防，周期性轻微厄气波动（受 0.85 抗蚀保护），无复杂手动机制",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_purification_essence"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_mob_dark_remnant_spirit",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 1.5,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_mob_shattered_acolyte",
+      "name": "破碎祭徒",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "monsterCategory": "normal",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "一阶偏攻残余体",
+      "mechanismCandidate": "攻速略高、血量适中，检验一阶常规续航",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_purification_essence",
+        "mat_jidao_ash"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_mob_shattered_acolyte",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 1.5,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_elite_origin_devourer_shade",
+      "name": "噬源魔影",
+      "mapCode": "EX-01",
+      "mapId": "map_v12_c06_ex01_ember_plains",
+      "monsterCategory": "elite",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "一阶精英残余体",
+      "mechanismCandidate": "有限次微弱护盾（候选 1 次）与高额精华掉落，无无限回血",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_purification_essence",
+        "mat_jidao_ash"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_elite_origin_devourer_shade",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 15,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_mob_era_wreckage",
+      "name": "纪元残骸",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "monsterCategory": "normal",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "二阶厚甲残余体",
+      "mechanismCandidate": "偏防型常规残骸，检验破甲与持续输出",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_purification_essence",
+        "mat_v12_c06_era_origin_shard"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_mob_era_wreckage",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 1.5,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_mob_myriad_corroder",
+      "name": "万界蚀灵",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "monsterCategory": "normal",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "二阶速攻残余体",
+      "mechanismCandidate": "高频轻击，无无限回血或强制手动机制",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_era_origin_shard"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_mob_myriad_corroder",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 1.5,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_mob_severed_realm_general",
+      "name": "断界魔将",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "monsterCategory": "elite",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "二阶偏攻精英",
+      "mechanismCandidate": "每若干回合触发一次可控重击，无无限护盾",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_era_origin_shard",
+        "mat_jidao_ash"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_mob_severed_realm_general",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 15,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_elite_sunken_dao_shadow",
+      "name": "沉沦道影",
+      "mapCode": "EX-02",
+      "mapId": "map_v12_c06_ex02_ruined_realms_sea",
+      "monsterCategory": "elite",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "二阶均衡精英",
+      "mechanismCandidate": "有限次法则减伤窗口（有严格时长与次数上限）",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_era_origin_shard",
+        "mat_v12_c06_purification_essence"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_elite_sunken_dao_shadow",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 15,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_mob_primordial_remnant_mass",
+      "name": "原初残质",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "monsterCategory": "normal",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "三阶均衡残质",
+      "mechanismCandidate": "高血量稳态常规怪，无无限护盾/回血",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_primordial_law_crystal"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_mob_primordial_remnant_mass",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 1.5,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_mob_guixu_devourer",
+      "name": "归墟噬灵",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "monsterCategory": "normal",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "三阶偏攻残质",
+      "mechanismCandidate": "附带有限穿甲系数，检验三阶防御基准",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_primordial_law_crystal",
+        "mat_v12_c06_era_origin_shard"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_mob_guixu_devourer",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 1.5,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_mob_ownerless_law",
+      "name": "无主法则",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "monsterCategory": "elite",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "三阶法则精英",
+      "mechanismCandidate": "单次有限法则反射（有次数与比例上限），非强制手动机制",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_primordial_law_crystal",
+        "mat_beyond_jidao_spark"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_mob_ownerless_law",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 15,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_elite_chaos_dao_husk",
+      "name": "混沌道骸",
+      "mapCode": "EX-03",
+      "mapId": "map_v12_c06_ex03_primordial_abyss",
+      "monsterCategory": "elite",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "三阶厚甲精英",
+      "mechanismCandidate": "高防稳态精英，掉落较高比例原初法则结晶",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_primordial_law_crystal",
+        "mat_v12_c06_wan_dao_crystal"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_elite_chaos_dao_husk",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 15,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_mob_myriad_dao_echo",
+      "name": "万道残响",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "monsterCategory": "normal",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "四阶常规法则体",
+      "mechanismCandidate": "高阶稳态挂机怪，无无限护盾/回血/强制手动机制",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_wan_dao_crystal"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_mob_myriad_dao_echo",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 1.5,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_mob_annihilation_law_spirit",
+      "name": "寂灭法灵",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "monsterCategory": "normal",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "四阶偏攻法则体",
+      "mechanismCandidate": "周期常规法击，检验四阶防御与生命阈值",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_wan_dao_crystal",
+        "mat_v12_c06_primordial_law_crystal"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_mob_annihilation_law_spirit",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 1.5,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_mob_disordered_origin",
+      "name": "无序本源",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "monsterCategory": "elite",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "四阶高强度精英",
+      "mechanismCandidate": "有限次法则护盾（候选上限 2 次）与高额归源晶掉落",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_wan_dao_crystal",
+        "mat_beyond_jidao_spark"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_mob_disordered_origin",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 15,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "monsterId": "c06_elite_terminus_dao_shadow",
+      "name": "终焉道影",
+      "mapCode": "EX-04",
+      "mapId": "map_v12_c06_ex04_myriad_annihilation_sky",
+      "monsterCategory": "elite",
+      "loreOrigin": "残余黑暗物质 / 破碎法则 / 无主本源显化（绝非十祖或高原意识复活）",
+      "combatRole": "四阶巅峰精英",
+      "mechanismCandidate": "单次可控爆发与有限反击窗口，作为四阶征战高收益目标",
+      "hasInfiniteShield": false,
+      "hasInfiniteHeal": false,
+      "requiresManualMechanic": false,
+      "materialDropCategories": [
+        "mat_v12_c06_wan_dao_crystal",
+        "mat_v12_c06_purification_essence"
+      ],
+      "attributeRewardSourceId": "c06_rew_kill_c06_elite_terminus_dao_shadow",
+      "onlineOfflineApplicability": {
+        "onlineCombatBattle": true,
+        "offlineDirectCombatEquivalent": false,
+        "purificationIdlePoolEligible": true,
+        "note": "在线净世征战通过真实战斗逐次结算；离线收益仅走净世挂机 60s 聚合周期，不将离线直接等同在线征战。"
+      },
+      "statsCandidate": {
+        "hp": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02",
+          "note": "三围数值留待 DESIGN-02 真实引擎校准"
+        },
+        "atk": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "def": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "respawnSec": {
+          "value": 15,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        },
+        "pointsPerKill": {
+          "value": null,
+          "status": "CANDIDATE_NOT_FROZEN",
+          "calibrationStage": "DESIGN-02"
+        }
+      },
+      "status": "STRUCTURE_FROZEN"
+    }
+  ]
+}
