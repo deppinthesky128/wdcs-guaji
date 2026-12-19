@@ -141,6 +141,12 @@ export interface Volume12PanelBreakdown {
   basePanel: { atk: number; def: number; maxHp: number };
   v11FixedDelta: { atk: number; def: number; maxHp: number };
   finalPanel: { atk: number; def: number; maxHp: number };
+  c05PrimordialBonus?: {
+    atk: number;
+    def: number;
+    maxHp: number;
+    allocated: { attack: number; defense: number; health: number };
+  };
   snapshotStatus: 'captured' | 'missing_safe_zero' | 'non_v12';
 }
 
@@ -4344,6 +4350,8 @@ export interface Volume12State {
   c04SettledSources?: Record<string, Volume12C04SettledSourceRecord>;
   /** CONTENT-05 IMPL-A: frozen terminal exploration / pending attribute entitlements / world-seal proof */
   c05?: Volume12C05State;
+  /** CONTENT-05 IMPL-E: 本源塑道永久属性成长账本（1点=10内部单位，独立于普通属性点与探索属性） */
+  c05AttributeGrowth?: Volume12C05AttributeGrowthState;
   /** CONTENT-05 IMPL-A2: 祭道炼器·本源淬炼 操作幂等记录（强化等级本身存于 InventoryItem.enhanceLevel） */
   strengthening?: Volume12StrengtheningState;
   canonBeyondJidaoAutoBreakBlocked: true;
@@ -4458,7 +4466,31 @@ export interface Volume12C05EntitlementRecord {
   createdAt: number;
   configVersion: 'c05-frozen-v1';
   activationStage: Volume12C05ActivationStage;
-  settlementStatus: 'pending_impl_e';
+  settlementStatus: 'pending_impl_e' | 'claimed';
+  claimedAt?: number;
+}
+
+export type Volume12C05AttributeDirection = 'attack' | 'defense' | 'health';
+
+export interface Volume12C05AllocationAuditEntry {
+  operationId: string;
+  direction: Volume12C05AttributeDirection;
+  points: number;
+  unitsSpent: number;
+  allocatedAt: number;
+}
+
+export interface Volume12C05AttributeGrowthState {
+  totalEarnedUnits: number;
+  unallocatedUnits: number;
+  allocated: {
+    attack: number;
+    defense: number;
+    health: number;
+  };
+  claimedEntitlementIds: string[];
+  processedAllocationOpIds: string[];
+  allocations: Volume12C05AllocationAuditEntry[];
 }
 
 export interface Volume12C05SideQuestEntry {

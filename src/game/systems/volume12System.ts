@@ -200,7 +200,9 @@ import {
 
 import { VOLUME12_C05_LEDGER_MAP, VOLUME12_C05_NODE_MAP } from '../data/volume12Content05Data';
 import {
+  createDefaultV12C05AttributeGrowthState,
   createDefaultV12C05State,
+  sanitizeV12C05AttributeGrowthState,
   sanitizeV12C05State,
 } from './volume12Content05State';
 import {
@@ -434,6 +436,7 @@ export function createDefaultVolume12State(): Volume12State {
     c04CollectionAchievements: {},
     c04SettledSources: {},
     c05: createDefaultV12C05State(),
+    c05AttributeGrowth: createDefaultV12C05AttributeGrowthState(),
     strengthening: createDefaultV12StrengtheningState(),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
@@ -5086,7 +5089,16 @@ export function cloneVolume12State(
     v12GatherLedger: sanitizeV12GatherLedger(src.v12GatherLedger),
     ...sanitizeVolume12C03StateFields(src, isValidNowTimestamp(evidenceNow) ? evidenceNow : undefined),
     ...sanitizeVolume12C04StateFields(src),
-    c05: sanitizeV12C05State((src as any).c05),
+    ...(() => {
+      const sanitizedC05 = sanitizeV12C05State((src as any).c05);
+      return {
+        c05: sanitizedC05,
+        c05AttributeGrowth: sanitizeV12C05AttributeGrowthState(
+          (src as any).c05AttributeGrowth,
+          sanitizedC05
+        ),
+      };
+    })(),
     strengthening: sanitizeV12StrengtheningState((src as any).strengthening),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote:

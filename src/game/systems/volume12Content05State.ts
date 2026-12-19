@@ -1,6 +1,9 @@
 // CONTENT-05 IMPL-A: default state + fail-closed sanitization for c05 exploration,
 // side quests, puzzles, relics and pending 本源属性点 entitlements (Schema 9 compatible).
 import type {
+  Volume12C05AllocationAuditEntry,
+  Volume12C05AttributeDirection,
+  Volume12C05AttributeGrowthState,
   Volume12C05EntitlementRecord,
   Volume12C05PendingItems,
   Volume12C05PuzzleProgressEntry,
@@ -208,12 +211,18 @@ export function sanitizeV12C05State(raw: unknown): Volume12C05State {
       if (!VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has(row.category)) continue;
       if (e.category !== row.category || e.frequency !== row.frequency) continue;
       if (e.amountUnits !== row.attrUnits || !Number.isSafeInteger(e.amountUnits)) continue;
-      if (e.configVersion !== CONFIG_VERSION || e.settlementStatus !== 'pending_impl_e') continue;
+      if (
+        e.configVersion !== CONFIG_VERSION ||
+        (e.settlementStatus !== 'pending_impl_e' && e.settlementStatus !== 'claimed')
+      ) {
+        continue;
+      }
       const at = safeTimestamp(e.createdAt);
       if (at === undefined || typeof e.eventId !== 'string' || !e.eventId) continue;
       const expectedId =
         row.frequency === 'once' ? `ent_${row.sourceId}` : `ent_${row.sourceId}_${e.eventId}`;
       if (entId !== expectedId) continue;
+      const claimedAt = e.settlementStatus === 'claimed' ? safeTimestamp(e.claimedAt) : undefined;
       const rec: Volume12C05EntitlementRecord = {
         entitlementId: expectedId,
         sourceId: row.sourceId,
@@ -224,7 +233,8 @@ export function sanitizeV12C05State(raw: unknown): Volume12C05State {
         createdAt: at,
         configVersion: CONFIG_VERSION,
         activationStage: getV12C05ActivationStageForCategory(row.category),
-        settlementStatus: 'pending_impl_e',
+        settlementStatus: e.settlementStatus,
+        ...(claimedAt !== undefined ? { claimedAt } : {}),
       };
       base.entitlements[entId] = rec;
       if (row.frequency === 'once' && !base.settledSourceIds.includes(row.sourceId)) {
@@ -275,5 +285,172 @@ export function sanitizeV12C05State(raw: unknown): Volume12C05State {
       base.worldSeal = proof;
     }
   }
+  return base;
+}
+
+const VALID_ATTR_DIRECTIONS: ReadonlySet<string> = new Set(['attack', 'defense', 'health']);
+
+export const V12_C05_ATTR_UNITS_PER_POINT = 10 as const;
+
+export const V12_C05_ATTR_VALUES = Object.freeze({
+  attack: 1.6e24,
+  defense: 5.2e24,
+  health: 5.2e25,
+} as const);
+
+export const V12_C05_ATTR_DIRECTIONS: readonly Volume12C05AttributeDirection[] = Object.freeze([
+  'attack',
+  'defense',
+  'health',
+]);
+
+export const V12_C05_ALLOCATION_PRESETS: readonly number[] = Object.freeze([1, 10, 100, 1000]);
+
+export const V12_C05_RESPEC_ENABLED = false as const;
+
+export function getV12C05PrimordialStatBonusesFromGrowth(
+  growth: Volume12C05AttributeGrowthState | undefined | null
+): {
+  atk: number;
+  def: number;
+  maxHp: number;
+  allocated: { attack: number; defense: number; health: number };
+} {
+  const rawAlloc = growth?.allocated;
+  const attack =
+    rawAlloc && typeof rawAlloc.attack === 'number' && Number.isSafeInteger(rawAlloc.attack) && rawAlloc.attack > 0
+      ? rawAlloc.attack
+      : 0;
+  const defense =
+    rawAlloc && typeof rawAlloc.defense === 'number' && Number.isSafeInteger(rawAlloc.defense) && rawAlloc.defense > 0
+      ? rawAlloc.defense
+      : 0;
+  const health =
+    rawAlloc && typeof rawAlloc.health === 'number' && Number.isSafeInteger(rawAlloc.health) && rawAlloc.health > 0
+      ? rawAlloc.health
+      : 0;
+  const atk = attack * V12_C05_ATTR_VALUES.attack;
+  const def = defense * V12_C05_ATTR_VALUES.defense;
+  const maxHp = health * V12_C05_ATTR_VALUES.health;
+  return {
+    atk: Number.isFinite(atk) && atk > 0 ? atk : 0,
+    def: Number.isFinite(def) && def > 0 ? def : 0,
+    maxHp: Number.isFinite(maxHp) && maxHp > 0 ? maxHp : 0,
+    allocated: { attack, defense, health },
+  };
+}
+
+export function createDefaultV12C05AttributeGrowthState(): Volume12C05AttributeGrowthState {
+  return {
+    totalEarnedUnits: 0,
+    unallocatedUnits: 0,
+    allocated: {
+      attack: 0,
+      defense: 0,
+      health: 0,
+    },
+    claimedEntitlementIds: [],
+    processedAllocationOpIds: [],
+    allocations: [],
+  };
+}
+
+/**
+ * Fail-closed sanitization and conservation reconciliation for c05AttributeGrowth.
+ * - Derives authoritative earned units strictly from verified claimed entitlements in sanitizedC05.
+ * - Rejects forged/negative/float/NaN/Infinity/unsafe-integer counters and forged allocated points.
+ * - Never converts forged allocated points into legal stats, and never deletes verifiable claimed balance.
+ */
+export function sanitizeV12C05AttributeGrowthState(
+  raw: unknown,
+  sanitizedC05?: Volume12C05State
+): Volume12C05AttributeGrowthState {
+  const base = createDefaultV12C05AttributeGrowthState();
+  const claimedIds: string[] = [];
+  let verifiedEarnedUnits = 0;
+
+  if (sanitizedC05 && sanitizedC05.entitlements) {
+    const claimedEntries = Object.values(sanitizedC05.entitlements)
+      .filter((e) => e && e.settlementStatus === 'claimed')
+      .sort((a, b) => a.createdAt - b.createdAt || a.entitlementId.localeCompare(b.entitlementId));
+    for (const e of claimedEntries) {
+      if (!Number.isSafeInteger(e.amountUnits) || e.amountUnits <= 0) continue;
+      if (!Number.isSafeInteger(verifiedEarnedUnits + e.amountUnits)) break;
+      verifiedEarnedUnits += e.amountUnits;
+      claimedIds.push(e.entitlementId);
+    }
+  }
+
+  base.claimedEntitlementIds = claimedIds;
+  base.totalEarnedUnits = verifiedEarnedUnits;
+  base.unallocatedUnits = verifiedEarnedUnits;
+
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return base;
+  }
+
+  const src = raw as Record<string, any>;
+  const rawAlloc =
+    src.allocated && typeof src.allocated === 'object' && !Array.isArray(src.allocated)
+      ? (src.allocated as Record<string, unknown>)
+      : null;
+
+  if (rawAlloc) {
+    const atkValid =
+      typeof rawAlloc.attack === 'number' && Number.isSafeInteger(rawAlloc.attack) && rawAlloc.attack >= 0;
+    const defValid =
+      typeof rawAlloc.defense === 'number' && Number.isSafeInteger(rawAlloc.defense) && rawAlloc.defense >= 0;
+    const hpValid =
+      typeof rawAlloc.health === 'number' && Number.isSafeInteger(rawAlloc.health) && rawAlloc.health >= 0;
+
+    if (atkValid && defValid && hpValid) {
+      const atk = rawAlloc.attack as number;
+      const def = rawAlloc.defense as number;
+      const hp = rawAlloc.health as number;
+      const totalPts = atk + def + hp;
+      const allocatedUnits = totalPts * 10;
+      if (
+        Number.isSafeInteger(totalPts) &&
+        Number.isSafeInteger(allocatedUnits) &&
+        allocatedUnits >= 0 &&
+        allocatedUnits <= verifiedEarnedUnits
+      ) {
+        base.allocated = { attack: atk, defense: def, health: hp };
+        base.unallocatedUnits = verifiedEarnedUnits - allocatedUnits;
+      }
+    }
+  }
+
+  if (Array.isArray(src.processedAllocationOpIds)) {
+    const seen = new Set<string>();
+    for (const id of src.processedAllocationOpIds) {
+      if (typeof id === 'string' && id.trim().length > 0 && id.length <= 128 && !seen.has(id)) {
+        seen.add(id);
+        base.processedAllocationOpIds.push(id);
+      }
+    }
+  }
+
+  if (Array.isArray(src.allocations)) {
+    const validLogs: Volume12C05AllocationAuditEntry[] = [];
+    for (const entry of src.allocations) {
+      if (!entry || typeof entry !== 'object') continue;
+      if (typeof entry.operationId !== 'string' || !entry.operationId.trim()) continue;
+      if (typeof entry.direction !== 'string' || !VALID_ATTR_DIRECTIONS.has(entry.direction)) continue;
+      if (typeof entry.points !== 'number' || !Number.isSafeInteger(entry.points) || entry.points <= 0) continue;
+      if (entry.unitsSpent !== entry.points * 10 || !Number.isSafeInteger(entry.unitsSpent)) continue;
+      const at = safeTimestamp(entry.allocatedAt);
+      if (at === undefined) continue;
+      validLogs.push({
+        operationId: entry.operationId,
+        direction: entry.direction as Volume12C05AttributeDirection,
+        points: entry.points,
+        unitsSpent: entry.unitsSpent,
+        allocatedAt: at,
+      });
+    }
+    base.allocations = validLogs;
+  }
+
   return base;
 }

@@ -78,6 +78,7 @@ export const VOLUME12_C05_CURRENT_ACTIVE_STAGES: ReadonlySet<Volume12C05Activati
   'IMPL-B',
   'IMPL-C',
   'IMPL-D',
+  'IMPL-E',
 ]);
 
 export const VOLUME12_C05_KNOWN_STAGES: readonly Volume12C05ActivationStage[] = [
@@ -350,7 +351,9 @@ export function getV12C05PendingEntitlementsOverview(state: GameState): {
   byCategory: Record<string, { count: number; units: number; points: number }>;
   records: Volume12C05EntitlementRecord[];
 } {
-  const ents = Object.values(state.volume12?.c05?.entitlements ?? {});
+  const ents = Object.values(state.volume12?.c05?.entitlements ?? {}).filter(
+    (e) => e && e.settlementStatus === 'pending_impl_e'
+  );
   const totalUnits = ents.reduce((a, e) => a + e.amountUnits, 0);
   const byCategory: Record<string, { count: number; units: number; points: number }> = {};
   for (const e of ents) {
