@@ -1,0 +1,87 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F04/F07",
+  "separatedAuthorityFlags": [
+    "zoneAccess",
+    "zoneCombat",
+    "purificationIdleCert",
+    "bossDefeatedRecord"
+  ],
+  "independentFromCopperCoffin": true,
+  "zones": {
+    "stage": "Stage XII-CONTENT-06-DESIGN-01",
+    "wp": "WP-D07",
+    "generatedAt": "2026-12-19T11:45:00.000Z",
+    "freezeStatus": "STRUCTURE_FROZEN",
+    "forbiddenGates": {
+      "mandatoryIdleDays": false,
+      "cumulativeAttrPointHardGate": false,
+      "fixedAllocationSplitRequired": false,
+      "crownArmorRequired": false,
+      "netherworldGearRequired": false
+    },
+    "tierUnlocks": [
+      {
+        "tier": 1,
+        "mapCode": "EX-01",
+        "unlockCondition": "v12_true_ending_shatter_origin",
+        "unlocksIdleCertOn": "map_access:EX-01",
+        "apexAchievementId": null
+      },
+      {
+        "tier": 2,
+        "mapCode": "EX-02",
+        "unlockCondition": "boss_defeat:c06_boss_ember_aggregate",
+        "unlocksIdleCertOn": "boss_defeat:c06_boss_ember_aggregate",
+        "apexAchievementId": null
+      },
+      {
+        "tier": 3,
+        "mapCode": "EX-03",
+        "unlockCondition": "boss_defeat:c06_boss_myriad_burial_spirit",
+        "unlocksIdleCertOn": "boss_defeat:c06_boss_myriad_burial_spirit",
+        "apexAchievementId": null
+      },
+      {
+        "tier": 4,
+        "mapCode": "EX-04",
+        "unlockCondition": "boss_defeat:c06_boss_primordial_guixu_beast",
+        "unlocksIdleCertOn": "boss_defeat:c06_boss_primordial_guixu_beast",
+        "apexAchievementId": null
+      },
+      {
+        "tier": "apex",
+        "mapCode": "EX-04",
+        "unlockCondition": "boss_defeat:c06_boss_myriad_annihilation_avatar",
+        "unlocksIdleCertOn": null,
+        "apexAchievementId": "ach_v12_c06_04_purification_apex"
+      }
+    ],
+    "fourSeparatedAuthorityCertificates": [
+      {
+        "field": "zoneAccess",
+        "meaning": "区域访问权（仅控制进入地图与非战斗探索）",
+        "forgeableViaSingleFlag": false
+      },
+      {
+        "field": "zoneCombat",
+        "meaning": "区域战斗权（允许在该区发起净世征战与首领挑战）",
+        "forgeableViaSingleFlag": false
+      },
+      {
+        "field": "purificationIdleCert",
+        "meaning": "净世挂机资格认证（进入 60s 周期挂机及离线聚合结算的硬凭证）",
+        "forgeableViaSingleFlag": false
+      },
+      {
+        "field": "bossDefeatedRecord",
+        "meaning": "区域首领真实击败账本（含首次时间戳、击杀计数与来源校验证据）",
+        "forgeableViaSingleFlag": false
+      }
+    ]
+  }
+}

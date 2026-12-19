@@ -1,0 +1,53 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F05",
+  "cycleSec": 60,
+  "unitsPerPoint": 10,
+  "onlineEqualsOfflineRate": true,
+  "singleOfflineMaxHours": 24,
+  "singleActivitySlot": true,
+  "preservesLegacyC05Offline10KillTruncation": true,
+  "forbidRoutingIdleIntoNormalMonsterOfflineKill": true,
+  "tiers": [
+    {
+      "tier": 1,
+      "mapCode": "EX-01",
+      "attrPointsPerHour": 325,
+      "unitsPerHour": 3250,
+      "wholeUnitsPerCycle": 54,
+      "remainderNum": 10,
+      "denominator": 60
+    },
+    {
+      "tier": 2,
+      "mapCode": "EX-02",
+      "attrPointsPerHour": 500,
+      "unitsPerHour": 5000,
+      "wholeUnitsPerCycle": 83,
+      "remainderNum": 20,
+      "denominator": 60
+    },
+    {
+      "tier": 3,
+      "mapCode": "EX-03",
+      "attrPointsPerHour": 800,
+      "unitsPerHour": 8000,
+      "wholeUnitsPerCycle": 133,
+      "remainderNum": 20,
+      "denominator": 60
+    },
+    {
+      "tier": 4,
+      "mapCode": "EX-04",
+      "attrPointsPerHour": 1200,
+      "unitsPerHour": 12000,
+      "wholeUnitsPerCycle": 200,
+      "remainderNum": 0,
+      "denominator": 60
+    }
+  ]
+}

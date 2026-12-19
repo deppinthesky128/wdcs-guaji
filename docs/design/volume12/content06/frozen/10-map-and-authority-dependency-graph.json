@@ -1,0 +1,364 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F04",
+  "dagVerification": {
+    "nodeCount": 36,
+    "acyclic": true,
+    "danglingDeps": 0,
+    "unreachableCount": 0,
+    "purificationIndependentOfCoffin": true,
+    "threeEraOrderFree": true,
+    "exQ08RequiresExQ04ExQ05ExQ06ViaExQ07": true
+  },
+  "beforeAfterDiff": {
+    "d04A02Before": "DESIGN-04 路线表述易将 I 档胜利视作 EX-01/EX-02 净化前置。",
+    "d04A02After": "EX-01~EX-04 净化权能完全独立于铜棺四档，仅受真结局与区域自身认证链控制。",
+    "d04A03Before": "DESIGN-04 路线在 II 档前仅列 EX-06 + EX-Q08，未体现 EX-Q08 依赖 EX-Q07(需 EX-Q04+EX-Q05+EX-Q06)。",
+    "d04A03After": "明确 EX-06~EX-08 自由顺序完成三世主线后汇聚 EX-Q07→EX-Q08，方可解锁铜棺 II~IV 档。"
+  },
+  "topoOrder": [
+    "v12_true_ending_shatter_origin",
+    "zoneAccess:EX-01",
+    "quest:EX-Q01",
+    "coffin:tier_1",
+    "zoneCombat:EX-01",
+    "quest:EX-Q02",
+    "bossDefeated:EX-01",
+    "zoneAccess:EX-05",
+    "quest:EX-Q03",
+    "idleCert:EX-01",
+    "zoneAccess:EX-02",
+    "zoneAccess:EX-06",
+    "zoneAccess:EX-07",
+    "zoneAccess:EX-08",
+    "zoneCombat:EX-02",
+    "quest:EX-Q04",
+    "quest:EX-Q05",
+    "quest:EX-Q06",
+    "bossDefeated:EX-02",
+    "proof:past",
+    "proof:present",
+    "proof:future",
+    "quest:EX-Q07",
+    "idleCert:EX-02",
+    "zoneAccess:EX-03",
+    "quest:EX-Q08",
+    "zoneCombat:EX-03",
+    "coffin:tier_2",
+    "bossDefeated:EX-03",
+    "coffin:tier_3",
+    "idleCert:EX-03",
+    "zoneAccess:EX-04",
+    "coffin:tier_4",
+    "zoneCombat:EX-04",
+    "bossDefeated:EX-04",
+    "idleCert:EX-04"
+  ],
+  "nodes": [
+    {
+      "id": "v12_true_ending_shatter_origin",
+      "kind": "root",
+      "deps": [],
+      "note": "C06 全局唯一入口前置（合法真结局）"
+    },
+    {
+      "id": "zoneAccess:EX-01",
+      "kind": "zoneAccess",
+      "deps": [
+        "v12_true_ending_shatter_origin"
+      ],
+      "note": "EX-01 访问权"
+    },
+    {
+      "id": "zoneCombat:EX-01",
+      "kind": "zoneCombat",
+      "deps": [
+        "zoneAccess:EX-01"
+      ],
+      "note": "EX-01 净世征战权"
+    },
+    {
+      "id": "bossDefeated:EX-01",
+      "kind": "bossDefeatedRecord",
+      "deps": [
+        "zoneCombat:EX-01"
+      ],
+      "note": "余烬聚合体首次击败"
+    },
+    {
+      "id": "idleCert:EX-01",
+      "kind": "purificationIdleCert",
+      "deps": [
+        "zoneAccess:EX-01",
+        "bossDefeated:EX-01"
+      ],
+      "note": "EX-01 净世挂机认证（325点/h）"
+    },
+    {
+      "id": "zoneAccess:EX-02",
+      "kind": "zoneAccess",
+      "deps": [
+        "bossDefeated:EX-01"
+      ],
+      "note": "EX-02 访问权（独立于铜棺）"
+    },
+    {
+      "id": "zoneCombat:EX-02",
+      "kind": "zoneCombat",
+      "deps": [
+        "zoneAccess:EX-02"
+      ],
+      "note": "EX-02 净世征战权"
+    },
+    {
+      "id": "bossDefeated:EX-02",
+      "kind": "bossDefeatedRecord",
+      "deps": [
+        "zoneCombat:EX-02"
+      ],
+      "note": "万界葬灵首次击败"
+    },
+    {
+      "id": "idleCert:EX-02",
+      "kind": "purificationIdleCert",
+      "deps": [
+        "zoneAccess:EX-02",
+        "bossDefeated:EX-02"
+      ],
+      "note": "EX-02 净世挂机认证（500点/h）"
+    },
+    {
+      "id": "zoneAccess:EX-03",
+      "kind": "zoneAccess",
+      "deps": [
+        "bossDefeated:EX-02"
+      ],
+      "note": "EX-03 访问权（独立于铜棺）"
+    },
+    {
+      "id": "zoneCombat:EX-03",
+      "kind": "zoneCombat",
+      "deps": [
+        "zoneAccess:EX-03"
+      ],
+      "note": "EX-03 净世征战权"
+    },
+    {
+      "id": "bossDefeated:EX-03",
+      "kind": "bossDefeatedRecord",
+      "deps": [
+        "zoneCombat:EX-03"
+      ],
+      "note": "原初归墟兽首次击败"
+    },
+    {
+      "id": "idleCert:EX-03",
+      "kind": "purificationIdleCert",
+      "deps": [
+        "zoneAccess:EX-03",
+        "bossDefeated:EX-03"
+      ],
+      "note": "EX-03 净世挂机认证（800点/h）"
+    },
+    {
+      "id": "zoneAccess:EX-04",
+      "kind": "zoneAccess",
+      "deps": [
+        "bossDefeated:EX-03"
+      ],
+      "note": "EX-04 访问权（独立于铜棺）"
+    },
+    {
+      "id": "zoneCombat:EX-04",
+      "kind": "zoneCombat",
+      "deps": [
+        "zoneAccess:EX-04"
+      ],
+      "note": "EX-04 净世征战权"
+    },
+    {
+      "id": "bossDefeated:EX-04",
+      "kind": "bossDefeatedRecord",
+      "deps": [
+        "zoneCombat:EX-04"
+      ],
+      "note": "万道寂灭化身首次击败"
+    },
+    {
+      "id": "idleCert:EX-04",
+      "kind": "purificationIdleCert",
+      "deps": [
+        "zoneAccess:EX-04",
+        "bossDefeated:EX-04"
+      ],
+      "note": "EX-04 净世挂机认证（1200点/h）"
+    },
+    {
+      "id": "quest:EX-Q01",
+      "kind": "mainQuest",
+      "deps": [
+        "v12_true_ending_shatter_origin"
+      ],
+      "note": "主线 EX-Q01"
+    },
+    {
+      "id": "quest:EX-Q02",
+      "kind": "mainQuest",
+      "deps": [
+        "quest:EX-Q01"
+      ],
+      "note": "主线 EX-Q02"
+    },
+    {
+      "id": "zoneAccess:EX-05",
+      "kind": "zoneAccess",
+      "deps": [
+        "quest:EX-Q02"
+      ],
+      "note": "EX-05 万道归源炉枢纽"
+    },
+    {
+      "id": "quest:EX-Q03",
+      "kind": "mainQuest",
+      "deps": [
+        "quest:EX-Q02"
+      ],
+      "note": "主线 EX-Q03"
+    },
+    {
+      "id": "zoneAccess:EX-06",
+      "kind": "zoneAccess",
+      "deps": [
+        "quest:EX-Q03"
+      ],
+      "note": "EX-06 过去调查（与 EX-07/08 自由顺序）"
+    },
+    {
+      "id": "zoneAccess:EX-07",
+      "kind": "zoneAccess",
+      "deps": [
+        "quest:EX-Q03"
+      ],
+      "note": "EX-07 现在调查（与 EX-06/08 自由顺序）"
+    },
+    {
+      "id": "zoneAccess:EX-08",
+      "kind": "zoneAccess",
+      "deps": [
+        "quest:EX-Q03"
+      ],
+      "note": "EX-08 未来调查（与 EX-06/07 自由顺序）"
+    },
+    {
+      "id": "quest:EX-Q04",
+      "kind": "mainQuest",
+      "deps": [
+        "quest:EX-Q03",
+        "zoneAccess:EX-06"
+      ],
+      "note": "过去之世主线"
+    },
+    {
+      "id": "quest:EX-Q05",
+      "kind": "mainQuest",
+      "deps": [
+        "quest:EX-Q03",
+        "zoneAccess:EX-07"
+      ],
+      "note": "现在之世主线"
+    },
+    {
+      "id": "quest:EX-Q06",
+      "kind": "mainQuest",
+      "deps": [
+        "quest:EX-Q03",
+        "zoneAccess:EX-08"
+      ],
+      "note": "未来之世主线"
+    },
+    {
+      "id": "proof:past",
+      "kind": "threeEraProof",
+      "deps": [
+        "quest:EX-Q04"
+      ],
+      "note": "过去之世证据"
+    },
+    {
+      "id": "proof:present",
+      "kind": "threeEraProof",
+      "deps": [
+        "quest:EX-Q05"
+      ],
+      "note": "现在之世证据"
+    },
+    {
+      "id": "proof:future",
+      "kind": "threeEraProof",
+      "deps": [
+        "quest:EX-Q06"
+      ],
+      "note": "未来之世证据"
+    },
+    {
+      "id": "quest:EX-Q07",
+      "kind": "mainQuest",
+      "deps": [
+        "quest:EX-Q04",
+        "quest:EX-Q05",
+        "quest:EX-Q06"
+      ],
+      "note": "三世归一汇合主线"
+    },
+    {
+      "id": "quest:EX-Q08",
+      "kind": "mainQuest",
+      "deps": [
+        "quest:EX-Q07"
+      ],
+      "note": "完整铜棺试炼解锁主线"
+    },
+    {
+      "id": "coffin:tier_1",
+      "kind": "copperCoffinTier",
+      "deps": [
+        "v12_true_ending_shatter_origin"
+      ],
+      "note": "I 档：真结局后直接可挑战"
+    },
+    {
+      "id": "coffin:tier_2",
+      "kind": "copperCoffinTier",
+      "deps": [
+        "coffin:tier_1",
+        "quest:EX-Q08",
+        "proof:past"
+      ],
+      "note": "II 档：I 档击败 + EX-Q08 + 过去证据"
+    },
+    {
+      "id": "coffin:tier_3",
+      "kind": "copperCoffinTier",
+      "deps": [
+        "coffin:tier_2",
+        "quest:EX-Q08",
+        "proof:present"
+      ],
+      "note": "III 档：II 档击败 + EX-Q08 + 现在证据"
+    },
+    {
+      "id": "coffin:tier_4",
+      "kind": "copperCoffinTier",
+      "deps": [
+        "coffin:tier_3",
+        "quest:EX-Q08",
+        "proof:future"
+      ],
+      "note": "IV 档：III 档击败 + EX-Q08 + 未来证据"
+    }
+  ]
+}

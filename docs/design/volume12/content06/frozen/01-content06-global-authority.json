@@ -1,0 +1,31 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F01",
+  "evidenceGrade": "CONFIGURATION_FROZEN_FROM_DESIGN_CHAIN",
+  "authorityPrecedence": [
+    "1. Stage XII-CONTENT-06-FROZEN-CONFIG-01 最新 GPT 正式裁决",
+    "2. GPT 历次正式设计裁决（DESIGN-01 ~ DESIGN-04）",
+    "3. DESIGN-04 最终校准（R3）",
+    "4. DESIGN-03 经济校准",
+    "5. DESIGN-02 数值校准",
+    "6. DESIGN-01 结构冻结",
+    "7. AUDIT-01 基线事实"
+  ],
+  "upstreamAssetCounts": {
+    "audit01": 16,
+    "design01": 26,
+    "design02": 25,
+    "design03": 26,
+    "design04": 28,
+    "total": 121
+  },
+  "productionWiringStatus": {
+    "wiredInProductionSource": false,
+    "productionRuntimeVerifiedClaimed": false,
+    "note": "本阶段仅冻结正式配置并完成实施交接，未经 IMPL 完整生产接线与测试验收前不得标记 PRODUCTION_RUNTIME_VERIFIED。"
+  }
+}

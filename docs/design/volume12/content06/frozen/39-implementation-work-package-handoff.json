@@ -1,0 +1,165 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F21",
+  "frozenConfigApprovedForHandoff": true,
+  "impl0NotStartedHere": true,
+  "crossPackageDependencyRule": "严格单向递进（IMPL-0 → IMPL-A → IMPL-B → IMPL-C → IMPL-D → IMPL-E），禁止前序包依赖后序未来功能，未接线模块须提供安全关闭闸门，禁止虚假占位。",
+  "workPackages": [
+    {
+      "id": "IMPL-0",
+      "title": "生产基础注册、最小存档字段、统一权限、配置读取与历史兼容骨架",
+      "dependsOn": [
+        "Stage XII-CONTENT-06-FROZEN-CONFIG-01"
+      ],
+      "allowedScope": [
+        "src/game/types.ts",
+        "src/game/systems/saveSystem.ts",
+        "src/game/data/volume12Content06FrozenData.ts",
+        "src/game/systems/volume12Content06State.ts",
+        "新增 IMPL-0 专项测试"
+      ],
+      "forbiddenScope": [
+        "C04/C05 冻结配置",
+        "前十一卷主流程",
+        "坏结局只读逻辑",
+        "玩家境界突破 REALMS"
+      ],
+      "acceptanceCriteria": [
+        "Schema 9 向下兼容与六槽位/WDCS1 往返通过",
+        "最小 state.volume12.c06 归一化/时钟回拨守卫通过",
+        "历史铜棺离线活动安全中止闸门就绪",
+        "C05 全部回归全绿"
+      ],
+      "rollbackBoundary": "独立分支 test/xii-content-06-impl-0，回退不影响 C05 封板基线"
+    },
+    {
+      "id": "IMPL-A",
+      "title": "9 张地图、88 节点、8 主线、12 支线、8 机关（32 阶段）与 176 行奖励注册接入",
+      "dependsOn": [
+        "IMPL-0"
+      ],
+      "allowedScope": [
+        "C06 地图/节点/任务/机关数据与处理器",
+        "176 行统一奖励源注册与 `${sourceId}_first` 幂等键",
+        "新增 IMPL-A 专项测试"
+      ],
+      "forbiddenScope": [
+        "修改原 V12 24+4 地图计数",
+        "修改 C05 157 行账本",
+        "古地府/冠甲/全谜题硬门槛"
+      ],
+      "acceptanceCriteria": [
+        "EX-01~08 + EX-B01 全部可按 DAG 访问",
+        "EX-06~08 自由顺序验证通过",
+        "176 行奖励注册与 100,000 点预算精确守恒"
+      ],
+      "rollbackBoundary": "独立分支 test/xii-content-06-impl-a"
+    },
+    {
+      "id": "IMPL-B",
+      "title": "净世挂机、征战、16 种残余敌人、4 尊区域首领、独立认证与离线整数结算",
+      "dependsOn": [
+        "IMPL-A"
+      ],
+      "allowedScope": [
+        "净世挂机/征战系统",
+        "isV12C06Entity 全局校准旁路",
+        "4 尊区域首领独立状态机",
+        "24h 离线分母60整数余数结算",
+        "新增 IMPL-B 专项测试"
+      ],
+      "forbiddenScope": [
+        "修改旧 C05 离线 10 杀截断",
+        "复用十祖复生权威",
+        "将净世挂机接入普通怪物离线击杀"
+      ],
+      "acceptanceCriteria": [
+        "60 周期精确结算 3250/5000/8000/12000 单位",
+        "16 敌与 4 首领真实战斗回归通过",
+        "EX-01~04 不依赖铜棺胜利"
+      ],
+      "rollbackBoundary": "独立分支 test/xii-content-06-impl-b"
+    },
+    {
+      "id": "IMPL-C",
+      "title": "万道归源材料转换、原子资源事务、三世调查与战斗准备证据快照",
+      "dependsOn": [
+        "IMPL-B"
+      ],
+      "allowedScope": [
+        "5 种新材料注册",
+        "主链+历史材料单向原子配方",
+        "三世调查真实证据解析与开战准备快照",
+        "新增 IMPL-C 专项测试"
+      ],
+      "forbiddenScope": [
+        "消耗 item_v12_netherworld_broken_seal",
+        "消耗永久道痕或改 150 上限",
+        "改 L2 199 规则",
+        "孤立布尔值伪造准备"
+      ],
+      "acceptanceCriteria": [
+        "所有配方原子回滚与零套利验证通过",
+        "开战固化快照且战斗中不可动态重算"
+      ],
+      "rollbackBoundary": "独立分支 test/xii-content-06-impl-c"
+    },
+    {
+      "id": "IMPL-D",
+      "title": "铜棺四档、独立阶段机制、在线权限、共享刷新、历史离线迁移与首胜记录",
+      "dependsOn": [
+        "IMPL-C"
+      ],
+      "allowedScope": [
+        "special_boss_copper_coffin_lord 四档 R3 接入",
+        "1/2/3/4 阶段独立机制状态机",
+        "在线专属与共享刷新 3600/5400/7200/10800s",
+        "新增 IMPL-D 专项测试"
+      ],
+      "forbiddenScope": [
+        "拆分为 4 个独立 Boss 实体",
+        "新增第五档",
+        "开放祭道之上玩家突破",
+        "允许离线结算铜棺"
+      ],
+      "acceptanceCriteria": [
+        "I~IV 档五种子真实生产引擎胜路与机制回归通过",
+        "首胜/重复点数互斥",
+        "切换档位不可重置刷新"
+      ],
+      "rollbackBoundary": "独立分支 test/xii-content-06-impl-d"
+    },
+    {
+      "id": "IMPL-E",
+      "title": "6 件终极装备、印记兑换、随机掉落、2/4/6 共鸣、+20 强化、超脱丹药统一上限、历史成就补发与完整 UI",
+      "dependsOn": [
+        "IMPL-D"
+      ],
+      "allowedScope": [
+        "6 件终极装备与历史铜棺迁移",
+        "共鸣与 +20 强化",
+        "realmSystem useItem 统一 510 上限与零回扣迁移",
+        "4 项 V12 基础成就幂等补发",
+        "C06 完整终端 UI",
+        "新增 IMPL-E 专项测试"
+      ],
+      "forbiddenScope": [
+        "放大 M_panel 后置本源属性",
+        "修改原 12 件 V12 装备强化规则",
+        "新增 +21",
+        "回扣历史丹药增益"
+      ],
+      "acceptanceCriteria": [
+        "6 件换装/共鸣/强化全链路与后置本源隔离通过",
+        "510 丹全入口统一上限通过",
+        "历史成就 295M 铜钱 + 510 普通点幂等补发通过",
+        "生产 build 与 UI 验收通过"
+      ],
+      "rollbackBoundary": "独立分支 test/xii-content-06-impl-e"
+    }
+  ]
+}

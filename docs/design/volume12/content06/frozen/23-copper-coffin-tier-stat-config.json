@@ -1,0 +1,90 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F11",
+  "canonicalBossId": "special_boss_copper_coffin_lord",
+  "forbidFifthTier": true,
+  "forbidFourSeparateBossEntities": true,
+  "legacy3_14e39Retired": true,
+  "tiers": [
+    {
+      "tier": 1,
+      "code": "I",
+      "name": "初窥铜棺",
+      "stageCount": 1,
+      "targetTtkRangeSec": [
+        45,
+        90
+      ],
+      "hp": 1.8e+31,
+      "atk": 1.45e+29,
+      "def": 4e+28,
+      "attackSpeed": 1.35,
+      "hitRate": 0.92,
+      "dodgeRate": 0.22,
+      "ignoreDefRate": 0.22,
+      "ignoreDodgeRate": 0.3,
+      "critDmgReduction": 0.32
+    },
+    {
+      "tier": 2,
+      "code": "II",
+      "name": "溯古镇渊",
+      "stageCount": 2,
+      "targetTtkRangeSec": [
+        60,
+        120
+      ],
+      "hp": 5.6e+31,
+      "atk": 2.35e+29,
+      "def": 9.5e+28,
+      "attackSpeed": 1.45,
+      "hitRate": 0.94,
+      "dodgeRate": 0.28,
+      "ignoreDefRate": 0.26,
+      "ignoreDodgeRate": 0.4,
+      "critDmgReduction": 0.38
+    },
+    {
+      "tier": 3,
+      "code": "III",
+      "name": "断今截道",
+      "stageCount": 3,
+      "targetTtkRangeSec": [
+        90,
+        180
+      ],
+      "hp": 2.3e+32,
+      "atk": 5.2e+29,
+      "def": 2.6e+29,
+      "attackSpeed": 1.5,
+      "hitRate": 0.96,
+      "dodgeRate": 0.32,
+      "ignoreDefRate": 0.28,
+      "ignoreDodgeRate": 0.45,
+      "critDmgReduction": 0.42
+    },
+    {
+      "tier": 4,
+      "code": "IV",
+      "name": "三世归一",
+      "stageCount": 4,
+      "targetTtkRangeSec": [
+        120,
+        240
+      ],
+      "hp": 9.8e+32,
+      "atk": 1.18e+30,
+      "def": 8.2e+29,
+      "attackSpeed": 1.55,
+      "hitRate": 0.98,
+      "dodgeRate": 0.36,
+      "ignoreDefRate": 0.3,
+      "ignoreDodgeRate": 0.5,
+      "critDmgReduction": 0.45
+    }
+  ]
+}

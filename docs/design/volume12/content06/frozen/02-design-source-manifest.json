@@ -1,0 +1,744 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F01",
+  "totalUpstreamAssets": 121,
+  "byStage": {
+    "audit01": 16,
+    "design01": 26,
+    "design02": 25,
+    "design03": 26,
+    "design04": 28
+  },
+  "assets": [
+    {
+      "stage": "AUDIT-01",
+      "file": "01-post-ending-production-inventory.json",
+      "bytes": 25813,
+      "sha256": "41bf7eeb0ff21d11f13de593ddf436677a58514c58cb632716125f9ac045c57b"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "02-post-ending-access-authority-matrix.json",
+      "bytes": 14331,
+      "sha256": "4d66cbd238bd719fa55e6d6716f18f9055db0719cd855805e32b98364a890cd4"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "03-current-repeatable-economy.json",
+      "bytes": 10862,
+      "sha256": "d8218e036c6b463c17933fa6692f15c25041da085e7482cf72d4de52eea4fdf8"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "04-legal-endgame-panel-matrix.json",
+      "bytes": 13615,
+      "sha256": "77390345ce6864a122e3959a33e9dfb470c0d56e917e9ce5b84b28721e65dcff"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "05-long-term-growth-projection.json",
+      "bytes": 708606,
+      "sha256": "e44e7b5645b5630ad333fb639b20daa499e04c0fef685af5ba77af2d32b72375"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "06-purification-engine-feasibility.json",
+      "bytes": 5685,
+      "sha256": "966e5ec34fea73a1d52508af613bce013fc71ba6fa449114d2f0d8ddb1388a8a"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "07-residual-enemy-mechanism-candidates.json",
+      "bytes": 3799,
+      "sha256": "d8b2a67e03da6446738affb9dd969dbc9f771e1db588afeabc6b711c2f1d7495"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "08-unused-material-inventory.json",
+      "bytes": 8903,
+      "sha256": "a76fa0dbaa2fbf5fa3910f2feb56f3e46f9ae3aee4f215efa08cfd5e7453e37e"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "09-copper-coffin-lord-production-audit.json",
+      "bytes": 4007,
+      "sha256": "d0439c8dc5e3fda435bd261cb3f232f394ccf51e98bbe982958d362095c43094"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "10-copper-coffin-lord-power-gap.json",
+      "bytes": 18639,
+      "sha256": "362e05258fbbd88275079214c80f2fb05768189a77fa852814727bde7d8706a0"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "11-terminal-balance-candidates.json",
+      "bytes": 4369,
+      "sha256": "6ca01432e41e254de25c11bef97e334fdaa2f225bfe42d37eda007dc71e233e3"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "12-three-era-mechanism-feasibility.json",
+      "bytes": 2837,
+      "sha256": "e31a50a3ffe421c619e41280725e66fea136eac3bc7befde8d969b749174dac9"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "13-terminal-equipment-and-pill-audit.json",
+      "bytes": 12242,
+      "sha256": "acabcbbeb942c0246c30a4979fc423d4db8e64d8b68102bf02f2ff860837b86d"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "14-achievement-and-memorial-backlog.json",
+      "bytes": 5729,
+      "sha256": "85ae854fd315357dabac6da2b631d67e7c1bf20ae8d7753e7835244cc17bef66"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "15-content06-structure-candidates.json",
+      "bytes": 3282,
+      "sha256": "3e49167963edd31891861e76507a300a3249da15c60f0b6ad2018cd0fa7aecad"
+    },
+    {
+      "stage": "AUDIT-01",
+      "file": "16-content06-baseline-validation.json",
+      "bytes": 5153,
+      "sha256": "8c410b2aad1333b24b1c01b7bd6bda3d64f81f695df444afeb6007081a4249e7"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "01-worldview-and-chapter-config.json",
+      "bytes": 1899,
+      "sha256": "ae95b8193754444380338a8853830e3811926c5d0a03b7ccb1a0cfc43429100a"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "02-endgame-map-config.json",
+      "bytes": 7478,
+      "sha256": "7e5e922b33dcd207e784e42be138766d265ceed8cc61591fd303249f6f8c913a"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "03-exploration-node-config.json",
+      "bytes": 108698,
+      "sha256": "bece950366e8e32d019c99de61ac696879063fe647b304fb634f063132f0158a"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "04-main-quest-config.json",
+      "bytes": 11967,
+      "sha256": "cdf8082bab7ae141f00eaec51a5b1f23d9d91e787e8d08b0d1f7d30db2654f75"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "05-side-quest-config.json",
+      "bytes": 11873,
+      "sha256": "3d723127717ffaf78e7cf0e57bd9742e5dd64ad89da78da8d5e6639af53a8f51"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "06-puzzle-question-bank.json",
+      "bytes": 29296,
+      "sha256": "bdc555989e769d236b9609c7eab3c6116a7965b85caa2e55a27274ca3f31f4f2"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "07-purification-mode-design.json",
+      "bytes": 4709,
+      "sha256": "cc6a185cb7fb109bfd65ed51c612a775ef609a0ee68dd8f01102a1b7fa795949"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "08-purification-unlock-and-certification.json",
+      "bytes": 2269,
+      "sha256": "fa05785d5654229572c9caf9a86615f49e96c7484139f9330eaccbaa67f9ac79"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "09-residual-monster-config.json",
+      "bytes": 31324,
+      "sha256": "862739682d48f949e143ac4c12ea5d76af06e788ec11372a4d0892e3e0df5bcf"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "10-purification-boss-mechanism-design.json",
+      "bytes": 12572,
+      "sha256": "dff21149687e512db9b373a0abc6655defdd4cb8543b4521066aa1e23be310ee"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "11-material-registry-and-resource-flow.json",
+      "bytes": 5375,
+      "sha256": "f44b09a4ae66887bec19015e995faf189cf5d80da56b660a646c3de8b9179894"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "12-origin-refinement-recipe-candidates.json",
+      "bytes": 4949,
+      "sha256": "3140cf6447b1fc2801721476e34f2373b145a65e05c91e1e351c1f2d504bf893"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "13-three-era-investigation-config.json",
+      "bytes": 1207,
+      "sha256": "bec61ff52a733549c3d6c5dacc8ee59f8b9e24478d294b54bda22fd4b5339c3f"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "14-copper-coffin-challenge-structure.json",
+      "bytes": 3110,
+      "sha256": "e42733bfcf101cbb22dca8e2fc266f7b2e3545b87814194555b573d6a02dc9ed"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "15-copper-coffin-mechanism-candidates.json",
+      "bytes": 5117,
+      "sha256": "cd8c7574647050882625ea50f9e2bf3d25dc6167cf103a5ae1527f2efa1a43ff"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "16-terminal-equipment-candidates.json",
+      "bytes": 4422,
+      "sha256": "11adc368824c591966d8155cfa1cb18f0fd7040fec72641ce0444491cd6a640f"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "17-beyond-pill-design.json",
+      "bytes": 4678,
+      "sha256": "257690c46a45b73eab0458e4129f2cbc04db26ba2ddea9e1253a0010d35896f4"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "18-achievement-and-memorial-config.json",
+      "bytes": 9257,
+      "sha256": "1d43c98d01d1fa6ab266dc654b4e31f52c7674d54bca64c942247d4645ec3076"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "19-content06-reward-source-registry.json",
+      "bytes": 57942,
+      "sha256": "345ff42983db81489b70fe1153c9522feb81fddd704f3fe2650dda7fc9a12eb5"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "20-save-and-authority-design.json",
+      "bytes": 1923,
+      "sha256": "fcdc632ca7669eb804f043db6ab0161356b9ca7b3e6a8259591dd5be86581572"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "21-online-offline-settlement-design.json",
+      "bytes": 1583,
+      "sha256": "e00656ebf60a5dfab2b97122467a51662ea10bc1fee3603c403c94b017713897"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "22-ui-structure-design.json",
+      "bytes": 2354,
+      "sha256": "a82bb58d42d82687adf8a7eb5834552260777790a1e0f39f535bfc14769a05f7"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "23-production-id-reconciliation.json",
+      "bytes": 2132,
+      "sha256": "12fa0235b0c3dbae764e7081112f6abe839f3ec5381235707fd2c11593140187"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "24-progression-dependency-graph.json",
+      "bytes": 19373,
+      "sha256": "5399936d9762ad3a0efa55a2fd9f934ae6070ca991685c50344b24959856938c"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "25-design-validation-report.json",
+      "bytes": 7374,
+      "sha256": "3b8c934ca4d975e749351aba50c479926830d29c034ea5e59c69df49a53417e2"
+    },
+    {
+      "stage": "DESIGN-01",
+      "file": "26-design02-handoff.json",
+      "bytes": 2718,
+      "sha256": "355dd7c8650abedd0df2dfd7d6a02243361d4989599bfd213b9befc34a96adc4"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "01-production-combat-and-economy-authority.json",
+      "bytes": 1371,
+      "sha256": "284c68babf773c79f1f4dae8996e6a79f6739e9cc8794f487edff6baec083510"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "02-legal-endgame-panel-provenance.json",
+      "bytes": 18120,
+      "sha256": "8ba611d185496d3f5c91887159684d7fb9adee67527371a8e7715506b5f997d2"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "03-purification-idle-integer-settlement.json",
+      "bytes": 11615,
+      "sha256": "1d4a70c0163510202871e52a183bc47ab5ef4fa6709031b4a29567a939745ce9"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "04-residual-monster-stat-candidates.json",
+      "bytes": 16377,
+      "sha256": "e4a2b3b4efb7ad4063e04f9d273c43590fb5e4a7da12924bbd3525f2176f8ef4"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "05-residual-monster-reward-config.json",
+      "bytes": 6372,
+      "sha256": "9a9395f9984420563259640f6e5e83bcbc7536acfffd7d25366d78e0c517f5f6"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "06-residual-monster-combat-matrix.json",
+      "bytes": 10748,
+      "sha256": "5cb3d5edd794324c98c96a9ee7c0ad98facd68117b8193a8a752d07ec55cda91"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "07-online-purification-economy-matrix.json",
+      "bytes": 12362,
+      "sha256": "16b63a9258d0420b9054c0455a2775daa35f490e79af46844589859fef36ec69"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "08-purification-boss-stat-candidates.json",
+      "bytes": 3212,
+      "sha256": "554f270cacef35a23ccbc09757b87a83a183160ca4f6fd68dc7ea07c547fc19f"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "09-purification-boss-mechanism-candidates.json",
+      "bytes": 4611,
+      "sha256": "3515e83f1abe958df6499a8abef3577b3b23c547495783d99d78f0c1d629848d"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "10-purification-boss-calibration-history.json",
+      "bytes": 7505,
+      "sha256": "04843384440edeb41f38d149126d7726b9d8fdfdb5161aca8bb78b6a073dd2e5"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "11-purification-boss-combat-matrix.json",
+      "bytes": 66350,
+      "sha256": "4091c05b4241c303264f3ea3973db2c898c2c275108f9819e0d3766af2a955c5"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "12-purification-tier-progression-model.json",
+      "bytes": 2132,
+      "sha256": "de15466d4716fe5f7a224339e1db6f571f9dd8014a3e19dada0d00071f78ddb9"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "13-content06-one-time-reward-budget.json",
+      "bytes": 4025,
+      "sha256": "4003ea0d9a5de4c701e5d4d42eb660b433322b5eaf4a7571c826cb1f3dbe4ff0"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "14-content06-reward-source-value-mapping.json",
+      "bytes": 47287,
+      "sha256": "916887c8a006c5270cb34379f07d62dc8c0a091e4c6843c02244f0f50e913999"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "15-reward-provenance-and-future-exclusion.json",
+      "bytes": 518,
+      "sha256": "793a81465243d4ca8ff33385a83df18f311f1dc535a65ed0447f07336865270f"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "16-repeatable-exploration-economy.json",
+      "bytes": 13240,
+      "sha256": "e3244f8fa2ac135e43956cbfdb58836379a142ca3c0d040f9723cf689e206ff0"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "17-purification-material-supply-model.json",
+      "bytes": 7238,
+      "sha256": "69d4b0966cdb0ac779386488560ec1a3e842786fd3b48f61b5b629d8d87a2eec"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "18-long-term-dynamic-growth-projection.json",
+      "bytes": 260686,
+      "sha256": "a5f3c38e629ca282c21caf83c4ee543e835166a7c9a38d660f05d97136e57ae5"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "19-long-term-allocation-strategy-comparison.json",
+      "bytes": 21608,
+      "sha256": "a8503f3b4af6ab9438408a927241ca3e3cac54083d658cd909d93603bf984f84"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "20-economy-and-numeric-safety-validation.json",
+      "bytes": 718,
+      "sha256": "96b76a66279fd24d1fb8d464b5007b8f6496cebb7caf7c9fa29e333bc9d97c7e"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "21-design03-handoff.json",
+      "bytes": 1583,
+      "sha256": "59b8235eb10e2de86caf84dcd43cb33470b1ff9c0b8aa4f8387f92546385724e"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "22-design04-panel-handoff.json",
+      "bytes": 2865,
+      "sha256": "1c8299b6add79d19aab4ba09f1df75e4fc43ebe513ac5cd72191d763066a1750"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "23-design02-calibration-summary.json",
+      "bytes": 1449,
+      "sha256": "d577868a0cfe8ded334286b9588a5d7d050d534b49bfa33bb3545c2af1ee58eb"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "24-design02-validation-report.json",
+      "bytes": 8389,
+      "sha256": "6e73b316eeba611411c811a611a0f319446e105461691a6b382725bd68666db6"
+    },
+    {
+      "stage": "DESIGN-02",
+      "file": "25-reward-registry-gap-ruling.json",
+      "bytes": 971,
+      "sha256": "eccf1c7e10d5381b25938f32666cf8052f5a9db602ff312c749fd75c1f390764"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "01-resource-production-authority-map.json",
+      "bytes": 2422,
+      "sha256": "befc5ab65b3b4ed194c68eded390e6e9c916bfc71ffe54add34cf38bf2af9ae5"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "02-legacy-idle-material-inventory-audit.json",
+      "bytes": 4250,
+      "sha256": "49f502edd8e9471578ce683ce20639b5a5a94dd9acd4c361a4d201e867430c7c"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "03-purification-material-supply-reconciliation.json",
+      "bytes": 2926,
+      "sha256": "569129f5c0a4b2c4bbe39caf2bc040c7144015e9371a541a436dd3a60f35c2b6"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "04-origin-refinement-recipe-config.json",
+      "bytes": 4367,
+      "sha256": "9bd5e4f98811406b95ee92a6e17bcef5c5e58f740589151880b6bd0f42f23494"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "05-resource-flow-and-arbitrage-validation.json",
+      "bytes": 2014,
+      "sha256": "2ef18179740f74e633dce42bd83e7017693db8329763483462f7a048839458c5"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "06-exchange-transaction-design.json",
+      "bytes": 1697,
+      "sha256": "3c9282264dbee9bd0b57119fe6dc47bd64a0a0d426412733f289d48670e2426c"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "07-beyond-pill-production-authority.json",
+      "bytes": 10093,
+      "sha256": "0a33b1d346b2ae59c077882724077c0a2d0d542cff93d6d060d2a6e4cc132d66"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "08-beyond-pill-consumption-cap-config.json",
+      "bytes": 1596,
+      "sha256": "7336df8ad91515d00ceef7efbe0d87c67424e68ae12ad0fe1c825ee856436d81"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "09-beyond-pill-exchange-cost-config.json",
+      "bytes": 2268,
+      "sha256": "f604eff88f16dbe8c82241e1f621ea3549d386eb4da6271864364e92231b0d2d"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "10-beyond-pill-full-progression-economy.json",
+      "bytes": 23293,
+      "sha256": "f7e3724ff37ebd03f5bb562b3abe303754892906457a14d06118618a22128cdf"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "11-copper-coffin-mark-reward-config.json",
+      "bytes": 1594,
+      "sha256": "bee1fb0e58a458d18f4b59ea598b7c7afd8dd1f54be1739c0d662eb29841275e"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "12-copper-coffin-shared-respawn-design.json",
+      "bytes": 850,
+      "sha256": "9b9c5a2fd9f44c4c6a8bf1d9f92428cde3f664388b109e2afe595b9e63d5d47d"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "13-copper-coffin-repeat-reward-economy.json",
+      "bytes": 5766,
+      "sha256": "cd1df1ecdbf84187ff164dccaf320580f7fd1ff7a281c8fe3d1813de9acb4ea7"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "14-terminal-equipment-exchange-config.json",
+      "bytes": 2421,
+      "sha256": "a96a99cd52e2a8fa60ffd095f51e96ff17b218956b0db8f548d9f6a786fee29a"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "15-terminal-equipment-random-drop-config.json",
+      "bytes": 1792,
+      "sha256": "0927c3471c360e7df2061ce566c6eeb9c640d331ff72758c9b722cb8d8343071"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "16-terminal-equipment-acquisition-projection.json",
+      "bytes": 3973,
+      "sha256": "34235c0de4b31d54d21ac4e72e766b698e6e5637215e1b5a0d408787d7debccd"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "17-legacy-copper-coffin-equipment-compatibility.json",
+      "bytes": 1004,
+      "sha256": "5b9a29a98fa101619bd9babec4801ea646e2ff0d5aadb43d40765bf5f359aef7"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "18-terminal-equipment-strengthening-cost-config.json",
+      "bytes": 4301,
+      "sha256": "0b5bedc42562e4f94efb3510941ad34c3d363e8eb975ceceee6c22836b607ed0"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "19-historical-achievement-compensation-design.json",
+      "bytes": 1840,
+      "sha256": "208f45c638f0c88c5cfa0cd47c47b2eeb3cead94a1abeee87eee2e3b92ab8269"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "20-memorial-and-title-reward-design.json",
+      "bytes": 797,
+      "sha256": "7b18b0ad3d5de561478f336af415140a67a6d242c607d0d07d779e54fbd7578a"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "21-integrated-long-term-resource-projection.json",
+      "bytes": 50437,
+      "sha256": "682437665dfab1971b72b4664d72a668ca88f766a3a197980b46aead170d5fac"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "22-resource-economic-safety-validation.json",
+      "bytes": 834,
+      "sha256": "69948739dc4bf23ffc5e99dd146bedf72b37631aa696a290806484fae945f0cc"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "23-economic-calibration-iteration-history.json",
+      "bytes": 1573,
+      "sha256": "0f34c5a0e42352a99a8f5039bd077ce86f9aef35955f2d73dfb39eedaa8bb5b1"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "24-design04-handoff.json",
+      "bytes": 6001,
+      "sha256": "9eb3aecf709d42f095d2900ee5ddebc8282f508fa00ba263d8a84676ad768e84"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "25-design03-calibration-summary.json",
+      "bytes": 2394,
+      "sha256": "6971cbbc1b369ecb6686c969c87e83be3068284b8ffee62168a3cea0db981490"
+    },
+    {
+      "stage": "DESIGN-03",
+      "file": "26-design03-validation-report.json",
+      "bytes": 9482,
+      "sha256": "8816b0049891ae664e3ffe225585644c41d40f49f3106b53b6f9248366eb0275"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "01-final-production-authority-map.json",
+      "bytes": 2155,
+      "sha256": "62327fd593aff7910d5f166dd981b0e8a243c1814243c4ede56eacfcb8190f1a"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "02-worldview-and-realm-final-boundary.json",
+      "bytes": 743,
+      "sha256": "e054488945e4fca9db3bd27028ccb6b8b8b3ca1e54a3292a3138162c8793c7d8"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "03-copper-coffin-entry-and-tier-gate-design.json",
+      "bytes": 2139,
+      "sha256": "608f8736f6ede6686f4748e60308e8d4c77a4b9e006e7db28e19196ca03c949b"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "04-legal-first-clear-panel-provenance.json",
+      "bytes": 37001,
+      "sha256": "24796bd1974e01b5eb92d9885365960d5da94d57c27a83e46809c0c1da18598b"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "05-copper-coffin-tier-stat-candidates.json",
+      "bytes": 3180,
+      "sha256": "20b20d0c9d6c4f304917a925eba68b3901f737acde7ff77a9307d9305421300c"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "06-copper-coffin-tier1-mechanism.json",
+      "bytes": 1246,
+      "sha256": "b5cae314f609ba304fa072a2c1994d3c85fb46b65d2b40c7afa087502702833b"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "07-copper-coffin-tier2-mechanism.json",
+      "bytes": 1321,
+      "sha256": "89bac5ade32b114c49b63abec79da0e0b03d20fbd43f0ebfc860b6489afe247a"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "08-copper-coffin-tier3-mechanism.json",
+      "bytes": 1755,
+      "sha256": "cf6fb44512bda0e543a9842a805ed4dfeefc9f2cece0e5845c6f7e097cac202c"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "09-copper-coffin-tier4-mechanism.json",
+      "bytes": 2272,
+      "sha256": "a4cd46c29df6ff29d7cf5d7c16eeb2d8419822db6d21cf19bf525df16b9a9aff"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "10-three-era-investigation-combat-preparation.json",
+      "bytes": 2076,
+      "sha256": "a96c174c86e8249723bee93a91f19552184d175e63f5b363f6a44308e34a370f"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "11-copper-coffin-calibration-history.json",
+      "bytes": 2622,
+      "sha256": "7b2e677c2d50085aadc598304a7761568a0ae1016fbdad50742ff529b5a61da9"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "12-copper-coffin-combat-matrix.json",
+      "bytes": 75032,
+      "sha256": "766fec49e303909697d9ad72a639ab99aa10f22b8d16b37602b221a39a5dcfec"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "13-copper-coffin-stage-and-trigger-validation.json",
+      "bytes": 2228,
+      "sha256": "22995011474cc06aef94761633ad92e0910bc6e86181c5b8ae82f23396f02c07"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "14-legal-four-tier-progression-route.json",
+      "bytes": 3533,
+      "sha256": "869e838087ad8b070fb3401f842d3c2188e008afa64123e9f9a88607d5fe3639"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "15-terminal-equipment-base-stat-candidates.json",
+      "bytes": 4896,
+      "sha256": "d129f0bebe557fcac171469d538f5aaa16c5c248f4d42fb87a054a582fb91bd3"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "16-terminal-equipment-resonance-design.json",
+      "bytes": 1633,
+      "sha256": "f62829f550ba8bf5ee631359b9e4723a0f957e4b005414ae77336869e29944f9"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "17-terminal-equipment-strengthening-curve.json",
+      "bytes": 4600,
+      "sha256": "dc0a51e7949c0c708ad1fee87133e7c2d812ef8228a33dbdc95988656e65fbaf"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "18-terminal-equipment-replacement-comparison.json",
+      "bytes": 1500,
+      "sha256": "168357c8249a6c167f326c5c8e8ea1deba786c703f671395fc52dcccae86c946"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "19-legacy-equipment-migration-design.json",
+      "bytes": 978,
+      "sha256": "2229d8672085f97f11f750b82d9c77799138378d5468afcf84040427b5a2c66e"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "20-beyond-pill-and-equipment-panel-matrix.json",
+      "bytes": 15002,
+      "sha256": "d6fd1b497af7073ec8f73dc734dd7e2528d7b2d4b9574071a34763247020fd25"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "21-copper-coffin-final-reward-economy.json",
+      "bytes": 1579,
+      "sha256": "5ccf1e5b1a33443825210c6e9643b6aef448db6a3cf9a01e381f340d4d6861bc"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "22-copper-coffin-online-and-shared-respawn-design.json",
+      "bytes": 699,
+      "sha256": "82739100d333f5894ce7b5854bf92036bdbc891ab24d5d680690a8170c6495bf"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "23-integrated-endgame-growth-projection.json",
+      "bytes": 4014,
+      "sha256": "e25875b173660b23d41f108d31e58a96b9ed74974b7d82cd615bf8fc8cfc3654"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "24-terminal-combat-and-save-safety-design.json",
+      "bytes": 1053,
+      "sha256": "b20620480501ce8aacde1ab34d0305dea3d191bdee5f565660e635fd71b6fb19"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "25-content06-historical-anchor-ledger.json",
+      "bytes": 2413,
+      "sha256": "720e3175e6bdbc8d2490a666fad8c4357d226aad921b6758dffcf1caba9da464"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "26-frozen-config-handoff.json",
+      "bytes": 3974,
+      "sha256": "171a5aa89dc919aa3f5a40da01114674249cc2ee2d947151ad1edddf6828564a"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "27-design04-calibration-summary.json",
+      "bytes": 1106,
+      "sha256": "5b2af36484f80c1dda34c43e73b137b1e2907c502439b6aa22bb152ec2544d11"
+    },
+    {
+      "stage": "DESIGN-04",
+      "file": "28-design04-validation-report.json",
+      "bytes": 17155,
+      "sha256": "f48b6cf0586a78ba4d69354f84c1e598cec153a0baa5fe38406ba4ce5eb48d4e"
+    }
+  ]
+}

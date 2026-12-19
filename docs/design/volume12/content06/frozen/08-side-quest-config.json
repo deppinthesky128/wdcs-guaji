@@ -1,0 +1,359 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F03",
+  "totalSideQuests": 12,
+  "quests": [
+    {
+      "questId": "EX-SQ01",
+      "candidateId": "quest_v12_c06_ex_sq01",
+      "name": "灰原遗火录",
+      "mapCode": "EX-01",
+      "prerequisites": [
+        "map_access:EX-01"
+      ],
+      "blocksMainQuest": false,
+      "requiresNetherworld": false,
+      "storySummary": "搜集余烬原边缘尚存生机的古界余火，记录诸世复苏起点。",
+      "objectives": [
+        {
+          "targetId": "node_v12_c06_ex01_s01",
+          "description": "搜集余烬原边缘尚存生机的古界余火，记录诸世复苏起点。"
+        }
+      ],
+      "productionProofs": [
+        "c06.nodes.node_v12_c06_ex01_s01.completed"
+      ],
+      "rewardSourceId": "c06_rew_side_EX-SQ01",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线一次性本源属性奖励待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-SQ02",
+      "candidateId": "quest_v12_c06_ex_sq02",
+      "name": "余烬清肃令",
+      "mapCode": "EX-01",
+      "prerequisites": [
+        "map_access:EX-01"
+      ],
+      "blocksMainQuest": false,
+      "requiresNetherworld": false,
+      "storySummary": "在诸世余烬原清理一批余烬游魂与黑暗残灵，验证一阶净世效率。",
+      "objectives": [
+        {
+          "targetId": "c06_mob_ember_wisp",
+          "description": "在诸世余烬原清理一批余烬游魂与黑暗残灵，验证一阶净世效率。"
+        }
+      ],
+      "productionProofs": [
+        "codex.monsters.c06_mob_ember_wisp >= 10"
+      ],
+      "rewardSourceId": "c06_rew_side_EX-SQ02",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线一次性本源属性奖励待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-SQ03",
+      "candidateId": "quest_v12_c06_ex_sq03",
+      "name": "沉界漂碑考",
+      "mapCode": "EX-02",
+      "prerequisites": [
+        "map_access:EX-02"
+      ],
+      "blocksMainQuest": false,
+      "requiresNetherworld": false,
+      "storySummary": "打捞并译注万界残墟海中的沉界界碑，不涉古地府前置。",
+      "objectives": [
+        {
+          "targetId": "node_v12_c06_ex02_s01",
+          "description": "打捞并译注万界残墟海中的沉界界碑，不涉古地府前置。"
+        }
+      ],
+      "productionProofs": [
+        "c06.nodes.node_v12_c06_ex02_s01.completed"
+      ],
+      "rewardSourceId": "c06_rew_side_EX-SQ03",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线一次性本源属性奖励待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-SQ04",
+      "candidateId": "quest_v12_c06_ex_sq04",
+      "name": "残墟镇海志",
+      "mapCode": "EX-02",
+      "prerequisites": [
+        "map_access:EX-02"
+      ],
+      "blocksMainQuest": false,
+      "requiresNetherworld": false,
+      "storySummary": "击败二阶区域首领万界葬灵并归档其破碎法则特征。",
+      "objectives": [
+        {
+          "targetId": "c06_boss_myriad_burial_spirit",
+          "description": "击败二阶区域首领万界葬灵并归档其破碎法则特征。"
+        }
+      ],
+      "productionProofs": [
+        "c06.bossDefeats.c06_boss_myriad_burial_spirit.count >= 1"
+      ],
+      "rewardSourceId": "c06_rew_side_EX-SQ04",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线一次性本源属性奖励待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-SQ05",
+      "candidateId": "quest_v12_c06_ex_sq05",
+      "name": "原初微尘考",
+      "mapCode": "EX-03",
+      "prerequisites": [
+        "map_access:EX-03"
+      ],
+      "blocksMainQuest": false,
+      "requiresNetherworld": false,
+      "storySummary": "采集原初归墟渊中的原初微尘，补全归源殿法则谱系。",
+      "objectives": [
+        {
+          "targetId": "node_v12_c06_ex03_s02",
+          "description": "采集原初归墟渊中的原初微尘，补全归源殿法则谱系。"
+        }
+      ],
+      "productionProofs": [
+        "c06.nodes.node_v12_c06_ex03_s02.completed"
+      ],
+      "rewardSourceId": "c06_rew_side_EX-SQ05",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线一次性本源属性奖励待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-SQ06",
+      "candidateId": "quest_v12_c06_ex_sq06",
+      "name": "归墟断兽记",
+      "mapCode": "EX-03",
+      "prerequisites": [
+        "map_access:EX-03"
+      ],
+      "blocksMainQuest": false,
+      "requiresNetherworld": false,
+      "storySummary": "击败三阶区域首领原初归墟兽，验证三阶净化区域认证。",
+      "objectives": [
+        {
+          "targetId": "c06_boss_primordial_guixu_beast",
+          "description": "击败三阶区域首领原初归墟兽，验证三阶净化区域认证。"
+        }
+      ],
+      "productionProofs": [
+        "c06.bossDefeats.c06_boss_primordial_guixu_beast.count >= 1"
+      ],
+      "rewardSourceId": "c06_rew_side_EX-SQ06",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线一次性本源属性奖励待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-SQ07",
+      "candidateId": "quest_v12_c06_ex_sq07",
+      "name": "断穹补天录",
+      "mapCode": "EX-04",
+      "prerequisites": [
+        "map_access:EX-04"
+      ],
+      "blocksMainQuest": false,
+      "requiresNetherworld": false,
+      "storySummary": "修补万道寂灭天边缘的虚无裂缝，稳固四阶净世场域。",
+      "objectives": [
+        {
+          "targetId": "node_v12_c06_ex04_s02",
+          "description": "修补万道寂灭天边缘的虚无裂缝，稳固四阶净世场域。"
+        }
+      ],
+      "productionProofs": [
+        "c06.nodes.node_v12_c06_ex04_s02.completed"
+      ],
+      "rewardSourceId": "c06_rew_side_EX-SQ07",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线一次性本源属性奖励待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-SQ08",
+      "candidateId": "quest_v12_c06_ex_sq08",
+      "name": "万道极境录",
+      "mapCode": "EX-04",
+      "prerequisites": [
+        "map_access:EX-04"
+      ],
+      "blocksMainQuest": false,
+      "requiresNetherworld": false,
+      "storySummary": "击败四阶区域首领万道寂灭化身，见证诸世净化极境成就。",
+      "objectives": [
+        {
+          "targetId": "c06_boss_myriad_annihilation_avatar",
+          "description": "击败四阶区域首领万道寂灭化身，见证诸世净化极境成就。"
+        }
+      ],
+      "productionProofs": [
+        "c06.bossDefeats.c06_boss_myriad_annihilation_avatar.count >= 1"
+      ],
+      "rewardSourceId": "c06_rew_side_EX-SQ08",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线一次性本源属性奖励待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-SQ09",
+      "candidateId": "quest_v12_c06_ex_sq09",
+      "name": "归源余材考",
+      "mapCode": "EX-05",
+      "prerequisites": [
+        "map_access:EX-05"
+      ],
+      "blocksMainQuest": false,
+      "requiresNetherworld": false,
+      "storySummary": "在万道归源殿检验既有零消耗终局材料（不含古地府强制项）的归源转化路径。",
+      "objectives": [
+        {
+          "targetId": "node_v12_c06_ex05_s02",
+          "description": "在万道归源殿检验既有零消耗终局材料（不含古地府强制项）的归源转化路径。"
+        }
+      ],
+      "productionProofs": [
+        "c06.nodes.node_v12_c06_ex05_s02.completed"
+      ],
+      "rewardSourceId": "c06_rew_side_EX-SQ09",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线一次性本源属性奖励待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-SQ10",
+      "candidateId": "quest_v12_c06_ex_sq10",
+      "name": "葬河古碑拓",
+      "mapCode": "EX-06",
+      "prerequisites": [
+        "map_access:EX-06"
+      ],
+      "blocksMainQuest": false,
+      "requiresNetherworld": false,
+      "storySummary": "拓印过去·葬世长河中的古纪元残碑，补充铜棺背景文献。",
+      "objectives": [
+        {
+          "targetId": "node_v12_c06_ex06_s01",
+          "description": "拓印过去·葬世长河中的古纪元残碑，补充铜棺背景文献。"
+        }
+      ],
+      "productionProofs": [
+        "c06.nodes.node_v12_c06_ex06_s01.completed"
+      ],
+      "rewardSourceId": "c06_rew_side_EX-SQ10",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线一次性本源属性奖励待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-SQ11",
+      "candidateId": "quest_v12_c06_ex_sq11",
+      "name": "归寂现世志",
+      "mapCode": "EX-07",
+      "prerequisites": [
+        "map_access:EX-07"
+      ],
+      "blocksMainQuest": false,
+      "requiresNetherworld": false,
+      "storySummary": "记录大祭平息后诸天万界复苏实录，不阻塞任何主线。",
+      "objectives": [
+        {
+          "targetId": "node_v12_c06_ex07_s01",
+          "description": "记录大祭平息后诸天万界复苏实录，不阻塞任何主线。"
+        }
+      ],
+      "productionProofs": [
+        "c06.nodes.node_v12_c06_ex07_s01.completed"
+      ],
+      "rewardSourceId": "c06_rew_side_EX-SQ11",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线一次性本源属性奖励待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "questId": "EX-SQ12",
+      "candidateId": "quest_v12_c06_ex_sq12",
+      "name": "彼岸长明灯",
+      "mapCode": "EX-08",
+      "prerequisites": [
+        "map_access:EX-08"
+      ],
+      "blocksMainQuest": false,
+      "requiresNetherworld": false,
+      "storySummary": "于未来·无始彼岸点亮指引迷途道念的长明灯标。",
+      "objectives": [
+        {
+          "targetId": "node_v12_c06_ex08_s02",
+          "description": "于未来·无始彼岸点亮指引迷途道念的长明灯标。"
+        }
+      ],
+      "productionProofs": [
+        "c06.nodes.node_v12_c06_ex08_s02.completed"
+      ],
+      "rewardSourceId": "c06_rew_side_EX-SQ12",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "支线一次性本源属性奖励待校准"
+      },
+      "status": "STRUCTURE_FROZEN"
+    }
+  ]
+}

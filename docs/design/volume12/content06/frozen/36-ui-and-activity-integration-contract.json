@@ -1,0 +1,97 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F18/F20",
+  "uiContract": {
+    "stage": "Stage XII-CONTENT-06-DESIGN-01",
+    "wp": "WP-D16",
+    "generatedAt": "2026-12-19T11:45:00.000Z",
+    "freezeStatus": "STRUCTURE_FROZEN",
+    "pageName": "诸世长生",
+    "visibilityRule": "仅在合法第十二卷真结局达成后显示独立入口（坏结局只读不开放操作）",
+    "subPages": [
+      {
+        "id": "ui_c06_purification_idle",
+        "name": "诸世净化",
+        "displays": [
+          "当前净化层级",
+          "四类真实认证状态",
+          "挂机模式开关",
+          "实际小时收益",
+          "离线预计收益",
+          "整数周期进度（复用单一活动倒计时权威）"
+        ]
+      },
+      {
+        "id": "ui_c06_purification_battle",
+        "name": "净化征战",
+        "displays": [
+          "当前战区与可选敌人",
+          "征战模式入口",
+          "区域首领挑战状态与击败记录",
+          "在线实时战斗收益"
+        ]
+      },
+      {
+        "id": "ui_c06_origin_refinement",
+        "name": "万道归源",
+        "displays": [
+          "既有4种与新增5种材料库存",
+          "单向兑换配方清单",
+          "永久道痕只读保护提示"
+        ]
+      },
+      {
+        "id": "ui_c06_three_era",
+        "name": "三世调查",
+        "displays": [
+          "过去/现在/未来三张自由顺序地图进度",
+          "EX-Q04~Q07 证据收集状态",
+          "机关推演入口"
+        ]
+      },
+      {
+        "id": "ui_c06_copper_coffin",
+        "name": "铜棺试炼",
+        "displays": [
+          "I~IV 挑战档位解锁状态",
+          "当前档位阶段机制说明",
+          "铜棺印记库存与各档收益",
+          "旧档直通 I 档兼容提示"
+        ]
+      },
+      {
+        "id": "ui_c06_terminal_equipment",
+        "name": "终极装备",
+        "displays": [
+          "三世归一·超脱道装 6 件套槽位对照",
+          "印记兑换进度与随机掉落双路线状态",
+          "+0~+20 合法强化入口"
+        ]
+      },
+      {
+        "id": "ui_c06_achievements_memorial",
+        "name": "成就与纪念",
+        "displays": [
+          "12项C06新成就",
+          "4个新称号与零属性纪念道具",
+          "4项历史成就幂等补发领取状态",
+          "本源属性待领取汇总"
+        ]
+      }
+    ],
+    "uiInvariants": {
+      "createsSecondCountdownAuthority": false,
+      "displaysCandidateNumbersAsFrozenProductionValues": false
+    }
+  },
+  "activitySlotIntegration": {
+    "singleSlotMutualExclusion": true,
+    "copperCoffinOnlineOnlyBanner": true,
+    "purificationIdleSupportsOnlineAndOffline": true,
+    "forbidFakeProductionPlaceholder": true
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F01/F04/F08/F17",
+  "conflictsReconciledCount": 9,
+  "reconciliations": [
+    {
+      "id": "CONF-01",
+      "anchorId": "D04-A02",
+      "topic": "净化区域 EX-01~EX-04 与铜棺档位胜利的解锁依赖解耦",
+      "oldSource": "DESIGN-04 14-legal-four-tier-progression-route.json Step 1 unlocksAfterWin 措辞",
+      "oldValue": "易误读为 I 档胜利后开启 EX-01/EX-02 净化",
+      "newValue": "净化区域 EX-01~EX-04 严禁以任何铜棺档位胜利为前置；严格遵守 DESIGN-01 独立区域剧情、认证与挑战权限（zoneAccess / zoneCombat / purificationIdleCert / bossDefeatedRecord）。",
+      "rulingAuthority": "WP-F04",
+      "impactScope": [
+        "10-map-and-authority-dependency-graph.json",
+        "11-purification-zone-certification-config.json",
+        "34-legal-growth-resource-flow-validation.json"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "id": "CONF-02",
+      "anchorId": "D04-A03",
+      "topic": "铜棺 II 档前置中 EX-Q08 的真实主线依赖核正",
+      "oldSource": "DESIGN-04 14-legal-four-tier-progression-route.json Step 2",
+      "oldValue": "将 EX-Q08 与仅完成 EX-06 过去调查并列，遗漏 EX-Q08 依赖 EX-Q07，而 EX-Q07 依赖 EX-Q04+EX-Q05+EX-Q06 全部完成",
+      "newValue": "铜棺 II~IV 档均须真实完成 EX-Q08（其前置为 EX-Q01→EX-Q02→EX-Q03→[EX-Q04/EX-Q05/EX-Q06 自由顺序]→EX-Q07→EX-Q08）+ 前档真实击败 + 对应三世调查证据；EX-06~EX-08 保持自由调查顺序。",
+      "rulingAuthority": "WP-F04",
+      "impactScope": [
+        "07-main-quest-config.json",
+        "10-map-and-authority-dependency-graph.json",
+        "24-copper-coffin-tier-gate-config.json",
+        "34-legal-growth-resource-flow-validation.json"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "id": "CONF-03",
+      "anchorId": "D04-A01",
+      "topic": "成长路线单活动槽逐事件资源流水与时间预算重建",
+      "oldSource": "DESIGN-04 14-legal-four-tier-progression-route.json (0h/60h/240h/720h)",
+      "oldValue": "未逐事件扣减 I 档 60 印记共享冷却现实时间、100/250/510 丹药精确材料成本与 275 印记累进余额",
+      "newValue": "按单活动槽逐事件重建完整资源流水（零负余额、允许冷却期切换合法活动、禁止并行双活动），真实调整理论成长小时且诚实标注 THEORETICAL_PROJECTION。",
+      "rulingAuthority": "WP-F17",
+      "impactScope": [
+        "34-legal-growth-resource-flow-validation.json",
+        "38-historical-anchor-ledger.json"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "id": "CONF-04",
+      "anchorId": "ANC-04",
+      "topic": "统一奖励注册表 16 个重复探索首次奖励独立拆分（160→176行）",
+      "oldSource": "DESIGN-01 19-content06-reward-source-registry.json (160 rows)",
+      "oldValue": "16 个重复探索仅登记为 repeatable=true，未拆独立首次完成键",
+      "newValue": "按 DESIGN-02 `${sourceId}_first` 正式裁决拆出 16 条独立首次完成行（200点/条 = 3,200点），正式统一注册表总计 176 行（136 一次性行精确合计 100,000 点 / 1,000,000 单位 + 40 重复行 0 一次性预算），零重复计入。",
+      "rulingAuthority": "WP-F08",
+      "impactScope": [
+        "18-unified-reward-source-registry.json",
+        "19-once-and-repeat-reward-budget.json"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "id": "CONF-05",
+      "anchorId": "AUDIT-IDLE",
+      "topic": "净世挂机时薪由 AUDIT-01 旧候选升级为四阶正式值",
+      "oldSource": "AUDIT-01 历史候选 300~350点/h",
+      "oldValue": "300~350 点/h 单档",
+      "newValue": "325 / 500 / 800 / 1200 点/h 四阶整数余数结转（分母 60），在线离线同速，单次离线 24h 上限。",
+      "rulingAuthority": "WP-F05",
+      "impactScope": [
+        "12-purification-idle-config.json",
+        "13-purification-integer-settlement-config.json"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "id": "CONF-06",
+      "anchorId": "LEGACY-COFFIN-BOSS",
+      "topic": "旧生产三世铜棺之主 3.14e39 数值退役并由四档 R3 替代",
+      "oldSource": "src/game/data/maps.ts special_boss_copper_coffin_lord",
+      "oldValue": "HP 3.14e39 / ATK 8.57e36 / DEF 3.95e36 / respawnSec 21600",
+      "newValue": "保留唯一实体 ID，采用 DESIGN-04 R3 四档正式冻结数值与共享刷新 3600/5400/7200/10800s（全在线专属）。",
+      "rulingAuthority": "WP-F11/F13",
+      "impactScope": [
+        "23-copper-coffin-tier-stat-config.json",
+        "27-copper-coffin-reward-and-respawn-config.json"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "id": "CONF-07",
+      "anchorId": "LEGACY-COFFIN-WEAPON",
+      "topic": "旧三世铜棺武器 4.8e21 攻击基线替换为终极武器正式模板",
+      "oldSource": "src/game/data/items.ts eq_mod_three_era_copper_coffin",
+      "oldValue": "atk 4.8e21 / def 2.2e21 / maxHp 3.6e22",
+      "newValue": "保留原 ID 与历史实例/词缀/强化，模板基础属性冻结为 atk 5.10e23 / def 1.10e23 / maxHp 1.10e24。",
+      "rulingAuthority": "WP-F14",
+      "impactScope": [
+        "28-terminal-equipment-stat-config.json",
+        "32-legacy-equipment-and-pill-migration.json"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "id": "CONF-08",
+      "anchorId": "ANC-05",
+      "topic": "生产 realmSystem.ts 旧 useItem 超脱丹药无上限冲突",
+      "oldSource": "src/game/systems/realmSystem.ts:721-745",
+      "oldValue": "无上限持续叠加 +1%",
+      "newValue": "冻结总上限 510（100/100/100/100/50/30/30）；历史合法增益零回扣、历史库存不删除、超限者禁止继续增幅，IMPL 须统一接入全部新旧入口并按 beyondDaoBonuses 迁移历史计数。",
+      "rulingAuthority": "WP-F10",
+      "impactScope": [
+        "22-beyond-pill-cap-and-cost-config.json",
+        "32-legacy-equipment-and-pill-migration.json"
+      ],
+      "status": "CLOSED_IN_CONFIG_PENDING_IMPL"
+    },
+    {
+      "id": "CONF-09",
+      "anchorId": "ANC-11",
+      "topic": "历史 DESIGN-01 测试动态 HEAD 范围守卫",
+      "oldSource": "src/game/stage_xii_content_06_design_01.test.ts:54",
+      "oldValue": "在后续派生分支上运行会检出 design02+ 目录",
+      "newValue": "严禁修改历史测试文件；使用 DESIGN-01 固定提交（947a9c63..93ad7b10）独立核验范围，同时全量核验其 26 份资产 SHA-256。",
+      "rulingAuthority": "WP-F22/F23",
+      "impactScope": [
+        "38-historical-anchor-ledger.json"
+      ],
+      "status": "CLOSED_BY_RULING"
+    }
+  ]
+}

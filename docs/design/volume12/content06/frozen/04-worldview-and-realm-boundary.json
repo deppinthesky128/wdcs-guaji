@@ -1,0 +1,29 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F02",
+  "chapterTitle": "祭道终极篇·诸世长生",
+  "globalEntryPrerequisite": "v12_true_ending_shatter_origin",
+  "threeEraFreeOrder": true,
+  "realmBoundary": {
+    "realmsLength": 30,
+    "preserveR29InternalTiers": true,
+    "maxPlayerRealm": "祭道境",
+    "openBeyondJidaoPlayerBreakthrough": false,
+    "addP11Authority": false,
+    "addC12Chapter": false,
+    "reviveTenAncestors": false,
+    "restorePlateauConsciousness": false,
+    "addVolume13": false,
+    "tier4VictoryGrantsNewRealm": false
+  },
+  "legacyMapCountAuthorityPreserved": {
+    "v12MainMaps": 24,
+    "netherworldMaps": 4,
+    "c06IndependentMaps": 9,
+    "legacyCompatEntryMap": "endgame_beyond_jidao_domain"
+  }
+}

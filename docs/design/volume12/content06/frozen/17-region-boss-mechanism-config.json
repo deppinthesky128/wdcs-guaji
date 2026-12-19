@@ -1,0 +1,111 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F07",
+  "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+  "wiredInProductionSource": false,
+  "independentBossStateMachine": true,
+  "noTenAncestorRevivalReuse": true,
+  "mechanisms": [
+    {
+      "bossId": "c06_boss_ember_aggregate",
+      "name": "余烬聚合体",
+      "mapCode": "EX-01",
+      "status": "DESIGN_CALIBRATED_CANDIDATE",
+      "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+      "finiteMechanismsOnly": true,
+      "reusesTenAncestorsRespawn": false,
+      "modifiesC05BreakWindow": false,
+      "addsMandatoryManualMechanic": false,
+      "erosionAndBadEndingBoundary": "复用现有 0.85 抗蚀总上限做减伤换算，但仅作为场内伤害系数，不写入/不复活高原堕落值，绝不触发坏结局。",
+      "summary": "60%生命触发1次12%最大生命有限护盾；每15秒触发1次受0.85抗蚀保护的黑暗脉冲（不触发坏结局）。",
+      "parameters": {
+        "shieldAtHpPct": 60,
+        "shieldMaxHpRatio": 0.12,
+        "shieldMaxTriggers": 1,
+        "pulseIntervalSec": 15,
+        "pulsePlayerMaxHpRatio": 0.08
+      },
+      "blockingNoteForImpl": "C06 区域首领机制尚未接入 src/game/systems/combatSystem.ts，当前仅在隔离模拟器完成验证，最终实战验收须在 IMPL 阶段接线后完成。"
+    },
+    {
+      "bossId": "c06_boss_myriad_burial_spirit",
+      "name": "万界葬灵",
+      "mapCode": "EX-02",
+      "status": "DESIGN_CALIBRATED_CANDIDATE",
+      "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+      "finiteMechanismsOnly": true,
+      "reusesTenAncestorsRespawn": false,
+      "modifiesC05BreakWindow": false,
+      "addsMandatoryManualMechanic": false,
+      "erosionAndBadEndingBoundary": "无侵蚀累积，纯场内破碎法则输出压制。",
+      "summary": "50%生命触发1次8%有限恢复；每18秒压制玩家输出15%持续5秒。",
+      "parameters": {
+        "healAtHpPct": 50,
+        "healMaxHpRatio": 0.08,
+        "healMaxTriggers": 1,
+        "suppressIntervalSec": 18,
+        "suppressDurationSec": 5,
+        "suppressRatio": 0.15
+      },
+      "blockingNoteForImpl": "C06 区域首领机制尚未接入 src/game/systems/combatSystem.ts，当前仅在隔离模拟器完成验证，最终实战验收须在 IMPL 阶段接线后完成。"
+    },
+    {
+      "bossId": "c06_boss_primordial_guixu_beast",
+      "name": "原初归墟兽",
+      "mapCode": "EX-03",
+      "status": "DESIGN_CALIBRATED_CANDIDATE",
+      "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+      "finiteMechanismsOnly": true,
+      "reusesTenAncestorsRespawn": false,
+      "modifiesC05BreakWindow": false,
+      "addsMandatoryManualMechanic": false,
+      "erosionAndBadEndingBoundary": "无侵蚀累积，反击严格封顶3次且不触发坏结局。",
+      "summary": "70%与35%生命触发原初压制（20%减伤持续8秒）；全场至多3次有限反击，每次造成玩家最大生命4%伤害。",
+      "parameters": {
+        "phaseSuppressThresholdsPct": [
+          70,
+          35
+        ],
+        "phaseSuppressDurationSec": 8,
+        "phaseSuppressRatio": 0.2,
+        "counterMaxTriggers": 3,
+        "counterIntervalSec": 20,
+        "counterPlayerMaxHpRatio": 0.04
+      },
+      "blockingNoteForImpl": "C06 区域首领机制尚未接入 src/game/systems/combatSystem.ts，当前仅在隔离模拟器完成验证，最终实战验收须在 IMPL 阶段接线后完成。"
+    },
+    {
+      "bossId": "c06_boss_myriad_annihilation_avatar",
+      "name": "万道寂灭化身",
+      "mapCode": "EX-04",
+      "status": "DESIGN_CALIBRATED_CANDIDATE",
+      "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+      "finiteMechanismsOnly": true,
+      "reusesTenAncestorsRespawn": false,
+      "modifiesC05BreakWindow": false,
+      "addsMandatoryManualMechanic": false,
+      "erosionAndBadEndingBoundary": "独立三阶段有限状态机，不复用十祖世界复生权威，不修改C05破源窗口。",
+      "summary": "100%~70%~35%~0%三阶段法则切换；40%生命至多触发1次12%有限恢复；切阶段触发8秒18%法则压制。",
+      "parameters": {
+        "threePhaseThresholdsPct": [
+          70,
+          35
+        ],
+        "healAtHpPct": 40,
+        "healMaxHpRatio": 0.12,
+        "healMaxTriggers": 1,
+        "phaseSuppressThresholdsPct": [
+          70,
+          35
+        ],
+        "phaseSuppressDurationSec": 8,
+        "phaseSuppressRatio": 0.18
+      },
+      "blockingNoteForImpl": "C06 区域首领机制尚未接入 src/game/systems/combatSystem.ts，当前仅在隔离模拟器完成验证，最终实战验收须在 IMPL 阶段接线后完成。"
+    }
+  ]
+}
