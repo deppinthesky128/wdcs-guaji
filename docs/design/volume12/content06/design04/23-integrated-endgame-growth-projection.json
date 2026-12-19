@@ -1,0 +1,136 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-19",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "evidenceGrade": "THEORETICAL_PROJECTION",
+  "guarantees": {
+    "noResourceDoubleConsumption": true,
+    "futureRewardsExcludedFromPriorTiers": true,
+    "fourTierFirstWinAcyclic": true,
+    "highGrowthContinuesPermanentAccumulation": true,
+    "noStatDecay": true,
+    "noDynamicBossScaling": true
+  },
+  "horizons": [
+    {
+      "horizon": "0h",
+      "effectiveHours": 0,
+      "legalTierCleared": "I",
+      "cumulativePrimordialPoints": 25900,
+      "pillsConsumed": 0,
+      "terminalPiecesOwned": 0,
+      "avgTerminalEnhance": 0,
+      "continuesAccumulatingPermanentStats": true,
+      "statDecayApplied": false,
+      "dynamicBossScalingApplied": false
+    },
+    {
+      "horizon": "8h",
+      "effectiveHours": 8,
+      "legalTierCleared": "I",
+      "cumulativePrimordialPoints": 35500,
+      "pillsConsumed": 6,
+      "terminalPiecesOwned": 0,
+      "avgTerminalEnhance": 0,
+      "continuesAccumulatingPermanentStats": true,
+      "statDecayApplied": false,
+      "dynamicBossScalingApplied": false
+    },
+    {
+      "horizon": "24h",
+      "effectiveHours": 24,
+      "legalTierCleared": "I",
+      "cumulativePrimordialPoints": 50700,
+      "pillsConsumed": 17,
+      "terminalPiecesOwned": 0,
+      "avgTerminalEnhance": 0,
+      "continuesAccumulatingPermanentStats": true,
+      "statDecayApplied": false,
+      "dynamicBossScalingApplied": false
+    },
+    {
+      "horizon": "7d",
+      "effectiveHours": 56,
+      "legalTierCleared": "II",
+      "cumulativePrimordialPoints": 85100,
+      "pillsConsumed": 40,
+      "terminalPiecesOwned": 1,
+      "avgTerminalEnhance": 10,
+      "continuesAccumulatingPermanentStats": true,
+      "statDecayApplied": false,
+      "dynamicBossScalingApplied": false
+    },
+    {
+      "horizon": "14d",
+      "effectiveHours": 112,
+      "legalTierCleared": "II",
+      "cumulativePrimordialPoints": 171900,
+      "pillsConsumed": 79,
+      "terminalPiecesOwned": 1,
+      "avgTerminalEnhance": 10,
+      "continuesAccumulatingPermanentStats": true,
+      "statDecayApplied": false,
+      "dynamicBossScalingApplied": false
+    },
+    {
+      "horizon": "30d",
+      "effectiveHours": 240,
+      "legalTierCleared": "III",
+      "cumulativePrimordialPoints": 377300,
+      "pillsConsumed": 170,
+      "terminalPiecesOwned": 3,
+      "avgTerminalEnhance": 15,
+      "continuesAccumulatingPermanentStats": true,
+      "statDecayApplied": false,
+      "dynamicBossScalingApplied": false
+    },
+    {
+      "horizon": "60d",
+      "effectiveHours": 480,
+      "legalTierCleared": "III",
+      "cumulativePrimordialPoints": 917300,
+      "pillsConsumed": 340,
+      "terminalPiecesOwned": 6,
+      "avgTerminalEnhance": 15,
+      "continuesAccumulatingPermanentStats": true,
+      "statDecayApplied": false,
+      "dynamicBossScalingApplied": false
+    },
+    {
+      "horizon": "90d",
+      "effectiveHours": 720,
+      "legalTierCleared": "IV",
+      "cumulativePrimordialPoints": 1468300,
+      "pillsConsumed": 510,
+      "terminalPiecesOwned": 6,
+      "avgTerminalEnhance": 18,
+      "continuesAccumulatingPermanentStats": true,
+      "statDecayApplied": false,
+      "dynamicBossScalingApplied": false
+    },
+    {
+      "horizon": "180d",
+      "effectiveHours": 1440,
+      "legalTierCleared": "IV",
+      "cumulativePrimordialPoints": 3772300,
+      "pillsConsumed": 510,
+      "terminalPiecesOwned": 6,
+      "avgTerminalEnhance": 20,
+      "continuesAccumulatingPermanentStats": true,
+      "statDecayApplied": false,
+      "dynamicBossScalingApplied": false
+    },
+    {
+      "horizon": "365d",
+      "effectiveHours": 2920,
+      "legalTierCleared": "IV",
+      "cumulativePrimordialPoints": 8508300,
+      "pillsConsumed": 510,
+      "terminalPiecesOwned": 6,
+      "avgTerminalEnhance": 20,
+      "continuesAccumulatingPermanentStats": true,
+      "statDecayApplied": false,
+      "dynamicBossScalingApplied": false
+    }
+  ]
+}

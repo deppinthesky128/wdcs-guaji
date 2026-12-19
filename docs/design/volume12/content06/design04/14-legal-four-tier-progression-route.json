@@ -1,0 +1,125 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-12",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "THEORETICAL_PROJECTION",
+  "softTargetHours": {
+    "I": [
+      0,
+      8
+    ],
+    "II": [
+      40,
+      100
+    ],
+    "III": [
+      160,
+      320
+    ],
+    "IV": [
+      480,
+      960
+    ]
+  },
+  "fixedTimeHardGateForbidden": true,
+  "futureTierRewardExcludedFromAllSteps": true,
+  "noCrownNoNetherZeroHighAffixDependencyRoute": {
+    "routeId": "ROUTE_D5_NO_CROWN_NO_NETHER_DETERMINISTIC",
+    "description": "全程不使用始祖冠甲、不使用古地府归流与幽冥戒、不依赖随机高词缀或随机装备掉落（纯确定性印记兑换）的完整四档合法成长路线。",
+    "steps": [
+      {
+        "tier": "I",
+        "effectiveHours": 0,
+        "softTargetHours": [
+          0,
+          8
+        ],
+        "panelId": "P03_T1_0h_NoNether_25900",
+        "regionOrder": [
+          "真结局结算（无需新增区域）"
+        ],
+        "requiredGear": "无终极装，V12 既有装备 +12",
+        "requiredPills": 0,
+        "verifiedWins": "5/5",
+        "avgTtkSec": 52.62,
+        "unlocksAfterWin": "获得 I 档首胜 2,000 点 + 1 印记；开启 EX-01/EX-02 净化与 I 档复刷。"
+      },
+      {
+        "tier": "II",
+        "effectiveHours": 60,
+        "softTargetHours": [
+          40,
+          100
+        ],
+        "panelId": "P08_T2_NoNether_60h",
+        "regionOrder": [
+          "EX-01 认证",
+          "EX-02 认证",
+          "EX-06 过去调查 + EX-Q08"
+        ],
+        "requiredGear": "通过 I 档累计 60 印记确定性兑换武器 eq_mod_three_era_copper_coffin 并强化至 +10",
+        "requiredPills": 100,
+        "verifiedWins": "5/5",
+        "avgTtkSec": 77.18,
+        "unlocksAfterWin": "获得 II 档首胜 4,000 点 + 3 印记；进入 II 档复刷与 EX-03 净化。"
+      },
+      {
+        "tier": "III",
+        "effectiveHours": 240,
+        "softTargetHours": [
+          160,
+          320
+        ],
+        "panelId": "P14_T3_NoNether_240h",
+        "regionOrder": [
+          "EX-03 认证",
+          "EX-07 现在调查"
+        ],
+        "requiredGear": "通过 II 档累计 145 印记确定性持有武器+上衣+靴子 3 件终极装并强化至 +15",
+        "requiredPills": 250,
+        "verifiedWins": "5/5",
+        "avgTtkSec": 108.6,
+        "unlocksAfterWin": "获得 III 档首胜 7,000 点 + 8 印记；进入 III 档复刷与 EX-04 净化。"
+      },
+      {
+        "tier": "IV",
+        "effectiveHours": 720,
+        "softTargetHours": [
+          480,
+          960
+        ],
+        "panelId": "P20_T4_NoNether_720h",
+        "regionOrder": [
+          "EX-04 认证",
+          "EX-08 未来调查",
+          "EX-Q07 三世归一研究"
+        ],
+        "requiredGear": "通过 III 档累计 275 印记确定性集齐全部 6 件终极装并强化至 +18",
+        "requiredPills": 510,
+        "verifiedWins": "5/5",
+        "avgTtkSec": 190.32,
+        "unlocksAfterWin": "获得 IV 档首胜 11,000 点 + 20 印记 + 纪念称号与无属性寂灭之证（不开放新境界）。"
+      }
+    ]
+  },
+  "activityModeComparison": {
+    "pureIdleHoursEstimate": {
+      "I": 0,
+      "II": 140,
+      "III": 520,
+      "IV": 1550
+    },
+    "mixedActivityHoursEstimate": {
+      "I": 0,
+      "II": 60,
+      "III": 240,
+      "IV": 720
+    },
+    "pureBattleHoursEstimate": {
+      "I": 0,
+      "II": 48,
+      "III": 185,
+      "IV": 540
+    }
+  }
+}

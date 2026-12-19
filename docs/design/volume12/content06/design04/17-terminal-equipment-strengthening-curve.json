@@ -1,0 +1,180 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-15",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "DESIGN_CALIBRATED_CANDIDATE",
+  "productionFormulaReused": "1 + 0.1 * enhanceLevel",
+  "range": [
+    0,
+    20
+  ],
+  "successRate": 1,
+  "noDowngrade": true,
+  "noBreak": true,
+  "noPlus21": true,
+  "doesNotMultiplyFinalPlayerPanel": true,
+  "doesNotModifyOriginal12V12GearRules": true,
+  "materialCostReference": {
+    "singlePiecePlus20": {
+      "essence": 2000,
+      "shard": 1500,
+      "law": 1250,
+      "wandao": 300
+    },
+    "sixPiecesPlus20": {
+      "essence": 12000,
+      "shard": 9000,
+      "law": 7500,
+      "wandao": 1800
+    }
+  },
+  "perLevelMultiplierAndWeaponCurve": [
+    {
+      "level": 0,
+      "enhanceMultiplier": 1,
+      "weaponAtkAtLevel": 5.1e+23,
+      "weaponDefAtLevel": 1.1e+23,
+      "weaponMaxHpAtLevel": 1.1e+24
+    },
+    {
+      "level": 1,
+      "enhanceMultiplier": 1.1,
+      "weaponAtkAtLevel": 5.6100000000000006e+23,
+      "weaponDefAtLevel": 1.21e+23,
+      "weaponMaxHpAtLevel": 1.21e+24
+    },
+    {
+      "level": 2,
+      "enhanceMultiplier": 1.2,
+      "weaponAtkAtLevel": 6.12e+23,
+      "weaponDefAtLevel": 1.3200000000000001e+23,
+      "weaponMaxHpAtLevel": 1.3199999999999998e+24
+    },
+    {
+      "level": 3,
+      "enhanceMultiplier": 1.3,
+      "weaponAtkAtLevel": 6.63e+23,
+      "weaponDefAtLevel": 1.4300000000000001e+23,
+      "weaponMaxHpAtLevel": 1.43e+24
+    },
+    {
+      "level": 4,
+      "enhanceMultiplier": 1.4,
+      "weaponAtkAtLevel": 7.14e+23,
+      "weaponDefAtLevel": 1.54e+23,
+      "weaponMaxHpAtLevel": 1.5399999999999998e+24
+    },
+    {
+      "level": 5,
+      "enhanceMultiplier": 1.5,
+      "weaponAtkAtLevel": 7.65e+23,
+      "weaponDefAtLevel": 1.65e+23,
+      "weaponMaxHpAtLevel": 1.65e+24
+    },
+    {
+      "level": 6,
+      "enhanceMultiplier": 1.6,
+      "weaponAtkAtLevel": 8.16e+23,
+      "weaponDefAtLevel": 1.76e+23,
+      "weaponMaxHpAtLevel": 1.76e+24
+    },
+    {
+      "level": 7,
+      "enhanceMultiplier": 1.7,
+      "weaponAtkAtLevel": 8.67e+23,
+      "weaponDefAtLevel": 1.8700000000000002e+23,
+      "weaponMaxHpAtLevel": 1.87e+24
+    },
+    {
+      "level": 8,
+      "enhanceMultiplier": 1.8,
+      "weaponAtkAtLevel": 9.180000000000001e+23,
+      "weaponDefAtLevel": 1.98e+23,
+      "weaponMaxHpAtLevel": 1.98e+24
+    },
+    {
+      "level": 9,
+      "enhanceMultiplier": 1.9,
+      "weaponAtkAtLevel": 9.69e+23,
+      "weaponDefAtLevel": 2.09e+23,
+      "weaponMaxHpAtLevel": 2.09e+24
+    },
+    {
+      "level": 10,
+      "enhanceMultiplier": 2,
+      "weaponAtkAtLevel": 1.02e+24,
+      "weaponDefAtLevel": 2.2e+23,
+      "weaponMaxHpAtLevel": 2.2e+24
+    },
+    {
+      "level": 11,
+      "enhanceMultiplier": 2.1,
+      "weaponAtkAtLevel": 1.0710000000000001e+24,
+      "weaponDefAtLevel": 2.3100000000000003e+23,
+      "weaponMaxHpAtLevel": 2.3100000000000001e+24
+    },
+    {
+      "level": 12,
+      "enhanceMultiplier": 2.2,
+      "weaponAtkAtLevel": 1.1220000000000001e+24,
+      "weaponDefAtLevel": 2.42e+23,
+      "weaponMaxHpAtLevel": 2.42e+24
+    },
+    {
+      "level": 13,
+      "enhanceMultiplier": 2.3,
+      "weaponAtkAtLevel": 1.173e+24,
+      "weaponDefAtLevel": 2.53e+23,
+      "weaponMaxHpAtLevel": 2.53e+24
+    },
+    {
+      "level": 14,
+      "enhanceMultiplier": 2.4,
+      "weaponAtkAtLevel": 1.224e+24,
+      "weaponDefAtLevel": 2.6400000000000002e+23,
+      "weaponMaxHpAtLevel": 2.6399999999999997e+24
+    },
+    {
+      "level": 15,
+      "enhanceMultiplier": 2.5,
+      "weaponAtkAtLevel": 1.2750000000000002e+24,
+      "weaponDefAtLevel": 2.75e+23,
+      "weaponMaxHpAtLevel": 2.75e+24
+    },
+    {
+      "level": 16,
+      "enhanceMultiplier": 2.6,
+      "weaponAtkAtLevel": 1.326e+24,
+      "weaponDefAtLevel": 2.8600000000000002e+23,
+      "weaponMaxHpAtLevel": 2.86e+24
+    },
+    {
+      "level": 17,
+      "enhanceMultiplier": 2.7,
+      "weaponAtkAtLevel": 1.377e+24,
+      "weaponDefAtLevel": 2.9700000000000004e+23,
+      "weaponMaxHpAtLevel": 2.9700000000000003e+24
+    },
+    {
+      "level": 18,
+      "enhanceMultiplier": 2.8,
+      "weaponAtkAtLevel": 1.428e+24,
+      "weaponDefAtLevel": 3.08e+23,
+      "weaponMaxHpAtLevel": 3.0799999999999996e+24
+    },
+    {
+      "level": 19,
+      "enhanceMultiplier": 2.9,
+      "weaponAtkAtLevel": 1.479e+24,
+      "weaponDefAtLevel": 3.19e+23,
+      "weaponMaxHpAtLevel": 3.19e+24
+    },
+    {
+      "level": 20,
+      "enhanceMultiplier": 3,
+      "weaponAtkAtLevel": 1.53e+24,
+      "weaponDefAtLevel": 3.3e+23,
+      "weaponMaxHpAtLevel": 3.3e+24
+    }
+  ]
+}

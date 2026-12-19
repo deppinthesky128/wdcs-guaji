@@ -1,0 +1,67 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-10",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "DESIGN_CALIBRATED_CANDIDATE",
+  "sourceConfig": "docs/design/volume12/content06/design01/13-three-era-investigation-config.json",
+  "evidenceSeparationRule": {
+    "mainlineUnlockEvidenceSeparateFromCombatPrep": true,
+    "allPuzzlesHardGateForbidden": true,
+    "snapshotCapturedAtCombatStart": true,
+    "dynamicRecalcMidCombatForbidden": true,
+    "isolatedBooleanSpoofForbidden": true,
+    "requiredProofChain": "mapVisit + explorationNodeId + questCompletion + puzzleOrResearchRecord"
+  },
+  "eras": [
+    {
+      "era": "past",
+      "mapCode": "EX-06",
+      "mapId": "map_v12_c06_ex06_past_burial_river",
+      "questId": "EX-Q04",
+      "puzzleId": "puzzle_v12_c06_05",
+      "finalNodeId": "node_v12_c06_ex06_m04",
+      "proofKey": "c06.threeEraProofs.past",
+      "unlocksCopperCoffinTier": 2,
+      "combatPrepEffect": {
+        "target": "outputSuppress",
+        "reductionPct": 0.25
+      }
+    },
+    {
+      "era": "present",
+      "mapCode": "EX-07",
+      "mapId": "map_v12_c06_ex07_present_heavens_silence",
+      "questId": "EX-Q05",
+      "puzzleId": "puzzle_v12_c06_06",
+      "finalNodeId": "node_v12_c06_ex07_m04",
+      "proofKey": "c06.threeEraProofs.present",
+      "unlocksCopperCoffinTier": 3,
+      "combatPrepEffect": {
+        "target": "recoverySuppress",
+        "reductionPct": 0.25
+      }
+    },
+    {
+      "era": "future",
+      "mapCode": "EX-08",
+      "mapId": "map_v12_c06_ex08_future_originless_shore",
+      "questId": "EX-Q06",
+      "puzzleId": "puzzle_v12_c06_07",
+      "finalNodeId": "node_v12_c06_ex08_m04",
+      "proofKey": "c06.threeEraProofs.future",
+      "unlocksCopperCoffinTier": 4,
+      "combatPrepEffect": {
+        "target": "counterDamage",
+        "reductionPct": 0.2
+      }
+    }
+  ],
+  "convergenceResearch": {
+    "questId": "EX-Q07",
+    "fullTrialUnlockQuestId": "EX-Q08",
+    "combatPrepEffect": {
+      "target": "shieldAndHeal",
+      "reductionPct": 0.15
+    }
+  }
+}

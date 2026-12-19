@@ -1,0 +1,61 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-01",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "PRODUCTION_RUNTIME_VERIFIED",
+  "upstreamAssetCounts": {
+    "audit01": 16,
+    "design01": 26,
+    "design02": 25,
+    "design03": 26
+  },
+  "productionAuthorities": {
+    "realmsLength": 30,
+    "saveSchemaVersion": 9,
+    "v12StrengtheningMaxLevel": 20,
+    "v12DaoTraceMax": 150,
+    "copperCoffinEntity": {
+      "id": "special_boss_copper_coffin_lord",
+      "name": "三世铜棺之主",
+      "mapId": "endgame_beyond_jidao_domain",
+      "legacyHp": 3.14e+39,
+      "legacyAtk": 8.57e+36,
+      "legacyDef": 3.95e+36,
+      "legacyAttackSpeed": 1.7,
+      "legacyRespawnSec": 21600,
+      "legacyHitRate": 0.99,
+      "legacyDodgeRate": 0.45,
+      "legacyIgnoreDefRate": 0.5,
+      "legacyIgnoreDodgeRate": 0.7,
+      "legacyCritDmgReduction": 0.6
+    },
+    "legacyEntryMap": {
+      "id": "endgame_beyond_jidao_domain",
+      "name": "超脱祭道源海"
+    },
+    "legacyWeapon": {
+      "id": "eq_mod_three_era_copper_coffin",
+      "name": "三世铜棺【祭道之上武器】",
+      "legacyBaseStats": {
+        "atk": 4.8e+21,
+        "def": 2.2e+21,
+        "maxHp": 3.6e+22,
+        "maxQi": 2.4e+22,
+        "critRate": 0.35,
+        "armorPen": 0.4,
+        "dmgReduction": 0.28
+      }
+    },
+    "combatFormulasVerified": {
+      "playerHitFormula": "Math.max(0.55, Math.min(0.98, stats.hitRate - monster.dodgeRate * 0.6))",
+      "playerDodgeFormula": "Math.max(0.03, Math.min(dodgeCap, (stats.dodgeRate + stackDodgeBonus) * (1 - ignoreDodge) - (monster.hitRate - 0.85) * 0.5))",
+      "equipmentEnhancementFormula": "rarityMult * (1 + enhanceLevel * 0.1)",
+      "primordialBonusPlacement": "post-M_panel additive: Math.round(basePanel * mPanel) + v11FixedDelta + v12Explore + c05PrimordialBonus"
+    }
+  },
+  "handoffReferences": {
+    "design02PanelHandoff": "docs/design/volume12/content06/design02/22-design04-panel-handoff.json",
+    "design03EconomyHandoff": "docs/design/volume12/content06/design03/24-design04-handoff.json",
+    "copperCoffin24000ExcludedFromUpstreamPanels": true
+  }
+}

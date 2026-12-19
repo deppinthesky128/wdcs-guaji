@@ -1,0 +1,166 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-21",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "targetNextStage": "Stage XII-CONTENT-06-FROZEN-CONFIG",
+  "readyForGptFinalFreezeApproval": true,
+  "frozenConfigNotStartedHere": true,
+  "implNotStartedHere": true,
+  "beyondJidaoRealmNotOpened": true,
+  "candidateFreezePackage": {
+    "copperCoffinFourTiers": [
+      {
+        "tier": "I",
+        "hp": 1.8e+31,
+        "atk": 1.45e+29,
+        "def": 4e+28,
+        "attackSpeed": 1.35,
+        "hitRate": 0.92,
+        "dodgeRate": 0.22,
+        "ignoreDefRate": 0.22,
+        "ignoreDodgeRate": 0.3,
+        "critDmgReduction": 0.32
+      },
+      {
+        "tier": "II",
+        "hp": 5.6e+31,
+        "atk": 2.35e+29,
+        "def": 9.5e+28,
+        "attackSpeed": 1.45,
+        "hitRate": 0.94,
+        "dodgeRate": 0.28,
+        "ignoreDefRate": 0.26,
+        "ignoreDodgeRate": 0.4,
+        "critDmgReduction": 0.38
+      },
+      {
+        "tier": "III",
+        "hp": 2.3e+32,
+        "atk": 5.2e+29,
+        "def": 2.6e+29,
+        "attackSpeed": 1.5,
+        "hitRate": 0.96,
+        "dodgeRate": 0.32,
+        "ignoreDefRate": 0.28,
+        "ignoreDodgeRate": 0.45,
+        "critDmgReduction": 0.42
+      },
+      {
+        "tier": "IV",
+        "hp": 9.8e+32,
+        "atk": 1.18e+30,
+        "def": 8.2e+29,
+        "attackSpeed": 1.55,
+        "hitRate": 0.98,
+        "dodgeRate": 0.36,
+        "ignoreDefRate": 0.3,
+        "ignoreDodgeRate": 0.5,
+        "critDmgReduction": 0.45
+      }
+    ],
+    "terminalEquipmentSixPieces": [
+      {
+        "id": "eq_mod_three_era_copper_coffin",
+        "slot": "weapon",
+        "exchangeMarks": 60,
+        "baseStats": {
+          "atk": 5.1e+23,
+          "def": 1.1e+23,
+          "maxHp": 1.1e+24,
+          "maxQi": 2.8e+24,
+          "critRate": 0.44,
+          "armorPen": 0.5,
+          "comboRate": 0.26,
+          "dmgReduction": 0.28
+        }
+      },
+      {
+        "id": "eq_v12_c06_past_dao_crown",
+        "slot": "helmet",
+        "exchangeMarks": 40,
+        "baseStats": {
+          "atk": 1.55e+22,
+          "def": 1.5e+23,
+          "maxHp": 1.5e+24,
+          "dmgReduction": 0.26,
+          "comprehension": 4800
+        }
+      },
+      {
+        "id": "eq_v12_c06_present_dao_robe",
+        "slot": "top",
+        "exchangeMarks": 50,
+        "baseStats": {
+          "atk": 1.12e+23,
+          "def": 1.08e+24,
+          "maxHp": 1.08e+25,
+          "dmgReduction": 0.38
+        }
+      },
+      {
+        "id": "eq_v12_c06_future_dao_boots",
+        "slot": "shoes",
+        "exchangeMarks": 35,
+        "baseStats": {
+          "atk": 1.04e+23,
+          "def": 7.4e+23,
+          "maxHp": 6.6e+24,
+          "attackSpeed": 0.38,
+          "moveSpeed": 128
+        }
+      },
+      {
+        "id": "eq_v12_c06_wan_dao_origin_ring",
+        "slot": "ring1",
+        "exchangeMarks": 45,
+        "baseStats": {
+          "atk": 1.85e+22,
+          "def": 1.02e+23,
+          "maxHp": 1.02e+24,
+          "critRate": 0.26,
+          "armorPen": 0.3,
+          "dodgeRate": 0.08
+        }
+      },
+      {
+        "id": "eq_v12_c06_three_era_origin_pendant",
+        "slot": "necklace",
+        "exchangeMarks": 45,
+        "baseStats": {
+          "atk": 1.08e+23,
+          "def": 5.7e+23,
+          "maxHp": 7.4e+24,
+          "maxQi": 5.4e+24,
+          "critRate": 0.32,
+          "comboRate": 0.22
+        }
+      }
+    ],
+    "terminalResonance": [
+      {
+        "pieces": 2,
+        "additivePct": 0.05,
+        "cumulativePct": 0.05
+      },
+      {
+        "pieces": 4,
+        "additivePct": 0.08,
+        "cumulativePct": 0.13
+      },
+      {
+        "pieces": 6,
+        "additivePct": 0.12,
+        "cumulativePct": 0.25
+      }
+    ],
+    "strengtheningMaxLevel": 20,
+    "beyondPillTotalCap": 510,
+    "firstClearAttributeTotal": 24000,
+    "sharedRespawnSec": {
+      "I": 3600,
+      "II": 5400,
+      "III": 7200,
+      "IV": 10800
+    }
+  }
+}

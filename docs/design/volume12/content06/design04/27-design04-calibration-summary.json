@@ -1,0 +1,50 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-22",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "verdict": "DESIGN_04_VALIDATED_READY_FOR_GPT_FREEZE_REVIEW",
+  "keyHighlights": {
+    "panelCount": 26,
+    "fiveSeedMatrixRowCount": 24,
+    "tierWinRatesAndTtk": {
+      "tier1Rec": {
+        "wins": "5/5",
+        "avgTtkSec": 56.26
+      },
+      "tier1NoNether": {
+        "wins": "5/5",
+        "avgTtkSec": 52.62
+      },
+      "tier2Rec": {
+        "wins": "5/5",
+        "avgTtkSec": 83.5
+      },
+      "tier2NoNether": {
+        "wins": "5/5",
+        "avgTtkSec": 77.18
+      },
+      "tier3Rec": {
+        "wins": "5/5",
+        "avgTtkSec": 130
+      },
+      "tier3NoNether": {
+        "wins": "5/5",
+        "avgTtkSec": 108.6
+      },
+      "tier4Rec": {
+        "wins": "5/5",
+        "avgTtkSec": 205.54
+      },
+      "tier4NoNether": {
+        "wins": "5/5",
+        "avgTtkSec": 190.32
+      }
+    },
+    "sixPieceBasePanelUpliftPctAtPlus15": {
+      "atk": 48.64,
+      "def": 46.69,
+      "maxHp": 47.28
+    },
+    "primordialBonusIsolatedFromResonance": true
+  }
+}

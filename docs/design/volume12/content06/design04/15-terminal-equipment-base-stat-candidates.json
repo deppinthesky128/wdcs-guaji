@@ -1,0 +1,191 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-13",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "DESIGN_CALIBRATED_CANDIDATE",
+  "softTargetSinglePieceUpliftPct": [
+    10,
+    25
+  ],
+  "softTargetSixPiecePanelUpliftPct": [
+    30,
+    60
+  ],
+  "forbidObsolete4_8e21Baseline": true,
+  "forbidUnregisteredStatFields": true,
+  "pieces": [
+    {
+      "id": "eq_mod_three_era_copper_coffin",
+      "name": "三世铜棺【终极器】",
+      "slot": "weapon",
+      "exchangeMarks": 60,
+      "v12GearResonanceTier": 3,
+      "peerProductionId": "eq_v12_t3_jidao_origin_sword",
+      "peerProductionName": "V12-T3·断源祭道剑",
+      "peerBaseStats": {
+        "atk": 4.2e+23,
+        "def": 9e+22,
+        "maxHp": 9e+23,
+        "critRate": 0.42,
+        "armorPen": 0.48,
+        "comboRate": 0.25
+      },
+      "candidateBaseStats": {
+        "atk": 5.1e+23,
+        "def": 1.1e+23,
+        "maxHp": 1.1e+24,
+        "maxQi": 2.8e+24,
+        "critRate": 0.44,
+        "armorPen": 0.5,
+        "comboRate": 0.26,
+        "dmgReduction": 0.28
+      },
+      "coreStatUpliftPctVsPeer": {
+        "atk": 21.43,
+        "def": 22.22,
+        "maxHp": 22.22
+      }
+    },
+    {
+      "id": "eq_v12_c06_past_dao_crown",
+      "name": "过去道冠·古史冠",
+      "slot": "helmet",
+      "exchangeMarks": 40,
+      "v12GearResonanceTier": 3,
+      "peerProductionId": "eq_v12_t2_abyss_gaze_crown",
+      "peerProductionName": "V12-T2·深渊洞微冠",
+      "peerBaseStats": {
+        "atk": 1.3e+22,
+        "def": 1.25e+23,
+        "maxHp": 1.25e+24,
+        "dmgReduction": 0.24,
+        "comprehension": 4200
+      },
+      "candidateBaseStats": {
+        "atk": 1.55e+22,
+        "def": 1.5e+23,
+        "maxHp": 1.5e+24,
+        "dmgReduction": 0.26,
+        "comprehension": 4800
+      },
+      "coreStatUpliftPctVsPeer": {
+        "atk": 19.23,
+        "def": 20,
+        "maxHp": 20
+      }
+    },
+    {
+      "id": "eq_v12_c06_present_dao_robe",
+      "name": "现在道袍·纪元袍",
+      "slot": "top",
+      "exchangeMarks": 50,
+      "v12GearResonanceTier": 3,
+      "peerProductionId": "eq_v12_t3_ancestor_crown_armor",
+      "peerProductionName": "V12-T3·万帝寂灭道铠",
+      "peerBaseStats": {
+        "atk": 9.5e+22,
+        "def": 9e+23,
+        "maxHp": 9e+24,
+        "dmgReduction": 0.36
+      },
+      "candidateBaseStats": {
+        "atk": 1.12e+23,
+        "def": 1.08e+24,
+        "maxHp": 1.08e+25,
+        "dmgReduction": 0.38
+      },
+      "coreStatUpliftPctVsPeer": {
+        "atk": 17.89,
+        "def": 20,
+        "maxHp": 20
+      }
+    },
+    {
+      "id": "eq_v12_c06_future_dao_boots",
+      "name": "未来道靴·超脱履",
+      "slot": "shoes",
+      "exchangeMarks": 35,
+      "v12GearResonanceTier": 3,
+      "peerProductionId": "eq_v12_t3_void_step_greaves",
+      "peerProductionName": "V12-T3·踏雾断界靴",
+      "peerBaseStats": {
+        "atk": 8.8e+22,
+        "def": 6.2e+23,
+        "maxHp": 5.5e+24,
+        "attackSpeed": 0.34,
+        "moveSpeed": 112
+      },
+      "candidateBaseStats": {
+        "atk": 1.04e+23,
+        "def": 7.4e+23,
+        "maxHp": 6.6e+24,
+        "attackSpeed": 0.38,
+        "moveSpeed": 128
+      },
+      "coreStatUpliftPctVsPeer": {
+        "atk": 18.18,
+        "def": 19.35,
+        "maxHp": 20
+      }
+    },
+    {
+      "id": "eq_v12_c06_wan_dao_origin_ring",
+      "name": "万道归源戒",
+      "slot": "ring1",
+      "exchangeMarks": 45,
+      "v12GearResonanceTier": 3,
+      "peerProductionId": "eq_v12_t2_nether_account_ring",
+      "peerProductionName": "V12-T2·幽冥归流戒",
+      "peerBaseStats": {
+        "atk": 1.5e+22,
+        "def": 8.5e+22,
+        "maxHp": 8.5e+23,
+        "critRate": 0.24,
+        "armorPen": 0.28
+      },
+      "candidateBaseStats": {
+        "atk": 1.85e+22,
+        "def": 1.02e+23,
+        "maxHp": 1.02e+24,
+        "critRate": 0.26,
+        "armorPen": 0.3,
+        "dodgeRate": 0.08
+      },
+      "coreStatUpliftPctVsPeer": {
+        "atk": 23.33,
+        "def": 20,
+        "maxHp": 20
+      }
+    },
+    {
+      "id": "eq_v12_c06_three_era_origin_pendant",
+      "name": "三世本源佩",
+      "slot": "necklace",
+      "exchangeMarks": 45,
+      "v12GearResonanceTier": 3,
+      "peerProductionId": "eq_v12_t3_celestial_origin_pendant",
+      "peerProductionName": "V12-T3·源初共鸣珏",
+      "peerBaseStats": {
+        "atk": 9.2e+22,
+        "def": 4.8e+23,
+        "maxHp": 6.2e+24,
+        "maxQi": 4.5e+24,
+        "critRate": 0.3,
+        "comboRate": 0.2
+      },
+      "candidateBaseStats": {
+        "atk": 1.08e+23,
+        "def": 5.7e+23,
+        "maxHp": 7.4e+24,
+        "maxQi": 5.4e+24,
+        "critRate": 0.32,
+        "comboRate": 0.22
+      },
+      "coreStatUpliftPctVsPeer": {
+        "atk": 17.39,
+        "def": 18.75,
+        "maxHp": 19.35
+      }
+    }
+  ]
+}

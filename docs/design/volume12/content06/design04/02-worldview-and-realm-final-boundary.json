@@ -1,0 +1,25 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-02",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "STRUCTURE_FROZEN",
+  "realmBoundary": {
+    "maxPlayerRealm": "祭道境",
+    "openBeyondJidaoPlayerBreakthrough": false,
+    "realmsLength": 30,
+    "preserveR29InternalTiers": true,
+    "addP11Authority": false,
+    "addC12Chapter": false,
+    "reviveTenAncestors": false,
+    "restorePlateauConsciousness": false,
+    "addVolume13": false,
+    "tier4VictoryGrantsNewRealm": false
+  },
+  "longTermGrowthBoundary": {
+    "primordialAttributeHardCap": null,
+    "primordialAttributeUnbounded": true,
+    "terminalEquipmentMaxEnhanceLevel": 20,
+    "noEnhanceLevel21": true,
+    "beyondPillTotalCap": 510
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-05/11",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "DESIGN_CALIBRATED_CANDIDATE",
+  "iterations": [
+    {
+      "round": "R0_PROMPT_INITIAL",
+      "note": "任务书初始候选数值在真实生产战斗引擎下的诊断：II/III/IV档 ATK 与穿透偏高导致推荐成长面板在 TTK 中段暴毙。",
+      "seed7Diagnostics": [
+        {
+          "tier": "I",
+          "panelId": "P02_T1_0h_Rec_25900",
+          "won": true,
+          "elapsedSec": 55.8,
+          "minHpRatio": 0.320063
+        },
+        {
+          "tier": "II",
+          "panelId": "P07_T2_Rec_60h_Balanced",
+          "won": false,
+          "elapsedSec": 62.7,
+          "minHpRatio": 0.004709
+        },
+        {
+          "tier": "III",
+          "panelId": "P13_T3_Rec_240h_Balanced",
+          "won": false,
+          "elapsedSec": 66,
+          "minHpRatio": 0
+        },
+        {
+          "tier": "IV",
+          "panelId": "P19_T4_Rec_720h_Balanced",
+          "won": false,
+          "elapsedSec": 47.7,
+          "minHpRatio": 0.013108
+        }
+      ]
+    },
+    {
+      "round": "R1_STAT_ONLY_CALIBRATION",
+      "note": "同步校准四档 ATK、DEF、attackSpeed、dodgeRate、ignoreDefRate、ignoreDodgeRate、critDmgReduction，使纯数值层推荐面板处于目标 TTK 区间。"
+    },
+    {
+      "round": "R2_MECHANISM_LAYER_CALIBRATION",
+      "note": "叠加四档独立机制与三世准备后，I/II/III 档推荐与无古地府路线均达成 5/5 胜；IV 档无古地府路线在 atk=1.35e30/hp=1.05e33 下仅 1/5 胜。"
+    },
+    {
+      "round": "R3_FINAL_CANDIDATE",
+      "note": "微调 IV 档至 hp=9.8e32、atk=1.18e30、def=8.2e29，使四档推荐/无冠甲/无古地府面板全部达成 5/5 胜且严格落入各自目标 TTK 窗口，同时低配对照全部 0/5 失败。",
+      "finalFiveSeedSummary": {
+        "tier1Rec": {
+          "wins": 5,
+          "avgTtkSec": 56.26
+        },
+        "tier1NoNether": {
+          "wins": 5,
+          "avgTtkSec": 52.62
+        },
+        "tier2Rec": {
+          "wins": 5,
+          "avgTtkSec": 83.5
+        },
+        "tier2NoNether": {
+          "wins": 5,
+          "avgTtkSec": 77.18
+        },
+        "tier3Rec": {
+          "wins": 5,
+          "avgTtkSec": 130
+        },
+        "tier3NoNether": {
+          "wins": 5,
+          "avgTtkSec": 108.6
+        },
+        "tier4Rec": {
+          "wins": 5,
+          "avgTtkSec": 205.54
+        },
+        "tier4NoNether": {
+          "wins": 5,
+          "avgTtkSec": 190.32
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-08",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "DESIGN_CALIBRATED_CANDIDATE",
+  "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+  "wiredInProductionSource": false,
+  "tier": 3,
+  "code": "III",
+  "name": "断今截道",
+  "stageCount": 3,
+  "phaseThresholdsPct": [
+    70,
+    35
+  ],
+  "mechanisms": {
+    "recoverySuppress": {
+      "intervalSec": 15,
+      "ratio": 0.25,
+      "durationSec": 5,
+      "name": "截断法则"
+    },
+    "counterAttack": {
+      "maxTriggers": 3,
+      "intervalSec": 22,
+      "playerMaxHpRatio": 0.04,
+      "name": "归源反击"
+    },
+    "shieldTriggers": [
+      {
+        "atHpPct": 70,
+        "maxHpRatio": 0.1,
+        "name": "断今护道·一重"
+      },
+      {
+        "atHpPct": 35,
+        "maxHpRatio": 0.1,
+        "name": "断今护道·二重"
+      }
+    ],
+    "healTriggers": [],
+    "finalStageAtkBoostPct": 0.15
+  },
+  "safetyGuarantees": {
+    "noRevive": true,
+    "noInfiniteShield": true,
+    "noInfiniteHeal": true,
+    "noMandatoryInstantKill": true,
+    "noManualInputHardGate": true,
+    "noDynamicBossScaling": true,
+    "noPhaseRetriggerOnHeal": true,
+    "noRecursiveCounter": true,
+    "noReuseTenAncestorRevivalAuthority": true
+  },
+  "theme": "现在之世与截断法则",
+  "stageBands": [
+    {
+      "stage": 1,
+      "hpRangePct": [
+        100,
+        70
+      ]
+    },
+    {
+      "stage": 2,
+      "hpRangePct": [
+        70,
+        35
+      ]
+    },
+    {
+      "stage": 3,
+      "hpRangePct": [
+        35,
+        0
+      ]
+    }
+  ],
+  "counterMaxTriggers": 3,
+  "finalStageAtkBoostPct": 0.15,
+  "preparationWeakensMechanism": [
+    "present",
+    "future",
+    "convergence"
+  ]
+}

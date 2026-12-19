@@ -1,0 +1,1219 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-04",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "CANDIDATE_ENGINE_INJECTED",
+  "panelCount": 26,
+  "forbidForgedStats": true,
+  "forbidExploreBonusInjection": true,
+  "forbidTargetTierFirstClearReward": true,
+  "forbidTargetTierUnobtainedGear": true,
+  "panels": [
+    {
+      "id": "P01_T1_0h_Unclaimed",
+      "label": "刚完成真结局（0点分配、无丹、无终极装、无冠甲）",
+      "basePanelId": "D3",
+      "enhanceLevel": 12,
+      "targetTierContext": "I",
+      "candidateResourcesUsed": false,
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "allocatedPoints": {
+        "attack": 0,
+        "defense": 0,
+        "health": 0,
+        "total": 0
+      },
+      "pillCount": 0,
+      "pillBreakdown": {
+        "pill_beyond_atk": 0,
+        "pill_beyond_def": 0,
+        "pill_beyond_hp": 0,
+        "pill_beyond_qi": 0,
+        "pill_beyond_critdmg": 0,
+        "pill_beyond_hit": 0,
+        "pill_beyond_dodge": 0
+      },
+      "terminalPieces": 0,
+      "terminalGearIds": [],
+      "terminalGearEnhance": 0,
+      "resonancePct": 0,
+      "derivedStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "真结局 D3+12 刚通关未领取 25,900 点，作为低配对照。"
+    },
+    {
+      "id": "P02_T1_0h_Rec_25900",
+      "label": "I档推荐首次（25,900已领均衡、+12、无丹、无终极装、无冠甲）",
+      "basePanelId": "D3",
+      "enhanceLevel": 12,
+      "targetTierContext": "I",
+      "candidateResourcesUsed": false,
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "allocatedPoints": {
+        "attack": 10360,
+        "defense": 7770,
+        "health": 7770,
+        "total": 25900
+      },
+      "pillCount": 0,
+      "pillBreakdown": {
+        "pill_beyond_atk": 0,
+        "pill_beyond_def": 0,
+        "pill_beyond_hp": 0,
+        "pill_beyond_qi": 0,
+        "pill_beyond_critdmg": 0,
+        "pill_beyond_hit": 0,
+        "pill_beyond_dodge": 0
+      },
+      "terminalPieces": 0,
+      "terminalGearIds": [],
+      "terminalGearEnhance": 0,
+      "resonancePct": 0,
+      "derivedStats": {
+        "atk": 7.313208244170588e+28,
+        "def": 1.9475905800106316e+29,
+        "maxHp": 1.9684399800170105e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "合法领取真结局 25,900 点均衡分配，无丹药、无终极装、无始祖冠甲。"
+    },
+    {
+      "id": "P03_T1_0h_NoNether_25900",
+      "label": "I档无古地府无冠甲首次（25,900已领、+12、无丹、无终极装）",
+      "basePanelId": "D5",
+      "enhanceLevel": 12,
+      "targetTierContext": "I",
+      "candidateResourcesUsed": false,
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "allocatedPoints": {
+        "attack": 10360,
+        "defense": 7770,
+        "health": 7770,
+        "total": 25900
+      },
+      "pillCount": 0,
+      "pillBreakdown": {
+        "pill_beyond_atk": 0,
+        "pill_beyond_def": 0,
+        "pill_beyond_hp": 0,
+        "pill_beyond_qi": 0,
+        "pill_beyond_critdmg": 0,
+        "pill_beyond_hit": 0,
+        "pill_beyond_dodge": 0
+      },
+      "terminalPieces": 0,
+      "terminalGearIds": [],
+      "terminalGearEnhance": 0,
+      "resonancePct": 0,
+      "derivedStats": {
+        "atk": 7.200697906698588e+28,
+        "def": 1.8885590735806315e+29,
+        "maxHp": 1.9094204146070105e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "attackSpeed": 3.2,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "无冠甲、无古地府归流、无幽冥戒、无丹药、无终极装的合法首次胜路面板。"
+    },
+    {
+      "id": "P04_T1_C05Full_34730",
+      "label": "I档完整C05预算（34,730点、+15、无丹、无终极装）",
+      "basePanelId": "D6",
+      "enhanceLevel": 15,
+      "targetTierContext": "I",
+      "candidateResourcesUsed": false,
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "allocatedPoints": {
+        "attack": 13892,
+        "defense": 10419,
+        "health": 10419,
+        "total": 34730
+      },
+      "pillCount": 0,
+      "pillBreakdown": {
+        "pill_beyond_atk": 0,
+        "pill_beyond_def": 0,
+        "pill_beyond_hp": 0,
+        "pill_beyond_qi": 0,
+        "pill_beyond_critdmg": 0,
+        "pill_beyond_hit": 0,
+        "pill_beyond_dodge": 0
+      },
+      "terminalPieces": 0,
+      "terminalGearIds": [],
+      "terminalGearEnhance": 0,
+      "resonancePct": 0,
+      "derivedStats": {
+        "atk": 8.649547550170585e+28,
+        "def": 2.2958227500106312e+29,
+        "maxHp": 2.3195152500170102e+30,
+        "maxQi": 7.0200000001200005e+25,
+        "attackSpeed": 3.2,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "完整 C05 历史预算 34,730 点（25,900 + 8,830 既有 C05 支线/成就余量），无 C06 增量。"
+    },
+    {
+      "id": "P05_T1_0h_Crown_D4_15",
+      "label": "I档含冠甲高配（25,900点、+15、无丹、无终极装）",
+      "basePanelId": "D4",
+      "enhanceLevel": 15,
+      "targetTierContext": "I",
+      "candidateResourcesUsed": false,
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "allocatedPoints": {
+        "attack": 10360,
+        "defense": 7770,
+        "health": 7770,
+        "total": 25900
+      },
+      "pillCount": 0,
+      "pillBreakdown": {
+        "pill_beyond_atk": 0,
+        "pill_beyond_def": 0,
+        "pill_beyond_hp": 0,
+        "pill_beyond_qi": 0,
+        "pill_beyond_critdmg": 0,
+        "pill_beyond_hit": 0,
+        "pill_beyond_dodge": 0
+      },
+      "terminalPieces": 0,
+      "terminalGearIds": [],
+      "terminalGearEnhance": 0,
+      "resonancePct": 0,
+      "derivedStats": {
+        "atk": 8.873387800170585e+28,
+        "def": 2.8483162500106314e+29,
+        "maxHp": 2.8720087500170106e+30,
+        "maxQi": 7.0200000001200005e+25,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "合法持有始祖冠甲 +15 的真结局后 0h 面板。"
+    },
+    {
+      "id": "P06_T1_0h_FullAtk_25900",
+      "label": "I档全攻击加点对照（25,900全攻、+12、无丹）",
+      "basePanelId": "D3",
+      "enhanceLevel": 12,
+      "targetTierContext": "I",
+      "candidateResourcesUsed": false,
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+      "allocatedPoints": {
+        "attack": 25900,
+        "defense": 0,
+        "health": 0,
+        "total": 25900
+      },
+      "pillCount": 0,
+      "pillBreakdown": {
+        "pill_beyond_atk": 0,
+        "pill_beyond_def": 0,
+        "pill_beyond_hp": 0,
+        "pill_beyond_qi": 0,
+        "pill_beyond_critdmg": 0,
+        "pill_beyond_hit": 0,
+        "pill_beyond_dodge": 0
+      },
+      "terminalPieces": 0,
+      "terminalGearIds": [],
+      "terminalGearEnhance": 0,
+      "resonancePct": 0,
+      "derivedStats": {
+        "atk": 9.799608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "attackSpeed": 3.13,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "极端全攻击分配风险验证对照。"
+    },
+    {
+      "id": "P07_T2_Rec_60h_Balanced",
+      "label": "II档推荐首次（60h混合成长+100丹+I档武器+10、无冠甲）",
+      "basePanelId": "D3",
+      "enhanceLevel": 15,
+      "targetTierContext": "II",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 42360,
+        "defense": 31770,
+        "health": 31770,
+        "total": 105900
+      },
+      "pillCount": 100,
+      "pillBreakdown": {
+        "pill_beyond_atk": 20,
+        "pill_beyond_def": 20,
+        "pill_beyond_hp": 20,
+        "pill_beyond_qi": 20,
+        "pill_beyond_critdmg": 10,
+        "pill_beyond_hit": 6,
+        "pill_beyond_dodge": 6
+      },
+      "terminalPieces": 1,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin"
+      ],
+      "terminalGearEnhance": 10,
+      "resonancePct": 0,
+      "derivedStats": {
+        "atk": 1.4366971140204702e+29,
+        "def": 3.7549863000127575e+29,
+        "maxHp": 3.783417300020412e+30,
+        "maxQi": 1.1918400000144e+26,
+        "attackSpeed": 3.2,
+        "hitRate": 1.0494,
+        "dodgeRate": 0.7632,
+        "critRate": 0.85,
+        "critDmg": 1.85,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "约60h混合净世+EX-01~02首杀+I档刷取(含I档首胜2,000点与60印记兑换武器)，不含II档首胜与II档掉落。"
+    },
+    {
+      "id": "P08_T2_NoNether_60h",
+      "label": "II档无古地府无冠甲首次（60h+100丹+I档武器+10）",
+      "basePanelId": "D5",
+      "enhanceLevel": 15,
+      "targetTierContext": "II",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 42360,
+        "defense": 31770,
+        "health": 31770,
+        "total": 105900
+      },
+      "pillCount": 100,
+      "pillBreakdown": {
+        "pill_beyond_atk": 20,
+        "pill_beyond_def": 20,
+        "pill_beyond_hp": 20,
+        "pill_beyond_qi": 20,
+        "pill_beyond_critdmg": 10,
+        "pill_beyond_hit": 6,
+        "pill_beyond_dodge": 6
+      },
+      "terminalPieces": 1,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin"
+      ],
+      "terminalGearEnhance": 10,
+      "resonancePct": 0,
+      "derivedStats": {
+        "atk": 1.4213535447238302e+29,
+        "def": 3.6744819522967575e+29,
+        "maxHp": 3.702927281528412e+30,
+        "maxQi": 1.1918400000144e+26,
+        "attackSpeed": 3.2,
+        "hitRate": 1.0494,
+        "dodgeRate": 0.7632,
+        "critRate": 0.85,
+        "critDmg": 1.85,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "无冠甲无古地府路线，来源同 P07。"
+    },
+    {
+      "id": "P09_T2_NoGear_70h",
+      "label": "II档零终极装路线（70h+120丹、无终极装、无冠甲）",
+      "basePanelId": "D3",
+      "enhanceLevel": 15,
+      "targetTierContext": "II",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 48360,
+        "defense": 36270,
+        "health": 36270,
+        "total": 120900
+      },
+      "pillCount": 120,
+      "pillBreakdown": {
+        "pill_beyond_atk": 24,
+        "pill_beyond_def": 24,
+        "pill_beyond_hp": 24,
+        "pill_beyond_qi": 24,
+        "pill_beyond_critdmg": 12,
+        "pill_beyond_hit": 7,
+        "pill_beyond_dodge": 7
+      },
+      "terminalPieces": 0,
+      "terminalGearIds": [],
+      "terminalGearEnhance": 0,
+      "resonancePct": 0,
+      "derivedStats": {
+        "atk": 1.5706866162211525e+29,
+        "def": 4.061043090013182e+29,
+        "maxHp": 4.090421790021092e+30,
+        "maxQi": 8.7048000001488e+25,
+        "attackSpeed": 3.13,
+        "hitRate": 1.0593,
+        "dodgeRate": 0.7704,
+        "critRate": 0.85,
+        "critDmg": 1.88,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "验证不依赖铜棺装备亦可合法通过 II 档。"
+    },
+    {
+      "id": "P10_T2_AtkLean_60h",
+      "label": "II档攻击倾向（70/15/15、60h+100丹+I档武器）",
+      "basePanelId": "D3",
+      "enhanceLevel": 15,
+      "targetTierContext": "II",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 74130,
+        "defense": 15885,
+        "health": 15885,
+        "total": 105900
+      },
+      "pillCount": 100,
+      "pillBreakdown": {
+        "pill_beyond_atk": 20,
+        "pill_beyond_def": 20,
+        "pill_beyond_hp": 20,
+        "pill_beyond_qi": 20,
+        "pill_beyond_critdmg": 10,
+        "pill_beyond_hit": 6,
+        "pill_beyond_dodge": 6
+      },
+      "terminalPieces": 1,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin"
+      ],
+      "terminalGearEnhance": 10,
+      "resonancePct": 0,
+      "derivedStats": {
+        "atk": 1.94501711402047e+29,
+        "def": 2.9289663000127574e+29,
+        "maxHp": 2.957397300020412e+30,
+        "maxQi": 1.1918400000144e+26,
+        "attackSpeed": 3.2,
+        "hitRate": 1.0494,
+        "dodgeRate": 0.7632,
+        "critRate": 0.85,
+        "critDmg": 1.85,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "攻击倾向加点对照。"
+    },
+    {
+      "id": "P11_T2_DefLean_60h",
+      "label": "II档防御倾向（20/60/20、60h+100丹+I档武器）",
+      "basePanelId": "D3",
+      "enhanceLevel": 15,
+      "targetTierContext": "II",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 21180,
+        "defense": 63540,
+        "health": 21180,
+        "total": 105900
+      },
+      "pillCount": 100,
+      "pillBreakdown": {
+        "pill_beyond_atk": 20,
+        "pill_beyond_def": 20,
+        "pill_beyond_hp": 20,
+        "pill_beyond_qi": 20,
+        "pill_beyond_critdmg": 10,
+        "pill_beyond_hit": 6,
+        "pill_beyond_dodge": 6
+      },
+      "terminalPieces": 1,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin"
+      ],
+      "terminalGearEnhance": 10,
+      "resonancePct": 0,
+      "derivedStats": {
+        "atk": 1.0978171140204702e+29,
+        "def": 5.407026300012757e+29,
+        "maxHp": 3.232737300020412e+30,
+        "maxQi": 1.1918400000144e+26,
+        "attackSpeed": 3.13,
+        "hitRate": 1.0494,
+        "dodgeRate": 0.7632,
+        "critRate": 0.85,
+        "critDmg": 1.85,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "防御倾向加点对照。"
+    },
+    {
+      "id": "P12_T2_HpLean_60h",
+      "label": "II档生命倾向（20/20/60、60h+100丹+I档武器）",
+      "basePanelId": "D3",
+      "enhanceLevel": 15,
+      "targetTierContext": "II",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 21180,
+        "defense": 21180,
+        "health": 63540,
+        "total": 105900
+      },
+      "pillCount": 100,
+      "pillBreakdown": {
+        "pill_beyond_atk": 20,
+        "pill_beyond_def": 20,
+        "pill_beyond_hp": 20,
+        "pill_beyond_qi": 20,
+        "pill_beyond_critdmg": 10,
+        "pill_beyond_hit": 6,
+        "pill_beyond_dodge": 6
+      },
+      "terminalPieces": 1,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin"
+      ],
+      "terminalGearEnhance": 10,
+      "resonancePct": 0,
+      "derivedStats": {
+        "atk": 1.0978171140204702e+29,
+        "def": 3.2043063000127574e+29,
+        "maxHp": 5.435457300020412e+30,
+        "maxQi": 1.1918400000144e+26,
+        "attackSpeed": 3.13,
+        "hitRate": 1.0494,
+        "dodgeRate": 0.7632,
+        "critRate": 0.85,
+        "critDmg": 1.85,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "生命倾向加点对照。"
+    },
+    {
+      "id": "P13_T3_Rec_240h_Balanced",
+      "label": "III档推荐首次（240h混合成长+250丹+3件前序装+15、无冠甲）",
+      "basePanelId": "D3",
+      "enhanceLevel": 18,
+      "targetTierContext": "III",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 154360,
+        "defense": 115770,
+        "health": 115770,
+        "total": 385900
+      },
+      "pillCount": 250,
+      "pillBreakdown": {
+        "pill_beyond_atk": 49,
+        "pill_beyond_def": 49,
+        "pill_beyond_hp": 49,
+        "pill_beyond_qi": 49,
+        "pill_beyond_critdmg": 25,
+        "pill_beyond_hit": 15,
+        "pill_beyond_dodge": 15
+      },
+      "terminalPieces": 3,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots"
+      ],
+      "terminalGearEnhance": 15,
+      "resonancePct": 0.05,
+      "derivedStats": {
+        "atk": 3.801713672494288e+29,
+        "def": 1.0459668115666631e+30,
+        "maxHp": 1.049920615967661e+31,
+        "maxQi": 1.7138576000178798e+26,
+        "attackSpeed": 3.2,
+        "hitRate": 1.1385,
+        "dodgeRate": 0.828,
+        "critRate": 0.85,
+        "critDmg": 2.1,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "约240h成长+I/II档累计首胜6,000点+II档145印记换取3件终极装+15，不含III档首胜与III档掉落。"
+    },
+    {
+      "id": "P14_T3_NoNether_240h",
+      "label": "III档无古地府无冠甲首次（240h+250丹+3件前序装+15）",
+      "basePanelId": "D5",
+      "enhanceLevel": 18,
+      "targetTierContext": "III",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 154360,
+        "defense": 115770,
+        "health": 115770,
+        "total": 385900
+      },
+      "pillCount": 250,
+      "pillBreakdown": {
+        "pill_beyond_atk": 49,
+        "pill_beyond_def": 49,
+        "pill_beyond_hp": 49,
+        "pill_beyond_qi": 49,
+        "pill_beyond_critdmg": 25,
+        "pill_beyond_hit": 15,
+        "pill_beyond_dodge": 15
+      },
+      "terminalPieces": 3,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots"
+      ],
+      "terminalGearEnhance": 15,
+      "resonancePct": 0.05,
+      "derivedStats": {
+        "atk": 3.7793075578507936e+29,
+        "def": 1.0342107820806898e+30,
+        "maxHp": 1.0381664546542668e+31,
+        "maxQi": 1.7138576000178798e+26,
+        "attackSpeed": 3.2,
+        "hitRate": 1.1385,
+        "dodgeRate": 0.828,
+        "critRate": 0.85,
+        "critDmg": 2.1,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "无冠甲无古地府路线，来源同 P13。"
+    },
+    {
+      "id": "P15_T3_NoCrown_D6_240h",
+      "label": "III档无冠甲高配替代（240h+250丹+3件前序装+15）",
+      "basePanelId": "D6",
+      "enhanceLevel": 18,
+      "targetTierContext": "III",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 154360,
+        "defense": 115770,
+        "health": 115770,
+        "total": 385900
+      },
+      "pillCount": 250,
+      "pillBreakdown": {
+        "pill_beyond_atk": 49,
+        "pill_beyond_def": 49,
+        "pill_beyond_hp": 49,
+        "pill_beyond_qi": 49,
+        "pill_beyond_critdmg": 25,
+        "pill_beyond_hit": 15,
+        "pill_beyond_dodge": 15
+      },
+      "terminalPieces": 3,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots"
+      ],
+      "terminalGearEnhance": 15,
+      "resonancePct": 0.05,
+      "derivedStats": {
+        "atk": 3.801713672494288e+29,
+        "def": 1.0459668115666631e+30,
+        "maxHp": 1.049920615967661e+31,
+        "maxQi": 1.7138576000178798e+26,
+        "attackSpeed": 3.2,
+        "hitRate": 1.1385,
+        "dodgeRate": 0.828,
+        "critRate": 0.85,
+        "critDmg": 2.1,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "D6 无冠甲路线。"
+    },
+    {
+      "id": "P16_T3_AtkLean_240h",
+      "label": "III档攻击倾向（70/15/15、240h+250丹+3件前序装）",
+      "basePanelId": "D3",
+      "enhanceLevel": 18,
+      "targetTierContext": "III",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 270130,
+        "defense": 57885,
+        "health": 57885,
+        "total": 385900
+      },
+      "pillCount": 250,
+      "pillBreakdown": {
+        "pill_beyond_atk": 49,
+        "pill_beyond_def": 49,
+        "pill_beyond_hp": 49,
+        "pill_beyond_qi": 49,
+        "pill_beyond_critdmg": 25,
+        "pill_beyond_hit": 15,
+        "pill_beyond_dodge": 15
+      },
+      "terminalPieces": 3,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots"
+      ],
+      "terminalGearEnhance": 15,
+      "resonancePct": 0.05,
+      "derivedStats": {
+        "atk": 5.6540336724942884e+29,
+        "def": 7.44964811566663e+29,
+        "maxHp": 7.489186159676611e+30,
+        "maxQi": 1.7138576000178798e+26,
+        "attackSpeed": 3.2,
+        "hitRate": 1.1385,
+        "dodgeRate": 0.828,
+        "critRate": 0.85,
+        "critDmg": 2.1,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "III 档攻击倾向对照。"
+    },
+    {
+      "id": "P17_T3_DefLean_240h",
+      "label": "III档防御倾向（20/60/20、240h+250丹+3件前序装）",
+      "basePanelId": "D3",
+      "enhanceLevel": 18,
+      "targetTierContext": "III",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 77180,
+        "defense": 231540,
+        "health": 77180,
+        "total": 385900
+      },
+      "pillCount": 250,
+      "pillBreakdown": {
+        "pill_beyond_atk": 49,
+        "pill_beyond_def": 49,
+        "pill_beyond_hp": 49,
+        "pill_beyond_qi": 49,
+        "pill_beyond_critdmg": 25,
+        "pill_beyond_hit": 15,
+        "pill_beyond_dodge": 15
+      },
+      "terminalPieces": 3,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots"
+      ],
+      "terminalGearEnhance": 15,
+      "resonancePct": 0.05,
+      "derivedStats": {
+        "atk": 2.5668336724942885e+29,
+        "def": 1.6479708115666632e+30,
+        "maxHp": 8.49252615967661e+30,
+        "maxQi": 1.7138576000178798e+26,
+        "attackSpeed": 2.99,
+        "hitRate": 1.1385,
+        "dodgeRate": 0.828,
+        "critRate": 0.85,
+        "critDmg": 2.1,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "III 档防御倾向对照。"
+    },
+    {
+      "id": "P18_T3_LowSpec_100h",
+      "label": "III档低配失败对照（100h+120丹+1件装+12）",
+      "basePanelId": "D3",
+      "enhanceLevel": 15,
+      "targetTierContext": "III",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 62360,
+        "defense": 46770,
+        "health": 46770,
+        "total": 155900
+      },
+      "pillCount": 120,
+      "pillBreakdown": {
+        "pill_beyond_atk": 24,
+        "pill_beyond_def": 24,
+        "pill_beyond_hp": 24,
+        "pill_beyond_qi": 24,
+        "pill_beyond_critdmg": 12,
+        "pill_beyond_hit": 7,
+        "pill_beyond_dodge": 7
+      },
+      "terminalPieces": 1,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin"
+      ],
+      "terminalGearEnhance": 12,
+      "resonancePct": 0,
+      "derivedStats": {
+        "atk": 1.8251464523811525e+29,
+        "def": 4.613702262013183e+29,
+        "maxHp": 4.6430809620210924e+30,
+        "maxQi": 1.2676768000148802e+26,
+        "attackSpeed": 3.13,
+        "hitRate": 1.0593,
+        "dodgeRate": 0.7704,
+        "critRate": 0.85,
+        "critDmg": 1.88,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "验证未达 III 档成长门槛时的合理失败边界。"
+    },
+    {
+      "id": "P19_T4_Rec_720h_Balanced",
+      "label": "IV档推荐首次（720h混合成长+满510丹+6件前序装+18、无冠甲）",
+      "basePanelId": "D3",
+      "enhanceLevel": 20,
+      "targetTierContext": "IV",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 510360,
+        "defense": 382770,
+        "health": 382770,
+        "total": 1275900
+      },
+      "pillCount": 510,
+      "pillBreakdown": {
+        "pill_beyond_atk": 100,
+        "pill_beyond_def": 100,
+        "pill_beyond_hp": 100,
+        "pill_beyond_qi": 100,
+        "pill_beyond_critdmg": 50,
+        "pill_beyond_hit": 30,
+        "pill_beyond_dodge": 30
+      },
+      "terminalPieces": 6,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_past_dao_crown",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots",
+        "eq_v12_c06_wan_dao_origin_ring",
+        "eq_v12_c06_three_era_origin_pendant"
+      ],
+      "terminalGearEnhance": 18,
+      "resonancePct": 0.25,
+      "derivedStats": {
+        "atk": 1.0591834092042647e+30,
+        "def": 2.807447760002658e+30,
+        "maxHp": 2.817872460004252e+31,
+        "maxQi": 2.668640000024e+26,
+        "attackSpeed": 3.02,
+        "hitRate": 1.287,
+        "dodgeRate": 0.936,
+        "critRate": 0.85,
+        "critDmg": 2.52,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "约720h成长+I/II/III档首胜13,000点+III档275印记确定性集齐6件+18，不含IV档11,000首胜点。"
+    },
+    {
+      "id": "P20_T4_NoNether_720h",
+      "label": "IV档无古地府无冠甲首次（720h+满510丹+6件前序装+18）",
+      "basePanelId": "D5",
+      "enhanceLevel": 20,
+      "targetTierContext": "IV",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 510360,
+        "defense": 382770,
+        "health": 382770,
+        "total": 1275900
+      },
+      "pillCount": 510,
+      "pillBreakdown": {
+        "pill_beyond_atk": 100,
+        "pill_beyond_def": 100,
+        "pill_beyond_hp": 100,
+        "pill_beyond_qi": 100,
+        "pill_beyond_critdmg": 50,
+        "pill_beyond_hit": 30,
+        "pill_beyond_dodge": 30
+      },
+      "terminalPieces": 6,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_past_dao_crown",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots",
+        "eq_v12_c06_wan_dao_origin_ring",
+        "eq_v12_c06_three_era_origin_pendant"
+      ],
+      "terminalGearEnhance": 18,
+      "resonancePct": 0.25,
+      "derivedStats": {
+        "atk": 1.0553452242042646e+30,
+        "def": 2.787309135002657e+30,
+        "maxHp": 2.7977338350042526e+31,
+        "maxQi": 2.668640000024e+26,
+        "attackSpeed": 3.2,
+        "hitRate": 1.287,
+        "dodgeRate": 0.936,
+        "critRate": 0.85,
+        "critDmg": 2.52,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "无冠甲无古地府完整四档合法路线终局面板。"
+    },
+    {
+      "id": "P21_T4_NoCrown_D6_720h",
+      "label": "IV档无冠甲D6路线（720h+满510丹+6件前序装+18）",
+      "basePanelId": "D6",
+      "enhanceLevel": 20,
+      "targetTierContext": "IV",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 510360,
+        "defense": 382770,
+        "health": 382770,
+        "total": 1275900
+      },
+      "pillCount": 510,
+      "pillBreakdown": {
+        "pill_beyond_atk": 100,
+        "pill_beyond_def": 100,
+        "pill_beyond_hp": 100,
+        "pill_beyond_qi": 100,
+        "pill_beyond_critdmg": 50,
+        "pill_beyond_hit": 30,
+        "pill_beyond_dodge": 30
+      },
+      "terminalPieces": 6,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_past_dao_crown",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots",
+        "eq_v12_c06_wan_dao_origin_ring",
+        "eq_v12_c06_three_era_origin_pendant"
+      ],
+      "terminalGearEnhance": 18,
+      "resonancePct": 0.25,
+      "derivedStats": {
+        "atk": 1.0591834092042647e+30,
+        "def": 2.807447760002658e+30,
+        "maxHp": 2.817872460004252e+31,
+        "maxQi": 2.668640000024e+26,
+        "attackSpeed": 3.2,
+        "hitRate": 1.287,
+        "dodgeRate": 0.936,
+        "critRate": 0.85,
+        "critDmg": 2.52,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "D6 无冠甲路线。"
+    },
+    {
+      "id": "P22_T4_HighSpec_960h_Plus20",
+      "label": "IV档高配速胜（960h+满510丹+6件+20+冠甲）",
+      "basePanelId": "D4",
+      "enhanceLevel": 20,
+      "targetTierContext": "IV",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 730360,
+        "defense": 547770,
+        "health": 547770,
+        "total": 1825900
+      },
+      "pillCount": 510,
+      "pillBreakdown": {
+        "pill_beyond_atk": 100,
+        "pill_beyond_def": 100,
+        "pill_beyond_hp": 100,
+        "pill_beyond_qi": 100,
+        "pill_beyond_critdmg": 50,
+        "pill_beyond_hit": 30,
+        "pill_beyond_dodge": 30
+      },
+      "terminalPieces": 6,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_past_dao_crown",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots",
+        "eq_v12_c06_wan_dao_origin_ring",
+        "eq_v12_c06_three_era_origin_pendant"
+      ],
+      "terminalGearEnhance": 20,
+      "resonancePct": 0.25,
+      "derivedStats": {
+        "atk": 1.4259902740042645e+30,
+        "def": 3.708915600002658e+30,
+        "maxHp": 3.7207618500042523e+31,
+        "maxQi": 2.8392000000240002e+26,
+        "attackSpeed": 3.2,
+        "hitRate": 1.287,
+        "dodgeRate": 0.936,
+        "critRate": 0.85,
+        "critDmg": 2.52,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "高配长期成长快速胜利对照。"
+    },
+    {
+      "id": "P23_T4_AtkLean_720h",
+      "label": "IV档攻击倾向（70/15/15、720h+满510丹+6件+18）",
+      "basePanelId": "D3",
+      "enhanceLevel": 20,
+      "targetTierContext": "IV",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 893130,
+        "defense": 191385,
+        "health": 191385,
+        "total": 1275900
+      },
+      "pillCount": 510,
+      "pillBreakdown": {
+        "pill_beyond_atk": 100,
+        "pill_beyond_def": 100,
+        "pill_beyond_hp": 100,
+        "pill_beyond_qi": 100,
+        "pill_beyond_critdmg": 50,
+        "pill_beyond_hit": 30,
+        "pill_beyond_dodge": 30
+      },
+      "terminalPieces": 6,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_past_dao_crown",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots",
+        "eq_v12_c06_wan_dao_origin_ring",
+        "eq_v12_c06_three_era_origin_pendant"
+      ],
+      "terminalGearEnhance": 18,
+      "resonancePct": 0.25,
+      "derivedStats": {
+        "atk": 1.6716154092042644e+30,
+        "def": 1.8122457600026575e+30,
+        "maxHp": 1.8226704600042524e+31,
+        "maxQi": 2.668640000024e+26,
+        "attackSpeed": 2.82,
+        "hitRate": 1.2383,
+        "dodgeRate": 0.936,
+        "critRate": 0.85,
+        "critDmg": 2.52,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "IV 档攻击倾向对照。"
+    },
+    {
+      "id": "P24_T4_DefLean_720h",
+      "label": "IV档防御倾向（20/60/20、720h+满510丹+6件+18）",
+      "basePanelId": "D3",
+      "enhanceLevel": 20,
+      "targetTierContext": "IV",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 255180,
+        "defense": 765540,
+        "health": 255180,
+        "total": 1275900
+      },
+      "pillCount": 510,
+      "pillBreakdown": {
+        "pill_beyond_atk": 100,
+        "pill_beyond_def": 100,
+        "pill_beyond_hp": 100,
+        "pill_beyond_qi": 100,
+        "pill_beyond_critdmg": 50,
+        "pill_beyond_hit": 30,
+        "pill_beyond_dodge": 30
+      },
+      "terminalPieces": 6,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_past_dao_crown",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots",
+        "eq_v12_c06_wan_dao_origin_ring",
+        "eq_v12_c06_three_era_origin_pendant"
+      ],
+      "terminalGearEnhance": 18,
+      "resonancePct": 0.25,
+      "derivedStats": {
+        "atk": 6.508954092042645e+29,
+        "def": 4.7978517600026577e+30,
+        "maxHp": 2.1544044600042522e+31,
+        "maxQi": 2.668640000024e+26,
+        "attackSpeed": 2.99,
+        "hitRate": 1.287,
+        "dodgeRate": 0.936,
+        "critRate": 0.85,
+        "critDmg": 2.52,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "IV 档防御倾向对照。"
+    },
+    {
+      "id": "P25_T4_HpLean_720h",
+      "label": "IV档生命倾向（20/20/60、720h+满510丹+6件+18）",
+      "basePanelId": "D3",
+      "enhanceLevel": 20,
+      "targetTierContext": "IV",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 255180,
+        "defense": 255180,
+        "health": 765540,
+        "total": 1275900
+      },
+      "pillCount": 510,
+      "pillBreakdown": {
+        "pill_beyond_atk": 100,
+        "pill_beyond_def": 100,
+        "pill_beyond_hp": 100,
+        "pill_beyond_qi": 100,
+        "pill_beyond_critdmg": 50,
+        "pill_beyond_hit": 30,
+        "pill_beyond_dodge": 30
+      },
+      "terminalPieces": 6,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_past_dao_crown",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots",
+        "eq_v12_c06_wan_dao_origin_ring",
+        "eq_v12_c06_three_era_origin_pendant"
+      ],
+      "terminalGearEnhance": 18,
+      "resonancePct": 0.25,
+      "derivedStats": {
+        "atk": 6.508954092042645e+29,
+        "def": 2.1439797600026577e+30,
+        "maxHp": 4.808276460004252e+31,
+        "maxQi": 2.668640000024e+26,
+        "attackSpeed": 2.82,
+        "hitRate": 1.2383,
+        "dodgeRate": 0.936,
+        "critRate": 0.85,
+        "critDmg": 2.52,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "IV 档生命倾向对照。"
+    },
+    {
+      "id": "P26_T4_FullAtk_720h",
+      "label": "IV档全攻击风险对照（100/0/0、720h+满510丹+6件+18）",
+      "basePanelId": "D3",
+      "enhanceLevel": 20,
+      "targetTierContext": "IV",
+      "candidateResourcesUsed": true,
+      "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+      "allocatedPoints": {
+        "attack": 1275900,
+        "defense": 0,
+        "health": 0,
+        "total": 1275900
+      },
+      "pillCount": 510,
+      "pillBreakdown": {
+        "pill_beyond_atk": 100,
+        "pill_beyond_def": 100,
+        "pill_beyond_hp": 100,
+        "pill_beyond_qi": 100,
+        "pill_beyond_critdmg": 50,
+        "pill_beyond_hit": 30,
+        "pill_beyond_dodge": 30
+      },
+      "terminalPieces": 6,
+      "terminalGearIds": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_past_dao_crown",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots",
+        "eq_v12_c06_wan_dao_origin_ring",
+        "eq_v12_c06_three_era_origin_pendant"
+      ],
+      "terminalGearEnhance": 18,
+      "resonancePct": 0.25,
+      "derivedStats": {
+        "atk": 2.2840474092042643e+30,
+        "def": 8.170437600026577e+29,
+        "maxHp": 8.274684600042524e+30,
+        "maxQi": 2.668640000024e+26,
+        "attackSpeed": 3.2,
+        "hitRate": 1.287,
+        "dodgeRate": 0.936,
+        "critRate": 0.85,
+        "critDmg": 2.52,
+        "armorPen": 0.65,
+        "dmgReduction": 0.55
+      },
+      "provenanceNote": "验证极端全攻击加点在 IV 档承伤风险。"
+    }
+  ]
+}

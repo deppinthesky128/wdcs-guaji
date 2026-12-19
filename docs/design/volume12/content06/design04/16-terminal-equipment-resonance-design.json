@@ -1,0 +1,66 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-14",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "DESIGN_CALIBRATED_CANDIDATE",
+  "resonanceTiers": [
+    {
+      "pieces": 2,
+      "additivePct": 0.05,
+      "cumulativePct": 0.05
+    },
+    {
+      "pieces": 4,
+      "additivePct": 0.08,
+      "cumulativePct": 0.13
+    },
+    {
+      "pieces": 6,
+      "additivePct": 0.12,
+      "cumulativePct": 0.25
+    }
+  ],
+  "additiveNotCompounded": true,
+  "cumulativeMaxPct": 0.25,
+  "compatibleWithV12T1T2T3MGear": true,
+  "noDuplicateSetInjection": true,
+  "neverAmplifiesPostMPanelPrimordialBonus": true,
+  "primordialDeltaVerification": {
+    "with0TerminalPieces": {
+      "atk": 8.057599999999999e+28,
+      "def": 1.9640399999999998e+29,
+      "maxHp": 1.9640399999999998e+30
+    },
+    "with6TerminalPieces": {
+      "atk": 8.057599999999995e+28,
+      "def": 1.9640399999999998e+29,
+      "maxHp": 1.96404e+30
+    }
+  },
+  "resonanceProgressionAtPlus15NoPoints": {
+    "pieces0": {
+      "atk": 7.215787800170586e+28,
+      "def": 2.4442762500106312e+29,
+      "maxHp": 2.4679687500170104e+30
+    },
+    "pieces2Pct": 0.05,
+    "pieces4Pct": 0.13,
+    "pieces6": {
+      "atk": 1.0725594750213234e+29,
+      "def": 3.585465000013289e+29,
+      "maxHp": 3.634824375021262e+30,
+      "resonancePct": 0.25
+    },
+    "sixPieceBasePanelUpliftPct": {
+      "atk": 48.64,
+      "def": 46.69,
+      "maxHp": 47.28
+    }
+  },
+  "equipUnequipAndSlotSafety": {
+    "deduplicatedByItemId": true,
+    "ringSlotCompatibilityPreserved": true,
+    "reEquipIdempotent": true,
+    "saveMigrationSafe": true
+  }
+}

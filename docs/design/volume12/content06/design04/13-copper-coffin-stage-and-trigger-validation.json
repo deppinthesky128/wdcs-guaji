@@ -1,0 +1,78 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-06..11",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+  "tierValidations": [
+    {
+      "tier": "I",
+      "expectedPhaseTransitions": 0,
+      "observedPhaseTransitions": 0,
+      "observedTriggers": {
+        "铜棺威压": 3,
+        "万古道震": 2,
+        "铜棺护道": 1
+      },
+      "shieldOnceOnlyVerified": true,
+      "counterWithinCap": true
+    },
+    {
+      "tier": "II",
+      "expectedPhaseTransitions": 1,
+      "observedPhaseTransitions": 1,
+      "observedTriggers": {
+        "古史回响": 4,
+        "phase_transition_2": 1,
+        "过去之世·溯源复原": 1
+      },
+      "healOnceOnlyNoRetrigger": true,
+      "counterWithinCap": true
+    },
+    {
+      "tier": "III",
+      "expectedPhaseTransitions": 2,
+      "observedPhaseTransitions": 2,
+      "observedTriggers": {
+        "截断法则": 8,
+        "归源反击": 3,
+        "phase_transition_2": 1,
+        "断今护道·一重": 1,
+        "phase_transition_3": 1,
+        "final_stage_atk_boost": 1,
+        "断今护道·二重": 1
+      },
+      "shieldsOncePerPhase": true,
+      "counterWithinCap": true,
+      "nonRecursiveCounterVerified": true
+    },
+    {
+      "tier": "IV",
+      "expectedPhaseTransitions": 3,
+      "observedPhaseTransitions": 3,
+      "observedTriggers": {
+        "过去之世·压制": 13,
+        "现在之世·截愈": 11,
+        "未来之世·反击": 3,
+        "phase_transition_2": 1,
+        "三世护道·P2": 1,
+        "phase_transition_3": 1,
+        "三世护道·P3": 1,
+        "phase_transition_4": 1,
+        "final_stage_atk_boost": 1,
+        "三世护道·P4": 1,
+        "三世归一·终段复苏": 1
+      },
+      "p4HealOnceOnly": true,
+      "shieldsOncePerPhase": true,
+      "counterWithinCap": true,
+      "prepWeakeningEffect": {
+        "withFullPrepShieldTotal": 2.9987999999999998e+32,
+        "withoutPrepShieldTotal": 3.528e+32,
+        "withFullPrepHealTotal": 8.330000000000002e+31,
+        "withoutPrepHealTotal": 9.800000000000002e+31,
+        "withFullPrepAvgTtkSec": 205.54,
+        "withoutPrepAvgTtkSec": 218.92
+      }
+    }
+  ]
+}

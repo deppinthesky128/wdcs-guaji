@@ -1,0 +1,80 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-21",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "STRUCTURE_FROZEN",
+  "anchors": [
+    {
+      "id": "ANC-01",
+      "origin": "AUDIT-01",
+      "title": "C06 全局怪物校准旁路（新怪物不受旧倍率表污染）",
+      "status": "PENDING_IMPL"
+    },
+    {
+      "id": "ANC-02",
+      "origin": "DESIGN-01/02/04",
+      "title": "独立首领机制生产接线（区域4首领+铜棺四档独立机制）",
+      "status": "PENDING_IMPL"
+    },
+    {
+      "id": "ANC-03",
+      "origin": "DESIGN-01/02/03",
+      "title": "统一奖励注册表（一次性/首胜/重复来源去重与幂等）",
+      "status": "PENDING_FROZEN_CONFIG"
+    },
+    {
+      "id": "ANC-04",
+      "origin": "DESIGN-02",
+      "title": "16 个重复探索节点首次奖励独立幂等键",
+      "status": "PENDING_IMPL"
+    },
+    {
+      "id": "ANC-05",
+      "origin": "DESIGN-03",
+      "title": "历史丹药 useItem 入口统一 510 上限校验（零回扣）",
+      "status": "PENDING_IMPL"
+    },
+    {
+      "id": "ANC-06",
+      "origin": "DESIGN-03",
+      "title": "历史 4 项 V12 基础成就幂等补发（295M 铜钱 + 510 普通属性点）",
+      "status": "PENDING_IMPL"
+    },
+    {
+      "id": "ANC-07",
+      "origin": "DESIGN-04",
+      "title": "三世铜棺在线专属迁移与既有离线活动安全中止",
+      "status": "PENDING_IMPL"
+    },
+    {
+      "id": "ANC-08",
+      "origin": "DESIGN-03/04",
+      "title": "铜棺四档共享刷新（3600/5400/7200/10800s，由上次胜档决定）",
+      "status": "PENDING_IMPL"
+    },
+    {
+      "id": "ANC-09",
+      "origin": "DESIGN-01~04",
+      "title": "C06 完整自然成长端到端实跑验收",
+      "status": "PENDING_FINAL"
+    },
+    {
+      "id": "ANC-10",
+      "origin": "DESIGN-01~04",
+      "title": "真实浏览器端 UI/存档/战斗综合验证",
+      "status": "PENDING_FINAL"
+    },
+    {
+      "id": "ANC-11",
+      "origin": "DESIGN-01",
+      "title": "历史 DESIGN-01 测试动态 HEAD 范围守卫问题（不得修改历史测试，固定父提交独立核验）",
+      "status": "CLOSED_BY_RULING"
+    },
+    {
+      "id": "ANC-12",
+      "origin": "DESIGN-04",
+      "title": "铜棺四档最终数值与 6 件终极装备属性待 FROZEN-CONFIG 正式冻结",
+      "status": "PENDING_FROZEN_CONFIG"
+    }
+  ]
+}

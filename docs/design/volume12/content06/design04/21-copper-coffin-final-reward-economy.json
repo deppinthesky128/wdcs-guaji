@@ -1,0 +1,55 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-18",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "DESIGN_CALIBRATED_CANDIDATE",
+  "firstClearTotalPointsFrozenTarget": 24000,
+  "firstWinExcludesRepeatPoints": true,
+  "repeatPointsStartFromSecondLegalWin": true,
+  "tiers": [
+    {
+      "tier": "I",
+      "marks": 1,
+      "firstClearPoints": 2000,
+      "repeatPoints": 500,
+      "sharedRespawnSec": 3600,
+      "calibratedAvgTtkSec": 56.26,
+      "effectiveRepeatPointsPerHour": 492.31,
+      "peerPurificationBattleAttrPerHour": 1300,
+      "replacesPurificationBattle": false
+    },
+    {
+      "tier": "II",
+      "marks": 3,
+      "firstClearPoints": 4000,
+      "repeatPoints": 1200,
+      "sharedRespawnSec": 5400,
+      "calibratedAvgTtkSec": 83.5,
+      "effectiveRepeatPointsPerHour": 787.82,
+      "peerPurificationBattleAttrPerHour": 1800,
+      "replacesPurificationBattle": false
+    },
+    {
+      "tier": "III",
+      "marks": 8,
+      "firstClearPoints": 7000,
+      "repeatPoints": 2500,
+      "sharedRespawnSec": 7200,
+      "calibratedAvgTtkSec": 130,
+      "effectiveRepeatPointsPerHour": 1227.83,
+      "peerPurificationBattleAttrPerHour": 2600,
+      "replacesPurificationBattle": false
+    },
+    {
+      "tier": "IV",
+      "marks": 20,
+      "firstClearPoints": 11000,
+      "repeatPoints": 6000,
+      "sharedRespawnSec": 10800,
+      "calibratedAvgTtkSec": 205.54,
+      "effectiveRepeatPointsPerHour": 1962.65,
+      "peerPurificationBattleAttrPerHour": 3800,
+      "replacesPurificationBattle": false
+    }
+  ]
+}

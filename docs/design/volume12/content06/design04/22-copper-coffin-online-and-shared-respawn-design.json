@@ -1,0 +1,20 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-18/20",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "STRUCTURE_FROZEN",
+  "singleSharedRespawnAuthority": {
+    "canonicalBossId": "special_boss_copper_coffin_lord",
+    "sharedRespawnKey": "bossRespawns.special_boss_copper_coffin_lord",
+    "lastVictoryTierDeterminesNextCooldown": true,
+    "switchingTierCannotClearCooldown": true,
+    "offlineCombatCannotEarnCoffinRewards": true,
+    "clockRollbackGuard": "lastSettledAt monotonic guard; cooldown remaining never reduced by negative wall-clock delta."
+  },
+  "respawnSecByLastVictoryTier": {
+    "I": 3600,
+    "II": 5400,
+    "III": 7200,
+    "IV": 10800
+  }
+}

@@ -1,0 +1,628 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-22/23",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "verdict": "DESIGN_04_VALIDATED_READY_FOR_GPT_FREEZE_REVIEW",
+  "totalInvariants": 96,
+  "passedInvariants": 96,
+  "failedInvariants": 0,
+  "invariants": [
+    {
+      "id": "INV-01",
+      "desc": "AUDIT-01 16 assets present",
+      "pass": true
+    },
+    {
+      "id": "INV-02",
+      "desc": "DESIGN-01 26 assets present",
+      "pass": true
+    },
+    {
+      "id": "INV-03",
+      "desc": "DESIGN-02 25 assets present",
+      "pass": true
+    },
+    {
+      "id": "INV-04",
+      "desc": "DESIGN-03 26 assets present",
+      "pass": true
+    },
+    {
+      "id": "INV-05",
+      "desc": "REALMS.length === 30",
+      "pass": true
+    },
+    {
+      "id": "INV-06",
+      "desc": "SAVE_SCHEMA_VERSION === 9",
+      "pass": true
+    },
+    {
+      "id": "INV-07",
+      "desc": "V12_STRENGTHENING_MAX_LEVEL === 20",
+      "pass": true
+    },
+    {
+      "id": "INV-08",
+      "desc": "VOLUME12_DAO_TRACE_MAX === 150",
+      "pass": true
+    },
+    {
+      "id": "INV-09",
+      "desc": "Zero tracked production/test/design01-03 files modified",
+      "pass": true
+    },
+    {
+      "id": "INV-10",
+      "desc": "main protected baseline untouched",
+      "pass": true
+    },
+    {
+      "id": "INV-11",
+      "desc": "Upstream handoffs exclude Copper Coffin 24000 pts",
+      "pass": true
+    },
+    {
+      "id": "INV-12",
+      "desc": "No beyond-Jidao player realm breakthrough opened",
+      "pass": true
+    },
+    {
+      "id": "INV-13",
+      "desc": "No P11, C12, Vol13, ancestor revival, or plateau restoration",
+      "pass": true
+    },
+    {
+      "id": "INV-14",
+      "desc": "Primordial attribute permanent growth unbounded",
+      "pass": true
+    },
+    {
+      "id": "INV-15",
+      "desc": "Canonical boss id preserved (special_boss_copper_coffin_lord)",
+      "pass": true
+    },
+    {
+      "id": "INV-16",
+      "desc": "Legacy boss stats audited (3.14e39 / 8.57e36 / 3.95e36 / 21600)",
+      "pass": true
+    },
+    {
+      "id": "INV-17",
+      "desc": "Legacy entry map endgame_beyond_jidao_domain preserved",
+      "pass": true
+    },
+    {
+      "id": "INV-18",
+      "desc": "Tier I direct post-true-ending entry enabled",
+      "pass": true
+    },
+    {
+      "id": "INV-19",
+      "desc": "Tiers II-IV enforce EX-Q08 + prior clear + era proof",
+      "pass": true
+    },
+    {
+      "id": "INV-20",
+      "desc": "All 4 tiers online-only",
+      "pass": true
+    },
+    {
+      "id": "INV-21",
+      "desc": "Offline coffin migration safe-stop without rewards",
+      "pass": true
+    },
+    {
+      "id": "INV-22",
+      "desc": "Offline coffin migration does not affect normal offline idle",
+      "pass": true
+    },
+    {
+      "id": "INV-23",
+      "desc": "At least 24 legal panels constructed (26 built)",
+      "pass": true
+    },
+    {
+      "id": "INV-24",
+      "desc": "Covers 0h unclaimed, 25,900, and 34,730 C05 panels",
+      "pass": true
+    },
+    {
+      "id": "INV-25",
+      "desc": "Covers 0 / partial / 510 pills",
+      "pass": true
+    },
+    {
+      "id": "INV-26",
+      "desc": "Covers +12/+15/+18/+20 enhancement levels",
+      "pass": true
+    },
+    {
+      "id": "INV-27",
+      "desc": "Covers no-crown, no-netherworld, no-coffin-gear panels",
+      "pass": true
+    },
+    {
+      "id": "INV-28",
+      "desc": "Covers balanced, atk-lean, def-lean, hp-lean, full-atk allocations",
+      "pass": true
+    },
+    {
+      "id": "INV-29",
+      "desc": "All panel stats are finite positive numbers",
+      "pass": true
+    },
+    {
+      "id": "INV-30",
+      "desc": "No forged stats or fake explore bonuses",
+      "pass": true
+    },
+    {
+      "id": "INV-31",
+      "desc": "No target-tier first-clear or unobtained gear in panels",
+      "pass": true
+    },
+    {
+      "id": "INV-32",
+      "desc": "Candidate C06 panels tagged CANDIDATE_ENGINE_INJECTED",
+      "pass": true
+    },
+    {
+      "id": "INV-33",
+      "desc": "4 tiers strictly monotonic in HP",
+      "pass": true
+    },
+    {
+      "id": "INV-34",
+      "desc": "4 tiers strictly monotonic in ATK",
+      "pass": true
+    },
+    {
+      "id": "INV-35",
+      "desc": "4 tiers strictly monotonic in DEF",
+      "pass": true
+    },
+    {
+      "id": "INV-36",
+      "desc": "Non-HP combat params calibrated across all 4 tiers",
+      "pass": true
+    },
+    {
+      "id": "INV-37",
+      "desc": "Tier I single stage with 铜棺威压/万古道震/铜棺护道",
+      "pass": true
+    },
+    {
+      "id": "INV-38",
+      "desc": "Tier II 2 stages (55%) with 6% once-only heal & 古史回响",
+      "pass": true
+    },
+    {
+      "id": "INV-39",
+      "desc": "Tier III 3 stages (70%/35%) with 截断/3x4%反击/2x10%护盾/+15%攻",
+      "pass": true
+    },
+    {
+      "id": "INV-40",
+      "desc": "Tier IV 4 stages (75%/50%/25%) with 三世机制/3x12%护盾/10%回血/+25%攻",
+      "pass": true
+    },
+    {
+      "id": "INV-41",
+      "desc": "All mechanism assets explicitly marked wiredInProductionSource=false",
+      "pass": true
+    },
+    {
+      "id": "INV-42",
+      "desc": "Three-era prep maps EX-06/07/08 & EX-Q07/08 with snapshot rule",
+      "pass": true
+    },
+    {
+      "id": "INV-43",
+      "desc": "All puzzles hard-gate forbidden in prep design",
+      "pass": true
+    },
+    {
+      "id": "INV-44",
+      "desc": "Calibration history documents R0..R3 iterations",
+      "pass": true
+    },
+    {
+      "id": "INV-45",
+      "desc": "Legacy 3.14e39 production boss baseline fails in 0h legal combat",
+      "pass": true
+    },
+    {
+      "id": "INV-46",
+      "desc": "Tier I rec & no-netherwin 5/5 within 45-90s TTK",
+      "pass": true
+    },
+    {
+      "id": "INV-47",
+      "desc": "Tier II rec & no-nether win 5/5 within 60-120s TTK",
+      "pass": true
+    },
+    {
+      "id": "INV-48",
+      "desc": "Tier III rec, no-nether & no-crown win 5/5 within 90-180s TTK",
+      "pass": true
+    },
+    {
+      "id": "INV-49",
+      "desc": "Tier IV rec, no-nether & no-crown win 5/5 within 120-240s TTK",
+      "pass": true
+    },
+    {
+      "id": "INV-50",
+      "desc": "Low-spec controls fail on Tier II/III/IV",
+      "pass": true
+    },
+    {
+      "id": "INV-51",
+      "desc": "High-spec Tier IV fast-win 5/5 faster than recommended",
+      "pass": true
+    },
+    {
+      "id": "INV-52",
+      "desc": "Tier I shield triggers at most once",
+      "pass": true
+    },
+    {
+      "id": "INV-53",
+      "desc": "Tier II heal triggers once without retriggering phase",
+      "pass": true
+    },
+    {
+      "id": "INV-54",
+      "desc": "Tier III 2 phase transitions & counter <= 3",
+      "pass": true
+    },
+    {
+      "id": "INV-55",
+      "desc": "Tier IV 3 phase transitions, P4 heal once, counter <= 3",
+      "pass": true
+    },
+    {
+      "id": "INV-56",
+      "desc": "Three-era prep measurably reduces Tier IV shield & heal totals",
+      "pass": true
+    },
+    {
+      "id": "INV-57",
+      "desc": "Fixed seeds are strictly [7, 42, 99, 12345, 777]",
+      "pass": true
+    },
+    {
+      "id": "INV-58",
+      "desc": "Stat-only CANDIDATE_ENGINE_INJECTED rows distinct from MECHANISM_SIMULATION_ONLY",
+      "pass": true
+    },
+    {
+      "id": "INV-59",
+      "desc": "Complete no-crown no-nether 4-tier legal route provided",
+      "pass": true
+    },
+    {
+      "id": "INV-60",
+      "desc": "Route hours fall within soft targets (0/60/240/720h)",
+      "pass": true
+    },
+    {
+      "id": "INV-61",
+      "desc": "Fixed time hard-gate forbidden",
+      "pass": true
+    },
+    {
+      "id": "INV-62",
+      "desc": "Tier II zero-terminal-gear route wins 5/5",
+      "pass": true
+    },
+    {
+      "id": "INV-63",
+      "desc": "All 6 formal terminal equipment IDs preserved",
+      "pass": true
+    },
+    {
+      "id": "INV-64",
+      "desc": "All 6 slots match weapon/helmet/top/shoes/ring1/necklace",
+      "pass": true
+    },
+    {
+      "id": "INV-65",
+      "desc": "Total exchange marks === 275",
+      "pass": true
+    },
+    {
+      "id": "INV-66",
+      "desc": "Every piece core stat uplift within 10%-25% soft target vs V12 peer",
+      "pass": true
+    },
+    {
+      "id": "INV-67",
+      "desc": "Copper coffin weapon upgraded far above obsolete 4.8e21 baseline",
+      "pass": true
+    },
+    {
+      "id": "INV-68",
+      "desc": "6-piece base panel uplift at +15 within 30%-60% soft target",
+      "pass": true
+    },
+    {
+      "id": "INV-69",
+      "desc": "Resonance tiers 2/4/6 additive +5%/+8%/+12% = 25%",
+      "pass": true
+    },
+    {
+      "id": "INV-70",
+      "desc": "Resonance NEVER amplifies post-M_panel primordial attribute bonus",
+      "pass": true
+    },
+    {
+      "id": "INV-71",
+      "desc": "Strengthening curve covers +0..+20 with 1+0.1*lv",
+      "pass": true
+    },
+    {
+      "id": "INV-72",
+      "desc": "Strengthening 100% success, no downgrade, no break, no +21",
+      "pass": true
+    },
+    {
+      "id": "INV-73",
+      "desc": "Single piece +20 material totals match DESIGN-03 (2000/1500/1250/300)",
+      "pass": true
+    },
+    {
+      "id": "INV-74",
+      "desc": "Six pieces +20 material totals match DESIGN-03 (12000/9000/7500/1800)",
+      "pass": true
+    },
+    {
+      "id": "INV-75",
+      "desc": "Original 12 V12 strengthening rules untouched",
+      "pass": true
+    },
+    {
+      "id": "INV-76",
+      "desc": "Replacement comparisons verified at +12, +15, +20",
+      "pass": true
+    },
+    {
+      "id": "INV-77",
+      "desc": "Legacy copper coffin migration preserves instance/affixes/enhance without cloning",
+      "pass": true
+    },
+    {
+      "id": "INV-78",
+      "desc": "Legacy copper coffin never counts as tier clear proof or auto-grants marks",
+      "pass": true
+    },
+    {
+      "id": "INV-79",
+      "desc": "Beyond pill cap === 510 with unified legacy useItem enforcement & zero clawback",
+      "pass": true
+    },
+    {
+      "id": "INV-80",
+      "desc": "Panel hitRate 1.287 clamped to <= 0.98 effective hit chance in real combat",
+      "pass": true
+    },
+    {
+      "id": "INV-81",
+      "desc": "Panel dodgeRate 0.936 yields realistic mitigated effective dodge < 0.75",
+      "pass": true
+    },
+    {
+      "id": "INV-82",
+      "desc": "Joint pill x equipment matrix covers 0/255/510 pills & 0/1/3/6 pieces",
+      "pass": true
+    },
+    {
+      "id": "INV-83",
+      "desc": "First-clear attribute points total === 24,000 (2000+4000+7000+11000)",
+      "pass": true
+    },
+    {
+      "id": "INV-84",
+      "desc": "First win excludes repeat points; repeat starts from 2nd win",
+      "pass": true
+    },
+    {
+      "id": "INV-85",
+      "desc": "Copper Coffin repeat pts/h NEVER replaces peer purification battle",
+      "pass": true
+    },
+    {
+      "id": "INV-86",
+      "desc": "Shared respawn 3600/5400/7200/10800s governed by last victory tier",
+      "pass": true
+    },
+    {
+      "id": "INV-87",
+      "desc": "Integrated endgame closure covers all 10 horizons (0h..365d)",
+      "pass": true
+    },
+    {
+      "id": "INV-88",
+      "desc": "Integrated closure strictly monotonic with no stat decay or dynamic boss scaling",
+      "pass": true
+    },
+    {
+      "id": "INV-89",
+      "desc": "Save safety covers Schema 9, 6 slots, WDCS1, single activity slot",
+      "pass": true
+    },
+    {
+      "id": "INV-90",
+      "desc": "Bad ending read-only & C05 ending authority preserved",
+      "pass": true
+    },
+    {
+      "id": "INV-91",
+      "desc": "Combat safety enforces clock rollback guard, offline abort & reward idempotency",
+      "pass": true
+    },
+    {
+      "id": "INV-92",
+      "desc": "Historical anchor ledger retains all 11 mandatory items + freeze anchor (12 total)",
+      "pass": true
+    },
+    {
+      "id": "INV-93",
+      "desc": "DESIGN-01 historical scope test issue recorded without mutating historical test",
+      "pass": true
+    },
+    {
+      "id": "INV-94",
+      "desc": "FROZEN-CONFIG handoff ready without prematurely starting FROZEN-CONFIG or IMPL",
+      "pass": true
+    },
+    {
+      "id": "INV-95",
+      "desc": "In-memory ITEMS and MONSTERS cleanly restored after calibration",
+      "pass": true
+    },
+    {
+      "id": "INV-96",
+      "desc": "All 27 prior assets materialized cleanly before validation manifest",
+      "pass": true
+    }
+  ],
+  "sha256Manifest": [
+    {
+      "file": "01-final-production-authority-map.json",
+      "bytes": 2155,
+      "sha256": "62327fd593aff7910d5f166dd981b0e8a243c1814243c4ede56eacfcb8190f1a"
+    },
+    {
+      "file": "02-worldview-and-realm-final-boundary.json",
+      "bytes": 743,
+      "sha256": "e054488945e4fca9db3bd27028ccb6b8b8b3ca1e54a3292a3138162c8793c7d8"
+    },
+    {
+      "file": "03-copper-coffin-entry-and-tier-gate-design.json",
+      "bytes": 2139,
+      "sha256": "608f8736f6ede6686f4748e60308e8d4c77a4b9e006e7db28e19196ca03c949b"
+    },
+    {
+      "file": "04-legal-first-clear-panel-provenance.json",
+      "bytes": 37001,
+      "sha256": "24796bd1974e01b5eb92d9885365960d5da94d57c27a83e46809c0c1da18598b"
+    },
+    {
+      "file": "05-copper-coffin-tier-stat-candidates.json",
+      "bytes": 3180,
+      "sha256": "20b20d0c9d6c4f304917a925eba68b3901f737acde7ff77a9307d9305421300c"
+    },
+    {
+      "file": "06-copper-coffin-tier1-mechanism.json",
+      "bytes": 1246,
+      "sha256": "b5cae314f609ba304fa072a2c1994d3c85fb46b65d2b40c7afa087502702833b"
+    },
+    {
+      "file": "07-copper-coffin-tier2-mechanism.json",
+      "bytes": 1321,
+      "sha256": "89bac5ade32b114c49b63abec79da0e0b03d20fbd43f0ebfc860b6489afe247a"
+    },
+    {
+      "file": "08-copper-coffin-tier3-mechanism.json",
+      "bytes": 1755,
+      "sha256": "cf6fb44512bda0e543a9842a805ed4dfeefc9f2cece0e5845c6f7e097cac202c"
+    },
+    {
+      "file": "09-copper-coffin-tier4-mechanism.json",
+      "bytes": 2272,
+      "sha256": "a4cd46c29df6ff29d7cf5d7c16eeb2d8419822db6d21cf19bf525df16b9a9aff"
+    },
+    {
+      "file": "10-three-era-investigation-combat-preparation.json",
+      "bytes": 2076,
+      "sha256": "a96c174c86e8249723bee93a91f19552184d175e63f5b363f6a44308e34a370f"
+    },
+    {
+      "file": "11-copper-coffin-calibration-history.json",
+      "bytes": 2622,
+      "sha256": "7b2e677c2d50085aadc598304a7761568a0ae1016fbdad50742ff529b5a61da9"
+    },
+    {
+      "file": "12-copper-coffin-combat-matrix.json",
+      "bytes": 75032,
+      "sha256": "766fec49e303909697d9ad72a639ab99aa10f22b8d16b37602b221a39a5dcfec"
+    },
+    {
+      "file": "13-copper-coffin-stage-and-trigger-validation.json",
+      "bytes": 2228,
+      "sha256": "22995011474cc06aef94761633ad92e0910bc6e86181c5b8ae82f23396f02c07"
+    },
+    {
+      "file": "14-legal-four-tier-progression-route.json",
+      "bytes": 3533,
+      "sha256": "869e838087ad8b070fb3401f842d3c2188e008afa64123e9f9a88607d5fe3639"
+    },
+    {
+      "file": "15-terminal-equipment-base-stat-candidates.json",
+      "bytes": 4896,
+      "sha256": "d129f0bebe557fcac171469d538f5aaa16c5c248f4d42fb87a054a582fb91bd3"
+    },
+    {
+      "file": "16-terminal-equipment-resonance-design.json",
+      "bytes": 1633,
+      "sha256": "f62829f550ba8bf5ee631359b9e4723a0f957e4b005414ae77336869e29944f9"
+    },
+    {
+      "file": "17-terminal-equipment-strengthening-curve.json",
+      "bytes": 4600,
+      "sha256": "dc0a51e7949c0c708ad1fee87133e7c2d812ef8228a33dbdc95988656e65fbaf"
+    },
+    {
+      "file": "18-terminal-equipment-replacement-comparison.json",
+      "bytes": 1500,
+      "sha256": "168357c8249a6c167f326c5c8e8ea1deba786c703f671395fc52dcccae86c946"
+    },
+    {
+      "file": "19-legacy-equipment-migration-design.json",
+      "bytes": 978,
+      "sha256": "2229d8672085f97f11f750b82d9c77799138378d5468afcf84040427b5a2c66e"
+    },
+    {
+      "file": "20-beyond-pill-and-equipment-panel-matrix.json",
+      "bytes": 15002,
+      "sha256": "d6fd1b497af7073ec8f73dc734dd7e2528d7b2d4b9574071a34763247020fd25"
+    },
+    {
+      "file": "21-copper-coffin-final-reward-economy.json",
+      "bytes": 1579,
+      "sha256": "5ccf1e5b1a33443825210c6e9643b6aef448db6a3cf9a01e381f340d4d6861bc"
+    },
+    {
+      "file": "22-copper-coffin-online-and-shared-respawn-design.json",
+      "bytes": 699,
+      "sha256": "82739100d333f5894ce7b5854bf92036bdbc891ab24d5d680690a8170c6495bf"
+    },
+    {
+      "file": "23-integrated-endgame-growth-projection.json",
+      "bytes": 4014,
+      "sha256": "e25875b173660b23d41f108d31e58a96b9ed74974b7d82cd615bf8fc8cfc3654"
+    },
+    {
+      "file": "24-terminal-combat-and-save-safety-design.json",
+      "bytes": 1053,
+      "sha256": "b20620480501ce8aacde1ab34d0305dea3d191bdee5f565660e635fd71b6fb19"
+    },
+    {
+      "file": "25-content06-historical-anchor-ledger.json",
+      "bytes": 2413,
+      "sha256": "720e3175e6bdbc8d2490a666fad8c4357d226aad921b6758dffcf1caba9da464"
+    },
+    {
+      "file": "26-frozen-config-handoff.json",
+      "bytes": 3974,
+      "sha256": "171a5aa89dc919aa3f5a40da01114674249cc2ee2d947151ad1edddf6828564a"
+    },
+    {
+      "file": "27-design04-calibration-summary.json",
+      "bytes": 1106,
+      "sha256": "5b2af36484f80c1dda34c43e73b137b1e2907c502439b6aa22bb152ec2544d11"
+    }
+  ]
+}

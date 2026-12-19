@@ -1,0 +1,30 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-20",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "STRUCTURE_FROZEN",
+  "saveAuthority": {
+    "schemaVersion": 9,
+    "saveSlots": 6,
+    "exportFormatPrefix": "WDCS1",
+    "singleActivitySlotPreserved": true,
+    "badEndingReadOnlyPreserved": true,
+    "trueEndingLegalWritePreserved": true,
+    "c05TerminalEndingAuthorityUntouched": true
+  },
+  "combatSafetyRules": {
+    "onlineOnlyCopperCoffin": true,
+    "bossTierSnapshotCapturedAtStart": true,
+    "prepSnapshotCapturedAtStart": true,
+    "phaseStatePersistedInCombatSession": true,
+    "exitOrRestartResetsPhaseAndShieldCleanly": true,
+    "deathClearsActiveCombatWithoutReward": true,
+    "importSaveResetsInFlightCoffinSession": true,
+    "clockRollbackCannotShortenRespawn": true,
+    "offlineSwitchAbortsCoffinWithoutReward": true,
+    "rewardIdempotencyLedgerRequired": true,
+    "nonRecursiveCounterEnforced": true,
+    "finiteShieldAndHealCapsEnforced": true,
+    "crossSlotIsolationEnforced": true
+  }
+}

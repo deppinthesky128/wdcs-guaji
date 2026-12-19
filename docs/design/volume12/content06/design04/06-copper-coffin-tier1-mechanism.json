@@ -1,0 +1,55 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-06",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "DESIGN_CALIBRATED_CANDIDATE",
+  "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+  "wiredInProductionSource": false,
+  "tier": 1,
+  "code": "I",
+  "name": "初窥铜棺",
+  "stageCount": 1,
+  "phaseThresholdsPct": [],
+  "mechanisms": {
+    "outputSuppress": {
+      "intervalSec": 15,
+      "ratio": 0.15,
+      "durationSec": 4,
+      "name": "铜棺威压"
+    },
+    "quakeBurst": {
+      "intervalSec": 20,
+      "atkMult": 1.5,
+      "name": "万古道震"
+    },
+    "shieldTriggers": [
+      {
+        "atHpPct": 40,
+        "maxHpRatio": 0.08,
+        "name": "铜棺护道"
+      }
+    ],
+    "healTriggers": []
+  },
+  "safetyGuarantees": {
+    "noRevive": true,
+    "noInfiniteShield": true,
+    "noInfiniteHeal": true,
+    "noMandatoryInstantKill": true,
+    "noManualInputHardGate": true,
+    "noDynamicBossScaling": true,
+    "noPhaseRetriggerOnHeal": true,
+    "noRecursiveCounter": true,
+    "noReuseTenAncestorRevivalAuthority": true
+  },
+  "noPillNoGearNoCrownNoNetherFirstWinRequired": true,
+  "stageBands": [
+    {
+      "stage": 1,
+      "hpRangePct": [
+        100,
+        0
+      ]
+    }
+  ]
+}

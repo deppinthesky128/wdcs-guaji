@@ -1,0 +1,62 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-13/15",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "evidenceGrade": "CANDIDATE_ENGINE_INJECTED",
+  "comparisons": [
+    {
+      "enhanceLevel": 12,
+      "beforeBasePanel": {
+        "atk": 7.215787800170586e+28,
+        "def": 2.4442762500106312e+29,
+        "maxHp": 2.4679687500170104e+30
+      },
+      "afterBasePanel": {
+        "atk": 9.615079890213234e+28,
+        "def": 3.25945620001329e+29,
+        "maxHp": 3.298153950021263e+30
+      },
+      "upliftPct": {
+        "atk": 33.25,
+        "def": 33.35,
+        "maxHp": 33.64
+      }
+    },
+    {
+      "enhanceLevel": 15,
+      "beforeBasePanel": {
+        "atk": 7.215787800170586e+28,
+        "def": 2.4442762500106312e+29,
+        "maxHp": 2.4679687500170104e+30
+      },
+      "afterBasePanel": {
+        "atk": 1.0725594750213234e+29,
+        "def": 3.585465000013289e+29,
+        "maxHp": 3.634824375021262e+30
+      },
+      "upliftPct": {
+        "atk": 48.64,
+        "def": 46.69,
+        "maxHp": 47.28
+      }
+    },
+    {
+      "enhanceLevel": 20,
+      "beforeBasePanel": {
+        "atk": 8.658945360170589e+28,
+        "def": 2.9331315000106316e+29,
+        "maxHp": 2.96156250001701e+30
+      },
+      "afterBasePanel": {
+        "atk": 1.2870713700213233e+29,
+        "def": 4.30255800001329e+29,
+        "maxHp": 4.361789250021263e+30
+      },
+      "upliftPct": {
+        "atk": 48.64,
+        "def": 46.69,
+        "maxHp": 47.28
+      }
+    }
+  ]
+}

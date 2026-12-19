@@ -1,0 +1,23 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-16",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "STRUCTURE_FROZEN",
+  "legacyItemId": "eq_mod_three_era_copper_coffin",
+  "productionLookupAudit": {
+    "statsSystemReadsTemplateByItemId": true,
+    "inventoryInstanceStoresUidRarityEnhanceAffixesOnly": true,
+    "templateUpdateSufficientForStandardInstances": true,
+    "snapshotFallbackMigrationRule": "若历史存档实例携带任何旧 baseStats 快照字段，加载迁移时以权威模板覆盖旧快照，完整保留 uid/rarity/enhanceLevel/affixes/equippedSlot。"
+  },
+  "migrationGuarantees": {
+    "preserveLegacyInstance": true,
+    "preserveLegalAffixes": true,
+    "preserveLegalEnhanceLevel": true,
+    "preserveOwnershipAndSlot": true,
+    "forbidDuplicateCloning": true,
+    "forbidDeletingLegacyItem": true,
+    "forbidTreatingLegacyItemAsTierClearProof": true,
+    "forbidAutoGrantingMarksOrFirstClearRewards": true
+  }
+}

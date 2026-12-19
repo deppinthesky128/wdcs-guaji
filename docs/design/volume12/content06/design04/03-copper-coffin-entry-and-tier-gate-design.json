@@ -1,0 +1,66 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-03",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "STRUCTURE_FROZEN",
+  "canonicalBossId": "special_boss_copper_coffin_lord",
+  "forbidFourSeparateBossEntities": true,
+  "legacyProductionStatsAudit": {
+    "hp": 3.14e+39,
+    "atk": 8.57e+36,
+    "def": 3.95e+36,
+    "respawnSec": 21600,
+    "retiredAsC06BalanceBaseline": true,
+    "reason": "旧生产数值 3.14e39/8.57e36/3.95e36 属于历史占位/旧倍率体系，高出合法真结局后面板 8~9 个数量级，不再作为 C06 正式平衡依据。"
+  },
+  "legacyMapCompatibility": {
+    "legacyMapId": "endgame_beyond_jidao_domain",
+    "canonicalArenaMapId": "map_v12_c06_exb01_copper_coffin_arena",
+    "preserveLegacyMapEntry": true,
+    "tier1DirectPostTrueEndingAccess": true,
+    "tier2To4GateRules": [
+      {
+        "tier": 2,
+        "code": "II",
+        "name": "溯古镇渊",
+        "prerequisites": [
+          "quest_complete:EX-Q08",
+          "boss_tier_clear:tier_1",
+          "three_era_proof:past"
+        ]
+      },
+      {
+        "tier": 3,
+        "code": "III",
+        "name": "断今截道",
+        "prerequisites": [
+          "quest_complete:EX-Q08",
+          "boss_tier_clear:tier_2",
+          "three_era_proof:present"
+        ]
+      },
+      {
+        "tier": 4,
+        "code": "IV",
+        "name": "三世归一",
+        "prerequisites": [
+          "quest_complete:EX-Q08",
+          "boss_tier_clear:tier_3",
+          "three_era_proof:future"
+        ]
+      }
+    ]
+  },
+  "onlineOnlyRuling": {
+    "allFourTiersOnlineOnly": true,
+    "offlineCopperCoffinMigration": {
+      "detectLegacyOfflineActivityMonsterId": "special_boss_copper_coffin_lord",
+      "actionOnLoadOrOfflineSettle": "SAFE_STOP_WITHOUT_REWARD",
+      "settleFakeVictory": false,
+      "grantMarksOffline": false,
+      "grantFirstClearOffline": false,
+      "affectNormalOfflineIdle": false,
+      "userNotice": "三世铜棺四档挑战已规范为在线专属，既有离线铜棺战斗已安全中止且不产生虚假结算，普通离线挂机不受影响。"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D04-07",
+  "generatedAt": "2026-12-20T01:30:00.000Z",
+  "freezeStatus": "DESIGN_CALIBRATED_CANDIDATE",
+  "evidenceGrade": "MECHANISM_SIMULATION_ONLY",
+  "wiredInProductionSource": false,
+  "tier": 2,
+  "code": "II",
+  "name": "溯古镇渊",
+  "stageCount": 2,
+  "phaseThresholdsPct": [
+    55
+  ],
+  "mechanisms": {
+    "outputSuppress": {
+      "intervalSec": 18,
+      "ratio": 0.2,
+      "durationSec": 5,
+      "name": "古史回响"
+    },
+    "shieldTriggers": [],
+    "healTriggers": [
+      {
+        "atHpPct": 55,
+        "maxHpRatio": 0.06,
+        "name": "过去之世·溯源复原"
+      }
+    ]
+  },
+  "safetyGuarantees": {
+    "noRevive": true,
+    "noInfiniteShield": true,
+    "noInfiniteHeal": true,
+    "noMandatoryInstantKill": true,
+    "noManualInputHardGate": true,
+    "noDynamicBossScaling": true,
+    "noPhaseRetriggerOnHeal": true,
+    "noRecursiveCounter": true,
+    "noReuseTenAncestorRevivalAuthority": true
+  },
+  "theme": "过去之世与溯源法则",
+  "stageBands": [
+    {
+      "stage": 1,
+      "hpRangePct": [
+        100,
+        55
+      ]
+    },
+    {
+      "stage": 2,
+      "hpRangePct": [
+        55,
+        0
+      ]
+    }
+  ],
+  "healTriggersOnceOnly": true,
+  "preparationWeakensMechanism": [
+    "past"
+  ]
+}
