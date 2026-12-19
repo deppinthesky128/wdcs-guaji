@@ -394,7 +394,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
 
     assert.equal(triggerAltarFinalBattle(state, 'force').ok, true);
     for (const idx of [0, 1, 2, 3] as const) {
-      const hit = attackAltarSourceNode(state, idx, 1.0e29);
+      const hit = attackAltarSourceNode(state, idx, 1.0e35);
       assert.equal(hit.nodeDestroyed, true);
     }
     assert.deepEqual(state.volume12?.altarFinalBattle.nodesRemaining, [false, false, false, false]);
@@ -453,7 +453,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
     syncVolume12Progress(state);
     triggerAltarFinalBattle(state, 'force');
-    for (const idx of [0, 1, 2, 3] as const) attackAltarSourceNode(state, idx, 1.0e29);
+    for (const idx of [0, 1, 2, 3] as const) attackAltarSourceNode(state, idx, 1.0e35);
     assert.equal(state.volume12?.altarFinalBattle.ancestorsTerminated, false);
     assert.equal(state.volume12?.ancestorsTracker['v12_boss_ancestor_01_gaoyang']?.suppressedCount, 1);
     assert.equal(state.volume12?.ancestorsTracker['v12_boss_ancestor_01_gaoyang']?.permanentlyTerminated, false);
@@ -526,7 +526,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     grantPlotFlag(trueEnd, 'flag_v12_consciousness_interference_blocked');
     syncVolume12Progress(trueEnd);
     assert.equal(triggerAltarFinalBattle(trueEnd, 'force').ok, true);
-    for (const idx of [0, 1, 2, 3] as const) attackAltarSourceNode(trueEnd, idx, 1.0e29);
+    for (const idx of [0, 1, 2, 3] as const) attackAltarSourceNode(trueEnd, idx, 1.0e35);
     testRecordV12CombatVictory(trueEnd, 'v12_boss_plateau_consciousness');
     const resTrue = resolveVolume12Ending(trueEnd, 'shatter_origin');
     assert.equal(resTrue.ending, 'shatter_origin');
@@ -594,7 +594,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     assert.equal(state.volume12?.r29StageId, 'r29_jidao_deep');
     state.currentMapId = 'xii_m24_primordial_ultimate_altar';
     assert.equal(triggerAltarFinalBattle(state, 'force').ok, true);
-    for (const idx of [0, 1, 2, 3] as const) attackAltarSourceNode(state, idx, 1.0e29);
+    for (const idx of [0, 1, 2, 3] as const) attackAltarSourceNode(state, idx, 1.0e35);
     assert.equal(
       startCombatActivity(state, 'xii_m24_primordial_ultimate_altar', 'v12_boss_plateau_consciousness', true).ok,
       true

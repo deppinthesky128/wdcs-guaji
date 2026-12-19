@@ -404,9 +404,10 @@ describe('Stage XII-CONTENT-05-IMPL-C 十祖生灭录与终局生命权威', () 
     assert.equal(ledger.length, 157);
     assert.equal(once.reduce((a, r) => a + r.attrPoints, 0), 34730);
     assert.equal(once.reduce((a, r) => a + r.attrUnits, 0), 347300);
-    assert.equal(once.filter((r) => VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has(r.category)).reduce((a, r) => a + r.attrPoints, 0), 8830);
-    assert.equal(once.filter((r) => !VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has(r.category)).reduce((a, r) => a + r.attrPoints, 0), 25900);
-    assert.equal(VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has('terminal_true_ending_tx'), false);
+    // IMPL-D: all once categories activated (34,730 points / 347,300 units); no inactive once rows remain
+    assert.equal(once.filter((r) => VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has(r.category)).reduce((a, r) => a + r.attrPoints, 0), 34730);
+    assert.equal(once.filter((r) => !VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has(r.category)).reduce((a, r) => a + r.attrPoints, 0), 0);
+    assert.equal(VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has('terminal_true_ending_tx'), true);
     assert.equal(VOLUME12_DAO_TRACE_MAX, 150);
     const c05Dao = VOLUME12_DAO_TRACE_REWARD_SOURCES.filter((s: any) => ['xii_m22_myriad_ancestor_altar_periphery', M23, 'xii_m24_primordial_ultimate_altar'].includes(s.mapId));
     assert.equal(c05Dao.reduce((a: number, s: any) => a + s.amount, 0), 34);
@@ -421,11 +422,12 @@ describe('Stage XII-CONTENT-05-IMPL-C 十祖生灭录与终局生命权威', () 
       assert.equal(m.def, b.r1.def, `${b.bossId} def`);
     }
     // 高原意识未提前实施
-    assert.equal(VOLUME12_MONSTERS['v12_boss_plateau_consciousness'].hp, 3.6e29);
+    // IMPL-D: 高原意识终局数值冻结为 5.2e30（R1 11 位 Boss 不变）
+    assert.equal(VOLUME12_MONSTERS['v12_boss_plateau_consciousness'].hp, 5.2e30);
     assert.equal(VOLUME12_C05_LEDGER.length, 157);
   });
 
-  it('33-40, 46-47: 合法真结局原子永久寂灭、真结局后刷新/离线/导入拒绝、铜棺前置与 13000 点未发放、UI 生灭录', async () => {
+  it('33-40, 46-47: 合法真结局原子永久寂灭、真结局后刷新/离线/导入拒绝、铜棺前置与 13000 点联合权益仅一次、UI 生灭录', async () => {
     const state = await buildReadyEndgameState();
     assert.equal(evaluateReady(state), true);
     // 10 祖 legal suppression evidence via helper events + defeatedBosses
@@ -486,10 +488,14 @@ describe('Stage XII-CONTENT-05-IMPL-C 十祖生灭录与终局生命权威', () 
       // 真结局后导入恢复拒绝刷新
       assert.equal(checkBossAvailability(imp.state, VOLUME12_MONSTERS[anc0] as any, REAL_KILL_BASE_NOW + 870_000_000).available, false);
     }
-    // 13,000 点未提前发放：无 13,000 点 / 130,000 单位权益
+    // IMPL-D: 真结局与十祖永久寂灭联合事务结算 13,000 点 = 130,000 单位，仅一次、不拆分
     const entAfter = getV12C05PendingEntitlementsOverview(state);
-    assert.equal(entAfter.records.some((r: any) => r.amountUnits >= 130000), false);
-    assert.equal(entAfter.totalUnits - beforeEnt <= 0, true, 'true ending must not inject 13,000 point reward');
+    const jointRows = entAfter.records.filter((r: any) => r.sourceId === 'c05_ledger_ten_ancestors_permanent_termination');
+    assert.equal(jointRows.length, 1);
+    assert.equal(jointRows[0].amountUnits, 130000);
+    // 该夹具经真实四柱首破(64,000) + 高原意识首杀(65,000) + 真结局联合事务(130,000) 合计 259,000 单位
+    assert.equal(entAfter.totalUnits - beforeEnt, 259000, 'IMPL-D terminal entitlements: pillars 64,000 + plateau 65,000 + joint 130,000');
+    assert.equal(entAfter.records.filter((r: any) => r.amountUnits >= 130000).length, 1, 'joint 13,000-point reward exactly once');
     // UI 十祖生灭录（真结局态）
     const htmlEnd = renderToStaticMarkup(
       React.createElement(Volume12View, {

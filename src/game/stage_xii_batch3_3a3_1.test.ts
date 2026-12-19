@@ -171,7 +171,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
     assert.equal(triggerAltarFinalBattle(state, 'force', 1500).ok, true);
     for (const idx of [0, 1, 2, 3] as const) {
-      assert.equal(attackAltarSourceNode(state, idx, 1.0e29).nodeDestroyed, true);
+      assert.equal(attackAltarSourceNode(state, idx, 1.0e35).nodeDestroyed, true);
     }
     assert.equal(
       startCombatActivity(state, VOLUME12_ALTAR_FINAL_MAP_ID, 'v12_boss_plateau_consciousness', true).ok,
@@ -201,7 +201,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     assert.equal(triggerAltarFinalBattle(state, 'force', 2000).ok, true);
     assert.equal(state.volume12?.altarFinalBattle.active, true);
     for (const idx of [0, 1, 2, 3] as const) {
-      assert.equal(attackAltarSourceNode(state, idx, 1.0e29).nodeDestroyed, true);
+      assert.equal(attackAltarSourceNode(state, idx, 1.0e35).nodeDestroyed, true);
     }
     assert.equal(
       startCombatActivity(state, VOLUME12_ALTAR_FINAL_MAP_ID, 'v12_boss_plateau_consciousness', false).ok,
@@ -298,7 +298,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
     assert.equal(triggerAltarFinalBattle(state, 'force', 2500).ok, true);
     for (const idx of [0, 1, 2, 3] as const) {
-      assert.equal(attackAltarSourceNode(state, idx, 1.0e29).nodeDestroyed, true);
+      assert.equal(attackAltarSourceNode(state, idx, 1.0e35).nodeDestroyed, true);
     }
     assert.equal(
       startCombatActivity(state, VOLUME12_ALTAR_FINAL_MAP_ID, 'v12_boss_plateau_consciousness', true).ok,
@@ -331,7 +331,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     state.volume12!.v12Corruption = 0;
     assert.equal(triggerAltarFinalBattle(state, 'force', 2800).ok, true);
     for (const idx of [0, 1, 2, 3] as const) {
-      assert.equal(attackAltarSourceNode(state, idx, 1.0e29).nodeDestroyed, true);
+      assert.equal(attackAltarSourceNode(state, idx, 1.0e35).nodeDestroyed, true);
     }
     assert.equal(
       startCombatActivity(state, VOLUME12_ALTAR_FINAL_MAP_ID, 'v12_boss_plateau_consciousness', true).ok,
@@ -372,7 +372,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
 
     assert.equal(triggerAltarFinalBattle(state, 'force', 3000).ok, true);
     for (const idx of [0, 1, 2, 3] as const) {
-      const hit = attackAltarSourceNode(state, idx, 1.0e29);
+      const hit = attackAltarSourceNode(state, idx, 1.0e35);
       assert.equal(hit.ok, true);
       assert.equal(hit.nodeDestroyed, true);
     }

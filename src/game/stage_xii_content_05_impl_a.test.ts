@@ -583,23 +583,22 @@ describe('Stage XII-CONTENT-05-IMPL-A: Terminal Exploration, Quests, Puzzles, Se
     assert.equal(ent.settlementStatus, 'pending_impl_e');
     assert.equal(ent.configVersion, 'c05-frozen-v1');
     assert.equal(ent.frequency, 'once');
-    // CONTENT-05-IMPL-B: 战斗权益类别（boss_first/boss_repeat/ancestor_first/ancestor_repeat/mob_repeat）已于 IMPL-B 激活；
-    // 仍未激活的祭坛节点/终局类别不可预领取（断言对象收敛为仍未激活的类别，未削弱防伪造覆盖）
+    // CONTENT-05-IMPL-D: 祭坛节点/高原意识/真结局联合权益类别已按正式生产事件激活；
+    // 未知来源仍拒绝，伪造/错误金额权益仍由 sanitize 清洗。
     for (const sid of [
       'c05_ledger_altar_source_flesh_first',
       'c05_ledger_plateau_consciousness_first',
       'c05_ledger_ten_ancestors_permanent_termination',
     ]) {
       assert.ok(VOLUME12_C05_LEDGER_MAP[sid], `ledger contains ${sid}`);
-      const r = settleV12C05SourceEntitlement(state, sid, { now: T0 + 1000 });
-      if (r.reason !== 'UNKNOWN_SOURCE_ID') assert.equal(r.reason, 'SOURCE_NOT_ACTIVATED_IN_IMPL_A', `${sid}`);
-      assert.equal(r.ok, false);
+      assert.equal(isV12C05SourceActivated(sid), true, `${sid} activated in IMPL-D`);
     }
+    assert.equal(settleV12C05SourceEntitlement(state, 'c05_ledger_not_exists', { now: T0 + 1000 }).ok, false);
     assert.equal(isV12C05SourceActivated('c05_ledger_altar_protector_first'), true); // IMPL-B 激活
     assert.equal(isV12C05SourceActivated('c05_ledger_zealot_emperor_repeat'), true); // IMPL-B 激活
     assert.equal(isV12C05SourceActivated('c05_ledger_node_node_v12_c05_m22_02_first'), true);
-    assert.equal(isV12C05LedgerCategoryActivated('terminal_true_ending_tx'), false);
-    assert.equal(VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has('terminal_true_ending_tx'), false);
+    assert.equal(isV12C05LedgerCategoryActivated('terminal_true_ending_tx'), true);
+    assert.equal(VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has('terminal_true_ending_tx'), true);
     // caller cannot inject an amount (function signature only takes sourceId)
     const dup = settleV12C05SourceEntitlement(state, 'c05_ledger_node_node_v12_c05_m22_02_first', { now: T0 + 2000 });
     assert.equal(dup.ok, true);
@@ -772,27 +771,25 @@ describe('Stage XII-CONTENT-05-IMPL-A: Terminal Exploration, Quests, Puzzles, Se
     assert.ok(offRes.ok === true || offRes.ok === false, 'offline settlement returns structured result');
   });
 
-  it('N01-N05: stage activation registry — IMPL-A/IMPL-B active, later stages & terminal entitlement rows inert', () => {
+  it('N01-N05: stage activation registry — IMPL-A/B/C/D active, IMPL-E inert; all once categories activated', () => {
     assert.equal(isV12C05StageActivatedInBuild('IMPL-A'), true);
     assert.equal(isV12C05StageActivatedInBuild('IMPL-B'), true);
-    for (const st of ['IMPL-A2', 'IMPL-C', 'IMPL-D', 'IMPL-E'] as const) {
-      assert.equal(isV12C05StageActivatedInBuild(st), false, `${st} must not be active`);
-    }
+    assert.equal(isV12C05StageActivatedInBuild('IMPL-C'), true);
+    assert.equal(isV12C05StageActivatedInBuild('IMPL-D'), true);
+    assert.equal(isV12C05StageActivatedInBuild('IMPL-E'), false, 'IMPL-E must not be active');
+    assert.equal(isV12C05StageActivatedInBuild('IMPL-A2'), false, 'IMPL-A2 is not a runtime stage');
     const activeCats = [...VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES].sort();
-    assert.deepEqual(activeCats, ['ancestor_first', 'ancestor_repeat', 'boss_first', 'boss_repeat', 'explore_hidden', 'explore_main', 'explore_repeat', 'explore_repeat_cycle', 'explore_side', 'main_quest', 'mob_repeat', 'puzzle_stage', 'side_quest']);
+    assert.deepEqual(activeCats, ['altar_node_first', 'ancestor_first', 'ancestor_repeat', 'boss_first', 'boss_repeat', 'boss_terminal_once', 'explore_hidden', 'explore_main', 'explore_repeat', 'explore_repeat_cycle', 'explore_side', 'main_quest', 'mob_repeat', 'puzzle_stage', 'side_quest', 'terminal_true_ending_tx']);
     const state = mkState('P10');
-    for (const cat of ['boss_first', 'boss_repeat', 'ancestor_first', 'ancestor_repeat', 'mob_repeat']) {
+    for (const cat of ['boss_first', 'boss_repeat', 'ancestor_first', 'ancestor_repeat', 'mob_repeat', 'altar_node_first', 'boss_terminal_once', 'terminal_true_ending_tx']) {
       assert.equal(isV12C05LedgerCategoryActivated(cat), true, cat);
     }
-    for (const cat of ['altar_node_first', 'boss_terminal_once', 'terminal_true_ending_tx']) {
-      assert.equal(isV12C05LedgerCategoryActivated(cat), false, cat);
-    }
-    // CONTENT-05-IMPL-B: active once budget = IMPL-A 1680 + IMPL-B 7150 = 8830 pts = 88300 units
+    // IMPL-D: active once budget = full 34,730 pts = 347,300 units; no inactive once rows remain
     const activeOnceRows = VOLUME12_C05_LEDGER.filter((r: any) => r.frequency === 'once' && VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has(r.category));
-    assert.equal(activeOnceRows.reduce((a: number, r: any) => a + r.attrPoints, 0), 8830);
-    assert.equal(activeOnceRows.reduce((a: number, r: any) => a + r.attrUnits, 0), 88300);
+    assert.equal(activeOnceRows.reduce((a: number, r: any) => a + r.attrPoints, 0), 34730);
+    assert.equal(activeOnceRows.reduce((a: number, r: any) => a + r.attrUnits, 0), 347300);
     const inactiveOnceRows = VOLUME12_C05_LEDGER.filter((r: any) => r.frequency === 'once' && !VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has(r.category));
-    assert.equal(inactiveOnceRows.reduce((a: number, r: any) => a + r.attrPoints, 0), 25900);
+    assert.equal(inactiveOnceRows.reduce((a: number, r: any) => a + r.attrPoints, 0), 0);
   });
 
   it('O01-O04: UI renders c05 section/entitlements/seal panel; callbacks wired in App; frozen assets intact', () => {

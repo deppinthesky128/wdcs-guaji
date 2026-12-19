@@ -64,6 +64,7 @@ import {
   V12_CORRUPTION_OFFLINE_CAP,
   V12_CORRUPTION_RESIST_CAP,
 } from './systems/volume12System';
+import { V12_C05_ALTAR_SOURCE_MAX_HP } from './systems/volume12Content05TerminalSystem';
 import { testPrepareV12AuthorityEvidenceUpTo } from './testHelpers/v12TestHelpers';
 
 const originalLocalStorage = (globalThis as { localStorage?: Storage }).localStorage;
@@ -492,7 +493,7 @@ describe('Stage XII-BATCH4-B: Ten Ancestors Multi-Phase, Plateau Consciousness &
     assert.equal(state.volume12!.altarFinalBattle.nodeHp[0], 0);
     assert.equal(
       state.volume12!.altarFinalBattle.nodeHp[1],
-      node1AfterChip + Math.round(V12_ALTAR_NODE_MAX_HP * 0.1)
+      node1AfterChip + Math.round(V12_C05_ALTAR_SOURCE_MAX_HP[1] * 0.1)
     );
     assert.equal(state.volume12!.altarFinalBattle.sageReopenUsedCount, 1);
 

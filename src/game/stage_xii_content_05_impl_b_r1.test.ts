@@ -49,8 +49,8 @@ describe('Stage XII-CONTENT-05-IMPL-B-R1 十祖战力重构与正式冻结', () 
       if (prod.hp !== fz.frozenStats.hp || prod.atk !== fz.frozenStats.atk || prod.def !== fz.frozenStats.def) changed += 1;
     }
     assert.ok(changed >= 10, `R1 changed stats for most bosses: ${changed}`);
-    // 高原意识本体未改动；不在 C05 11 人机制集合内
-    assert.equal(VOLUME12_MONSTERS['v12_boss_plateau_consciousness'].hp, 3.6e29);
+    // R1 11 人未改动；高原意识为 IMPL-D 独立终局冻结（5.2e30），不在 C05 11 人机制集合内
+    assert.equal(VOLUME12_MONSTERS['v12_boss_plateau_consciousness'].hp, 5.2e30);
     assert.equal(V12_C05_BOSS_MECH_IDS.has('v12_boss_plateau_consciousness'), false);
     // 原始候选资产保持 CANDIDATE_NOT_FROZEN 且未接入
     const cand = readJson(IMPB_DIR, 'boss-balance-recalibration-candidate.json');
@@ -232,8 +232,9 @@ describe('Stage XII-CONTENT-05-IMPL-B-R1 十祖战力重构与正式冻结', () 
     assert.equal(onceRows.reduce((a, r) => a + r.attrPoints, 0), 34730);
     assert.equal(onceRows.reduce((a, r) => a + r.attrUnits, 0), 347300);
     const activeOnce = onceRows.filter((r) => VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has(r.category));
-    assert.equal(activeOnce.reduce((a, r) => a + r.attrPoints, 0), 8830);
-    assert.equal(onceRows.filter((r) => !VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has(r.category)).reduce((a, r) => a + r.attrPoints, 0), 25900);
+    // IMPL-D: all once categories activated (34,730 points), no inactive once rows remain
+    assert.equal(activeOnce.reduce((a, r) => a + r.attrPoints, 0), 34730);
+    assert.equal(onceRows.filter((r) => !VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has(r.category)).reduce((a, r) => a + r.attrPoints, 0), 0);
     // 奖励金额不变
     const byId = Object.fromEntries(ledger.map((r) => [r.sourceId, r]));
     assert.equal(byId['c05_ledger_altar_protector_first'].attrPoints, 150);
@@ -294,13 +295,15 @@ describe('Stage XII-CONTENT-05-IMPL-B-R1 十祖战力重构与正式冻结', () 
     // 阶段激活范围未扩张
     assert.equal(isV12C05StageActivatedInBuild('IMPL-A'), true);
     assert.equal(isV12C05StageActivatedInBuild('IMPL-B'), true);
-    for (const st of ['IMPL-C', 'IMPL-D', 'IMPL-E'] as const) assert.equal(isV12C05StageActivatedInBuild(st), false, `${st} not active`);
-    // 真结局/永久寂灭等 13000 点类别仍未激活
-    assert.equal(VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has('terminal_true_ending_tx'), false);
-    assert.equal(VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has('altar_node_first'), false);
-    assert.equal(VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has('boss_terminal_once'), false);
-    // 高原意识未提前实施 (无 C05 机制、hp 未变)
-    assert.equal(VOLUME12_MONSTERS['v12_boss_plateau_consciousness'].hp, 3.6e29);
+    assert.equal(isV12C05StageActivatedInBuild('IMPL-C'), true);
+    assert.equal(isV12C05StageActivatedInBuild('IMPL-D'), true);
+    assert.equal(isV12C05StageActivatedInBuild('IMPL-E'), false);
+    // IMPL-D: terminal categories activated with real evidence-backed settlement
+    assert.equal(VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has('terminal_true_ending_tx'), true);
+    assert.equal(VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has('altar_node_first'), true);
+    assert.equal(VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has('boss_terminal_once'), true);
+    // 高原意识已由 IMPL-D 实施；C05 11 人机制集合仍不含高原意识
+    assert.equal(VOLUME12_MONSTERS['v12_boss_plateau_consciousness'].hp, 5.2e30);
     assert.equal(isV12C05CombatMechMonster('v12_boss_plateau_consciousness'), false);
     // 强化系统隔离：R1 仅调整 11 Boss 三围与面板夹具，不改强化上限/成本
     const reg = V12_STRENGTHENING_REGISTRY as Record<string, any>;

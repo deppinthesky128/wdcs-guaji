@@ -302,8 +302,8 @@ describe('Stage XII-CONTENT-05-IMPL-B 护法安澜与十大始祖战斗机制', 
     // protector L2 drop 3~5 preserved; kuihuang crown armor 35% preserved
     assert.deepEqual(VOLUME12_MONSTERS[PROTECTOR].drops, [{ itemId: 'mat_v12_primordial_l2_sample', chance: 1, minQty: 3, maxQty: 5 }]);
     assert.deepEqual(VOLUME12_MONSTERS['v12_boss_ancestor_10_kuihuang'].drops, [{ itemId: 'eq_v12_t3_ancestor_crown_armor', chance: 0.35, minQty: 1, maxQty: 1 }]);
-    // plateau consciousness untouched
-    assert.equal(VOLUME12_MONSTERS['v12_boss_plateau_consciousness'].hp, 3.6e29);
+    // IMPL-D: plateau consciousness terminal balance frozen at 5.2e30 (R1 11 bosses unchanged)
+    assert.equal(VOLUME12_MONSTERS['v12_boss_plateau_consciousness'].hp, 5.2e30);
     // dao trace 34 conservation for C05 maps
     const c05Dao = VOLUME12_DAO_TRACE_REWARD_SOURCES.filter((s: any) => [M22, M23, M24].includes(s.mapId));
     assert.equal(c05Dao.reduce((a: number, s: any) => a + s.amount, 0), 34);
@@ -776,9 +776,10 @@ describe('Stage XII-CONTENT-05-IMPL-B 护法安澜与十大始祖战斗机制', 
     assert.equal(isV12C05SourceActivated('c05_ledger_altar_protector_repeat'), true);
     assert.equal(isV12C05SourceActivated('c05_ledger_v12_boss_ancestor_01_gaoyang_first'), true);
     assert.equal(isV12C05SourceActivated('c05_ledger_zealot_emperor_repeat'), true);
-    assert.equal(isV12C05LedgerCategoryActivated('altar_node_first'), false);
-    assert.equal(isV12C05LedgerCategoryActivated('boss_terminal_once'), false);
-    assert.equal(isV12C05LedgerCategoryActivated('terminal_true_ending_tx'), false);
+    // IMPL-D: terminal categories activated via real evidence-backed settlement
+    assert.equal(isV12C05LedgerCategoryActivated('altar_node_first'), true);
+    assert.equal(isV12C05LedgerCategoryActivated('boss_terminal_once'), true);
+    assert.equal(isV12C05LedgerCategoryActivated('terminal_true_ending_tx'), true);
     assert.equal(isV12C05StageActivatedInBuild('IMPL-B'), true);
     // forged entitlements stripped by sanitizer
     const forged: any = {
@@ -807,14 +808,14 @@ describe('Stage XII-CONTENT-05-IMPL-B 护法安澜与十大始祖战斗机制', 
     const totalOnce = once.reduce((a, r) => a + r.attrUnits, 0);
     assert.equal(totalOnce, 347300, '34,730 points = 347,300 units');
     const activeOnce = once.filter((r) => isV12C05SourceActivated(r.sourceId));
-    assert.equal(activeOnce.reduce((a, r) => a + r.attrUnits, 0), 88300, 'IMPL-A 16,800 + IMPL-B 71,500 = 88,300 units (8,830 points)');
+    assert.equal(activeOnce.reduce((a, r) => a + r.attrUnits, 0), 347300, 'IMPL-D: all 34,730 points = 347,300 units activated');
     const implBOnce = activeOnce.filter((r) => ['boss_first', 'ancestor_first'].includes(r.category));
     assert.equal(implBOnce.reduce((a, r) => a + r.attrUnits, 0), 71500);
+    const implDOnce = activeOnce.filter((r) => ['altar_node_first', 'boss_terminal_once', 'terminal_true_ending_tx'].includes(r.category));
+    assert.equal(implDOnce.reduce((a, r) => a + r.attrUnits, 0), 259000);
+    assert.equal(implDOnce.filter((r) => r.category === 'altar_node_first').length, 4);
     const inactive = once.filter((r) => !isV12C05SourceActivated(r.sourceId));
-    assert.equal(inactive.reduce((a, r) => a + r.attrUnits, 0), 259000);
-    assert.ok(inactive.some((r) => r.category === 'terminal_true_ending_tx' && r.attrUnits === 130000));
-    assert.ok(inactive.some((r) => r.category === 'boss_terminal_once' && r.attrUnits === 65000));
-    assert.equal(inactive.filter((r) => r.category === 'altar_node_first').length, 4);
+    assert.equal(inactive.reduce((a, r) => a + r.attrUnits, 0), 0);
     // after real kills no terminal entitlement created
     const r1 = realKill('C', PROTECTOR, 42, T0);
     const overview = getV12C05PendingEntitlementsOverview(r1.state);

@@ -47,7 +47,7 @@ function ending(s:GameState,bad:boolean){
     testPrepareV12AuthorityEvidenceUpTo(s,'P10');
     const v=s.volume12!;
     Object.assign(v,{r29StageId:'r29_jidao_deep',r29InternalTier:11,jidaoSubStage:'deep'});
-    Object.assign(v.altarFinalBattle,{nodesRemaining:[false,false,false,false],
+    Object.assign(v.altarFinalBattle,{nodesRemaining:[false,false,false,false],nodeHp:[0,0,0,0],
       tenAncestorsDefeatedInFinal:true,playerDeliveredFinalShatter:true});
     s.lore.plotFlags.push('flag_v12_altar_origin_shattered','flag_v12_ending_shatter_origin');
     s.defeatedBosses.push('v12_boss_plateau_consciousness');
