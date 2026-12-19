@@ -1,0 +1,19 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F10",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "sixStates": [
+    "AVAILABLE",
+    "IN_COMBAT",
+    "SUPPRESSED",
+    "REVIVAL_COUNTDOWN",
+    "RECONSTITUTING",
+    "PERMANENTLY_TERMINATED"
+  ],
+  "singleRevivalAuthoritySec": 5400,
+  "firstKillTotalPoints": 7000,
+  "repeatRotationPoints": 345,
+  "liveOverviewSampleCount": 10,
+  "postTrueEndingPermanentTerminationEnforced": true,
+  "postTrueEndingZeroRevivalAndZeroRepeatRewards": true
+}

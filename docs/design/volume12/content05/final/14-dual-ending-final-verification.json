@@ -1,0 +1,26 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F13",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "sealDarkness": {
+    "rules": "SEAL_R1~R6",
+    "triggersPermanentTermination": false,
+    "grants13000JointReward": false,
+    "unlocksCopperCoffin": false,
+    "preservesUpgradePathToTrueEnding": true,
+    "liveVerifiedInRouteC": true
+  },
+  "shatterOrigin": {
+    "rules": "C01~C11 (no C12)",
+    "triggersPermanentTermination": true,
+    "grants13000JointRewardAtomic": true,
+    "unlocksCopperCoffinPrereq": true,
+    "irreversible": true,
+    "postEndingClaimAndAllocateAllowed": true,
+    "liveVerifiedInRouteA": true
+  },
+  "corruptionEnding": {
+    "readOnlyEnforced": true,
+    "irreversible": true
+  }
+}

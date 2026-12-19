@@ -1,0 +1,238 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F02",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "scoringFormula": "score = totalExploreNodes*2 + puzzles*4 + bossCount*5 + c05SideQuests*3 + gatheringCount*2 + equipmentDropCount*2 + questsMainOrBound*2; A>=28, B>=18, C>=10, D<10",
+  "distribution": {
+    "A": 5,
+    "B": 3,
+    "C": 10,
+    "D": 10
+  },
+  "maps": [
+    {
+      "mapId": "xii_m01_wan_hun_ferry",
+      "name": "XII-01 万魂渡口",
+      "arc": "第一篇·魂河",
+      "score": 12,
+      "rating": "C",
+      "basis": "探索节点6(隐1/重1)、谜题0(0阶)、Boss0、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m02_jiu_qu_soul_river",
+      "name": "XII-02 九曲沉魂河",
+      "arc": "第一篇·魂河",
+      "score": 16,
+      "rating": "C",
+      "basis": "探索节点6(隐1/重1)、谜题1(3阶)、Boss0、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m03_counterflow_abyss",
+      "name": "XII-03 逆流古阵渊",
+      "arc": "第一篇·魂河",
+      "score": 21,
+      "rating": "B",
+      "basis": "探索节点6(隐1/重1)、谜题1(1阶)、Boss1、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m04_emperor_burial_waste",
+      "name": "XII-04 葬帝荒原",
+      "arc": "第二篇·天帝葬坑",
+      "score": 12,
+      "rating": "C",
+      "basis": "探索节点6(隐1/重1)、谜题0(0阶)、Boss0、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m05_myriad_emperor_mausoleum",
+      "name": "XII-05 万帝沉眠陵",
+      "arc": "第二篇·天帝葬坑",
+      "score": 16,
+      "rating": "C",
+      "basis": "探索节点6(隐1/重1)、谜题1(3阶)、Boss0、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m06_black_coffin_sacrifice_cavern",
+      "name": "XII-06 黑棺献祭窟",
+      "arc": "第二篇·天帝葬坑",
+      "score": 17,
+      "rating": "C",
+      "basis": "探索节点6(隐1/重1)、谜题0(0阶)、Boss1、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m07_east_pole_sunken_star",
+      "name": "XII-07 东极沉星土",
+      "arc": "第三篇·四极浮土",
+      "score": 12,
+      "rating": "C",
+      "basis": "探索节点6(隐1/重1)、谜题0(0阶)、Boss0、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m08_four_poles_broken_plain",
+      "name": "XII-08 四极断界原",
+      "arc": "第三篇·四极浮土",
+      "score": 16,
+      "rating": "C",
+      "basis": "探索节点6(隐1/重1)、谜题1(4阶)、Boss0、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m09_prison_pillar_abyss",
+      "name": "XII-09 镇狱天柱渊",
+      "arc": "第三篇·四极浮土",
+      "score": 23,
+      "rating": "B",
+      "basis": "探索节点6(隐1/重1)、谜题1(1阶)、Boss1、采集0、装备掉1、支线0"
+    },
+    {
+      "mapId": "xii_m10_grey_fog_border",
+      "name": "XII-10 灰雾边境",
+      "arc": "第四篇·高原外围",
+      "score": 2,
+      "rating": "D",
+      "basis": "探索节点1(隐0/重0)、谜题0(0阶)、Boss0、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "name": "XII-11 万古祭战原",
+      "arc": "第四篇·高原外围",
+      "score": 4,
+      "rating": "D",
+      "basis": "探索节点1(隐0/重0)、谜题0(0阶)、Boss0、采集0、装备掉1、支线0"
+    },
+    {
+      "mapId": "xii_m12_era_samsara_sea",
+      "name": "XII-12 纪元轮回海",
+      "arc": "第四篇·高原外围",
+      "score": 9,
+      "rating": "D",
+      "basis": "探索节点1(隐0/重0)、谜题0(0阶)、Boss1、采集0、装备掉1、支线0"
+    },
+    {
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "name": "XII-13 荒帝独战遗址",
+      "arc": "第四篇·高原外围",
+      "score": 7,
+      "rating": "D",
+      "basis": "探索节点1(隐0/重0)、谜题0(0阶)、Boss1、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m14_ominous_infection_plain",
+      "name": "XII-14 不祥侵染原",
+      "arc": "第五篇·高原缓冲",
+      "score": 12,
+      "rating": "C",
+      "basis": "探索节点1(隐0/重0)、谜题0(0阶)、Boss2、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "name": "XII-15 十凶堕化域",
+      "arc": "第五篇·高原缓冲",
+      "score": 24,
+      "rating": "B",
+      "basis": "探索节点1(隐0/重0)、谜题0(0阶)、Boss4、采集0、装备掉1、支线0"
+    },
+    {
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "name": "XII-16 祭道断界山",
+      "arc": "第五篇·高原缓冲",
+      "score": 34,
+      "rating": "A",
+      "basis": "探索节点1(隐0/重0)、谜题0(0阶)、Boss6、采集0、装备掉1、支线0"
+    },
+    {
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "name": "XII-17 始祖沉眠门庭",
+      "arc": "第五篇·高原缓冲",
+      "score": 2,
+      "rating": "D",
+      "basis": "探索节点1(隐0/重0)、谜题0(0阶)、Boss0、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "name": "XII-18 万帝镇守城",
+      "arc": "第六篇·高原核心",
+      "score": 9,
+      "rating": "D",
+      "basis": "探索节点2(隐0/重0)、谜题0(0阶)、Boss1、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m19_dark_stone_palaces",
+      "name": "XII-19 黑暗石殿群",
+      "arc": "第六篇·高原核心",
+      "score": 61,
+      "rating": "A",
+      "basis": "探索节点2(隐0/重0)、谜题0(0阶)、Boss11、采集0、装备掉1、支线0"
+    },
+    {
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "name": "XII-20 始祖沉眠之庭",
+      "arc": "第六篇·高原核心",
+      "score": 4,
+      "rating": "D",
+      "basis": "探索节点2(隐0/重0)、谜题0(0阶)、Boss0、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "name": "XII-21 高原意识深渊",
+      "arc": "第六篇·高原核心",
+      "score": 11,
+      "rating": "C",
+      "basis": "探索节点3(隐0/重0)、谜题0(0阶)、Boss1、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "name": "XII-22 万祖祭坛外围",
+      "arc": "第七篇·黑暗祭坛与终局",
+      "score": 30,
+      "rating": "A",
+      "basis": "探索节点2(隐3/重0)、谜题3(11阶)、Boss1、采集0、装备掉0、支线3"
+    },
+    {
+      "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+      "name": "XII-23 十祖寂灭殿",
+      "arc": "第七篇·黑暗祭坛与终局",
+      "score": 84,
+      "rating": "A",
+      "basis": "探索节点2(隐5/重0)、谜题4(18阶)、Boss10、采集0、装备掉1、支线4"
+    },
+    {
+      "mapId": "xii_m24_primordial_ultimate_altar",
+      "name": "XII-24 原初终极祭坛",
+      "arc": "第七篇·黑暗祭坛与终局",
+      "score": 30,
+      "rating": "A",
+      "basis": "探索节点2(隐4/重0)、谜题3(12阶)、Boss1、采集0、装备掉0、支线3"
+    },
+    {
+      "mapId": "xii_h01_netherworld_ancient_gate",
+      "name": "XII-H01 幽冥古门",
+      "arc": "独立副线·古地府",
+      "score": 2,
+      "rating": "D",
+      "basis": "探索节点1(隐0/重0)、谜题0(0阶)、Boss0、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_h02_dead_heavenly_city",
+      "name": "XII-H02 亡者天城",
+      "arc": "独立副线·古地府",
+      "score": 2,
+      "rating": "D",
+      "basis": "探索节点1(隐0/重0)、谜题0(0阶)、Boss0、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_h03_corpse_transport_passage",
+      "name": "XII-H03 尸骸转运道",
+      "arc": "独立副线·古地府",
+      "score": 2,
+      "rating": "D",
+      "basis": "探索节点1(隐0/重0)、谜题0(0阶)、Boss0、采集0、装备掉0、支线0"
+    },
+    {
+      "mapId": "xii_h04_samsara_source_chamber",
+      "name": "XII-H04 轮回源室",
+      "arc": "独立副线·古地府",
+      "score": 13,
+      "rating": "C",
+      "basis": "探索节点2(隐0/重0)、谜题1(1阶)、Boss1、采集0、装备掉0、支线0"
+    }
+  ]
+}

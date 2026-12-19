@@ -1,0 +1,86 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F06",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "l2ItemId": "mat_v12_primordial_l2_sample",
+  "formalDemand": {
+    "breakthrough": 177,
+    "research": 22,
+    "total": 199
+  },
+  "historicalOneTimeSourcesPreserved": 31,
+  "repeatableL2GatheringStations": [],
+  "monsterL2Drops": [
+    {
+      "monsterId": "v12_mob_altar_zealot_emperor",
+      "name": "祭坛狂信诡帝",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "tier": "normal",
+      "drop": {
+        "itemId": "mat_v12_primordial_l2_sample",
+        "chance": 0.4,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      "postTrueEndingOrPostPlateauOnly": false
+    },
+    {
+      "monsterId": "v12_boss_anlan_xiandi",
+      "name": "仙帝·安澜",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "tier": "boss",
+      "drop": {
+        "itemId": "mat_v12_primordial_l2_sample",
+        "chance": 1,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      "postTrueEndingOrPostPlateauOnly": false
+    },
+    {
+      "monsterId": "v12_boss_anlan_jidao",
+      "name": "祭道·安澜",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "tier": "boss",
+      "drop": {
+        "itemId": "mat_v12_primordial_l2_sample",
+        "chance": 1,
+        "minQty": 2,
+        "maxQty": 4
+      },
+      "postTrueEndingOrPostPlateauOnly": false
+    },
+    {
+      "monsterId": "v12_boss_anlan_altar_protector",
+      "name": "祭道·安澜（祭坛护法）",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "tier": "boss",
+      "drop": {
+        "itemId": "mat_v12_primordial_l2_sample",
+        "chance": 1,
+        "minQty": 3,
+        "maxQty": 5
+      },
+      "postTrueEndingOrPostPlateauOnly": false
+    },
+    {
+      "monsterId": "v12_boss_plateau_consciousness",
+      "name": "高原意识（原初终极祭坛）",
+      "mapId": "xii_m24_primordial_ultimate_altar",
+      "tier": "boss",
+      "drop": {
+        "itemId": "mat_v12_primordial_l2_sample",
+        "chance": 1,
+        "minQty": 5,
+        "maxQty": 8
+      },
+      "postTrueEndingOrPostPlateauOnly": true
+    }
+  ],
+  "prePlateauReachabilityVerified": true,
+  "postPlateauDropExcludedFromPreChallengeBudget": true,
+  "strengtheningMaterialTypes": 7,
+  "unusedOrFutureCandidateMaterials": [
+    "mat_v12_dao_trace_residue（道痕溢出残渣，适合 CONTENT-06 诸世净化兑换）"
+  ]
+}

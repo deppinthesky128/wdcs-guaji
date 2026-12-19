@@ -1,0 +1,34 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F07",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "authorityLevels": [
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "daoTraceRange": {
+    "min": 0,
+    "max": 150
+  },
+  "threeResearchTracks": [
+    "corruption_research",
+    "revival_research",
+    "plateau_consciousness_research"
+  ],
+  "netherworldOptionalAlternativePathPreserved": true,
+  "antiSpoofingVerified": {
+    "rawFlagDoesNotUpgradeAuthority": true,
+    "forgedDaoTracesDoNotUnlockTerminal": true,
+    "progressPersistsAcrossRevivalRetreatReload": true,
+    "authorityNeverDropsOnAncestorRevival": true
+  }
+}

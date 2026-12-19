@@ -1,0 +1,103 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F09",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "r1ElevenBossesUntouched": true,
+  "r1BossStats": [
+    {
+      "id": "v12_boss_anlan_altar_protector",
+      "name": "祭道·安澜（祭坛护法）",
+      "hp": 3.6e+29,
+      "atk": 3.7e+27,
+      "def": 1.6e+28
+    },
+    {
+      "id": "v12_boss_ancestor_01_gaoyang",
+      "name": "诡异始祖·高阳",
+      "hp": 2.2099009900990102e+30,
+      "atk": 1.55e+28,
+      "def": 3.1e+28
+    },
+    {
+      "id": "v12_boss_ancestor_02_cangyuan",
+      "name": "诡异始祖·沧渊",
+      "hp": 1.8838304552590264e+30,
+      "atk": 1.68e+28,
+      "def": 3.4e+28
+    },
+    {
+      "id": "v12_boss_ancestor_03_moshu",
+      "name": "诡异始祖·墨殊",
+      "hp": 2.257565890862068e+30,
+      "atk": 1.82e+28,
+      "def": 3.7e+28
+    },
+    {
+      "id": "v12_boss_ancestor_04_qijin",
+      "name": "诡异始祖·祁烬",
+      "hp": 3.1594285454581574e+30,
+      "atk": 2.15e+28,
+      "def": 4.4e+28
+    },
+    {
+      "id": "v12_boss_ancestor_05_huanyou",
+      "name": "诡异始祖·桓幽",
+      "hp": 2.0775885178074884e+30,
+      "atk": 1.95e+28,
+      "def": 4.7e+28
+    },
+    {
+      "id": "v12_boss_ancestor_06_loushang",
+      "name": "诡异始祖·娄殇",
+      "hp": 2.775526516327521e+30,
+      "atk": 2.156e+28,
+      "def": 5e+28
+    },
+    {
+      "id": "v12_boss_ancestor_07_mingyan",
+      "name": "诡异始祖·冥衍",
+      "hp": 1.7770464984418524e+30,
+      "atk": 2.2704e+28,
+      "def": 5.2e+28
+    },
+    {
+      "id": "v12_boss_ancestor_08_xue",
+      "name": "诡异始祖·胥厄",
+      "hp": 2.220531735760837e+30,
+      "atk": 2.0103424e+28,
+      "def": 6e+28
+    },
+    {
+      "id": "v12_boss_ancestor_09_chaoji",
+      "name": "诡异始祖·晁寂",
+      "hp": 1.6471954420811402e+30,
+      "atk": 1.8890403840000002e+28,
+      "def": 6.4e+28
+    },
+    {
+      "id": "v12_boss_ancestor_10_kuihuang",
+      "name": "诡异始祖·夔荒",
+      "hp": 1.159643103733221e+30,
+      "atk": 1.6021940994047999e+28,
+      "def": 7e+28
+    }
+  ],
+  "kuaihuang4PctCapPreserved": true,
+  "representativeLiveCombat": {
+    "panel": "D3_LEGAL_PRE_ENDING",
+    "boss": "v12_boss_ancestor_10_kuihuang",
+    "seed": 20261219,
+    "result": {
+      "ok": true,
+      "won": true,
+      "elapsedSec": 16.8,
+      "minHpRatio": 0.9866,
+      "phasesSeen": [
+        1,
+        2,
+        3
+      ],
+      "reopensUsed": 0
+    }
+  }
+}

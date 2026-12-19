@@ -1,0 +1,69 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F03",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "graph": [
+    {
+      "stage": "XI-17",
+      "target": "Volume 12 Entry (P0)",
+      "gate": "realmIndex>=29 + perfect_zhetian + XI-17 coordinate"
+    },
+    {
+      "stage": "Three Main Channels",
+      "nodes": [
+        "第一篇·魂河 (XII-01~03)",
+        "第二篇·天帝葬坑 (XII-04~06)",
+        "第三篇·四极浮土 (XII-07~09)"
+      ],
+      "gate": "三通道全部完成解锁高原外围"
+    },
+    {
+      "stage": "Optional Side Branch",
+      "nodes": [
+        "古地府 (XII-H01~H04)"
+      ],
+      "blocksMainline": false,
+      "blocksTrueEnding": false
+    },
+    {
+      "stage": "Plateau Periphery",
+      "nodes": [
+        "XII-10~13"
+      ],
+      "gate": "三主通道完成"
+    },
+    {
+      "stage": "Plateau Buffer",
+      "nodes": [
+        "XII-14~17"
+      ],
+      "gate": "外围推进 + 权限/研究提升"
+    },
+    {
+      "stage": "Plateau Core",
+      "nodes": [
+        "XII-18~20"
+      ],
+      "gate": "缓冲推进 + 高阶权限"
+    },
+    {
+      "stage": "Dark Altar & Terminal",
+      "nodes": [
+        "XII-21~24"
+      ],
+      "gate": "P10 + C01~C11 (不新增C12) / 暂封黑暗 SEAL_R1~R6"
+    }
+  ],
+  "invariantsVerified": {
+    "threeChannelsRequiredForPeriphery": true,
+    "netherworldNonBlocking": true,
+    "crownArmorNonBlocking": true,
+    "randomAffixNonBlocking": true,
+    "fullPuzzleClearNonBlocking": true,
+    "noMandatory5400sRevivalWaitForTrueEnding": true,
+    "zeroCircularDependencies": true,
+    "p0ToP10Preserved": true,
+    "c01ToC11PreservedNoC12": true,
+    "sealR1ToR6Preserved": true
+  }
+}

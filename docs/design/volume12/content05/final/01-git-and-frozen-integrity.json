@@ -1,0 +1,157 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F01",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "gitBaseline": {
+    "repository": "deppinthesky128/wdcs-guaji",
+    "auditBranch": "audit/xii-content-05-final",
+    "parentBranch": "test/xii-content-05-impl-e",
+    "expectedParentCommit": "7038d0043d0a0210a3aac2a65592a5330d40c138",
+    "actualParentCommit": "7038d0043d0a0210a3aac2a65592a5330d40c138",
+    "expectedParentTree": "8ea700dc8fac4f479b7ee8e16ada5e9452309cdd",
+    "actualParentTree": "8ea700dc8fac4f479b7ee8e16ada5e9452309cdd",
+    "expectedMainCommit": "c795116671eca35e4986c8c38813f89dac7d8079",
+    "actualMainCommit": "c795116671eca35e4986c8c38813f89dac7d8079",
+    "mainProtected": true,
+    "frozenDirsDiffEmpty": true
+  },
+  "environmentLfNormalization": {
+    "worktreeCoreAutocrlfFalse": true,
+    "c04BalanceEstimationReport": {
+      "bytes": 51214,
+      "sha256": "ca3501c8af73572f1736a1fd98177fe84b7df8e36781272cc7ff0c31c657dc68"
+    },
+    "matchesExpectedLfSha256": true
+  },
+  "implE16JsonVerification": {
+    "assets01To15AllExactMatch": true,
+    "assets01To15Count": 15,
+    "asset16": {
+      "file": "docs/design/volume12/content05/impl-e/16-impl-e-validation-report.json",
+      "bytes": 7566,
+      "sha256": "46b0e79f5560c5e354d6a49e94727774e3e470bc12f1c80b5d92f997719e766b"
+    },
+    "checks": [
+      {
+        "file": "docs/design/volume12/content05/impl-e/01-attribute-production-authority-map.json",
+        "recordedBytes": 1667,
+        "actualBytes": 1667,
+        "recordedSha256": "1128fa459009e6eb65625901f517baa79b6aeb9f07bd92c48790089771fe0571",
+        "actualSha256": "1128fa459009e6eb65625901f517baa79b6aeb9f07bd92c48790089771fe0571",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/02-attribute-growth-schema.json",
+        "recordedBytes": 1017,
+        "actualBytes": 1017,
+        "recordedSha256": "9813cb608736679b332e2f98d9d267b2a6adb5585a1b3855b82b4e33db46307d",
+        "actualSha256": "9813cb608736679b332e2f98d9d267b2a6adb5585a1b3855b82b4e33db46307d",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/03-entitlement-claim-verification.json",
+        "recordedBytes": 715,
+        "actualBytes": 715,
+        "recordedSha256": "c53a708479c576f85268823b7117e7611041aaeb29363d4b4fc501c9f775abf9",
+        "actualSha256": "c53a708479c576f85268823b7117e7611041aaeb29363d4b4fc501c9f775abf9",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/04-attribute-allocation-transaction.json",
+        "recordedBytes": 2602,
+        "actualBytes": 2602,
+        "recordedSha256": "5b5791eaff47f3dcd17820aa9a88f1713f5c2ea41e3655b2558d4d3200bae5da",
+        "actualSha256": "5b5791eaff47f3dcd17820aa9a88f1713f5c2ea41e3655b2558d4d3200bae5da",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/05-derived-stats-injection-verification.json",
+        "recordedBytes": 899,
+        "actualBytes": 899,
+        "recordedSha256": "b21e9f7cd44914778b9b4ba773f736014b83ab7bbae01188e9ed7d587b064209",
+        "actualSha256": "b21e9f7cd44914778b9b4ba773f736014b83ab7bbae01188e9ed7d587b064209",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/06-access-gate-and-ending-matrix.json",
+        "recordedBytes": 899,
+        "actualBytes": 899,
+        "recordedSha256": "60cda3527caff93304dfd0546208e8e9228938ffffd714d36be6423b9a1ae7fd",
+        "actualSha256": "60cda3527caff93304dfd0546208e8e9228938ffffd714d36be6423b9a1ae7fd",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/07-respec-prohibition-and-isolation.json",
+        "recordedBytes": 329,
+        "actualBytes": 329,
+        "recordedSha256": "b7d783da88ffd9c68c3cc5e5683a763bb892c9eae33e634d26849489e0adb667",
+        "actualSha256": "b7d783da88ffd9c68c3cc5e5683a763bb892c9eae33e634d26849489e0adb667",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/08-budget-reconciliation-157-rows.json",
+        "recordedBytes": 2887,
+        "actualBytes": 2887,
+        "recordedSha256": "53ae3076f82c0abd3fa220952fdae1aa26dbc3c1a9b5d6782419a9547076a826",
+        "actualSha256": "53ae3076f82c0abd3fa220952fdae1aa26dbc3c1a9b5d6782419a9547076a826",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/09-long-term-growth-projection.json",
+        "recordedBytes": 3966,
+        "actualBytes": 3966,
+        "recordedSha256": "ef339072c5c34c58b2c27bb0990a9298eb919faeadd05573dcae15b2d52bbbfa",
+        "actualSha256": "ef339072c5c34c58b2c27bb0990a9298eb919faeadd05573dcae15b2d52bbbfa",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/10-save-migration-and-security-verification.json",
+        "recordedBytes": 1067,
+        "actualBytes": 1067,
+        "recordedSha256": "0d959d5c4dcf0a8e245500254ea4bb7e5515de94644e269613182dd741a689a7",
+        "actualSha256": "0d959d5c4dcf0a8e245500254ea4bb7e5515de94644e269613182dd741a689a7",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/11-theoretical-and-legal-panel-math.json",
+        "recordedBytes": 748,
+        "actualBytes": 748,
+        "recordedSha256": "20b0cd2b33b7093c3b2bdc9e8455f674264d089e7578f077c1976776ce826f78",
+        "actualSha256": "20b0cd2b33b7093c3b2bdc9e8455f674264d089e7578f077c1976776ce826f78",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/12-legal-combat-progression-matrix.json",
+        "recordedBytes": 10791,
+        "actualBytes": 10791,
+        "recordedSha256": "2d0b1e78d77bb74bcec65bade91d222bfb51a2e17e89569f40aa9fc6132ef19f",
+        "actualSha256": "2d0b1e78d77bb74bcec65bade91d222bfb51a2e17e89569f40aa9fc6132ef19f",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/13-ui-authority-and-ssr-verification.json",
+        "recordedBytes": 712,
+        "actualBytes": 712,
+        "recordedSha256": "1ed82c1d81315c48f7f6876aa9b37bc0840a144b71041cb736865fe7dbd5c196",
+        "actualSha256": "1ed82c1d81315c48f7f6876aa9b37bc0840a144b71041cb736865fe7dbd5c196",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/14-non-regression-boundary-audit.json",
+        "recordedBytes": 612,
+        "actualBytes": 612,
+        "recordedSha256": "3f78ef11e13e881e18e57f3055f85216f3539be3787ddee557e14fc1d6349967",
+        "actualSha256": "3f78ef11e13e881e18e57f3055f85216f3539be3787ddee557e14fc1d6349967",
+        "exactMatch": true
+      },
+      {
+        "file": "docs/design/volume12/content05/impl-e/15-final-audit-handoff.json",
+        "recordedBytes": 1323,
+        "actualBytes": 1323,
+        "recordedSha256": "e63123163d8c20bf327f70a1018e3d4b111f827a2a0d9f56c84d56998fdca7ef",
+        "actualSha256": "e63123163d8c20bf327f70a1018e3d4b111f827a2a0d9f56c84d56998fdca7ef",
+        "exactMatch": true
+      }
+    ]
+  }
+}

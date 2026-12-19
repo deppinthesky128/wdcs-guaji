@@ -1,0 +1,87 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F11 & WP-F12",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "pillars": [
+    {
+      "index": 0,
+      "candidateId": "altar_source_flesh",
+      "name": "血肉本源祭柱",
+      "maxHp": 1.6e+30,
+      "rewardSourceId": "c05_ledger_altar_source_flesh_first",
+      "firstAttrPoints": 1600,
+      "firstAttrUnits": 16000,
+      "effectSummary": "高原意识阶段回血 -25%、护盾 -10%"
+    },
+    {
+      "index": 1,
+      "candidateId": "altar_source_primordial",
+      "name": "原初物质祭柱",
+      "maxHp": 1.7e+30,
+      "rewardSourceId": "c05_ledger_altar_source_primordial_first",
+      "firstAttrPoints": 1600,
+      "firstAttrUnits": 16000,
+      "effectSummary": "高原意识 DEF -15%、原初共振伤害 -15%"
+    },
+    {
+      "index": 2,
+      "candidateId": "altar_source_consciousness",
+      "name": "意识锚定祭柱",
+      "maxHp": 1.7e+30,
+      "rewardSourceId": "c05_ledger_altar_source_consciousness_first",
+      "firstAttrPoints": 1600,
+      "firstAttrUnits": 16000,
+      "effectSummary": "高原意识压制 debuff -30%、脉冲侵蚀 -25%"
+    },
+    {
+      "index": 3,
+      "candidateId": "altar_source_restoration",
+      "name": "高原修复祭柱",
+      "maxHp": 1.6e+30,
+      "rewardSourceId": "c05_ledger_altar_source_restoration_first",
+      "firstAttrPoints": 1600,
+      "firstAttrUnits": 16000,
+      "effectSummary": "闭窗修复率 10%→5%、闭窗反击 -20%"
+    }
+  ],
+  "totalPillarHp": 6.6e+30,
+  "windowConstants": {
+    "forceWindowSec": 20,
+    "sagesWindowSec": 35,
+    "nodeDestroyExtendSec": 6,
+    "windowMaxSec": 55,
+    "sageReopenSec": 18,
+    "sageReopenMaxUses": 2,
+    "sageReopenCooldownSec": 12,
+    "closeCooldownFloorSec": 5,
+    "outsideWindowDmgMult": 0.001,
+    "nodeCloseRepairRatio": 0.1,
+    "nodeCloseRepairRatioRestoredPillar": 0.05,
+    "closeCounterBaseRatio": 0.08,
+    "closeCounterAnchorRatio": 0.06,
+    "closeCounterRestorationPillarMult": 0.8,
+    "closeShieldRatio": 0.15,
+    "closeShieldCapRatio": 0.35
+  },
+  "reflectDamageObeysBreakWindow": true,
+  "reflectVerificationAnchor": "src/game/systems/combatSystem.ts:1868 scalePlayerDamageToTerminalBoss",
+  "dA06HonestDifferentiationAudit": {
+    "pillarPhaseDirectlyObservable": [
+      {
+        "pillar": "altar_source_restoration (index 3)",
+        "repairRatioBeforeDestroy": 0.1,
+        "repairRatioAfterDestroy": 0.05,
+        "counterBeforeDestroy": 1.2515199840136085e+29,
+        "counterAfterDestroy": 1.0012159872108868e+29,
+        "counterReductionRatio": 0.8,
+        "closeCounterMult": 0.8
+      }
+    ],
+    "plateauPhaseOnlyEffects": [
+      "altar_source_flesh (index 0): healMult=0.75, shieldMult=0.90 — 真实接入高原意识阶段与闭窗护盾计算，但祭柱摧毁阶段中尚未进入高原意识本体战，不改变其余祭柱自身攻防。",
+      "altar_source_primordial (index 1): defMult=0.85, resonanceDamageMult=0.85 — 真实接入高原意识本体战 DEF 与 P2 共振伤害，祭柱阶段不改变其余祭柱自身攻防。",
+      "altar_source_consciousness (index 2): suppressionDebuffMult=0.70, erosionMult=0.75 — 真实接入高原意识本体战压制与脉冲侵蚀，祭柱阶段不改变其余祭柱自身攻防。"
+    ],
+    "honestVerdict": "高原修复祭柱（index 3）在祭柱破坏阶段即产生真实的破坏顺序战术差异（闭窗修复 10%→5%、闭窗反击 -20%）；血肉/原初/意识三柱的削弱乘区全部真实接入高原意识生产战斗，但因必须四柱全毁后才挑战高原意识，该三柱的差异在高原意识阶段统一生效而非祭柱破坏顺序间差异。如实定级 P2（D-A06）。"
+  }
+}

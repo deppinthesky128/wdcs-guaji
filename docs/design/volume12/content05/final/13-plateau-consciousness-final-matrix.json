@@ -1,0 +1,164 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F12",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "plateauStats": {
+    "id": "v12_boss_plateau_consciousness",
+    "name": "高原意识（原初终极祭坛）",
+    "hp": 5.2e+30,
+    "atk": 4.4e+28,
+    "def": 1e+29
+  },
+  "onlineOnly": true,
+  "fourPhasesVerified": true,
+  "k08ToK10PrepVerified": true,
+  "matrix": [
+    {
+      "panel": "D3",
+      "wins": 3,
+      "total": 3,
+      "runs": [
+        {
+          "seed": 20261219,
+          "ok": true,
+          "won": true,
+          "elapsedSec": 39.2,
+          "minHpRatio": 0.7786,
+          "phasesSeen": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reopensUsed": 0
+        },
+        {
+          "seed": 20261220,
+          "ok": true,
+          "won": true,
+          "elapsedSec": 41.7,
+          "minHpRatio": 0.7755,
+          "phasesSeen": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reopensUsed": 0
+        },
+        {
+          "seed": 20261221,
+          "ok": true,
+          "won": true,
+          "elapsedSec": 40.7,
+          "minHpRatio": 0.7685,
+          "phasesSeen": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reopensUsed": 0
+        }
+      ]
+    },
+    {
+      "panel": "D5",
+      "wins": 3,
+      "total": 3,
+      "runs": [
+        {
+          "seed": 20261219,
+          "ok": true,
+          "won": true,
+          "elapsedSec": 32.8,
+          "minHpRatio": 0.7828,
+          "phasesSeen": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reopensUsed": 0
+        },
+        {
+          "seed": 20261220,
+          "ok": true,
+          "won": true,
+          "elapsedSec": 36.4,
+          "minHpRatio": 0.7829,
+          "phasesSeen": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reopensUsed": 0
+        },
+        {
+          "seed": 20261221,
+          "ok": true,
+          "won": true,
+          "elapsedSec": 35.4,
+          "minHpRatio": 0.7732,
+          "phasesSeen": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reopensUsed": 0
+        }
+      ]
+    },
+    {
+      "panel": "D6",
+      "wins": 3,
+      "total": 3,
+      "runs": [
+        {
+          "seed": 20261219,
+          "ok": true,
+          "won": true,
+          "elapsedSec": 32.8,
+          "minHpRatio": 0.826,
+          "phasesSeen": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reopensUsed": 0
+        },
+        {
+          "seed": 20261220,
+          "ok": true,
+          "won": true,
+          "elapsedSec": 36.4,
+          "minHpRatio": 0.8284,
+          "phasesSeen": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reopensUsed": 0
+        },
+        {
+          "seed": 20261221,
+          "ok": true,
+          "won": true,
+          "elapsedSec": 35.7,
+          "minHpRatio": 0.8188,
+          "phasesSeen": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reopensUsed": 0
+        }
+      ]
+    }
+  ]
+}

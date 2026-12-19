@@ -1,0 +1,78 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F05",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "realmsLength": 30,
+  "r29CanonicalStageCount": 13,
+  "r29CanonicalStages": [
+    {
+      "id": "r29_xiandi_internal",
+      "label": "仙帝境",
+      "tier": 0
+    },
+    {
+      "id": "r29_half_jidao_1",
+      "label": "半步祭道一重",
+      "tier": 1
+    },
+    {
+      "id": "r29_half_jidao_2",
+      "label": "半步祭道二重",
+      "tier": 2
+    },
+    {
+      "id": "r29_half_jidao_3",
+      "label": "半步祭道三重",
+      "tier": 3
+    },
+    {
+      "id": "r29_half_jidao_4",
+      "label": "半步祭道四重",
+      "tier": 4
+    },
+    {
+      "id": "r29_half_jidao_5",
+      "label": "半步祭道五重",
+      "tier": 5
+    },
+    {
+      "id": "r29_half_jidao_6",
+      "label": "半步祭道六重",
+      "tier": 6
+    },
+    {
+      "id": "r29_half_jidao_7",
+      "label": "半步祭道七重",
+      "tier": 7
+    },
+    {
+      "id": "r29_half_jidao_8",
+      "label": "半步祭道八重",
+      "tier": 8
+    },
+    {
+      "id": "r29_half_jidao_9",
+      "label": "半步祭道九重",
+      "tier": 9
+    },
+    {
+      "id": "r29_jidao_initial",
+      "label": "祭道初成",
+      "tier": 10
+    },
+    {
+      "id": "r29_jidao_steady",
+      "label": "祭道稳固",
+      "tier": 10
+    },
+    {
+      "id": "r29_jidao_deep",
+      "label": "祭道深耕",
+      "tier": 10
+    }
+  ],
+  "beyondJidaoPlayerBreakthroughOpen": false,
+  "v1ToV11StatIsolationVerified": true,
+  "ordinaryVsPrimordialAttrIsolationVerified": true,
+  "strengtheningVsPrimordialIndependent": true
+}

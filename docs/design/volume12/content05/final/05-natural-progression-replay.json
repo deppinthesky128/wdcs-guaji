@@ -1,0 +1,131 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F04",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "overallEvidenceLevel": "PARTIAL_NATURAL_REPLAY_PLUS_SOURCE_ACCOUNTED_TERMINAL_EXECUTION",
+  "honestBoundaryDeclaration": "不将 SOURCE_ACCOUNTED_PANEL 冒充为从 XI-17 到真结局的全程挂机自然成长；三条路线（A 推荐、B 无古地府无冠甲、C 暂封转真结局）均以零未来奖励合法快照经真实生产入口完成终局全链路闭环。",
+  "routes": [
+    {
+      "route": "RouteA_Recommended",
+      "evidenceLevel": "PRODUCTION_ENTRYPOINT_REPLAY_FROM_LEGAL_D3_SNAPSHOT",
+      "fullLv1ToEndingNaturalReplay": false,
+      "honestNote": "从合法无未来奖励的 D3 破源前快照出发，全程经真实生产入口执行领取/分配/暂封/四柱摧毁/高原意识实打/真结局决议/终局13,000点消费；完整从 XI-17 首入经数十小时挂机采集与突破至 D3 的长周期自然成长仍受单次运行时间与夹具边界限制，诚实标注为未完全覆盖（P2 剩余不确定性）。",
+      "allMilestonesPassed": true,
+      "milestones": [
+        {
+          "step": "pre_ending_primordial_claim_and_allocate",
+          "ok": true,
+          "detail": "claimedUnits=0, allocatedPts=0"
+        },
+        {
+          "step": "trigger_altar_final_battle",
+          "ok": true,
+          "detail": "【原初终极祭坛决战启动（路线A·强攻破源）】进入独立终局战斗状态，开启 20s 破源窗口！"
+        },
+        {
+          "step": "destroy_four_pillars",
+          "ok": true,
+          "detail": "allNodesDestroyed=true"
+        },
+        {
+          "step": "defeat_plateau_consciousness",
+          "ok": true,
+          "detail": "won=true, reason=ok, ttk=39.2s, minHpRatio=0.7786, phases=1,2,3,4"
+        },
+        {
+          "step": "resolve_shatter_origin_ending",
+          "ok": true,
+          "detail": "ready=true, unmet=none, ending=shatter_origin, copperUnlocked=true"
+        },
+        {
+          "step": "post_ending_claim_and_allocate_1000",
+          "ok": true,
+          "detail": "claimedUnits=259000, alloc1000Ok=true, conserved=true"
+        }
+      ]
+    },
+    {
+      "route": "RouteB_NoNetherworld_NoCrown",
+      "evidenceLevel": "PRODUCTION_ENTRYPOINT_REPLAY_FROM_LEGAL_D3_SNAPSHOT",
+      "fullLv1ToEndingNaturalReplay": false,
+      "honestNote": "从合法无未来奖励的 D3 破源前快照出发，全程经真实生产入口执行领取/分配/暂封/四柱摧毁/高原意识实打/真结局决议/终局13,000点消费；完整从 XI-17 首入经数十小时挂机采集与突破至 D3 的长周期自然成长仍受单次运行时间与夹具边界限制，诚实标注为未完全覆盖（P2 剩余不确定性）。",
+      "allMilestonesPassed": true,
+      "milestones": [
+        {
+          "step": "pre_ending_primordial_claim_and_allocate",
+          "ok": true,
+          "detail": "claimedUnits=0, allocatedPts=0"
+        },
+        {
+          "step": "trigger_altar_final_battle",
+          "ok": true,
+          "detail": "【原初终极祭坛决战启动（路线A·强攻破源）】进入独立终局战斗状态，开启 20s 破源窗口！"
+        },
+        {
+          "step": "destroy_four_pillars",
+          "ok": true,
+          "detail": "allNodesDestroyed=true"
+        },
+        {
+          "step": "defeat_plateau_consciousness",
+          "ok": true,
+          "detail": "won=true, reason=ok, ttk=39.6s, minHpRatio=0.757, phases=1,2,3,4"
+        },
+        {
+          "step": "resolve_shatter_origin_ending",
+          "ok": true,
+          "detail": "ready=true, unmet=none, ending=shatter_origin, copperUnlocked=true"
+        },
+        {
+          "step": "post_ending_claim_and_allocate_1000",
+          "ok": true,
+          "detail": "claimedUnits=259000, alloc1000Ok=true, conserved=true"
+        }
+      ]
+    },
+    {
+      "route": "RouteC_SealThenTrueEnding",
+      "evidenceLevel": "PRODUCTION_ENTRYPOINT_REPLAY_FROM_LEGAL_D3_SNAPSHOT",
+      "fullLv1ToEndingNaturalReplay": false,
+      "honestNote": "从合法无未来奖励的 D3 破源前快照出发，全程经真实生产入口执行领取/分配/暂封/四柱摧毁/高原意识实打/真结局决议/终局13,000点消费；完整从 XI-17 首入经数十小时挂机采集与突破至 D3 的长周期自然成长仍受单次运行时间与夹具边界限制，诚实标注为未完全覆盖（P2 剩余不确定性）。",
+      "allMilestonesPassed": true,
+      "milestones": [
+        {
+          "step": "pre_ending_primordial_claim_and_allocate",
+          "ok": true,
+          "detail": "claimedUnits=0, allocatedPts=0"
+        },
+        {
+          "step": "seal_darkness_execution",
+          "ok": true,
+          "detail": "sealReady=true, ending=seal_darkness, copperUnlocked=false"
+        },
+        {
+          "step": "trigger_altar_final_battle",
+          "ok": true,
+          "detail": "【原初终极祭坛决战启动（路线A·强攻破源）】进入独立终局战斗状态，开启 20s 破源窗口！"
+        },
+        {
+          "step": "destroy_four_pillars",
+          "ok": true,
+          "detail": "allNodesDestroyed=true"
+        },
+        {
+          "step": "defeat_plateau_consciousness",
+          "ok": true,
+          "detail": "won=true, reason=ok, ttk=39.2s, minHpRatio=0.7786, phases=1,2,3,4"
+        },
+        {
+          "step": "resolve_shatter_origin_ending",
+          "ok": true,
+          "detail": "ready=true, unmet=none, ending=shatter_origin, copperUnlocked=true"
+        },
+        {
+          "step": "post_ending_claim_and_allocate_1000",
+          "ok": true,
+          "detail": "claimedUnits=259000, alloc1000Ok=true, conserved=true"
+        }
+      ]
+    }
+  ]
+}

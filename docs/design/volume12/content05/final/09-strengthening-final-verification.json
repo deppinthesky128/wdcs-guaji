@@ -1,0 +1,35 @@
+{
+  "stage": "Stage XII-CONTENT-05-FINAL",
+  "wp": "WP-F08",
+  "generatedAt": "2026-12-19T10:59:15.424Z",
+  "registeredEquipmentCount": 12,
+  "maxLevel": 20,
+  "capByAuthority": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0,
+    "P4": 5,
+    "P5": 8,
+    "P6": 10,
+    "P7": 12,
+    "P8": 15,
+    "P9": 18,
+    "P10": 20
+  },
+  "successRate": 1,
+  "noAutoStrengthenNoInheritanceNoFreeStrengthen": true,
+  "sampleEquippedWeaponEligibility": {
+    "ok": true,
+    "code": "ELIGIBLE",
+    "currentLevel": 12,
+    "cap": 20
+  },
+  "opIdFiniteHistoryAudit": {
+    "retainedWindowSize": 50,
+    "sourceLine": "src/game/systems/volume12EquipmentStrengtheningSystem.ts:560 (while (processed.length > 50) processed.shift())",
+    "within50OpsIdempotent": true,
+    "beyond50OpsReplayImpact": "仅当外部调用方在超过 50 次后续强化后重放旧 opId 且使用 step/count 模式时才可能执行一次新的合法扣材强化（target 模式因 currentLevel>=targetLevel 仍自动拒绝）；正常 UI 每次点击生成新时间戳/ID，不构成 P0/P1，定级 P3。",
+    "severity": "P3"
+  }
+}
