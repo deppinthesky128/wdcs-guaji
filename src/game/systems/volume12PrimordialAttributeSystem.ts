@@ -17,6 +17,7 @@ import type {
   Volume12C05EntitlementRecord,
 } from '../types';
 import { isModEnabled } from './modSystem';
+import { computeDerivedStats } from './statsSystem';
 import {
   V12_C05_ALLOCATION_PRESETS,
   V12_C05_ATTR_DIRECTIONS,
@@ -969,5 +970,463 @@ export function getV12C05FrozenLedgerSummary() {
     repeatRows,
     onceUnits,
     oncePoints: onceUnits / V12_C05_ATTR_UNITS_PER_POINT,
+  };
+}
+
+// ------------------------------------------------------------------ WP-E04 / WP-E06 / WP-E10: Allocation & Preview
+
+const VALID_DIRECTION_SET: ReadonlySet<string> = new Set(V12_C05_ATTR_DIRECTIONS);
+
+function computeAllocationPreviewVersion(state: GameState): string {
+  const g = state.volume12?.c05AttributeGrowth ?? createDefaultV12C05AttributeGrowthState();
+  return [
+    g.totalEarnedUnits,
+    g.unallocatedUnits,
+    g.allocated.attack,
+    g.allocated.defense,
+    g.allocated.health,
+    state.realmIndex,
+    state.volume12?.endingReached ?? 'none',
+  ].join(':');
+}
+
+function validateDirection(direction: unknown): direction is Volume12C05AttributeDirection {
+  return typeof direction === 'string' && VALID_DIRECTION_SET.has(direction);
+}
+
+export interface V12C05AllocationEligibilityResult {
+  eligible: boolean;
+  reasonCode: string;
+  reason?: string;
+  unallocatedUnits: number;
+  allocatablePoints: number;
+  remainderUnits: number;
+  allocated: { attack: number; defense: number; health: number };
+  totalEarnedUnits: number;
+  conserved: boolean;
+  respecEnabled: false;
+  previewVersion: string;
+}
+
+export function getV12C05AttributeAllocationEligibility(
+  state: GameState,
+  now?: number
+): V12C05AllocationEligibilityResult {
+  const growth = state.volume12?.c05AttributeGrowth ?? createDefaultV12C05AttributeGrowthState();
+  const conserved = isV12C05AttributeLedgerConserved(growth);
+  const allocatablePoints = conserved
+    ? Math.floor(growth.unallocatedUnits / V12_C05_ATTR_UNITS_PER_POINT)
+    : 0;
+  const remainderUnits = conserved
+    ? growth.unallocatedUnits % V12_C05_ATTR_UNITS_PER_POINT
+    : 0;
+  const previewVersion = computeAllocationPreviewVersion(state);
+
+  const access = checkV12C05PrimordialAttributeAccess(state, now, '分配本源属性点', {
+    requireNonCombat: true,
+  });
+  if (!access.allowed) {
+    return {
+      eligible: false,
+      reasonCode: access.reasonCode,
+      reason: access.reason,
+      unallocatedUnits: growth.unallocatedUnits,
+      allocatablePoints,
+      remainderUnits,
+      allocated: { ...growth.allocated },
+      totalEarnedUnits: growth.totalEarnedUnits,
+      conserved,
+      respecEnabled: V12_C05_RESPEC_ENABLED,
+      previewVersion,
+    };
+  }
+  if (!conserved) {
+    return {
+      eligible: false,
+      reasonCode: 'LEDGER_CONSERVATION_BROKEN',
+      reason: '本源属性账本守恒异常，已拒绝分配。',
+      unallocatedUnits: growth.unallocatedUnits,
+      allocatablePoints: 0,
+      remainderUnits: 0,
+      allocated: { ...growth.allocated },
+      totalEarnedUnits: growth.totalEarnedUnits,
+      conserved: false,
+      respecEnabled: V12_C05_RESPEC_ENABLED,
+      previewVersion,
+    };
+  }
+  if (allocatablePoints <= 0) {
+    return {
+      eligible: false,
+      reasonCode: 'INSUFFICIENT_BALANCE',
+      reason:
+        remainderUnits > 0
+          ? `当前剩余 ${remainderUnits} 内部单位（${remainderUnits / 10} 点），不足 1 完整本源属性点（10 单位），无法分配。`
+          : '当前无可用完整本源属性点。',
+      unallocatedUnits: growth.unallocatedUnits,
+      allocatablePoints: 0,
+      remainderUnits,
+      allocated: { ...growth.allocated },
+      totalEarnedUnits: growth.totalEarnedUnits,
+      conserved: true,
+      respecEnabled: V12_C05_RESPEC_ENABLED,
+      previewVersion,
+    };
+  }
+  return {
+    eligible: true,
+    reasonCode: 'OK',
+    unallocatedUnits: growth.unallocatedUnits,
+    allocatablePoints,
+    remainderUnits,
+    allocated: { ...growth.allocated },
+    totalEarnedUnits: growth.totalEarnedUnits,
+    conserved: true,
+    respecEnabled: V12_C05_RESPEC_ENABLED,
+    previewVersion,
+  };
+}
+
+export interface V12C05AllocationPreviewRequest {
+  direction: Volume12C05AttributeDirection;
+  mode?: 'points' | 'all';
+  points?: number;
+}
+
+export interface V12C05AllocationPreviewResult {
+  ok: boolean;
+  reasonCode: string;
+  reason?: string;
+  direction: Volume12C05AttributeDirection | null;
+  points: number;
+  unitsCost: number;
+  remainingUnits: number;
+  remainingPoints: number;
+  remainderUnits: number;
+  currentStats: { atk: number; def: number; maxHp: number };
+  previewStats: { atk: number; def: number; maxHp: number };
+  delta: { atk: number; def: number; maxHp: number };
+  expectedDelta: { atk: number; def: number; maxHp: number };
+  previewVersion: string;
+}
+
+function resolveRequestedPoints(
+  unallocatedUnits: number,
+  mode: 'points' | 'all' | undefined,
+  rawPoints: unknown
+): { ok: true; points: number; unitsCost: number } | { ok: false; reasonCode: string; reason: string } {
+  if (mode === 'all') {
+    const pts = Math.floor(unallocatedUnits / V12_C05_ATTR_UNITS_PER_POINT);
+    if (!Number.isSafeInteger(pts) || pts <= 0) {
+      return { ok: false, reasonCode: 'INSUFFICIENT_BALANCE', reason: '当前可分配完整点数不足 1 点。' };
+    }
+    const cost = pts * V12_C05_ATTR_UNITS_PER_POINT;
+    if (!Number.isSafeInteger(cost) || cost > unallocatedUnits) {
+      return { ok: false, reasonCode: 'SAFE_INTEGER_OVERFLOW', reason: '全部分配单位计算超出安全整数范围。' };
+    }
+    return { ok: true, points: pts, unitsCost: cost };
+  }
+  if (typeof rawPoints !== 'number' || !Number.isFinite(rawPoints)) {
+    return { ok: false, reasonCode: 'INVALID_POINTS', reason: '分配点数必须为有限正整数。' };
+  }
+  if (!Number.isInteger(rawPoints) || rawPoints <= 0) {
+    return { ok: false, reasonCode: 'INVALID_POINTS', reason: '分配点数必须为大于 0 的整数（禁止负数或小数）。' };
+  }
+  if (!Number.isSafeInteger(rawPoints)) {
+    return { ok: false, reasonCode: 'SAFE_INTEGER_OVERFLOW', reason: '分配点数超出安全整数范围。' };
+  }
+  const unitsCost = rawPoints * V12_C05_ATTR_UNITS_PER_POINT;
+  if (!Number.isSafeInteger(unitsCost)) {
+    return { ok: false, reasonCode: 'SAFE_INTEGER_OVERFLOW', reason: '分配消耗单位超出安全整数范围。' };
+  }
+  if (unallocatedUnits < unitsCost) {
+    return {
+      ok: false,
+      reasonCode: 'INSUFFICIENT_BALANCE',
+      reason: `未分配余额不足：需要 ${unitsCost} 内部单位（${rawPoints} 点），当前仅有 ${unallocatedUnits} 内部单位（${Math.floor(unallocatedUnits / 10)} 完整点）。`,
+    };
+  }
+  return { ok: true, points: rawPoints, unitsCost };
+}
+
+/**
+ * WP-E10: 纯计算预览，严格基于真实生产 computeDerivedStats，绝不修改原状态。
+ */
+export function getV12C05AttributeAllocationPreview(
+  state: GameState,
+  request: V12C05AllocationPreviewRequest
+): V12C05AllocationPreviewResult {
+  const curDerived = computeDerivedStats(state);
+  const currentStats = { atk: curDerived.atk, def: curDerived.def, maxHp: curDerived.maxHp };
+  const growth = state.volume12?.c05AttributeGrowth ?? createDefaultV12C05AttributeGrowthState();
+  const previewVersion = computeAllocationPreviewVersion(state);
+  const fail = (reasonCode: string, reason: string): V12C05AllocationPreviewResult => ({
+    ok: false,
+    reasonCode,
+    reason,
+    direction: validateDirection(request?.direction) ? request.direction : null,
+    points: 0,
+    unitsCost: 0,
+    remainingUnits: growth.unallocatedUnits,
+    remainingPoints: Math.floor(growth.unallocatedUnits / V12_C05_ATTR_UNITS_PER_POINT),
+    remainderUnits: growth.unallocatedUnits % V12_C05_ATTR_UNITS_PER_POINT,
+    currentStats,
+    previewStats: { ...currentStats },
+    delta: { atk: 0, def: 0, maxHp: 0 },
+    expectedDelta: { atk: 0, def: 0, maxHp: 0 },
+    previewVersion,
+  });
+
+  if (!request || !validateDirection(request.direction)) {
+    return fail('UNKNOWN_DIRECTION', '未知本源属性方向（仅支持 attack / defense / health）。');
+  }
+  if (!isV12C05AttributeLedgerConserved(growth)) {
+    return fail('LEDGER_CONSERVATION_BROKEN', '本源属性账本守恒校验未通过。');
+  }
+  const resolved = resolveRequestedPoints(growth.unallocatedUnits, request.mode, request.points);
+  if (!resolved.ok) {
+    return fail(resolved.reasonCode, resolved.reason);
+  }
+
+  const nextAllocatedCount = growth.allocated[request.direction] + resolved.points;
+  const nextUnallocated = growth.unallocatedUnits - resolved.unitsCost;
+  const nextBonusVal = nextAllocatedCount * V12_C05_ATTR_VALUES[request.direction];
+  if (
+    !Number.isSafeInteger(nextAllocatedCount) ||
+    !Number.isSafeInteger(nextUnallocated) ||
+    nextUnallocated < 0 ||
+    !Number.isFinite(nextBonusVal)
+  ) {
+    return fail('SAFE_INTEGER_OVERFLOW', '分配后点数或属性值超出安全计算范围。');
+  }
+
+  // Construct read-only shadow state for authoritative computeDerivedStats
+  const shadowGrowth: Volume12C05AttributeGrowthState = {
+    totalEarnedUnits: growth.totalEarnedUnits,
+    unallocatedUnits: nextUnallocated,
+    allocated: {
+      ...growth.allocated,
+      [request.direction]: nextAllocatedCount,
+    },
+    claimedEntitlementIds: growth.claimedEntitlementIds,
+    processedAllocationOpIds: growth.processedAllocationOpIds,
+    allocations: growth.allocations,
+  };
+  const shadowState: GameState = {
+    ...state,
+    volume12: state.volume12
+      ? {
+          ...state.volume12,
+          c05AttributeGrowth: shadowGrowth,
+        }
+      : state.volume12,
+  };
+  const nextDerived = computeDerivedStats(shadowState);
+  const previewStats = { atk: nextDerived.atk, def: nextDerived.def, maxHp: nextDerived.maxHp };
+  const expectedDelta = {
+    atk: request.direction === 'attack' ? resolved.points * V12_C05_ATTR_VALUES.attack : 0,
+    def: request.direction === 'defense' ? resolved.points * V12_C05_ATTR_VALUES.defense : 0,
+    maxHp: request.direction === 'health' ? resolved.points * V12_C05_ATTR_VALUES.health : 0,
+  };
+
+  return {
+    ok: true,
+    reasonCode: 'OK',
+    direction: request.direction,
+    points: resolved.points,
+    unitsCost: resolved.unitsCost,
+    remainingUnits: nextUnallocated,
+    remainingPoints: Math.floor(nextUnallocated / V12_C05_ATTR_UNITS_PER_POINT),
+    remainderUnits: nextUnallocated % V12_C05_ATTR_UNITS_PER_POINT,
+    currentStats,
+    previewStats,
+    delta: {
+      atk: previewStats.atk - currentStats.atk,
+      def: previewStats.def - currentStats.def,
+      maxHp: previewStats.maxHp - currentStats.maxHp,
+    },
+    expectedDelta,
+    previewVersion,
+  };
+}
+
+export interface V12C05AllocationExecuteRequest {
+  direction: Volume12C05AttributeDirection;
+  mode?: 'points' | 'all';
+  points?: number;
+  operationId?: string;
+  expectedPreviewVersion?: string;
+  now?: number;
+}
+
+export interface V12C05AllocationExecuteResult {
+  ok: boolean;
+  idempotentReplay: boolean;
+  previewStaleRecomputed: boolean;
+  direction: Volume12C05AttributeDirection | null;
+  pointsAllocated: number;
+  unitsSpent: number;
+  remainingUnits: number;
+  remainingPoints: number;
+  remainderUnits: number;
+  newStats: { atk: number; def: number; maxHp: number };
+  reasonCode: string;
+  message: string;
+}
+
+/**
+ * WP-E04 & WP-E06: 正式原子本源属性分配事务。
+ * - 不开放洗点，不自动缩减请求数量，支持 operationId 幂等防重放。
+ * - 生命上限提升时保持 currentHp 绝对值不变（不凭空回血、不非法复活、不超过新 maxHp）。
+ */
+export function executeV12C05AttributeAllocation(
+  state: GameState,
+  request: V12C05AllocationExecuteRequest
+): V12C05AllocationExecuteResult {
+  const ts = resolveNow(state, request?.now);
+  const curStatsObj = computeDerivedStats(state);
+  const currentStats = { atk: curStatsObj.atk, def: curStatsObj.def, maxHp: curStatsObj.maxHp };
+  const existingGrowth = state.volume12?.c05AttributeGrowth ?? createDefaultV12C05AttributeGrowthState();
+
+  const fail = (reasonCode: string, message: string): V12C05AllocationExecuteResult => ({
+    ok: false,
+    idempotentReplay: false,
+    previewStaleRecomputed: false,
+    direction: validateDirection(request?.direction) ? request.direction : null,
+    pointsAllocated: 0,
+    unitsSpent: 0,
+    remainingUnits: existingGrowth.unallocatedUnits,
+    remainingPoints: Math.floor(existingGrowth.unallocatedUnits / V12_C05_ATTR_UNITS_PER_POINT),
+    remainderUnits: existingGrowth.unallocatedUnits % V12_C05_ATTR_UNITS_PER_POINT,
+    newStats: currentStats,
+    reasonCode,
+    message,
+  });
+
+  // 1. Validate access, global write gate, non-combat, non-terminal-battle, non-offline
+  const access = checkV12C05PrimordialAttributeAccess(state, ts, '分配本源属性点', {
+    requireNonCombat: true,
+  });
+  if (!access.allowed) {
+    return fail(access.reasonCode, access.reason ?? '当前状态不允许分配本源属性点。');
+  }
+
+  // 2. Validate direction
+  if (!request || !validateDirection(request.direction)) {
+    return fail('UNKNOWN_DIRECTION', '未知本源属性方向（仅支持 attack / defense / health）。');
+  }
+
+  // 3. Validate operationId if provided
+  let normalizedOpId: string | null = null;
+  if (request.operationId !== undefined) {
+    if (
+      typeof request.operationId !== 'string' ||
+      request.operationId.trim().length === 0 ||
+      request.operationId.length > 128 ||
+      /[\x00-\x1f\x7f]/.test(request.operationId)
+    ) {
+      return fail('INVALID_OPERATION_ID', '分配操作标识（operationId）非法，已拒绝执行。');
+    }
+    normalizedOpId = request.operationId.trim();
+  }
+
+  const growth = ensureV12C05AttributeGrowthState(state);
+
+  // 4. Idempotent replay check
+  if (normalizedOpId && growth.processedAllocationOpIds.includes(normalizedOpId)) {
+    return {
+      ok: true,
+      idempotentReplay: true,
+      previewStaleRecomputed: false,
+      direction: request.direction,
+      pointsAllocated: 0,
+      unitsSpent: 0,
+      remainingUnits: growth.unallocatedUnits,
+      remainingPoints: Math.floor(growth.unallocatedUnits / V12_C05_ATTR_UNITS_PER_POINT),
+      remainderUnits: growth.unallocatedUnits % V12_C05_ATTR_UNITS_PER_POINT,
+      newStats: currentStats,
+      reasonCode: 'IDEMPOTENT_REPLAY',
+      message: '该本源属性分配操作已执行（幂等防重放，未重复扣除余额）。',
+    };
+  }
+
+  // 5. Verify ledger conservation before mutating
+  if (!isV12C05AttributeLedgerConserved(growth)) {
+    return fail('LEDGER_CONSERVATION_BROKEN', '本源属性账本守恒校验未通过，已拒绝分配。');
+  }
+
+  // 6. Detect stale preview and recompute authoritative cost from live state
+  const currentVersion = computeAllocationPreviewVersion(state);
+  const previewStaleRecomputed = Boolean(
+    request.expectedPreviewVersion && request.expectedPreviewVersion !== currentVersion
+  );
+
+  const resolved = resolveRequestedPoints(growth.unallocatedUnits, request.mode, request.points);
+  if (!resolved.ok) {
+    return fail(resolved.reasonCode, resolved.reason);
+  }
+
+  const nextAllocated = {
+    ...growth.allocated,
+    [request.direction]: growth.allocated[request.direction] + resolved.points,
+  };
+  const nextUnallocated = growth.unallocatedUnits - resolved.unitsCost;
+  const totalAllocPts = nextAllocated.attack + nextAllocated.defense + nextAllocated.health;
+  const totalAllocUnits = totalAllocPts * V12_C05_ATTR_UNITS_PER_POINT;
+  const nextBonusVal = nextAllocated[request.direction] * V12_C05_ATTR_VALUES[request.direction];
+
+  if (
+    !Number.isSafeInteger(nextAllocated[request.direction]) ||
+    !Number.isSafeInteger(nextUnallocated) ||
+    nextUnallocated < 0 ||
+    !Number.isSafeInteger(totalAllocPts) ||
+    !Number.isSafeInteger(totalAllocUnits) ||
+    !Number.isFinite(nextBonusVal) ||
+    growth.totalEarnedUnits !== nextUnallocated + totalAllocUnits
+  ) {
+    return fail('CONSERVATION_OR_OVERFLOW_REJECTED', '分配后账本守恒或安全整数校验未通过，已回滚。');
+  }
+
+  // 7. Atomic commit
+  const effectiveOpId =
+    normalizedOpId ??
+    `alloc_${ts}_${request.direction}_${resolved.points}_${growth.allocations.length + 1}`;
+  growth.unallocatedUnits = nextUnallocated;
+  growth.allocated = nextAllocated;
+  if (normalizedOpId) {
+    growth.processedAllocationOpIds.push(normalizedOpId);
+  }
+  growth.allocations.push({
+    operationId: effectiveOpId,
+    direction: request.direction,
+    points: resolved.points,
+    unitsSpent: resolved.unitsCost,
+    allocatedAt: ts,
+  });
+
+  // 8. WP-E06: Recompute authoritative stats; preserve currentHp absolute value (never heal / never revive / clamp to maxHp)
+  const afterDerived = computeDerivedStats(state);
+  if (Number.isFinite(state.currentHp) && state.currentHp > afterDerived.maxHp) {
+    state.currentHp = afterDerived.maxHp;
+  }
+
+  const meta = V12_C05_ATTR_DIRECTION_META[request.direction];
+  return {
+    ok: true,
+    idempotentReplay: false,
+    previewStaleRecomputed,
+    direction: request.direction,
+    pointsAllocated: resolved.points,
+    unitsSpent: resolved.unitsCost,
+    remainingUnits: growth.unallocatedUnits,
+    remainingPoints: Math.floor(growth.unallocatedUnits / V12_C05_ATTR_UNITS_PER_POINT),
+    remainderUnits: growth.unallocatedUnits % V12_C05_ATTR_UNITS_PER_POINT,
+    newStats: {
+      atk: afterDerived.atk,
+      def: afterDerived.def,
+      maxHp: afterDerived.maxHp,
+    },
+    reasonCode: 'ALLOCATED',
+    message: `已完成【${meta.label}】永久分配：+${resolved.points} 点（消耗 ${resolved.unitsCost} 内部单位，剩余 ${growth.unallocatedUnits} 内部单位）。`,
   };
 }
