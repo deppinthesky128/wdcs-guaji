@@ -36,6 +36,16 @@ import { SeaOfRealmsView } from './components/SeaOfRealmsView';
 import { UltimateAncientLandView } from './components/UltimateAncientLandView';
 import { AboveHeavensView } from './components/AboveHeavensView';
 import { Volume12View } from './components/Volume12View';
+import { isV12C06MapId } from './game/data/volume12Content06FrozenData';
+import {
+  acceptV12C06Quest,
+  completeV12C06ExplorationNode,
+  completeV12C06Quest,
+  discoverV12C06HiddenNode,
+  startV12C06ExplorationNode,
+  submitV12C06PuzzleStageAnswer,
+  travelToV12C06Map,
+} from './game/systems/volume12Content06System';
 import { VirtualGodRealmView } from './components/VirtualGodRealmView';
 import { WorldMapView } from './components/WorldMapView';
 import { XI_M17_MAP_ID } from './game/data/aboveHeavensSystemsData';
@@ -4709,6 +4719,63 @@ export default function App() {
                 const res = executeV12C05AttributeAllocation(d, request);
                 if (res.ok) persistIfFormal(d);
                 showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onTravelC06Map={(mapId) => {
+              if (!isV12C06MapId(mapId)) return;
+              mutateGame((d) => {
+                const res = travelToV12C06Map(d, mapId, Date.now());
+                if (res.ok) persistIfFormal(d);
+                showToast(res.reason);
+              });
+              soundEngine.playClick();
+            }}
+            onDiscoverC06HiddenNode={(nodeId) => {
+              mutateGame((d) => {
+                const res = discoverV12C06HiddenNode(d, nodeId, Date.now());
+                if (res.ok) persistIfFormal(d);
+                showToast(res.reason);
+              });
+              soundEngine.playClick();
+            }}
+            onStartC06ExploreNode={(nodeId) => {
+              mutateGame((d) => {
+                const res = startV12C06ExplorationNode(d, nodeId, Date.now());
+                if (res.ok) persistIfFormal(d);
+                showToast(res.reason);
+              });
+              soundEngine.playClick();
+            }}
+            onCompleteC06ExploreNode={(nodeId) => {
+              mutateGame((d) => {
+                const res = completeV12C06ExplorationNode(d, nodeId, Date.now());
+                if (res.ok) persistIfFormal(d);
+                showToast(res.reason);
+              });
+              soundEngine.playBreakthrough();
+            }}
+            onAcceptC06Quest={(questId) => {
+              mutateGame((d) => {
+                const res = acceptV12C06Quest(d, questId, Date.now());
+                if (res.ok) persistIfFormal(d);
+                showToast(res.reason);
+              });
+              soundEngine.playClick();
+            }}
+            onCompleteC06Quest={(questId) => {
+              mutateGame((d) => {
+                const res = completeV12C06Quest(d, questId, Date.now());
+                if (res.ok) persistIfFormal(d);
+                showToast(res.reason);
+              });
+              soundEngine.playBreakthrough();
+            }}
+            onAnswerC06Puzzle={(puzzleId, stageIndex, optionIndex) => {
+              mutateGame((d) => {
+                const res = submitV12C06PuzzleStageAnswer(d, puzzleId, stageIndex, optionIndex, Date.now());
+                if (res.ok) persistIfFormal(d);
+                showToast(res.feedback);
               });
               soundEngine.playClick();
             }}

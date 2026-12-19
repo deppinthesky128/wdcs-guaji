@@ -24,6 +24,7 @@ import {
   VOLUME12_MONSTERS,
   VOLUME12_NPCS,
 } from './volume12WorldData';
+import { VOLUME12_C06_MAPS } from './volume12Content06FrozenData';
 
 export const TITLE_BG_IMAGE = '/src/assets/images/title_bg_1795761139417.jpg';
 export const BAMBOO_BG_IMAGE = '/src/assets/images/map_bamboo_forest_1795761139688.jpg';
@@ -358,6 +359,7 @@ export const MAPS: Record<string, MapDefinition> = {
   ...VOLUME10_MAPS,
   ...VOLUME11_MAPS,
   ...VOLUME12_MAPS,
+  ...VOLUME12_C06_MAPS,
   ...ENDGAME_MAPS,
 };
 

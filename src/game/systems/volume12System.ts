@@ -205,8 +205,10 @@ import {
   sanitizeV12C05AttributeGrowthState,
   sanitizeV12C05State,
 } from './volume12Content05State';
+import { isV12C06MapId } from '../data/volume12Content06FrozenData';
 import {
   createDefaultV12C06State,
+  resolveV12C06ModuleAccess,
   sanitizeV12C06State,
 } from './volume12Content06State';
 import {
@@ -5096,14 +5098,20 @@ export function cloneVolume12State(
     ...sanitizeVolume12C04StateFields(src),
     ...(() => {
       const sanitizedC05 = sanitizeV12C05State((src as any).c05);
+      const sanitizedC05AttributeGrowth = sanitizeV12C05AttributeGrowthState(
+        (src as any).c05AttributeGrowth,
+        sanitizedC05
+      );
+      const preliminaryTrueEnding =
+        src.endingReached === 'shatter_origin' &&
+        src.altarFinalBattle?.ancestorsTerminated === true;
       return {
         c05: sanitizedC05,
-        c05AttributeGrowth: sanitizeV12C05AttributeGrowthState(
-          (src as any).c05AttributeGrowth,
-          sanitizedC05
-        ),
+        c05AttributeGrowth: sanitizedC05AttributeGrowth,
         c06: sanitizeV12C06State((src as Partial<Volume12State>).c06, {
           now: isValidNowTimestamp(evidenceNow) ? evidenceNow : undefined,
+          hasVerifiedTrueEnding: preliminaryTrueEnding,
+          unifiedClaimedEntitlementIds: sanitizedC05AttributeGrowth.claimedEntitlementIds,
         }),
       };
     })(),
@@ -5297,6 +5305,17 @@ export function canTravelVolume12Map(
   if (!map) return { ok: false, reason: '目标地图不存在。' };
   if (map.modId && !isModEnabled(state, map.modId)) {
     return { ok: false, reason: '需先启用《完美遮天》Mod 扩展包。' };
+  }
+  if (isV12C06MapId(targetMapId)) {
+    const modPerm = resolveV12C06ModuleAccess(state, 'mapAndStory');
+    if (!modPerm.operationAllowed) {
+      return { ok: false, reason: modPerm.reason };
+    }
+    const c06Unlocked = state.volume12?.c06?.unlockedMaps ?? [];
+    if (!c06Unlocked.includes(targetMapId)) {
+      return { ok: false, reason: `【${map.name}】尚未满足诸世长生前置条件。` };
+    }
+    return { ok: true };
   }
   if (!state.unlockedMaps.includes(targetMapId)) {
     return { ok: false, reason: `【${map.name}】尚未解锁。` };

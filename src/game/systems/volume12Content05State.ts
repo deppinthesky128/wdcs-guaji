@@ -25,6 +25,7 @@ import {
   VOLUME12_C05_SIDE_QUESTS,
   VOLUME12_C05_MAIN_QUESTS,
 } from '../data/volume12Content05Data';
+import { V12_C06_REWARD_ROW_MAP } from '../data/volume12Content06FrozenData';
 
 const NODE_ID_SET = new Set<string>(VOLUME12_C05_NODES.map((n: any) => n.nodeId));
 const NODE_REPEAT_IDS = new Set<string>(VOLUME12_C05_REPEAT_NODES.map((n: any) => n.nodeId));
@@ -378,6 +379,55 @@ export function sanitizeV12C05AttributeGrowthState(
       if (!Number.isSafeInteger(verifiedEarnedUnits + e.amountUnits)) break;
       verifiedEarnedUnits += e.amountUnits;
       claimedIds.push(e.entitlementId);
+    }
+  }
+
+  // Also reconcile verified wired IMPL-A C06 unified reward txKeys (`c06_once:*` / `c06_repeat:*`)
+  // strictly using frozen C06 reward amounts (never trusting raw saved numbers or unwired future categories).
+  const C06_WIRED_IMPL_A_ONCE_CATS = new Set([
+    'c06_explore_main',
+    'c06_explore_side',
+    'c06_explore_hidden',
+    'c06_explore_repeat_first',
+    'c06_main_quest',
+    'c06_side_quest',
+    'c06_puzzle',
+  ]);
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    const rawIds = (raw as Record<string, unknown>).claimedEntitlementIds;
+    if (Array.isArray(rawIds)) {
+      const seen = new Set(claimedIds);
+      for (const rawTx of rawIds) {
+        if (typeof rawTx !== 'string' || seen.has(rawTx)) continue;
+        if (rawTx.startsWith('c06_once:')) {
+          const sourceId = rawTx.slice('c06_once:'.length);
+          const row = V12_C06_REWARD_ROW_MAP[sourceId];
+          if (!row || row.frequency !== 'once' || !C06_WIRED_IMPL_A_ONCE_CATS.has(row.category)) {
+            continue;
+          }
+          const units = Math.round(row.oneTimePoints * 10);
+          if (!Number.isSafeInteger(units) || units <= 0) continue;
+          if (!Number.isSafeInteger(verifiedEarnedUnits + units)) break;
+          verifiedEarnedUnits += units;
+          claimedIds.push(rawTx);
+          seen.add(rawTx);
+        } else if (rawTx.startsWith('c06_repeat:')) {
+          const rest = rawTx.slice('c06_repeat:'.length);
+          const sepIdx = rest.lastIndexOf(':');
+          if (sepIdx <= 0) continue;
+          const sourceId = rest.slice(0, sepIdx);
+          const row = V12_C06_REWARD_ROW_MAP[sourceId];
+          if (!row || row.frequency !== 'repeat' || row.category !== 'c06_explore_repeat') {
+            continue;
+          }
+          const units = row.repeatUnitsPerCompletion;
+          if (!Number.isSafeInteger(units) || units < 0) continue;
+          if (!Number.isSafeInteger(verifiedEarnedUnits + units)) break;
+          verifiedEarnedUnits += units;
+          claimedIds.push(rawTx);
+          seen.add(rawTx);
+        }
+      }
     }
   }
 

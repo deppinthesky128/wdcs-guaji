@@ -4,6 +4,10 @@
 
 import frozen01Global from '../../../docs/design/volume12/content06/frozen/01-content06-global-authority.json';
 import frozen05Maps from '../../../docs/design/volume12/content06/frozen/05-endgame-map-registry.json';
+import frozen06Nodes from '../../../docs/design/volume12/content06/frozen/06-exploration-node-config.json';
+import frozen07MainQuests from '../../../docs/design/volume12/content06/frozen/07-main-quest-config.json';
+import frozen08SideQuests from '../../../docs/design/volume12/content06/frozen/08-side-quest-config.json';
+import frozen09Puzzles from '../../../docs/design/volume12/content06/frozen/09-puzzle-and-stage-config.json';
 import frozen10Dag from '../../../docs/design/volume12/content06/frozen/10-map-and-authority-dependency-graph.json';
 import frozen11Cert from '../../../docs/design/volume12/content06/frozen/11-purification-zone-certification-config.json';
 import frozen18Rewards from '../../../docs/design/volume12/content06/frozen/18-unified-reward-source-registry.json';
@@ -12,6 +16,7 @@ import frozen20Materials from '../../../docs/design/volume12/content06/frozen/20
 import frozen22Pills from '../../../docs/design/volume12/content06/frozen/22-beyond-pill-cap-and-cost-config.json';
 import frozen23CoffinStats from '../../../docs/design/volume12/content06/frozen/23-copper-coffin-tier-stat-config.json';
 import frozen24CoffinGates from '../../../docs/design/volume12/content06/frozen/24-copper-coffin-tier-gate-config.json';
+import frozen26ThreeEra from '../../../docs/design/volume12/content06/frozen/26-three-era-preparation-config.json';
 import frozen27CoffinRespawn from '../../../docs/design/volume12/content06/frozen/27-copper-coffin-reward-and-respawn-config.json';
 import frozen28Gear from '../../../docs/design/volume12/content06/frozen/28-terminal-equipment-stat-config.json';
 import frozen32Migration from '../../../docs/design/volume12/content06/frozen/32-legacy-equipment-and-pill-migration.json';
@@ -21,6 +26,10 @@ import frozen37IdRecon from '../../../docs/design/volume12/content06/frozen/37-p
 import frozen40Validation from '../../../docs/design/volume12/content06/frozen/40-frozen-config-validation-report.json';
 
 import type {
+  ExplorationNodeDefinition,
+  ItemDefinition,
+  MapDefinition,
+  PuzzleDefinition,
   Volume12C06BeyondPillId,
   Volume12C06ConfigVersion,
   Volume12C06CopperCoffinTier,
@@ -73,6 +82,10 @@ export const V12_C06_LEGACY_BASE_ACHIEVEMENT_IDS: readonly string[] = Object.fre
 );
 
 export const V12_C06_MAP_ID_SET: ReadonlySet<string> = new Set<string>(V12_C06_MAP_IDS);
+
+export function isV12C06MapId(mapId: string): mapId is Volume12C06MapId {
+  return V12_C06_MAP_ID_SET.has(mapId);
+}
 export const V12_C06_PURIFICATION_ZONE_SET: ReadonlySet<string> = new Set<string>(
   V12_C06_PURIFICATION_ZONE_IDS
 );
@@ -95,10 +108,15 @@ export interface V12C06FrozenMapDescriptor {
 
 export interface V12C06FrozenRewardRow {
   sourceId: string;
+  parentSourceId?: string;
   category: string;
+  refId: string;
   frequency: 'once' | 'repeat';
   oneTimePoints: number;
   oneTimeUnits: number;
+  repeatPointsPerCompletion: number;
+  repeatUnitsPerCompletion: number;
+  idempotencyKeyRule: string;
 }
 
 export interface V12C06FrozenCopperCoffinTierDescriptor {
@@ -149,12 +167,22 @@ const FROZEN_REWARD_ROWS: readonly V12C06FrozenRewardRow[] = Object.freeze(
   frozen18Rewards.rows.map((r) =>
     Object.freeze({
       sourceId: r.sourceId,
+      parentSourceId:
+        'parentSourceId' in r && typeof r.parentSourceId === 'string' ? r.parentSourceId : undefined,
       category: r.category,
+      refId: r.refId,
       frequency: (r.repeatable ? 'repeat' : 'once') as 'once' | 'repeat',
       oneTimePoints: r.oneTimePoints,
       oneTimeUnits: r.oneTimeUnits,
+      repeatPointsPerCompletion: r.repeatPointsPerCompletion,
+      repeatUnitsPerCompletion: r.repeatUnitsPerCompletion,
+      idempotencyKeyRule: r.idempotencyKeyRule,
     })
   )
+);
+
+export const V12_C06_REWARD_ROW_MAP: Readonly<Record<string, V12C06FrozenRewardRow>> = Object.freeze(
+  Object.fromEntries(FROZEN_REWARD_ROWS.map((r) => [r.sourceId, r]))
 );
 
 export const V12_C06_ONCE_REWARD_SOURCE_ID_SET: ReadonlySet<string> = new Set<string>(
@@ -323,3 +351,333 @@ export function getV12C06FrozenSourceManifest() {
     ) as readonly V12C06FrozenManifestEntry[],
   });
 }
+
+// ============================================================================
+// Stage XII-CONTENT-06-IMPL-A: Frozen Maps, Nodes, Quests, Puzzles & Materials
+// ============================================================================
+
+export const V12_C06_MAP_CODE_TO_ID: Readonly<Record<Volume12C06MapCode, Volume12C06MapId>> =
+  Object.freeze(
+    Object.fromEntries(
+      FROZEN_MAP_DESCRIPTORS.map((m) => [m.code, m.mapId])
+    ) as Record<Volume12C06MapCode, Volume12C06MapId>
+  );
+
+export const V12_C06_MAP_ID_TO_CODE: Readonly<Record<Volume12C06MapId, Volume12C06MapCode>> =
+  Object.freeze(
+    Object.fromEntries(
+      FROZEN_MAP_DESCRIPTORS.map((m) => [m.mapId, m.code])
+    ) as Record<Volume12C06MapId, Volume12C06MapCode>
+  );
+
+export const V12_C06_MAP_DESCRIPTOR_MAP: Readonly<Record<Volume12C06MapId, V12C06FrozenMapDescriptor>> =
+  Object.freeze(
+    Object.fromEntries(
+      FROZEN_MAP_DESCRIPTORS.map((m) => [m.mapId, m])
+    ) as Record<Volume12C06MapId, V12C06FrozenMapDescriptor>
+  );
+
+/**
+ * WP-A04: 9 formal C06 endgame maps registered into production MAPS without altering V12 24+4.
+ */
+export const VOLUME12_C06_MAPS: Readonly<Record<Volume12C06MapId, MapDefinition>> = Object.freeze(
+  Object.fromEntries(
+    frozen05Maps.maps.map((m, idx) => {
+      const mapId = m.candidateMapId as Volume12C06MapId;
+      const def: MapDefinition = {
+        id: mapId,
+        v12MapCode: m.code,
+        name: `${m.code} ${m.name}`,
+        type: 'adventure',
+        zoneType: 'adventure',
+        stage: 'immortal',
+        dangerLevel: 190 + idx,
+        recommendedRealmIndex: 29,
+        recommendedPower: 1e27,
+        eraId: 'luan_gu_sea_of_realms',
+        regionGroup: 'v12_c06_eternal_worlds',
+        regionOrder: idx + 1,
+        description: m.themeSummary,
+        flavorText: m.themeSummary,
+        specialResources: [],
+        unlockCondition: {
+          minRealmIndex: 29,
+          requiredPlotFlags: ['flag_v12_ending_shatter_origin'],
+        },
+        modId: 'perfect_zhetian',
+      };
+      return [mapId, Object.freeze(def)];
+    })
+  ) as Record<Volume12C06MapId, MapDefinition>
+);
+
+/**
+ * WP-A12: 5 formal C06 materials registered into production ITEMS (stackable, primordial tier).
+ */
+export const VOLUME12_C06_MATERIALS: Readonly<Record<string, ItemDefinition>> = Object.freeze(
+  Object.fromEntries(
+    frozen20Materials.newMaterials.map((mat) => {
+      const def: ItemDefinition = {
+        id: mat.id,
+        name: mat.name,
+        category: 'material',
+        rarity: 'primordial',
+        description: `第十二卷【诸世长生】终局材料（T${mat.tier}）。来源：${mat.source}。`,
+        sellPrice: 0,
+        stackable: Boolean(mat.stackable),
+        sourceHint: mat.source,
+        modId: 'perfect_zhetian',
+      };
+      return [mat.id, Object.freeze(def)];
+    })
+  )
+);
+
+export const V12_C06_MATERIAL_IDS: readonly string[] = Object.freeze(
+  frozen20Materials.newMaterials.map((m) => m.id)
+);
+
+export interface V12C06FrozenNodeDescriptor {
+  nodeId: string;
+  name: string;
+  mapCode: Volume12C06MapCode;
+  mapId: Volume12C06MapId;
+  nodeCategory: 'main' | 'side' | 'hidden' | 'repeat';
+  storyText: string;
+  legalPrerequisites: readonly string[];
+  durationSec: number;
+  repeatable: boolean;
+  repeatCooldownSec: number;
+  rewardSourceId: string;
+  firstClearRewardSourceId: string | null;
+  eventProofKey: string;
+  hiddenDiscoveryMethod: string | null;
+}
+
+const FROZEN_NODES: readonly V12C06FrozenNodeDescriptor[] = Object.freeze(
+  frozen06Nodes.nodes.map((n) =>
+    Object.freeze({
+      nodeId: n.nodeId,
+      name: n.name,
+      mapCode: n.mapCode as Volume12C06MapCode,
+      mapId: n.mapId as Volume12C06MapId,
+      nodeCategory: n.nodeCategory as 'main' | 'side' | 'hidden' | 'repeat',
+      storyText: n.storyText,
+      legalPrerequisites: Object.freeze([...n.legalPrerequisites]),
+      durationSec: Math.max(5, Number(n.durationSecCandidate?.value) || 45),
+      repeatable: Boolean(n.repeatable),
+      repeatCooldownSec: n.repeatable ? 300 : 0,
+      rewardSourceId: n.rewardSourceId,
+      firstClearRewardSourceId: n.repeatable ? `${n.rewardSourceId}_first` : null,
+      eventProofKey: n.eventProofKey,
+      hiddenDiscoveryMethod: n.hiddenDiscoveryMethod ?? null,
+    })
+  )
+);
+
+export const V12_C06_NODE_MAP: Readonly<Record<string, V12C06FrozenNodeDescriptor>> = Object.freeze(
+  Object.fromEntries(FROZEN_NODES.map((n) => [n.nodeId, n]))
+);
+
+export function getV12C06ExplorationNodes(): readonly V12C06FrozenNodeDescriptor[] {
+  return FROZEN_NODES;
+}
+
+export interface V12C06FrozenQuestObjective {
+  type?: string;
+  targetId: string;
+  description: string;
+}
+
+export interface V12C06FrozenMainQuestDescriptor {
+  questId: string;
+  candidateId: string;
+  name: string;
+  prerequisites: readonly string[];
+  parallelGroup: string | null;
+  targetMapCodes: readonly Volume12C06MapCode[];
+  storySummary: string;
+  objectives: readonly V12C06FrozenQuestObjective[];
+  rewardSourceId: string;
+  requiresNetherworld: boolean;
+}
+
+const FROZEN_MAIN_QUESTS: readonly V12C06FrozenMainQuestDescriptor[] = Object.freeze(
+  frozen07MainQuests.quests.map((q) =>
+    Object.freeze({
+      questId: q.questId,
+      candidateId: q.candidateId,
+      name: q.name,
+      prerequisites: Object.freeze([...q.prerequisites]),
+      parallelGroup: q.parallelGroup ?? null,
+      targetMapCodes: Object.freeze([...(q.targetMapCodes as Volume12C06MapCode[])]),
+      storySummary: q.storySummary,
+      objectives: Object.freeze(
+        q.objectives.map((o) =>
+          Object.freeze({ type: o.type, targetId: o.targetId, description: o.description })
+        )
+      ),
+      rewardSourceId: q.rewardSourceId,
+      requiresNetherworld: Boolean(q.requiresNetherworld),
+    })
+  )
+);
+
+export const V12_C06_MAIN_QUEST_MAP: Readonly<Record<string, V12C06FrozenMainQuestDescriptor>> =
+  Object.freeze(Object.fromEntries(FROZEN_MAIN_QUESTS.map((q) => [q.questId, q])));
+
+export function getV12C06MainQuests(): readonly V12C06FrozenMainQuestDescriptor[] {
+  return FROZEN_MAIN_QUESTS;
+}
+
+export interface V12C06FrozenSideQuestDescriptor {
+  questId: string;
+  candidateId: string;
+  name: string;
+  mapCode: Volume12C06MapCode;
+  prerequisites: readonly string[];
+  blocksMainQuest: boolean;
+  requiresNetherworld: boolean;
+  storySummary: string;
+  objectives: readonly V12C06FrozenQuestObjective[];
+  rewardSourceId: string;
+}
+
+const FROZEN_SIDE_QUESTS: readonly V12C06FrozenSideQuestDescriptor[] = Object.freeze(
+  frozen08SideQuests.quests.map((q) =>
+    Object.freeze({
+      questId: q.questId,
+      candidateId: q.candidateId,
+      name: q.name,
+      mapCode: q.mapCode as Volume12C06MapCode,
+      prerequisites: Object.freeze([...q.prerequisites]),
+      blocksMainQuest: Boolean(q.blocksMainQuest),
+      requiresNetherworld: Boolean(q.requiresNetherworld),
+      storySummary: q.storySummary,
+      objectives: Object.freeze(
+        q.objectives.map((o) =>
+          Object.freeze({ targetId: o.targetId, description: o.description })
+        )
+      ),
+      rewardSourceId: q.rewardSourceId,
+    })
+  )
+);
+
+export const V12_C06_SIDE_QUEST_MAP: Readonly<Record<string, V12C06FrozenSideQuestDescriptor>> =
+  Object.freeze(Object.fromEntries(FROZEN_SIDE_QUESTS.map((q) => [q.questId, q])));
+
+export function getV12C06SideQuests(): readonly V12C06FrozenSideQuestDescriptor[] {
+  return FROZEN_SIDE_QUESTS;
+}
+
+export interface V12C06FrozenPuzzleStage {
+  stageIndex: number;
+  stageId: string;
+  prompt: string;
+  options: readonly string[];
+  correctOptionIndex: number;
+  correctOptionLetter: string;
+  wrongFeedback: string;
+  knowledgeExplanation: string;
+}
+
+export interface V12C06FrozenPuzzleDescriptor {
+  puzzleId: string;
+  name: string;
+  mapCode: Volume12C06MapCode;
+  mapId: Volume12C06MapId;
+  requiredForUltimateChallenge: boolean;
+  prepBenefit: string;
+  stageCount: number;
+  rewardSourceId: string;
+  stages: readonly V12C06FrozenPuzzleStage[];
+}
+
+const FROZEN_PUZZLES: readonly V12C06FrozenPuzzleDescriptor[] = Object.freeze(
+  frozen09Puzzles.puzzles.map((p) =>
+    Object.freeze({
+      puzzleId: p.puzzleId,
+      name: p.name,
+      mapCode: p.mapCode as Volume12C06MapCode,
+      mapId: V12_C06_MAP_CODE_TO_ID[p.mapCode as Volume12C06MapCode],
+      requiredForUltimateChallenge: Boolean(p.requiredForUltimateChallenge),
+      prepBenefit: p.prepBenefit,
+      stageCount: p.stageCount,
+      rewardSourceId: p.rewardSourceId,
+      stages: Object.freeze(
+        p.stages.map((s) =>
+          Object.freeze({
+            stageIndex: s.stageIndex,
+            stageId: s.stageId,
+            prompt: s.prompt,
+            options: Object.freeze([...s.options]),
+            correctOptionIndex: s.correctOptionIndex,
+            correctOptionLetter: s.correctOptionLetter,
+            wrongFeedback: s.wrongFeedback,
+            knowledgeExplanation: s.knowledgeExplanation,
+          })
+        )
+      ),
+    })
+  )
+);
+
+export const V12_C06_PUZZLE_MAP: Readonly<Record<string, V12C06FrozenPuzzleDescriptor>> =
+  Object.freeze(Object.fromEntries(FROZEN_PUZZLES.map((p) => [p.puzzleId, p])));
+
+export function getV12C06Puzzles(): readonly V12C06FrozenPuzzleDescriptor[] {
+  return FROZEN_PUZZLES;
+}
+
+export function getV12C06ThreeEraConfig() {
+  return frozen26ThreeEra;
+}
+
+/**
+ * Runtime adapters for production explorationSystem.ts (`resolveExplorationNode` / `resolveExplorationPuzzle`).
+ */
+export const VOLUME12_C06_RUNTIME_NODES: readonly ExplorationNodeDefinition[] = Object.freeze(
+  FROZEN_NODES.map((n) =>
+    Object.freeze({
+      id: n.nodeId,
+      mapId: n.mapId,
+      title: n.name,
+      category: n.nodeCategory === 'hidden' ? 'hidden' : n.repeatable ? 'repeat' : n.nodeCategory === 'side' ? 'side' : 'main',
+      summary: n.storyText,
+      narrative: n.storyText,
+      durationSec: n.durationSec,
+      repeatable: n.repeatable,
+      cooldownSec: n.repeatCooldownSec > 0 ? n.repeatCooldownSec : undefined,
+      modId: 'perfect_zhetian',
+      rewards: {},
+    } as unknown as ExplorationNodeDefinition)
+  )
+);
+
+export const VOLUME12_C06_RUNTIME_NODE_MAP: Readonly<Record<string, ExplorationNodeDefinition>> =
+  Object.freeze(Object.fromEntries(VOLUME12_C06_RUNTIME_NODES.map((n) => [n.id, n])));
+
+export const VOLUME12_C06_RUNTIME_PUZZLES: readonly PuzzleDefinition[] = Object.freeze(
+  FROZEN_PUZZLES.map((p) =>
+    Object.freeze({
+      id: p.puzzleId,
+      mapId: p.mapId,
+      name: p.name,
+      description: p.prepBenefit,
+      stages: p.stages.map((s) => ({
+        id: s.stageId,
+        prompt: s.prompt,
+        options: [...s.options],
+        correctIndex: s.correctOptionIndex,
+        wrongHint: s.wrongFeedback,
+        explanation: s.knowledgeExplanation,
+      })),
+      rewards: {},
+      modId: 'perfect_zhetian',
+    } as unknown as PuzzleDefinition)
+  )
+);
+
+export const VOLUME12_C06_RUNTIME_PUZZLE_MAP: Readonly<Record<string, PuzzleDefinition>> =
+  Object.freeze(Object.fromEntries(VOLUME12_C06_RUNTIME_PUZZLES.map((p) => [p.id, p])));

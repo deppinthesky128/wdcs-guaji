@@ -6,6 +6,7 @@
 import type {
   BeyondDaoBonuses,
   GameState,
+  Volume12C06ActiveExploreRun,
   Volume12C06BeyondPillConsumedMap,
   Volume12C06BeyondPillId,
   Volume12C06BeyondPillMigrationMeta,
@@ -16,8 +17,10 @@ import type {
   Volume12C06PermissionResult,
   Volume12C06PurificationIdleState,
   Volume12C06PurificationZoneId,
+  Volume12C06PuzzleProgressEntry,
   Volume12C06State,
   Volume12C06ThreeEraProofs,
+  Volume12C06ThreeEraStoryEvidence,
   Volume12C06ZoneAuthEntry,
   Volume12C06ZoneAuthMap,
 } from '../types';
@@ -27,10 +30,16 @@ import {
   V12_C06_LEGACY_BASE_ACHIEVEMENT_ID_SET,
   V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID,
   V12_C06_LEGACY_COPPER_COFFIN_MAP_ID,
+  V12_C06_MAIN_QUEST_MAP,
+  V12_C06_MAP_CODE_TO_ID,
+  V12_C06_MAP_DESCRIPTOR_MAP,
   V12_C06_MAP_ID_SET,
+  V12_C06_NODE_MAP,
   V12_C06_ONCE_REWARD_SOURCE_ID_SET,
   V12_C06_PURIFICATION_ZONE_IDS,
   V12_C06_PURIFICATION_ZONE_SET,
+  V12_C06_PUZZLE_MAP,
+  V12_C06_SIDE_QUEST_MAP,
   getV12C06BeyondPillConfig,
 } from '../data/volume12Content06FrozenData';
 import { clearV12C03CombatRuntime } from './volume12C03CombatMech';
@@ -42,13 +51,14 @@ const PILL_STEP_PCT = 0.01;
 const PILL_FLOAT_TOLERANCE = 1e-4;
 
 /**
- * WP-06: Production-code immutable module wiring authority.
+ * WP-06 / WP-A01: Production-code immutable module wiring authority.
  * Cannot be overridden by save data, imported WDCS1 payloads, or UI toggles.
- * In IMPL-0, ONLY `foundationAndSave` is wired; all gameplay modules are fail-closed.
+ * In IMPL-A, ONLY `foundationAndSave` and `mapAndStory` are wired;
+ * all IMPL-B/C/D/E modules remain strictly fail-closed (`false`).
  */
 export const V12_C06_MODULE_WIRING: Readonly<Record<Volume12C06ModuleKey, boolean>> = Object.freeze({
   foundationAndSave: true,
-  mapAndStory: false,
+  mapAndStory: true,
   purificationIdle: false,
   purificationBattle: false,
   regionBoss: false,
@@ -59,6 +69,33 @@ export const V12_C06_MODULE_WIRING: Readonly<Record<Volume12C06ModuleKey, boolea
   beyondPillCap: false,
   achievementBackfill: false,
   ui: false,
+});
+
+/**
+ * WP-A01: Fine-grained IMPL-A sub-feature gates (prevents `mapAndStory: true`
+ * from ever bypassing unwired IMPL-B/C/D/E combat, idle, exchange, or gear mechanics).
+ */
+export const V12_C06_STORY_SUBFEATURES = Object.freeze({
+  mapsRegistry: true,
+  explorationNodes: true,
+  mainQuests: true,
+  sideQuests: true,
+  puzzles: true,
+  materialsBaseRegistry: true,
+  unifiedRewardRegistry: true,
+  threeEraStoryEvidence: true,
+  minimalStoryUi: true,
+  // Explicitly unwired until IMPL-B/C/D/E:
+  purificationIdleYield: false,
+  purificationMobCombat: false,
+  purificationRegionBossCombat: false,
+  originMaterialExchange: false,
+  threeEraCombatPrepBonus: false,
+  copperCoffinFourTierCombat: false,
+  terminalEquipmentCrafting: false,
+  beyondPillCapEnforcement: false,
+  legacyAchievementBackfill: false,
+  fullEndgameTerminalUi: false,
 });
 
 export const V12_C06_COPPER_COFFIN_UNAVAILABLE_REASON =
@@ -173,8 +210,17 @@ export function createDefaultV12C06BeyondPillMigrationMeta(): Volume12C06BeyondP
   };
 }
 
+export function createDefaultV12C06ThreeEraStoryEvidence(): Volume12C06ThreeEraStoryEvidence {
+  return {
+    past: false,
+    present: false,
+    future: false,
+    convergence: false,
+  };
+}
+
 /**
- * WP-03: Default C06 state grants ZERO growth authority, ZERO rewards,
+ * WP-03 / WP-A02: Default C06 state grants ZERO growth authority, ZERO rewards,
  * ZERO fake boss clears, ZERO fake three-era proofs, ZERO fake idle certs.
  */
 export function createDefaultV12C06State(): Volume12C06State {
@@ -184,11 +230,21 @@ export function createDefaultV12C06State(): Volume12C06State {
     zoneAuth: createDefaultV12C06ZoneAuth(),
     purificationIdle: createDefaultV12C06PurificationIdleState(),
     threeEraProofs: createDefaultV12C06ThreeEraProofs(),
+    threeEraStoryEvidence: createDefaultV12C06ThreeEraStoryEvidence(),
     copperCoffin: createDefaultV12C06CopperCoffinState(),
     beyondPillConsumed: createDefaultV12C06BeyondPillConsumed(),
     beyondPillMigrationMeta: createDefaultV12C06BeyondPillMigrationMeta(),
     claimedC06OnceRewardIds: [],
     paidV12BaseAchievementIds: [],
+    visitedMaps: [],
+    discoveredHiddenNodes: [],
+    completedExploreNodes: [],
+    repeatNodeLastCompletedAt: {},
+    repeatNodeCompletionCounts: {},
+    acceptedQuests: [],
+    completedQuests: [],
+    puzzleProgress: {},
+    activeExploreRun: null,
   };
 }
 
@@ -280,15 +336,23 @@ export interface SanitizeV12C06Context {
   now?: number;
   beyondDaoBonuses?: Partial<BeyondDaoBonuses> | null;
   bossRespawns?: Record<string, number> | null;
+  /** C06-I0-A01 / WP-A02: Optional authoritative true-ending eligibility & unified ledger for derived permission recomputation */
+  hasVerifiedTrueEnding?: boolean;
+  defeatedBosses?: readonly string[] | null;
+  unifiedClaimedEntitlementIds?: readonly string[] | null;
+}
+
+function strictBoolTrue(v: unknown): boolean {
+  return v === true;
 }
 
 /**
- * WP-03 / WP-04 / WP-09 / WP-10 / WP-11 / WP-12 / WP-13 / WP-15:
+ * WP-03 / WP-04 / WP-A02 (C06-I0-A01) / WP-A14 (C06-I0-A03):
  * Strict, idempotent, fail-closed sanitizer for `state.volume12.c06`.
- * - Ignores any forged module-enablement fields in save payloads.
- * - Rejects unknown map/zone/pill/reward/achievement IDs.
- * - Strips isolated un-wired authority booleans in IMPL-0 (fail-closed).
- * - Clamps/sanitizes NaN, Infinity, negative, unsafe-integer, future timestamps, and watermark rollbacks.
+ * - NEVER uses `Boolean(anyImportedValue)` to grant permissions (rejects "true", "false", 1, 0, {}, []).
+ * - NEVER trusts isolated imported `unlockedMaps`, `zoneAuth`, `threeEraProofs`, `copperCoffin`,
+ *   or `claimedC06OnceRewardIds` without verified raw evidence & unified ledger proof.
+ * - Unwired future module fields stay strictly fail-closed (`false` / `0` / `null`).
  */
 export function sanitizeV12C06State(
   raw: unknown,
@@ -298,36 +362,228 @@ export function sanitizeV12C06State(
   const src = isRecord(raw) ? raw : null;
   const nowCeil =
     typeof ctx?.now === 'number' && Number.isFinite(ctx.now) && ctx.now > 0 ? ctx.now : undefined;
+  const hasTrueEnd = ctx?.hasVerifiedTrueEnding === true;
+  const defeatedBossSet = new Set<string>(Array.isArray(ctx?.defeatedBosses) ? ctx!.defeatedBosses : []);
 
-  // 1. unlockedMaps: only valid frozen C06 map IDs; fail-closed empty while mapAndStory is unwired
-  const unlockedMaps: Volume12C06MapId[] = [];
-  if (V12_C06_MODULE_WIRING.mapAndStory && src && Array.isArray(src.unlockedMaps)) {
+  // 0. Sanitize IMPL-A raw persisted story/exploration/quest/puzzle evidence first
+  const visitedMaps: Volume12C06MapId[] = [];
+  if (hasTrueEnd && src && Array.isArray(src.visitedMaps)) {
     const seen = new Set<string>();
-    for (const item of src.unlockedMaps) {
-      if (typeof item === 'string' && V12_C06_MAP_ID_SET.has(item) && !seen.has(item)) {
-        seen.add(item);
-        unlockedMaps.push(item as Volume12C06MapId);
+    for (const id of src.visitedMaps) {
+      if (typeof id === 'string' && V12_C06_MAP_ID_SET.has(id) && !seen.has(id)) {
+        seen.add(id);
+        visitedMaps.push(id as Volume12C06MapId);
       }
     }
   }
 
-  // 2. zoneAuth: strictly EX-01..EX-04; isolated booleans rejected while map/purification/boss unwired
-  const zoneAuth = createDefaultV12C06ZoneAuth();
-  if (src && isRecord(src.zoneAuth)) {
-    for (const zoneId of V12_C06_PURIFICATION_ZONE_IDS) {
-      const entry = src.zoneAuth[zoneId];
-      if (!isRecord(entry)) continue;
-      zoneAuth[zoneId] = {
-        zoneAccess: V12_C06_MODULE_WIRING.mapAndStory ? Boolean(entry.zoneAccess) : false,
-        zoneCombat: V12_C06_MODULE_WIRING.purificationBattle ? Boolean(entry.zoneCombat) : false,
-        purificationIdleCert: V12_C06_MODULE_WIRING.purificationIdle
-          ? Boolean(entry.purificationIdleCert)
-          : false,
-        bossDefeatedRecord: V12_C06_MODULE_WIRING.regionBoss
-          ? Boolean(entry.bossDefeatedRecord)
-          : false,
+  const completedExploreNodes: string[] = [];
+  if (hasTrueEnd && src && Array.isArray(src.completedExploreNodes)) {
+    const seen = new Set<string>();
+    for (const id of src.completedExploreNodes) {
+      if (typeof id === 'string' && Boolean(V12_C06_NODE_MAP[id]) && !seen.has(id)) {
+        seen.add(id);
+        completedExploreNodes.push(id);
+      }
+    }
+  }
+  const completedNodeSet = new Set<string>(completedExploreNodes);
+
+  const discoveredHiddenNodes: string[] = [];
+  if (hasTrueEnd && src && Array.isArray(src.discoveredHiddenNodes)) {
+    const seen = new Set<string>();
+    for (const id of src.discoveredHiddenNodes) {
+      const node = typeof id === 'string' ? V12_C06_NODE_MAP[id] : undefined;
+      if (node && node.nodeCategory === 'hidden' && !seen.has(id)) {
+        seen.add(id);
+        discoveredHiddenNodes.push(id);
+      }
+    }
+  }
+
+  const repeatNodeLastCompletedAt: Record<string, number> = {};
+  if (hasTrueEnd && src && isRecord(src.repeatNodeLastCompletedAt)) {
+    for (const [nodeId, tsRaw] of Object.entries(src.repeatNodeLastCompletedAt)) {
+      const node = V12_C06_NODE_MAP[nodeId];
+      if (!node || !node.repeatable) continue;
+      const ts = safeTimestampMs(tsRaw, nowCeil);
+      if (ts !== null) {
+        repeatNodeLastCompletedAt[nodeId] = ts;
+      }
+    }
+  }
+
+  const repeatNodeCompletionCounts: Record<string, number> = {};
+  if (hasTrueEnd && src && isRecord(src.repeatNodeCompletionCounts)) {
+    for (const [nodeId, cntRaw] of Object.entries(src.repeatNodeCompletionCounts)) {
+      const node = V12_C06_NODE_MAP[nodeId];
+      if (!node || !node.repeatable) continue;
+      const cnt = safeNonNegInt(cntRaw, 0);
+      if (cnt > 0) {
+        repeatNodeCompletionCounts[nodeId] = cnt;
+      }
+    }
+  }
+
+  const puzzleProgress: Record<string, Volume12C06PuzzleProgressEntry> = {};
+  if (hasTrueEnd && src && isRecord(src.puzzleProgress)) {
+    for (const [puzzleId, entryRaw] of Object.entries(src.puzzleProgress)) {
+      const puz = V12_C06_PUZZLE_MAP[puzzleId];
+      if (!puz || !isRecord(entryRaw)) continue;
+      const rawStages = Array.isArray(entryRaw.solvedStages) ? entryRaw.solvedStages : [];
+      const stageSet = new Set<number>();
+      for (const s of rawStages) {
+        if (typeof s === 'number' && Number.isSafeInteger(s) && s >= 0 && s < puz.stageCount) {
+          stageSet.add(s);
+        }
+      }
+      // Enforce strictly sequential stage completion (0, 1, 2, ...); reject skipped-stage forgery
+      const solvedStages: number[] = [];
+      for (let i = 0; i < puz.stageCount; i++) {
+        if (stageSet.has(i)) solvedStages.push(i);
+        else break;
+      }
+      const completed = solvedStages.length === puz.stageCount;
+      const completedAt = completed ? safeTimestampMs(entryRaw.completedAt, nowCeil) : null;
+      if (solvedStages.length > 0) {
+        puzzleProgress[puzzleId] = { solvedStages, completed, completedAt };
+      }
+    }
+  }
+
+  const acceptedQuests: string[] = [];
+  if (hasTrueEnd && src && Array.isArray(src.acceptedQuests)) {
+    const seen = new Set<string>();
+    for (const qId of src.acceptedQuests) {
+      if (
+        typeof qId === 'string' &&
+        (Boolean(V12_C06_MAIN_QUEST_MAP[qId]) || Boolean(V12_C06_SIDE_QUEST_MAP[qId])) &&
+        !seen.has(qId)
+      ) {
+        seen.add(qId);
+        acceptedQuests.push(qId);
+      }
+    }
+  }
+
+  // Validate completedQuests against real prereq chain (reject forged EX-Q07/EX-Q08 without prereqs!)
+  const rawCompletedQuestSet = new Set<string>();
+  if (hasTrueEnd && src && Array.isArray(src.completedQuests)) {
+    for (const qId of src.completedQuests) {
+      if (
+        typeof qId === 'string' &&
+        (Boolean(V12_C06_MAIN_QUEST_MAP[qId]) || Boolean(V12_C06_SIDE_QUEST_MAP[qId]))
+      ) {
+        rawCompletedQuestSet.add(qId);
+      }
+    }
+  }
+  const completedQuests: string[] = [];
+  const verifiedQuestSet = new Set<string>();
+  const canVerifyQuestCompletion = (qId: string): boolean => {
+    if (!rawCompletedQuestSet.has(qId)) return false;
+    const mq = V12_C06_MAIN_QUEST_MAP[qId];
+    if (mq) {
+      // EX-Q08 requires tier_1 clear (unwired until IMPL-D) -> fail-closed
+      if (qId === 'EX-Q08' && !V12_C06_MODULE_WIRING.copperCoffinChallenge) return false;
+      // Check prereq quests
+      for (const pre of mq.prerequisites) {
+        if (pre.startsWith('quest_complete:')) {
+          const dep = pre.slice('quest_complete:'.length);
+          if (!verifiedQuestSet.has(dep)) return false;
+        }
+      }
+      // Check objective evidence where wired
+      for (const obj of mq.objectives) {
+        if (obj.type === 'explore_node' && !completedNodeSet.has(obj.targetId)) return false;
+        if (obj.type === 'boss_defeat' && !defeatedBossSet.has(obj.targetId)) return false;
+        if (obj.type === 'boss_tier_clear' && !V12_C06_MODULE_WIRING.copperCoffinChallenge) return false;
+      }
+      return true;
+    }
+    const sq = V12_C06_SIDE_QUEST_MAP[qId];
+    if (sq) {
+      for (const obj of sq.objectives) {
+        if (obj.targetId.startsWith('node_') && !completedNodeSet.has(obj.targetId)) return false;
+        if (obj.targetId.startsWith('c06_mob_') && !V12_C06_MODULE_WIRING.purificationBattle) return false;
+      }
+      return true;
+    }
+    return false;
+  };
+  // Deterministic topological pass over main quests then side quests
+  for (const qId of ['EX-Q01', 'EX-Q02', 'EX-Q03', 'EX-Q04', 'EX-Q05', 'EX-Q06', 'EX-Q07', 'EX-Q08']) {
+    if (canVerifyQuestCompletion(qId)) {
+      verifiedQuestSet.add(qId);
+      completedQuests.push(qId);
+    }
+  }
+  for (const sqId of Object.keys(V12_C06_SIDE_QUEST_MAP)) {
+    if (canVerifyQuestCompletion(sqId)) {
+      verifiedQuestSet.add(sqId);
+      completedQuests.push(sqId);
+    }
+  }
+
+  let activeExploreRun: Volume12C06ActiveExploreRun | null = null;
+  if (hasTrueEnd && V12_C06_MODULE_WIRING.mapAndStory && src && isRecord(src.activeExploreRun)) {
+    const r = src.activeExploreRun;
+    const node = typeof r.nodeId === 'string' ? V12_C06_NODE_MAP[r.nodeId] : undefined;
+    const startedAt = safeTimestampMs(r.startedAt, nowCeil);
+    if (node && startedAt !== null && r.mapId === node.mapId) {
+      activeExploreRun = {
+        nodeId: node.nodeId,
+        mapId: node.mapId,
+        startedAt,
+        durationSec: node.durationSec,
+        isRepeat: node.repeatable && strictBoolTrue(r.isRepeat),
       };
     }
+  }
+
+  // 1. unlockedMaps: DERIVED STRICTLY from verified true-ending + frozen DAG prerequisites
+  //    (NEVER trusts isolated imported `raw.unlockedMaps`!)
+  const unlockedMaps: Volume12C06MapId[] = [];
+  if (hasTrueEnd && V12_C06_MODULE_WIRING.mapAndStory) {
+    for (const mapId of Object.keys(V12_C06_MAP_DESCRIPTOR_MAP) as Volume12C06MapId[]) {
+      const desc = V12_C06_MAP_DESCRIPTOR_MAP[mapId];
+      let prereqsMet = true;
+      for (const pre of desc.entryPrerequisites) {
+        if (pre === 'v12_true_ending_shatter_origin') continue;
+        if (pre.startsWith('boss_defeat:')) {
+          const bossId = pre.slice('boss_defeat:'.length);
+          if (!defeatedBossSet.has(bossId)) {
+            prereqsMet = false;
+            break;
+          }
+        } else if (pre.startsWith('quest_complete:')) {
+          const depQ = pre.slice('quest_complete:'.length);
+          if (!verifiedQuestSet.has(depQ)) {
+            prereqsMet = false;
+            break;
+          }
+        } else {
+          prereqsMet = false;
+          break;
+        }
+      }
+      if (prereqsMet) {
+        unlockedMaps.push(mapId);
+      }
+    }
+  }
+  const unlockedMapSet = new Set<string>(unlockedMaps);
+
+  // 2. zoneAuth: zoneAccess DERIVED from verified unlockedMaps; combat/idle/boss STRICTLY fail-closed
+  const zoneAuth = createDefaultV12C06ZoneAuth();
+  for (const zoneId of V12_C06_PURIFICATION_ZONE_IDS) {
+    const mapId = V12_C06_MAP_CODE_TO_ID[zoneId];
+    zoneAuth[zoneId] = {
+      zoneAccess: hasTrueEnd && V12_C06_MODULE_WIRING.mapAndStory && unlockedMapSet.has(mapId),
+      zoneCombat: false,
+      purificationIdleCert: false,
+      bossDefeatedRecord: false,
+    };
   }
 
   // 3. purificationIdle: sanitize numbers/watermarks; cannot start active idle while unwired
@@ -345,7 +601,6 @@ export function sanitizeV12C06State(
   let startedAt = rawIdle ? safeTimestampMs(rawIdle.startedAt, nowCeil) : null;
   let lastWatermarkAt = rawIdle ? safeTimestampMs(rawIdle.lastWatermarkAt, nowCeil) : null;
   if (!V12_C06_MODULE_WIRING.purificationIdle) {
-    // Import/save cannot start an unwired purification idle session
     activeMapId = null;
     startedAt = null;
     lastWatermarkAt = null;
@@ -379,20 +634,22 @@ export function sanitizeV12C06State(
     sessionVersion,
   };
 
-  // 4. threeEraProofs: fail-closed false while threeEraInvestigation is unwired
-  const rawProofs = src && isRecord(src.threeEraProofs) ? src.threeEraProofs : null;
-  const threeEraProofs: Volume12C06ThreeEraProofs = V12_C06_MODULE_WIRING.threeEraInvestigation && rawProofs
-    ? {
-        past: Boolean(rawProofs.past),
-        present: Boolean(rawProofs.present),
-        future: Boolean(rawProofs.future),
-        convergence:
-          Boolean(rawProofs.past) &&
-          Boolean(rawProofs.present) &&
-          Boolean(rawProofs.future) &&
-          Boolean(rawProofs.convergence),
-      }
-    : createDefaultV12C06ThreeEraProofs();
+  // 4. threeEraProofs (combat prep): strictly fail-closed false while threeEraInvestigation is unwired
+  const threeEraProofs = createDefaultV12C06ThreeEraProofs();
+
+  // 4b. threeEraStoryEvidence (IMPL-A story completion): DERIVED strictly from verified quest + final node evidence
+  const pastStoryDone =
+    hasTrueEnd && verifiedQuestSet.has('EX-Q04') && completedNodeSet.has('node_v12_c06_ex06_m04');
+  const presentStoryDone =
+    hasTrueEnd && verifiedQuestSet.has('EX-Q05') && completedNodeSet.has('node_v12_c06_ex07_m04');
+  const futureStoryDone =
+    hasTrueEnd && verifiedQuestSet.has('EX-Q06') && completedNodeSet.has('node_v12_c06_ex08_m04');
+  const threeEraStoryEvidence: Volume12C06ThreeEraStoryEvidence = {
+    past: pastStoryDone,
+    present: presentStoryDone,
+    future: futureStoryDone,
+    convergence: pastStoryDone && presentStoryDone && futureStoryDone && verifiedQuestSet.has('EX-Q07'),
+  };
 
   // 5. copperCoffin: fail-closed tier clears while copperCoffinChallenge is unwired;
   //    sharedRespawnUntil strictly projected from single authority `state.bossRespawns`
@@ -401,10 +658,10 @@ export function sanitizeV12C06State(
     const rawTfc = isRecord(src.copperCoffin.tierFirstCleared)
       ? src.copperCoffin.tierFirstCleared
       : null;
-    const t1 = Boolean(rawTfc?.['1']);
-    const t2 = t1 && Boolean(rawTfc?.['2']);
-    const t3 = t2 && Boolean(rawTfc?.['3']);
-    const t4 = t3 && Boolean(rawTfc?.['4']);
+    const t1 = strictBoolTrue(rawTfc?.['1']);
+    const t2 = t1 && strictBoolTrue(rawTfc?.['2']);
+    const t3 = t2 && strictBoolTrue(rawTfc?.['3']);
+    const t4 = t3 && strictBoolTrue(rawTfc?.['4']);
     copperCoffin.tierFirstCleared = { 1: t1, 2: t2, 3: t3, 4: t4 };
     copperCoffin.highestClearedTier = t4 ? 4 : t3 ? 3 : t2 ? 2 : t1 ? 1 : 0;
     const rawLast = src.copperCoffin.lastVictoryTier;
@@ -421,20 +678,22 @@ export function sanitizeV12C06State(
   const { consumed: beyondPillConsumed, meta: beyondPillMigrationMeta } =
     deriveV12C06BeyondPillMigration(ctx?.beyondDaoBonuses, src?.beyondPillConsumed);
 
-  // 7. claimedC06OnceRewardIds: only valid frozen once-reward IDs (empty while no C06 reward module wired)
+  // 7. claimedC06OnceRewardIds (C06-I0-A03): controlled projection from unified C05 primordial ledger ONLY
+  //    Isolated imported IDs without unified ledger `c06_once:<sourceId>` proof are stripped!
   const claimedC06OnceRewardIds: string[] = [];
-  if (V12_C06_MODULE_WIRING.mapAndStory && src && Array.isArray(src.claimedC06OnceRewardIds)) {
+  if (hasTrueEnd && Array.isArray(ctx?.unifiedClaimedEntitlementIds)) {
     const seen = new Set<string>();
-    for (const id of src.claimedC06OnceRewardIds) {
-      if (typeof id === 'string' && V12_C06_ONCE_REWARD_SOURCE_ID_SET.has(id) && !seen.has(id)) {
-        seen.add(id);
-        claimedC06OnceRewardIds.push(id);
+    for (const txKey of ctx!.unifiedClaimedEntitlementIds) {
+      if (typeof txKey !== 'string') continue;
+      const sourceId = txKey.startsWith('c06_once:') ? txKey.slice('c06_once:'.length) : txKey;
+      if (V12_C06_ONCE_REWARD_SOURCE_ID_SET.has(sourceId) && !seen.has(sourceId)) {
+        seen.add(sourceId);
+        claimedC06OnceRewardIds.push(sourceId);
       }
     }
   }
 
   // 8. paidV12BaseAchievementIds: preserve only valid historical V12 base achievement IDs (deduped)
-  //    Never infer payment from achievement completion; never infer non-payment from absence.
   const paidV12BaseAchievementIds: string[] = [];
   if (src && Array.isArray(src.paidV12BaseAchievementIds)) {
     const seen = new Set<string>();
@@ -456,11 +715,21 @@ export function sanitizeV12C06State(
     zoneAuth,
     purificationIdle,
     threeEraProofs,
+    threeEraStoryEvidence,
     copperCoffin,
     beyondPillConsumed,
     beyondPillMigrationMeta,
     claimedC06OnceRewardIds,
     paidV12BaseAchievementIds,
+    visitedMaps,
+    discoveredHiddenNodes,
+    completedExploreNodes,
+    repeatNodeLastCompletedAt,
+    repeatNodeCompletionCounts,
+    acceptedQuests,
+    completedQuests,
+    puzzleProgress,
+    activeExploreRun,
   };
 }
 
@@ -507,13 +776,28 @@ export function hasVerifiedV12C06TrueEndingEligibility(state: GameState): {
 
   const hasEnteredV12 = Boolean(v12?.enteredAt);
   const endingIsShatter = v12?.endingReached === 'shatter_origin';
-  const hasTrueEndingFlag = (state.lore?.plotFlags ?? []).includes('flag_v12_ending_shatter_origin');
-  const tenAncestorsTerminated = Boolean(
-    v12?.altarFinalBattle?.ancestorsTerminated ||
-      v12?.copperCoffinLordPrereqUnlocked
-  );
+  const flags = state.lore?.plotFlags ?? [];
+  const hasTrueEndingFlag = flags.includes('flag_v12_ending_shatter_origin');
+  const defeatedBosses = state.defeatedBosses ?? [];
+  const plateauDefeated = defeatedBosses.includes('v12_boss_plateau_consciousness');
+  // WP-A03 (C06-I0-A02): NEVER allow `copperCoffinLordPrereqUnlocked` alone to substitute for
+  // ten-ancestors termination + plateau/origin-shatter authority!
+  const tenAncestorsTerminated = v12?.altarFinalBattle?.ancestorsTerminated === true;
+  const originShatteredEvidence =
+    flags.includes('flag_v12_altar_origin_shattered') ||
+    (v12?.endingLocked === true && v12?.altarFinalBattle?.playerDeliveredFinalShatter === true) ||
+    (Array.isArray(v12?.altarFinalBattle?.nodesRemaining) &&
+      v12!.altarFinalBattle!.nodesRemaining.length === 4 &&
+      v12!.altarFinalBattle!.nodesRemaining.every((rem) => rem === false));
 
-  if (hasEnteredV12 && endingIsShatter && hasTrueEndingFlag && tenAncestorsTerminated) {
+  if (
+    hasEnteredV12 &&
+    endingIsShatter &&
+    hasTrueEndingFlag &&
+    tenAncestorsTerminated &&
+    plateauDefeated &&
+    originShatteredEvidence
+  ) {
     return {
       eligible: true,
       isReadOnly: false,
@@ -711,11 +995,27 @@ export function sanitizeLegacyCopperCoffinActivity(
  */
 export function reconcileV12C06SaveNormalization(state: GameState, now?: number): void {
   if (state.volume12) {
+    const elig = hasVerifiedV12C06TrueEndingEligibility(state);
     state.volume12.c06 = sanitizeV12C06State(state.volume12.c06, {
       now,
       beyondDaoBonuses: state.beyondDaoBonuses,
       bossRespawns: state.bossRespawns,
+      hasVerifiedTrueEnding: elig.eligible,
+      defeatedBosses: state.defeatedBosses,
+      unifiedClaimedEntitlementIds: state.volume12.c05AttributeGrowth?.claimedEntitlementIds,
     });
+    // Sync derived unlocked C06 maps into state.unlockedMaps (remove any forged C06 map IDs!)
+    if (Array.isArray(state.unlockedMaps)) {
+      const validC06Set = new Set<string>(state.volume12.c06.unlockedMaps);
+      state.unlockedMaps = state.unlockedMaps.filter(
+        (id) => !V12_C06_MAP_ID_SET.has(id) || validC06Set.has(id)
+      );
+      for (const mapId of state.volume12.c06.unlockedMaps) {
+        if (!state.unlockedMaps.includes(mapId)) {
+          state.unlockedMaps.push(mapId);
+        }
+      }
+    }
   }
   sanitizeLegacyCopperCoffinActivity(state);
 }

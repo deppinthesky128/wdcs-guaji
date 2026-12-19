@@ -110,6 +110,12 @@ import {
   settleV12C05RepeatCompletion,
   submitV12C05PuzzleAttempt,
 } from './volume12Content05System';
+import {
+  getV12C06MapRuntimeNewNodeDefs,
+  getV12C06MapRuntimePuzzles,
+  getV12C06RuntimeNodeDef,
+  getV12C06RuntimePuzzleDef,
+} from './volume12Content06System';
 import { recordRegionalClear } from './virtualGodRealmSystem';
 
 export function resolveExplorationNode(nodeId: string): ExplorationNodeDefinition | undefined {
@@ -118,6 +124,7 @@ export function resolveExplorationNode(nodeId: string): ExplorationNodeDefinitio
     getV12C03RuntimeNodeDef(nodeId) ??
     getV12C04RuntimeNodeDef(nodeId) ??
     getV12C05RuntimeNodeDef(nodeId) ??
+    getV12C06RuntimeNodeDef(nodeId) ??
     undefined
   );
 }
@@ -128,6 +135,7 @@ export function resolveExplorationPuzzle(puzzleId: string): PuzzleDefinition | u
     getV12C03RuntimePuzzleDef(puzzleId) ??
     getV12C04RuntimePuzzleDef(puzzleId) ??
     getV12C05RuntimePuzzleDef(puzzleId) ??
+    getV12C06RuntimePuzzleDef(puzzleId) ??
     undefined
   );
 }
@@ -147,8 +155,9 @@ export function getEffectiveMapExplorationNodes(mapId: string): ExplorationNodeD
   const c03 = getV12C03MapRuntimeNewNodeDefs(mapId);
   const c04 = getV12C04MapRuntimeNewNodeDefs(mapId);
   const c05 = getV12C05MapRuntimeNewNodeDefs(mapId);
-  if (c03.length === 0 && c04.length === 0 && c05.length === 0) return base;
-  return [...base, ...c03, ...c04, ...c05];
+  const c06 = getV12C06MapRuntimeNewNodeDefs(mapId);
+  if (c03.length === 0 && c04.length === 0 && c05.length === 0 && c06.length === 0) return base;
+  return [...base, ...c03, ...c04, ...c05, ...c06];
 }
 
 export function getEffectiveMapPuzzles(mapId: string): PuzzleDefinition[] {
@@ -156,8 +165,9 @@ export function getEffectiveMapPuzzles(mapId: string): PuzzleDefinition[] {
   const c03 = getV12C03MapRuntimePuzzleDefs(mapId);
   const c04 = getV12C04MapRuntimePuzzleDefs(mapId);
   const c05 = getV12C05MapRuntimePuzzleDefs(mapId);
-  if (c03.length === 0 && c04.length === 0 && c05.length === 0) return base;
-  return [...base, ...c03, ...c04, ...c05];
+  const c06 = getV12C06MapRuntimePuzzles(mapId);
+  if (c03.length === 0 && c04.length === 0 && c05.length === 0 && c06.length === 0) return base;
+  return [...base, ...c03, ...c04, ...c05, ...c06];
 }
 
 export type PlotFlagDestination =

@@ -104,6 +104,7 @@ import {
   Volume12C05AttributeDirection,
 } from '../game/types';
 import { RingReplaceModal } from './RingReplaceModal';
+import { Volume12C06StoryPanel } from './Volume12C06StoryPanel';
 
 interface Volume12ViewProps {
   state: GameState;
@@ -144,6 +145,13 @@ interface Volume12ViewProps {
   onUnequipSlot?: (slot: EquipmentSlot) => void;
   onStartGather?: (actionId: string) => { ok: boolean; reason?: string } | void;
   onGoToItemSource?: (itemId: string) => void;
+  onTravelC06Map?: (mapId: string) => void;
+  onDiscoverC06HiddenNode?: (nodeId: string) => void;
+  onStartC06ExploreNode?: (nodeId: string) => void;
+  onCompleteC06ExploreNode?: (nodeId: string) => void;
+  onAcceptC06Quest?: (questId: string) => void;
+  onCompleteC06Quest?: (questId: string) => void;
+  onAnswerC06Puzzle?: (puzzleId: string, stageIndex: number, optionIndex: number) => void;
 }
 
 export const Volume12View: React.FC<Volume12ViewProps> = ({
@@ -177,6 +185,13 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onUnequipSlot,
   onStartGather,
   onGoToItemSource,
+  onTravelC06Map,
+  onDiscoverC06HiddenNode,
+  onStartC06ExploreNode,
+  onCompleteC06ExploreNode,
+  onAcceptC06Quest,
+  onCompleteC06Quest,
+  onAnswerC06Puzzle,
 }) => {
   const entryGate = checkVolume12EntryEligibility(state);
   const deterministicNow = getDeterministicStateNow(state);
@@ -383,6 +398,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             { href: '#v12-sec-corruption', label: '抗蚀与探索' },
             { href: '#v12-sec-gather', label: '采集与材料账本' },
             { href: '#v12-sec-endgame', label: '十祖与XII-24终局' },
+            { href: '#v12-sec-c06-story', label: '诸世长生(C06)' },
           ].map((anc) => (
             <a
               key={anc.href}
@@ -3633,6 +3649,18 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
           )}
         </div>
       </div>
+
+      <Volume12C06StoryPanel
+        state={state}
+        isTerminalReadOnly={isTerminalReadOnly}
+        onTravelC06Map={onTravelC06Map}
+        onDiscoverC06HiddenNode={onDiscoverC06HiddenNode}
+        onStartC06ExploreNode={onStartC06ExploreNode}
+        onCompleteC06ExploreNode={onCompleteC06ExploreNode}
+        onAcceptC06Quest={onAcceptC06Quest}
+        onCompleteC06Quest={onCompleteC06Quest}
+        onAnswerC06Puzzle={onAnswerC06Puzzle}
+      />
 
       {pendingRingReplaceItem && onEquipItem && (
         <RingReplaceModal

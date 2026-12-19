@@ -1430,3 +1430,129 @@ export function executeV12C05AttributeAllocation(
     message: `已完成【${meta.label}】永久分配：+${resolved.points} 点（消耗 ${resolved.unitsCost} 内部单位，剩余 ${growth.unallocatedUnits} 内部单位）。`,
   };
 }
+
+// ============================================================================
+// Stage XII-CONTENT-06-IMPL-A (WP-A14 / C06-I0-A03):
+// Single unified primordial attribute ledger credit for verified C06 rewards.
+// - Reuses `state.volume12.c05AttributeGrowth` (ZERO second balance/currency).
+// - Preserves exact integer conservation: totalEarnedUnits === unallocatedUnits + allocated * 10.
+// - Enforces atomic idempotency via `growth.claimedEntitlementIds`.
+// ============================================================================
+
+export interface V12C06UnifiedRewardCreditResult {
+  ok: boolean;
+  creditedUnits: number;
+  creditedPoints: number;
+  txKey: string;
+  reasonCode:
+    | 'CREDITED'
+    | 'ALREADY_CLAIMED'
+    | 'INVALID_UNITS'
+    | 'INVALID_TX_KEY'
+    | 'LEDGER_CONSERVATION_BROKEN'
+    | 'OVERFLOW_GUARD'
+    | V12C05PrimordialAccessCheck['reasonCode'];
+  message: string;
+}
+
+export function creditV12C06UnifiedPrimordialRewardUnits(
+  state: GameState,
+  params: {
+    txKey: string;
+    sourceId: string;
+    units: number;
+    isOnce: boolean;
+    now?: number;
+  }
+): V12C06UnifiedRewardCreditResult {
+  const txKey = typeof params.txKey === 'string' ? params.txKey.trim() : '';
+  if (!txKey) {
+    return {
+      ok: false,
+      creditedUnits: 0,
+      creditedPoints: 0,
+      txKey: '',
+      reasonCode: 'INVALID_TX_KEY',
+      message: 'C06 奖励事务键为空，已拒绝入账。',
+    };
+  }
+  if (!Number.isSafeInteger(params.units) || params.units <= 0) {
+    return {
+      ok: false,
+      creditedUnits: 0,
+      creditedPoints: 0,
+      txKey,
+      reasonCode: 'INVALID_UNITS',
+      message: `C06 奖励内部单位非法（${String(params.units)}），已拒绝入账。`,
+    };
+  }
+
+  const ts = resolveNow(state, params.now);
+  const access = checkV12C05PrimordialAttributeAccess(state, ts, '结算 C06 本源属性奖励');
+  if (!access.allowed) {
+    return {
+      ok: false,
+      creditedUnits: 0,
+      creditedPoints: 0,
+      txKey,
+      reasonCode: access.reasonCode,
+      message: access.reason ?? '当前状态不允许结算本源属性奖励。',
+    };
+  }
+
+  const growth = ensureV12C05AttributeGrowthState(state);
+  if (!isV12C05AttributeLedgerConserved(growth)) {
+    return {
+      ok: false,
+      creditedUnits: 0,
+      creditedPoints: 0,
+      txKey,
+      reasonCode: 'LEDGER_CONSERVATION_BROKEN',
+      message: '本源属性统一账本守恒校验未通过，已拒绝 C06 奖励入账。',
+    };
+  }
+
+  if (growth.claimedEntitlementIds.includes(txKey)) {
+    return {
+      ok: false,
+      creditedUnits: 0,
+      creditedPoints: 0,
+      txKey,
+      reasonCode: 'ALREADY_CLAIMED',
+      message: `事务 ${txKey} 已入账，禁止重复领取。`,
+    };
+  }
+
+  const nextTotal = growth.totalEarnedUnits + params.units;
+  const nextUnallocated = growth.unallocatedUnits + params.units;
+  if (!Number.isSafeInteger(nextTotal) || !Number.isSafeInteger(nextUnallocated)) {
+    return {
+      ok: false,
+      creditedUnits: 0,
+      creditedPoints: 0,
+      txKey,
+      reasonCode: 'OVERFLOW_GUARD',
+      message: '本源属性单位超出安全整数上限，已回滚。',
+    };
+  }
+
+  growth.totalEarnedUnits = nextTotal;
+  growth.unallocatedUnits = nextUnallocated;
+  growth.claimedEntitlementIds.push(txKey);
+
+  // Synchronize controlled projection `c06.claimedC06OnceRewardIds` atomically
+  if (params.isOnce && state.volume12?.c06) {
+    if (!state.volume12.c06.claimedC06OnceRewardIds.includes(params.sourceId)) {
+      state.volume12.c06.claimedC06OnceRewardIds.push(params.sourceId);
+    }
+  }
+
+  return {
+    ok: true,
+    creditedUnits: params.units,
+    creditedPoints: params.units / V12_C05_ATTR_UNITS_PER_POINT,
+    txKey,
+    reasonCode: 'CREDITED',
+    message: `已原子入账本源属性 +${params.units / V12_C05_ATTR_UNITS_PER_POINT} 点（${params.units} 内部单位）。`,
+  };
+}

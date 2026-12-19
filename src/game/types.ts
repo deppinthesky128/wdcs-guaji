@@ -757,6 +757,7 @@ export interface MapDefinition {
     | 'v12_plateau_periphery'
     | 'v12_plateau_buffer'
     | 'v12_plateau_core'
+    | 'v12_c06_eternal_worlds'
     | 'v12_dark_altar'
     | 'v12_ancient_netherworld';
   regionOrder?: number;
@@ -4462,17 +4463,52 @@ export interface Volume12C06BeyondPillMigrationMeta {
   overCapFields: Volume12C06BeyondPillId[];
 }
 
+export interface Volume12C06PuzzleProgressEntry {
+  solvedStages: number[];
+  completed: boolean;
+  completedAt: number | null;
+}
+
+export interface Volume12C06ActiveExploreRun {
+  nodeId: string;
+  mapId: Volume12C06MapId;
+  startedAt: number;
+  durationSec: number;
+  isRepeat: boolean;
+}
+
+export interface Volume12C06ThreeEraStoryEvidence {
+  past: boolean;
+  present: boolean;
+  future: boolean;
+  convergence: boolean;
+}
+
 export interface Volume12C06State {
   configVersion: Volume12C06ConfigVersion;
   unlockedMaps: Volume12C06MapId[];
   zoneAuth: Volume12C06ZoneAuthMap;
   purificationIdle: Volume12C06PurificationIdleState;
+  /** Formal combat-prep snapshot proofs (IMPL-C); stays false in IMPL-A */
   threeEraProofs: Volume12C06ThreeEraProofs;
+  /** IMPL-A: Three-era story investigation completion evidence (distinct from IMPL-C combat prep) */
+  threeEraStoryEvidence?: Volume12C06ThreeEraStoryEvidence;
   copperCoffin: Volume12C06CopperCoffinState;
   beyondPillConsumed: Volume12C06BeyondPillConsumedMap;
   beyondPillMigrationMeta: Volume12C06BeyondPillMigrationMeta;
+  /** Controlled projection synchronized with unified C05 primordial attribute ledger */
   claimedC06OnceRewardIds: string[];
   paidV12BaseAchievementIds: string[];
+  /** IMPL-A raw persisted story/exploration/quest/puzzle evidence */
+  visitedMaps?: Volume12C06MapId[];
+  discoveredHiddenNodes?: string[];
+  completedExploreNodes?: string[];
+  repeatNodeLastCompletedAt?: Record<string, number>;
+  repeatNodeCompletionCounts?: Record<string, number>;
+  acceptedQuests?: string[];
+  completedQuests?: string[];
+  puzzleProgress?: Record<string, Volume12C06PuzzleProgressEntry>;
+  activeExploreRun?: Volume12C06ActiveExploreRun | null;
 }
 
 export interface Volume12C06PermissionResult {
