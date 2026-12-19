@@ -771,12 +771,12 @@ describe('Stage XII-CONTENT-05-IMPL-A: Terminal Exploration, Quests, Puzzles, Se
     assert.ok(offRes.ok === true || offRes.ok === false, 'offline settlement returns structured result');
   });
 
-  it('N01-N05: stage activation registry — IMPL-A/B/C/D active, IMPL-E inert; all once categories activated', () => {
+  it('N01-N05: stage activation registry — IMPL-A/B/C/D/E active; all once categories activated', () => {
     assert.equal(isV12C05StageActivatedInBuild('IMPL-A'), true);
     assert.equal(isV12C05StageActivatedInBuild('IMPL-B'), true);
     assert.equal(isV12C05StageActivatedInBuild('IMPL-C'), true);
     assert.equal(isV12C05StageActivatedInBuild('IMPL-D'), true);
-    assert.equal(isV12C05StageActivatedInBuild('IMPL-E'), false, 'IMPL-E must not be active');
+    assert.equal(isV12C05StageActivatedInBuild('IMPL-E'), true, 'IMPL-E is activated in Stage XII-CONTENT-05-IMPL-E');
     assert.equal(isV12C05StageActivatedInBuild('IMPL-A2'), false, 'IMPL-A2 is not a runtime stage');
     const activeCats = [...VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES].sort();
     assert.deepEqual(activeCats, ['altar_node_first', 'ancestor_first', 'ancestor_repeat', 'boss_first', 'boss_repeat', 'boss_terminal_once', 'explore_hidden', 'explore_main', 'explore_repeat', 'explore_repeat_cycle', 'explore_side', 'main_quest', 'mob_repeat', 'puzzle_stage', 'side_quest', 'terminal_true_ending_tx']);

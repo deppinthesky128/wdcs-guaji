@@ -297,7 +297,7 @@ describe('Stage XII-CONTENT-05-IMPL-B-R1 十祖战力重构与正式冻结', () 
     assert.equal(isV12C05StageActivatedInBuild('IMPL-B'), true);
     assert.equal(isV12C05StageActivatedInBuild('IMPL-C'), true);
     assert.equal(isV12C05StageActivatedInBuild('IMPL-D'), true);
-    assert.equal(isV12C05StageActivatedInBuild('IMPL-E'), false);
+    assert.equal(isV12C05StageActivatedInBuild('IMPL-E'), true);
     // IMPL-D: terminal categories activated with real evidence-backed settlement
     assert.equal(VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has('terminal_true_ending_tx'), true);
     assert.equal(VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES.has('altar_node_first'), true);
