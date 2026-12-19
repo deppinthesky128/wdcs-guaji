@@ -84,6 +84,14 @@ import {
   isV12C04PuzzleSolved,
 } from '../game/systems/volume12Content04System';
 import { getV12C05ProgressOverview } from '../game/systems/volume12Content05System';
+import {
+  V12_C05_ALLOCATION_PRESETS,
+  V12_C05_ATTR_DIRECTIONS,
+  V12_C05_ATTR_DIRECTION_META,
+  getV12C05AttributeAllocationEligibility,
+  getV12C05AttributeAllocationPreview,
+  getV12C05AttributeEntitlementOverview,
+} from '../game/systems/volume12PrimordialAttributeSystem';
 import { resolveVerifiedV12C05PrepSnapshot } from '../game/systems/volume12C05CombatMech';
 import { getV12EquipmentStrengtheningOverview } from '../game/systems/volume12EquipmentStrengtheningSystem';
 import { isNodePrereqMet, resolveExplorationNode } from '../game/systems/explorationSystem';
@@ -93,6 +101,7 @@ import {
   InventoryItem,
   V12ResonanceInscriptionId,
   V12ResonanceSlotId,
+  Volume12C05AttributeDirection,
 } from '../game/types';
 import { RingReplaceModal } from './RingReplaceModal';
 
@@ -117,6 +126,13 @@ interface Volume12ViewProps {
   onClaimC05SideQuest?: (questId: string) => void;
   onAnswerC05Puzzle?: (puzzleId: string, optionKey: string) => void;
   onStrengthenV12Equipment?: (uid: string, mode: 'next' | 'count' | 'target' | 'affordable', extra?: { count?: number; targetLevel?: number }) => void;
+  onClaimC05Entitlement?: (entitlementId?: string) => void;
+  onAllocateC05PrimordialAttr?: (request: {
+    direction: Volume12C05AttributeDirection;
+    mode?: 'points' | 'all';
+    points?: number;
+    expectedPreviewVersion?: string;
+  }) => void;
   onEquipResonance?: (
     slotId: V12ResonanceSlotId,
     inscriptionId: V12ResonanceInscriptionId
@@ -151,6 +167,8 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onClaimC05SideQuest,
   onAnswerC05Puzzle,
   onStrengthenV12Equipment,
+  onClaimC05Entitlement,
+  onAllocateC05PrimordialAttr,
   onEquipResonance,
   onUnequipResonance,
   onStartCraft,
@@ -222,6 +240,19 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const [daoSourceFilter, setDaoSourceFilter] = useState<'all' | 'unrecorded' | 'recorded' | 'overflow'>('unrecorded');
   const [showAllDaoSources, setShowAllDaoSources] = useState(false);
   const [pendingRingReplaceItem, setPendingRingReplaceItem] = useState<InventoryItem | null>(null);
+  const [primordialDir, setPrimordialDir] = useState<Volume12C05AttributeDirection>('attack');
+  const [primordialMode, setPrimordialMode] = useState<'points' | 'all'>('points');
+  const [primordialPointsInput, setPrimordialPointsInput] = useState<string>('1');
+  const [showAllC05PendingEnts, setShowAllC05PendingEnts] = useState(false);
+
+  const primordialOverview = getV12C05AttributeEntitlementOverview(state);
+  const primordialEligibility = getV12C05AttributeAllocationEligibility(state, deterministicNow);
+  const parsedPrimordialPts = Number(primordialPointsInput.trim());
+  const primordialPreview = getV12C05AttributeAllocationPreview(state, {
+    direction: primordialDir,
+    mode: primordialMode,
+    ...(primordialMode === 'points' ? { points: parsedPrimordialPts } : {}),
+  });
 
   const daoTraceVal = normalizeV12DaoTraceInsight(v12?.daoTraceInsight ?? 0);
   const daoTracePct = Math.min(100, Math.round((daoTraceVal / VOLUME12_DAO_TRACE_MAX) * 100));
@@ -3304,6 +3335,302 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
               </span>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* WP-E09: 本源塑道 · 正式本源属性权益领取与不可逆分配面板 */}
+      <div
+        id="v12-c05-primordial-attribute-panel"
+        data-testid="v12-c05-primordial-attribute-panel"
+        className="p-4 rounded-xs border border-[#C9A96E]/35 bg-[#12161E] space-y-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-semibold text-[#F5EFE3]">
+              本源塑道 · 永久属性成长（本源属性点）
+            </h3>
+            <p className="text-[11px] text-[#A8A090]">
+              1 本源属性点 = 10 内部单位；独立加法注入（不经 M_panel 重复乘算），本阶段不开放洗点。
+            </p>
+          </div>
+          <span
+            className={`px-2 py-0.5 text-[11px] rounded-xs border ${
+              primordialOverview.conserved
+                ? 'bg-[#101C18] text-[#67B996] border-[#67B996]/30'
+                : 'bg-[#241416] text-[#E07A68] border-[#E07A68]/35'
+            }`}
+          >
+            {primordialOverview.conserved ? '账本守恒校验正常' : '账本异常'}
+          </span>
+        </div>
+
+        {/* 顶部五项核心余额汇总 */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2 text-xs">
+          <div className="p-2 rounded-xs bg-[#171C26] border border-[#E8E2D5]/10">
+            <div className="text-[10px] text-[#A8A090]">累计已领取本源属性点</div>
+            <div className="font-num text-[#F5EFE3] font-medium">
+              {primordialOverview.totalEarnedPoints} 点（{primordialOverview.totalEarnedUnits} 单位）
+            </div>
+          </div>
+          <div className="p-2 rounded-xs bg-[#171C26] border border-[#E8E2D5]/10">
+            <div className="text-[10px] text-[#A8A090]">待领取本源属性点</div>
+            <div className="font-num text-[#E8D2A4] font-medium">
+              {primordialOverview.claimablePoints} 点（{primordialOverview.claimableUnits} 单位）
+            </div>
+          </div>
+          <div className="p-2 rounded-xs bg-[#171C26] border border-[#C9A96E]/25">
+            <div className="text-[10px] text-[#A8A090]">当前可分配本源属性点</div>
+            <div className="font-num text-[#67B996] font-semibold">
+              {primordialOverview.allocatablePoints} 点
+            </div>
+          </div>
+          <div className="p-2 rounded-xs bg-[#171C26] border border-[#E8E2D5]/10">
+            <div className="text-[10px] text-[#A8A090]">已分配总点数</div>
+            <div className="font-num text-[#F5EFE3] font-medium">
+              {primordialOverview.totalAllocatedPoints} 点
+            </div>
+          </div>
+          <div className="p-2 rounded-xs bg-[#171C26] border border-[#E8E2D5]/10">
+            <div className="text-[10px] text-[#A8A090]">不足1点剩余余额</div>
+            <div className="font-num text-[#C9A96E] font-medium">
+              {primordialOverview.remainderUnits} 单位（{(primordialOverview.remainderUnits / 10).toFixed(1)} 点）
+            </div>
+          </div>
+        </div>
+
+        {/* 三个正式成长方向 */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          {V12_C05_ATTR_DIRECTIONS.map((dir) => {
+            const meta = V12_C05_ATTR_DIRECTION_META[dir];
+            const invested = primordialOverview.allocated[dir];
+            const totalBonus = invested * meta.perPoint;
+            const statKey = dir === 'attack' ? 'atk' : dir === 'defense' ? 'def' : 'maxHp';
+            const curVal = primordialPreview.currentStats[statKey];
+            const prevVal =
+              primordialPreview.ok && primordialPreview.direction === dir
+                ? primordialPreview.previewStats[statKey]
+                : curVal;
+            const selected = primordialDir === dir;
+            return (
+              <button
+                key={dir}
+                type="button"
+                onClick={() => setPrimordialDir(dir)}
+                className={`text-left p-3 rounded-xs border transition-colors cursor-pointer space-y-1 ${
+                  selected
+                    ? 'bg-[#1D222E] border-[#C9A96E]/65'
+                    : 'bg-[#151A23] border-[#E8E2D5]/12 hover:border-[#C9A96E]/35'
+                }`}
+              >
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[#F5EFE3]">{meta.label}</span>
+                  <span className="font-num text-[#E8D2A4]">已投入 {invested} 点</span>
+                </div>
+                <div className="text-[11px] text-[#A8A090] font-num">
+                  每点固定加成：{meta.statName} +{meta.perPoint.toExponential(1)}
+                </div>
+                <div className="text-[11px] text-[#CDECE0] font-num">
+                  累计永久加成：+{formatCompactCn(totalBonus)}
+                </div>
+                <div className="text-[11px] text-[#B8B0A0] font-num">
+                  当前{meta.statName}：{formatCompactCn(curVal)}
+                </div>
+                <div className="text-[11px] text-[#E8D2A4] font-num">
+                  预览{meta.statName}：{formatCompactCn(prevVal)}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 分配操作栏 */}
+        <div className="p-3 rounded-xs bg-[#151A23] border border-[#E8E2D5]/10 space-y-2.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {V12_C05_ALLOCATION_PRESETS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => {
+                  setPrimordialMode('points');
+                  setPrimordialPointsInput(String(preset));
+                }}
+                className={`px-2.5 py-1 text-xs rounded-xs border cursor-pointer ${
+                  primordialMode === 'points' && primordialPointsInput === String(preset)
+                    ? 'bg-[#2A2418] text-[#E8D2A4] border-[#C9A96E]/60'
+                    : 'bg-[#171B22] text-[#D8D0C0] border-[#E8E2D5]/15'
+                }`}
+              >
+                +{preset} 点
+              </button>
+            ))}
+            <input
+              type="number"
+              min={1}
+              step={1}
+              aria-label="自定义本源属性点数"
+              value={primordialPointsInput}
+              onChange={(e) => {
+                setPrimordialMode('points');
+                setPrimordialPointsInput(e.target.value);
+              }}
+              className="w-24 px-2 py-1 text-xs rounded-xs bg-[#0E1218] border border-[#E8E2D5]/20 text-[#F5EFE3] font-num"
+              placeholder="自定义点数"
+            />
+            <button
+              type="button"
+              onClick={() => setPrimordialMode('all')}
+              className={`px-2.5 py-1 text-xs rounded-xs border cursor-pointer ${
+                primordialMode === 'all'
+                  ? 'bg-[#2A2418] text-[#E8D2A4] border-[#C9A96E]/60'
+                  : 'bg-[#171B22] text-[#D8D0C0] border-[#E8E2D5]/15'
+              }`}
+            >
+              全部可分配（{primordialOverview.allocatablePoints} 点）
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#B8B0A0]">
+            <span>
+              当前操作消耗：
+              <strong className="text-[#F5EFE3] font-num">
+                {primordialPreview.ok
+                  ? `${primordialPreview.points} 点（${primordialPreview.unitsCost} 内部单位）`
+                  : primordialPreview.reason ?? '无可分配数量'}
+              </strong>
+              {primordialPreview.ok && (
+                <>
+                  {' '}
+                  ｜ 分配后剩余：{primordialPreview.remainingPoints} 完整点 +{' '}
+                  {primordialPreview.remainderUnits} 单位
+                </>
+              )}
+            </span>
+            <span className="text-[#E07A68]">
+              不可逆提示：本源塑道分配永久生效，本阶段不开放洗点。
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] text-[#A8A090]">
+              {!primordialEligibility.eligible
+                ? primordialEligibility.reason
+                : `准备投入【${V12_C05_ATTR_DIRECTION_META[primordialDir].label}】`}
+            </span>
+            <button
+              type="button"
+              data-testid="v12-c05-primordial-confirm-allocate"
+              disabled={
+                isTerminalReadOnly ||
+                !primordialEligibility.eligible ||
+                !primordialPreview.ok ||
+                !onAllocateC05PrimordialAttr
+              }
+              onClick={() => {
+                if (!onAllocateC05PrimordialAttr) return;
+                onAllocateC05PrimordialAttr({
+                  direction: primordialDir,
+                  mode: primordialMode,
+                  ...(primordialMode === 'points' ? { points: parsedPrimordialPts } : {}),
+                  expectedPreviewVersion: primordialPreview.previewVersion,
+                });
+              }}
+              className={`px-3.5 py-1.5 text-xs rounded-xs border font-medium ${
+                isTerminalReadOnly ||
+                !primordialEligibility.eligible ||
+                !primordialPreview.ok ||
+                !onAllocateC05PrimordialAttr
+                  ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                  : 'bg-[#2A2418] text-[#E8D2A4] border-[#C9A96E]/55 cursor-pointer hover:bg-[#352D1E]'
+              }`}
+            >
+              确认分配
+            </button>
+          </div>
+        </div>
+
+        {/* 待领取权益列表 */}
+        <div className="space-y-2 pt-2 border-t border-[#E8E2D5]/10">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-medium text-[#F5EFE3]">
+              待领取本源属性权益（{primordialOverview.pendingCount} 项，合法可领{' '}
+              {primordialOverview.claimablePoints} 点 / {primordialOverview.claimableUnits} 单位）
+            </span>
+            <div className="flex items-center gap-2">
+              {primordialOverview.pendingItems.length > 10 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllC05PendingEnts((v) => !v)}
+                  className="px-2 py-1 text-[11px] rounded-xs border border-[#E8E2D5]/15 bg-[#171B22] text-[#D8D0C0] cursor-pointer"
+                >
+                  {showAllC05PendingEnts
+                    ? '折叠列表'
+                    : `展开全部（${primordialOverview.pendingItems.length}）`}
+                </button>
+              )}
+              <button
+                type="button"
+                data-testid="v12-c05-primordial-claim-all"
+                disabled={
+                  isTerminalReadOnly ||
+                  primordialOverview.claimableCount <= 0 ||
+                  !onClaimC05Entitlement
+                }
+                onClick={() => onClaimC05Entitlement?.()}
+                className={`px-3 py-1 text-xs rounded-xs border ${
+                  isTerminalReadOnly ||
+                  primordialOverview.claimableCount <= 0 ||
+                  !onClaimC05Entitlement
+                    ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                    : 'bg-[#152822] text-[#67B996] border-[#67B996]/45 cursor-pointer hover:bg-[#1A332B]'
+                }`}
+              >
+                全部领取
+              </button>
+            </div>
+          </div>
+
+          {primordialOverview.pendingItems.length === 0 ? (
+            <div className="text-[11px] text-[#8D8678] py-1">
+              当前暂无待领取的本源属性权益。
+            </div>
+          ) : (
+            <div className="space-y-1.5">
+              {(showAllC05PendingEnts
+                ? primordialOverview.pendingItems
+                : primordialOverview.pendingItems.slice(0, 10)
+              ).map((item) => (
+                <div
+                  key={item.entitlementId}
+                  className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-xs bg-[#151A23] border border-[#E8E2D5]/10 text-[11px]"
+                >
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="text-[#F5EFE3] font-medium truncate">
+                      {item.label}
+                      <span className="ml-2 text-[10px] text-[#A8A090]">
+                        [{item.categoryLabel} · {item.frequency === 'once' ? '一次性' : '重复'}]
+                      </span>
+                    </div>
+                    <div className="text-[10px] text-[#A8A090] font-num">
+                      合法金额：+{item.amountPoints} 点（{item.amountUnits} 单位）｜ 状态：
+                      {item.claimable ? '待领取' : `不可领取（${item.invalidReason ?? '校验未通过'}）`}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={isTerminalReadOnly || !item.claimable || !onClaimC05Entitlement}
+                    onClick={() => onClaimC05Entitlement?.(item.entitlementId)}
+                    className={`px-2.5 py-1 text-[11px] rounded-xs border shrink-0 ${
+                      isTerminalReadOnly || !item.claimable || !onClaimC05Entitlement
+                        ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                        : 'bg-[#152822] text-[#67B996] border-[#67B996]/40 cursor-pointer'
+                    }`}
+                  >
+                    领取
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

@@ -356,6 +356,10 @@ import {
   submitV12C05PuzzleAttempt,
 } from './game/systems/volume12Content05System';
 import { executeV12EquipmentStrengthening } from './game/systems/volume12EquipmentStrengtheningSystem';
+import {
+  claimV12C05AttributeEntitlements,
+  executeV12C05AttributeAllocation,
+} from './game/systems/volume12PrimordialAttributeSystem';
 import { equipTitle } from './game/systems/titlesSystem';
 import type { EquipInventoryItemOptions } from './game/systems/inventorySystem';
 import {
@@ -4687,6 +4691,22 @@ export default function App() {
             onStrengthenV12Equipment={(uid, mode, extra) => {
               mutateGame((d) => {
                 const res = executeV12EquipmentStrengthening(d, { uid, mode, count: extra?.count, targetLevel: extra?.targetLevel });
+                if (res.ok) persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onClaimC05Entitlement={(entitlementId) => {
+              mutateGame((d) => {
+                const res = claimV12C05AttributeEntitlements(d, entitlementId ? { entitlementId } : undefined);
+                if (res.ok) persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onAllocateC05PrimordialAttr={(request) => {
+              mutateGame((d) => {
+                const res = executeV12C05AttributeAllocation(d, request);
                 if (res.ok) persistIfFormal(d);
                 showToast(res.message);
               });
