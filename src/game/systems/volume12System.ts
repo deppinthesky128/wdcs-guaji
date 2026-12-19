@@ -109,6 +109,13 @@ import {
   applyV12AncestorPermanentTermination,
   reconcileV12AncestorRevival,
 } from './volume12AncestorLifecycleSystem';
+import {
+  V12_C05_ALTAR_SOURCE_MAX_HP,
+  getV12C05AltarSourceDef,
+  getV12C05PlateauShieldHealMults,
+  getV12C05PlateauWeakenModifiers,
+} from './volume12Content05TerminalSystem';
+import { settleV12C05SourceEntitlement } from './volume12Content05System';
 import { ENDGAME_TIER_BOSS_IDS } from '../data/endgameBossData';
 import { XI_COORDINATE_RESULT_ID } from '../data/aboveHeavensSystemsData';
 import { EXTRA_RING_SLOTS, ITEMS, RARITY_META, SLOT_LABELS } from '../data/items';
@@ -191,7 +198,7 @@ import {
   V12CombatMechFactorResult,
 } from './v12ScalingMath';
 
-import { VOLUME12_C05_NODE_MAP } from '../data/volume12Content05Data';
+import { VOLUME12_C05_LEDGER_MAP, VOLUME12_C05_NODE_MAP } from '../data/volume12Content05Data';
 import {
   createDefaultV12C05State,
   sanitizeV12C05State,
@@ -203,7 +210,9 @@ import {
 export const V12_CORRUPTION_OFFLINE_CAP = 60;
 export const V12_CORRUPTION_BAD_ENDING_THRESHOLD = 100;
 export const V12_CORRUPTION_RESIST_CAP = 0.85;
-export const V12_ALTAR_NODE_MAX_HP = 9.0e28;
+/** Legacy alias = node 0 max HP; per-node HP lives in V12_C05_ALTAR_SOURCE_MAX_HP. */
+export const V12_ALTAR_NODE_MAX_HP = V12_C05_ALTAR_SOURCE_MAX_HP[0];
+export const V12_ALTAR_NODE_MAX_HP_LIST = V12_C05_ALTAR_SOURCE_MAX_HP;
 export const V12_ALTAR_FORCE_WINDOW_SEC = 20;
 export const V12_ALTAR_SAGES_WINDOW_SEC = 35;
 export const V12_ALTAR_NODE_EXTEND_SEC = 6;
@@ -287,10 +296,10 @@ export function createDefaultAltarFinalBattleState(): Volume12AltarFinalBattleSt
     route: null,
     nodesRemaining: [true, true, true, true],
     nodeHp: [
-      V12_ALTAR_NODE_MAX_HP,
-      V12_ALTAR_NODE_MAX_HP,
-      V12_ALTAR_NODE_MAX_HP,
-      V12_ALTAR_NODE_MAX_HP,
+      V12_C05_ALTAR_SOURCE_MAX_HP[0],
+      V12_C05_ALTAR_SOURCE_MAX_HP[1],
+      V12_C05_ALTAR_SOURCE_MAX_HP[2],
+      V12_C05_ALTAR_SOURCE_MAX_HP[3],
     ],
     sourceBreakWindowSec: 0,
     interferenceBlocked: false,
@@ -2096,7 +2105,7 @@ function sanitizeV12AltarAndAncestors(
   verifiedAncestorVictoryEvents: Volume12AncestorVictoryEvent[];
   verifiedAncestorRevivalEvents: Volume12AncestorRevivalEvent[];
 } {
-  const nodesRemaining: [boolean, boolean, boolean, boolean] =
+  const rawNodesRemaining: [boolean, boolean, boolean, boolean] =
     Array.isArray(rawBattle?.nodesRemaining) && rawBattle.nodesRemaining.length === 4
       ? [
           Boolean(rawBattle.nodesRemaining[0]),
@@ -2105,16 +2114,28 @@ function sanitizeV12AltarAndAncestors(
           Boolean(rawBattle.nodesRemaining[3]),
         ]
       : [true, true, true, true];
-  const nodeHp: [number, number, number, number] =
-    Array.isArray(rawBattle?.nodeHp) && rawBattle.nodeHp.length === 4
-      ? [
-          Number.isFinite(Number(rawBattle.nodeHp[0])) ? Math.max(0, Number(rawBattle.nodeHp[0])) : 0,
-          Number.isFinite(Number(rawBattle.nodeHp[1])) ? Math.max(0, Number(rawBattle.nodeHp[1])) : 0,
-          Number.isFinite(Number(rawBattle.nodeHp[2])) ? Math.max(0, Number(rawBattle.nodeHp[2])) : 0,
-          Number.isFinite(Number(rawBattle.nodeHp[3])) ? Math.max(0, Number(rawBattle.nodeHp[3])) : 0,
-        ]
-      : [V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP];
-
+  const rawNodeHpArr: unknown[] = Array.isArray(rawBattle?.nodeHp) ? rawBattle.nodeHp : [];
+  // WP-D14: 伪造四柱完成状态清洗 —— 仅当 nodesRemaining=false 且 nodeHp<=0 同时一致时才认定为已毁；
+  // 若两者矛盾（例如只伪造 nodesRemaining=false），恢复为未毁并钳制 HP。
+  const nodesRemaining: [boolean, boolean, boolean, boolean] = [0, 1, 2, 3].map((i) => {
+    const rem = rawNodesRemaining[i];
+    if (rem) return true;
+    const rawHp = Number(rawNodeHpArr[i]);
+    return !(Number.isFinite(rawHp) && rawHp <= 0);
+  }) as [boolean, boolean, boolean, boolean];
+  const sanitizeNodeHpValue = (idx: 0 | 1 | 2 | 3, rawVal: unknown, remaining: boolean): number => {
+    const maxHp = V12_C05_ALTAR_SOURCE_MAX_HP[idx];
+    if (!remaining) return 0;
+    const value = Number(rawVal);
+    if (!Number.isFinite(value) || value <= 0) return maxHp;
+    return Math.min(maxHp, value);
+  };
+  const nodeHp: [number, number, number, number] = [
+    sanitizeNodeHpValue(0, rawNodeHpArr[0], nodesRemaining[0]),
+    sanitizeNodeHpValue(1, rawNodeHpArr[1], nodesRemaining[1]),
+    sanitizeNodeHpValue(2, rawNodeHpArr[2], nodesRemaining[2]),
+    sanitizeNodeHpValue(3, rawNodeHpArr[3], nodesRemaining[3]),
+  ];
   const rawWindowVal = Number(rawBattle?.sourceBreakWindowSec);
   const sanitizedSourceBreakWindowSec = Number.isFinite(rawWindowVal)
     ? Math.min(V12_ALTAR_WINDOW_MAX_SEC, Math.max(0, rawWindowVal))
@@ -8186,21 +8207,30 @@ export function advanceAltarBreakWindow(
     battle.windowCloseCounterCount = Math.max(0, Math.floor(Number(battle.windowCloseCounterCount) || 0)) + 1;
     battle.interferenceBlocked = false;
 
-    // 未毁节点修复 +10%（绝不复活已毁节点）
+    // WP-D03: 未毁节点修复（高原修复祭柱已毁时 10%→5%；绝不复活已毁节点；不超各柱最大HP）
+    const weaken = getV12C05PlateauWeakenModifiers(state);
+    const repairRatio = weaken.closeRepairRatio;
+    let repairTotal = 0;
     for (let i = 0; i < 4; i += 1) {
-      if (battle.nodesRemaining[i] && battle.nodeHp[i] > 0 && battle.nodeHp[i] < V12_ALTAR_NODE_MAX_HP) {
-        battle.nodeHp[i] = Math.min(
-          V12_ALTAR_NODE_MAX_HP,
-          battle.nodeHp[i] + Math.round(V12_ALTAR_NODE_MAX_HP * 0.1)
-        );
+      const maxHp = V12_C05_ALTAR_SOURCE_MAX_HP[i];
+      if (battle.nodesRemaining[i] && battle.nodeHp[i] > 0 && battle.nodeHp[i] < maxHp) {
+        const before = battle.nodeHp[i];
+        const repair = Math.round(maxHp * repairRatio);
+        battle.nodeHp[i] = Math.min(maxHp, before + repair);
+        repairTotal += battle.nodeHp[i] - before;
         nodesRecoveredCount += 1;
       }
     }
+    if (state.combat.c05TerminalMech?.monsterId === 'v12_boss_plateau_consciousness') {
+      state.combat.c05TerminalMech.windowCloseRepairTotal += repairTotal;
+    }
 
-    // 若正在与高原意识本体交战，为其补充 15% 本源反制护盾
+    // 若正在与高原意识本体交战，为其补充 15% 本源反制护盾（血肉祭柱/ K08 削弱护盾强度；上限 35% 保持）
     if (state.combat?.activeMonsterId === 'v12_boss_plateau_consciousness' && state.combat.bossPhaseState) {
-      const shieldAdd = Math.max(1, Math.round((state.combat.monsterMaxHp || 3.6e29) * 0.15));
-      const maxShieldCap = Math.max(shieldAdd, Math.round((state.combat.monsterMaxHp || 3.6e29) * 0.35));
+      const shieldMults = getV12C05PlateauShieldHealMults(state);
+      const bossMaxHp = state.combat.monsterMaxHp || VOLUME12_MONSTERS['v12_boss_plateau_consciousness']?.hp || 3.6e31;
+      const shieldAdd = Math.max(1, Math.round(bossMaxHp * 0.15 * shieldMults.shieldMult));
+      const maxShieldCap = Math.max(shieldAdd, Math.round(bossMaxHp * 0.35));
       const nextShield = Math.min(maxShieldCap, state.combat.bossPhaseState.shieldHp + shieldAdd);
       state.combat.bossPhaseState.shieldHp = nextShield;
       state.combat.bossPhaseState.shieldMaxHp = Math.max(
@@ -8209,6 +8239,9 @@ export function advanceAltarBreakWindow(
       );
       state.combat.bossPhaseState.lastPhaseBanner =
         '破源窗口耗尽！高原意识重聚 99.9% 本源防护并震荡反噬！';
+      if (state.combat.c05TerminalMech?.monsterId === 'v12_boss_plateau_consciousness') {
+        state.combat.c05TerminalMech.windowCloseShieldCount += 1;
+      }
     }
 
     // 施加一次确定性震荡反击（在线与离线统一规则，封顶保留至少 1 点生命以免状态割裂）
@@ -8217,12 +8250,16 @@ export function advanceAltarBreakWindow(
       options?.isOffline !== true &&
       !isV12OfflineSettlementInProgress(state) &&
       getVerifiedV12RuntimeResonanceSnapshot(state).equipped.slot_combat === 'insc_cmb_window_anchor';
-    const recoilRatio = windowAnchorActive ? 0.06 : 0.08;
+    // 高原修复祭柱已毁：闭窗反击 -20%（相对乘算，非减百分点）
+    const recoilRatio = (windowAnchorActive ? 0.06 : 0.08) * weaken.closeCounterMult;
     const derived = computeDerivedStats(state);
     const rawCounter = Math.max(1, Math.round(derived.maxHp * recoilRatio));
     counterDamage = Math.min(Math.max(0, Math.floor(state.currentHp) - 1), rawCounter);
     if (counterDamage > 0) {
       state.currentHp = Math.max(1, state.currentHp - counterDamage);
+    }
+    if (state.combat.c05TerminalMech?.monsterId === 'v12_boss_plateau_consciousness') {
+      state.combat.c05TerminalMech.windowCloseCounterTotal += counterDamage;
     }
 
     pushV12Log(
@@ -8520,12 +8557,29 @@ export function attackAltarSourceNode(
     ? Math.max(1, Math.round(safeRawDamage * ashDamageMult))
     : Math.max(1, Math.round(safeRawDamage * 0.001)); // 99.9% shield mitigation when break window closed
 
-  const nextHp = Math.max(0, battle.nodeHp[nodeIndex] - effectiveDamage);
+  const nodeMaxHp = V12_C05_ALTAR_SOURCE_MAX_HP[nodeIndex] ?? V12_ALTAR_NODE_MAX_HP;
+  const boundedBefore = Math.min(nodeMaxHp, Math.max(0, battle.nodeHp[nodeIndex] ?? 0));
+  const nextHp = Math.max(0, boundedBefore - effectiveDamage);
   battle.nodeHp[nodeIndex] = nextHp;
   const nodeDestroyed = nextHp <= 0;
   let windowExtendedSec = 0;
   if (nodeDestroyed) {
     battle.nodesRemaining[nodeIndex] = false;
+    battle.nodeHp[nodeIndex] = 0;
+    // WP-D02/WP-D10: 每柱首次合法摧毁结算 1,600 点（16,000 单位），仅一次、与真实摧毁同一事务
+    const sourceDef = getV12C05AltarSourceDef(nodeIndex);
+    if (sourceDef) {
+      const rewardRes = settleV12C05SourceEntitlement(state, sourceDef.rewardSourceId, {
+        now: effectiveNow,
+      });
+      if (rewardRes.ok && rewardRes.created) {
+        pushV12Log(
+          state,
+          `【祭柱首破·本源权益】${sourceDef.name} 首次合法摧毁：${sourceDef.rewardSourceId} +1,600 点（16,000 内部单位，IMPL-E 开放分配）。`,
+          effectiveNow
+        );
+      }
+    }
     if (!battle.nodeWindowExtended) {
       battle.nodeWindowExtended = [false, false, false, false];
     }
@@ -8634,8 +8688,31 @@ export function resolveVolume12Ending(
     const prevCopperPrereq = v12.copperCoffinLordPrereqUnlocked;
     const prevTrackerRef = v12.ancestorsTracker;
     const prevRespawnsRef = state.bossRespawns;
+    const prevLogsRef = Array.isArray(v12.logs) ? [...v12.logs] : v12.logs;
+    const prevC05Snapshot = v12.c05 ? JSON.parse(JSON.stringify(v12.c05)) : v12.c05;
     const hadEndingFlag = (state.lore?.plotFlags ?? []).includes('flag_v12_ending_shatter_origin');
     const hadPrereqFlag = (state.lore?.plotFlags ?? []).includes('flag_v12_copper_coffin_lord_prereq');
+    const rollbackShatterTransaction = (failMessage: string) => {
+      v12.endingReached = prevEndingReached;
+      v12.endingHistory = prevEndingHistory;
+      v12.endingLocked = prevEndingLocked;
+      v12.badEndingLockedReason = prevBadReason;
+      v12.altarFinalBattle.active = prevBattleActive;
+      v12.altarFinalBattle.ancestorsTerminated = prevAncestorsTerminated;
+      v12.copperCoffinLordPrereqUnlocked = prevCopperPrereq;
+      v12.ancestorsTracker = prevTrackerRef;
+      state.bossRespawns = prevRespawnsRef;
+      v12.logs = prevLogsRef;
+      if (prevC05Snapshot !== undefined) v12.c05 = prevC05Snapshot;
+      if (state.lore && Array.isArray(state.lore.plotFlags)) {
+        state.lore.plotFlags = state.lore.plotFlags.filter((fl) => {
+          if (!hadEndingFlag && fl === 'flag_v12_ending_shatter_origin') return false;
+          if (!hadPrereqFlag && fl === 'flag_v12_copper_coffin_lord_prereq') return false;
+          return true;
+        });
+      }
+      return { ok: false as const, ending: curEnding, message: failMessage };
+    };
 
     v12.endingReached = 'shatter_origin';
     const historySet = new Set(
@@ -8652,31 +8729,35 @@ export function resolveVolume12Ending(
     grantPlotFlag(state, 'flag_v12_ending_shatter_origin');
     grantPlotFlag(state, 'flag_v12_copper_coffin_lord_prereq');
 
-    // WP-C07: 十祖永久寂灭原子事务（全部 C01–C11 + 十祖真实压制证据校验通过后才提交；失败回滚零部分寂灭）
+    // WP-D11/WP-C07: 真结局 + 十祖永久寂灭 + 13,000 点联合权益 单一原子事务
     const terminationTx = applyV12AncestorPermanentTermination(state, effectiveNow);
     if (!terminationTx.ok) {
-      v12.endingReached = prevEndingReached;
-      v12.endingHistory = prevEndingHistory;
-      v12.endingLocked = prevEndingLocked;
-      v12.badEndingLockedReason = prevBadReason;
-      v12.altarFinalBattle.active = prevBattleActive;
-      v12.altarFinalBattle.ancestorsTerminated = prevAncestorsTerminated;
-      v12.copperCoffinLordPrereqUnlocked = prevCopperPrereq;
-      v12.ancestorsTracker = prevTrackerRef;
-      state.bossRespawns = prevRespawnsRef;
-      if (state.lore && Array.isArray(state.lore.plotFlags)) {
-        state.lore.plotFlags = state.lore.plotFlags.filter((fl) => {
-          if (!hadEndingFlag && fl === 'flag_v12_ending_shatter_origin') return false;
-          if (!hadPrereqFlag && fl === 'flag_v12_copper_coffin_lord_prereq') return false;
-          return true;
-        });
-      }
-      return { ok: false, ending: curEnding, message: terminationTx.message };
+      return rollbackShatterTransaction(terminationTx.message);
+    }
+    const jointRewardRes = settleV12C05SourceEntitlement(
+      state,
+      'c05_ledger_ten_ancestors_permanent_termination',
+      { now: effectiveNow }
+    );
+    if (!jointRewardRes.ok) {
+      return rollbackShatterTransaction(
+        jointRewardRes.reason === 'SOURCE_NOT_ACTIVATED_IN_IMPL_A'
+          ? '真结局联合权益类别未激活，事务已回滚。'
+          : `真结局联合权益结算失败（${jointRewardRes.reason}），事务已回滚。`
+      );
+    }
+    const jointRow = VOLUME12_C05_LEDGER_MAP['c05_ledger_ten_ancestors_permanent_termination'];
+    if (jointRewardRes.created) {
+      pushV12Log(
+        state,
+        `【真结局联合权益】永久寂灭与真结局同事务结算：${jointRow?.sourceId ?? 'c05_ledger_ten_ancestors_permanent_termination'} +13,000 点（130,000 内部单位，仅一次；IMPL-E 开放分配）。`,
+        effectiveNow
+      );
     }
     syncVolume12Progress(state, effectiveNow);
     checkAndGrantAchievements(state);
     const msg =
-      '【真结局② · 永久破源】11 项终局条件实证全通，斩断十大始祖复活根基，正式解锁【祭道之上·三世铜棺之主】挑战前置（保留原著终局保护，未自动破境或代战）！';
+      '【真结局② · 永久破源】四源破灭，高原意识归寂，十大始祖失去复生根基，万古黑暗大祭终止。11 项终局条件实证全通，正式解锁【祭道之上·三世铜棺之主】挑战前置（保留原著终局保护，玩家未突破祭道之上、未击败三世铜棺之主，未自动破境或代战）！';
     pushV12Log(state, msg, effectiveNow);
     return { ok: true, ending: 'shatter_origin', message: msg };
   }
@@ -8859,7 +8940,7 @@ export function executeV12C05WorldSeal(
   v12.c05 = c05;
   grantPlotFlag(state, 'flag_v12_ending_seal_darkness');
   const msg =
-    '【结局① · 暂封黑暗｜六先贤·诸世镇封】六道先贤残意合鸣，以诸世镇封暂镇黑暗祭坛循环；始祖退回沉眠，永久寂灭未启、铜棺之主未解锁（仍可在补全 11 项条件后单向升级为【永久破源】）。';
+    '【结局① · 暂封黑暗｜六先贤·诸世镇封】诸世暂得安宁，黑暗本源尚未真正断绝。六道先贤残意合鸣，以诸世镇封暂镇黑暗祭坛循环；始祖退回沉眠，永久寂灭未启、铜棺之主未解锁（仍可在补全 11 项条件后单向升级为【永久破源】）。';
   pushV12Log(state, msg, sealedAt);
   return { ok: true, message: msg, ending: 'seal_darkness' };
 }

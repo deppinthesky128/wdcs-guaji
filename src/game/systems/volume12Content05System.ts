@@ -76,6 +76,8 @@ export {
 export const VOLUME12_C05_CURRENT_ACTIVE_STAGES: ReadonlySet<Volume12C05ActivationStage> = new Set([
   'IMPL-A',
   'IMPL-B',
+  'IMPL-C',
+  'IMPL-D',
 ]);
 
 export const VOLUME12_C05_KNOWN_STAGES: readonly Volume12C05ActivationStage[] = [
@@ -280,6 +282,24 @@ export function settleV12C05CombatVictoryRewards(
       if (codexKills < 2) return out;
       settleOne('c05_ledger_altar_protector_repeat', `kill:${eventId}`);
     }
+    return out;
+  }
+  if (monster.id === 'v12_boss_plateau_consciousness') {
+    // WP-D10: 仅在线终局独立战斗真实首次击败结算 6,500 点；离线/重复/伪造不结算
+    if (options.source === 'offline_combat') return out;
+    if (!defeated || codexKills < 1) return out;
+    if (!options.wasFirstDefeat && codexKills < 2) return out;
+    if (!options.wasFirstDefeat) return out; // 高原意识无重复属性奖励
+    const battle = state.volume12?.altarFinalBattle;
+    if (
+      !battle ||
+      !battle.tenAncestorsDefeatedInFinal ||
+      !battle.playerDeliveredFinalShatter ||
+      state.currentMapId !== 'xii_m24_primordial_ultimate_altar'
+    ) {
+      return out;
+    }
+    settleOne('c05_ledger_plateau_consciousness_first');
     return out;
   }
   const ancestorRepeatMap: Record<string, string> = {

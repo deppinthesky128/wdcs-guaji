@@ -47,9 +47,16 @@ export const VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES: ReadonlySet<string> = new Se
   'boss_repeat',
   'ancestor_first',
   'ancestor_repeat',
+  // IMPL-D: four primordial altar sources / plateau consciousness first kill / true-ending joint transaction
+  'altar_node_first',
+  'boss_terminal_once',
+  'terminal_true_ending_tx',
 ]);
 
-export function getV12C05ActivationStageForCategory(category: string): 'IMPL-A' | 'IMPL-B' {
+export function getV12C05ActivationStageForCategory(category: string): 'IMPL-A' | 'IMPL-B' | 'IMPL-D' {
+  if (['altar_node_first', 'boss_terminal_once', 'terminal_true_ending_tx'].includes(category)) {
+    return 'IMPL-D';
+  }
   return ['mob_repeat', 'boss_first', 'boss_repeat', 'ancestor_first', 'ancestor_repeat'].includes(category)
     ? 'IMPL-B'
     : 'IMPL-A';
