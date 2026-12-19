@@ -30,6 +30,7 @@ import {
 import { acceptQuest, appendLog, normalizePetsState, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
 import { sanitizeV12EquipmentEnhanceLevels } from './volume12EquipmentStrengtheningSystem';
+import { reconcileV12C06SaveNormalization } from './volume12Content06State';
 import { cloneTalentsState, createInitialTalentsState } from './talentsSystem';
 import {
   clonePersistedDaoTree,
@@ -1198,6 +1199,10 @@ function parsePlainSaveJsonDetailed(
       ensureV12BadEndingAuthorityNormalized(merged, now);
       syncLeaderboardPeakCombatPower(merged, undefined, now);
     }
+
+    // CONTENT-06 IMPL-0: Normalize state.volume12.c06 (with live beyondDaoBonuses & bossRespawns)
+    // and safely stop any in-progress legacy Copper Coffin activity BEFORE any offline settlement.
+    reconcileV12C06SaveNormalization(merged, now);
 
     return { ok: true, state: merged, detectedVersion };
   } catch (err) {

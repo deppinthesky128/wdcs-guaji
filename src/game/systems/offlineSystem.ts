@@ -22,6 +22,11 @@ import {
 } from './combatSystem';
 import { clearV12C05CombatRuntime } from './volume12C05CombatMech';
 import { settleV12C05CombatVictoryRewards } from './volume12Content05System';
+import {
+  isLegacyCopperCoffinTarget,
+  sanitizeLegacyCopperCoffinActivity,
+  V12_C06_COPPER_COFFIN_UNAVAILABLE_REASON,
+} from './volume12Content06State';
 import { getElementCombatMultiplier } from './elementSystem';
 import { computeDaoOfflineModifiers, hasDaoKeystone } from './daoTreeSystem';
 import { tickExplorationTimers } from './explorationSystem';
@@ -884,6 +889,20 @@ function calculateAndApplyOfflineProgressInternal(
   } else if (state.activity.type === 'combat') {
     const combatActivity = state.activity;
     const monster = getDisplayMonster(state, combatActivity.monsterId) ?? MONSTERS[combatActivity.monsterId];
+    let stoppedLegacyCopperCoffin = false;
+    if (
+      isLegacyCopperCoffinTarget(combatActivity.mapId, combatActivity.monsterId, monster?.mapId) ||
+      isLegacyCopperCoffinTarget(undefined, state.combat?.activeMonsterId, undefined)
+    ) {
+      const stopRes = sanitizeLegacyCopperCoffinActivity(state);
+      if (stopRes.stopped) {
+        stoppedLegacyCopperCoffin = true;
+        kills = 0;
+        retreatedSafely = true;
+        retreatReason = V12_C06_COPPER_COFFIN_UNAVAILABLE_REASON;
+        activitySummary = '【三世铜棺之主】属于 C06 铜棺系统（尚未开放），已安全中止旧铜棺离线活动且未结算奖励';
+      }
+    }
     const mapDef = MAPS[combatActivity.mapId];
     const mapUnlocked = Boolean(mapDef && state.unlockedMaps.includes(combatActivity.mapId));
     const bossCheck = monster ? checkBossAvailability(state, monster, options.now) : { available: false };
@@ -906,6 +925,7 @@ function calculateAndApplyOfflineProgressInternal(
           checkV12OperationAuthority(state, 'boss_combat', monster.id, options.now).ok
         : true;
     if (
+      state.activity.type === 'combat' &&
       monster &&
       mapUnlocked &&
       !isEndgameOnlineOnly &&
@@ -1684,11 +1704,13 @@ function calculateAndApplyOfflineProgressInternal(
       clearV12C04CombatRuntime(state);
         clearV12C05CombatRuntime(state);
       state.combat.daoRuntime = undefined;
-      activitySummary = isEndgameOnlineOnly && monster
-        ? `目标【${monster.name}】属于【XII-24】在线终局战斗（处于锁定或冷却状态，离线不可代打），已自动转为静坐调息`
-        : monster
-          ? `目标【${monster.name}】处于锁定或冷却状态，已自动转为静坐调息`
-          : '原战斗目标已失效，已自动转为静坐调息';
+      activitySummary = stoppedLegacyCopperCoffin
+        ? activitySummary
+        : isEndgameOnlineOnly && monster
+          ? `目标【${monster.name}】属于【XII-24】在线终局战斗（处于锁定或冷却状态，离线不可代打），已自动转为静坐调息`
+          : monster
+            ? `目标【${monster.name}】处于锁定或冷却状态，已自动转为静坐调息`
+            : '原战斗目标已失效，已自动转为静坐调息';
     }
   }
 

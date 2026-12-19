@@ -206,6 +206,10 @@ import {
   sanitizeV12C05State,
 } from './volume12Content05State';
 import {
+  createDefaultV12C06State,
+  sanitizeV12C06State,
+} from './volume12Content06State';
+import {
   createDefaultV12StrengtheningState,
   sanitizeV12StrengtheningState,
 } from './volume12StrengtheningState';
@@ -437,6 +441,7 @@ export function createDefaultVolume12State(): Volume12State {
     c04SettledSources: {},
     c05: createDefaultV12C05State(),
     c05AttributeGrowth: createDefaultV12C05AttributeGrowthState(),
+    c06: createDefaultV12C06State(),
     strengthening: createDefaultV12StrengtheningState(),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
@@ -5097,6 +5102,9 @@ export function cloneVolume12State(
           (src as any).c05AttributeGrowth,
           sanitizedC05
         ),
+        c06: sanitizeV12C06State((src as Partial<Volume12State>).c06, {
+          now: isValidNowTimestamp(evidenceNow) ? evidenceNow : undefined,
+        }),
       };
     })(),
     strengthening: sanitizeV12StrengtheningState((src as any).strengthening),

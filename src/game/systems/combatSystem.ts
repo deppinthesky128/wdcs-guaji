@@ -10,6 +10,11 @@ import { DerivedStats, GameState, MapDefinition, MonsterDefinition, MonsterTier 
 import { recordBossCategoryKill, resolveBossCategory } from './bossCategorySystem';
 import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
 import {
+  isLegacyCopperCoffinTarget,
+  resolveV12C06CopperCoffinChallengeAccess,
+  sanitizeLegacyCopperCoffinActivity,
+} from './volume12Content06State';
+import {
   applyCombatPreset,
   ensureCombatBuildState,
   pickStrategyTargetMonster,
@@ -218,6 +223,15 @@ export function checkBossAvailability(
       return { available: false, reason: auth.reason };
     }
   }
+  if (monster.id === 'special_boss_copper_coffin_lord') {
+    const c06Gate = resolveV12C06CopperCoffinChallengeAccess(state);
+    if (!c06Gate.allowed) {
+      return {
+        available: false,
+        reason: c06Gate.reason,
+      };
+    }
+  }
   if (monster.prereqBossId && !state.defeatedBosses.includes(monster.prereqBossId)) {
     const prevName =
       getDisplayMonster(state, monster.prereqBossId)?.name ??
@@ -422,6 +436,12 @@ export function startCombatActivity(
   if (!map || !monster) return { ok: false, reason: '目标区域或怪物不存在。' };
   if ((map.modId && !isModEnabled(state, map.modId)) || (monster.modId && !isModEnabled(state, monster.modId))) {
     return { ok: false, reason: '该区域或敌人属于未启用的 Mod 扩展包。' };
+  }
+  if (isLegacyCopperCoffinTarget(mapId, monsterId, monster.mapId)) {
+    const c06Gate = resolveV12C06CopperCoffinChallengeAccess(state);
+    if (!c06Gate.allowed) {
+      return { ok: false, reason: c06Gate.reason };
+    }
   }
   const copperLordV12Access =
     monsterId === 'special_boss_copper_coffin_lord' &&
@@ -755,6 +775,15 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
     return result;
   }
   if (state.activity.type !== 'combat') return result;
+  if (
+    isLegacyCopperCoffinTarget(state.activity.mapId, state.activity.monsterId, undefined) ||
+    isLegacyCopperCoffinTarget(undefined, state.combat.activeMonsterId, undefined)
+  ) {
+    const stopRes = sanitizeLegacyCopperCoffinActivity(state);
+    if (stopRes.stopped) {
+      return result;
+    }
+  }
   {
     // IMPL-C: 永久寂灭始祖禁止任何继续战斗/刷新（含读档/导入恢复的异常活动）
     const activeId = state.combat.activeMonsterId ?? state.activity.monsterId ?? null;

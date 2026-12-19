@@ -4352,6 +4352,8 @@ export interface Volume12State {
   c05?: Volume12C05State;
   /** CONTENT-05 IMPL-E: 本源塑道永久属性成长账本（1点=10内部单位，独立于普通属性点与探索属性） */
   c05AttributeGrowth?: Volume12C05AttributeGrowthState;
+  /** CONTENT-06 IMPL-0: 祭道终极篇·诸世长生 最小存档命名空间（Schema 9 兼容，不新增第二套本源余额或境界权威） */
+  c06?: Volume12C06State;
   /** CONTENT-05 IMPL-A2: 祭道炼器·本源淬炼 操作幂等记录（强化等级本身存于 InventoryItem.enhanceLevel） */
   strengthening?: Volume12StrengtheningState;
   canonBeyondJidaoAutoBreakBlocked: true;
@@ -4360,6 +4362,134 @@ export interface Volume12State {
 }
 
 export type Volume12C03ActivationStage = 'LEGACY_ACTIVE' | 'IMPL-0' | 'IMPL-A' | 'IMPL-B' | 'IMPL-C';
+
+export type Volume12C06ConfigVersion = 'v12.c06.frozen.1.0.0';
+
+export type Volume12C06MapCode =
+  | 'EX-01'
+  | 'EX-02'
+  | 'EX-03'
+  | 'EX-04'
+  | 'EX-05'
+  | 'EX-06'
+  | 'EX-07'
+  | 'EX-08'
+  | 'EX-B01';
+
+export type Volume12C06MapId =
+  | 'map_v12_c06_ex01_ember_plains'
+  | 'map_v12_c06_ex02_ruined_realms_sea'
+  | 'map_v12_c06_ex03_primordial_abyss'
+  | 'map_v12_c06_ex04_myriad_annihilation_sky'
+  | 'map_v12_c06_ex05_wan_dao_origin_hall'
+  | 'map_v12_c06_ex06_past_burial_river'
+  | 'map_v12_c06_ex07_present_heavens_silence'
+  | 'map_v12_c06_ex08_future_originless_shore'
+  | 'map_v12_c06_exb01_copper_coffin_arena';
+
+export type Volume12C06PurificationZoneId = 'EX-01' | 'EX-02' | 'EX-03' | 'EX-04';
+
+export type Volume12C06CopperCoffinTier = 1 | 2 | 3 | 4;
+
+export type Volume12C06BeyondPillId =
+  | 'pill_beyond_atk'
+  | 'pill_beyond_def'
+  | 'pill_beyond_hp'
+  | 'pill_beyond_qi'
+  | 'pill_beyond_critdmg'
+  | 'pill_beyond_hit'
+  | 'pill_beyond_dodge';
+
+export type Volume12C06ModuleKey =
+  | 'foundationAndSave'
+  | 'mapAndStory'
+  | 'purificationIdle'
+  | 'purificationBattle'
+  | 'regionBoss'
+  | 'materialExchange'
+  | 'threeEraInvestigation'
+  | 'copperCoffinChallenge'
+  | 'terminalEquipment'
+  | 'beyondPillCap'
+  | 'achievementBackfill'
+  | 'ui';
+
+export interface Volume12C06ZoneAuthEntry {
+  zoneAccess: boolean;
+  zoneCombat: boolean;
+  purificationIdleCert: boolean;
+  bossDefeatedRecord: boolean;
+}
+
+export type Volume12C06ZoneAuthMap = Record<Volume12C06PurificationZoneId, Volume12C06ZoneAuthEntry>;
+
+export interface Volume12C06PurificationIdleState {
+  activeMapId: Volume12C06PurificationZoneId | null;
+  startedAt: number | null;
+  lastWatermarkAt: number | null;
+  /** 严格整数 0..59，60s 整数结算余数分子 */
+  remainderNum: number;
+  lastSettlementBatchId: string | null;
+  sessionVersion: number;
+}
+
+export interface Volume12C06ThreeEraProofs {
+  past: boolean;
+  present: boolean;
+  future: boolean;
+  convergence: boolean;
+}
+
+export interface Volume12C06CopperCoffinState {
+  highestClearedTier: 0 | Volume12C06CopperCoffinTier;
+  tierFirstCleared: {
+    1: boolean;
+    2: boolean;
+    3: boolean;
+    4: boolean;
+  };
+  lastVictoryTier: Volume12C06CopperCoffinTier | null;
+  /** 受控映射自唯一刷新权威 state.bossRespawns['special_boss_copper_coffin_lord'] */
+  sharedRespawnUntil: number | null;
+}
+
+export type Volume12C06BeyondPillConsumedMap = Record<Volume12C06BeyondPillId, number>;
+
+export interface Volume12C06BeyondPillMigrationMeta {
+  migratedFromBeyondDaoBonuses: boolean;
+  evidenceComplete: boolean;
+  incompleteFields: Volume12C06BeyondPillId[];
+  overCapFields: Volume12C06BeyondPillId[];
+}
+
+export interface Volume12C06State {
+  configVersion: Volume12C06ConfigVersion;
+  unlockedMaps: Volume12C06MapId[];
+  zoneAuth: Volume12C06ZoneAuthMap;
+  purificationIdle: Volume12C06PurificationIdleState;
+  threeEraProofs: Volume12C06ThreeEraProofs;
+  copperCoffin: Volume12C06CopperCoffinState;
+  beyondPillConsumed: Volume12C06BeyondPillConsumedMap;
+  beyondPillMigrationMeta: Volume12C06BeyondPillMigrationMeta;
+  claimedC06OnceRewardIds: string[];
+  paidV12BaseAchievementIds: string[];
+}
+
+export interface Volume12C06PermissionResult {
+  module: Volume12C06ModuleKey;
+  hasC06StoryEligibility: boolean;
+  moduleWired: boolean;
+  operationAllowed: boolean;
+  settlementAllowed: boolean;
+  isReadOnly: boolean;
+  denialCode:
+    | 'NONE'
+    | 'READ_ONLY_BAD_ENDING'
+    | 'MOD_DISABLED'
+    | 'NO_V12_TRUE_ENDING'
+    | 'MODULE_NOT_WIRED';
+  reason: string;
+}
 
 export interface Volume12C03SideQuestEntry {
   status: 'active' | 'completed' | 'claimed';
