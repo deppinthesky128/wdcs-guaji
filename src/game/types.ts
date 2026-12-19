@@ -1202,6 +1202,44 @@ export interface CombatC05MechState {
   kuihuangCounterUsed: number;
 }
 
+export interface CombatC05TerminalPrepSnapshot {
+  k08Cleared: boolean;
+  k09Cleared: boolean;
+  k10Cleared: boolean;
+  activePrepLabels: string[];
+}
+
+/** IMPL-D: 高原意识四阶段/四源祭柱削弱专用运行时状态（独立于 C03/C04 与 11 位 Boss 的 c05Mech） */
+export interface CombatC05TerminalMechState {
+  monsterId: string;
+  prepSnapshot: CombatC05TerminalPrepSnapshot;
+  elapsedSec: number;
+  phaseIndex: number;
+  condensationTimerSec: number;
+  condensationRemainingSec: number;
+  condensationTriggers: number;
+  resonanceTimerSec: number;
+  resonancePulseCount: number;
+  totalRawErosion: number;
+  totalNetErosion: number;
+  suppressionTimerSec: number;
+  suppressionRemainingSec: number;
+  suppressionTriggers: number;
+  finalCounterUsed: number;
+  finalCounterMax: number;
+  finalCounterTimerSec: number;
+  totalFinalCounterDamage: number;
+  healTriggersUsed: number;
+  totalHealAmount: number;
+  totalHealMaxHpRatio: number;
+  shieldTriggersUsed: number;
+  phaseShieldApplied: number[];
+  phaseHealApplied: number[];
+  windowCloseShieldCount: number;
+  windowCloseRepairTotal: number;
+  windowCloseCounterTotal: number;
+}
+
 export interface CombatRuntimeState {
   activeMonsterId: string | null;
   monsterHp: number;
@@ -1226,6 +1264,8 @@ export interface CombatRuntimeState {
   c04Mech?: CombatC04MechState;
   /** IMPL-B CONTENT-05 altar protector & ten ancestors dedicated runtime state (isolated from C03/C04) */
   c05Mech?: CombatC05MechState;
+  /** IMPL-D: 高原意识终局战斗运行时状态（四阶段机制/准备快照） */
+  c05TerminalMech?: CombatC05TerminalMechState;
   /** 仙途道树 keystone runtime counters (ephemeral, optional for old saves) */
   daoRuntime?: DaoCombatRuntime;
 }
