@@ -1,0 +1,33 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-07",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "TARGET_FROZEN",
+  "totalFormalCapAcrossAllSevenPills": 510,
+  "capsByPillId": {
+    "pill_beyond_atk": 100,
+    "pill_beyond_def": 100,
+    "pill_beyond_hp": 100,
+    "pill_beyond_qi": 100,
+    "pill_beyond_critdmg": 50,
+    "pill_beyond_hit": 30,
+    "pill_beyond_dodge": 30
+  },
+  "legacyCompatibilityRuling": {
+    "conflictIdentifiedInProduction": true,
+    "productionConflictLocation": "src/game/systems/realmSystem.ts:721-745",
+    "conflictDescription": "现有生产 useItem 入口允许无限服用 pill_beyond_* 且无上限校验，与 WP-D03-07 正式新增服用上限（510 枚）存在直接冲突。",
+    "productionSourceModifiedInDesign03": false,
+    "authoritativeResolutionForImpl": {
+      "historicalBonusesClawedBack": false,
+      "historicalBagPillsSilentlyDeleted": false,
+      "separateLedgerCounters": [
+        "legacyBeyondDaoBonusesSnapshot（历史合法已生效加成，永久保留不回扣）",
+        "c06BeyondPillNewConsumed[pillId]（C06 新增服用计数，严格受 100/100/100/100/50/30/30 上限约束）",
+        "c06BeyondPillExchangedCount[pillId]（与新增服用原子绑定）"
+      ],
+      "legacyUseItemEntryMustEnforceCap": true,
+      "legacyBagPillRule": "旧档背包中已持有的 pill_beyond_* 永不静默删除；激活 C06 后通过旧入口使用亦须计入 c06BeyondPillNewConsumed 并受同一上限拦截，达到上限后拒绝继续服用并保留为只读历史背包物品。"
+    }
+  }
+}

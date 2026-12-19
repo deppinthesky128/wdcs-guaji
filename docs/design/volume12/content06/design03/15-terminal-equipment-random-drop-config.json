@@ -1,0 +1,62 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-13",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "dropSemantics": "TOTAL_PROBABILITY_FOR_ANY_SINGLE_PIECE_PER_LEGAL_KILL",
+  "independentPerPieceDropForbidden": true,
+  "pieceWeightsSum": 1,
+  "pieceWeights": [
+    {
+      "itemId": "eq_mod_three_era_copper_coffin",
+      "name": "三世铜棺",
+      "slot": "weapon",
+      "conditionalWeight": 0.14
+    },
+    {
+      "itemId": "eq_v12_c06_past_dao_crown",
+      "name": "过去道冠",
+      "slot": "helmet",
+      "conditionalWeight": 0.18
+    },
+    {
+      "itemId": "eq_v12_c06_present_dao_robe",
+      "name": "现在道衣",
+      "slot": "top",
+      "conditionalWeight": 0.16
+    },
+    {
+      "itemId": "eq_v12_c06_future_dao_boots",
+      "name": "未来道靴",
+      "slot": "shoes",
+      "conditionalWeight": 0.2
+    },
+    {
+      "itemId": "eq_v12_c06_wan_dao_origin_ring",
+      "name": "万道归源戒",
+      "slot": "ring1",
+      "conditionalWeight": 0.16
+    },
+    {
+      "itemId": "eq_v12_c06_three_era_origin_pendant",
+      "name": "三世同源坠",
+      "slot": "necklace",
+      "conditionalWeight": 0.16
+    }
+  ],
+  "tierTotalDropChances": {
+    "I": 0.02,
+    "II": 0.05,
+    "III": 0.1,
+    "IV": 0.2
+  },
+  "duplicateHandling": {
+    "losslessRefundToMarksAllowed": false,
+    "salvageYieldsMarks": 0,
+    "salvageYieldsBoundedMaterials": {
+      "mat_v12_c06_wan_dao_crystal": 25,
+      "mat_v12_c06_primordial_law_crystal": 60
+    },
+    "arbitrageProof": "终极装备仅能以三世铜棺印记兑换或随机掉落获得，分解仅返还有限净世材料且返还 0 枚印记；净世材料不可逆转为铜棺印记，故兑换-分解循环套利在数学上严格为 0。"
+  }
+}

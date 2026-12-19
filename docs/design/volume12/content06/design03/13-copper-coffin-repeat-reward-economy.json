@@ -1,0 +1,229 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-11",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "evidenceGrade": "THEORETICAL_PROJECTION",
+  "tiers": [
+    {
+      "tier": "I",
+      "sharedRespawnSec": 3600,
+      "theoreticalMaxKillsPerDay": 24,
+      "marksPerHour": 1,
+      "repeatAttrPtsPerHour": 500,
+      "repeatWandaoCrystalPerHour": 8,
+      "theoreticalAccumulation": {
+        "day7": {
+          "marks": 168,
+          "attrPts": 84000,
+          "wandaoMat": 1344
+        },
+        "day30": {
+          "marks": 720,
+          "attrPts": 360000,
+          "wandaoMat": 5760
+        },
+        "day90": {
+          "marks": 2160,
+          "attrPts": 1080000,
+          "wandaoMat": 17280
+        }
+      },
+      "realisticLoginFrequencyImpact": [
+        {
+          "dailyLogins": 1,
+          "effectiveKillsPerDay": 1,
+          "marksPerDay": 1,
+          "repeatAttrPtsPerDay": 500,
+          "daysFor275Marks": 275
+        },
+        {
+          "dailyLogins": 2,
+          "effectiveKillsPerDay": 2,
+          "marksPerDay": 2,
+          "repeatAttrPtsPerDay": 1000,
+          "daysFor275Marks": 137.5
+        },
+        {
+          "dailyLogins": 4,
+          "effectiveKillsPerDay": 4,
+          "marksPerDay": 4,
+          "repeatAttrPtsPerDay": 2000,
+          "daysFor275Marks": 68.75
+        },
+        {
+          "dailyLogins": 8,
+          "effectiveKillsPerDay": 8,
+          "marksPerDay": 8,
+          "repeatAttrPtsPerDay": 4000,
+          "daysFor275Marks": 34.38
+        }
+      ]
+    },
+    {
+      "tier": "II",
+      "sharedRespawnSec": 5400,
+      "theoreticalMaxKillsPerDay": 16,
+      "marksPerHour": 2,
+      "repeatAttrPtsPerHour": 800,
+      "repeatWandaoCrystalPerHour": 12,
+      "theoreticalAccumulation": {
+        "day7": {
+          "marks": 336,
+          "attrPts": 134400,
+          "wandaoMat": 2016
+        },
+        "day30": {
+          "marks": 1440,
+          "attrPts": 576000,
+          "wandaoMat": 8640
+        },
+        "day90": {
+          "marks": 4320,
+          "attrPts": 1728000,
+          "wandaoMat": 25920
+        }
+      },
+      "realisticLoginFrequencyImpact": [
+        {
+          "dailyLogins": 1,
+          "effectiveKillsPerDay": 1,
+          "marksPerDay": 3,
+          "repeatAttrPtsPerDay": 1200,
+          "daysFor275Marks": 91.67
+        },
+        {
+          "dailyLogins": 2,
+          "effectiveKillsPerDay": 2,
+          "marksPerDay": 6,
+          "repeatAttrPtsPerDay": 2400,
+          "daysFor275Marks": 45.83
+        },
+        {
+          "dailyLogins": 4,
+          "effectiveKillsPerDay": 4,
+          "marksPerDay": 12,
+          "repeatAttrPtsPerDay": 4800,
+          "daysFor275Marks": 22.92
+        },
+        {
+          "dailyLogins": 8,
+          "effectiveKillsPerDay": 8,
+          "marksPerDay": 24,
+          "repeatAttrPtsPerDay": 9600,
+          "daysFor275Marks": 11.46
+        }
+      ]
+    },
+    {
+      "tier": "III",
+      "sharedRespawnSec": 7200,
+      "theoreticalMaxKillsPerDay": 12,
+      "marksPerHour": 4,
+      "repeatAttrPtsPerHour": 1250,
+      "repeatWandaoCrystalPerHour": 18,
+      "theoreticalAccumulation": {
+        "day7": {
+          "marks": 672,
+          "attrPts": 210000,
+          "wandaoMat": 3024
+        },
+        "day30": {
+          "marks": 2880,
+          "attrPts": 900000,
+          "wandaoMat": 12960
+        },
+        "day90": {
+          "marks": 8640,
+          "attrPts": 2700000,
+          "wandaoMat": 38880
+        }
+      },
+      "realisticLoginFrequencyImpact": [
+        {
+          "dailyLogins": 1,
+          "effectiveKillsPerDay": 1,
+          "marksPerDay": 8,
+          "repeatAttrPtsPerDay": 2500,
+          "daysFor275Marks": 34.38
+        },
+        {
+          "dailyLogins": 2,
+          "effectiveKillsPerDay": 2,
+          "marksPerDay": 16,
+          "repeatAttrPtsPerDay": 5000,
+          "daysFor275Marks": 17.19
+        },
+        {
+          "dailyLogins": 4,
+          "effectiveKillsPerDay": 4,
+          "marksPerDay": 32,
+          "repeatAttrPtsPerDay": 10000,
+          "daysFor275Marks": 8.59
+        },
+        {
+          "dailyLogins": 8,
+          "effectiveKillsPerDay": 8,
+          "marksPerDay": 64,
+          "repeatAttrPtsPerDay": 20000,
+          "daysFor275Marks": 4.3
+        }
+      ]
+    },
+    {
+      "tier": "IV",
+      "sharedRespawnSec": 10800,
+      "theoreticalMaxKillsPerDay": 8,
+      "marksPerHour": 6.6667,
+      "repeatAttrPtsPerHour": 2000,
+      "repeatWandaoCrystalPerHour": 25,
+      "theoreticalAccumulation": {
+        "day7": {
+          "marks": 1120,
+          "attrPts": 336000,
+          "wandaoMat": 4200
+        },
+        "day30": {
+          "marks": 4800,
+          "attrPts": 1440000,
+          "wandaoMat": 18000
+        },
+        "day90": {
+          "marks": 14400,
+          "attrPts": 4320000,
+          "wandaoMat": 54000
+        }
+      },
+      "realisticLoginFrequencyImpact": [
+        {
+          "dailyLogins": 1,
+          "effectiveKillsPerDay": 1,
+          "marksPerDay": 20,
+          "repeatAttrPtsPerDay": 6000,
+          "daysFor275Marks": 13.75
+        },
+        {
+          "dailyLogins": 2,
+          "effectiveKillsPerDay": 2,
+          "marksPerDay": 40,
+          "repeatAttrPtsPerDay": 12000,
+          "daysFor275Marks": 6.88
+        },
+        {
+          "dailyLogins": 4,
+          "effectiveKillsPerDay": 4,
+          "marksPerDay": 80,
+          "repeatAttrPtsPerDay": 24000,
+          "daysFor275Marks": 3.44
+        },
+        {
+          "dailyLogins": 8,
+          "effectiveKillsPerDay": 8,
+          "marksPerDay": 160,
+          "repeatAttrPtsPerDay": 48000,
+          "daysFor275Marks": 1.72
+        }
+      ]
+    }
+  ]
+}

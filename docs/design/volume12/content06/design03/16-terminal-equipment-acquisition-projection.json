@@ -1,0 +1,143 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-13",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "evidenceGrade": "THEORETICAL_PROJECTION",
+  "monteCarloTrials": 10000,
+  "monteCarloSeed": 20261220,
+  "tiers": [
+    {
+      "tier": "I",
+      "totalAnyDropChance": 0.02,
+      "marksPerKill": 1,
+      "analyticExpectations": {
+        "expectedKillsFirstAnyPiece": 50,
+        "expectedKillsTargetWeapon": 357.14,
+        "killsFor50PctAnyPiece": 35,
+        "killsFor90PctAnyPiece": 114,
+        "killsFor95PctAnyPiece": 149,
+        "killsFor50PctTargetWeapon": 248,
+        "killsFor90PctTargetWeapon": 822,
+        "killsFor95PctTargetWeapon": 1069
+      },
+      "deterministicMarkOnlyFullSetKills": 275,
+      "monteCarlo10000FixedSeed": {
+        "trials": 10000,
+        "seed": 20261220,
+        "pureRandomFullSetKills": {
+          "mean": 750.48,
+          "p50": 674,
+          "p90": 1253,
+          "p95": 1475
+        },
+        "hybridRandomPlusMarkFullSetKills": {
+          "mean": 163.85,
+          "p50": 165,
+          "p90": 210,
+          "p95": 230,
+          "maxHardCapGuaranteedByMarks": 275
+        }
+      }
+    },
+    {
+      "tier": "II",
+      "totalAnyDropChance": 0.05,
+      "marksPerKill": 3,
+      "analyticExpectations": {
+        "expectedKillsFirstAnyPiece": 20,
+        "expectedKillsTargetWeapon": 142.86,
+        "killsFor50PctAnyPiece": 14,
+        "killsFor90PctAnyPiece": 45,
+        "killsFor95PctAnyPiece": 59,
+        "killsFor50PctTargetWeapon": 99,
+        "killsFor90PctTargetWeapon": 328,
+        "killsFor95PctTargetWeapon": 427
+      },
+      "deterministicMarkOnlyFullSetKills": 92,
+      "monteCarlo10000FixedSeed": {
+        "trials": 10000,
+        "seed": 20261220,
+        "pureRandomFullSetKills": {
+          "mean": 299.64,
+          "p50": 271,
+          "p90": 497,
+          "p95": 594
+        },
+        "hybridRandomPlusMarkFullSetKills": {
+          "mean": 58.52,
+          "p50": 60,
+          "p90": 77,
+          "p95": 79,
+          "maxHardCapGuaranteedByMarks": 92
+        }
+      }
+    },
+    {
+      "tier": "III",
+      "totalAnyDropChance": 0.1,
+      "marksPerKill": 8,
+      "analyticExpectations": {
+        "expectedKillsFirstAnyPiece": 10,
+        "expectedKillsTargetWeapon": 71.43,
+        "killsFor50PctAnyPiece": 7,
+        "killsFor90PctAnyPiece": 22,
+        "killsFor95PctAnyPiece": 29,
+        "killsFor50PctTargetWeapon": 50,
+        "killsFor90PctTargetWeapon": 164,
+        "killsFor95PctTargetWeapon": 213
+      },
+      "deterministicMarkOnlyFullSetKills": 35,
+      "monteCarlo10000FixedSeed": {
+        "trials": 10000,
+        "seed": 20261220,
+        "pureRandomFullSetKills": {
+          "mean": 149.73,
+          "p50": 134,
+          "p90": 248,
+          "p95": 296
+        },
+        "hybridRandomPlusMarkFullSetKills": {
+          "mean": 24.13,
+          "p50": 24,
+          "p90": 30,
+          "p95": 30,
+          "maxHardCapGuaranteedByMarks": 35
+        }
+      }
+    },
+    {
+      "tier": "IV",
+      "totalAnyDropChance": 0.2,
+      "marksPerKill": 20,
+      "analyticExpectations": {
+        "expectedKillsFirstAnyPiece": 5,
+        "expectedKillsTargetWeapon": 35.71,
+        "killsFor50PctAnyPiece": 4,
+        "killsFor90PctAnyPiece": 11,
+        "killsFor95PctAnyPiece": 14,
+        "killsFor50PctTargetWeapon": 25,
+        "killsFor90PctTargetWeapon": 82,
+        "killsFor95PctTargetWeapon": 106
+      },
+      "deterministicMarkOnlyFullSetKills": 14,
+      "monteCarlo10000FixedSeed": {
+        "trials": 10000,
+        "seed": 20261220,
+        "pureRandomFullSetKills": {
+          "mean": 74.94,
+          "p50": 68,
+          "p90": 122,
+          "p95": 145
+        },
+        "hybridRandomPlusMarkFullSetKills": {
+          "mean": 10.42,
+          "p50": 10,
+          "p90": 12,
+          "p95": 14,
+          "maxHardCapGuaranteedByMarks": 14
+        }
+      }
+    }
+  ]
+}

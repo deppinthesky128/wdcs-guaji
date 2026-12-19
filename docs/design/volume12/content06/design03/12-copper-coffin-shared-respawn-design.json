@@ -1,0 +1,35 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-11",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "wiredInProduction": false,
+  "currentProductionRespawnSec": 21600,
+  "sharedSingleTimerAuthority": true,
+  "nextAvailableDeterminedByLastVictoryTier": true,
+  "difficultySwitchClearsCooldown": false,
+  "onlineOfflineToggleResetsCooldown": false,
+  "parallelFourTierFarmingForbidden": true,
+  "tiers": [
+    {
+      "tier": "I",
+      "sharedRespawnSec": 3600,
+      "sharedRespawnHours": 1
+    },
+    {
+      "tier": "II",
+      "sharedRespawnSec": 5400,
+      "sharedRespawnHours": 1.5
+    },
+    {
+      "tier": "III",
+      "sharedRespawnSec": 7200,
+      "sharedRespawnHours": 2
+    },
+    {
+      "tier": "IV",
+      "sharedRespawnSec": 10800,
+      "sharedRespawnHours": 3
+    }
+  ]
+}

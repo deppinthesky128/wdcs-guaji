@@ -1,0 +1,243 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-15",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "rules": {
+    "minLevel": 0,
+    "maxLevel": 20,
+    "successRatePct": 100,
+    "downgradeOnFail": false,
+    "equipmentBreak": false,
+    "addsPlus21": false,
+    "consumesCopperCoffinMarks": false,
+    "consumesPrimordialAttrPoints": false,
+    "consumesPermanentDaoTrace": false,
+    "consumesL2Materials": false,
+    "consumesNetherworldUniqueItem": false,
+    "modifiesOriginal12V12StrengtheningRules": false,
+    "finalEquipmentStatsOrMultipliersFrozen": false
+  },
+  "perLevelCostsPerPiece": [
+    {
+      "level": 1,
+      "essence": 40,
+      "shard": 0,
+      "law": 0,
+      "wandao": 0
+    },
+    {
+      "level": 2,
+      "essence": 80,
+      "shard": 0,
+      "law": 0,
+      "wandao": 0
+    },
+    {
+      "level": 3,
+      "essence": 120,
+      "shard": 0,
+      "law": 0,
+      "wandao": 0
+    },
+    {
+      "level": 4,
+      "essence": 160,
+      "shard": 0,
+      "law": 0,
+      "wandao": 0
+    },
+    {
+      "level": 5,
+      "essence": 200,
+      "shard": 0,
+      "law": 0,
+      "wandao": 0
+    },
+    {
+      "level": 6,
+      "essence": 200,
+      "shard": 30,
+      "law": 0,
+      "wandao": 0
+    },
+    {
+      "level": 7,
+      "essence": 240,
+      "shard": 60,
+      "law": 0,
+      "wandao": 0
+    },
+    {
+      "level": 8,
+      "essence": 280,
+      "shard": 90,
+      "law": 0,
+      "wandao": 0
+    },
+    {
+      "level": 9,
+      "essence": 320,
+      "shard": 120,
+      "law": 0,
+      "wandao": 0
+    },
+    {
+      "level": 10,
+      "essence": 360,
+      "shard": 150,
+      "law": 0,
+      "wandao": 0
+    },
+    {
+      "level": 11,
+      "essence": 0,
+      "shard": 150,
+      "law": 25,
+      "wandao": 0
+    },
+    {
+      "level": 12,
+      "essence": 0,
+      "shard": 180,
+      "law": 50,
+      "wandao": 0
+    },
+    {
+      "level": 13,
+      "essence": 0,
+      "shard": 210,
+      "law": 75,
+      "wandao": 0
+    },
+    {
+      "level": 14,
+      "essence": 0,
+      "shard": 240,
+      "law": 100,
+      "wandao": 0
+    },
+    {
+      "level": 15,
+      "essence": 0,
+      "shard": 270,
+      "law": 125,
+      "wandao": 0
+    },
+    {
+      "level": 16,
+      "essence": 0,
+      "shard": 0,
+      "law": 125,
+      "wandao": 20
+    },
+    {
+      "level": 17,
+      "essence": 0,
+      "shard": 0,
+      "law": 150,
+      "wandao": 40
+    },
+    {
+      "level": 18,
+      "essence": 0,
+      "shard": 0,
+      "law": 175,
+      "wandao": 60
+    },
+    {
+      "level": 19,
+      "essence": 0,
+      "shard": 0,
+      "law": 200,
+      "wandao": 80
+    },
+    {
+      "level": 20,
+      "essence": 0,
+      "shard": 0,
+      "law": 225,
+      "wandao": 100
+    }
+  ],
+  "cumulativeTotals": {
+    "singlePiece": {
+      "toPlus5": {
+        "essence": 600,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0
+      },
+      "toPlus10": {
+        "essence": 2000,
+        "shard": 450,
+        "law": 0,
+        "wandao": 0
+      },
+      "toPlus15": {
+        "essence": 2000,
+        "shard": 1500,
+        "law": 375,
+        "wandao": 0
+      },
+      "toPlus20": {
+        "essence": 2000,
+        "shard": 1500,
+        "law": 1250,
+        "wandao": 300
+      }
+    },
+    "threePieces": {
+      "toPlus5": {
+        "essence": 1800,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0
+      },
+      "toPlus10": {
+        "essence": 6000,
+        "shard": 1350,
+        "law": 0,
+        "wandao": 0
+      },
+      "toPlus15": {
+        "essence": 6000,
+        "shard": 4500,
+        "law": 1125,
+        "wandao": 0
+      },
+      "toPlus20": {
+        "essence": 6000,
+        "shard": 4500,
+        "law": 3750,
+        "wandao": 900
+      }
+    },
+    "sixPiecesFullSet": {
+      "toPlus5": {
+        "essence": 3600,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0
+      },
+      "toPlus10": {
+        "essence": 12000,
+        "shard": 2700,
+        "law": 0,
+        "wandao": 0
+      },
+      "toPlus15": {
+        "essence": 12000,
+        "shard": 9000,
+        "law": 2250,
+        "wandao": 0
+      },
+      "toPlus20": {
+        "essence": 12000,
+        "shard": 9000,
+        "law": 7500,
+        "wandao": 1800
+      }
+    }
+  }
+}

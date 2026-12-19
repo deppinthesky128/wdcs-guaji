@@ -1,0 +1,68 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-05",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "STRUCTURE_FROZEN",
+  "supportedModes": [
+    "single",
+    "batch",
+    "custom",
+    "max"
+  ],
+  "numericIntegrity": {
+    "integerType": "NON_NEGATIVE_SAFE_INTEGER",
+    "minQty": 1,
+    "maxSafeInventoryCap": 1000000000,
+    "jsMaxSafeInteger": 9007199254740991,
+    "rejectConditions": [
+      "qty <= 0",
+      "!Number.isInteger(qty)",
+      "Number.isNaN(qty)",
+      "!Number.isFinite(qty)",
+      "qty > maxAffordable",
+      "output + current > maxSafeInventoryCap"
+    ]
+  },
+  "atomicityAndSecurity": {
+    "allOrNothingAtomicCommit": true,
+    "insufficientInventoryRejectWholeTx": true,
+    "outputOverflowRejectWholeTx": true,
+    "idempotentOperationKeyRequired": true,
+    "stalePreviewRecomputedAuthoritatively": true,
+    "clientSuppliedCostIgnored": true,
+    "crossSlotTransferForbidden": true,
+    "legacyInventoryPreservedOnMigration": true
+  },
+  "validationTestVectors": [
+    {
+      "case": "negative_qty",
+      "inputQty": -5,
+      "expected": "REJECT_INVALID_QTY"
+    },
+    {
+      "case": "float_qty",
+      "inputQty": 1.5,
+      "expected": "REJECT_NON_INTEGER"
+    },
+    {
+      "case": "nan_qty",
+      "inputQty": "NaN",
+      "expected": "REJECT_NON_FINITE"
+    },
+    {
+      "case": "infinity_qty",
+      "inputQty": "Infinity",
+      "expected": "REJECT_NON_FINITE"
+    },
+    {
+      "case": "huge_overflow_qty",
+      "inputQty": "1e20",
+      "expected": "REJECT_OVERFLOW_OR_INSUFFICIENT"
+    },
+    {
+      "case": "duplicate_opId",
+      "inputQty": 1,
+      "expected": "IDEMPOTENT_NOOP_RETURN_PRIOR_RECEIPT"
+    }
+  ]
+}

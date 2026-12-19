@@ -1,0 +1,66 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-01",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "PRODUCTION_RUNTIME_VERIFIED",
+  "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+  "upstreamInputsVerified": {
+    "audit01AssetsCount": 16,
+    "design01AssetsCount": 26,
+    "design02AssetsCount": 25,
+    "design02GapRulingRead": true,
+    "design02Handoff03Read": true,
+    "design02Handoff04Read": true
+  },
+  "productionAuthorities": {
+    "itemRegistry": {
+      "verified": true,
+      "legacyIdleMaterialsPresent": true,
+      "sevenBeyondPillsPresent": true,
+      "copperCoffinWeaponPresent": true
+    },
+    "beyondPillProductionEntry": {
+      "usageHandler": "src/game/systems/realmSystem.ts:721-745",
+      "statsFormulaLocation": "src/game/systems/statsSystem.ts:866-876",
+      "currentProductionCap": "UNLIMITED (conflicts with WP-D03-07 cap; resolved via compatibility ruling in 08)",
+      "amplifiesPostMPanelPrimordialGrowth": false
+    },
+    "strengtheningAuthority": {
+      "maxLevel": 20,
+      "registeredLegacyV12ItemsCount": 12,
+      "copperCoffinCurrentlyRegistered": false,
+      "legacyL2TotalRequirement": 199,
+      "daoTraceMax": 150
+    },
+    "copperCoffinProductionBoss": {
+      "bossId": "special_boss_copper_coffin_lord",
+      "name": "三世铜棺之主",
+      "mapId": "endgame_beyond_jidao_domain",
+      "currentProductionRespawnSec": 21600,
+      "currentProductionDropChance": 0.02,
+      "c06FourTierWiredInProduction": false
+    },
+    "historicalAchievementAuthority": {
+      "unpaidBaseV12AchievementsCount": 4,
+      "unpaidCopperTotal": 295000000,
+      "unpaidNormalAttrTotal": 510,
+      "c06BackfillWiredInProduction": false
+    },
+    "primordialAttributeAuthority": {
+      "valuesPerPoint": {
+        "attack": 1.6e+24,
+        "defense": 5.2e+24,
+        "health": 5.2e+25
+      },
+      "unitsPerPoint": 10
+    }
+  },
+  "candidateNotYetInProduction": [
+    "4 purification materials (mat_v12_c06_*) & mat_v12_c06_copper_coffin_mark",
+    "One-way Origin Refinement recipes & atomic exchange transactions",
+    "Beyond Pill C06 consumption cap (510) & piecewise-fixed exchange-and-consume",
+    "Copper Coffin 4-tier shared respawn (3600/5400/7200/10800s) & mark/repeat rewards",
+    "5 new terminal equipment pieces & +0..+20 C06 strengthening curve",
+    "Idempotent historical achievement compensation & memorial title/item"
+  ]
+}

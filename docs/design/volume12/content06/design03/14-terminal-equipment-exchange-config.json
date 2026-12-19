@@ -1,0 +1,90 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-12",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "setName": "三世归一·超脱道装",
+  "totalPieces": 6,
+  "totalMarkCost": 275,
+  "deterministicFreeChoiceEnabled": true,
+  "forcedRandomExchange": false,
+  "tierICanCompleteFullSet": true,
+  "tierIVFirstClearHardGateForExchange": false,
+  "finalStatsFrozenInDesign03": false,
+  "pieces": [
+    {
+      "itemId": "eq_mod_three_era_copper_coffin",
+      "name": "三世铜棺",
+      "productionSlot": "weapon",
+      "preservesLegacyId": true,
+      "markCost": 60,
+      "statsStatus": "DEFERRED_TO_DESIGN_04"
+    },
+    {
+      "itemId": "eq_v12_c06_past_dao_crown",
+      "name": "过去道冠",
+      "productionSlot": "helmet",
+      "preservesLegacyId": false,
+      "markCost": 40,
+      "statsStatus": "DEFERRED_TO_DESIGN_04"
+    },
+    {
+      "itemId": "eq_v12_c06_present_dao_robe",
+      "name": "现在道衣",
+      "productionSlot": "top",
+      "preservesLegacyId": false,
+      "markCost": 50,
+      "statsStatus": "DEFERRED_TO_DESIGN_04"
+    },
+    {
+      "itemId": "eq_v12_c06_future_dao_boots",
+      "name": "未来道靴",
+      "productionSlot": "shoes",
+      "preservesLegacyId": false,
+      "markCost": 35,
+      "statsStatus": "DEFERRED_TO_DESIGN_04"
+    },
+    {
+      "itemId": "eq_v12_c06_wan_dao_origin_ring",
+      "name": "万道归源戒",
+      "productionSlot": "ring1",
+      "preservesLegacyId": false,
+      "markCost": 45,
+      "statsStatus": "DEFERRED_TO_DESIGN_04"
+    },
+    {
+      "itemId": "eq_v12_c06_three_era_origin_pendant",
+      "name": "三世同源坠",
+      "productionSlot": "necklace",
+      "preservesLegacyId": false,
+      "markCost": 45,
+      "statsStatus": "DEFERRED_TO_DESIGN_04"
+    }
+  ],
+  "deterministicKillsNeededByTier": [
+    {
+      "tier": "I",
+      "killsForWeapon60": 60,
+      "killsForFullSet275": 275,
+      "minNonstopDaysAtSharedRespawn": 11.46
+    },
+    {
+      "tier": "II",
+      "killsForWeapon60": 20,
+      "killsForFullSet275": 92,
+      "minNonstopDaysAtSharedRespawn": 5.75
+    },
+    {
+      "tier": "III",
+      "killsForWeapon60": 8,
+      "killsForFullSet275": 35,
+      "minNonstopDaysAtSharedRespawn": 2.92
+    },
+    {
+      "tier": "IV",
+      "killsForWeapon60": 3,
+      "killsForFullSet275": 14,
+      "minNonstopDaysAtSharedRespawn": 1.75
+    }
+  ]
+}

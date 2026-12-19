@@ -1,0 +1,294 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-06",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "PRODUCTION_RUNTIME_VERIFIED",
+  "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+  "reusesExistingBeyondDaoBonuses": true,
+  "addsDuplicateMultiplierLayer": false,
+  "amplifiesPostMPanelPrimordialGrowth": false,
+  "hitDodgeCritAreRelativeMultipliersNotFlatPercentagePoints": true,
+  "design01PillIdsMatched": true,
+  "pills": [
+    {
+      "itemId": "pill_beyond_atk",
+      "productionName": "【祭道之上】焚道破灭丹",
+      "existsInProduction": true,
+      "beyondDaoBonusKey": "atkPct",
+      "perPillEffect": 0.01,
+      "formalNewCap": 100,
+      "formulaSemantics": "statsSystem.ts:869: Math.round(atk * (1 + atkPct))，仅作用于 M_panel 之前基础盘，不放大本源塑道加法项。",
+      "realEngineDeltaOnLegalT1": {
+        "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+        "base": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "after1Pill": {
+          "atk": 7.369764326612294e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "afterCapPills": {
+          "atk": 1.2968816488341177e+29,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "primordialBonusUnchanged": true
+      }
+    },
+    {
+      "itemId": "pill_beyond_def",
+      "productionName": "【祭道之上】镇古玄壁丹",
+      "existsInProduction": true,
+      "beyondDaoBonusKey": "defPct",
+      "perPillEffect": 0.01,
+      "formalNewCap": 100,
+      "formulaSemantics": "statsSystem.ts:870: Math.round(def * (1 + defPct))，不放大本源塑道加法项。",
+      "realEngineDeltaOnLegalT1": {
+        "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+        "base": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "after1Pill": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9630260858107377e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "afterCapPills": {
+          "atk": 7.313208244170588e+28,
+          "def": 3.491141160021263e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "primordialBonusUnchanged": true
+      }
+    },
+    {
+      "itemId": "pill_beyond_hp",
+      "productionName": "【祭道之上】原初长生丹",
+      "existsInProduction": true,
+      "beyondDaoBonusKey": "maxHpPct",
+      "perPillEffect": 0.01,
+      "formalNewCap": 100,
+      "formulaSemantics": "statsSystem.ts:871: Math.round(maxHp * (1 + maxHpPct))，不放大本源塑道加法项。",
+      "realEngineDeltaOnLegalT1": {
+        "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+        "base": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "after1Pill": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9840839798171805e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "afterCapPills": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 3.532839960034021e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "primordialBonusUnchanged": true
+      }
+    },
+    {
+      "itemId": "pill_beyond_qi",
+      "productionName": "【祭道之上】瀚海灵源丹",
+      "existsInProduction": true,
+      "beyondDaoBonusKey": "maxQiPct",
+      "perPillEffect": 0.01,
+      "formalNewCap": 100,
+      "formulaSemantics": "statsSystem.ts:872: Math.round(maxQi * (1 + maxQiPct))，乘算基础灵力上限。",
+      "realEngineDeltaOnLegalT1": {
+        "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+        "base": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "after1Pill": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.2393760001212e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "afterCapPills": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 1.2355200000240001e+26,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "primordialBonusUnchanged": true
+      }
+    },
+    {
+      "itemId": "pill_beyond_critdmg",
+      "productionName": "【祭道之上】寂灭劫雷丹",
+      "existsInProduction": true,
+      "beyondDaoBonusKey": "critDmgPct",
+      "perPillEffect": 0.01,
+      "formalNewCap": 50,
+      "formulaSemantics": "statsSystem.ts:873: critDmg * (1 + critDmgPct)，对暴击倍率做相对乘算（非固定百分点加法）。",
+      "realEngineDeltaOnLegalT1": {
+        "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+        "base": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "after1Pill": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.7,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "afterCapPills": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 2.52,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "primordialBonusUnchanged": true
+      }
+    },
+    {
+      "itemId": "pill_beyond_hit",
+      "productionName": "【祭道之上】因果必中丹",
+      "existsInProduction": true,
+      "beyondDaoBonusKey": "hitRatePct",
+      "perPillEffect": 0.01,
+      "formalNewCap": 30,
+      "formulaSemantics": "statsSystem.ts:874: hitRate * (1 + hitRatePct)，对命中率做相对乘算并受战斗命中结算边界约束（严禁解释为最终命中概率+1个百分点）。",
+      "realEngineDeltaOnLegalT1": {
+        "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+        "base": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "after1Pill": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.9999,
+          "dodgeRate": 0.72
+        },
+        "afterCapPills": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 1.287,
+          "dodgeRate": 0.72
+        },
+        "primordialBonusUnchanged": true
+      }
+    },
+    {
+      "itemId": "pill_beyond_dodge",
+      "productionName": "【祭道之上】超脱虚无丹",
+      "existsInProduction": true,
+      "beyondDaoBonusKey": "dodgeRatePct",
+      "perPillEffect": 0.01,
+      "formalNewCap": 30,
+      "formulaSemantics": "statsSystem.ts:875: dodgeRate * (1 + dodgeRatePct)，对闪避率做相对乘算并受战斗闪避判定约束（严禁解释为最终闪避概率+1个百分点）。",
+      "realEngineDeltaOnLegalT1": {
+        "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+        "base": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.72
+        },
+        "after1Pill": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.7272
+        },
+        "afterCapPills": {
+          "atk": 7.313208244170588e+28,
+          "def": 1.9475905800106316e+29,
+          "maxHp": 1.9684399800170105e+30,
+          "maxQi": 6.1776000001200004e+25,
+          "critDmg": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.936
+        },
+        "primordialBonusUnchanged": true
+      }
+    }
+  ]
+}

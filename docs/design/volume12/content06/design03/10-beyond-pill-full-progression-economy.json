@@ -1,0 +1,898 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-09",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "evidenceGrade": "THEORETICAL_PROJECTION",
+  "sequentialSingleSlotAccountingConfirmed": true,
+  "assumesSimultaneousMaxSpeedAcrossZones": false,
+  "materialRequirements": {
+    "single100CapPill": {
+      "shard": 6600,
+      "law": 3500,
+      "wandao": 2550
+    },
+    "single50CapCritDmgPill": {
+      "shard": 2200,
+      "law": 1100,
+      "wandao": 650
+    },
+    "single30CapHitOrDodgePill": {
+      "shard": 1000,
+      "law": 500,
+      "wandao": 250
+    },
+    "full510AllSevenPills": {
+      "shard": 30600,
+      "law": 16100,
+      "wandao": 11350
+    }
+  },
+  "zoneUnlockNote": "T2/T3/T4 未解锁前仅能通过单向合成（5:1 / 4:1 / 4:1）获取高阶材料，完整 510 枚以四阶全开后的单活动槽顺序采集为标准周期。",
+  "progressionMatrix": [
+    {
+      "milestone": "first_1_pill",
+      "mode": "pure_idle",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 2.66,
+      "breakdownHours": {
+        "ex02Shard": 1.33,
+        "ex03Law": 0.83,
+        "ex04Wandao": 0.5
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 1.33,
+        "4h_per_day": 0.67,
+        "8h_per_day": 0.33,
+        "16h_per_day": 0.17,
+        "24h_per_day": 0.11
+      }
+    },
+    {
+      "milestone": "first_1_pill",
+      "mode": "pure_idle",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 0.83,
+      "breakdownHours": {
+        "ex02Shard": 0,
+        "ex03Law": 0.83,
+        "ex04Wandao": 0
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 0.41,
+        "4h_per_day": 0.21,
+        "8h_per_day": 0.1,
+        "16h_per_day": 0.05,
+        "24h_per_day": 0.03
+      }
+    },
+    {
+      "milestone": "first_1_pill",
+      "mode": "pure_battle",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 0.56,
+      "breakdownHours": {
+        "ex02Shard": 0.29,
+        "ex03Law": 0.17,
+        "ex04Wandao": 0.1
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 0.28,
+        "4h_per_day": 0.14,
+        "8h_per_day": 0.07,
+        "16h_per_day": 0.04,
+        "24h_per_day": 0.02
+      }
+    },
+    {
+      "milestone": "first_1_pill",
+      "mode": "pure_battle",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 0.17,
+      "breakdownHours": {
+        "ex02Shard": 0,
+        "ex03Law": 0.17,
+        "ex04Wandao": 0
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 0.09,
+        "4h_per_day": 0.04,
+        "8h_per_day": 0.02,
+        "16h_per_day": 0.01,
+        "24h_per_day": 0.01
+      }
+    },
+    {
+      "milestone": "first_1_pill",
+      "mode": "pure_repeat_explore",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 0.14,
+      "breakdownHours": {
+        "ex02Shard": 0.08,
+        "ex03Law": 0.04,
+        "ex04Wandao": 0.02
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 0.07,
+        "4h_per_day": 0.04,
+        "8h_per_day": 0.02,
+        "16h_per_day": 0.01,
+        "24h_per_day": 0.01
+      }
+    },
+    {
+      "milestone": "first_1_pill",
+      "mode": "pure_repeat_explore",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 0.04,
+      "breakdownHours": {
+        "ex02Shard": 0,
+        "ex03Law": 0.04,
+        "ex04Wandao": 0
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 0.02,
+        "4h_per_day": 0.01,
+        "8h_per_day": 0.01,
+        "16h_per_day": 0,
+        "24h_per_day": 0
+      }
+    },
+    {
+      "milestone": "first_1_pill",
+      "mode": "mixed_activity",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 0.48,
+      "breakdownHours": {
+        "ex02Shard": 0.26,
+        "ex03Law": 0.14,
+        "ex04Wandao": 0.08
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 0.24,
+        "4h_per_day": 0.12,
+        "8h_per_day": 0.06,
+        "16h_per_day": 0.03,
+        "24h_per_day": 0.02
+      }
+    },
+    {
+      "milestone": "first_1_pill",
+      "mode": "mixed_activity",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 0.14,
+      "breakdownHours": {
+        "ex02Shard": 0,
+        "ex03Law": 0.14,
+        "ex04Wandao": 0
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 0.07,
+        "4h_per_day": 0.04,
+        "8h_per_day": 0.02,
+        "16h_per_day": 0.01,
+        "24h_per_day": 0.01
+      }
+    },
+    {
+      "milestone": "10_pills_single_stat",
+      "mode": "pure_idle",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 26.66,
+      "breakdownHours": {
+        "ex02Shard": 13.33,
+        "ex03Law": 8.33,
+        "ex04Wandao": 5
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 13.33,
+        "4h_per_day": 6.67,
+        "8h_per_day": 3.33,
+        "16h_per_day": 1.67,
+        "24h_per_day": 1.11
+      }
+    },
+    {
+      "milestone": "10_pills_single_stat",
+      "mode": "pure_idle",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 8.33,
+      "breakdownHours": {
+        "ex02Shard": 0,
+        "ex03Law": 8.33,
+        "ex04Wandao": 0
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 4.17,
+        "4h_per_day": 2.08,
+        "8h_per_day": 1.04,
+        "16h_per_day": 0.52,
+        "24h_per_day": 0.35
+      }
+    },
+    {
+      "milestone": "10_pills_single_stat",
+      "mode": "pure_battle",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 5.53,
+      "breakdownHours": {
+        "ex02Shard": 2.86,
+        "ex03Law": 1.67,
+        "ex04Wandao": 1
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 2.77,
+        "4h_per_day": 1.38,
+        "8h_per_day": 0.69,
+        "16h_per_day": 0.35,
+        "24h_per_day": 0.23
+      }
+    },
+    {
+      "milestone": "10_pills_single_stat",
+      "mode": "pure_battle",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 1.67,
+      "breakdownHours": {
+        "ex02Shard": 0,
+        "ex03Law": 1.67,
+        "ex04Wandao": 0
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 0.83,
+        "4h_per_day": 0.42,
+        "8h_per_day": 0.21,
+        "16h_per_day": 0.1,
+        "24h_per_day": 0.07
+      }
+    },
+    {
+      "milestone": "10_pills_single_stat",
+      "mode": "pure_repeat_explore",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 1.48,
+      "breakdownHours": {
+        "ex02Shard": 0.83,
+        "ex03Law": 0.42,
+        "ex04Wandao": 0.23
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 0.74,
+        "4h_per_day": 0.37,
+        "8h_per_day": 0.18,
+        "16h_per_day": 0.09,
+        "24h_per_day": 0.06
+      }
+    },
+    {
+      "milestone": "10_pills_single_stat",
+      "mode": "pure_repeat_explore",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 0.42,
+      "breakdownHours": {
+        "ex02Shard": 0,
+        "ex03Law": 0.42,
+        "ex04Wandao": 0
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 0.21,
+        "4h_per_day": 0.1,
+        "8h_per_day": 0.05,
+        "16h_per_day": 0.03,
+        "24h_per_day": 0.02
+      }
+    },
+    {
+      "milestone": "10_pills_single_stat",
+      "mode": "mixed_activity",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 4.78,
+      "breakdownHours": {
+        "ex02Shard": 2.61,
+        "ex03Law": 1.39,
+        "ex04Wandao": 0.78
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 2.39,
+        "4h_per_day": 1.2,
+        "8h_per_day": 0.6,
+        "16h_per_day": 0.3,
+        "24h_per_day": 0.2
+      }
+    },
+    {
+      "milestone": "10_pills_single_stat",
+      "mode": "mixed_activity",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 1.39,
+      "breakdownHours": {
+        "ex02Shard": 0,
+        "ex03Law": 1.39,
+        "ex04Wandao": 0
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 0.69,
+        "4h_per_day": 0.35,
+        "8h_per_day": 0.17,
+        "16h_per_day": 0.09,
+        "24h_per_day": 0.06
+      }
+    },
+    {
+      "milestone": "30_pills_single_stat",
+      "mode": "pure_idle",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 133.34,
+      "breakdownHours": {
+        "ex02Shard": 66.67,
+        "ex03Law": 41.67,
+        "ex04Wandao": 25
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 66.67,
+        "4h_per_day": 33.34,
+        "8h_per_day": 16.67,
+        "16h_per_day": 8.33,
+        "24h_per_day": 5.56
+      }
+    },
+    {
+      "milestone": "30_pills_single_stat",
+      "mode": "pure_idle",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 41.67,
+      "breakdownHours": {
+        "ex02Shard": 0,
+        "ex03Law": 41.67,
+        "ex04Wandao": 0
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 20.84,
+        "4h_per_day": 10.42,
+        "8h_per_day": 5.21,
+        "16h_per_day": 2.6,
+        "24h_per_day": 1.74
+      }
+    },
+    {
+      "milestone": "30_pills_single_stat",
+      "mode": "pure_battle",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 27.62,
+      "breakdownHours": {
+        "ex02Shard": 14.29,
+        "ex03Law": 8.33,
+        "ex04Wandao": 5
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 13.81,
+        "4h_per_day": 6.91,
+        "8h_per_day": 3.45,
+        "16h_per_day": 1.73,
+        "24h_per_day": 1.15
+      }
+    },
+    {
+      "milestone": "30_pills_single_stat",
+      "mode": "pure_battle",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 8.33,
+      "breakdownHours": {
+        "ex02Shard": 0,
+        "ex03Law": 8.33,
+        "ex04Wandao": 0
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 4.17,
+        "4h_per_day": 2.08,
+        "8h_per_day": 1.04,
+        "16h_per_day": 0.52,
+        "24h_per_day": 0.35
+      }
+    },
+    {
+      "milestone": "30_pills_single_stat",
+      "mode": "pure_repeat_explore",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 7.39,
+      "breakdownHours": {
+        "ex02Shard": 4.17,
+        "ex03Law": 2.08,
+        "ex04Wandao": 1.14
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 3.69,
+        "4h_per_day": 1.85,
+        "8h_per_day": 0.92,
+        "16h_per_day": 0.46,
+        "24h_per_day": 0.31
+      }
+    },
+    {
+      "milestone": "30_pills_single_stat",
+      "mode": "pure_repeat_explore",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 2.08,
+      "breakdownHours": {
+        "ex02Shard": 0,
+        "ex03Law": 2.08,
+        "ex04Wandao": 0
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 1.04,
+        "4h_per_day": 0.52,
+        "8h_per_day": 0.26,
+        "16h_per_day": 0.13,
+        "24h_per_day": 0.09
+      }
+    },
+    {
+      "milestone": "30_pills_single_stat",
+      "mode": "mixed_activity",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 23.92,
+      "breakdownHours": {
+        "ex02Shard": 13.07,
+        "ex03Law": 6.94,
+        "ex04Wandao": 3.91
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 11.96,
+        "4h_per_day": 5.98,
+        "8h_per_day": 2.99,
+        "16h_per_day": 1.5,
+        "24h_per_day": 1
+      }
+    },
+    {
+      "milestone": "30_pills_single_stat",
+      "mode": "mixed_activity",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 6.94,
+      "breakdownHours": {
+        "ex02Shard": 0,
+        "ex03Law": 6.94,
+        "ex04Wandao": 0
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 3.47,
+        "4h_per_day": 1.74,
+        "8h_per_day": 0.87,
+        "16h_per_day": 0.43,
+        "24h_per_day": 0.29
+      }
+    },
+    {
+      "milestone": "50_pills_single_stat",
+      "mode": "pure_idle",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 303.34,
+      "breakdownHours": {
+        "ex02Shard": 146.67,
+        "ex03Law": 91.67,
+        "ex04Wandao": 65
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 151.67,
+        "4h_per_day": 75.83,
+        "8h_per_day": 37.92,
+        "16h_per_day": 18.96,
+        "24h_per_day": 12.64
+      }
+    },
+    {
+      "milestone": "50_pills_single_stat",
+      "mode": "pure_idle",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 186.67,
+      "breakdownHours": {
+        "ex02Shard": 80,
+        "ex03Law": 91.67,
+        "ex04Wandao": 15
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 93.33,
+        "4h_per_day": 46.67,
+        "8h_per_day": 23.33,
+        "16h_per_day": 11.67,
+        "24h_per_day": 7.78
+      }
+    },
+    {
+      "milestone": "50_pills_single_stat",
+      "mode": "pure_battle",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 62.76,
+      "breakdownHours": {
+        "ex02Shard": 31.43,
+        "ex03Law": 18.33,
+        "ex04Wandao": 13
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 31.38,
+        "4h_per_day": 15.69,
+        "8h_per_day": 7.84,
+        "16h_per_day": 3.92,
+        "24h_per_day": 2.61
+      }
+    },
+    {
+      "milestone": "50_pills_single_stat",
+      "mode": "pure_battle",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 38.47,
+      "breakdownHours": {
+        "ex02Shard": 17.14,
+        "ex03Law": 18.33,
+        "ex04Wandao": 3
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 19.23,
+        "4h_per_day": 9.62,
+        "8h_per_day": 4.81,
+        "16h_per_day": 2.4,
+        "24h_per_day": 1.6
+      }
+    },
+    {
+      "milestone": "50_pills_single_stat",
+      "mode": "pure_repeat_explore",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 16.7,
+      "breakdownHours": {
+        "ex02Shard": 9.17,
+        "ex03Law": 4.58,
+        "ex04Wandao": 2.95
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 8.35,
+        "4h_per_day": 4.17,
+        "8h_per_day": 2.09,
+        "16h_per_day": 1.04,
+        "24h_per_day": 0.7
+      }
+    },
+    {
+      "milestone": "50_pills_single_stat",
+      "mode": "pure_repeat_explore",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 10.26,
+      "breakdownHours": {
+        "ex02Shard": 5,
+        "ex03Law": 4.58,
+        "ex04Wandao": 0.68
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 5.13,
+        "4h_per_day": 2.56,
+        "8h_per_day": 1.28,
+        "16h_per_day": 0.64,
+        "24h_per_day": 0.43
+      }
+    },
+    {
+      "milestone": "50_pills_single_stat",
+      "mode": "mixed_activity",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 54.2,
+      "breakdownHours": {
+        "ex02Shard": 28.76,
+        "ex03Law": 15.28,
+        "ex04Wandao": 10.16
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 27.1,
+        "4h_per_day": 13.55,
+        "8h_per_day": 6.78,
+        "16h_per_day": 3.39,
+        "24h_per_day": 2.26
+      }
+    },
+    {
+      "milestone": "50_pills_single_stat",
+      "mode": "mixed_activity",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 33.31,
+      "breakdownHours": {
+        "ex02Shard": 15.69,
+        "ex03Law": 15.28,
+        "ex04Wandao": 2.34
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 16.66,
+        "4h_per_day": 8.33,
+        "8h_per_day": 4.16,
+        "16h_per_day": 2.08,
+        "24h_per_day": 1.39
+      }
+    },
+    {
+      "milestone": "100_pills_single_stat",
+      "mode": "pure_idle",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 986.67,
+      "breakdownHours": {
+        "ex02Shard": 440,
+        "ex03Law": 291.67,
+        "ex04Wandao": 255
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 493.33,
+        "4h_per_day": 246.67,
+        "8h_per_day": 123.33,
+        "16h_per_day": 61.67,
+        "24h_per_day": 41.11
+      }
+    },
+    {
+      "milestone": "100_pills_single_stat",
+      "mode": "pure_idle",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 870,
+      "breakdownHours": {
+        "ex02Shard": 373.33,
+        "ex03Law": 291.67,
+        "ex04Wandao": 205
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 435,
+        "4h_per_day": 217.5,
+        "8h_per_day": 108.75,
+        "16h_per_day": 54.38,
+        "24h_per_day": 36.25
+      }
+    },
+    {
+      "milestone": "100_pills_single_stat",
+      "mode": "pure_battle",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 203.62,
+      "breakdownHours": {
+        "ex02Shard": 94.29,
+        "ex03Law": 58.33,
+        "ex04Wandao": 51
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 101.81,
+        "4h_per_day": 50.91,
+        "8h_per_day": 25.45,
+        "16h_per_day": 12.73,
+        "24h_per_day": 8.48
+      }
+    },
+    {
+      "milestone": "100_pills_single_stat",
+      "mode": "pure_battle",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 179.33,
+      "breakdownHours": {
+        "ex02Shard": 80,
+        "ex03Law": 58.33,
+        "ex04Wandao": 41
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 89.67,
+        "4h_per_day": 44.83,
+        "8h_per_day": 22.42,
+        "16h_per_day": 11.21,
+        "24h_per_day": 7.47
+      }
+    },
+    {
+      "milestone": "100_pills_single_stat",
+      "mode": "pure_repeat_explore",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 53.67,
+      "breakdownHours": {
+        "ex02Shard": 27.5,
+        "ex03Law": 14.58,
+        "ex04Wandao": 11.59
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 26.84,
+        "4h_per_day": 13.42,
+        "8h_per_day": 6.71,
+        "16h_per_day": 3.35,
+        "24h_per_day": 2.24
+      }
+    },
+    {
+      "milestone": "100_pills_single_stat",
+      "mode": "pure_repeat_explore",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 47.23,
+      "breakdownHours": {
+        "ex02Shard": 23.33,
+        "ex03Law": 14.58,
+        "ex04Wandao": 9.32
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 23.61,
+        "4h_per_day": 11.81,
+        "8h_per_day": 5.9,
+        "16h_per_day": 2.95,
+        "24h_per_day": 1.97
+      }
+    },
+    {
+      "milestone": "100_pills_single_stat",
+      "mode": "mixed_activity",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 174.72,
+      "breakdownHours": {
+        "ex02Shard": 86.27,
+        "ex03Law": 48.61,
+        "ex04Wandao": 39.84
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 87.36,
+        "4h_per_day": 43.68,
+        "8h_per_day": 21.84,
+        "16h_per_day": 10.92,
+        "24h_per_day": 7.28
+      }
+    },
+    {
+      "milestone": "100_pills_single_stat",
+      "mode": "mixed_activity",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 153.84,
+      "breakdownHours": {
+        "ex02Shard": 73.2,
+        "ex03Law": 48.61,
+        "ex04Wandao": 32.03
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 76.92,
+        "4h_per_day": 38.46,
+        "8h_per_day": 19.23,
+        "16h_per_day": 9.62,
+        "24h_per_day": 6.41
+      }
+    },
+    {
+      "milestone": "full_510_all_seven_pills",
+      "mode": "pure_idle",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 4516.67,
+      "breakdownHours": {
+        "ex02Shard": 2040,
+        "ex03Law": 1341.67,
+        "ex04Wandao": 1135
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 2258.34,
+        "4h_per_day": 1129.17,
+        "8h_per_day": 564.58,
+        "16h_per_day": 282.29,
+        "24h_per_day": 188.19
+      }
+    },
+    {
+      "milestone": "full_510_all_seven_pills",
+      "mode": "pure_idle",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 4400,
+      "breakdownHours": {
+        "ex02Shard": 1973.33,
+        "ex03Law": 1341.67,
+        "ex04Wandao": 1085
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 2200,
+        "4h_per_day": 1100,
+        "8h_per_day": 550,
+        "16h_per_day": 275,
+        "24h_per_day": 183.33
+      }
+    },
+    {
+      "milestone": "full_510_all_seven_pills",
+      "mode": "pure_battle",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 932.47,
+      "breakdownHours": {
+        "ex02Shard": 437.14,
+        "ex03Law": 268.33,
+        "ex04Wandao": 227
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 466.24,
+        "4h_per_day": 233.12,
+        "8h_per_day": 116.56,
+        "16h_per_day": 58.28,
+        "24h_per_day": 38.85
+      }
+    },
+    {
+      "milestone": "full_510_all_seven_pills",
+      "mode": "pure_battle",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 908.19,
+      "breakdownHours": {
+        "ex02Shard": 422.86,
+        "ex03Law": 268.33,
+        "ex04Wandao": 217
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 454.1,
+        "4h_per_day": 227.05,
+        "8h_per_day": 113.52,
+        "16h_per_day": 56.76,
+        "24h_per_day": 37.84
+      }
+    },
+    {
+      "milestone": "full_510_all_seven_pills",
+      "mode": "pure_repeat_explore",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 246.17,
+      "breakdownHours": {
+        "ex02Shard": 127.5,
+        "ex03Law": 67.08,
+        "ex04Wandao": 51.59
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 123.08,
+        "4h_per_day": 61.54,
+        "8h_per_day": 30.77,
+        "16h_per_day": 15.39,
+        "24h_per_day": 10.26
+      }
+    },
+    {
+      "milestone": "full_510_all_seven_pills",
+      "mode": "pure_repeat_explore",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 239.73,
+      "breakdownHours": {
+        "ex02Shard": 123.33,
+        "ex03Law": 67.08,
+        "ex04Wandao": 49.32
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 119.86,
+        "4h_per_day": 59.93,
+        "8h_per_day": 29.97,
+        "16h_per_day": 14.98,
+        "24h_per_day": 9.99
+      }
+    },
+    {
+      "milestone": "full_510_all_seven_pills",
+      "mode": "mixed_activity",
+      "legacyScenario": "zero_legacy_stock",
+      "sequentialSingleSlotHours": 800.95,
+      "breakdownHours": {
+        "ex02Shard": 400,
+        "ex03Law": 223.61,
+        "ex04Wandao": 177.34
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 400.48,
+        "4h_per_day": 200.24,
+        "8h_per_day": 100.12,
+        "16h_per_day": 50.06,
+        "24h_per_day": 33.37
+      }
+    },
+    {
+      "milestone": "full_510_all_seven_pills",
+      "mode": "mixed_activity",
+      "legacyScenario": "high_legacy_stock",
+      "sequentialSingleSlotHours": 780.07,
+      "breakdownHours": {
+        "ex02Shard": 386.93,
+        "ex03Law": 223.61,
+        "ex04Wandao": 169.53
+      },
+      "daysByDailyHours": {
+        "2h_per_day": 390.04,
+        "4h_per_day": 195.02,
+        "8h_per_day": 97.51,
+        "16h_per_day": 48.75,
+        "24h_per_day": 32.5
+      }
+    }
+  ]
+}

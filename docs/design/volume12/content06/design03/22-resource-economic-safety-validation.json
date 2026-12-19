@@ -1,0 +1,26 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-18",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "stabilityChecks": {
+    "highStockAndZeroStockPlayersBothSupported": true,
+    "max365dInventoryValue": 192922,
+    "withinSafeInteger": true,
+    "minInventoryValue": 0,
+    "zeroNegativeInventory": true,
+    "zeroResourceDuplication": true,
+    "zeroCircularArbitrage": true,
+    "zeroCrossSlotPollution": true,
+    "zeroDuplicateSettlement": true,
+    "zeroDynamicMonsterScaling": true,
+    "zeroPrimordialAttrDecay": true,
+    "zeroPrimordialAttrHardCap": true,
+    "postCapMaterialSinksPreserved": [
+      "terminal_equipment_strengthening",
+      "one_way_origin_refinement",
+      "natural_accumulation"
+    ],
+    "noGamblingDestructionOrDecaySinksAdded": true
+  }
+}

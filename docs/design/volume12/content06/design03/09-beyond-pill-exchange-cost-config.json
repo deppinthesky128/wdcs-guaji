@@ -1,0 +1,116 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-08",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "pricingPolicy": {
+    "piecewiseFixed": true,
+    "dynamicScalingByStatsOrStockForbidden": true,
+    "exponentialInflationForbidden": true,
+    "atomicExchangeAndConsumeImmediate": true,
+    "hoardingAtLowTierPrevented": true,
+    "crossTierBatchBilledPerUnitIndex": true
+  },
+  "brackets": [
+    {
+      "fromInclusive": 0,
+      "toInclusive": 9,
+      "shard": 20,
+      "law": 10,
+      "wandao": 5
+    },
+    {
+      "fromInclusive": 10,
+      "toInclusive": 29,
+      "shard": 40,
+      "law": 20,
+      "wandao": 10
+    },
+    {
+      "fromInclusive": 30,
+      "toInclusive": 49,
+      "shard": 60,
+      "law": 30,
+      "wandao": 20
+    },
+    {
+      "fromInclusive": 50,
+      "toInclusive": 79,
+      "shard": 80,
+      "law": 40,
+      "wandao": 30
+    },
+    {
+      "fromInclusive": 80,
+      "toInclusive": 99,
+      "shard": 100,
+      "law": 60,
+      "wandao": 50
+    }
+  ],
+  "boundaryVerification": {
+    "singleFirst": {
+      "ok": true,
+      "shard": 20,
+      "law": 10,
+      "wandao": 5,
+      "endConsumed": 1
+    },
+    "firstTen": {
+      "ok": true,
+      "shard": 200,
+      "law": 100,
+      "wandao": 50,
+      "endConsumed": 10
+    },
+    "crossTier8To15": {
+      "ok": true,
+      "shard": 240,
+      "law": 120,
+      "wandao": 60,
+      "endConsumed": 15
+    },
+    "crossTier28To33": {
+      "ok": true,
+      "shard": 260,
+      "law": 130,
+      "wandao": 80,
+      "endConsumed": 33
+    },
+    "exactCap100": {
+      "ok": true,
+      "shard": 6600,
+      "law": 3500,
+      "wandao": 2550,
+      "endConsumed": 100
+    },
+    "exceedCap101Rejected": {
+      "ok": false,
+      "shard": 0,
+      "law": 0,
+      "wandao": 0,
+      "endConsumed": 0
+    },
+    "exactCap50CritDmg": {
+      "ok": true,
+      "shard": 2200,
+      "law": 1100,
+      "wandao": 650,
+      "endConsumed": 50
+    },
+    "exactCap30Hit": {
+      "ok": true,
+      "shard": 1000,
+      "law": 500,
+      "wandao": 250,
+      "endConsumed": 30
+    },
+    "exceedCap31HitRejected": {
+      "ok": false,
+      "shard": 0,
+      "law": 0,
+      "wandao": 0,
+      "endConsumed": 30
+    }
+  }
+}

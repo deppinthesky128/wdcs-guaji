@@ -1,0 +1,21 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-14",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "STRUCTURE_FROZEN",
+  "legacyItemId": "eq_mod_three_era_copper_coffin",
+  "audit01FindingReference": "【严重倒挂】eq_mod_three_era_copper_coffin 不仅缺少 v12GearResonanceTier（装备后直接拉低 V12 M_gear 乘区），且未注册 V12 强化（无法 +12/+20），实测换装后 T1/T3 玩家攻击与综合战力显著倒退，明显弱于第十二卷现有 T3 武器！",
+  "preservationRules": {
+    "preserveExistingInstances": true,
+    "preserveUidEnhanceLevelAffixesOwnership": true,
+    "silentDeleteForbidden": true,
+    "duplicateInstanceOnRepeatedMigrationForbidden": true,
+    "upgradeViaDynamicTemplateLookupInDesign04Impl": true
+  },
+  "antiPrivilegeRules": {
+    "countsAsTier1To4VictoryEvidence": false,
+    "autoGrantsCopperCoffinMarks": false,
+    "autoGrants24000FirstClearAttrPts": false
+  },
+  "finalBaseStatsStatus": "DEFERRED_TO_DESIGN_04"
+}

@@ -1,0 +1,209 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "targetStage": "Stage XII-CONTENT-06-DESIGN-04",
+  "wp": "WP-D03-19",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "boundaryGuarantees": {
+    "copperCoffinFinalStatsFrozen": false,
+    "terminalEquipmentFinalStatsFrozen": false,
+    "playerRealmBreakthroughBeyondJidaoOpened": false,
+    "targetTierFirstClearAndDropsExcludedFromFirstWinProof": true,
+    "copperCoffin24000FirstClearExcludedFromHandoffPanels": true
+  },
+  "materialSupplyAndSinkSummary": {
+    "fourTiersSingleSlotPerHour": [
+      {
+        "tier": 1,
+        "mapCode": "EX-01",
+        "itemId": "mat_v12_c06_purification_essence",
+        "name": "净世精华",
+        "idleAttrPerH": 325,
+        "battleAttrPerH": 1300,
+        "idleMatPerH": 20,
+        "battleMatPerH": 85,
+        "exploreMatPerH": 260,
+        "bossFirstKillMat": 150
+      },
+      {
+        "tier": 2,
+        "mapCode": "EX-02",
+        "itemId": "mat_v12_c06_era_origin_shard",
+        "name": "纪元本源碎片",
+        "idleAttrPerH": 500,
+        "battleAttrPerH": 1800,
+        "idleMatPerH": 15,
+        "battleMatPerH": 70,
+        "exploreMatPerH": 240,
+        "bossFirstKillMat": 150
+      },
+      {
+        "tier": 3,
+        "mapCode": "EX-03",
+        "itemId": "mat_v12_c06_primordial_law_crystal",
+        "name": "原初法则结晶",
+        "idleAttrPerH": 800,
+        "battleAttrPerH": 2600,
+        "idleMatPerH": 12,
+        "battleMatPerH": 60,
+        "exploreMatPerH": 240,
+        "bossFirstKillMat": 150
+      },
+      {
+        "tier": 4,
+        "mapCode": "EX-04",
+        "itemId": "mat_v12_c06_wan_dao_crystal",
+        "name": "万道归源晶",
+        "idleAttrPerH": 1200,
+        "battleAttrPerH": 3800,
+        "idleMatPerH": 10,
+        "battleMatPerH": 50,
+        "exploreMatPerH": 220,
+        "bossFirstKillMat": 150
+      }
+    ],
+    "full510PillsCost": {
+      "shard": 30600,
+      "law": 16100,
+      "wandao": 11350
+    },
+    "sixPiecesPlus20StrengtheningCost": {
+      "essence": 12000,
+      "shard": 9000,
+      "law": 7500,
+      "wandao": 1800
+    }
+  },
+  "beyondPillCapAuthority": {
+    "pill_beyond_atk": 100,
+    "pill_beyond_def": 100,
+    "pill_beyond_hp": 100,
+    "pill_beyond_qi": 100,
+    "pill_beyond_critdmg": 50,
+    "pill_beyond_hit": 30,
+    "pill_beyond_dodge": 30
+  },
+  "copperCoffinCandidates": {
+    "markRewards": {
+      "I": 1,
+      "II": 3,
+      "III": 8,
+      "IV": 20
+    },
+    "sharedRespawnSec": {
+      "I": 3600,
+      "II": 5400,
+      "III": 7200,
+      "IV": 10800
+    },
+    "sixPieceExchangeCosts": {
+      "eq_mod_three_era_copper_coffin": 60,
+      "eq_v12_c06_past_dao_crown": 40,
+      "eq_v12_c06_present_dao_robe": 50,
+      "eq_v12_c06_future_dao_boots": 35,
+      "eq_v12_c06_wan_dao_origin_ring": 45,
+      "eq_v12_c06_three_era_origin_pendant": 45
+    },
+    "totalExchangeMarks": 275
+  },
+  "handoffPanels": {
+    "noPillLegalT1_D3_12": {
+      "atk": 7.313208244170588e+28,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30,
+      "maxQi": 6.1776000001200004e+25,
+      "critRate": 0.85,
+      "critDmg": 1.68,
+      "hitRate": 0.99,
+      "dodgeRate": 0.72,
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE"
+    },
+    "max510PillLegalT1_D3_12": {
+      "atk": 1.2968816488341177e+29,
+      "def": 3.491141160021263e+29,
+      "maxHp": 3.532839960034021e+30,
+      "maxQi": 1.2355200000240001e+26,
+      "critRate": 0.85,
+      "critDmg": 2.52,
+      "hitRate": 1.287,
+      "dodgeRate": 0.936,
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE"
+    },
+    "noPillHighSpec_D4_20": {
+      "atk": 1.031654536017059e+29,
+      "def": 3.337171500010632e+29,
+      "maxHp": 3.36560250001701e+30,
+      "maxQi": 8.42400000012e+25,
+      "critRate": 0.85,
+      "critDmg": 1.68,
+      "hitRate": 0.99,
+      "dodgeRate": 0.72,
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE"
+    },
+    "max510PillHighSpec_D4_20": {
+      "atk": 1.897549072034118e+29,
+      "def": 6.2703030000212634e+29,
+      "maxHp": 6.32716500003402e+30,
+      "maxQi": 1.684800000024e+26,
+      "critRate": 0.85,
+      "critDmg": 2.52,
+      "hitRate": 1.287,
+      "dodgeRate": 0.936,
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE"
+    },
+    "noCrown_D5_12_NoPill": {
+      "atk": 7.200697906698588e+28,
+      "def": 1.8885590735806315e+29,
+      "maxHp": 1.9094204146070105e+30,
+      "maxQi": 6.1776000001200004e+25,
+      "critRate": 0.85,
+      "critDmg": 1.68,
+      "hitRate": 0.99,
+      "dodgeRate": 0.72,
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE"
+    },
+    "noNether_D5_15_NoPill": {
+      "atk": 7.956564472698586e+28,
+      "def": 2.0909877935806307e+29,
+      "maxHp": 2.1146922346070101e+30,
+      "maxQi": 7.0200000001200005e+25,
+      "critRate": 0.85,
+      "critDmg": 1.68,
+      "hitRate": 0.99,
+      "dodgeRate": 0.72,
+      "evidenceGrade": "PRODUCTION_ENGINE_BASELINE"
+    },
+    "zeroCopperCoffinEquipmentBaseline": {
+      "atk": 7.313208244170588e+28,
+      "def": 1.9475905800106316e+29,
+      "maxHp": 1.9684399800170105e+30,
+      "attackSpeed": 3.13,
+      "hitRate": 0.99,
+      "dodgeRate": 0.72,
+      "critRate": 0.85,
+      "critDmg": 1.68,
+      "armorPen": 0.65,
+      "dmgReduction": 0.55
+    },
+    "midTerm30dPreTierIIIReference": {
+      "atk": 2.8531768244170585e+29,
+      "def": 7.11961458001063e+29,
+      "maxHp": 7.140463980017009e+30,
+      "split": {
+        "attack": 132616,
+        "defense": 99462,
+        "health": 99462
+      }
+    },
+    "longTerm90dPreTierIVReference": {
+      "atk": 9.012520824417058e+29,
+      "def": 2.213300258001063e+30,
+      "maxHp": 2.215390398001701e+31,
+      "split": {
+        "attack": 517575,
+        "defense": 388181,
+        "health": 388182
+      }
+    }
+  },
+  "legacyEquipmentCompatibilitySummary": "保留旧档 eq_mod_three_era_copper_coffin 实例与强化，未来由 DESIGN-04 冻结三围并在 IMPL 通过模板查表升级，不授予新印记或 24,000 首胜点。"
+}

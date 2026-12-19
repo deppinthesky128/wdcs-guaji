@@ -1,0 +1,233 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-21",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "verdict": "DESIGN_03_VALIDATED_READY_FOR_GPT_REVIEW",
+  "productionCodeModified": false,
+  "existingTestsModified": false,
+  "historicalReportsModified": false,
+  "design01AssetsModified": false,
+  "design02AssetsModified": false,
+  "frozenC04C05ConfigsModified": false,
+  "gitBaseline": {
+    "branch": "test/xii-content-06-design-03",
+    "parentCommit": "bc4a10ff36d5bec51f6f396f913a42a07dbd175e",
+    "parentTree": "1fbd924e481f351b541362a277800ad5d77d1e80",
+    "mainBaseline": "c795116671eca35e4986c8c38813f89dac7d8079"
+  },
+  "invariantSummary": {
+    "totalChecked": 80,
+    "passed": 80,
+    "failed": 0,
+    "failedKeys": []
+  },
+  "invariants": {
+    "inv01_gitParentHeadMatches": true,
+    "inv02_gitParentTreeMatches": true,
+    "inv03_gitMainUntouched": true,
+    "inv04_onDesign03Branch": true,
+    "inv05_zeroTrackedFilesModified": true,
+    "inv06_audit01Has16Assets": true,
+    "inv07_design01Has26Assets": true,
+    "inv08_design02Has25Assets": true,
+    "inv09_all4LegacyIdleMaterialsExistInProd": true,
+    "inv10_all4LegacyMaterialsMarkedUnknownRealStock": true,
+    "inv11_netherworldSealNonStackableAndNonConsumable": true,
+    "inv12_daoTraceResidueStackableZeroSink": true,
+    "inv13_idleAttrTargetsPreserved": true,
+    "inv14_battleAttrTargetsPreserved": true,
+    "inv15_idleMatRatesMatchDesign02": true,
+    "inv16_battleMatRatesMatchDesign02": true,
+    "inv17_exploreMatRatesMatchDesign02": true,
+    "inv18_bossFirstKillMat150All4Tiers": true,
+    "inv19_coreRecipesOneWay5_4_4": true,
+    "inv20_allRecipesOneWayNoReverse": true,
+    "inv21_zeroRecipesConsumePermanentDaoTrace": true,
+    "inv22_zeroRecipesRequireLegacyMaterialMandatory": true,
+    "inv23_daoTraceMax150AndL2_199Preserved": true,
+    "inv24_resourceFlowGraphIsStrictDag": true,
+    "inv25_zeroPositiveArbitrageEdges": true,
+    "inv26_zeroNegativeCostEdges": true,
+    "inv27_lowTierUpgradeSlowerThanDirectHighTier": true,
+    "inv28_netherworldSealExcludedFromAllRecipes": true,
+    "inv29_all7BeyondPillsExistInProduction": true,
+    "inv30_all7BeyondPillsKeep1PctEffect": true,
+    "inv31_beyondPillsDoNotAmplifyPostMPanelPrimordial": true,
+    "inv32_beyondPillCapsExact510": true,
+    "inv33_beyondPillCapBreakdownExact": true,
+    "inv34_hitRatePillIsMultiplicativeNotFlatPctPt": true,
+    "inv35_dodgeRatePillIsMultiplicativeNotFlatPctPt": true,
+    "inv36_pillCostBracketsExact5Tiers": true,
+    "inv37_pillSingleFirstCost20_10_5": true,
+    "inv38_pillCrossTier8To15ExactBilling": true,
+    "inv39_pillExceedCap101Rejected": true,
+    "inv40_pillExceedCap31HitRejected": true,
+    "inv41_pill100CostExact6600_3500_2550": true,
+    "inv42_pill510CostExact30600_16100_11350": true,
+    "inv43_pillProgressionMatrixCovers4Modes2Stocks6Milestones": true,
+    "inv44_copperCoffinSingleEntityPreserved": true,
+    "inv45_copperCoffinMarksExact1_3_8_20": true,
+    "inv46_copperCoffinFirstClearExact24000": true,
+    "inv47_copperCoffinRepeatPtsExact500_1200_2500_6000": true,
+    "inv48_copperCoffinSharedRespawnExact3600_5400_7200_10800": true,
+    "inv49_terminalEquip6PiecesPreserved": true,
+    "inv50_terminalEquipPreservesLegacyCopperCoffinWeapon": true,
+    "inv51_terminalEquipUsesRing1NotRing2": true,
+    "inv52_terminalEquipTotalMarkCost275": true,
+    "inv53_dropAnyChancesExact2_5_10_20Pct": true,
+    "inv54_dropPieceWeightsSumTo1": true,
+    "inv55_monteCarloRan10000TrialsFixedSeed": true,
+    "inv56_hybridFullSetNeverExceedsDeterministicCap": true,
+    "inv57_hybridFasterThanPureRandomAll4Tiers": true,
+    "inv58_higherTierFasterFullSetCompletion": true,
+    "inv59_tierICanCompleteFullSetDeterministically": true,
+    "inv60_strengthening20Levels100PctSuccess": true,
+    "inv61_strengtheningTieredMaterialsMatchSpec": true,
+    "inv62_historicalAchCompensationExact295MAnd510": true,
+    "inv63_historicalAchCountExact4": true,
+    "inv64_integratedProjectionCovers11Horizons8Archetypes": true,
+    "inv65_integratedProjectionNeverIncludesCopperCoffin24000": true,
+    "inv66_integratedProjectionZeroNegativeInventory": true,
+    "inv67_integratedProjectionAllSafeIntegers": true,
+    "inv68_integratedProjectionCapsPillsAt510": true,
+    "inv69_integratedProjectionCapsEquipAt6": true,
+    "inv70_integratedProjectionCapsEnhanceAt20": true,
+    "inv71_integratedProjectionNoFutureZoneLeakageAt1h": true,
+    "inv72_design04HandoffDoesNotFreezeCopperCoffinStats": true,
+    "inv73_design04HandoffDoesNotFreezeTerminalEquipStats": true,
+    "inv74_design04HandoffDoesNotOpenBeyondJidaoBreakthrough": true,
+    "inv75_all25OtherAssetsWrittenBeforeValidation": true,
+    "inv76_max510PillPanelStrictlyStrongerThanNoPillPanel": true,
+    "inv77_duplicateEquipSalvageYieldsZeroMarks": true,
+    "inv78_legacyEquipDoesNotAutoGrantMarksOr24000": true,
+    "inv79_memorialTitleAndItemZeroStats": true,
+    "inv80_productionCodeAndPriorDesignAssetsUntouched": true
+  },
+  "assetsManifest": [
+    {
+      "file": "01-resource-production-authority-map.json",
+      "bytes": 2422,
+      "sha256": "befc5ab65b3b4ed194c68eded390e6e9c916bfc71ffe54add34cf38bf2af9ae5"
+    },
+    {
+      "file": "02-legacy-idle-material-inventory-audit.json",
+      "bytes": 4250,
+      "sha256": "49f502edd8e9471578ce683ce20639b5a5a94dd9acd4c361a4d201e867430c7c"
+    },
+    {
+      "file": "03-purification-material-supply-reconciliation.json",
+      "bytes": 2926,
+      "sha256": "569129f5c0a4b2c4bbe39caf2bc040c7144015e9371a541a436dd3a60f35c2b6"
+    },
+    {
+      "file": "04-origin-refinement-recipe-config.json",
+      "bytes": 4367,
+      "sha256": "9bd5e4f98811406b95ee92a6e17bcef5c5e58f740589151880b6bd0f42f23494"
+    },
+    {
+      "file": "05-resource-flow-and-arbitrage-validation.json",
+      "bytes": 2014,
+      "sha256": "2ef18179740f74e633dce42bd83e7017693db8329763483462f7a048839458c5"
+    },
+    {
+      "file": "06-exchange-transaction-design.json",
+      "bytes": 1697,
+      "sha256": "3c9282264dbee9bd0b57119fe6dc47bd64a0a0d426412733f289d48670e2426c"
+    },
+    {
+      "file": "07-beyond-pill-production-authority.json",
+      "bytes": 10093,
+      "sha256": "0a33b1d346b2ae59c077882724077c0a2d0d542cff93d6d060d2a6e4cc132d66"
+    },
+    {
+      "file": "08-beyond-pill-consumption-cap-config.json",
+      "bytes": 1596,
+      "sha256": "7336df8ad91515d00ceef7efbe0d87c67424e68ae12ad0fe1c825ee856436d81"
+    },
+    {
+      "file": "09-beyond-pill-exchange-cost-config.json",
+      "bytes": 2268,
+      "sha256": "f604eff88f16dbe8c82241e1f621ea3549d386eb4da6271864364e92231b0d2d"
+    },
+    {
+      "file": "10-beyond-pill-full-progression-economy.json",
+      "bytes": 23293,
+      "sha256": "f7e3724ff37ebd03f5bb562b3abe303754892906457a14d06118618a22128cdf"
+    },
+    {
+      "file": "11-copper-coffin-mark-reward-config.json",
+      "bytes": 1594,
+      "sha256": "bee1fb0e58a458d18f4b59ea598b7c7afd8dd1f54be1739c0d662eb29841275e"
+    },
+    {
+      "file": "12-copper-coffin-shared-respawn-design.json",
+      "bytes": 850,
+      "sha256": "9b9c5a2fd9f44c4c6a8bf1d9f92428cde3f664388b109e2afe595b9e63d5d47d"
+    },
+    {
+      "file": "13-copper-coffin-repeat-reward-economy.json",
+      "bytes": 5766,
+      "sha256": "cd1df1ecdbf84187ff164dccaf320580f7fd1ff7a281c8fe3d1813de9acb4ea7"
+    },
+    {
+      "file": "14-terminal-equipment-exchange-config.json",
+      "bytes": 2421,
+      "sha256": "a96a99cd52e2a8fa60ffd095f51e96ff17b218956b0db8f548d9f6a786fee29a"
+    },
+    {
+      "file": "15-terminal-equipment-random-drop-config.json",
+      "bytes": 1792,
+      "sha256": "0927c3471c360e7df2061ce566c6eeb9c640d331ff72758c9b722cb8d8343071"
+    },
+    {
+      "file": "16-terminal-equipment-acquisition-projection.json",
+      "bytes": 3973,
+      "sha256": "34235c0de4b31d54d21ac4e72e766b698e6e5637215e1b5a0d408787d7debccd"
+    },
+    {
+      "file": "17-legacy-copper-coffin-equipment-compatibility.json",
+      "bytes": 1004,
+      "sha256": "5b9a29a98fa101619bd9babec4801ea646e2ff0d5aadb43d40765bf5f359aef7"
+    },
+    {
+      "file": "18-terminal-equipment-strengthening-cost-config.json",
+      "bytes": 4301,
+      "sha256": "0b5bedc42562e4f94efb3510941ad34c3d363e8eb975ceceee6c22836b607ed0"
+    },
+    {
+      "file": "19-historical-achievement-compensation-design.json",
+      "bytes": 1840,
+      "sha256": "208f45c638f0c88c5cfa0cd47c47b2eeb3cead94a1abeee87eee2e3b92ab8269"
+    },
+    {
+      "file": "20-memorial-and-title-reward-design.json",
+      "bytes": 797,
+      "sha256": "7b18b0ad3d5de561478f336af415140a67a6d242c607d0d07d779e54fbd7578a"
+    },
+    {
+      "file": "21-integrated-long-term-resource-projection.json",
+      "bytes": 50437,
+      "sha256": "682437665dfab1971b72b4664d72a668ca88f766a3a197980b46aead170d5fac"
+    },
+    {
+      "file": "22-resource-economic-safety-validation.json",
+      "bytes": 834,
+      "sha256": "69948739dc4bf23ffc5e99dd146bedf72b37631aa696a290806484fae945f0cc"
+    },
+    {
+      "file": "23-economic-calibration-iteration-history.json",
+      "bytes": 1573,
+      "sha256": "0f34c5a0e42352a99a8f5039bd077ce86f9aef35955f2d73dfb39eedaa8bb5b1"
+    },
+    {
+      "file": "24-design04-handoff.json",
+      "bytes": 6001,
+      "sha256": "9eb3aecf709d42f095d2900ee5ddebc8282f508fa00ba263d8a84676ad768e84"
+    },
+    {
+      "file": "25-design03-calibration-summary.json",
+      "bytes": 2394,
+      "sha256": "6971cbbc1b369ecb6686c969c87e83be3068284b8ffee62168a3cea0db981490"
+    }
+  ]
+}

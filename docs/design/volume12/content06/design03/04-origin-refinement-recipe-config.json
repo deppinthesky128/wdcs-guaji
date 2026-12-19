@@ -1,0 +1,137 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-04",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "upstreamDesign01RecipesAligned": true,
+  "protectedInvariants": {
+    "oneWayOnlyNoReverseDismantle": true,
+    "consumesPermanentDaoTrace": false,
+    "daoTraceMaxPreserved": 150,
+    "l2RequirementPreserved": 199,
+    "legacyMaterialMandatoryGate": false,
+    "netherworldSealConsumed": false
+  },
+  "coreTierUpgradeRatios": {
+    "essenceToShard": "5:1",
+    "shardToLaw": "4:1",
+    "lawToWandao": "4:1",
+    "transitiveEssenceToWandao": "80:1"
+  },
+  "recipes": [
+    {
+      "recipeId": "rec_c06_essence_to_shard",
+      "name": "净世凝纪（一阶→二阶）",
+      "category": "core_purification_upgrade",
+      "inputs": [
+        {
+          "itemId": "mat_v12_c06_purification_essence",
+          "qty": 5
+        }
+      ],
+      "output": {
+        "itemId": "mat_v12_c06_era_origin_shard",
+        "qty": 1
+      },
+      "oneWayOnly": true,
+      "mandatoryLegacyMaterial": false,
+      "consumesPermanentDaoTrace": false,
+      "rationale": "5:1 净世精华→纪元本源碎片；对比单槽效率（探索 260/5=52 < 240，挂机 20/5=4 < 15），确保高阶区域直刷始终显著优于低阶合成，杜绝低阶替代高阶。"
+    },
+    {
+      "recipeId": "rec_c06_shard_to_law",
+      "name": "纪元析法（二阶→三阶）",
+      "category": "core_purification_upgrade",
+      "inputs": [
+        {
+          "itemId": "mat_v12_c06_era_origin_shard",
+          "qty": 4
+        }
+      ],
+      "output": {
+        "itemId": "mat_v12_c06_primordial_law_crystal",
+        "qty": 1
+      },
+      "oneWayOnly": true,
+      "mandatoryLegacyMaterial": false,
+      "consumesPermanentDaoTrace": false,
+      "rationale": "4:1 纪元本源碎片→原初法则结晶（探索 240/4=60 < 240，挂机 15/4=3.75 < 12），仅作溢余消化与平滑过渡。"
+    },
+    {
+      "recipeId": "rec_c06_law_to_wandao",
+      "name": "原初合晶（三阶→四阶）",
+      "category": "core_purification_upgrade",
+      "inputs": [
+        {
+          "itemId": "mat_v12_c06_primordial_law_crystal",
+          "qty": 4
+        }
+      ],
+      "output": {
+        "itemId": "mat_v12_c06_wan_dao_crystal",
+        "qty": 1
+      },
+      "oneWayOnly": true,
+      "mandatoryLegacyMaterial": false,
+      "consumesPermanentDaoTrace": false,
+      "rationale": "4:1 原初法则结晶→万道归源晶（探索 240/4=60 < 220，挂机 12/4=3 < 10），四阶直刷效率仍高 3.3x~3.7x。"
+    },
+    {
+      "recipeId": "rec_v12_c06_residue_to_essence",
+      "name": "余痕归净（历史辅助）",
+      "category": "optional_legacy_auxiliary",
+      "inputs": [
+        {
+          "itemId": "mat_v12_dao_trace_residue",
+          "qty": 1
+        }
+      ],
+      "output": {
+        "itemId": "mat_v12_c06_purification_essence",
+        "qty": 10
+      },
+      "oneWayOnly": true,
+      "mandatoryLegacyMaterial": false,
+      "consumesPermanentDaoTrace": false,
+      "note": "可选消化溢出道痕余痕，不消耗永久道痕，不改动 150 上限。"
+    },
+    {
+      "recipeId": "rec_v12_c06_ash_to_era_shard",
+      "name": "源灰凝纪（历史辅助）",
+      "category": "optional_legacy_auxiliary",
+      "inputs": [
+        {
+          "itemId": "mat_jidao_ash",
+          "qty": 5
+        }
+      ],
+      "output": {
+        "itemId": "mat_v12_c06_era_origin_shard",
+        "qty": 1
+      },
+      "oneWayOnly": true,
+      "mandatoryLegacyMaterial": false,
+      "consumesPermanentDaoTrace": false,
+      "note": "可选消化旧祭道源灰库存（5:1），高库存老玩家可平滑加速前期丹药，但不越过核心净世循环。"
+    },
+    {
+      "recipeId": "rec_v12_c06_spark_to_wandao",
+      "name": "原初合晶·旧火归源（历史辅助）",
+      "category": "optional_legacy_auxiliary",
+      "inputs": [
+        {
+          "itemId": "mat_beyond_jidao_spark",
+          "qty": 10
+        }
+      ],
+      "output": {
+        "itemId": "mat_v12_c06_wan_dao_crystal",
+        "qty": 1
+      },
+      "oneWayOnly": true,
+      "mandatoryLegacyMaterial": false,
+      "consumesPermanentDaoTrace": false,
+      "note": "可选消化旧超脱原初之火库存（10:1），单向转换，绝不反向拆解。"
+    }
+  ]
+}

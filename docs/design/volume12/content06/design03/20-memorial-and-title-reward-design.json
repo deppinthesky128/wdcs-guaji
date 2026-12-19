@@ -1,0 +1,32 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-16",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "STRUCTURE_FROZEN",
+  "trueEndingTitle": {
+    "titleId": "title_v12_c06_worlds_everbright",
+    "name": "诸世长明",
+    "unlockCondition": "合法完成第十二卷真结局（shatter_origin）",
+    "combatStats": {
+      "atk": 0,
+      "def": 0,
+      "maxHp": 0,
+      "critRate": 0,
+      "dmgReduction": 0
+    },
+    "zeroStatsGuaranteed": true
+  },
+  "memorialItem": {
+    "itemId": "item_v12_c06_eternal_sacrifice_token",
+    "name": "万古终祭·寂灭之证",
+    "stackable": false,
+    "sellable": false,
+    "consumableForPower": false,
+    "combatStats": {
+      "atk": 0,
+      "def": 0,
+      "maxHp": 0
+    },
+    "zeroStatsGuaranteed": true
+  }
+}

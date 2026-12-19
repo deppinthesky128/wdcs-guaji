@@ -1,0 +1,55 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-10",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "bossEntityId": "special_boss_copper_coffin_lord",
+  "singleEntityPreserved": true,
+  "markItemId": "mat_v12_c06_copper_coffin_mark",
+  "firstClearBudgetFrozenTotal": 24000,
+  "firstClearBudgetStatus": "TARGET_FROZEN",
+  "antiExploitRules": {
+    "requiresLegalRealCombatVictory": true,
+    "zeroRewardOnDefeatRetreatReloadOrDuplicate": true,
+    "codexFlagCannotGenerateMarks": true,
+    "firstClearIdempotentPerTier": true
+  },
+  "tiers": [
+    {
+      "tier": "I",
+      "marksPerLegalVictory": 1,
+      "firstClearAttrPts": 2000,
+      "firstClearAttrUnits": 20000,
+      "repeatVictoryAttrPts": 500,
+      "repeatVictoryAttrUnits": 5000,
+      "repeatWandaoCrystalBonus": 8
+    },
+    {
+      "tier": "II",
+      "marksPerLegalVictory": 3,
+      "firstClearAttrPts": 4000,
+      "firstClearAttrUnits": 40000,
+      "repeatVictoryAttrPts": 1200,
+      "repeatVictoryAttrUnits": 12000,
+      "repeatWandaoCrystalBonus": 18
+    },
+    {
+      "tier": "III",
+      "marksPerLegalVictory": 8,
+      "firstClearAttrPts": 7000,
+      "firstClearAttrUnits": 70000,
+      "repeatVictoryAttrPts": 2500,
+      "repeatVictoryAttrUnits": 25000,
+      "repeatWandaoCrystalBonus": 36
+    },
+    {
+      "tier": "IV",
+      "marksPerLegalVictory": 20,
+      "firstClearAttrPts": 11000,
+      "firstClearAttrUnits": 110000,
+      "repeatVictoryAttrPts": 6000,
+      "repeatVictoryAttrUnits": 60000,
+      "repeatWandaoCrystalBonus": 75
+    }
+  ]
+}

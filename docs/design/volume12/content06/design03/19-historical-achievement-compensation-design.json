@@ -1,0 +1,57 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-16",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "STRUCTURE_FROZEN",
+  "totalCompensationCopper": 295000000,
+  "totalCompensationNormalAttrPoints": 510,
+  "idempotencyMechanism": {
+    "ledgerField": "state.volume12.paidV12BaseAchievementIds",
+    "singleAchievementIdFabricationRejected": true,
+    "duplicatePayoutBlocked": true,
+    "autoConvertCopperOrNormalAttrToPrimordialForbidden": true
+  },
+  "c06NewAchievementsPreservedCount": 12,
+  "c06NewAchievementsBudgetPreservedPoints": 10000,
+  "historicalAchievements": [
+    {
+      "achievementId": "ach_v12_three_channels_done",
+      "title": "三道合流 · 直面高原",
+      "rewardCopper": 20000000,
+      "rewardNormalAttrPoints": 50,
+      "requiredMultiEvidence": [
+        "threeChannelsCompleted === true"
+      ]
+    },
+    {
+      "achievementId": "ach_v12_netherworld_archive",
+      "title": "地府破妄 · 大祭遗痕",
+      "rewardCopper": 25000000,
+      "rewardNormalAttrPoints": 60,
+      "requiredMultiEvidence": [
+        "netherworldBranchCompleted === true"
+      ]
+    },
+    {
+      "achievementId": "ach_v12_ten_fiends_and_anlan",
+      "title": "断界斩凶 · 祭道安澜",
+      "rewardCopper": 50000000,
+      "rewardNormalAttrPoints": 100,
+      "requiredMultiEvidence": [
+        "tenFiendsDefeated >= 10",
+        "anlanDefeated === true"
+      ]
+    },
+    {
+      "achievementId": "ach_v12_true_ending_shatter_origin",
+      "title": "重创本源 · 寂灭十祖",
+      "rewardCopper": 200000000,
+      "rewardNormalAttrPoints": 300,
+      "requiredMultiEvidence": [
+        "state.volume12.endingReached === \"shatter_origin\"",
+        "altarFinalBattle.completed === true",
+        "codex.monsters[\"v12_boss_plateau_consciousness\"] >= 1"
+      ]
+    }
+  ]
+}

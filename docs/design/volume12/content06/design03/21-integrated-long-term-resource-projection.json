@@ -1,0 +1,1776 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-17",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "THEORETICAL_PROJECTION",
+  "evidenceGrade": "THEORETICAL_PROJECTION",
+  "markedAsRealProductionRun": false,
+  "zeroDoubleSpendingOfMaterialsConfirmed": true,
+  "zeroFutureZoneLeakageConfirmed": true,
+  "zeroCopperCoffinFirstClearPreCountedConfirmed": true,
+  "horizonsCount": 11,
+  "archetypesCount": 8,
+  "totalRows": 88,
+  "rows": [
+    {
+      "archetype": "pure_idle",
+      "horizon": "1h",
+      "wallHours": 1,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 325,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 20,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_idle",
+      "horizon": "8h",
+      "wallHours": 8,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 2600,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 160,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_idle",
+      "horizon": "24h",
+      "wallHours": 24,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 9200,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 320,
+        "shard": 120,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_idle",
+      "horizon": "3d",
+      "wallHours": 72,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 29000,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 800,
+        "shard": 480,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_idle",
+      "horizon": "7d",
+      "wallHours": 168,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 81000,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 1440,
+        "shard": 960,
+        "law": 384,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_idle",
+      "horizon": "14d",
+      "wallHours": 336,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 172000,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 2560,
+        "shard": 1800,
+        "law": 1056,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_idle",
+      "horizon": "30d",
+      "wallHours": 720,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 443200,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 106,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 4480,
+        "shard": 0,
+        "law": 588,
+        "wandao": 150,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_idle",
+      "horizon": "60d",
+      "wallHours": 1440,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 951700,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 165,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 8080,
+        "shard": 40,
+        "law": 1418,
+        "wandao": 1210,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_idle",
+      "horizon": "90d",
+      "wallHours": 2160,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 1460200,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 210,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 11680,
+        "shard": 40,
+        "law": 2228,
+        "wandao": 2110,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_idle",
+      "horizon": "180d",
+      "wallHours": 4320,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 2985700,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 321,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 22480,
+        "shard": 60,
+        "law": 4668,
+        "wandao": 4580,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_idle",
+      "horizon": "365d",
+      "wallHours": 8760,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 6121450,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 503,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 44680,
+        "shard": 90,
+        "law": 8648,
+        "wandao": 8160,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_battle",
+      "horizon": "1h",
+      "wallHours": 1,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 433,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 28,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_battle",
+      "horizon": "8h",
+      "wallHours": 8,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 3466,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 226,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_battle",
+      "horizon": "24h",
+      "wallHours": 24,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 11732,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 3,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 452,
+        "shard": 186,
+        "law": 0,
+        "wandao": 18,
+        "marks": 3
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_battle",
+      "horizon": "3d",
+      "wallHours": 72,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 36532,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 15,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 1132,
+        "shard": 746,
+        "law": 0,
+        "wandao": 90,
+        "marks": 15
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_battle",
+      "horizon": "7d",
+      "wallHours": 168,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 97331,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 13,
+      "copperCoffinMarksRemaining": 19,
+      "terminalEquipmentOwned": 1,
+      "avgStrengthenLevelOnOwned": 14,
+      "remainingMaterials": {
+        "essence": 38,
+        "shard": 2,
+        "law": 260,
+        "wandao": 313,
+        "marks": 19
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_battle",
+      "horizon": "14d",
+      "wallHours": 336,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 203730,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 62,
+      "copperCoffinMarksRemaining": 6,
+      "terminalEquipmentOwned": 4,
+      "avgStrengthenLevelOnOwned": 5.5,
+      "remainingMaterials": {
+        "essence": 104,
+        "shard": 28,
+        "law": 770,
+        "wandao": 512,
+        "marks": 6
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_battle",
+      "horizon": "30d",
+      "wallHours": 720,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 507730,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 114,
+      "copperCoffinMarksRemaining": 556,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 6,
+      "remainingMaterials": {
+        "essence": 104,
+        "shard": 8,
+        "law": 1650,
+        "wandao": 3992,
+        "marks": 556
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_battle",
+      "horizon": "60d",
+      "wallHours": 1440,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 1077730,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 169,
+      "copperCoffinMarksRemaining": 1756,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 9,
+      "remainingMaterials": {
+        "essence": 164,
+        "shard": 8,
+        "law": 3960,
+        "wandao": 10752,
+        "marks": 1756
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_battle",
+      "horizon": "90d",
+      "wallHours": 2160,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 1647730,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 187,
+      "copperCoffinMarksRemaining": 2956,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 12.17,
+      "remainingMaterials": {
+        "essence": 3104,
+        "shard": 38,
+        "law": 6495,
+        "wandao": 17892,
+        "marks": 2956
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_battle",
+      "horizon": "180d",
+      "wallHours": 4320,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 3357730,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 309,
+      "copperCoffinMarksRemaining": 6556,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 18404,
+        "shard": 28,
+        "law": 6070,
+        "wandao": 35562,
+        "marks": 6556
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pure_battle",
+      "horizon": "365d",
+      "wallHours": 8760,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 6872730,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 510,
+      "copperCoffinMarksRemaining": 13956,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 49854,
+        "shard": 7648,
+        "law": 18030,
+        "wandao": 73582,
+        "marks": 13956
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "material_explore",
+      "horizon": "1h",
+      "wallHours": 1,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 271,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 86,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "material_explore",
+      "horizon": "8h",
+      "wallHours": 8,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 2168,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 692,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "material_explore",
+      "horizon": "24h",
+      "wallHours": 24,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 7402,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 3,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 1385,
+        "shard": 640,
+        "law": 0,
+        "wandao": 18,
+        "marks": 3
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "material_explore",
+      "horizon": "3d",
+      "wallHours": 72,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 23106,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 15,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 3465,
+        "shard": 2560,
+        "law": 0,
+        "wandao": 90,
+        "marks": 15
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "material_explore",
+      "horizon": "7d",
+      "wallHours": 168,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 62177,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 62,
+      "copperCoffinMarksRemaining": 19,
+      "terminalEquipmentOwned": 1,
+      "avgStrengthenLevelOnOwned": 15,
+      "remainingMaterials": {
+        "essence": 4238,
+        "shard": 2140,
+        "law": 1445,
+        "wandao": 8,
+        "marks": 19
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "material_explore",
+      "horizon": "14d",
+      "wallHours": 336,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 130552,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 113,
+      "copperCoffinMarksRemaining": 6,
+      "terminalEquipmentOwned": 4,
+      "avgStrengthenLevelOnOwned": 13.5,
+      "remainingMaterials": {
+        "essence": 2531,
+        "shard": 140,
+        "law": 4105,
+        "wandao": 2,
+        "marks": 6
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "material_explore",
+      "horizon": "30d",
+      "wallHours": 720,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 327768,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 254,
+      "copperCoffinMarksRemaining": 556,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 9,
+      "remainingMaterials": {
+        "essence": 10851,
+        "shard": 20,
+        "law": 7885,
+        "wandao": 6952,
+        "marks": 556
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "material_explore",
+      "horizon": "60d",
+      "wallHours": 1440,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 697548,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 427,
+      "copperCoffinMarksRemaining": 1756,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 9,
+      "remainingMaterials": {
+        "essence": 26451,
+        "shard": 40,
+        "law": 14825,
+        "wandao": 18922,
+        "marks": 1756
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "material_explore",
+      "horizon": "90d",
+      "wallHours": 2160,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 1067328,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 510,
+      "copperCoffinMarksRemaining": 2956,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 14.33,
+      "remainingMaterials": {
+        "essence": 39891,
+        "shard": 20,
+        "law": 22495,
+        "wandao": 32472,
+        "marks": 2956
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "material_explore",
+      "horizon": "180d",
+      "wallHours": 4320,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 2176668,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 510,
+      "copperCoffinMarksRemaining": 6556,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 86691,
+        "shard": 42140,
+        "law": 59945,
+        "wandao": 83772,
+        "marks": 6556
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "material_explore",
+      "horizon": "365d",
+      "wallHours": 8760,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 4456978,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 510,
+      "copperCoffinMarksRemaining": 13956,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 182891,
+        "shard": 130940,
+        "law": 148745,
+        "wandao": 192922,
+        "marks": 13956
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "mixed_activity",
+      "horizon": "1h",
+      "wallHours": 1,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 238,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 29,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "mixed_activity",
+      "horizon": "8h",
+      "wallHours": 8,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 1906,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 233,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "mixed_activity",
+      "horizon": "24h",
+      "wallHours": 24,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 6532,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 3,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 466,
+        "shard": 204,
+        "law": 0,
+        "wandao": 18,
+        "marks": 3
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "mixed_activity",
+      "horizon": "3d",
+      "wallHours": 72,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 20412,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 15,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 1166,
+        "shard": 816,
+        "law": 0,
+        "wandao": 90,
+        "marks": 15
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "mixed_activity",
+      "horizon": "7d",
+      "wallHours": 168,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 55132,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 20,
+      "copperCoffinMarksRemaining": 19,
+      "terminalEquipmentOwned": 1,
+      "avgStrengthenLevelOnOwned": 14,
+      "remainingMaterials": {
+        "essence": 99,
+        "shard": 2,
+        "law": 318,
+        "wandao": 278,
+        "marks": 19
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "mixed_activity",
+      "horizon": "14d",
+      "wallHours": 336,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 115893,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 68,
+      "copperCoffinMarksRemaining": 6,
+      "terminalEquipmentOwned": 4,
+      "avgStrengthenLevelOnOwned": 5.75,
+      "remainingMaterials": {
+        "essence": 12,
+        "shard": 20,
+        "law": 1002,
+        "wandao": 452,
+        "marks": 6
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "mixed_activity",
+      "horizon": "30d",
+      "wallHours": 720,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 291736,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 123,
+      "copperCoffinMarksRemaining": 556,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 6.17,
+      "remainingMaterials": {
+        "essence": 12,
+        "shard": 28,
+        "law": 2206,
+        "wandao": 4350,
+        "marks": 556
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "mixed_activity",
+      "horizon": "60d",
+      "wallHours": 1440,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 621442,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 180,
+      "copperCoffinMarksRemaining": 1756,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 9.17,
+      "remainingMaterials": {
+        "essence": 102,
+        "shard": 28,
+        "law": 5086,
+        "wandao": 11820,
+        "marks": 1756
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "mixed_activity",
+      "horizon": "90d",
+      "wallHours": 2160,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 951148,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 200,
+      "copperCoffinMarksRemaining": 2956,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 12.5,
+      "remainingMaterials": {
+        "essence": 3552,
+        "shard": 58,
+        "law": 8131,
+        "wandao": 19760,
+        "marks": 2956
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "mixed_activity",
+      "horizon": "180d",
+      "wallHours": 4320,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 1940266,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 339,
+      "copperCoffinMarksRemaining": 6556,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 19302,
+        "shard": 18,
+        "law": 9206,
+        "wandao": 39310,
+        "marks": 6556
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "mixed_activity",
+      "horizon": "365d",
+      "wallHours": 8760,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 3973453,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 510,
+      "copperCoffinMarksRemaining": 13956,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 51677,
+        "shard": 12443,
+        "law": 26806,
+        "wandao": 83410,
+        "marks": 13956
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "copper_coffin_priority",
+      "horizon": "1h",
+      "wallHours": 1,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 238,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 29,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "copper_coffin_priority",
+      "horizon": "8h",
+      "wallHours": 8,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 1906,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 233,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "copper_coffin_priority",
+      "horizon": "24h",
+      "wallHours": 24,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 6532,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 12,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 466,
+        "shard": 204,
+        "law": 0,
+        "wandao": 72,
+        "marks": 12
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "copper_coffin_priority",
+      "horizon": "3d",
+      "wallHours": 72,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 20412,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 48,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 1166,
+        "shard": 816,
+        "law": 0,
+        "wandao": 288,
+        "marks": 48
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "copper_coffin_priority",
+      "horizon": "7d",
+      "wallHours": 168,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 55132,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 63,
+      "copperCoffinMarksRemaining": 10,
+      "terminalEquipmentOwned": 5,
+      "avgStrengthenLevelOnOwned": 4,
+      "remainingMaterials": {
+        "essence": 99,
+        "shard": 112,
+        "law": 8,
+        "wandao": 772,
+        "marks": 10
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "copper_coffin_priority",
+      "horizon": "14d",
+      "wallHours": 336,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 115893,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 101,
+      "copperCoffinMarksRemaining": 301,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 4.83,
+      "remainingMaterials": {
+        "essence": 92,
+        "shard": 20,
+        "law": 592,
+        "wandao": 1904,
+        "marks": 301
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "copper_coffin_priority",
+      "horizon": "30d",
+      "wallHours": 720,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 291736,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 149,
+      "copperCoffinMarksRemaining": 2221,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 7,
+      "remainingMaterials": {
+        "essence": 52,
+        "shard": 8,
+        "law": 1936,
+        "wandao": 10672,
+        "marks": 2221
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "copper_coffin_priority",
+      "horizon": "60d",
+      "wallHours": 1440,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 621442,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 194,
+      "copperCoffinMarksRemaining": 5821,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 9.67,
+      "remainingMaterials": {
+        "essence": 262,
+        "shard": 58,
+        "law": 4916,
+        "wandao": 27122,
+        "marks": 5821
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "copper_coffin_priority",
+      "horizon": "90d",
+      "wallHours": 2160,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 951148,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 196,
+      "copperCoffinMarksRemaining": 9421,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 13.67,
+      "remainingMaterials": {
+        "essence": 4792,
+        "shard": 28,
+        "law": 7876,
+        "wandao": 44422,
+        "marks": 9421
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "copper_coffin_priority",
+      "horizon": "180d",
+      "wallHours": 4320,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 1940266,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 355,
+      "copperCoffinMarksRemaining": 20221,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 20542,
+        "shard": 58,
+        "law": 8816,
+        "wandao": 90412,
+        "marks": 20221
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "copper_coffin_priority",
+      "horizon": "365d",
+      "wallHours": 8760,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 3973453,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 510,
+      "copperCoffinMarksRemaining": 42421,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 52917,
+        "shard": 13763,
+        "law": 27056,
+        "wandao": 190492,
+        "marks": 42421
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pill_priority",
+      "horizon": "1h",
+      "wallHours": 1,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 271,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 86,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pill_priority",
+      "horizon": "8h",
+      "wallHours": 8,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 2168,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 692,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pill_priority",
+      "horizon": "24h",
+      "wallHours": 24,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 7402,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 3,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 1385,
+        "shard": 640,
+        "law": 0,
+        "wandao": 18,
+        "marks": 3
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pill_priority",
+      "horizon": "3d",
+      "wallHours": 72,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 23106,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 15,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 3465,
+        "shard": 2560,
+        "law": 0,
+        "wandao": 90,
+        "marks": 15
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pill_priority",
+      "horizon": "7d",
+      "wallHours": 168,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 62177,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 62,
+      "copperCoffinMarksRemaining": 19,
+      "terminalEquipmentOwned": 1,
+      "avgStrengthenLevelOnOwned": 15,
+      "remainingMaterials": {
+        "essence": 4238,
+        "shard": 2140,
+        "law": 1445,
+        "wandao": 8,
+        "marks": 19
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pill_priority",
+      "horizon": "14d",
+      "wallHours": 336,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 130552,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 113,
+      "copperCoffinMarksRemaining": 6,
+      "terminalEquipmentOwned": 4,
+      "avgStrengthenLevelOnOwned": 13.5,
+      "remainingMaterials": {
+        "essence": 2531,
+        "shard": 140,
+        "law": 4105,
+        "wandao": 2,
+        "marks": 6
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pill_priority",
+      "horizon": "30d",
+      "wallHours": 720,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 327768,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 254,
+      "copperCoffinMarksRemaining": 556,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 9,
+      "remainingMaterials": {
+        "essence": 10851,
+        "shard": 20,
+        "law": 7885,
+        "wandao": 6952,
+        "marks": 556
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pill_priority",
+      "horizon": "60d",
+      "wallHours": 1440,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 697548,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 427,
+      "copperCoffinMarksRemaining": 1756,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 9,
+      "remainingMaterials": {
+        "essence": 26451,
+        "shard": 40,
+        "law": 14825,
+        "wandao": 18922,
+        "marks": 1756
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pill_priority",
+      "horizon": "90d",
+      "wallHours": 2160,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 1067328,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 510,
+      "copperCoffinMarksRemaining": 2956,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 14.33,
+      "remainingMaterials": {
+        "essence": 39891,
+        "shard": 20,
+        "law": 22495,
+        "wandao": 32472,
+        "marks": 2956
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pill_priority",
+      "horizon": "180d",
+      "wallHours": 4320,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 2176668,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 510,
+      "copperCoffinMarksRemaining": 6556,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 86691,
+        "shard": 42140,
+        "law": 59945,
+        "wandao": 83772,
+        "marks": 6556
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "pill_priority",
+      "horizon": "365d",
+      "wallHours": 8760,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 4456978,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 510,
+      "copperCoffinMarksRemaining": 13956,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 182891,
+        "shard": 130940,
+        "law": 148745,
+        "wandao": 192922,
+        "marks": 13956
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "equipment_priority",
+      "horizon": "1h",
+      "wallHours": 1,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 238,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 29,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "equipment_priority",
+      "horizon": "8h",
+      "wallHours": 8,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 1906,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 233,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "equipment_priority",
+      "horizon": "24h",
+      "wallHours": 24,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 6532,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 6,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 466,
+        "shard": 204,
+        "law": 0,
+        "wandao": 36,
+        "marks": 6
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "equipment_priority",
+      "horizon": "3d",
+      "wallHours": 72,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 20412,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 30,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 1166,
+        "shard": 816,
+        "law": 0,
+        "wandao": 180,
+        "marks": 30
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "equipment_priority",
+      "horizon": "7d",
+      "wallHours": 168,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 55132,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 63,
+      "copperCoffinMarksRemaining": 8,
+      "terminalEquipmentOwned": 3,
+      "avgStrengthenLevelOnOwned": 5.33,
+      "remainingMaterials": {
+        "essence": 99,
+        "shard": 82,
+        "law": 8,
+        "wandao": 376,
+        "marks": 8
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "equipment_priority",
+      "horizon": "14d",
+      "wallHours": 336,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 115893,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 100,
+      "copperCoffinMarksRemaining": 107,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 4.33,
+      "remainingMaterials": {
+        "essence": 132,
+        "shard": 30,
+        "law": 612,
+        "wandao": 1014,
+        "marks": 107
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "equipment_priority",
+      "horizon": "30d",
+      "wallHours": 720,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 291736,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 151,
+      "copperCoffinMarksRemaining": 1387,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 6.5,
+      "remainingMaterials": {
+        "essence": 212,
+        "shard": 58,
+        "law": 1886,
+        "wandao": 7342,
+        "marks": 1387
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "equipment_priority",
+      "horizon": "60d",
+      "wallHours": 1440,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 621442,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 196,
+      "copperCoffinMarksRemaining": 3787,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 9.5,
+      "remainingMaterials": {
+        "essence": 62,
+        "shard": 58,
+        "law": 4856,
+        "wandao": 19282,
+        "marks": 3787
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "equipment_priority",
+      "horizon": "90d",
+      "wallHours": 2160,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 951148,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 199,
+      "copperCoffinMarksRemaining": 6187,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 13.5,
+      "remainingMaterials": {
+        "essence": 4232,
+        "shard": 58,
+        "law": 7886,
+        "wandao": 32062,
+        "marks": 6187
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "equipment_priority",
+      "horizon": "180d",
+      "wallHours": 4320,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 1940266,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 355,
+      "copperCoffinMarksRemaining": 13387,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 19982,
+        "shard": 28,
+        "law": 8816,
+        "wandao": 64612,
+        "marks": 13387
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "equipment_priority",
+      "horizon": "365d",
+      "wallHours": 8760,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 3973453,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 510,
+      "copperCoffinMarksRemaining": 28187,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 52357,
+        "shard": 13733,
+        "law": 27056,
+        "wandao": 136942,
+        "marks": 28187
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "balanced_growth",
+      "horizon": "1h",
+      "wallHours": 1,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 238,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 29,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "balanced_growth",
+      "horizon": "8h",
+      "wallHours": 8,
+      "unlockedPurificationTier": 1,
+      "primordialAttrPointsEarned": 1906,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 0,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 233,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "balanced_growth",
+      "horizon": "24h",
+      "wallHours": 24,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 6532,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 6,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 466,
+        "shard": 204,
+        "law": 0,
+        "wandao": 36,
+        "marks": 6
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "balanced_growth",
+      "horizon": "3d",
+      "wallHours": 72,
+      "unlockedPurificationTier": 2,
+      "primordialAttrPointsEarned": 20412,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 0,
+      "copperCoffinMarksRemaining": 24,
+      "terminalEquipmentOwned": 0,
+      "avgStrengthenLevelOnOwned": 0,
+      "remainingMaterials": {
+        "essence": 1166,
+        "shard": 816,
+        "law": 0,
+        "wandao": 144,
+        "marks": 24
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "balanced_growth",
+      "horizon": "7d",
+      "wallHours": 168,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 55132,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 61,
+      "copperCoffinMarksRemaining": 20,
+      "terminalEquipmentOwned": 2,
+      "avgStrengthenLevelOnOwned": 7,
+      "remainingMaterials": {
+        "essence": 19,
+        "shard": 12,
+        "law": 48,
+        "wandao": 216,
+        "marks": 20
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "balanced_growth",
+      "horizon": "14d",
+      "wallHours": 336,
+      "unlockedPurificationTier": 3,
+      "primordialAttrPointsEarned": 115893,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 97,
+      "copperCoffinMarksRemaining": 13,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 4.17,
+      "remainingMaterials": {
+        "essence": 12,
+        "shard": 0,
+        "law": 672,
+        "wandao": 612,
+        "marks": 13
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "balanced_growth",
+      "horizon": "30d",
+      "wallHours": 720,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 291736,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 150,
+      "copperCoffinMarksRemaining": 973,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 6.33,
+      "remainingMaterials": {
+        "essence": 132,
+        "shard": 28,
+        "law": 1916,
+        "wandao": 5730,
+        "marks": 973
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "balanced_growth",
+      "horizon": "60d",
+      "wallHours": 1440,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 621442,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 196,
+      "copperCoffinMarksRemaining": 2773,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 9.33,
+      "remainingMaterials": {
+        "essence": 102,
+        "shard": 58,
+        "law": 4856,
+        "wandao": 15400,
+        "marks": 2773
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "balanced_growth",
+      "horizon": "90d",
+      "wallHours": 2160,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 951148,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 216,
+      "copperCoffinMarksRemaining": 4573,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 12.67,
+      "remainingMaterials": {
+        "essence": 3912,
+        "shard": 28,
+        "law": 7826,
+        "wandao": 25590,
+        "marks": 4573
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "balanced_growth",
+      "horizon": "180d",
+      "wallHours": 4320,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 1940266,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 353,
+      "copperCoffinMarksRemaining": 9973,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 19662,
+        "shard": 38,
+        "law": 8896,
+        "wandao": 51790,
+        "marks": 9973
+      },
+      "legacyMaterialsConsumed": 0
+    },
+    {
+      "archetype": "balanced_growth",
+      "horizon": "365d",
+      "wallHours": 8760,
+      "unlockedPurificationTier": 4,
+      "primordialAttrPointsEarned": 3973453,
+      "copperCoffinFirstClear24000Included": false,
+      "pillsExchangedAndConsumed": 510,
+      "copperCoffinMarksRemaining": 21073,
+      "terminalEquipmentOwned": 6,
+      "avgStrengthenLevelOnOwned": 20,
+      "remainingMaterials": {
+        "essence": 52037,
+        "shard": 13583,
+        "law": 27056,
+        "wandao": 110185,
+        "marks": 21073
+      },
+      "legacyMaterialsConsumed": 0
+    }
+  ]
+}

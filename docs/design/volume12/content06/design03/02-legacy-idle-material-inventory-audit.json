@@ -1,0 +1,123 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-02",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "PRODUCTION_RUNTIME_VERIFIED",
+  "evidenceGrade": "PRODUCTION_ENGINE_BASELINE",
+  "reconcilesDesign02EmptyHandoffField": "21-design03-handoff.json#existingIdleMaterialsFromAudit01",
+  "audit01CrossCheck": {
+    "daoTraceCap": 150,
+    "theoreticalOverflowAbove150": 0,
+    "noSinkCountInAudit01": 4
+  },
+  "netherworldBrokenSealPolicy": {
+    "itemId": "item_v12_netherworld_broken_seal",
+    "stackable": false,
+    "consumableInC06": false,
+    "optionalCollectibleOnly": true,
+    "blocksMainlineOrPower": false
+  },
+  "materials": [
+    {
+      "itemId": "mat_v12_dao_trace_residue",
+      "productionName": "余痕精魄",
+      "existsInProduction": true,
+      "rarity": "primordial",
+      "stackable": true,
+      "existingSources": [
+        "道痕满 150 后溢出自动转化（volume12System.ts）"
+      ],
+      "monsterDropSourcesCount": 0,
+      "existingProductionRecipeConsumers": [],
+      "hasExistingConsumptionSink": false,
+      "repeatableAcquisition": false,
+      "isUniqueMemorialItem": false,
+      "realPlayerInventoryEvidence": "UNKNOWN",
+      "legalInventoryAssumptionScenarios": {
+        "zero": 0,
+        "low": 5,
+        "medium": 30,
+        "high": 150
+      },
+      "c06DesignRule": "纳入万道归源单向辅助兑换候选，严禁设为强制门槛，0 库存玩家可完全通过净世四阶产出独立毕业。"
+    },
+    {
+      "itemId": "mat_jidao_ash",
+      "productionName": "祭道源灰",
+      "existsInProduction": true,
+      "rarity": "primordial",
+      "stackable": true,
+      "existingSources": [
+        "生产怪物掉落（共 17 个首领/敌方来源）"
+      ],
+      "monsterDropSourcesCount": 17,
+      "existingProductionRecipeConsumers": [
+        "forge_jidao_ash_spear",
+        "forge_beyond_origin_warcloak",
+        "forge_beyond_origin_greaves",
+        "forge_beyond_origin_talisman"
+      ],
+      "hasExistingConsumptionSink": true,
+      "repeatableAcquisition": true,
+      "isUniqueMemorialItem": false,
+      "realPlayerInventoryEvidence": "UNKNOWN",
+      "legalInventoryAssumptionScenarios": {
+        "zero": 0,
+        "low": 50,
+        "medium": 500,
+        "high": 5000
+      },
+      "c06DesignRule": "纳入万道归源单向辅助兑换候选，严禁设为强制门槛，0 库存玩家可完全通过净世四阶产出独立毕业。"
+    },
+    {
+      "itemId": "mat_beyond_jidao_spark",
+      "productionName": "超脱原初之火",
+      "existsInProduction": true,
+      "rarity": "primordial",
+      "stackable": true,
+      "existingSources": [
+        "生产怪物掉落（共 20 个首领/敌方来源）"
+      ],
+      "monsterDropSourcesCount": 20,
+      "existingProductionRecipeConsumers": [
+        "forge_beyond_origin_warcloak",
+        "forge_beyond_origin_greaves",
+        "forge_beyond_origin_talisman"
+      ],
+      "hasExistingConsumptionSink": true,
+      "repeatableAcquisition": true,
+      "isUniqueMemorialItem": false,
+      "realPlayerInventoryEvidence": "UNKNOWN",
+      "legalInventoryAssumptionScenarios": {
+        "zero": 0,
+        "low": 50,
+        "medium": 500,
+        "high": 5000
+      },
+      "c06DesignRule": "纳入万道归源单向辅助兑换候选，严禁设为强制门槛，0 库存玩家可完全通过净世四阶产出独立毕业。"
+    },
+    {
+      "itemId": "item_v12_netherworld_broken_seal",
+      "productionName": "轮回破妄印",
+      "existsInProduction": true,
+      "rarity": "primordial",
+      "stackable": false,
+      "existingSources": [
+        "XII-H04 轮回源室唯一获取（古地府可选支线）"
+      ],
+      "monsterDropSourcesCount": 0,
+      "existingProductionRecipeConsumers": [],
+      "hasExistingConsumptionSink": false,
+      "repeatableAcquisition": false,
+      "isUniqueMemorialItem": true,
+      "realPlayerInventoryEvidence": "UNKNOWN",
+      "legalInventoryAssumptionScenarios": {
+        "zero": 0,
+        "low": 0,
+        "medium": 1,
+        "high": 1
+      },
+      "c06DesignRule": "仅作为可选典藏纪念物展示，严禁消耗唯一物品，严禁作为主线或战力硬门槛。"
+    }
+  ]
+}

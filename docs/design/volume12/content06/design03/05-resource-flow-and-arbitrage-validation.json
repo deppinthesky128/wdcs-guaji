@@ -1,0 +1,74 @@
+{
+  "stage": "Stage XII-CONTENT-06-DESIGN-03",
+  "wp": "WP-D03-04",
+  "generatedAt": "2026-12-20T00:15:00.000Z",
+  "status": "DESIGN_CALIBRATED_CANDIDATE",
+  "dagValidation": {
+    "nodeCount": 7,
+    "edgeCount": 6,
+    "isAcyclicDag": true,
+    "topologicalOrder": [
+      "mat_v12_dao_trace_residue",
+      "mat_jidao_ash",
+      "mat_beyond_jidao_spark",
+      "mat_v12_c06_purification_essence",
+      "mat_v12_c06_era_origin_shard",
+      "mat_v12_c06_primordial_law_crystal",
+      "mat_v12_c06_wan_dao_crystal"
+    ],
+    "reverseEdgesPresent": false,
+    "loopMultiplicationPossible": false
+  },
+  "arbitrageChecks": [
+    {
+      "recipeId": "rec_c06_essence_to_shard",
+      "inputEssenceEquivalent": 5,
+      "outputEssenceEquivalent": 5,
+      "netGain": 0,
+      "isPositiveArbitrage": false,
+      "isNegativeCost": false
+    },
+    {
+      "recipeId": "rec_c06_shard_to_law",
+      "inputEssenceEquivalent": 20,
+      "outputEssenceEquivalent": 20,
+      "netGain": 0,
+      "isPositiveArbitrage": false,
+      "isNegativeCost": false
+    },
+    {
+      "recipeId": "rec_c06_law_to_wandao",
+      "inputEssenceEquivalent": 80,
+      "outputEssenceEquivalent": 80,
+      "netGain": 0,
+      "isPositiveArbitrage": false,
+      "isNegativeCost": false
+    },
+    {
+      "recipeId": "rec_v12_c06_residue_to_essence",
+      "inputEssenceEquivalent": 10,
+      "outputEssenceEquivalent": 10,
+      "netGain": 0,
+      "isPositiveArbitrage": false,
+      "isNegativeCost": false
+    },
+    {
+      "recipeId": "rec_v12_c06_ash_to_era_shard",
+      "inputEssenceEquivalent": 5,
+      "outputEssenceEquivalent": 5,
+      "netGain": 0,
+      "isPositiveArbitrage": false,
+      "isNegativeCost": false
+    },
+    {
+      "recipeId": "rec_v12_c06_spark_to_wandao",
+      "inputEssenceEquivalent": 80,
+      "outputEssenceEquivalent": 80,
+      "netGain": 0,
+      "isPositiveArbitrage": false,
+      "isNegativeCost": false
+    }
+  ],
+  "zeroArbitrageProven": true,
+  "design01MaterialDagPreserved": true
+}
