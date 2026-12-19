@@ -86,6 +86,8 @@ export function isV12C05CombatMechMonster(monsterId: string | undefined | null):
 
 export function clearV12C05CombatRuntime(state: GameState): void {
   state.combat.c05Mech = undefined;
+  // IMPL-D: clear Plateau terminal runtime alongside C05 runtime
+  state.combat.c05TerminalMech = undefined;
 }
 
 // ---------------------------------------------------------------------------

@@ -53,6 +53,7 @@ import {
 } from './volume12AncestorLifecycleSystem';
 import {
   advanceAltarBreakWindow,
+  applyV12Corruption,
   checkGlobalSaveWriteAccess,
   checkV12AltarAuthority,
   checkV12CopperCoffinLordUnlock,
@@ -120,6 +121,12 @@ import {
   tickV12C05CombatMechanics,
 } from './volume12C05CombatMech';
 import { settleV12C05CombatVictoryRewards } from './volume12Content05System';
+import {
+  V12_C05_PLATEAU_ID,
+  V12_C05_PLATEAU_MECH,
+  initV12C05TerminalMechState,
+  tickV12C05TerminalMechanics,
+} from './volume12Content05TerminalSystem';
 import {
   isV12C04StageActivatedInBuild,
   syncV12C04CollectionTitles,
@@ -482,6 +489,7 @@ export function startCombatActivity(
   state.combat.c03Mech = initV12C03MechState(state, monster);
   state.combat.c04Mech = initV12C04MechState(state, monster);
   state.combat.c05Mech = initV12C05MechState(state, monster);
+  state.combat.c05TerminalMech = initV12C05TerminalMechState(state, monster);
   state.combat.daoRuntime = undefined;
 
   // Auto-switch preset on boss if configured
@@ -637,6 +645,19 @@ export function tickCombat(
   now?: number
 ): { playerHit: boolean; monsterHit: boolean; killed: boolean } {
   return combatFrame(state, dt, rng, now);
+}
+
+function scalePlayerDamageToTerminalBoss(
+  state: GameState,
+  monster: MonsterDefinition,
+  rawDamage: number
+): number {
+  if (monster.id !== V12_C05_PLATEAU_ID) return rawDamage;
+  const battle = state.volume12?.altarFinalBattle;
+  const windowOpen =
+    (battle?.sourceBreakWindowSec ?? 0) > 0 && Boolean(battle?.interferenceBlocked);
+  if (windowOpen) return Math.max(1, Math.round(rawDamage));
+  return Math.max(1, Math.round(rawDamage * 0.001));
 }
 
 function applyNonPhasePlayerDamageWithC03(
@@ -946,6 +967,12 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
   if (!state.combat.c05Mech || state.combat.c05Mech.monsterId !== monster.id) {
     state.combat.c05Mech = initV12C05MechState(state, monster);
   }
+  if (
+    monster.id === V12_C05_PLATEAU_ID &&
+    (!state.combat.c05TerminalMech || state.combat.c05TerminalMech.monsterId !== monster.id)
+  ) {
+    state.combat.c05TerminalMech = initV12C05TerminalMechState(state, monster);
+  }
 
   // Finite revival recondense pause: both sides pause attacks while ambient corruption continues
   if (state.combat.c03Revival && state.combat.c03Revival.recondensingRemainingSec > 0) {
@@ -1001,6 +1028,36 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       appendLog(state, 'combat', l.message, l.highlight);
     }
   }
+  if (monster.id === V12_C05_PLATEAU_ID && state.combat.c05TerminalMech) {
+    const tTick = tickV12C05TerminalMechanics(state, monster, dt);
+    for (const l of tTick.logs) appendLog(state, 'combat', l.message, l.highlight);
+    const tm = state.combat.c05TerminalMech;
+    for (const pulse of tTick.erosionPulses) {
+      const eroRes = applyV12Corruption(state, pulse.baseAmount, monster.mapId, {
+        isOffline: false,
+        now: resolvedNow,
+        sourceLabel: pulse.label,
+      });
+      tm.totalNetErosion += eroRes.netDelta;
+    }
+    if (tTick.finalCounterTriggered && state.currentHp > 0) {
+      const derivedNow = computeDerivedStats(state);
+      const rawCounter = Math.max(
+        1,
+        Math.round(derivedNow.maxHp * V12_C05_PLATEAU_MECH.finalCounterPlayerMaxHpRatio)
+      );
+      const applied = Math.min(state.currentHp, rawCounter);
+      state.currentHp = Math.max(0, state.currentHp - applied);
+      tm.totalFinalCounterDamage += applied;
+      if (state.currentHp <= 0) {
+        if (state.activity.mapId === VOLUME12_ALTAR_FINAL_MAP_ID && state.volume12?.altarFinalBattle?.active) {
+          retreatAltarFinalBattle(state, resolvedNow);
+          state.currentHp = Math.max(1, Math.round(derivedNow.maxHp * 0.35));
+          return result;
+        }
+      }
+    }
+  }
 
   const effBossStats = isMultiPhase
     ? getEffectiveBossStats(monster, state.combat.bossPhaseState)
@@ -1011,6 +1068,11 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         dmgReductionBonus: 0,
         ignoreDefRate: monster.ignoreDefRate ?? 0,
       };
+  if (monster.id === V12_C05_PLATEAU_ID) {
+    // 原初物质祭柱：高原意识 DEF -15%（同时作用于技能与普攻计算）
+    const nodes = state.volume12?.altarFinalBattle?.nodesRemaining;
+    if (Array.isArray(nodes) && nodes[1] === false) effBossStats.def *= 0.85;
+  }
   const v12C03Mods = getV12C03BossRuntimeModifiers(
     monster,
     state.combat.bossPhaseState,
@@ -1030,8 +1092,12 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         0,
         stats.def * (1 - ignoreDef) * (1 - v12C03Mods.playerDefSuppressRatio)
       );
-      const effectiveSkBossAtk =
+      let effectiveSkBossAtk =
         v12C03Mods.xiandiAtkOverride ?? effBossStats.atk * v12C03Mods.atkMult;
+      if (monster.id === V12_C05_PLATEAU_ID && state.combat.bossPhaseState?.currentPhaseIndex === 2) {
+        const nodes = state.volume12?.altarFinalBattle?.nodesRemaining;
+        if (Array.isArray(nodes) && nodes[1] === false) effectiveSkBossAtk *= 0.85;
+      }
       const rawSkDmg = Math.max(1, effectiveSkBossAtk * sk.dmgMultiplier - effectivePlayerDef * 0.65);
       const v11DmgTakenMult = getV11CorruptionDamageTakenMult(state, monster, state.activity.mapId);
       const v12MechSk = evaluateV12CombatMechFactor(state, monster);
@@ -1337,9 +1403,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         !isPlateauBoss ||
         ((state.volume12?.altarFinalBattle?.sourceBreakWindowSec ?? 0) > 0 &&
           Boolean(state.volume12?.altarFinalBattle?.interferenceBlocked));
-      const effectiveAttackDmg = plateauWindowOpen
-        ? finalDmg
-        : Math.max(1, Math.round(finalDmg * 0.001));
+      const effectiveAttackDmg = scalePlayerDamageToTerminalBoss(state, monster, finalDmg);
 
       let dealtForLeech = effectiveAttackDmg;
       if (isMultiPhase && state.combat.bossPhaseState) {
@@ -1583,9 +1647,10 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
             );
             if (isMultiPhase && state.combat.bossPhaseState) {
               const preNirvana = Boolean(state.combat.c03Mech?.phoenixNirvanaUsed);
+              const plateauStrikeDmg = scalePlayerDamageToTerminalBoss(state, monster, strikeDmg);
               const compressed = Math.max(
                 1,
-                Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(strikeDmg, monster), monster))
+                Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(plateauStrikeDmg, monster), monster))
               );
               const sRes = applyDamageWithPhaseLocks(
                 monster,
@@ -1641,9 +1706,10 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         );
         if (isMultiPhase && state.combat.bossPhaseState) {
           const preNirvana = Boolean(state.combat.c03Mech?.phoenixNirvanaUsed);
+          const plateauCounterHit = scalePlayerDamageToTerminalBoss(state, monster, counterHit);
           const compressedCounter = Math.max(
             1,
-            Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(counterHit, monster), monster))
+            Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(plateauCounterHit, monster), monster))
           );
           const cRes = applyDamageWithPhaseLocks(
             monster,
@@ -1698,9 +1764,13 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         0,
         stats.def * (1 - ignoreDef) * (1 - postHitMods.playerDefSuppressRatio)
       );
-      const effectiveMonsterAtk =
+      let effectiveMonsterAtk =
         postHitMods.xiandiAtkOverride ??
         effBossStats.atk * postHitMods.atkMult * c04Mods.atkMult * c05Mods.atkMult;
+      if (monster.id === V12_C05_PLATEAU_ID && state.combat.bossPhaseState?.currentPhaseIndex === 2) {
+        const nodes = state.volume12?.altarFinalBattle?.nodesRemaining;
+        if (Array.isArray(nodes) && nodes[1] === false) effectiveMonsterAtk *= 0.85;
+      }
       const defCoeff = monster.isV11WeirdEntity ? 0.72 : 0.65;
       const rawMonsterDmg = Math.max(1, effectiveMonsterAtk - effectivePlayerDef * defCoeff);
       const mitCap = hasDao && stats.dmgReduction > 0.55 ? Math.min(0.85, stats.dmgReduction + 0.23) : 0.78;
@@ -1795,9 +1865,10 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         );
         if (isMultiPhase && state.combat.bossPhaseState) {
           const preNirvana = Boolean(state.combat.c03Mech?.phoenixNirvanaUsed);
+          const plateauReflectDmg = scalePlayerDamageToTerminalBoss(state, monster, reflectDmg);
           const compressed = Math.max(
             1,
-            Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(reflectDmg, monster), monster))
+            Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(plateauReflectDmg, monster), monster))
           );
           const rRes = applyDamageWithPhaseLocks(
             monster,
@@ -1849,9 +1920,10 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         );
         if (isMultiPhase && state.combat.bossPhaseState) {
           const preNirvana = Boolean(state.combat.c03Mech?.phoenixNirvanaUsed);
+          const plateauRetal = scalePlayerDamageToTerminalBoss(state, monster, retal);
           const compressedRetal = Math.max(
             1,
-            Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(retal, monster), monster))
+            Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(plateauRetal, monster), monster))
           );
           const rRes = applyDamageWithPhaseLocks(
             monster,
@@ -2190,7 +2262,11 @@ function handleMonsterDefeated(
       victoryEventId: c05VictoryEventId,
       victorySource: 'online_combat',
     });
-    if (isV12C05CombatMechMonster(monster.id) || monster.id === 'v12_mob_altar_zealot_emperor') {
+    if (
+      isV12C05CombatMechMonster(monster.id) ||
+      monster.id === 'v12_mob_altar_zealot_emperor' ||
+      monster.id === V12_C05_PLATEAU_ID
+    ) {
       const c05Rewards = settleV12C05CombatVictoryRewards(state, monster, {
         now: defeatNow,
         wasFirstDefeat: wasFirstBossDefeat,

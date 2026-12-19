@@ -2,6 +2,12 @@ import { simulatePeriodicEncounter } from './combatSystem';
 import { isV12C03CombatMechMonster } from './volume12C03CombatMech';
 import { isV12C04CombatMechMonster } from './volume12C04CombatMech';
 import { applyV12C05PostDamageHooks, isV12C05CombatMechMonster } from './volume12C05CombatMech';
+import {
+  V12_C05_PLATEAU_ID,
+  getV12C05PlateauCondensationReduction,
+  getV12C05PlateauOutputSuppressRatio,
+  getV12C05PlateauShieldHealMults,
+} from './volume12Content05TerminalSystem';
 import { ITEMS } from '../data/items';
 import { isV12OnlineOnlyEndgameTarget } from '../data/volume12WorldData';
 import {
@@ -146,9 +152,20 @@ export function applyDamageWithPhaseLocks(
 
   const channel = options?.state && runtime.mechElapsedSec !== undefined
     ? evaluateV12ChannelBossAttenuation(options.state, monster) : undefined;
-  const shieldMult = (options?.v12AncestorAttenuation?.shieldMult ?? 1) * (channel?.shieldMult ?? 1);
+  let shieldMult = (options?.v12AncestorAttenuation?.shieldMult ?? 1) * (channel?.shieldMult ?? 1);
   const dmgReductionMult = (options?.v12AncestorAttenuation?.dmgReductionMult ?? 1) * (channel?.dmgReductionMult ?? 1);
-  const healMult = (options?.v12AncestorAttenuation?.healMult ?? 1) * (channel?.reviveMult ?? 1);
+  let healMult = (options?.v12AncestorAttenuation?.healMult ?? 1) * (channel?.reviveMult ?? 1);
+  if (monster.id === V12_C05_PLATEAU_ID && options?.state) {
+    // WP-D03/D05: four pillar weaken + frozen K08/K09 prep + P1 condensation + P3 suppression
+    const sh = getV12C05PlateauShieldHealMults(options.state);
+    shieldMult *= sh.shieldMult;
+    healMult *= sh.healMult;
+    const condRed = getV12C05PlateauCondensationReduction(options.state);
+    const suppDrop = getV12C05PlateauOutputSuppressRatio(options.state);
+    if (condRed > 0 || suppDrop > 0) {
+      rawDamage = Math.max(1, Math.round(rawDamage * (1 - condRed) * (1 - suppDrop)));
+    }
+  }
 
   const phase = getActiveBossPhaseDef(monster, runtime);
   const window = phase?.playerOutputDebuff;
@@ -230,15 +247,33 @@ export function applyDamageWithPhaseLocks(
       runtime.shieldHp = newShield;
       runtime.shieldMaxHp = newShield;
       runtime.invulnerableRemainingSec = nextPhase.invulnerableSec ?? 0;
+      let plateauAppliedHeal = 0;
       if (typeof nextPhase.onEnterHealRatio === 'number' && Number.isFinite(nextPhase.onEnterHealRatio) && nextPhase.onEnterHealRatio > 0) {
         const clampedHealRatio = Math.min(0.35, Math.max(0, nextPhase.onEnterHealRatio));
         const healAmount = Math.round(monster.hp * clampedHealRatio * healMult);
+        const hpBeforeHeal = nextHp;
         if (runtime.channelTotals) {
           revivalHeal = Math.min(monster.hp - nextHp, healAmount);
           runtime.channelTotals.revivalHeal += revivalHeal;
           runtime.channelTotals.revivals++;
         }
         nextHp = Math.min(monster.hp, nextHp + healAmount);
+        plateauAppliedHeal = Math.max(0, nextHp - hpBeforeHeal);
+      }
+      if (monster.id === V12_C05_PLATEAU_ID && options?.state) {
+        const tm = options.state.combat.c05TerminalMech;
+        if (tm && tm.monsterId === monster.id) {
+          tm.phaseIndex = Math.max(tm.phaseIndex, nextPhase.phaseIndex);
+          tm.shieldTriggersUsed += 1;
+          tm.phaseShieldApplied[nextPhase.phaseIndex] = newShield;
+          if (plateauAppliedHeal > 0) {
+            tm.healTriggersUsed += 1;
+            tm.totalHealAmount += plateauAppliedHeal;
+            tm.totalHealMaxHpRatio = tm.totalHealAmount / Math.max(1, monster.hp);
+            tm.phaseHealApplied[nextPhase.phaseIndex] = plateauAppliedHeal;
+          }
+
+        }
       }
       for (const sk of nextPhase.skills ?? []) {
         runtime.bossSkillCooldowns[sk.id] = sk.cooldownSec * 0.6;
