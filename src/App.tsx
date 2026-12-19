@@ -4538,6 +4538,26 @@ export default function App() {
               });
               soundEngine.playClick();
             }}
+            onChallengeAncestor={(ancestorId) => {
+              let started = false;
+              mutateGame((d) => {
+                const target = MONSTERS[ancestorId];
+                if (!target || !target.mapId) {
+                  showToast('未找到该始祖的合法挑战区域。');
+                  return;
+                }
+                const res = startCombatActivity(d, target.mapId, ancestorId, false);
+                if (!res.ok) {
+                  showToast(res.reason ?? '当前无法挑战该始祖。');
+                  return;
+                }
+                started = true;
+                persistIfFormal(d);
+                showToast(`已进入【${target.name}】的合法挑战。`);
+              });
+              if (started) setActiveTab('combat');
+              soundEngine.playClick();
+            }}
             onTriggerAltarBattle={(route) => {
               mutateGame((d) => {
                 const res = triggerAltarFinalBattle(d, route);

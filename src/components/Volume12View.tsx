@@ -55,6 +55,12 @@ import {
 } from '../game/systems/volume12System';
 import { getV12AncestorLifecycleOverview } from '../game/systems/volume12AncestorLifecycleSystem';
 import {
+  V12_C05_ALTAR_SOURCES,
+  V12_C05_PLATEAU_PHASE_NAMES,
+  getV12C05PlateauWeakenModifiers,
+  resolveV12C05TerminalPrepSnapshot,
+} from '../game/systems/volume12Content05TerminalSystem';
+import {
   VOLUME12_C03_CHAPTER_META,
   VOLUME12_C03_L2_CONTINUOUS_NODE_IDS,
   VOLUME12_C03_NODE_MAP,
@@ -186,6 +192,15 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const c05Lifecycle = getV12AncestorLifecycleOverview(state, deterministicNow);
   const c05Seal = c05Overview.seal;
   const c05Ent = c05Overview.entitlements;
+  const c05EntSourceSet = new Set<string>(
+    ((c05Ent?.records ?? []) as Array<{ sourceId?: string }>).map((r) => String(r.sourceId ?? ''))
+  );
+  const terminalPrep = resolveV12C05TerminalPrepSnapshot(state);
+  const terminalWeaken = getV12C05PlateauWeakenModifiers(state);
+  const terminalPlateauMech =
+    state.combat?.c05TerminalMech?.monsterId === 'v12_boss_plateau_consciousness'
+      ? state.combat.c05TerminalMech
+      : null;
   const shatterReadiness = endgameOverview.shatterReadiness;
   const copperCoffinStatus = endgameOverview.copperCoffinStatus;
   const calmBreathStatus = getV12C03CalmBreathStatus(state, deterministicNow);
@@ -2840,8 +2855,11 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
               <span className={c05CombatPrep.k05Cleared ? 'text-[#67B996]' : 'text-[#8E8677]'}>K05 黑暗法则解构（祁烬/桓幽/娄殇）：{c05CombatPrep.k05Cleared ? '已就绪' : '未取得'}</span>
               <span className={c05CombatPrep.k06Cleared ? 'text-[#67B996]' : 'text-[#8E8677]'}>K06 高原复生逆演（冥衍/胥厄）：{c05CombatPrep.k06Cleared ? '已就绪' : '未取得'}</span>
               <span className={c05CombatPrep.k07Cleared ? 'text-[#67B996]' : 'text-[#8E8677]'}>K07 始祖意识交叉验证（晁寂/夔荒）：{c05CombatPrep.k07Cleared ? '已就绪' : '未取得'}</span>
+              <span className={terminalPrep.k08Cleared ? 'text-[#67B996]' : 'text-[#8E8677]'}>K08 四源结构解构（四柱/阶段护盾 -15%）：{terminalPrep.k08Cleared ? '已就绪' : '未取得'}</span>
+              <span className={terminalPrep.k09Cleared ? 'text-[#67B996]' : 'text-[#8E8677]'}>K09 高原修复逆演（阶段回血 -25%）：{terminalPrep.k09Cleared ? '已就绪' : '未取得'}</span>
+              <span className={terminalPrep.k10Cleared ? 'text-[#67B996]' : 'text-[#8E8677]'}>K10 原初破源推演（凝缩/共振侵蚀 -30%）：{terminalPrep.k10Cleared ? '已就绪' : '未取得'}</span>
             </div>
-            <div className="text-[10px] text-[#8E8677]">准备证据来自真实机关全阶段完成记录（XII-22 K02 / XII-23 K04~K07）；未完成准备仍可合法挑战。K08~K10 属高原意识/四柱机制，保留至 IMPL-D。</div>
+            <div className="text-[10px] text-[#8E8677]">准备证据来自真实机关全阶段完成记录（XII-22 K02 / XII-23 K04~K07 / XII-24 K08~K10），开战冻结快照；K08~K10 不阻塞主线与真结局，不替代六先贤印记。</div>
           </div>
 
           <div className="px-2 py-1.5 rounded-xs border border-[#C9A96E]/25 bg-[#141822] text-[11px] space-y-1" data-testid="v12-c05-ancestor-lifecycle-panel">
@@ -3022,10 +3040,10 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             reopenCooldown <= 0 &&
             sageRemaining > 0;
           return (
-          <div className="space-y-3 pt-2 border-t border-[#E8E2D5]/10">
+          <div className="space-y-3 pt-2 border-t border-[#E8E2D5]/10" data-testid="v12-c05-altar-final-hud">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs text-[#E5A95E]">
-                独立终局战斗状态进行中（路线：{battle.route === 'sages' ? '借先贤之力' : '强攻破源'}）
+                独立终局战斗状态进行中（路线：{battle.route === 'sages' ? '借先贤之力' : '强攻破源'}） · 当前攻击目标：{battle.nodesRemaining.findIndex(Boolean) >= 0 ? V12_C05_ALTAR_SOURCES[battle.nodesRemaining.findIndex(Boolean)]?.name : '高原意识'}
               </span>
               <span
                 className={`text-[11px] px-2 py-0.5 rounded-xs border ${
@@ -3035,10 +3053,10 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                 }`}
               >
                 {windowIsOpen
-                  ? `破源窗口开启（${battle.sourceBreakWindowSec.toFixed(1)}s · 真实伤害）`
+                  ? `破源窗口开启（剩余 ${battle.sourceBreakWindowSec.toFixed(1)}s · 真实伤害）`
                   : reopenCooldown > 0
-                    ? `本源护盾激活（99.9% 减伤 · 重开冷却 ${reopenCooldown.toFixed(1)}s）`
-                    : '本源护盾激活（99.9% 减伤）'}
+                    ? `本源护盾激活（非窗口伤害×0.001 · 重开冷却 ${reopenCooldown.toFixed(1)}s）`
+                    : '本源护盾激活（非窗口伤害×0.001）'}
               </span>
             </div>
 
@@ -3046,6 +3064,10 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
               {([0, 1, 2, 3] as const).map((nodeIdx) => {
                 const remaining = Boolean(battle.nodesRemaining[nodeIdx]);
                 const hp = battle.nodeHp[nodeIdx] ?? 0;
+                const src = V12_C05_ALTAR_SOURCES[nodeIdx];
+                const maxHp = src?.maxHp ?? 0;
+                const rewardSettled = c05EntSourceSet.has(src?.rewardSourceId ?? '');
+                const target = remaining && battle.nodesRemaining.findIndex(Boolean) === nodeIdx;
                 return (
                   <div
                     key={nodeIdx}
@@ -3056,13 +3078,17 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#F5EFE3] font-medium">本源节点 {nodeIdx + 1}</span>
-                      <span className={remaining ? 'text-[#E5A95E]' : 'text-[#67B996]'}>
-                        {remaining ? '未击碎' : '已击碎'}
+                      <span className="text-[#F5EFE3] font-medium">{src?.name ?? `本源节点 ${nodeIdx + 1}`}</span>
+                      <span className={remaining ? (target ? 'text-[#E5A95E]' : 'text-[#A8A090]') : 'text-[#67B996]'}>
+                        {remaining ? (target ? '当前目标' : '未击碎') : '已击碎'}
                       </span>
                     </div>
                     <div className="text-[11px] font-num text-[#A8A090]">
-                      剩余耐久：{remaining ? formatCompactCn(hp) : '0'}
+                      HP：{remaining ? formatCompactCn(hp) : '0'} / {formatCompactCn(maxHp)}
+                    </div>
+                    <div className="text-[10px] text-[#8E8677]">{src?.effectSummary}</div>
+                    <div className="text-[10px] text-[#8E8677]">
+                      首破权益（1,600 点）：{rewardSettled ? '已合法结算' : remaining ? '摧毁后结算' : '未结算'}
                     </div>
                     <button
                       type="button"
@@ -3082,6 +3108,23 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                   </div>
                 );
               })}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] text-[#A8A090]">
+              <div className="px-2 py-1 rounded-xs border border-[#E8E2D5]/10 bg-[#11141B]">
+                四柱机制进度：已摧毁 {terminalWeaken.destroyedCount}/4 · 闭窗修复率 {(terminalWeaken.closeRepairRatio * 100).toFixed(0)}% · 闭窗反击 {(battle.windowCloseCounterCount ?? 0)} 次（累计 {(terminalPlateauMech?.windowCloseCounterTotal ?? 0)} 伤害） · 本次闭窗修复累计 {(terminalPlateauMech?.windowCloseRepairTotal ?? 0)}
+              </div>
+              <div className="px-2 py-1 rounded-xs border border-[#E8E2D5]/10 bg-[#11141B]">
+                战前准备：K08 {terminalPrep.k08Cleared ? '已冻结生效' : '未取得'} · K09 {terminalPrep.k09Cleared ? '已冻结生效' : '未取得'} · K10 {terminalPrep.k10Cleared ? '已冻结生效' : '未取得'} · 准备不改变 Boss 三围/窗口常量
+              </div>
+              <div className="px-2 py-1 rounded-xs border border-[#E8E2D5]/10 bg-[#11141B]">
+                {state.activity.type === 'combat' && state.combat.activeMonsterId === 'v12_boss_plateau_consciousness'
+                  ? `高原意识阶段：${V12_C05_PLATEAU_PHASE_NAMES[(terminalPlateauMech?.phaseIndex ?? 1) as 1 | 2 | 3 | 4]} · 护盾 ${formatCompactCn(state.combat.bossPhaseState?.shieldHp ?? 0)} · 凝缩 ${terminalPlateauMech?.condensationTriggers ?? 0} 次 · 共振 ${terminalPlateauMech?.resonancePulseCount ?? 0} 次 · 压制 ${terminalPlateauMech?.suppressionTriggers ?? 0} 次 · 有限反击 ${terminalPlateauMech?.finalCounterUsed ?? 0}/2 · 侵蚀累计 +${(terminalPlateauMech?.totalNetErosion ?? 0).toFixed(1)}`
+                  : '高原意识尚未现身：击碎全部 4 枚祭柱后可在 XII-24 挑战（在线终局专属，离线不可生成胜利）。'}
+              </div>
+              <div className="px-2 py-1 rounded-xs border border-[#E8E2D5]/10 bg-[#11141B]">
+                高原意识首杀权益（6,500 点）：{c05EntSourceSet.has('c05_ledger_plateau_consciousness_first') ? '已合法结算' : '未结算'} · 真结局联合事务权益（13,000 点）：{c05EntSourceSet.has('c05_ledger_ten_ancestors_permanent_termination') ? '已合法结算' : '未结算'} · 真结局条件 {shatterReadiness.conditions.filter((c) => c.met).length}/11
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
