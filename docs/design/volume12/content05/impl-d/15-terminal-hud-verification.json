@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "xii-content05-impl-d-hud-verification-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:15:15.871Z",
+  "verificationMethod": "RUNTIME_VERIFIED + SSR_VERIFIED（renderToStaticMarkup + 生产状态/回调）",
+  "records": {
+    "hudChecks": {
+      "hudRoot": true,
+      "fourSourceNames": true,
+      "hpAndMaxHp": true,
+      "destroyedStatus": true,
+      "currentTarget": true,
+      "mechanismDescriptions": true,
+      "windowRemaining": true,
+      "windowClosedStatus": true,
+      "reopenRemainingAndCooldown": true,
+      "closeRepairAndCounter": true,
+      "plateauPhase": true,
+      "plateauShield": true,
+      "corruptionPressure": true,
+      "prepEffect": true,
+      "firstRewardStatus": true,
+      "retreatButton": true,
+      "endingConditions": true,
+      "noFakeRepeatReward": true
+    },
+    "allHudChecksPass": true,
+    "ancestorPanel": {
+      "panelPresent": true,
+      "challengeButtonPresent": true,
+      "appWiringPresent": true,
+      "cooldownBlockedByProduction": true
+    },
+    "browserVerified": false,
+    "ssrVerified": true,
+    "boundaryNote": "当前环境未执行真实浏览器交互（browserVerified=false）；已执行 React SSR、生产权限/生命周期回调行为断言与 App 回调接线核验。"
+  }
+}

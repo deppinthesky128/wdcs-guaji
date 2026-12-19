@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "xii-content05-impl-d-terminal-authority-map-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:09:24.137Z",
+  "verificationMethod": "SOURCE_VERIFIED + RUNTIME_VERIFIED（生产函数与真实 tickCombat/attackAltarSourceNode 路径）",
+  "records": {
+    "authorityOrder": [
+      "GPT任务书最新裁决",
+      "R1 11 位 Boss 正式三围",
+      "CONTENT-05 正式冻结配置",
+      "生产事实",
+      "原候选配置"
+    ],
+    "persistedState": {
+      "altarFinalBattle": "v12.altarFinalBattle (active/route/nodesRemaining[0..3]/nodeHp[0..3]/nodeWindowExtended[0..3]/sourceBreakWindowSec/interferenceBlocked/sageReopenUsedCount/sageReopenEventIds/windowReopenCooldownSec/windowLastTickAt/windowCloseCounterCount/tenAncestorsDefeatedInFinal/playerDeliveredFinalShatter/ancestorsTerminated)",
+      "rewards": "v12.c05.entitlements / settledSourceIds (pendingC05AttrEntitlements)",
+      "plateauKill": "state.defeatedBosses + codex.monsters + altarFinalBattle final booleans + recordV12CombatVictory",
+      "ending": "v12.endingReached / endingHistory / endingLocked / copperCoffinLordPrereqUnlocked + flags"
+    },
+    "entryPoints": [
+      {
+        "domain": "四源祭柱攻击",
+        "function": "attackAltarSourceNode(state,index,rawDamage,now)",
+        "file": "src/game/systems/volume12System.ts",
+        "notes": "单一节点HP权威；窗口开=1.18(锚源印)/1；窗口关=×0.001；摧毁→+6s（每柱一次）/首破权益1600点/flag"
+      },
+      {
+        "domain": "破源窗口推进与闭窗",
+        "function": "advanceAltarBreakWindow(state,dt,opts)",
+        "file": "src/game/systems/volume12System.ts",
+        "notes": "在线 engine/combatFrame 与离线 offlineSystem 统一入口；闭窗修复/护盾/反击/冷却"
+      },
+      {
+        "domain": "先贤重开窗口",
+        "function": "reopenAltarBreakWindowWithSageResonance(state,now,opts)",
+        "file": "src/game/systems/volume12System.ts",
+        "notes": "18s×2，冷却12s，事件ID幂等；撤退/重进保留已用次数"
+      },
+      {
+        "domain": "终局战触发",
+        "function": "triggerAltarFinalBattle(state,route,now)",
+        "file": "src/game/systems/volume12System.ts",
+        "notes": "P10+C01–C10+4柱；force20s / sages35s"
+      },
+      {
+        "domain": "撤退",
+        "function": "retreatAltarFinalBattle(state,now)",
+        "file": "src/game/systems/volume12System.ts",
+        "notes": "保留四柱/重开/权益；返回 XII-22"
+      },
+      {
+        "domain": "高原意识挑战",
+        "function": "startCombatActivity + checkBossAvailability + tickCombat",
+        "file": "src/game/systems/combatSystem.ts",
+        "notes": "online-only；P10+M24+active+readyForFinalBoss；四阶段/护盾/回血/窗口0.001"
+      },
+      {
+        "domain": "高原意识四阶段机制",
+        "function": "applyDamageWithPhaseLocks / tickV12C05TerminalMechanics",
+        "file": "src/game/systems/bossPhaseEngine.ts; src/game/systems/volume12Content05TerminalSystem.ts",
+        "notes": "阶段锁血/护盾/回血/凝缩/共振侵蚀/压制/有限反击；状态独立 c05TerminalMech"
+      },
+      {
+        "domain": "终局权益",
+        "function": "settleV12C05SourceEntitlement / settleV12C05CombatVictoryRewards",
+        "file": "src/game/systems/volume12Content05System.ts",
+        "notes": "四柱 altars 6400点、高原意识 6500点、真结局联合 13000点；金额只读冻结账本"
+      },
+      {
+        "domain": "真结局与永久寂灭",
+        "function": "resolveVolume12Ending(\"shatter_origin\") → applyV12AncestorPermanentTermination",
+        "file": "src/game/systems/volume12System.ts; volume12AncestorLifecycleSystem.ts",
+        "notes": "C01–C11 原子事务 + 13,000点仅一次 + 失败全量回滚"
+      },
+      {
+        "domain": "暂封黑暗",
+        "function": "executeV12C05WorldSeal",
+        "file": "src/game/systems/volume12System.ts",
+        "notes": "SEAL_R1–R6；不永久寂灭、不发13000点、不解铜棺；可后续单向升级"
+      },
+      {
+        "domain": "存档/导入",
+        "function": "sanitizeV12AltarAndAncestors / sanitizeV12C05State / importEncryptedSave",
+        "file": "src/game/systems/volume12System.ts; volume12Content05State.ts",
+        "notes": "节点HP/存活一致性清洗、伪造完成/寂灭拒绝、Schema 9/WDCS1"
+      },
+      {
+        "domain": "UI",
+        "function": "Volume12View (v12-c05-altar-final-hud / v12-c05-ancestor-lifecycle-panel) + App onChallengeAncestor",
+        "file": "src/components/Volume12View.tsx; src/App.tsx",
+        "notes": "只读权威状态；SSR验证；无第二套倒计时"
+      }
+    ],
+    "singleTimers": {
+      "breakWindow": "altarFinalBattle.sourceBreakWindowSec + windowLastTickAt + windowReopenCooldownSec",
+      "plateauMechanics": "state.combat.c05TerminalMech (ephemeral combat runtime only)",
+      "ancestorRevival": "state.bossRespawns[id] (5400s single authority, unchanged)",
+      "noSecondSystem": true
+    }
+  }
+}

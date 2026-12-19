@@ -1,0 +1,4586 @@
+{
+  "schemaVersion": "xii-content05-impl-d-combat-matrix-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:13:11.019Z",
+  "engine": "production tickCombat (10Hz deterministic) + attackAltarSourceNode + triggerAltarFinalBattle + reopenAltarBreakWindowWithSageResonance",
+  "panelRef": "07-legal-terminal-panel-provenance.json",
+  "configRef": "09-final-terminal-balance-config.json",
+  "counters": {
+    "terminalRows": 33,
+    "fiveSeedRowsPerPanel": 5,
+    "seeds": [
+      7,
+      42,
+      99,
+      12345,
+      777
+    ],
+    "realIndependentRuns": 34,
+    "reopensIncludedInEachWin": true
+  },
+  "baseline99Reference": {
+    "note": "R1 11 位 Boss 在 IMPL-D 零改动（三围见 09 对账），原 99 场基础矩阵继续有效；本阶段终局新矩阵见 rows。",
+    "source": "docs/design/volume12/content05/balance-r1/06-final-combat-runtime-matrix.json",
+    "sections": {
+      "baseline99": {
+        "WIN": 75,
+        "LOSS": 24
+      },
+      "protectorFullPrep_5seed": {
+        "WIN": 15
+      },
+      "protectorNoPrep_5seed": {
+        "WIN": 15
+      },
+      "protectorPartialPrep": {
+        "WIN": 5
+      },
+      "protectorRecoveryTech": {
+        "WIN": 5
+      },
+      "recommendedNoCrown_5seed": {
+        "WIN": 150
+      },
+      "crownGrowth_5seed": {
+        "WIN": 100
+      },
+      "firstChallengeD1_5seed": {
+        "WIN": 10,
+        "LOSS": 40
+      },
+      "lowConfigL3_5seed": {
+        "WIN": 15,
+        "LOSS": 35
+      },
+      "ancestorNoPrep": {
+        "WIN": 30
+      },
+      "ancestorPartialPrep": {
+        "WIN": 10
+      },
+      "recoveryCompare": {
+        "WIN": 36
+      },
+      "offline": {
+        "WIN": 11
+      }
+    }
+  },
+  "tracks": {
+    "fullPrepFiveSeeds": [
+      {
+        "panelId": "D2",
+        "seed": 7,
+        "result": "TIMEOUT",
+        "altarTimeSec": 47.6,
+        "plateauTimeSec": 160.6,
+        "totalTimeSec": 208.2,
+        "minHpRatio": 0.0002,
+        "phases": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "panelId": "D2",
+        "seed": 42,
+        "result": "TIMEOUT",
+        "altarTimeSec": 47.6,
+        "plateauTimeSec": 166.6,
+        "totalTimeSec": 214.2,
+        "minHpRatio": 0.0027,
+        "phases": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "panelId": "D2",
+        "seed": 99,
+        "result": "TIMEOUT",
+        "altarTimeSec": 47.6,
+        "plateauTimeSec": 160.6,
+        "totalTimeSec": 208.2,
+        "minHpRatio": 0.0004,
+        "phases": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "panelId": "D2",
+        "seed": 12345,
+        "result": "TIMEOUT",
+        "altarTimeSec": 47.6,
+        "plateauTimeSec": 159.3,
+        "totalTimeSec": 206.9,
+        "minHpRatio": 0.0029,
+        "phases": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "panelId": "D2",
+        "seed": 777,
+        "result": "TIMEOUT",
+        "altarTimeSec": 47.6,
+        "plateauTimeSec": 161.2,
+        "totalTimeSec": 208.8,
+        "minHpRatio": 0.0016,
+        "phases": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "panelId": "D3",
+        "seed": 7,
+        "result": "WIN",
+        "altarTimeSec": 42,
+        "plateauTimeSec": 50.3,
+        "totalTimeSec": 92.3,
+        "minHpRatio": 0.6089,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D3",
+        "seed": 42,
+        "result": "WIN",
+        "altarTimeSec": 42,
+        "plateauTimeSec": 53.8,
+        "totalTimeSec": 95.8,
+        "minHpRatio": 0.6078,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D3",
+        "seed": 99,
+        "result": "WIN",
+        "altarTimeSec": 42,
+        "plateauTimeSec": 50.7,
+        "totalTimeSec": 92.7,
+        "minHpRatio": 0.5684,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D3",
+        "seed": 12345,
+        "result": "WIN",
+        "altarTimeSec": 42,
+        "plateauTimeSec": 51.7,
+        "totalTimeSec": 93.7,
+        "minHpRatio": 0.5999,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D3",
+        "seed": 777,
+        "result": "WIN",
+        "altarTimeSec": 42,
+        "plateauTimeSec": 52.1,
+        "totalTimeSec": 94.1,
+        "minHpRatio": 0.5901,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D4",
+        "seed": 7,
+        "result": "WIN",
+        "altarTimeSec": 32.9,
+        "plateauTimeSec": 32.5,
+        "totalTimeSec": 65.4,
+        "minHpRatio": 0.8139,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D4",
+        "seed": 42,
+        "result": "WIN",
+        "altarTimeSec": 32.9,
+        "plateauTimeSec": 34.9,
+        "totalTimeSec": 67.8,
+        "minHpRatio": 0.8149,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D4",
+        "seed": 99,
+        "result": "WIN",
+        "altarTimeSec": 32.9,
+        "plateauTimeSec": 24.2,
+        "totalTimeSec": 57.1,
+        "minHpRatio": 0.9372,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D4",
+        "seed": 12345,
+        "result": "WIN",
+        "altarTimeSec": 32.9,
+        "plateauTimeSec": 32.8,
+        "totalTimeSec": 65.7,
+        "minHpRatio": 0.818,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D4",
+        "seed": 777,
+        "result": "WIN",
+        "altarTimeSec": 32.9,
+        "plateauTimeSec": 33.5,
+        "totalTimeSec": 66.4,
+        "minHpRatio": 0.814,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D5",
+        "seed": 7,
+        "result": "WIN",
+        "altarTimeSec": 42,
+        "plateauTimeSec": 38.4,
+        "totalTimeSec": 80.4,
+        "minHpRatio": 0.7337,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D5",
+        "seed": 42,
+        "result": "WIN",
+        "altarTimeSec": 42,
+        "plateauTimeSec": 47.5,
+        "totalTimeSec": 89.5,
+        "minHpRatio": 0.595,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D5",
+        "seed": 99,
+        "result": "WIN",
+        "altarTimeSec": 42,
+        "plateauTimeSec": 36.9,
+        "totalTimeSec": 78.9,
+        "minHpRatio": 0.7264,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D5",
+        "seed": 12345,
+        "result": "WIN",
+        "altarTimeSec": 42,
+        "plateauTimeSec": 39.5,
+        "totalTimeSec": 81.5,
+        "minHpRatio": 0.7336,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D5",
+        "seed": 777,
+        "result": "WIN",
+        "altarTimeSec": 42,
+        "plateauTimeSec": 39.5,
+        "totalTimeSec": 81.5,
+        "minHpRatio": 0.672,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D6",
+        "seed": 7,
+        "result": "WIN",
+        "altarTimeSec": 36.4,
+        "plateauTimeSec": 37.7,
+        "totalTimeSec": 74.1,
+        "minHpRatio": 0.79,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D6",
+        "seed": 42,
+        "result": "WIN",
+        "altarTimeSec": 36.4,
+        "plateauTimeSec": 40,
+        "totalTimeSec": 76.4,
+        "minHpRatio": 0.8009,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D6",
+        "seed": 99,
+        "result": "WIN",
+        "altarTimeSec": 36.4,
+        "plateauTimeSec": 35.6,
+        "totalTimeSec": 72,
+        "minHpRatio": 0.7331,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D6",
+        "seed": 12345,
+        "result": "WIN",
+        "altarTimeSec": 36.4,
+        "plateauTimeSec": 38.4,
+        "totalTimeSec": 74.8,
+        "minHpRatio": 0.7923,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "panelId": "D6",
+        "seed": 777,
+        "result": "WIN",
+        "altarTimeSec": 36.4,
+        "plateauTimeSec": 39.8,
+        "totalTimeSec": 76.2,
+        "minHpRatio": 0.7318,
+        "phases": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "noPrepPartialPrep": [
+      {
+        "panelId": "D3",
+        "prepLevel": "none",
+        "result": "WIN",
+        "plateauTimeSec": 54.9,
+        "minHpRatio": 0.606
+      },
+      {
+        "panelId": "D3",
+        "prepLevel": "partial",
+        "result": "WIN",
+        "plateauTimeSec": 54.2,
+        "minHpRatio": 0.6042
+      },
+      {
+        "panelId": "D4",
+        "prepLevel": "none",
+        "result": "WIN",
+        "plateauTimeSec": 36.7,
+        "minHpRatio": 0.8137
+      },
+      {
+        "panelId": "D5",
+        "prepLevel": "none",
+        "result": "WIN",
+        "plateauTimeSec": 51.4,
+        "minHpRatio": 0.6004
+      },
+      {
+        "panelId": "D6",
+        "prepLevel": "none",
+        "result": "WIN",
+        "plateauTimeSec": 43.3,
+        "minHpRatio": 0.7407
+      },
+      {
+        "panelId": "D3",
+        "prepLevel": "full",
+        "result": "WIN",
+        "plateauTimeSec": 53.8,
+        "minHpRatio": 0.6078
+      }
+    ],
+    "recovery": [
+      {
+        "panelId": "D3",
+        "result": "WIN",
+        "plateauTimeSec": 53.8,
+        "minHpRatio": 0.6078,
+        "technique": "none"
+      },
+      {
+        "panelId": "D3",
+        "result": "WIN",
+        "plateauTimeSec": 53.8,
+        "minHpRatio": 0.6078,
+        "technique": "tech_six_reincarnation"
+      }
+    ],
+    "retreatReenter": {
+      "reopenOk": true,
+      "retreatOk": true,
+      "afterRetreat": {
+        "active": false,
+        "map": "xii_m22_myriad_ancestor_altar_periphery",
+        "nodesRemaining": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "reopenUsed": 1,
+        "entitlements": 33680
+      },
+      "reenterOk": true,
+      "afterReenter": {
+        "ok": true,
+        "nodesRemaining": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "reopenUsed": 1,
+        "entitlements": 33680
+      },
+      "duplicateDestroyedAttackEffectiveDamage": 0
+    },
+    "realKillRewards": [
+      {
+        "entitlementId": "ent_c05_ledger_altar_source_flesh_first",
+        "sourceId": "c05_ledger_altar_source_flesh_first",
+        "category": "altar_node_first",
+        "frequency": "once",
+        "eventId": "once:c05_ledger_altar_source_flesh_first",
+        "amountUnits": 16000,
+        "createdAt": 1797660021150,
+        "configVersion": "c05-frozen-v1",
+        "activationStage": "IMPL-D",
+        "settlementStatus": "pending_impl_e"
+      },
+      {
+        "entitlementId": "ent_c05_ledger_altar_source_primordial_first",
+        "sourceId": "c05_ledger_altar_source_primordial_first",
+        "category": "altar_node_first",
+        "frequency": "once",
+        "eventId": "once:c05_ledger_altar_source_primordial_first",
+        "amountUnits": 16000,
+        "createdAt": 1797660032000,
+        "configVersion": "c05-frozen-v1",
+        "activationStage": "IMPL-D",
+        "settlementStatus": "pending_impl_e"
+      },
+      {
+        "entitlementId": "ent_c05_ledger_altar_source_consciousness_first",
+        "sourceId": "c05_ledger_altar_source_consciousness_first",
+        "category": "altar_node_first",
+        "frequency": "once",
+        "eventId": "once:c05_ledger_altar_source_consciousness_first",
+        "amountUnits": 16000,
+        "createdAt": 1797660042850,
+        "configVersion": "c05-frozen-v1",
+        "activationStage": "IMPL-D",
+        "settlementStatus": "pending_impl_e"
+      },
+      {
+        "entitlementId": "ent_c05_ledger_altar_source_restoration_first",
+        "sourceId": "c05_ledger_altar_source_restoration_first",
+        "category": "altar_node_first",
+        "frequency": "once",
+        "eventId": "once:c05_ledger_altar_source_restoration_first",
+        "amountUnits": 16000,
+        "createdAt": 1797660053000,
+        "configVersion": "c05-frozen-v1",
+        "activationStage": "IMPL-D",
+        "settlementStatus": "pending_impl_e"
+      },
+      {
+        "entitlementId": "ent_c05_ledger_plateau_consciousness_first",
+        "sourceId": "c05_ledger_plateau_consciousness_first",
+        "category": "boss_terminal_once",
+        "frequency": "once",
+        "eventId": "once:c05_ledger_plateau_consciousness_first",
+        "amountUnits": 65000,
+        "createdAt": 1797660107000,
+        "configVersion": "c05-frozen-v1",
+        "activationStage": "IMPL-D",
+        "settlementStatus": "pending_impl_e"
+      }
+    ],
+    "realKillRun": {
+      "panelId": "D3",
+      "seed": 42,
+      "result": "WIN",
+      "defeatedBoss": true,
+      "finalFlags": {
+        "tenAncestorsDefeatedInFinal": true,
+        "playerDeliveredFinalShatter": true
+      },
+      "rewardUnits": 129000
+    }
+  },
+  "rows": [
+    {
+      "panelId": "D2",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 7,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "TIMEOUT",
+      "altarTimeSec": 47.6,
+      "pillarHits": 136,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 160.6,
+      "totalTimeSec": 208.2,
+      "totalOutput": 3.1329999999999996e+30,
+      "totalDamageTaken": 1.3507372656446796e+30,
+      "totalHealByBoss": 2.6324999999999976e+29,
+      "minHpRatio": 0.0002,
+      "endHpRatio": 0.35,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3
+      ],
+      "lastPhaseIndex": 3,
+      "ascendingPhase": 3,
+      "mech": {
+        "condensationTriggers": 1,
+        "resonancePulseCount": 2,
+        "suppressionTriggers": 10,
+        "finalCounterUsed": 0,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 0,
+        "healTriggersUsed": 2,
+        "totalHealAmount": 2.6324999999999976e+29,
+        "shieldTriggersUsed": 2,
+        "totalNetErosion": 1.418,
+        "windowCloseShieldCount": 3,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.5940596032326593e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 1.418,
+      "corruptionDelta": 1.418,
+      "remainingBossHp": 2.3302499999999996e+30,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        }
+      ],
+      "rewardUnitsGained": 64000,
+      "playerStats": {
+        "atk": 4.884388938170586e+28,
+        "def": 1.3330664100106311e+29,
+        "maxHp": 1.35107271001701e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": false,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": false
+      },
+      "track": "firstLowTerminal_5seed"
+    },
+    {
+      "panelId": "D2",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 42,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "TIMEOUT",
+      "altarTimeSec": 47.6,
+      "pillarHits": 136,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 166.6,
+      "totalTimeSec": 214.2,
+      "totalOutput": 3.2465935301207234e+30,
+      "totalDamageTaken": 1.3473872866649096e+30,
+      "totalHealByBoss": 2.6324999999999976e+29,
+      "minHpRatio": 0.0027,
+      "endHpRatio": 0.35,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3
+      ],
+      "lastPhaseIndex": 3,
+      "ascendingPhase": 3,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 3,
+        "suppressionTriggers": 11,
+        "finalCounterUsed": 0,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 0,
+        "healTriggersUsed": 2,
+        "totalHealAmount": 2.6324999999999976e+29,
+        "shieldTriggersUsed": 2,
+        "totalNetErosion": 2.126,
+        "windowCloseShieldCount": 3,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.5940596032326593e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 2.126,
+      "corruptionDelta": 2.126,
+      "remainingBossHp": 2.2166564698792767e+30,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        }
+      ],
+      "rewardUnitsGained": 64000,
+      "playerStats": {
+        "atk": 4.884388938170586e+28,
+        "def": 1.3330664100106311e+29,
+        "maxHp": 1.35107271001701e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": false,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": false
+      },
+      "track": "firstLowTerminal_5seed"
+    },
+    {
+      "panelId": "D2",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 99,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "TIMEOUT",
+      "altarTimeSec": 47.6,
+      "pillarHits": 136,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 160.6,
+      "totalTimeSec": 208.2,
+      "totalOutput": 3.1329999999999996e+30,
+      "totalDamageTaken": 1.350511200226117e+30,
+      "totalHealByBoss": 2.6324999999999976e+29,
+      "minHpRatio": 0.0004,
+      "endHpRatio": 0.35,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3
+      ],
+      "lastPhaseIndex": 3,
+      "ascendingPhase": 3,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 3,
+        "suppressionTriggers": 11,
+        "finalCounterUsed": 0,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 0,
+        "healTriggersUsed": 2,
+        "totalHealAmount": 2.6324999999999976e+29,
+        "shieldTriggersUsed": 2,
+        "totalNetErosion": 2.126,
+        "windowCloseShieldCount": 3,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.5940596032326593e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 2.126,
+      "corruptionDelta": 2.126,
+      "remainingBossHp": 2.3302499999999996e+30,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        }
+      ],
+      "rewardUnitsGained": 64000,
+      "playerStats": {
+        "atk": 4.884388938170586e+28,
+        "def": 1.3330664100106311e+29,
+        "maxHp": 1.35107271001701e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": false,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": false
+      },
+      "track": "firstLowTerminal_5seed"
+    },
+    {
+      "panelId": "D2",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 12345,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "TIMEOUT",
+      "altarTimeSec": 47.6,
+      "pillarHits": 136,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 159.3,
+      "totalTimeSec": 206.9,
+      "totalOutput": 3.351657283072592e+30,
+      "totalDamageTaken": 1.3471827021930513e+30,
+      "totalHealByBoss": 2.6324999999999976e+29,
+      "minHpRatio": 0.0029,
+      "endHpRatio": 0.35,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3
+      ],
+      "lastPhaseIndex": 3,
+      "ascendingPhase": 3,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 3,
+        "suppressionTriggers": 11,
+        "finalCounterUsed": 0,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 0,
+        "healTriggersUsed": 2,
+        "totalHealAmount": 2.6324999999999976e+29,
+        "shieldTriggersUsed": 2,
+        "totalNetErosion": 2.126,
+        "windowCloseShieldCount": 3,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.5940596032326593e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 2.126,
+      "corruptionDelta": 2.126,
+      "remainingBossHp": 2.111592716927408e+30,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        }
+      ],
+      "rewardUnitsGained": 64000,
+      "playerStats": {
+        "atk": 4.884388938170586e+28,
+        "def": 1.3330664100106311e+29,
+        "maxHp": 1.35107271001701e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": false,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": false
+      },
+      "track": "firstLowTerminal_5seed"
+    },
+    {
+      "panelId": "D2",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 777,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "TIMEOUT",
+      "altarTimeSec": 47.6,
+      "pillarHits": 136,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 161.2,
+      "totalTimeSec": 208.8,
+      "totalOutput": 3.284552399378032e+30,
+      "totalDamageTaken": 1.3488504412458338e+30,
+      "totalHealByBoss": 2.6324999999999976e+29,
+      "minHpRatio": 0.0016,
+      "endHpRatio": 0.35,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3
+      ],
+      "lastPhaseIndex": 3,
+      "ascendingPhase": 3,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 3,
+        "suppressionTriggers": 11,
+        "finalCounterUsed": 0,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 0,
+        "healTriggersUsed": 2,
+        "totalHealAmount": 2.6324999999999976e+29,
+        "shieldTriggersUsed": 2,
+        "totalNetErosion": 2.126,
+        "windowCloseShieldCount": 3,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.5940596032326593e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 2.126,
+      "corruptionDelta": 2.126,
+      "remainingBossHp": 2.1786976006219673e+30,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        }
+      ],
+      "rewardUnitsGained": 64000,
+      "playerStats": {
+        "atk": 4.884388938170586e+28,
+        "def": 1.3330664100106311e+29,
+        "maxHp": 1.35107271001701e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": false,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": false
+      },
+      "track": "firstLowTerminal_5seed"
+    },
+    {
+      "panelId": "D3",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 7,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 50.3,
+      "totalTimeSec": 92.3,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 6.118541346807541e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.6089,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 1,
+        "suppressionTriggers": 0,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.5643999800170107e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0.709,
+        "windowCloseShieldCount": 2,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.0024319744217736e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0.709,
+      "corruptionDelta": 0.709,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D3",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 42,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 53.8,
+      "totalTimeSec": 95.8,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 6.134806201052247e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.6078,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 1,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.5643999800170107e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0.709,
+        "windowCloseShieldCount": 2,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.0024319744217736e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0.709,
+      "corruptionDelta": 0.709,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D3",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 99,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 50.7,
+      "totalTimeSec": 92.7,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 6.75165598576208e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.5684,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.5643999800170107e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 2,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.0024319744217736e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D3",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 12345,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 51.7,
+      "totalTimeSec": 93.7,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 6.2585178304381234e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.5999,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 1,
+        "suppressionTriggers": 0,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.5643999800170107e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0.709,
+        "windowCloseShieldCount": 2,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.0024319744217736e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0.709,
+      "corruptionDelta": 0.709,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D3",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 777,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 52.1,
+      "totalTimeSec": 94.1,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 6.411850464215735e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.5901,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 1,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.5643999800170107e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0.709,
+        "windowCloseShieldCount": 2,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.0024319744217736e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0.709,
+      "corruptionDelta": 0.709,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D4",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 7,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 32.9,
+      "pillarHits": 94,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 32.5,
+      "totalTimeSec": 65.4,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 4.593542424352342e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.8139,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 0,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 2.4679687500170106e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 1.5795000000108868e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 7.215787800170586e+28,
+        "def": 2.4442762500106312e+29,
+        "maxHp": 2.4679687500170104e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D4",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 42,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 32.9,
+      "pillarHits": 94,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 34.9,
+      "totalTimeSec": 67.8,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 4.5670280475688336e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.8149,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 0,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 2.4679687500170106e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 1.5795000000108868e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 7.215787800170586e+28,
+        "def": 2.4442762500106312e+29,
+        "maxHp": 2.4679687500170104e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D4",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 99,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 32.9,
+      "pillarHits": 94,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 24.2,
+      "totalTimeSec": 57.1,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 1.549330249591594e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.9372,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 0,
+        "finalCounterUsed": 1,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.2339843750085053e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 0,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 0,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 0,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 7.215787800170586e+28,
+        "def": 2.4442762500106312e+29,
+        "maxHp": 2.4679687500170104e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D4",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 12345,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 32.9,
+      "pillarHits": 94,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 32.8,
+      "totalTimeSec": 65.7,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 4.492089008447032e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.818,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 0,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 2.4679687500170106e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 1.5795000000108868e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 7.215787800170586e+28,
+        "def": 2.4442762500106312e+29,
+        "maxHp": 2.4679687500170104e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D4",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 777,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 32.9,
+      "pillarHits": 94,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 33.5,
+      "totalTimeSec": 66.4,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 4.589605359207851e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.814,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 0,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 2.4679687500170106e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 1.5795000000108868e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 7.215787800170586e+28,
+        "def": 2.4442762500106312e+29,
+        "maxHp": 2.4679687500170104e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D5",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 7,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 38.4,
+      "totalTimeSec": 80.4,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 4.0082301312879436e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.7337,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 1,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 7.526902073035053e+28,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 9.634434653484868e+28,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.543097906698587e+28,
+        "def": 1.4845190735806315e+29,
+        "maxHp": 1.5053804146070106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D5",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 42,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 47.5,
+      "totalTimeSec": 89.5,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 6.096462917414105e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.595,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.5053804146070107e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 2,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 1.9268869306969737e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.543097906698587e+28,
+        "def": 1.4845190735806315e+29,
+        "maxHp": 1.5053804146070106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D5",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 99,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 36.9,
+      "totalTimeSec": 78.9,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 4.118088855653956e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.7264,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 1,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 7.526902073035053e+28,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 9.634434653484868e+28,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.543097906698587e+28,
+        "def": 1.4845190735806315e+29,
+        "maxHp": 1.5053804146070106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D5",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 12345,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 39.5,
+      "totalTimeSec": 81.5,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 4.009744127027658e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.7336,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 1,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 7.526902073035053e+28,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 9.634434653484868e+28,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.543097906698587e+28,
+        "def": 1.4845190735806315e+29,
+        "maxHp": 1.5053804146070106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D5",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 777,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 39.5,
+      "totalTimeSec": 81.5,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 4.9370507966078364e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.672,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.5053804146070107e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 9.634434653484868e+28,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.543097906698587e+28,
+        "def": 1.4845190735806315e+29,
+        "maxHp": 1.5053804146070106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D6",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 7,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 36.4,
+      "pillarHits": 104,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 37.7,
+      "totalTimeSec": 74.1,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 3.732558430145719e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.79,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 1,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 8.88863625008505e+28,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 1.1377454400108865e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 6.426827550170586e+28,
+        "def": 1.754034750010631e+29,
+        "maxHp": 1.7777272500170101e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D6",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 42,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 36.4,
+      "pillarHits": 104,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 40,
+      "totalTimeSec": 76.4,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 3.5399599937827804e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.8009,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 1,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 8.88863625008505e+28,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 1.1377454400108865e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 6.426827550170586e+28,
+        "def": 1.754034750010631e+29,
+        "maxHp": 1.7777272500170101e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D6",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 99,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 36.4,
+      "pillarHits": 104,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 35.6,
+      "totalTimeSec": 72,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 4.744931878420912e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.7331,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 0,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.77772725001701e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 1.1377454400108865e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 6.426827550170586e+28,
+        "def": 1.754034750010631e+29,
+        "maxHp": 1.7777272500170101e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D6",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 12345,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 36.4,
+      "pillarHits": 104,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 38.4,
+      "totalTimeSec": 74.8,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 3.691475420238515e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.7923,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 1,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 8.88863625008505e+28,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 1.1377454400108865e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 6.426827550170586e+28,
+        "def": 1.754034750010631e+29,
+        "maxHp": 1.7777272500170101e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D6",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 777,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 36.4,
+      "pillarHits": 104,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 39.8,
+      "totalTimeSec": 76.2,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 4.76794466646839e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.7318,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.77772725001701e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 1.1377454400108865e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 6.426827550170586e+28,
+        "def": 1.754034750010631e+29,
+        "maxHp": 1.7777272500170101e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recommendedLegalTerminal_5seed"
+    },
+    {
+      "panelId": "D3",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 42,
+      "prepLevel": "none",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 54.9,
+      "totalTimeSec": 96.9,
+      "totalOutput": 5.785e+30,
+      "totalDamageTaken": 6.1638801279437184e+29,
+      "totalHealByBoss": 5.850000000000001e+29,
+      "minHpRatio": 0.606,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 1,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.5643999800170107e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 5.850000000000001e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 1.012,
+        "windowCloseShieldCount": 2,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.0024319744217736e+29,
+        "prepSnapshot": {
+          "k08Cleared": false,
+          "k09Cleared": false,
+          "k10Cleared": false,
+          "activePrepLabels": []
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 1.012,
+      "corruptionDelta": 1.012,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 64000
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "prep_none"
+    },
+    {
+      "panelId": "D3",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 42,
+      "prepLevel": "partial",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 54.2,
+      "totalTimeSec": 96.2,
+      "totalOutput": 5.785e+30,
+      "totalDamageTaken": 6.191129548474932e+29,
+      "totalHealByBoss": 5.850000000000001e+29,
+      "minHpRatio": 0.6042,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 1,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.5643999800170107e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 5.850000000000001e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 1.012,
+        "windowCloseShieldCount": 2,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.0024319744217736e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": false,
+          "k10Cleared": false,
+          "activePrepLabels": [
+            "K08"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 1.012,
+      "corruptionDelta": 1.012,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 64560
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "prep_partial"
+    },
+    {
+      "panelId": "D4",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 42,
+      "prepLevel": "none",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 32.9,
+      "pillarHits": 94,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 36.7,
+      "totalTimeSec": 69.6,
+      "totalOutput": 5.785e+30,
+      "totalDamageTaken": 4.5969297732314564e+29,
+      "totalHealByBoss": 5.850000000000001e+29,
+      "minHpRatio": 0.8137,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 0,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 2.4679687500170106e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 5.850000000000001e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 1.5795000000108868e+29,
+        "prepSnapshot": {
+          "k08Cleared": false,
+          "k09Cleared": false,
+          "k10Cleared": false,
+          "activePrepLabels": []
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 7.215787800170586e+28,
+        "def": 2.4442762500106312e+29,
+        "maxHp": 2.4679687500170104e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 64000
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "prep_none"
+    },
+    {
+      "panelId": "D5",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 42,
+      "prepLevel": "none",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 51.4,
+      "totalTimeSec": 93.4,
+      "totalOutput": 5.785e+30,
+      "totalDamageTaken": 6.0161016448847416e+29,
+      "totalHealByBoss": 5.850000000000001e+29,
+      "minHpRatio": 0.6004,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 1,
+        "suppressionTriggers": 0,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.5053804146070107e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 5.850000000000001e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 1.012,
+        "windowCloseShieldCount": 2,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 1.9268869306969737e+29,
+        "prepSnapshot": {
+          "k08Cleared": false,
+          "k09Cleared": false,
+          "k10Cleared": false,
+          "activePrepLabels": []
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 1.012,
+      "corruptionDelta": 1.012,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.543097906698587e+28,
+        "def": 1.4845190735806315e+29,
+        "maxHp": 1.5053804146070106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 64000
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "prep_none"
+    },
+    {
+      "panelId": "D6",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 42,
+      "prepLevel": "none",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 36.4,
+      "pillarHits": 104,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 43.3,
+      "totalTimeSec": 79.7,
+      "totalOutput": 5.785e+30,
+      "totalDamageTaken": 4.6099627916857336e+29,
+      "totalHealByBoss": 5.850000000000001e+29,
+      "minHpRatio": 0.7407,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 0,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.77772725001701e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 5.850000000000001e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0,
+        "windowCloseShieldCount": 1,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 1.1377454400108865e+29,
+        "prepSnapshot": {
+          "k08Cleared": false,
+          "k09Cleared": false,
+          "k10Cleared": false,
+          "activePrepLabels": []
+        }
+      },
+      "plateauReopensUsed": 1,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0,
+      "corruptionDelta": 0,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 6.426827550170586e+28,
+        "def": 1.754034750010631e+29,
+        "maxHp": 1.7777272500170101e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 64000
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "prep_none"
+    },
+    {
+      "panelId": "D3",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 42,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 53.8,
+      "totalTimeSec": 95.8,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 6.134806201052247e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.6078,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 1,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.5643999800170107e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0.709,
+        "windowCloseShieldCount": 2,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.0024319744217736e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0.709,
+      "corruptionDelta": 0.709,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "prep_full"
+    },
+    {
+      "panelId": "D3",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 42,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "none",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 53.8,
+      "totalTimeSec": 95.8,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 6.134806201052247e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.6078,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 1,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.5643999800170107e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0.709,
+        "windowCloseShieldCount": 2,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.0024319744217736e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0.709,
+      "corruptionDelta": 0.709,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "recovery_control"
+    },
+    {
+      "panelId": "D3",
+      "bossId": "v12_boss_plateau_consciousness",
+      "evidenceClass": "SOURCE_ACCOUNTED_PANEL",
+      "seed": 42,
+      "prepLevel": "full",
+      "route": "sages",
+      "technique": "tech_six_reincarnation",
+      "result": "WIN",
+      "altarTimeSec": 42,
+      "pillarHits": 120,
+      "pillarReopensUsed": 0,
+      "plateauTimeSec": 53.8,
+      "totalTimeSec": 95.8,
+      "totalOutput": 5.63875e+30,
+      "totalDamageTaken": 6.134806201052247e+29,
+      "totalHealByBoss": 4.387499999999998e+29,
+      "minHpRatio": 0.6078,
+      "endHpRatio": 1,
+      "pillsConsumed": 0,
+      "phasesTriggered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lastPhaseIndex": 4,
+      "ascendingPhase": 4,
+      "mech": {
+        "condensationTriggers": 0,
+        "resonancePulseCount": 1,
+        "suppressionTriggers": 1,
+        "finalCounterUsed": 2,
+        "finalCounterMax": 2,
+        "finalCounterDamage": 1.5643999800170107e+29,
+        "healTriggersUsed": 3,
+        "totalHealAmount": 4.387499999999998e+29,
+        "shieldTriggersUsed": 3,
+        "totalNetErosion": 0.709,
+        "windowCloseShieldCount": 2,
+        "windowCloseRepairTotal": 0,
+        "windowCloseCounterTotal": 2.0024319744217736e+29,
+        "prepSnapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        }
+      },
+      "plateauReopensUsed": 2,
+      "corruptionBefore": 0,
+      "corruptionAfter": 0.709,
+      "corruptionDelta": 0.709,
+      "remainingBossHp": 0,
+      "rewards": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "rewardUnitsGained": 129000,
+      "playerStats": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "attackSpeed": 3.2,
+        "critRate": 0.85,
+        "critDmg": 1.68
+      },
+      "bossStatsUsed": {
+        "hp": 5.2e+30,
+        "atk": 4.4e+28,
+        "def": 1e+29
+      },
+      "pillarStateAfter": {
+        "nodeHpAfterPillars": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nodeWindowExtended": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "entAfterPillarsUnits": 65680
+      },
+      "finalState": {
+        "defeatedBoss": true,
+        "endingReached": "none",
+        "activity": "idle",
+        "battleActive": true
+      },
+      "track": "technique_six_reincarnation"
+    }
+  ],
+  "selectionNote": "D3/D4/D5/D6 完整准备 × 5 种子全部 WIN；D2 首次低配 5/5 LOSS（允许）；无准备/部分准备用于对照；D4 高配存在低承伤可接受。"
+}

@@ -1,0 +1,4022 @@
+{
+  "schemaVersion": "xii-content05-impl-d-order-matrix-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:09:34.501Z",
+  "verificationMethod": "RUNTIME_VERIFIED：24 种排列逐一以生产 triggerAltarFinalBattle/attackAltarSourceNode/advanceAltarBreakWindow 验证",
+  "records": {
+    "orderCount": 24,
+    "allOrdersComplete": true,
+    "uniqueFinalModifiers": 1,
+    "orderSpecificDifferences": "修复量/闭窗反击仅取决于高原修复祭柱是否已在闭窗前被毁；护盾/回血/DEF/共振/压制/侵蚀取决于对应祭柱是否已毁（四柱未全毁前不出现高原意识，故在破坏阶段为逐步生效的削弱状态，进入高原意识时四柱全毁故最终一致）。",
+    "rows": [
+      {
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "orderNames": [
+          "血肉本源祭柱",
+          "原初物质祭柱",
+          "意识锚定祭柱",
+          "高原修复祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              0
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              0,
+              1
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              1,
+              2
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 0,
+          "firstDestroyedName": "血肉本源祭柱",
+          "chipTarget": 1,
+          "chipBefore": 1.4000000000000002e+30,
+          "chipAfterClose": 1.5700000000000002e+30,
+          "repairApplied": 1.6999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.7000000000000003e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "orderNames": [
+          "血肉本源祭柱",
+          "原初物质祭柱",
+          "高原修复祭柱",
+          "意识锚定祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              0
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              0,
+              1
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              1,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 0,
+          "firstDestroyedName": "血肉本源祭柱",
+          "chipTarget": 1,
+          "chipBefore": 1.4000000000000002e+30,
+          "chipAfterClose": 1.5700000000000002e+30,
+          "repairApplied": 1.6999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.7000000000000003e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "orderNames": [
+          "血肉本源祭柱",
+          "意识锚定祭柱",
+          "原初物质祭柱",
+          "高原修复祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              0
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              0,
+              2
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              1,
+              2
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 0,
+          "firstDestroyedName": "血肉本源祭柱",
+          "chipTarget": 2,
+          "chipBefore": 1.4000000000000002e+30,
+          "chipAfterClose": 1.5700000000000002e+30,
+          "repairApplied": 1.6999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.7000000000000003e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "orderNames": [
+          "血肉本源祭柱",
+          "意识锚定祭柱",
+          "高原修复祭柱",
+          "原初物质祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              0
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              0,
+              2
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 0,
+          "firstDestroyedName": "血肉本源祭柱",
+          "chipTarget": 2,
+          "chipBefore": 1.4000000000000002e+30,
+          "chipAfterClose": 1.5700000000000002e+30,
+          "repairApplied": 1.6999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.7000000000000003e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "orderNames": [
+          "血肉本源祭柱",
+          "高原修复祭柱",
+          "原初物质祭柱",
+          "意识锚定祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              0
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              0,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              1,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 0,
+          "firstDestroyedName": "血肉本源祭柱",
+          "chipTarget": 3,
+          "chipBefore": 1.3e+30,
+          "chipAfterClose": 1.46e+30,
+          "repairApplied": 1.5999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.6e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "orderNames": [
+          "血肉本源祭柱",
+          "高原修复祭柱",
+          "意识锚定祭柱",
+          "原初物质祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              0
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              0,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 0,
+          "firstDestroyedName": "血肉本源祭柱",
+          "chipTarget": 3,
+          "chipBefore": 1.3e+30,
+          "chipAfterClose": 1.46e+30,
+          "repairApplied": 1.5999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.6e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "orderNames": [
+          "原初物质祭柱",
+          "血肉本源祭柱",
+          "意识锚定祭柱",
+          "高原修复祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              1
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              0,
+              1
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              1,
+              2
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 1,
+          "firstDestroyedName": "原初物质祭柱",
+          "chipTarget": 0,
+          "chipBefore": 1.3e+30,
+          "chipAfterClose": 1.46e+30,
+          "repairApplied": 1.5999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.6e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "orderNames": [
+          "原初物质祭柱",
+          "血肉本源祭柱",
+          "高原修复祭柱",
+          "意识锚定祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              1
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              0,
+              1
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              1,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 1,
+          "firstDestroyedName": "原初物质祭柱",
+          "chipTarget": 0,
+          "chipBefore": 1.3e+30,
+          "chipAfterClose": 1.46e+30,
+          "repairApplied": 1.5999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.6e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "orderNames": [
+          "原初物质祭柱",
+          "意识锚定祭柱",
+          "血肉本源祭柱",
+          "高原修复祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              1
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              1,
+              2
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              1,
+              2
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 1,
+          "firstDestroyedName": "原初物质祭柱",
+          "chipTarget": 2,
+          "chipBefore": 1.4000000000000002e+30,
+          "chipAfterClose": 1.5700000000000002e+30,
+          "repairApplied": 1.6999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.7000000000000003e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "orderNames": [
+          "原初物质祭柱",
+          "意识锚定祭柱",
+          "高原修复祭柱",
+          "血肉本源祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              1
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              1,
+              2
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 1,
+          "firstDestroyedName": "原初物质祭柱",
+          "chipTarget": 2,
+          "chipBefore": 1.4000000000000002e+30,
+          "chipAfterClose": 1.5700000000000002e+30,
+          "repairApplied": 1.6999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.7000000000000003e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "orderNames": [
+          "原初物质祭柱",
+          "高原修复祭柱",
+          "血肉本源祭柱",
+          "意识锚定祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              1
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              1,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              1,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 1,
+          "firstDestroyedName": "原初物质祭柱",
+          "chipTarget": 3,
+          "chipBefore": 1.3e+30,
+          "chipAfterClose": 1.46e+30,
+          "repairApplied": 1.5999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.6e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "orderNames": [
+          "原初物质祭柱",
+          "高原修复祭柱",
+          "意识锚定祭柱",
+          "血肉本源祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              1
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              1,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 1,
+          "firstDestroyedName": "原初物质祭柱",
+          "chipTarget": 3,
+          "chipBefore": 1.3e+30,
+          "chipAfterClose": 1.46e+30,
+          "repairApplied": 1.5999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.6e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "orderNames": [
+          "意识锚定祭柱",
+          "血肉本源祭柱",
+          "原初物质祭柱",
+          "高原修复祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              2
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              0,
+              2
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              1,
+              2
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 2,
+          "firstDestroyedName": "意识锚定祭柱",
+          "chipTarget": 0,
+          "chipBefore": 1.3e+30,
+          "chipAfterClose": 1.46e+30,
+          "repairApplied": 1.5999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.6e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "orderNames": [
+          "意识锚定祭柱",
+          "血肉本源祭柱",
+          "高原修复祭柱",
+          "原初物质祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              2
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              0,
+              2
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 2,
+          "firstDestroyedName": "意识锚定祭柱",
+          "chipTarget": 0,
+          "chipBefore": 1.3e+30,
+          "chipAfterClose": 1.46e+30,
+          "repairApplied": 1.5999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.6e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "orderNames": [
+          "意识锚定祭柱",
+          "原初物质祭柱",
+          "血肉本源祭柱",
+          "高原修复祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              2
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              1,
+              2
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              1,
+              2
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 2,
+          "firstDestroyedName": "意识锚定祭柱",
+          "chipTarget": 1,
+          "chipBefore": 1.4000000000000002e+30,
+          "chipAfterClose": 1.5700000000000002e+30,
+          "repairApplied": 1.6999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.7000000000000003e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "orderNames": [
+          "意识锚定祭柱",
+          "原初物质祭柱",
+          "高原修复祭柱",
+          "血肉本源祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              2
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              1,
+              2
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 2,
+          "firstDestroyedName": "意识锚定祭柱",
+          "chipTarget": 1,
+          "chipBefore": 1.4000000000000002e+30,
+          "chipAfterClose": 1.5700000000000002e+30,
+          "repairApplied": 1.6999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.7000000000000003e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "orderNames": [
+          "意识锚定祭柱",
+          "高原修复祭柱",
+          "血肉本源祭柱",
+          "原初物质祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              2
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 2,
+          "firstDestroyedName": "意识锚定祭柱",
+          "chipTarget": 3,
+          "chipBefore": 1.3e+30,
+          "chipAfterClose": 1.46e+30,
+          "repairApplied": 1.5999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.6e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "orderNames": [
+          "意识锚定祭柱",
+          "高原修复祭柱",
+          "原初物质祭柱",
+          "血肉本源祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              2
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.1,
+              "closeCounterMult": 1
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 10,
+              "closeCounterRatioBase": 0.08
+            }
+          },
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 2,
+          "firstDestroyedName": "意识锚定祭柱",
+          "chipTarget": 3,
+          "chipBefore": 1.3e+30,
+          "chipAfterClose": 1.46e+30,
+          "repairApplied": 1.5999999999999996e+29,
+          "expectedRepairRatio": 0.1,
+          "expectedRepairAmount": 1.6e+29,
+          "counterDamage": 1.2515199840136085e+29,
+          "expectedCounterDamage": 1.2515199840136085e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "orderNames": [
+          "高原修复祭柱",
+          "血肉本源祭柱",
+          "原初物质祭柱",
+          "意识锚定祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              0,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              1,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 3,
+          "firstDestroyedName": "高原修复祭柱",
+          "chipTarget": 0,
+          "chipBefore": 1.3e+30,
+          "chipAfterClose": 1.38e+30,
+          "repairApplied": 7.999999999999998e+28,
+          "expectedRepairRatio": 0.05,
+          "expectedRepairAmount": 8e+28,
+          "counterDamage": 1.0012159872108868e+29,
+          "expectedCounterDamage": 1.0012159872108868e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "orderNames": [
+          "高原修复祭柱",
+          "血肉本源祭柱",
+          "意识锚定祭柱",
+          "原初物质祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              0,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 3,
+          "firstDestroyedName": "高原修复祭柱",
+          "chipTarget": 0,
+          "chipBefore": 1.3e+30,
+          "chipAfterClose": 1.38e+30,
+          "repairApplied": 7.999999999999998e+28,
+          "expectedRepairRatio": 0.05,
+          "expectedRepairAmount": 8e+28,
+          "counterDamage": 1.0012159872108868e+29,
+          "expectedCounterDamage": 1.0012159872108868e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "orderNames": [
+          "高原修复祭柱",
+          "原初物质祭柱",
+          "血肉本源祭柱",
+          "意识锚定祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              1,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              1,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 3,
+          "firstDestroyedName": "高原修复祭柱",
+          "chipTarget": 1,
+          "chipBefore": 1.4000000000000002e+30,
+          "chipAfterClose": 1.4850000000000003e+30,
+          "repairApplied": 8.500000000000012e+28,
+          "expectedRepairRatio": 0.05,
+          "expectedRepairAmount": 8.500000000000001e+28,
+          "counterDamage": 1.0012159872108868e+29,
+          "expectedCounterDamage": 1.0012159872108868e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "orderNames": [
+          "高原修复祭柱",
+          "原初物质祭柱",
+          "意识锚定祭柱",
+          "血肉本源祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              1,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 3,
+          "firstDestroyedName": "高原修复祭柱",
+          "chipTarget": 1,
+          "chipBefore": 1.4000000000000002e+30,
+          "chipAfterClose": 1.4850000000000003e+30,
+          "repairApplied": 8.500000000000012e+28,
+          "expectedRepairRatio": 0.05,
+          "expectedRepairAmount": 8.500000000000001e+28,
+          "counterDamage": 1.0012159872108868e+29,
+          "expectedCounterDamage": 1.0012159872108868e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "orderNames": [
+          "高原修复祭柱",
+          "意识锚定祭柱",
+          "血肉本源祭柱",
+          "原初物质祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              0,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 3,
+          "firstDestroyedName": "高原修复祭柱",
+          "chipTarget": 2,
+          "chipBefore": 1.4000000000000002e+30,
+          "chipAfterClose": 1.4850000000000003e+30,
+          "repairApplied": 8.500000000000012e+28,
+          "expectedRepairRatio": 0.05,
+          "expectedRepairAmount": 8.500000000000001e+28,
+          "counterDamage": 1.0012159872108868e+29,
+          "expectedCounterDamage": 1.0012159872108868e+29,
+          "counterMatches": true
+        }
+      },
+      {
+        "order": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "orderNames": [
+          "高原修复祭柱",
+          "意识锚定祭柱",
+          "原初物质祭柱",
+          "血肉本源祭柱"
+        ],
+        "steps": [
+          {
+            "destroyedIndex": 3,
+            "destroyedName": "高原修复祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 26,
+            "destroyedSet": [
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 1,
+              "erosionMult": 1,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.2,
+              "phase2ErosionBase": 9,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 2,
+            "destroyedName": "意识锚定祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 32,
+            "destroyedSet": [
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 1,
+              "resonanceDamageMult": 1,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 1e+29,
+              "phase2ResonanceDamageMult": 1,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 1,
+            "destroyedName": "原初物质祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 38,
+            "destroyedSet": [
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 1,
+              "shieldMult": 1,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.14,
+              "phase2HealRatio": 0.04,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          },
+          {
+            "destroyedIndex": 0,
+            "destroyedName": "血肉本源祭柱",
+            "nodeDestroyed": true,
+            "windowExtendedSec": 6,
+            "windowSecAfter": 44,
+            "destroyedSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "modifiers": {
+              "healMult": 0.75,
+              "shieldMult": 0.9,
+              "defMult": 0.85,
+              "resonanceDamageMult": 0.85,
+              "suppressionDebuffMult": 0.7,
+              "erosionMult": 0.75,
+              "closeRepairRatio": 0.05,
+              "closeCounterMult": 0.8
+            },
+            "projected": {
+              "phase2ShieldRatio": 0.12600000000000003,
+              "phase2HealRatio": 0.03,
+              "plateauDef": 8.5e+28,
+              "phase2ResonanceDamageMult": 0.85,
+              "phase3SuppressionDrop": 0.13999999999999999,
+              "phase2ErosionBase": 6.75,
+              "closeRepairPercent": 5,
+              "closeCounterRatioBase": 0.064
+            }
+          }
+        ],
+        "final": {
+          "healMult": 0.75,
+          "shieldMult": 0.9,
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85,
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75,
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8
+        },
+        "allDestroyed": true,
+        "rewardUnits": 64000,
+        "representativeCloseAfterFirst": {
+          "firstDestroyedIndex": 3,
+          "firstDestroyedName": "高原修复祭柱",
+          "chipTarget": 2,
+          "chipBefore": 1.4000000000000002e+30,
+          "chipAfterClose": 1.4850000000000003e+30,
+          "repairApplied": 8.500000000000012e+28,
+          "expectedRepairRatio": 0.05,
+          "expectedRepairAmount": 8.500000000000001e+28,
+          "counterDamage": 1.0012159872108868e+29,
+          "expectedCounterDamage": 1.0012159872108868e+29,
+          "counterMatches": true
+        }
+      }
+    ]
+  }
+}

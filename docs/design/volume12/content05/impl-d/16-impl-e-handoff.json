@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "xii-content05-impl-d-impl-e-handoff-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:15:15.875Z",
+  "records": {
+    "implementedInImplD": [
+      "四源祭柱（索引0~3）冻结HP 1.6/1.7/1.7/1.6e30、自由顺序、已毁不复生、首破1600点×4",
+      "四柱差异机制：血肉(-25%回血/-10%护盾)、原初(-15% DEF/-15%共振伤害)、意识(-30%压制/-25%侵蚀)、修复(闭窗修复10→5%/反击×0.8)",
+      "破源窗口完整闭环：20/35s、+6s每柱一次、55上限、18s×2重开、12s冷却、5s地板、0.001非窗口、1.18锚源印",
+      "高原意识四阶段与正式三围（HP 5.2e30 / ATK 4.4e28 / DEF 1e29）、护盾14/16/18%、回血4/5/6%、凝缩、共振侵蚀、压制、限2次5%反击",
+      "K08-K10 真实准备证据与开战冻结快照（不阻塞主线/真结局）",
+      "四柱/高原意识/真结局联合权益（6,400 + 6,500 + 13,000 = 25,900 点）与 34,730 总预算激活",
+      "真结局 + 永久寂灭 + 13,000 点单一原子事务（失败全量回滚）",
+      "终局 HUD v12-c05-altar-final-hud 与十祖生灭录挑战按钮 App 接线（SSR/生产行为验证）"
+    ],
+    "handedToImplE": [
+      "本源属性点正式分配（c05AttributeGrowth 账本与 post-M_panel 加法注入）",
+      "347,300 内部单位待领取权益的领取/分配/重置规则",
+      "每点数值：攻击 +1.6e24 / 防御 +5.2e24 / 生命 +5.2e25",
+      "不得自动分配、不得免费无限重置；分配后方可影响 computeDerivedStats",
+      "维护 totalEarnedUnits 安全整数守恒；不得修改既有 157 行金额与预算"
+    ],
+    "contract": {
+      "pendingEntitlements": "v12.c05.entitlements + settledSourceIds（金额只读冻结账本）",
+      "totalOncePoints": 34730,
+      "totalOnceUnits": 347300,
+      "activeOncePointsNow": 34730,
+      "inactiveOncePointsNow": 0,
+      "noAllocationYet": true
+    },
+    "boundaries": [
+      "不改 C01–C11",
+      "不改 SEAL_R1–R6",
+      "不改 R1 11 位 Boss",
+      "不改 11 套 C05 机制比例",
+      "不改装备强化成本",
+      "不启动 CONTENT-06 实战活动"
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "xii-content05-impl-d-window-verification-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:14:49.042Z",
+  "verificationMethod": "RUNTIME_VERIFIED：生产 triggerAltarFinalBattle/attackAltarSourceNode/advanceAltarBreakWindow/reopenAltarBreakWindowWithSageResonance/tickCombat",
+  "records": {
+    "constants": {
+      "forceWindowSec": 20,
+      "sagesWindowSec": 35,
+      "nodeDestroyExtendSec": 6,
+      "windowMaxSec": 55,
+      "sageReopenSec": 18,
+      "sageReopenMaxUses": 2,
+      "sageReopenCooldownSec": 12,
+      "closeCooldownFloorSec": 5,
+      "outsideWindowDmgMult": 0.001,
+      "nodeCloseRepairRatio": 0.1,
+      "nodeCloseRepairRatioRestoredPillar": 0.05,
+      "closeCounterBaseRatio": 0.08,
+      "closeCounterAnchorRatio": 0.06,
+      "closeCounterRestorationPillarMult": 0.8,
+      "closeShieldRatio": 0.15,
+      "closeShieldCapRatio": 0.35
+    },
+    "forceInitialSec": 20,
+    "sagesInitialSec": 35,
+    "nodeExtensions": [
+      {
+        "idx": 0,
+        "windowExtendedSec": 6,
+        "windowAfter": 41
+      },
+      {
+        "idx": 1,
+        "windowExtendedSec": 6,
+        "windowAfter": 47
+      },
+      {
+        "idx": 2,
+        "windowExtendedSec": 6,
+        "windowAfter": 53
+      },
+      {
+        "idx": 3,
+        "windowExtendedSec": 2,
+        "windowAfter": 55
+      }
+    ],
+    "capSec": 55,
+    "closedNodeDamage": {
+      "raw": 1e+30,
+      "effective": 1e+27,
+      "expected": 1e+27
+    },
+    "plateauOpenDamageSample": 2.1011434704657707e+29,
+    "plateauClosedDamageSample": 2.1011434704640537e+26,
+    "closeCooldownFloor": {
+      "close": {
+        "ticked": true,
+        "windowClosedThisTick": true,
+        "prevWindowSec": 20,
+        "nextWindowSec": 0,
+        "counterDamage": 1.2515199840136085e+29,
+        "nodesRecoveredCount": 0
+      },
+      "cooldownAfterClose": 0
+    },
+    "reopen": {
+      "r1": {
+        "ok": true,
+        "windowSec": 18,
+        "remaining": 1
+      },
+      "dup": {
+        "ok": false
+      },
+      "r2": {
+        "ok": true,
+        "remaining": 0
+      },
+      "r3": {
+        "ok": false
+      }
+    },
+    "closeCases": [
+      {
+        "destroyRestoration": false,
+        "anchorInscription": false,
+        "anchorEquipped": false,
+        "windowBefore": 20,
+        "closed": true,
+        "repairDelta": [
+          1.5999999999999996e+29,
+          1.6999999999999996e+29,
+          1.6999999999999996e+29,
+          1.5999999999999996e+29
+        ],
+        "counterDamage": 1.2515199840136085e+29,
+        "expectedCounterDamage": 1.2515199840136085e+29,
+        "counterMatches": true
+      },
+      {
+        "destroyRestoration": true,
+        "anchorInscription": false,
+        "anchorEquipped": false,
+        "windowBefore": 26,
+        "closed": true,
+        "repairDelta": [
+          7.999999999999998e+28,
+          8.500000000000012e+28,
+          8.500000000000012e+28,
+          0
+        ],
+        "counterDamage": 1.0012159872108868e+29,
+        "expectedCounterDamage": 1.0012159872108868e+29,
+        "counterMatches": true
+      },
+      {
+        "destroyRestoration": false,
+        "anchorInscription": true,
+        "anchorEquipped": true,
+        "windowBefore": 20,
+        "closed": true,
+        "repairDelta": [
+          1.5999999999999996e+29,
+          1.6999999999999996e+29,
+          1.6999999999999996e+29,
+          1.5999999999999996e+29
+        ],
+        "counterDamage": 9.386399880102063e+28,
+        "expectedCounterDamage": 9.386399880102063e+28,
+        "counterMatches": true
+      },
+      {
+        "destroyRestoration": true,
+        "anchorInscription": true,
+        "anchorEquipped": true,
+        "windowBefore": 26,
+        "closed": true,
+        "repairDelta": [
+          7.999999999999998e+28,
+          8.500000000000012e+28,
+          8.500000000000012e+28,
+          0
+        ],
+        "counterDamage": 7.509119904081651e+28,
+        "expectedCounterDamage": 7.509119904081651e+28,
+        "counterMatches": true
+      }
+    ]
+  }
+}

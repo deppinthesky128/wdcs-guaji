@@ -1,0 +1,337 @@
+{
+  "schemaVersion": "xii-content05-impl-d-validation-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-19T16:45:00+08:00",
+  "branch": "test/xii-content-05-impl-d",
+  "parentBranch": "test/xii-content-05-impl-c",
+  "baseCommit": "2d27828484e238efd27e8c80b896562157afc0be",
+  "baseTree": "38f63464a9d63c622dbedd1dc4ffab9825b66672",
+  "mainProtectedBaseline": "c795116671eca35e4986c8c38813f89dac7d8079",
+  "environment": {
+    "node": "v24.11.1",
+    "npm": "11.6.2",
+    "vite": "8.4.3",
+    "os": "Windows (x86_64-pc-windows-msvc)"
+  },
+  "verdict": "PASS WITH ANCHORS",
+  "checks": [
+    {
+      "id": "WP-D01",
+      "name": "终局生产权威与机制审计",
+      "status": "PASS",
+      "evidence": "01-terminal-production-authority-map.json"
+    },
+    {
+      "id": "WP-D02",
+      "name": "四源祭柱正式配置与生产接入（索引 0~3，1.6/1.7/1.7/1.6e30，合计 6.6e30，首破 1,600 点×4）",
+      "status": "PASS",
+      "evidence": "02-four-source-runtime-config.json"
+    },
+    {
+      "id": "WP-D03",
+      "name": "四源祭柱差异机制与 24 种合法破坏顺序",
+      "status": "PASS",
+      "evidence": "02-four-source-runtime-config.json; 03-source-destruction-order-matrix.json (24/24 complete)"
+    },
+    {
+      "id": "WP-D04",
+      "name": "破源窗口完整闭环（20/35/6/55/18×2/12/5/0.001/1.18）与全伤害入口隔离",
+      "status": "PASS",
+      "evidence": "04-break-window-runtime-verification.json; combatSystem.ts scalePlayerDamageToTerminalBoss"
+    },
+    {
+      "id": "WP-D05",
+      "name": "高原意识四阶段正式机制与隔离（5.2e30 / 4.4e28 / 1e29，14/16/18%护盾，4/5/6%回血，限2次5%反击）",
+      "status": "PASS",
+      "evidence": "05-plateau-consciousness-runtime-config.json; volume12Content05TerminalSystem.ts"
+    },
+    {
+      "id": "WP-D06",
+      "name": "K08~K10 终局战前准备（真实谜题证据、伪造拒绝、开战快照冻结、无硬门槛）",
+      "status": "PASS",
+      "evidence": "06-terminal-preparation-verification.json"
+    },
+    {
+      "id": "WP-D07",
+      "name": "终局合法成长面板 D0~D6（SOURCE_ACCOUNTED_PANEL，无未来属性/冠甲硬依赖/古地府硬依赖）",
+      "status": "PASS",
+      "evidence": "07-legal-terminal-panel-provenance.json"
+    },
+    {
+      "id": "WP-D08",
+      "name": "真实生产战斗平衡校准与正式冻结（FROZEN_RUNTIME_VERIFIED_D）",
+      "status": "PASS_WITH_ANCHOR",
+      "evidence": "08-terminal-balance-iteration-history.json; 09-final-terminal-balance-config.json; 10-terminal-combat-runtime-matrix.json (D3/D4/D5/D6 5/5 WIN; D2 0/5; D0/D1 blocked)"
+    },
+    {
+      "id": "WP-D09",
+      "name": "终局侵蚀、恢复（净蚀丹/功法）及撤退至 XII-22 进度守恒",
+      "status": "PASS",
+      "evidence": "11-terminal-recovery-and-erosion-report.json"
+    },
+    {
+      "id": "WP-D10",
+      "name": "四柱（6,400 点）与高原意识（6,500 点）属性权益结算与幂等防伪造",
+      "status": "PASS",
+      "evidence": "12-terminal-entitlement-ledger-verification.json"
+    },
+    {
+      "id": "WP-D11",
+      "name": "真结局与永久寂灭联合原子事务（13,000 点仅一次，C01~C11 不增 C12，失败全量回滚）",
+      "status": "PASS",
+      "evidence": "13-ending-transaction-verification.json"
+    },
+    {
+      "id": "WP-D12",
+      "name": "暂封黑暗（SEAL_R1~R6）隔离与双结局叙事表现",
+      "status": "PASS",
+      "evidence": "13-ending-transaction-verification.json"
+    },
+    {
+      "id": "WP-D13",
+      "name": "终局战斗 HUD（v12-c05-altar-final-hud）与十祖挑战按钮 App 生产接线",
+      "status": "PASS_WITH_ANCHOR",
+      "evidence": "15-terminal-hud-verification.json (SSR & production callbacks PASS; browserVerified=false)"
+    },
+    {
+      "id": "WP-D14",
+      "name": "Schema 9 / 六槽位 / WDCS1 存档、导入伪造清洗与在线离线一致性",
+      "status": "PASS",
+      "evidence": "14-terminal-save-and-offline-matrix.json"
+    },
+    {
+      "id": "WP-D15",
+      "name": "34,730 点（347,300 单位）总预算守恒、IMPL-E 与 CONTENT-06 交接",
+      "status": "PASS",
+      "evidence": "12-terminal-entitlement-ledger-verification.json; 16-impl-e-handoff.json; 17-content06-growth-handoff.json"
+    },
+    {
+      "id": "WP-D16",
+      "name": "IMPL-D 专项测试（stage_xii_content_05_impl_d.test.ts，覆盖 01~70）",
+      "status": "PASS",
+      "evidence": "8/8 pass, 0 fail (66.0s)"
+    },
+    {
+      "id": "WP-D17",
+      "name": "全量回归、lint 与生产构建",
+      "status": "PASS_WITH_ANCHOR",
+      "evidence": "Stage XII 561/561; XI-17 110/111; npm test 377/405 (28 fail <= parent 29 fail); lint 0; build 0 (3.90s)"
+    }
+  ],
+  "hardConditionSummary": {
+    "d0D1AuthorityBlocked": true,
+    "d3FullPrep5of5Win": true,
+    "d4FullPrep5of5Win": true,
+    "d5NoNetherworld5of5Win": true,
+    "d6NoCrownArmor5of5Win": true,
+    "noOptionalPuzzleHardGateWinPath": true,
+    "all24DestructionOrdersComplete": true,
+    "noWindowDamageBypassPaths": true,
+    "singleAtomicTrueEndingJointReward13000Once": true,
+    "totalOnceBudget34730Conserved": true,
+    "r1ElevenBossesUnchanged": true,
+    "frozenAssetsUnmodified": true,
+    "mainBranchProtected": true
+  },
+  "testSummary": {
+    "implDSpecial": {
+      "command": "npx tsx --test src/game/stage_xii_content_05_impl_d.test.ts",
+      "exitCode": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "durationMs": 66042.5,
+      "numberedChecksCovered": "01-70"
+    },
+    "content05Predecessors": {
+      "command": "npx tsx --test src/game/stage_xii_content_05_impl_a.test.ts src/game/stage_xii_content_05_impl_a2.test.ts src/game/stage_xii_content_05_impl_b.test.ts src/game/stage_xii_content_05_impl_b_r1.test.ts src/game/stage_xii_content_05_impl_c.test.ts",
+      "exitCode": 0,
+      "tests": 83,
+      "pass": 83,
+      "fail": 0,
+      "durationMs": 10566.3
+    },
+    "stageXII": {
+      "command": "npx tsx --test src/game/stage_xii_*.test.ts (65 files)",
+      "exitCode": 0,
+      "files": 65,
+      "tests": 561,
+      "pass": 561,
+      "fail": 0,
+      "parentBaseline": "553/553 (64 files)",
+      "durationMs": 182707.7
+    },
+    "xi17": {
+      "command": "npx tsx --test src/game/stage_xi17_*.test.ts (19 files)",
+      "exitCode": 1,
+      "files": 19,
+      "tests": 111,
+      "pass": 110,
+      "fail": 1,
+      "parentBaseline": "110/111",
+      "failures": [
+        "V11 Explore Stat Reward Scope: 234 non-repeatable nodes + 1 puzzle have randomStatBonusPct=0.01 & incidental XP; 16 repeatables, V1-10, quests & clues untouched (stage_xi17_explore_stat_reward.test.ts:94 — historical baseline failure identical to parent)"
+      ]
+    },
+    "npmTest": {
+      "command": "npm test",
+      "exitCode": 1,
+      "tests": 405,
+      "pass": 377,
+      "fail": 28,
+      "parentBaseline": "376/405 (29 fail)",
+      "note": "28 failures (1 fewer than parent baseline 29; zero new deterministic failures; Stage 18.3-A P1 Test 5 & B34-PERF timing flakes passed)."
+    },
+    "lint": {
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "output": "dist/index.html 1.58 kB, dist/assets/index-BzuYooZ2.css 158.57 kB, dist/assets/index-DYC88AY2.js 6,105.56 kB; built in 3.90s"
+    }
+  },
+  "historicalTestAdaptations": [
+    {
+      "file": "src/game/stage_xii_batch3_3a3_1.test.ts",
+      "reason": "四源祭柱正式 HP 由占位 9e28 升级为冻结 1.6e30/1.7e30/1.7e30/1.6e30，测试内单次击碎攻击量由 1e29 适配为 1e35",
+      "securityWeakened": false
+    },
+    {
+      "file": "src/game/stage_xii_map_01.test.ts",
+      "reason": "同上，四源祭柱单次击碎测试攻击量由 1e29 适配为 1e35",
+      "securityWeakened": false
+    },
+    {
+      "file": "src/game/stage_xii_batch4_b.test.ts",
+      "reason": "节点 1 闭窗 10% 修复断言由旧统一常量 V12_ALTAR_NODE_MAX_HP 适配为正式索引常量 V12_C05_ALTAR_SOURCE_MAX_HP[1] (1.7e30)",
+      "securityWeakened": false
+    },
+    {
+      "file": "src/game/stage_xii_content_02_play.test.ts",
+      "reason": "终局夹具补充 nodeHp: [0,0,0,0] 以符合节点存活与 HP 一致性清洗规则",
+      "securityWeakened": false
+    },
+    {
+      "file": "src/game/stage_xii_content_05_impl_a.test.ts",
+      "reason": "IMPL-D 正式激活 altar_node_first / boss_terminal_once / terminal_true_ending_tx 类别，更新前序未激活边界断言（保留未知来源拒绝与防伪造清洗断言）",
+      "securityWeakened": false
+    },
+    {
+      "file": "src/game/stage_xii_content_05_impl_b.test.ts",
+      "reason": "更新一次性活跃预算边界断言 8,830 → 34,730（未激活 25,900 → 0），保留总账 34,730 守恒与防伪造断言",
+      "securityWeakened": false
+    },
+    {
+      "file": "src/game/stage_xii_content_05_impl_b_r1.test.ts",
+      "reason": "更新高原意识生产 HP 断言 3.6e29 → 5.2e30 及活跃预算边界，保持 R1 11 位 Boss 零改动断言",
+      "securityWeakened": false
+    },
+    {
+      "file": "src/game/stage_xii_content_05_impl_c.test.ts",
+      "reason": "更新高原意识 HP (5.2e30)、全量活跃预算 (34,730) 与真结局联合事务 13,000 点（唯一一次，总计 259,000 单位）断言",
+      "securityWeakened": false
+    }
+  ],
+  "issues": {
+    "p0": [],
+    "p1": [],
+    "p2Anchors": [
+      "浏览器真实目视与点击交互未执行（browserVerified=false）；已完成 React SSR 渲染、App 回调接线与生产权限/冷却/状态机行为验证。",
+      "软目标偏差：D3 推荐面板高原意识 TTK 50.3~53.8s（低于 90~180s 软目标）、D4 高配 TTK 24.2~34.9s（低于 45~120s 软目标），系冻结窗口硬常量（35s+4×6s 封顶 55s + 2×18s 重开 + 0.001 闭窗伤害）下满足 5/5 稳定胜路的必然数值边界。",
+      "面板证据等级为 SOURCE_ACCOUNTED_PANEL（生产装备/词缀/强化/computeDerivedStats 与已校验道痕来源），未执行多小时人工从零自然成长回放（NATURAL_PROGRESSION_REPLAY）。"
+    ],
+    "p3Anchors": [
+      "Windows 工作区 docs/design/volume12/content04/frozen/*.json 需保持 LF 归一化以满足 C04 原始字节哈希校验（git diff --ignore-cr-at-eol 为空，未修改冻结内容，未提交至本分支）。",
+      "IMPL-E 本源属性正式分配与 computeDerivedStats 加法注入尚未开放；CONTENT-06 【诸世净化·黑暗本源残余】长期成长活动留待下阶段实施。"
+    ]
+  },
+  "assets": [
+    {
+      "file": "docs/design/volume12/content05/impl-d/01-terminal-production-authority-map.json",
+      "bytes": 5127,
+      "sha256": "18a70d6346e24de71409dfe51f6dc185be285d58c4129610c49e25c1c88b75ca"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/02-four-source-runtime-config.json",
+      "bytes": 3860,
+      "sha256": "9d277f5d88e645d6b24517ffb29e776f7661bd4edded4bfe9694f7ebe2767e8b"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/03-source-destruction-order-matrix.json",
+      "bytes": 127378,
+      "sha256": "888e9b921bc11e0c7623b60de0a29dcec89ba5aa77689402309b91c7ec532ed1"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/04-break-window-runtime-verification.json",
+      "bytes": 4075,
+      "sha256": "34b862f374937dac161f71b5c1f34f6ec03d284d452a7e5e964ea09ebe9561ba"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/05-plateau-consciousness-runtime-config.json",
+      "bytes": 3909,
+      "sha256": "33c7e78735cd72523811b77da3bfb7a5e447f3c87e6cf0dd3489570dd3185ac1"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/06-terminal-preparation-verification.json",
+      "bytes": 2940,
+      "sha256": "d4a7fbb609179e11a2cbaefb16dca616259f5c80110b41d9437abb5be6db765f"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/07-legal-terminal-panel-provenance.json",
+      "bytes": 259268,
+      "sha256": "137adf075b88f18eb57cd269848d697e9ebc875946e70717a9fdf6346d32aad8"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/08-terminal-balance-iteration-history.json",
+      "bytes": 5302,
+      "sha256": "3f09af78e592fc2a1d7e9c4ebbb5545d2e9aea1e1f693be95f5a7fc82b99f954"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/09-final-terminal-balance-config.json",
+      "bytes": 4046,
+      "sha256": "0e40eae71144c0492d331aea1c9878119dda85d1366b8c7a7a90120b701490cc"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/10-terminal-combat-runtime-matrix.json",
+      "bytes": 121358,
+      "sha256": "b7a0e62c79ac1bd0fc6bc8cf85b64c23fef989aad549efe1919621ae58425bd6"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/11-terminal-recovery-and-erosion-report.json",
+      "bytes": 9772,
+      "sha256": "75805ade7f038837cc59e7c3b7d8fe962f7541105e441ed3a276ca76195e2b70"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/12-terminal-entitlement-ledger-verification.json",
+      "bytes": 2670,
+      "sha256": "20af5739209fe36f043b6e780d93cc1a8000a44e20e9d41cd1b179fecc46500c"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/13-ending-transaction-verification.json",
+      "bytes": 5854,
+      "sha256": "911e3c111a04d3c3a0c114796add01df6b6ca9572c27047b3fa7fcad301acb0d"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/14-terminal-save-and-offline-matrix.json",
+      "bytes": 1961,
+      "sha256": "8c1fe89c3824e68f23f9b8a85ddec5c86e685af67391fcf53066612be8008425"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/15-terminal-hud-verification.json",
+      "bytes": 1315,
+      "sha256": "c16a2d2e93b8fd1ba9cc9d25d16bcfd72b3bf970080c5824a45d9f60fead40f5"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/16-impl-e-handoff.json",
+      "bytes": 2199,
+      "sha256": "7aa278ad42551bcf534d3f6cf74022a41b5f852617c3b44eb86bc53bab443e5e"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-d/17-content06-growth-handoff.json",
+      "bytes": 1127,
+      "sha256": "8f9f01f40ee6feca9915c0cedad53e22fcd0494f6258d7760c0f2135466ea427"
+    }
+  ]
+}

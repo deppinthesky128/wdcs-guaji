@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "xii-content05-impl-d-content06-handoff-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:15:15.880Z",
+  "records": {
+    "endingOutcome": "真结局后十祖永久寂灭、不再复生、不再产生重复收益；四柱/高原已毁已寂。",
+    "retainedActivity": "保留【诸世净化·黑暗本源残余】作为 CONTENT-06 长期成长活动锚点（本阶段不实施）。",
+    "targetLongTermGrowth": {
+      "pointsPerHourMin": 300,
+      "pointsPerHourMax": 350,
+      "notNetherworldOrAncestorRevival": true,
+      "noTenAncestorRevival": true
+    },
+    "mustNot": [
+      "不得通过复活十祖恢复收益",
+      "不得修改 34,730 一次性预算",
+      "不得提前实施 CONTENT-06 活动",
+      "不得开放玩家祭道之上或自动击败三世铜棺之主"
+    ],
+    "currentStableRepeatIncomeBeforeTrueEnding": {
+      "protectorRepeat": "18 点 / 3600s（未改）",
+      "ancestorsFullRotation": "345 点 / 轮（未改）",
+      "zealot": "0.6 点 / 杀（未改）"
+    },
+    "implementationStatus": "DEFERRED_TO_CONTENT-06"
+  }
+}

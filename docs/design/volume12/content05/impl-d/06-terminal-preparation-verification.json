@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "xii-content05-impl-d-preparation-verification-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:14:51.004Z",
+  "verificationMethod": "RUNTIME_VERIFIED：生产 submitV12C05PuzzleAttempt 全阶段提交 + 开战快照 + applyDamageWithPhaseLocks/tickCombat",
+  "records": {
+    "forgedFlagsOnly": {
+      "k08Cleared": false,
+      "k09Cleared": false,
+      "k10Cleared": false,
+      "activePrepLabels": []
+    },
+    "afterK08Only": {
+      "k08Cleared": true,
+      "k09Cleared": false,
+      "k10Cleared": false,
+      "activePrepLabels": [
+        "K08"
+      ]
+    },
+    "full": {
+      "k08Cleared": true,
+      "k09Cleared": true,
+      "k10Cleared": true,
+      "activePrepLabels": [
+        "K08",
+        "K09",
+        "K10"
+      ]
+    },
+    "snapshotAtStart": {
+      "k08Cleared": true,
+      "k09Cleared": true,
+      "k10Cleared": true,
+      "activePrepLabels": [
+        "K08",
+        "K09",
+        "K10"
+      ]
+    },
+    "snapshotAfterMutation": {
+      "k08Cleared": true,
+      "k09Cleared": true,
+      "k10Cleared": true,
+      "activePrepLabels": [
+        "K08",
+        "K09",
+        "K10"
+      ]
+    },
+    "snapshotFrozenWhileCombatMutated": true,
+    "noHardGate": "K08-K10 全通仅为可选准备；未完成仍可触发终局战与真结局（C01–C11 未新增条件）",
+    "effectComparisons": [
+      {
+        "prepMode": "none",
+        "snapshot": {
+          "k08Cleared": false,
+          "k09Cleared": false,
+          "k10Cleared": false,
+          "activePrepLabels": []
+        },
+        "prePhase2ShieldHp": 0,
+        "phase2ShieldHp": 6.552000000000001e+29,
+        "phase2NextHp": 3.8999999999999995e+30,
+        "condensationDamage": 8.499999999999984e+28
+      },
+      {
+        "prepMode": "partial",
+        "snapshot": {
+          "k08Cleared": true,
+          "k09Cleared": false,
+          "k10Cleared": false,
+          "activePrepLabels": [
+            "K08"
+          ]
+        },
+        "prePhase2ShieldHp": 0,
+        "phase2ShieldHp": 5.569200000000001e+29,
+        "phase2NextHp": 3.8999999999999995e+30,
+        "condensationDamage": 8.499999999999984e+28
+      },
+      {
+        "prepMode": "full",
+        "snapshot": {
+          "k08Cleared": true,
+          "k09Cleared": true,
+          "k10Cleared": true,
+          "activePrepLabels": [
+            "K08",
+            "K09",
+            "K10"
+          ]
+        },
+        "prePhase2ShieldHp": 0,
+        "phase2ShieldHp": 5.569200000000001e+29,
+        "phase2NextHp": 3.8609999999999994e+30,
+        "condensationDamage": 8.949999999999977e+28
+      }
+    ],
+    "erosionComparisons": [
+      {
+        "prepMode": "none",
+        "corruptionDelta": 1.0125,
+        "pulseCount": 1
+      },
+      {
+        "prepMode": "full",
+        "corruptionDelta": 0.7088,
+        "pulseCount": 1
+      }
+    ],
+    "prepStagesClearedViaProduction": true
+  }
+}

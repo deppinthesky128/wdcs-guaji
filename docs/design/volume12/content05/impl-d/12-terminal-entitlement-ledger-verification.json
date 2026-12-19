@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "xii-content05-impl-d-entitlement-verification-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:14:57.173Z",
+  "verificationMethod": "RUNTIME_VERIFIED：真实四柱击破 + 真实 online 高原击杀 + resolveVolume12Ending(\"shatter_origin\") 联合事务",
+  "records": {
+    "afterKill": {
+      "totalUnits": 129000,
+      "totalPoints": 12900,
+      "nodeRows": [
+        {
+          "sourceId": "c05_ledger_altar_source_flesh_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_primordial_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_consciousness_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        },
+        {
+          "sourceId": "c05_ledger_altar_source_restoration_first",
+          "amountUnits": 16000,
+          "category": "altar_node_first"
+        }
+      ],
+      "nodeUnits": 64000,
+      "nodePoints": 6400,
+      "plateauRows": [
+        {
+          "sourceId": "c05_ledger_plateau_consciousness_first",
+          "amountUnits": 65000,
+          "category": "boss_terminal_once"
+        }
+      ],
+      "plateauUnits": 65000,
+      "plateauPoints": 6500
+    },
+    "trueEnding": {
+      "endRes": {
+        "ok": true,
+        "ending": "shatter_origin",
+        "message": "【真结局② · 永久破源】四源破灭，高原意识归寂，十大始祖失去复生根基，万古黑暗大祭终止。11 项终局条件实证全通，正式解锁【祭道之上·三世铜棺之主】挑战前置（保留原著终局保护，玩家未突破祭道之上、未击败三世铜棺之主，未自动破境或代战）！"
+      },
+      "jointRows": [
+        {
+          "sourceId": "c05_ledger_ten_ancestors_permanent_termination",
+          "amountUnits": 130000,
+          "category": "terminal_true_ending_tx",
+          "frequency": "once"
+        }
+      ],
+      "jointUnits": 130000,
+      "jointCount": 1,
+      "totalUnitsAfter": 259000,
+      "deltaFromKill": 130000,
+      "retryOk": false,
+      "retryNoNewReward": true,
+      "duplicateNodeAttackEffectiveDamage": 0,
+      "noDuplicateNodeReward": true
+    },
+    "budget": {
+      "onceRows": 137,
+      "totalAttrPoints": 34730,
+      "totalAttrUnits": 347300,
+      "activeOncePoints": 34730,
+      "activeOnceUnits": 347300,
+      "inactiveOncePoints": 0,
+      "decomposition": "前序活跃 8,830 + 四柱 6,400 + 高原意识 6,500 + 真结局联合 13,000 = 34,730 点"
+    }
+  }
+}

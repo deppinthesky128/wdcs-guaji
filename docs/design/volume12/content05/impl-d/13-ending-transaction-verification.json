@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "xii-content05-impl-d-ending-transaction-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:15:05.140Z",
+  "verificationMethod": "RUNTIME_VERIFIED：真实在线高原击杀 + resolveVolume12Ending + executeV12C05WorldSeal + 失败回滚重放",
+  "records": {
+    "preEnding": {
+      "ready": true,
+      "conditions": [
+        {
+          "id": "C01_V12_AND_R29",
+          "met": true
+        },
+        {
+          "id": "C02_R29_JIDAO_DEEP",
+          "met": true
+        },
+        {
+          "id": "C03_AUTHORITY_P10",
+          "met": true
+        },
+        {
+          "id": "C04_DAO_TRACE_150",
+          "met": true
+        },
+        {
+          "id": "C05_RESEARCH_CONSCIOUSNESS_100",
+          "met": true
+        },
+        {
+          "id": "C06_RESEARCH_PRIMORDIAL_100",
+          "met": true
+        },
+        {
+          "id": "C07_RESEARCH_REVIVAL_100",
+          "met": true
+        },
+        {
+          "id": "C08_TEN_FIENDS_10",
+          "met": true
+        },
+        {
+          "id": "C09_ANLAN_ALL_CLEARED",
+          "met": true
+        },
+        {
+          "id": "C10_SAGE_MARKS_AND_ROUTE",
+          "met": true
+        },
+        {
+          "id": "C11_ALTAR_NODES_AND_FINAL_BOSS",
+          "met": true
+        }
+      ],
+      "conditionCount": 11,
+      "sealConditions": [
+        {
+          "id": "SEAL_R1",
+          "met": true
+        },
+        {
+          "id": "SEAL_R2",
+          "met": true
+        },
+        {
+          "id": "SEAL_R3",
+          "met": true
+        },
+        {
+          "id": "SEAL_R4",
+          "met": true
+        },
+        {
+          "id": "SEAL_R5",
+          "met": true
+        },
+        {
+          "id": "SEAL_R6",
+          "met": false
+        }
+      ]
+    },
+    "shatter": {
+      "endRes": {
+        "ok": true,
+        "ending": "shatter_origin",
+        "message": "【真结局② · 永久破源】四源破灭，高原意识归寂，十大始祖失去复生根基，万古黑暗大祭终止。11 项终局条件实证全通，正式解锁【祭道之上·三世铜棺之主】挑战前置（保留原著终局保护，玩家未突破祭道之上、未击败三世铜棺之主，未自动破境或代战）！"
+      },
+      "endingReached": "shatter_origin",
+      "endingLocked": true,
+      "endingHistory": [
+        "shatter_origin"
+      ],
+      "copperCoffinPrereqUnlocked": true,
+      "permanentlyTerminatedCount": 10,
+      "respawnsRemainingForAncestors": 0,
+      "jointRewardDeltaUnits": 130000,
+      "jointRewardCount": 1,
+      "narrativeOk": true,
+      "playerStillRealm29": true,
+      "canonBeyondAutoBlocked": true,
+      "postChecks": {
+        "onlineChallengeBlocked": true,
+        "availabilityBlocked": true,
+        "repeatEndingBlocked": true,
+        "sealDowngradeBlocked": true,
+        "copperPrereq": true,
+        "irreversible": true
+      }
+    },
+    "rollback": {
+      "ok": false,
+      "message": "始祖 v12_boss_ancestor_01_gaoyang 缺少真实压制证据，永久寂灭事务已回滚（未产生部分寂灭）。",
+      "endingStillNone": true,
+      "notLocked": true,
+      "copperStillLocked": true,
+      "trackerUnchanged": true,
+      "noPartialTermination": true,
+      "noJointReward": true
+    },
+    "sealDarkness": {
+      "readySeal": {
+        "ready": true,
+        "alreadySealed": false,
+        "blockedByIrreversibleEnding": false,
+        "conditions": [
+          {
+            "id": "SEAL_R1",
+            "label": "实证 P9 权能（P9 权限证据全通）",
+            "met": true
+          },
+          {
+            "id": "SEAL_R2",
+            "label": "合法位于 XII-24 原初终极祭坛",
+            "met": true
+          },
+          {
+            "id": "SEAL_R3",
+            "label": "祭坛护法安澜已合法击败",
+            "met": true
+          },
+          {
+            "id": "SEAL_R4",
+            "label": "十大始祖 10/10 已实证压制",
+            "met": true
+          },
+          {
+            "id": "SEAL_R5",
+            "label": "六枚先贤印记齐备",
+            "met": true
+          },
+          {
+            "id": "SEAL_R6",
+            "label": "合法执行【六先贤·诸世镇封】操作",
+            "met": false,
+            "reason": "需在满足 SEAL_R1–R5 后主动执行 executeV12C05WorldSeal。"
+          }
+        ],
+        "unmetReasons": []
+      },
+      "sealRes": {
+        "ok": true,
+        "message": "【结局① · 暂封黑暗｜六先贤·诸世镇封】诸世暂得安宁，黑暗本源尚未真正断绝。六道先贤残意合鸣，以诸世镇封暂镇黑暗祭坛循环；始祖退回沉眠，永久寂灭未启、铜棺之主未解锁（仍可在补全 11 项条件后单向升级为【永久破源】）。"
+      },
+      "after": {
+        "ok": true,
+        "message": "【结局① · 暂封黑暗｜六先贤·诸世镇封】诸世暂得安宁，黑暗本源尚未真正断绝。六道先贤残意合鸣，以诸世镇封暂镇黑暗祭坛循环；始祖退回沉眠，永久寂灭未启、铜棺之主未解锁（仍可在补全 11 项条件后单向升级为【永久破源】）。",
+        "ending": "seal_darkness",
+        "locked": false,
+        "permAny": false,
+        "copperUnlocked": false,
+        "jointReward": false,
+        "canUpgradeNarrative": true,
+        "stillCanTriggerFinal": true
+      }
+    },
+    "boundary": {
+      "c01c11Count": 11,
+      "noC12": true,
+      "sealR1R6": [
+        "SEAL_R1",
+        "SEAL_R2",
+        "SEAL_R3",
+        "SEAL_R4",
+        "SEAL_R5",
+        "SEAL_R6"
+      ],
+      "seal_does_not_require": [
+        "P10",
+        "祭道深耕",
+        "四柱全毁",
+        "高原意识击败",
+        "三研究100%",
+        "古地府支线"
+      ]
+    }
+  }
+}

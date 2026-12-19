@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "xii-content05-impl-d-four-source-runtime-config-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:09:24.144Z",
+  "status": "FROZEN_RUNTIME_VERIFIED_D",
+  "sources": [
+    "docs/design/volume12/content05/frozen/altar-source-config.json",
+    "src/game/systems/volume12Content05TerminalSystem.ts"
+  ],
+  "records": {
+    "productionIndexMapping": [
+      {
+        "index": 0,
+        "candidateId": "altar_source_flesh",
+        "productionNodeId": null,
+        "productionNodeNote": "生产以 v12.altarFinalBattle[0..3] 索引为权威，candidateId 仅配置/展示键",
+        "name": "血肉本源祭柱",
+        "maxHp": 1.6e+30,
+        "rewardSourceId": "c05_ledger_altar_source_flesh_first",
+        "firstAttrPoints": 1600,
+        "firstAttrUnits": 16000,
+        "effectSummary": "高原意识阶段回血 -25%、护盾 -10%",
+        "runtimeEffect": {
+          "healMult": 0.75,
+          "shieldMult": 0.9
+        }
+      },
+      {
+        "index": 1,
+        "candidateId": "altar_source_primordial",
+        "productionNodeId": null,
+        "productionNodeNote": "生产以 v12.altarFinalBattle[0..3] 索引为权威，candidateId 仅配置/展示键",
+        "name": "原初物质祭柱",
+        "maxHp": 1.7e+30,
+        "rewardSourceId": "c05_ledger_altar_source_primordial_first",
+        "firstAttrPoints": 1600,
+        "firstAttrUnits": 16000,
+        "effectSummary": "高原意识 DEF -15%、原初共振伤害 -15%",
+        "runtimeEffect": {
+          "defMult": 0.85,
+          "resonanceDamageMult": 0.85
+        }
+      },
+      {
+        "index": 2,
+        "candidateId": "altar_source_consciousness",
+        "productionNodeId": null,
+        "productionNodeNote": "生产以 v12.altarFinalBattle[0..3] 索引为权威，candidateId 仅配置/展示键",
+        "name": "意识锚定祭柱",
+        "maxHp": 1.7e+30,
+        "rewardSourceId": "c05_ledger_altar_source_consciousness_first",
+        "firstAttrPoints": 1600,
+        "firstAttrUnits": 16000,
+        "effectSummary": "高原意识压制 debuff -30%、脉冲侵蚀 -25%",
+        "runtimeEffect": {
+          "suppressionDebuffMult": 0.7,
+          "erosionMult": 0.75
+        }
+      },
+      {
+        "index": 3,
+        "candidateId": "altar_source_restoration",
+        "productionNodeId": null,
+        "productionNodeNote": "生产以 v12.altarFinalBattle[0..3] 索引为权威，candidateId 仅配置/展示键",
+        "name": "高原修复祭柱",
+        "maxHp": 1.6e+30,
+        "rewardSourceId": "c05_ledger_altar_source_restoration_first",
+        "firstAttrPoints": 1600,
+        "firstAttrUnits": 16000,
+        "effectSummary": "闭窗修复率 10%→5%、闭窗反击 -20%",
+        "runtimeEffect": {
+          "closeRepairRatio": 0.05,
+          "closeCounterMult": 0.8,
+          "baseCloseRepairRatio": 0.1,
+          "baseCounterMult": 1
+        }
+      }
+    ],
+    "totalHp": 6.6e+30,
+    "totalFirstAttrPoints": 6400,
+    "totalFirstAttrUnits": 64000,
+    "freeOrderAllowed": true,
+    "destroyedNeverRevive": true,
+    "windowConstants": {
+      "forceWindowSec": 20,
+      "sagesWindowSec": 35,
+      "nodeDestroyExtendSec": 6,
+      "windowMaxSec": 55,
+      "sageReopenSec": 18,
+      "sageReopenMaxUses": 2,
+      "sageReopenCooldownSec": 12,
+      "closeCooldownFloorSec": 5,
+      "outsideWindowDmgMult": 0.001,
+      "nodeCloseRepairRatio": 0.1,
+      "nodeCloseRepairRatioRestoredPillar": 0.05,
+      "closeCounterBaseRatio": 0.08,
+      "closeCounterAnchorRatio": 0.06,
+      "closeCounterRestorationPillarMult": 0.8,
+      "closeShieldRatio": 0.15,
+      "closeShieldCapRatio": 0.35
+    },
+    "stackingRules": "四柱削弱均为相对乘算（如反击 -20% = ×0.8，非减20个百分点）；各乘区仅应用一次；K08/K09 与四柱乘算叠加。"
+  }
+}

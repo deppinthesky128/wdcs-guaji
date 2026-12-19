@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "xii-content05-impl-d-balance-history-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:14:52.143Z",
+  "records": {
+    "authorizedScope": "WP-D08 限定授权：仅调整四柱HP（本轮未改，保持冻结6.6e30）与高原意识 HP/ATK/DEF；不改 R1 11 位 Boss/窗口常量/C01–C11/奖励预算。",
+    "finalStatus": "FROZEN_RUNTIME_VERIFIED_D",
+    "rounds": [
+      {
+        "round": 1,
+        "name": "原冻结参数复测",
+        "configSource": "frozen/plateau-consciousness-config.json + frozen/altar-source-config.json（隔离 override）",
+        "values": {
+          "plateau": {
+            "hp": 3.6e+31,
+            "atk": 4.4e+28,
+            "def": 1e+29
+          },
+          "pillars": [
+            1.6e+30,
+            1.7e+30,
+            1.7e+30,
+            1.6e+30
+          ]
+        },
+        "adjustments": "无（基线复测）",
+        "reason": "核验冻结高原意识 3.6e31 在真实合法面板与固定窗口预算下是否可完成",
+        "observed": {
+          "panel": "D3 seed 42",
+          "result": "未击杀（持续开窗 400s 仅进入阶段2，估算纯木桩 TTK≈233s；实战 55+18×2=91s 窗口内远不可完成）",
+          "failureReason": "高原意识有效 HP 过高；窗口关闭后 0.001 伤害无法补足；D3 长战承伤最终失败"
+        }
+      },
+      {
+        "round": 2,
+        "name": "IMPL-B 候选/自适应首轮下调",
+        "configSource": "隔离 override",
+        "values": {
+          "plateau": {
+            "hp": 1.15e+31,
+            "atk": 4.4e+28,
+            "def": 1e+29
+          }
+        },
+        "adjustments": "HP 3.6e31 → 1.15e31",
+        "reason": "按实测 DPS 与 91s 最大开窗预算反推；先验证高配/推荐差距",
+        "observed": {
+          "D3_seed42": "LOSS：窗口结束后剩 30.43% HP，player hpEnd 35% 撤退",
+          "D4_seed42": "WIN 70.3s plateau（总 93.8s）",
+          "D5_seed42": "LOSS：窗口结束后剩 21.37%",
+          "D6_seed42": "LOSS：窗口结束后剩 14.16%"
+        }
+      },
+      {
+        "round": 3,
+        "name": "继续下调并做五种子检查",
+        "configSource": "隔离 override",
+        "values": {
+          "plateau": {
+            "hp": 8.6e+30,
+            "atk": 4.4e+28,
+            "def": 1e+29
+          }
+        },
+        "adjustments": "HP 1.15e31 → 8.6e30",
+        "reason": "使 D5/D6 稳定胜路，同时检查 D3 种子稳定性",
+        "observed": {
+          "D3": "1/5 WIN（seed7 74s）；4/5 LOSS（窗口结束时剩 4%~16%，随后耗尽恢复/生命失败）",
+          "D4": "5/5 WIN 47.0~50.8s",
+          "D5": "5/5 WIN 65.3~69.0s",
+          "D6": "5/5 WIN 66.0~70.5s"
+        }
+      },
+      {
+        "round": 4,
+        "name": "边界校准",
+        "configSource": "隔离 override",
+        "values": {
+          "plateau": {
+            "hp": 7.6e+30,
+            "atk": 4.4e+28,
+            "def": 1e+29
+          }
+        },
+        "adjustments": "HP 8.6e30 → 7.6e30",
+        "reason": "消除 D3 种子尾部失败",
+        "observed": {
+          "D3": "4/5 WIN 67.5~68.0s；seed12345 仍 LOSS（窗口结束剩 1.04%，随后失败）",
+          "D4": "WIN 44.0s"
+        }
+      },
+      {
+        "round": 5,
+        "name": "最终正式参数五种子全矩阵复验",
+        "configSource": "写入生产 src/game/data/volume12WorldData.ts（无 override）",
+        "values": {
+          "plateau": {
+            "hp": 5.2e+30,
+            "atk": 4.4e+28,
+            "def": 1e+29
+          }
+        },
+        "adjustments": "HP 7.6e30 → 5.2e30（最终冻结）",
+        "reason": "在 55s 窗口上限 + 2×18s 重开 + 0.001 闭窗伤害的硬约束下，为 D3 留出稳定余量（种子 12345 曾仅差 1.04%）",
+        "observed": {
+          "D3": "5/5 WIN plateau 50.3~53.8s，minHpRatio 0.568~0.609，全阶段/压制/有限反击触发",
+          "D4": "5/5 WIN plateau 24.2~34.9s，minHp 0.814~0.937（高配低承伤可接受）",
+          "D5": "5/5 WIN plateau 36.9~47.5s，minHp 0.595~0.734",
+          "D6": "5/5 WIN plateau 35.6~40.0s，minHp 0.732~0.801",
+          "D2": "5/5 未击杀（低配首次允许失败，剩 44.8%~57.3% 或超时撤退）",
+          "note": "阶段机制比例/窗口常量/C01–C11/奖励金额未改。"
+        }
+      }
+    ],
+    "finalMatrixEvidenceRef": "10-terminal-combat-runtime-matrix.json",
+    "deviationNotes": [
+      "软目标推荐高原 TTK 90~180s：实测 D3 50.3~53.8s 低于下限。原因：合法面板 3.2 攻速 + 冻结窗口常量导致单次副本最大开窗时间约 53s（35s 初始 +4×6s 已触顶 55s − 42s 破柱 +2×18s 重开），窗口外仅 0.001 伤害，无法在硬常量不变下把有效 TTK 拉到 90s。已按硬性胜路优先冻结于 5.2e30。",
+      "高配 D4 TTK 24.2~34.9s 低于 45~120s 下限：沿用同一冻结 HP 与合法高配面板 DPS 所致；高配低承伤/快速通关可接受。",
+      "四柱有效战斗总耗时：D3 42s（120 次真实攻击，0.35s 间隔）、D4 32.9s、D5 42s、D6 36.4s，均在 30~90s 软目标内。",
+      "最终 D4 TTK 24.2s outlier 为 seed99 高暴击/连击序列；五种子全部 WIN。"
+    ]
+  }
+}

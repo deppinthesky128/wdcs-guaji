@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "xii-content05-impl-d-final-terminal-config-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "status": "FROZEN_RUNTIME_VERIFIED_D",
+  "generatedAt": "2026-12-18T21:14:52.147Z",
+  "authority": "GPT 总策划 Stage XII-CONTENT-05-IMPL-D 限定授权（WP-D08：真实生产引擎校准并正式冻结）",
+  "precedence": "D 正式终局配置优先于原 CONTENT-05 frozen/monster-config.json 中高原意识 hp/atk/def；四柱 HP 保持原冻结；R1 11 位 Boss 配置保持优先且不变；其他冻结配置继续有效。",
+  "scope": {
+    "bossIds": [
+      "v12_boss_plateau_consciousness"
+    ],
+    "fields": [
+      "hp",
+      "atk",
+      "def"
+    ],
+    "mechanismRatioParamsChanged": [],
+    "runtimeSchedulesDeclared": [
+      "condensation 15s/4s",
+      "resonancePulse 12s",
+      "suppression 10s/5s",
+      "finalCounter 4s/max2"
+    ],
+    "coveredRuntimeFiles": [
+      "src/game/data/volume12WorldData.ts",
+      "src/game/systems/volume12Content05TerminalSystem.ts",
+      "src/game/systems/volume12System.ts",
+      "src/game/systems/combatSystem.ts",
+      "src/game/systems/bossPhaseEngine.ts"
+    ]
+  },
+  "appliedToProduction": true,
+  "plateauConsciousness": {
+    "bossId": "v12_boss_plateau_consciousness",
+    "oldFrozen": {
+      "hp": 3.6e+31,
+      "atk": 4.4e+28,
+      "def": 1e+29
+    },
+    "final": {
+      "hp": 5.2e+30,
+      "atk": 4.4e+28,
+      "def": 1e+29
+    },
+    "delta": {
+      "hp": 0.1444,
+      "atk": 1,
+      "def": 1
+    },
+    "unchanged": {
+      "attackSpeed": 1.65,
+      "hitRate": 0.99,
+      "dodgeRate": 0.35,
+      "ignoreDefRate": 0.72,
+      "ignoreDodgeRate": 0.72,
+      "critDmgReduction": 0.72,
+      "phases": [
+        0.72,
+        0.42,
+        0.18
+      ],
+      "shields": [
+        0.14,
+        0.16,
+        0.18
+      ],
+      "heals": [
+        0.04,
+        0.05,
+        0.06
+      ],
+      "copperReward": [
+        0,
+        0
+      ],
+      "drops": [
+        {
+          "itemId": "mat_v12_primordial_l2_sample",
+          "chance": 1,
+          "minQty": 5,
+          "maxQty": 8
+        }
+      ]
+    }
+  },
+  "fourSources": [
+    {
+      "index": 0,
+      "candidateId": "altar_source_flesh",
+      "name": "血肉本源祭柱",
+      "oldFrozenHp": 1.6e+30,
+      "finalHp": 1.6e+30,
+      "delta": 1,
+      "rewardSourceId": "c05_ledger_altar_source_flesh_first",
+      "firstAttrPoints": 1600,
+      "firstAttrUnits": 16000
+    },
+    {
+      "index": 1,
+      "candidateId": "altar_source_primordial",
+      "name": "原初物质祭柱",
+      "oldFrozenHp": 1.7e+30,
+      "finalHp": 1.7e+30,
+      "delta": 1,
+      "rewardSourceId": "c05_ledger_altar_source_primordial_first",
+      "firstAttrPoints": 1600,
+      "firstAttrUnits": 16000
+    },
+    {
+      "index": 2,
+      "candidateId": "altar_source_consciousness",
+      "name": "意识锚定祭柱",
+      "oldFrozenHp": 1.7e+30,
+      "finalHp": 1.7e+30,
+      "delta": 1,
+      "rewardSourceId": "c05_ledger_altar_source_consciousness_first",
+      "firstAttrPoints": 1600,
+      "firstAttrUnits": 16000
+    },
+    {
+      "index": 3,
+      "candidateId": "altar_source_restoration",
+      "name": "高原修复祭柱",
+      "oldFrozenHp": 1.6e+30,
+      "finalHp": 1.6e+30,
+      "delta": 1,
+      "rewardSourceId": "c05_ledger_altar_source_restoration_first",
+      "firstAttrPoints": 1600,
+      "firstAttrUnits": 16000
+    }
+  ],
+  "fourSourceTotalHp": 6.6e+30,
+  "r1ElevenBossesUnchanged": true,
+  "r1ConfigRef": "docs/design/volume12/content05/balance-r1/05-final-boss-balance-config.json",
+  "untouched": [
+    "R1 11 位 Boss 三围与机制参数",
+    "11 套 CONTENT-05 专属机制 V12_C05_MECH_PARAMS",
+    "破源窗口常量 20/35/6/55/18×2/12/5/0.001/1.18",
+    "C01–C11、SEAL_R1–R6",
+    "高原意识本体 11 冻结配置中的护盾/回血/阶段阈值比例",
+    "属性奖励总预算 34,730 点",
+    "装备强化成本、十祖 5400s 复生",
+    "高原意识本体实现仅覆盖终局战斗态，不改 XII-21 回响"
+  ]
+}

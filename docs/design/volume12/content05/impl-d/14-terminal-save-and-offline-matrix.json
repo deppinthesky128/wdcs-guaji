@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "xii-content05-impl-d-save-offline-matrix-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:15:14.770Z",
+  "verificationMethod": "RUNTIME_VERIFIED：生产 exportEncryptedSave/importEncryptedSave / calculateAndApplyOfflineProgress / sanitizeV12AltarAndAncestors",
+  "records": {
+    "schema": {
+      "currentModSchemaVersion": 9,
+      "saveSlots": 6,
+      "format": "WDCS1 (exportEncryptedSave/importEncryptedSave)"
+    },
+    "cases": [
+      {
+        "name": "partialPillars_windowOpen_reopen1",
+        "importOk": true,
+        "nodesRemainingPreserved": true,
+        "nodeHpPreserved": true,
+        "reopenUsedPreserved": true,
+        "windowPreserved": true
+      },
+      {
+        "name": "windowClosed_reopenExhausted",
+        "importOk": true,
+        "windowZero": true,
+        "reopenExhaustedPreserved": true,
+        "closeCounterPreserved": true
+      },
+      {
+        "name": "retreatedState",
+        "importOk": true,
+        "activeFalse": true,
+        "nodesPreserved": true,
+        "retreatCountPreserved": true,
+        "currentMapPreserved": true
+      },
+      {
+        "name": "plateauKilled_preEnding",
+        "importOk": true,
+        "defeatedPreserved": true,
+        "finalFlagsPreserved": true,
+        "entitlementsPreserved": true,
+        "canFinishEnding": true
+      },
+      {
+        "name": "sealDarknessSave",
+        "importOk": true,
+        "endingPreserved": true,
+        "notLocked": true
+      },
+      {
+        "name": "trueEndingSave",
+        "importOk": true,
+        "endingPreserved": true,
+        "permPreserved": true,
+        "noRespawnReappear": true
+      }
+    ],
+    "forgedImport": {
+      "nodesReconciled": true,
+      "forgedTermRejected": true
+    },
+    "offlineGuard": {
+      "kills": 0,
+      "plateauNotDefeated": true,
+      "corruptionCappedAt60": true
+    },
+    "forgedPermanentlyTerminatedAndNodesRejected": true
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "xii-content05-impl-d-plateau-runtime-config-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-D",
+  "generatedAt": "2026-12-18T21:09:24.148Z",
+  "status": "FROZEN_RUNTIME_VERIFIED_D",
+  "sources": [
+    "docs/design/volume12/content05/frozen/plateau-consciousness-config.json",
+    "src/game/data/volume12WorldData.ts",
+    "src/game/systems/volume12Content05TerminalSystem.ts"
+  ],
+  "records": {
+    "bossId": "v12_boss_plateau_consciousness",
+    "productionStats": {
+      "hp": 5.2e+30,
+      "atk": 4.4e+28,
+      "def": 1e+29,
+      "attackSpeed": 1.65,
+      "hitRate": 0.99,
+      "dodgeRate": 0.35,
+      "ignoreDefRate": 0.72,
+      "ignoreDodgeRate": 0.72,
+      "critDmgReduction": 0.72,
+      "copperReward": [
+        0,
+        0
+      ],
+      "drops": [
+        {
+          "itemId": "mat_v12_primordial_l2_sample",
+          "chance": 1,
+          "minQty": 5,
+          "maxQty": 8
+        }
+      ]
+    },
+    "originalFrozenStats": {
+      "hp": 3.6e+31,
+      "atk": 4.4e+28,
+      "def": 1e+29
+    },
+    "r1FinalStats": {
+      "hp": 5.2e+30,
+      "atk": 4.4e+28,
+      "def": 1e+29
+    },
+    "frozenStatsInFile": {
+      "level": 370,
+      "hp": 3.6e+31,
+      "atk": 4.4e+28,
+      "def": 1e+29,
+      "attackSpeed": 1.65,
+      "hitRate": 0.99,
+      "dodgeRate": 0.35,
+      "critRate": 0.48,
+      "critDmg": 2.3,
+      "critDmgReduction": 0.72,
+      "ignoreDefRate": 0.72,
+      "ignoreDodgeRate": 0.72
+    },
+    "phases": [
+      {
+        "phaseIndex": 1,
+        "name": "万古意识凝聚",
+        "hpThresholdPct": 1,
+        "shieldRatio": 0,
+        "healRatio": 0,
+        "atkMult": 1,
+        "defMult": 1,
+        "invulnerableSec": 0,
+        "lockHpAtThreshold": false
+      },
+      {
+        "phaseIndex": 2,
+        "name": "原初物质共振",
+        "hpThresholdPct": 0.72,
+        "shieldRatio": 0.14,
+        "healRatio": 0.04,
+        "atkMult": 1,
+        "defMult": 1,
+        "invulnerableSec": 1.2,
+        "lockHpAtThreshold": true
+      },
+      {
+        "phaseIndex": 3,
+        "name": "诸世意识压制",
+        "hpThresholdPct": 0.42,
+        "shieldRatio": 0.16,
+        "healRatio": 0.05,
+        "atkMult": 1.15,
+        "defMult": 1,
+        "invulnerableSec": 1.2,
+        "lockHpAtThreshold": true
+      },
+      {
+        "phaseIndex": 4,
+        "name": "高原最后意志",
+        "hpThresholdPct": 0.18,
+        "shieldRatio": 0.18,
+        "healRatio": 0.06,
+        "atkMult": 1.25,
+        "defMult": 1,
+        "invulnerableSec": 1.2,
+        "lockHpAtThreshold": true
+      }
+    ],
+    "runtimeSchedules": {
+      "condensation": {
+        "cycleSec": 15,
+        "durationSec": 4,
+        "baseDmgReduction": 0.15
+      },
+      "resonancePulse": {
+        "cycleSec": 12,
+        "baseErosion": 9
+      },
+      "suppression": {
+        "cycleSec": 10,
+        "durationSec": 5,
+        "baseOutputDrop": 0.2
+      },
+      "finalCounter": {
+        "maxUses": 2,
+        "playerMaxHpRatio": 0.05,
+        "cycleSec": 4
+      },
+      "note": "冻结配置仅规定凝缩周期15s/持续4s、压制持续5s与限2次5%反击；未规定的脉冲/压制/反击周期以本运行时刻表实现，不修改冻结的比例/上限。"
+    },
+    "prepEffects": {
+      "K08": {
+        "shieldMult": 0.85
+      },
+      "K09": {
+        "healMult": 0.75
+      },
+      "K10": {
+        "condensationMult": 0.7,
+        "erosionMult": 0.7
+      }
+    },
+    "hardCaps": {
+      "maxHealBudgetRatio": 0.16,
+      "maxShieldBudgetRatio": 0.5,
+      "phaseInvulnSec": 1.2,
+      "closeShieldRatio": 0.15,
+      "closeShieldCapRatio": 0.35
+    },
+    "isolation": {
+      "onlineOnly": true,
+      "c03MechIdsDisjoint": true,
+      "c04MechIdsDisjoint": true,
+      "xii21EchoBossId": "v12_boss_core_consciousness_echo",
+      "offlineWinBlocked": true,
+      "ordinaryRespawnEntryBlocked": true
+    }
+  }
+}
