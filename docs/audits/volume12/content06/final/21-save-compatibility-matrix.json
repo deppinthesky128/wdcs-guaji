@@ -1,0 +1,44 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "workPackage": "WP-FINAL-21",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "checks": [
+    {
+      "scenario": "schema9_wdcs1_and_security",
+      "saveVersion": 2,
+      "wdcsPrefixOk": true,
+      "importValidOk": true,
+      "tamperedRejected": true,
+      "plaintextRejected": true
+    },
+    {
+      "scenario": "ending_corruption_ending",
+      "importOk": true,
+      "idempotent3x": true
+    },
+    {
+      "scenario": "ending_seal_darkness",
+      "importOk": true,
+      "idempotent3x": true
+    },
+    {
+      "scenario": "ending_shatter_origin",
+      "importOk": true,
+      "idempotent3x": true
+    },
+    {
+      "scenario": "legacy_schema8_pre_c06_migration",
+      "migratedOk": true,
+      "c06InitializedCleanly": true,
+      "outerSaveVersionPreserved": true
+    },
+    {
+      "scenario": "active_copper_coffin_pending_overcap_roundtrip",
+      "importOk": true,
+      "overCapPreserved": true,
+      "pendingDropsPreserved": true,
+      "outerSaveVersion": 2
+    }
+  ],
+  "allChecksPassed": true
+}

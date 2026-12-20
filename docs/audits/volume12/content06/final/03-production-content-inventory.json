@@ -1,0 +1,198 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "realmsLength": 30,
+  "checks": {
+    "c06Maps": {
+      "expected": 9,
+      "actual": 9,
+      "pass": true,
+      "ids": [
+        "map_v12_c06_ex01_ember_plains",
+        "map_v12_c06_ex02_ruined_realms_sea",
+        "map_v12_c06_ex03_primordial_abyss",
+        "map_v12_c06_ex04_myriad_annihilation_sky",
+        "map_v12_c06_ex05_wan_dao_origin_hall",
+        "map_v12_c06_ex06_past_burial_river",
+        "map_v12_c06_ex07_present_heavens_silence",
+        "map_v12_c06_ex08_future_originless_shore",
+        "map_v12_c06_exb01_copper_coffin_arena"
+      ]
+    },
+    "explorationNodesTotal": {
+      "expected": 88,
+      "actual": 88,
+      "pass": true
+    },
+    "explorationNodesByType": {
+      "main": {
+        "expected": 32,
+        "actual": 32,
+        "pass": true
+      },
+      "side": {
+        "expected": 24,
+        "actual": 24,
+        "pass": true
+      },
+      "hidden": {
+        "expected": 16,
+        "actual": 16,
+        "pass": true
+      },
+      "repeat": {
+        "expected": 16,
+        "actual": 16,
+        "pass": true
+      }
+    },
+    "mainQuests": {
+      "expected": 8,
+      "actual": 8,
+      "pass": true
+    },
+    "sideQuests": {
+      "expected": 12,
+      "actual": 12,
+      "pass": true
+    },
+    "puzzles": {
+      "expected": 8,
+      "actual": 8,
+      "pass": true
+    },
+    "puzzleStages": {
+      "expected": 32,
+      "actual": 32,
+      "pass": true
+    },
+    "puzzleChoices": {
+      "expected": 128,
+      "actual": 128,
+      "pass": true
+    },
+    "remnantEnemies": {
+      "expected": 16,
+      "actual": 16,
+      "pass": true
+    },
+    "regionBosses": {
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    "copperCoffinBossEntity": {
+      "expected": 1,
+      "actual": 1,
+      "pass": true,
+      "id": "special_boss_copper_coffin_lord"
+    },
+    "copperCoffinTiers": {
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    "terminalMaterials": {
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "ids": [
+        "mat_v12_c06_purification_essence",
+        "mat_v12_c06_era_origin_shard",
+        "mat_v12_c06_primordial_law_crystal",
+        "mat_v12_c06_wan_dao_crystal",
+        "mat_v12_c06_copper_coffin_mark"
+      ]
+    },
+    "originRefinementRecipes": {
+      "expected": 6,
+      "actual": 6,
+      "pass": true
+    },
+    "terminalEquipment": {
+      "expected": 6,
+      "actual": 6,
+      "pass": true,
+      "ids": [
+        "eq_mod_three_era_copper_coffin",
+        "eq_v12_c06_past_dao_crown",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots",
+        "eq_v12_c06_wan_dao_origin_ring",
+        "eq_v12_c06_three_era_origin_pendant"
+      ]
+    },
+    "beyondPills": {
+      "expected": 7,
+      "actual": 7,
+      "pass": true,
+      "ids": [
+        "pill_beyond_atk",
+        "pill_beyond_def",
+        "pill_beyond_hp",
+        "pill_beyond_qi",
+        "pill_beyond_critdmg",
+        "pill_beyond_hit",
+        "pill_beyond_dodge"
+      ]
+    },
+    "c06Achievements": {
+      "expected": 12,
+      "actual": 12,
+      "pass": true
+    },
+    "legacyV12BaseAchievements": {
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    "memorialItem": {
+      "expected": 1,
+      "actual": 1,
+      "pass": true,
+      "id": "item_v12_c06_eternal_sacrifice_token"
+    },
+    "terminalUiZones": {
+      "expected": 7,
+      "actual": 7,
+      "subTabsTotal": 10,
+      "pass": true,
+      "subTabs": [
+        "maps",
+        "purification",
+        "quests",
+        "puzzles",
+        "materials",
+        "refinement",
+        "threeEraPrep",
+        "copperCoffin",
+        "terminalGear",
+        "achievements"
+      ]
+    },
+    "wiredModules": {
+      "expected": 12,
+      "actual": 12,
+      "total": 12,
+      "pass": true,
+      "flags": {
+        "foundationAndSave": true,
+        "mapAndStory": true,
+        "purificationIdle": true,
+        "purificationBattle": true,
+        "regionBoss": true,
+        "materialExchange": true,
+        "threeEraInvestigation": true,
+        "copperCoffinChallenge": true,
+        "terminalEquipment": true,
+        "beyondPillCap": true,
+        "achievementBackfill": true,
+        "ui": true
+      }
+    },
+    "initialStateSchemaCheck": {
+      "pass": true
+    }
+  },
+  "allPassed": true
+}

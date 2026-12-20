@@ -1,0 +1,826 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "parentCommit": "ad852cff1f5484812287fdb584b53ec2625b5772",
+  "build": {
+    "command": "npm run build",
+    "exitCode": 0,
+    "durationMs": 6001,
+    "passed": true
+  },
+  "typecheckAndLint": {
+    "command": "npx tsc --noEmit (same as npm run lint)",
+    "exitCode": 1,
+    "durationMs": 5031,
+    "totalDiagnostics": 11,
+    "productionDiagnosticsCount": 0,
+    "implBHistoricalDiagnosticsCount": 11,
+    "preExistingOnParentBaseline": true,
+    "diagnostics": [
+      {
+        "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+        "line": 65,
+        "col": 19,
+        "code": "TS2339",
+        "message": "Property 'qi' does not exist on type '{ attack: number; defense: number; health: number; }'."
+      },
+      {
+        "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+        "line": 212,
+        "col": 38,
+        "code": "TS2551",
+        "message": "Property 'corruption' does not exist on type 'Volume12State'. Did you mean 'v12Corruption'?"
+      },
+      {
+        "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+        "line": 240,
+        "col": 56,
+        "code": "TS2554",
+        "message": "Expected 2-4 arguments, but got 5."
+      },
+      {
+        "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+        "line": 254,
+        "col": 43,
+        "code": "TS2551",
+        "message": "Property 'corruption' does not exist on type 'Volume12State'. Did you mean 'v12Corruption'?"
+      },
+      {
+        "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+        "line": 270,
+        "col": 43,
+        "code": "TS2551",
+        "message": "Property 'corruption' does not exist on type 'Volume12State'. Did you mean 'v12Corruption'?"
+      },
+      {
+        "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+        "line": 287,
+        "col": 39,
+        "code": "TS2551",
+        "message": "Property 'corruption' does not exist on type 'Volume12State'. Did you mean 'v12Corruption'?"
+      },
+      {
+        "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+        "line": 348,
+        "col": 24,
+        "code": "TS2554",
+        "message": "Expected 2 arguments, but got 1."
+      },
+      {
+        "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+        "line": 366,
+        "col": 24,
+        "code": "TS2554",
+        "message": "Expected 2 arguments, but got 1."
+      },
+      {
+        "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+        "line": 626,
+        "col": 38,
+        "code": "TS2551",
+        "message": "Property 'corruption' does not exist on type 'Volume12State'. Did you mean 'v12Corruption'?"
+      },
+      {
+        "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+        "line": 642,
+        "col": 32,
+        "code": "TS2551",
+        "message": "Property 'corruption' does not exist on type 'Volume12State'. Did you mean 'v12Corruption'?"
+      },
+      {
+        "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+        "line": 831,
+        "col": 24,
+        "code": "TS2345",
+        "message": "Argument of type 'string' is not assignable to parameter of type 'ActiveSlotSessionContext'."
+      }
+    ]
+  },
+  "npmTest": {
+    "command": "npm test",
+    "exitCode": 1,
+    "durationMs": 71467,
+    "tests": 405,
+    "pass": 368,
+    "fail": 37,
+    "skipped": 0,
+    "failures": [
+      {
+        "location": "src\\game\\engine.test.ts:1:100070",
+        "name": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills (30.5865ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   3600 !== 21600 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\engine.test.ts:2978:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\engine.test.ts:1:481513",
+        "name": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开） (44.9123ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29 |       at runModeAudit (R:\\wdcs\\xii-content-06-final\\src\\game\\engine.test.ts:12825:14) |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\engine.test.ts:12913:3) |       at Test.runInAsyncScope (node:async_hooks:214:14) |       at Test.run (node:internal/test_runner/test:1106:25) |       at Test.processPendingSubtests (node:internal/test_runner/test:788:18)"
+      },
+      {
+        "location": "src\\game\\engine.test.ts:1:520321",
+        "name": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla (58.6155ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1 |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\engine.test.ts:13701:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\globalBalance.test.ts:1:3485",
+        "name": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed (6.6526ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   3600 !== 21600 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\globalBalance.test.ts:109:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\globalBalance.test.ts:1:17752",
+        "name": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation (3.3629ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch |   + actual - expected |    |   + 1.8e+31 |   - 3.14e+39 |   "
+      },
+      {
+        "location": "src\\game\\stage18Audit.test.ts:1:14141",
+        "name": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched (12.8582ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |   + actual - expected |    |   + 1.8e+31 |   - 3.14e+39 |   "
+      },
+      {
+        "location": "src\\game\\stage18Audit.test.ts:1:23369",
+        "name": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility (1.0484ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   2e+21 !== 8e+33 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18Audit.test.ts:694:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18Audit.test.ts:1:26333",
+        "name": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording (35.9343ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18Audit.test.ts:760:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18Audit.test.ts:1:30611",
+        "name": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit (3.6344ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop) |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18Audit.test.ts:834:10) |       at Test.runInAsyncScope (node:async_hooks:214:14) |       at Test.run (node:internal/test_runner/test:1106:25) |       at Test.processPendingSubtests (node:internal/test_runner/test:788:18) |       at Test.postRun (node:internal/test_runner/test:1235:19)"
+      },
+      {
+        "location": "src\\game\\stage18_3a.test.ts:1:3145",
+        "name": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O) (31.4362ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3a.test.ts:132:12) |       at Test.runInAsyncScope (node:async_hooks:214:14) |       at Test.run (node:internal/test_runner/test:1106:25) |       at Test.processPendingSubtests (node:internal/test_runner/test:788:18) |       at Test.postRun (node:internal/test_runner/test:1235:19)"
+      },
+      {
+        "location": "src\\game\\stage18_3a.test.ts:1:8649",
+        "name": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity (144.4193ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1 |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3a.test.ts:351:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b1.test.ts:1:11809",
+        "name": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched (11.4383ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |   + actual - expected |    |   + 1.8e+31 |   - 3.14e+39 |   "
+      },
+      {
+        "location": "src\\game\\stage18_3b1.test.ts:1:13562",
+        "name": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B (291.1513ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b1.test.ts:406:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b1.test.ts:1:16554",
+        "name": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak (0.5329ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |   + actual - expected |    |   + 'primordial' |   - 'immortal' |   "
+      },
+      {
+        "location": "src\\game\\stage18_3b1.test.ts:1:18368",
+        "name": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal (46.3852ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%) |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b1.test.ts:520:12) |       at Test.runInAsyncScope (node:async_hooks:214:14) |       at Test.run (node:internal/test_runner/test:1106:25) |       at Test.processPendingSubtests (node:internal/test_runner/test:788:18) |       at Test.postRun (node:internal/test_runner/test:1235:19)"
+      },
+      {
+        "location": "src\\game\\stage18_3b1.test.ts:1:21077",
+        "name": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility (17.5943ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b1.test.ts:566:12) |       at Test.runInAsyncScope (node:async_hooks:214:14) |       at Test.run (node:internal/test_runner/test:1106:25) |       at Test.processPendingSubtests (node:internal/test_runner/test:788:18) |       at Test.postRun (node:internal/test_runner/test:1235:19)"
+      },
+      {
+        "location": "src\\game\\stage18_3b1.test.ts:1:23306",
+        "name": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom (39.9472ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b1.test.ts:614:16) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b1_v2.test.ts:1:2703",
+        "name": "Stage 18.3-B-1-V2 (Task C): P1 completes V1-V10 systems + Dam Crossing + R28 breakthrough legitimately (4.675ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Unexpected progression blocks: Q-Boss end_quasidi_1 FAILED in online combat at 0.6s |    |   1 !== 0 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b1_v2.test.ts:74:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b1_v2.test.ts:1:3771",
+        "name": "Stage 18.3-B-1-V2 (Task D): P2 unlocks Sect >=3000, Pet Lv.1 active, Kunpeng Stage 4 (Stage 5 sealed), and V3-V10 Titles via official entries (1.9156ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected zero failed P1/P2/Q1-Q10 events, found: EV_7057[Q1] end_quasidi_1:failed@0.6s |    |   1 !== 0 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b1_v2.test.ts:106:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b1_v2.test.ts:1:6054",
+        "name": "Stage 18.3-B-1-V2 (Tasks F & G): Q1 -> Q10 sequential unlock gates pass strictly and all 10 Q-Bosses are defeated legitimately (0.5288ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   1 !== 10 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b1_v2.test.ts:133:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b1_v2.test.ts:1:7160",
+        "name": "Stage 18.3-B-1-V2 (Tasks H & I): Online vs Offline OutcomeParity matches 10/10, ProcessParity honestly distinguishes OUTCOME_ONLY, and 7 CSVs export cleanly (0.3286ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   1 !== 10 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b1_v2.test.ts:163:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b1_v2_1.test.ts:1:18231",
+        "name": "V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regression + R00 Calibration Wall (95.6122ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: end_quasidi_1 failed online in R28 non-regression |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b1_v2_1.test.ts:652:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b1_v2_1_r1.test.ts:1:7631",
+        "name": "R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & exact material/currency conservation (109.5372ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Verified gather shortfall for ore_copper: have=0 < 10 |       at gatherUntilVerified (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b1_v2_1_r1.test.ts:551:12) |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b1_v2_1_r1.test.ts:554:3) |       at Test.runInAsyncScope (node:async_hooks:214:14) |       at Test.run (node:internal/test_runner/test:1106:25) |       at Test.processPendingSubtests (node:internal/test_runner/test:788:18)"
+      },
+      {
+        "location": "src\\game\\stage18_3b3_2_pet_curve_catchup.test.ts:1:20531",
+        "name": "B32-PARITY-01: Online vs Offline identical player XP + active pet XP + multi-pet catch-up parity (164.638ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: PARITY-R28-QUASIDI-BOSS offline must achieve >= 1 kill |       at runCase (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b3_2_pet_curve_catchup.test.ts:744:12) |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b3_2_pet_curve_catchup.test.ts:787:3) |       at Test.runInAsyncScope (node:async_hooks:214:14) |       at Test.run (node:internal/test_runner/test:1106:25) |       at Test.processPendingSubtests (node:internal/test_runner/test:788:18)"
+      },
+      {
+        "location": "src\\game\\stage18_3b3_2_r1_1_audit.test.ts:1:8218",
+        "name": "R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=100k, NOT_EXHAUSTIVELY_VERIFIED >100k) (160.4261ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected >= 9 honestly flagged NOT_EXHAUSTIVELY_VERIFIED scenarios, got 8 |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b3_2_r1_1_audit.test.ts:431:10) |       at Test.runInAsyncScope (node:async_hooks:214:14) |       at Test.run (node:internal/test_runner/test:1106:25) |       at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) { |     generatedMessage: false,"
+      },
+      {
+        "location": "src\\game\\stage18_3b3_3_pet_scale_model_b.test.ts:1:17486",
+        "name": "B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants (526.4233ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: R28_准仙帝_Sword_QilinT1 baseline failed to kill end_quasidi_1 |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b3_3_pet_scale_model_b.test.ts:636:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b3_4_pet_special_rewards.test.ts:1:3209",
+        "name": "B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity (22.5178ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |   + actual - expected |    |   + '0' |   - '125000000000000000000' |   "
+      },
+      {
+        "location": "src\\game\\stage18_3b3_4_pet_special_rewards.test.ts:1:8761",
+        "name": "B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard) (71.712ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   false !== true |    |       at runOnlineOneKill (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b3_4_pet_special_rewards.test.ts:327:12) |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b3_4_pet_special_rewards.test.ts:352:19)"
+      },
+      {
+        "location": "src\\game\\stage18_3b3_4_pet_special_rewards.test.ts:1:11624",
+        "name": "B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses (104.0714ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b3_4_pet_special_rewards.test.ts:435:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b3_5_final_acceptance.test.ts:1:7689",
+        "name": "B35-PHASE2: Independent BigInt XP conservation, multi-pet catch-up & anomaly guards (313.3386ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |   + actual - expected |    |   + 0n |   - 125000000000000000000n |   "
+      },
+      {
+        "location": "src\\game\\stage18_3b3_5_final_acceptance.test.ts:1:23135",
+        "name": "B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries (34700.4526ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   1 !== 0 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b3_5_final_acceptance.test.ts:898:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b3_5_final_acceptance.test.ts:1:32134",
+        "name": "B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, R29, Copper Coffin) (235.0936ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b3_5_final_acceptance.test.ts:1221:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b3_5_final_acceptance.test.ts:1:36411",
+        "name": "B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanilla/V11 isolation (42.2166ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |   + actual - expected |    |   + 0n |   - 125000000000000000000n |   "
+      },
+      {
+        "location": "src\\game\\stage18_3b3_5_r1_1_evidence_audit.test.ts:1:2182",
+        "name": "B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3) (36127.4725ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   1 !== 0 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b3_5_r1_1_evidence_audit.test.ts:90:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b3_5_r1_real_progression.test.ts:1:29145",
+        "name": "B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_dao_1..10 + Copper Coffin online/offline & 3 styles (34242.511ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   1 !== 0 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b3_5_r1_real_progression.test.ts:1022:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_3b3_5_r2_realm_breakthrough.test.ts:1:19213",
+        "name": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11 (35195.224ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   1 !== 0 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_3b3_5_r2_realm_breakthrough.test.ts:660:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      },
+      {
+        "location": "src\\game\\stage18_7_r4_current_realm_breakthrough.test.ts:1:18196",
+        "name": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability (113.6411ms)",
+        "reason": "AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage18_7_r4_current_realm_breakthrough.test.ts:617:14) |       at Test.runInAsyncScope (node:async_hooks:214:14)"
+      }
+    ]
+  },
+  "suitesSummary": {
+    "totalSuites": 34,
+    "passedSuites": 25,
+    "failedSuites": 9,
+    "totalTests": 266,
+    "totalPass": 243,
+    "totalFail": 23
+  },
+  "suiteResults": [
+    {
+      "group": "C06",
+      "file": "src/game/stage_xii_content_06_audit_01.test.ts",
+      "exitCode": 0,
+      "durationMs": 1748,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C06",
+      "file": "src/game/stage_xii_content_06_design_01.test.ts",
+      "exitCode": 1,
+      "durationMs": 1149,
+      "tests": 2,
+      "pass": 1,
+      "fail": 1,
+      "skipped": 0,
+      "failures": [
+        {
+          "location": "src\\game\\stage_xii_content_06_design_01.test.ts:36:3",
+          "name": "verifies all 45 design invariants passed and zero production/C05/historical files were modified (68.618ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Unexpected tracked file modified outside DESIGN-01 scope: docs/design/volume12/content06/amendments/01-material-economy-correction-r1.json |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_design_01.test.ts:54:14) |       at Test.runInAsyncScope (node:async_hooks:214:14) |       at Test.run (node:internal/test_runner/test:1106:25) |       at Suite.processPendingSubtests (node:internal/test_runner/test:788:18) |       at Test.postRun (node:internal/test_runner/test:1235:19)",
+          "classification": "NEEDS_INSPECTION_POTENTIAL_REGRESSION"
+        }
+      ]
+    },
+    {
+      "group": "C06",
+      "file": "src/game/stage_xii_content_06_design_02.test.ts",
+      "exitCode": 0,
+      "durationMs": 1169,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C06",
+      "file": "src/game/stage_xii_content_06_design_03.test.ts",
+      "exitCode": 0,
+      "durationMs": 1128,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C06",
+      "file": "src/game/stage_xii_content_06_design_04.test.ts",
+      "exitCode": 1,
+      "durationMs": 1398,
+      "tests": 2,
+      "pass": 1,
+      "fail": 1,
+      "skipped": 0,
+      "failures": [
+        {
+          "location": "src\\game\\stage_xii_content_06_design_04.test.ts:37:1",
+          "name": "Stage XII-CONTENT-06-DESIGN-04: worldview boundary, 4-tier calibration, terminal gear, and FROZEN-CONFIG handoff hold (0.9049ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |   + actual - expected |    |   + 1.8e+31 |   - 3.14e+39 |   ",
+          "classification": "NEEDS_INSPECTION_POTENTIAL_REGRESSION"
+        }
+      ]
+    },
+    {
+      "group": "C06",
+      "file": "src/game/stage_xii_content_06_frozen_config_01.test.ts",
+      "exitCode": 1,
+      "durationMs": 1677,
+      "tests": 7,
+      "pass": 6,
+      "fail": 1,
+      "skipped": 0,
+      "failures": [
+        {
+          "location": "src\\game\\stage_xii_content_06_frozen_config_01.test.ts:151:1",
+          "name": "WP-F17/F19/F20/F22: D04-A01 zero-negative-balance ledger, prod ID reconciliation, anchors & IMPL-0~E handoff (1.9457ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: New map collides with MAPS: map_v12_c06_ex01_ember_plains |    |   true !== false |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_frozen_config_01.test.ts:171:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "NEEDS_INSPECTION_POTENTIAL_REGRESSION"
+        }
+      ]
+    },
+    {
+      "group": "C06",
+      "file": "src/game/stage_xii_content_06_impl_0.test.ts",
+      "exitCode": 1,
+      "durationMs": 16566,
+      "tests": 8,
+      "pass": 4,
+      "fail": 4,
+      "skipped": 0,
+      "failures": [
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_0.test.ts:294:1",
+          "name": "WP-05/06: Unified permission resolver is fail-closed for all 11 unwired modules and respects endings (0.9478ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Module mapAndStory must be unwired in IMPL-0 |    |   true !== false |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_0.test.ts:301:14) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_0.test.ts:348:1",
+          "name": "WP-07/08: Legacy Copper Coffin is safely blocked online & offline and migrated without side effects (83.2499ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value: |    |     assert.ok(avail.reason?.includes('C06铜棺系统尚未开放')) |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_0.test.ts:371:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "NEEDS_INSPECTION_POTENTIAL_REGRESSION"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_0.test.ts:581:1",
+          "name": "WP-15: Hostile C06 payloads never crash, grant zero permissions/rewards, and preserve C05 state (115.1691ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   true !== false |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_0.test.ts:648:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_0.test.ts:654:1",
+          "name": "Git baseline: main untouched & frozen/upstream design assets remain read-only (128.1062ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |   + actual - expected |    |   + 'docs/design/volume12/content06/amendments/01-material-economy-correction-r1.json\\n' + |   +   'docs/design/volume12/content06/amendments/02-material-drop-authority-r1.json\\n' + |   +   'docs/design/volume12/content06/amendments/03-material-economy-validation-r1.json'",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "group": "C06",
+      "file": "src/game/stage_xii_content_06_impl_a.test.ts",
+      "exitCode": 1,
+      "durationMs": 7914,
+      "tests": 10,
+      "pass": 5,
+      "fail": 5,
+      "skipped": 0,
+      "failures": [
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_a.test.ts:131:1",
+          "name": "WP-A01/A20: preserves REALMS=30, VOLUME12_MAPS=28, registers 9 C06 maps, 5 materials, 88 nodes, 8 puzzles, and keeps 10 future modules OFF (1.8477ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   true !== false |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_a.test.ts:154:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_a.test.ts:274:1",
+          "name": "WP-A04: unlocks EX-01 & EX-B01 naturally, blocks EX-02..EX-08 on unwired IMPL-B prereqs, and wires canTravelVolume12Map (59.2502ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_a.test.ts:289:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_a.test.ts:436:1",
+          "name": "WP-A08/A09/A11: completes EX-Q01 naturally, validates all 6 permutations of EX-Q04/05/06 -> EX-Q07 (test-injected prereqs), keeps EX-Q08 blocked & 12 side quests optional (85.184ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_a.test.ts:462:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_a.test.ts:584:1",
+          "name": "WP-A13/A14/A15/A16: verifies 176-row registry, 100,000-pt budget partition, future reward refusal, and full-inventory atomic rollback (1.0212ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   176 !== 132 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_a.test.ts:591:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_a.test.ts:716:1",
+          "name": "WP-A18/A22 (SSR Verification): renders Volume12C06StoryPanel cleanly for both ineligible and verified true-ending states with zero fake/debug buttons (16.3361ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value: |    |     assert.ok(htmlLocked.includes('后续阶段开放模块')) |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_a.test.ts:727:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "NEEDS_INSPECTION_POTENTIAL_REGRESSION"
+        }
+      ]
+    },
+    {
+      "group": "C06",
+      "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+      "exitCode": 1,
+      "durationMs": 10541,
+      "tests": 10,
+      "pass": 7,
+      "fail": 3,
+      "skipped": 0,
+      "failures": [
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_b.test.ts:294:1",
+          "name": "WP-B01/B02: module wiring opens ONLY IMPL-0/A/B modules, keeps 7 future modules closed & REALMS.length === 30 (1.9871ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   true !== false |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_b.test.ts:305:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_b.test.ts:735:1",
+          "name": "WP-B14/B15: 176-row budget partition (156 wired / 66,000 once pts; 20 closed / 34,000 once pts) & IMPL-A blocker lift (0.644ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   176 !== 156 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_b.test.ts:738:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_b.test.ts:796:1",
+          "name": "WP-B16~B22: 6-slot & WDCS1 save/load roundtrip preserves IMPL-B progress, strips forged future tx & renders SSR UI (1547.8205ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value: |    |     assert.ok(html.includes('后续阶段开放模块')) |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_b.test.ts:861:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "NEEDS_INSPECTION_POTENTIAL_REGRESSION"
+        }
+      ]
+    },
+    {
+      "group": "C06",
+      "file": "src/game/stage_xii_content_06_impl_c.test.ts",
+      "exitCode": 1,
+      "durationMs": 3074,
+      "tests": 9,
+      "pass": 5,
+      "fail": 4,
+      "skipped": 0,
+      "failures": [
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_c.test.ts:167:1",
+          "name": "T1 [WP-C00/C01]: IMPL-C module wiring is strictly 7 true / 5 false and preserves stage guardrails (1.4643ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   12 !== 7 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_c.test.ts:177:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_c.test.ts:522:1",
+          "name": "T7 [WP-C20~C22]: All 6 permutations of EX-Q04/05/06 -> EX-Q07 -> EX-Q08 decouple EX-Q08 (closes C06-IB-A06) without forging Copper Coffin clears (64.8561ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_c.test.ts:550:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_c.test.ts:562:1",
+          "name": "T8 [WP-C23]: Combined No-Crown + No-Netherworld 5-seed route completes main-chain refinement, all 4 proofs & EX-Q08 (57.9194ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_c.test.ts:604:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_c.test.ts:612:1",
+          "name": "T9 [WP-C24~C26]: 6-slot & WDCS1 roundtrip preservation plus SSR rendering of refinement & threeEraPrep tabs (57.7419ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_c.test.ts:637:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "group": "C06",
+      "file": "src/game/stage_xii_content_06_material_economy_r1.test.ts",
+      "exitCode": 1,
+      "durationMs": 4144,
+      "tests": 5,
+      "pass": 4,
+      "fail": 1,
+      "skipped": 0,
+      "failures": [
+        {
+          "location": "src\\game\\stage_xii_content_06_material_economy_r1.test.ts:229:1",
+          "name": "R1-05: non-modified authorities preserved (idle 20/15/12/10, battle targets 85/70/60/50, legacy inventory no clawback, WDCS1) (1.3778ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   true !== false |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_material_economy_r1.test.ts:240:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "NEEDS_INSPECTION_POTENTIAL_REGRESSION"
+        }
+      ]
+    },
+    {
+      "group": "C06",
+      "file": "src/game/stage_xii_content_06_impl_d.test.ts",
+      "exitCode": 1,
+      "durationMs": 13530,
+      "tests": 10,
+      "pass": 7,
+      "fail": 3,
+      "skipped": 0,
+      "failures": [
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_d.test.ts:272:1",
+          "name": "T1 [WP-D01]: IMPL-D module switches are strictly 8 true / 4 false, 164/176 rows wired, 90,000 once-pts wired, REALMS=30 (3.1489ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   12 !== 8 |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_d.test.ts:282:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_d.test.ts:819:1",
+          "name": "T8 [WP-D18~D22]: First-clear (24,000 total, excludes repeat) vs repeat, marks (1/3/8/20), full-bag atomic rollback, IMPL-E equip closed, EX-Q08 chain (126.9158ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   false !== true |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_d.test.ts:871:12) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        },
+        {
+          "location": "src\\game\\stage_xii_content_06_impl_d.test.ts:981:1",
+          "name": "T10 [WP-D29]: SSR render of Volume12C06StoryPanel (copperCoffin tab + live HUD) and real onStartC06CopperCoffin callback (77.4309ms)",
+          "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: |    |   true !== false |    |       at TestContext.<anonymous> (R:\\wdcs\\xii-content-06-final\\src\\game\\stage_xii_content_06_impl_d.test.ts:1010:10) |       at Test.runInAsyncScope (node:async_hooks:214:14)",
+          "classification": "LEGITIMATE_STAGE_EVOLUTION_SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "group": "C06",
+      "file": "src/game/stage_xii_content_06_impl_e.test.ts",
+      "exitCode": 0,
+      "durationMs": 52257,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C05",
+      "file": "src/game/stage_xii_content_05_impl_a.test.ts",
+      "exitCode": 0,
+      "durationMs": 6026,
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C05",
+      "file": "src/game/stage_xii_content_05_impl_a2.test.ts",
+      "exitCode": 0,
+      "durationMs": 4196,
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C05",
+      "file": "src/game/stage_xii_content_05_impl_b.test.ts",
+      "exitCode": 0,
+      "durationMs": 4968,
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C05",
+      "file": "src/game/stage_xii_content_05_impl_b_r1.test.ts",
+      "exitCode": 0,
+      "durationMs": 2193,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C05",
+      "file": "src/game/stage_xii_content_05_impl_c.test.ts",
+      "exitCode": 0,
+      "durationMs": 7956,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C05",
+      "file": "src/game/stage_xii_content_05_impl_d.test.ts",
+      "exitCode": 0,
+      "durationMs": 43503,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C05",
+      "file": "src/game/stage_xii_content_05_impl_e.test.ts",
+      "exitCode": 0,
+      "durationMs": 6064,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C05",
+      "file": "src/game/stage_xii_content_05_final_audit.test.ts",
+      "exitCode": 0,
+      "durationMs": 2121,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C04",
+      "file": "src/game/stage_xii_content_04_impl_a.test.ts",
+      "exitCode": 0,
+      "durationMs": 4377,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C04",
+      "file": "src/game/stage_xii_content_04_impl_b.test.ts",
+      "exitCode": 0,
+      "durationMs": 12342,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C04",
+      "file": "src/game/stage_xii_content_04_impl_c.test.ts",
+      "exitCode": 0,
+      "durationMs": 7106,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C04",
+      "file": "src/game/stage_xii_content_04_final.test.ts",
+      "exitCode": 0,
+      "durationMs": 4340,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C01_03",
+      "file": "src/game/stage_xii_content_01_impl.test.ts",
+      "exitCode": 0,
+      "durationMs": 20699,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C01_03",
+      "file": "src/game/stage_xii_content_02_final.test.ts",
+      "exitCode": 0,
+      "durationMs": 2929,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "C01_03",
+      "file": "src/game/stage_xii_content_03_final.test.ts",
+      "exitCode": 0,
+      "durationMs": 5795,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "V12_CORE",
+      "file": "src/game/stage_xii_map_01.test.ts",
+      "exitCode": 0,
+      "durationMs": 3687,
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "V12_CORE",
+      "file": "src/game/stage_xii_realm_harden_01.test.ts",
+      "exitCode": 0,
+      "durationMs": 6191,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "V12_CORE",
+      "file": "src/game/stage_xii_realm_harden_02.test.ts",
+      "exitCode": 0,
+      "durationMs": 2483,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "V12_CORE",
+      "file": "src/game/stage_xii_realm_implement_01_b2.test.ts",
+      "exitCode": 0,
+      "durationMs": 3050,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "V11_KEY",
+      "file": "src/game/stage_xi17_p1_topology_quests.test.ts",
+      "exitCode": 0,
+      "durationMs": 2423,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "group": "V11_KEY",
+      "file": "src/game/stage_xi17_p2f3_c4_full_integration.test.ts",
+      "exitCode": 0,
+      "durationMs": 3322,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    }
+  ]
+}

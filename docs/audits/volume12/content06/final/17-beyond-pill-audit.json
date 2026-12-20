@@ -1,0 +1,95 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "workPackage": "WP-FINAL-17",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "pillCount": 7,
+  "totalCap": 510,
+  "expectedTotalCap": 510,
+  "exact510Cost": {
+    "shard": 30600,
+    "law": 16100,
+    "wandao": 11350
+  },
+  "expected510Cost": {
+    "shard": 30600,
+    "law": 16100,
+    "wandao": 11350
+  },
+  "remainingMaterialsAfterExact510": {
+    "shard": 30460,
+    "law": 16030,
+    "wandao": 11315
+  },
+  "consumeResults": [
+    {
+      "pillId": "pill_beyond_atk",
+      "cap": 100,
+      "requested": 125,
+      "ok": false,
+      "consumed": 0,
+      "bagHoardedCount": 0,
+      "overCapRejected": false
+    },
+    {
+      "pillId": "pill_beyond_def",
+      "cap": 100,
+      "requested": 125,
+      "ok": false,
+      "consumed": 0,
+      "bagHoardedCount": 0,
+      "overCapRejected": false
+    },
+    {
+      "pillId": "pill_beyond_hp",
+      "cap": 100,
+      "requested": 125,
+      "ok": false,
+      "consumed": 0,
+      "bagHoardedCount": 0,
+      "overCapRejected": false
+    },
+    {
+      "pillId": "pill_beyond_qi",
+      "cap": 100,
+      "requested": 125,
+      "ok": false,
+      "consumed": 0,
+      "bagHoardedCount": 0,
+      "overCapRejected": false
+    },
+    {
+      "pillId": "pill_beyond_critdmg",
+      "cap": 50,
+      "requested": 75,
+      "ok": false,
+      "consumed": 0,
+      "bagHoardedCount": 0,
+      "overCapRejected": false
+    },
+    {
+      "pillId": "pill_beyond_hit",
+      "cap": 30,
+      "requested": 55,
+      "ok": false,
+      "consumed": 0,
+      "bagHoardedCount": 0,
+      "overCapRejected": false
+    },
+    {
+      "pillId": "pill_beyond_dodge",
+      "cap": 30,
+      "requested": 55,
+      "ok": false,
+      "consumed": 0,
+      "bagHoardedCount": 0,
+      "overCapRejected": false
+    }
+  ],
+  "zeroBagHoardingVerified": true,
+  "legacyOverCapPreservation": {
+    "legacyInitial": 135,
+    "postNormalization": 13500,
+    "zeroClawback": true,
+    "furtherConsumptionBlocked": true
+  }
+}

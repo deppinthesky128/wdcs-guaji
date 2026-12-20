@@ -1,0 +1,203 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "workPackage": "WP-FINAL-16",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "templateChecks": [
+    {
+      "itemId": "eq_mod_three_era_copper_coffin",
+      "exists": true,
+      "atkMatch": true,
+      "defMatch": true,
+      "hpMatch": true,
+      "prodStats": {
+        "atk": 5.1e+23,
+        "def": 1.1e+23,
+        "maxHp": 1.1e+24,
+        "maxQi": 2.8e+24,
+        "critRate": 0.44,
+        "armorPen": 0.5,
+        "comboRate": 0.26,
+        "dmgReduction": 0.28
+      },
+      "frozenStats": {
+        "atk": 5.1e+23,
+        "def": 1.1e+23,
+        "maxHp": 1.1e+24,
+        "maxQi": 2.8e+24,
+        "critRate": 0.44,
+        "armorPen": 0.5,
+        "comboRate": 0.26,
+        "dmgReduction": 0.28
+      },
+      "exchangeMarks": 60
+    },
+    {
+      "itemId": "eq_v12_c06_past_dao_crown",
+      "exists": true,
+      "atkMatch": true,
+      "defMatch": true,
+      "hpMatch": true,
+      "prodStats": {
+        "atk": 1.55e+22,
+        "def": 1.5e+23,
+        "maxHp": 1.5e+24,
+        "dmgReduction": 0.26,
+        "comprehension": 4800
+      },
+      "frozenStats": {
+        "atk": 1.55e+22,
+        "def": 1.5e+23,
+        "maxHp": 1.5e+24,
+        "dmgReduction": 0.26,
+        "comprehension": 4800
+      },
+      "exchangeMarks": 40
+    },
+    {
+      "itemId": "eq_v12_c06_present_dao_robe",
+      "exists": true,
+      "atkMatch": true,
+      "defMatch": true,
+      "hpMatch": true,
+      "prodStats": {
+        "atk": 1.12e+23,
+        "def": 1.08e+24,
+        "maxHp": 1.08e+25,
+        "dmgReduction": 0.38
+      },
+      "frozenStats": {
+        "atk": 1.12e+23,
+        "def": 1.08e+24,
+        "maxHp": 1.08e+25,
+        "dmgReduction": 0.38
+      },
+      "exchangeMarks": 50
+    },
+    {
+      "itemId": "eq_v12_c06_future_dao_boots",
+      "exists": true,
+      "atkMatch": true,
+      "defMatch": true,
+      "hpMatch": true,
+      "prodStats": {
+        "atk": 1.04e+23,
+        "def": 7.4e+23,
+        "maxHp": 6.6e+24,
+        "attackSpeed": 0.38,
+        "moveSpeed": 128
+      },
+      "frozenStats": {
+        "atk": 1.04e+23,
+        "def": 7.4e+23,
+        "maxHp": 6.6e+24,
+        "attackSpeed": 0.38,
+        "moveSpeed": 128
+      },
+      "exchangeMarks": 35
+    },
+    {
+      "itemId": "eq_v12_c06_wan_dao_origin_ring",
+      "exists": true,
+      "atkMatch": true,
+      "defMatch": true,
+      "hpMatch": true,
+      "prodStats": {
+        "atk": 1.85e+22,
+        "def": 1.02e+23,
+        "maxHp": 1.02e+24,
+        "critRate": 0.26,
+        "armorPen": 0.3,
+        "dodgeRate": 0.08
+      },
+      "frozenStats": {
+        "atk": 1.85e+22,
+        "def": 1.02e+23,
+        "maxHp": 1.02e+24,
+        "critRate": 0.26,
+        "armorPen": 0.3,
+        "dodgeRate": 0.08
+      },
+      "exchangeMarks": 45
+    },
+    {
+      "itemId": "eq_v12_c06_three_era_origin_pendant",
+      "exists": true,
+      "atkMatch": true,
+      "defMatch": true,
+      "hpMatch": true,
+      "prodStats": {
+        "atk": 1.08e+23,
+        "def": 5.7e+23,
+        "maxHp": 7.4e+24,
+        "maxQi": 5.4e+24,
+        "critRate": 0.32,
+        "comboRate": 0.22
+      },
+      "frozenStats": {
+        "atk": 1.08e+23,
+        "def": 5.7e+23,
+        "maxHp": 7.4e+24,
+        "maxQi": 5.4e+24,
+        "critRate": 0.32,
+        "comboRate": 0.22
+      },
+      "exchangeMarks": 45
+    }
+  ],
+  "all6TemplatesMatchFrozen28": true,
+  "totalExchangeMarks": 275,
+  "marksRemainingAfter6Ex": 0,
+  "legacyCopperCoffinPreservation": {
+    "preLegacy": {
+      "uid": "dpanel_D3_weapon_eq_v12_t3_jidao_origin_sword",
+      "itemId": "eq_v12_t3_jidao_origin_sword",
+      "enhanceLevel": 12,
+      "locked": true,
+      "affixCount": 6
+    },
+    "postLegacy": {
+      "uid": "dpanel_D3_weapon_eq_v12_t3_jidao_origin_sword",
+      "itemId": "eq_v12_t3_jidao_origin_sword",
+      "enhanceLevel": 12,
+      "locked": true,
+      "affixCount": 6
+    },
+    "preserved": true
+  },
+  "strengthening6Pieces0To20": {
+    "totalStrengthSuccess": 120,
+    "expectedSuccessCount": 120,
+    "remainingMaterialsAfterExactBudget": {
+      "essence": 0,
+      "shard": 0,
+      "law": 0,
+      "wandao": 0
+    },
+    "over20Rejected": true
+  },
+  "resonanceIsolationAudit": {
+    "primordialAtkDeltaWith0TerminalGear": 1.6e+29,
+    "primordialAtkDeltaWith6TerminalGear": 1.6e+29,
+    "resonanceIsolatedFromPostMPanel": true
+  },
+  "duplicateDismantleAudit": {
+    "dismantleResult": {
+      "ok": true,
+      "materialsGained": [
+        {
+          "itemId": "ore_spirit_jade",
+          "name": "五行灵玉",
+          "quantity": 4
+        },
+        {
+          "itemId": "ore_xuan_iron",
+          "name": "寒山玄铁",
+          "quantity": 5
+        }
+      ],
+      "xpGained": 132
+    },
+    "c06MaterialDelta": 0,
+    "c06MarkDelta": 0
+  }
+}

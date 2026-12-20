@@ -1,0 +1,474 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "sixPermutationsVerified": true,
+  "permutations": [
+    {
+      "order": [
+        "EX-Q04",
+        "EX-Q05",
+        "EX-Q06"
+      ],
+      "allThreeIndependentlyUnlocked": true,
+      "q07OnlyUnlockedAtStep3": true
+    },
+    {
+      "order": [
+        "EX-Q04",
+        "EX-Q06",
+        "EX-Q05"
+      ],
+      "allThreeIndependentlyUnlocked": true,
+      "q07OnlyUnlockedAtStep3": true
+    },
+    {
+      "order": [
+        "EX-Q05",
+        "EX-Q04",
+        "EX-Q06"
+      ],
+      "allThreeIndependentlyUnlocked": true,
+      "q07OnlyUnlockedAtStep3": true
+    },
+    {
+      "order": [
+        "EX-Q05",
+        "EX-Q06",
+        "EX-Q04"
+      ],
+      "allThreeIndependentlyUnlocked": true,
+      "q07OnlyUnlockedAtStep3": true
+    },
+    {
+      "order": [
+        "EX-Q06",
+        "EX-Q04",
+        "EX-Q05"
+      ],
+      "allThreeIndependentlyUnlocked": true,
+      "q07OnlyUnlockedAtStep3": true
+    },
+    {
+      "order": [
+        "EX-Q06",
+        "EX-Q05",
+        "EX-Q04"
+      ],
+      "allThreeIndependentlyUnlocked": true,
+      "q07OnlyUnlockedAtStep3": true
+    }
+  ],
+  "tier1IndependentOfExQ08": true,
+  "tier1GateDetail": {
+    "tier": 1,
+    "code": "I",
+    "name": "初窥铜棺",
+    "allowed": true,
+    "gateUnlocked": true,
+    "onCooldown": false,
+    "respawnRemainingSec": 0,
+    "sharedRespawnUntil": null,
+    "missingGates": [],
+    "reason": "已满足铜棺 I 档【初窥铜棺】在线挑战条件。"
+  },
+  "exQ08IndependentOfTier2To4": true,
+  "exQ08GateDetail": {
+    "questId": "EX-Q08",
+    "name": "终极之门",
+    "kind": "main",
+    "accepted": false,
+    "completed": false,
+    "prereqsMet": true,
+    "canAccept": true,
+    "canComplete": false,
+    "blockedByUnwiredModule": false,
+    "objectives": [
+      {
+        "targetId": "map_v12_c06_exb01_copper_coffin_arena",
+        "description": "步入 EX-B01 三世铜棺终极试炼场",
+        "completed": false,
+        "blockedByUnwiredModule": false
+      },
+      {
+        "targetId": "special_boss_copper_coffin_lord:tier_1",
+        "description": "完成 I 档「初窥铜棺」试炼以确立完整试炼资格",
+        "completed": true,
+        "blockedByUnwiredModule": false
+      }
+    ],
+    "reason": "任务【终极之门】可接取。"
+  },
+  "refinementGraphAcyclic": true,
+  "frozenDepGraphNodesCount": 36,
+  "all16PrepCombinationsCount": 16,
+  "prepCombinations": [
+    {
+      "mask": 0,
+      "proofs": {
+        "past": false,
+        "present": false,
+        "future": false,
+        "convergence": false
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 1,
+          "recoverySuppressMult": 1,
+          "counterDamageMult": 1,
+          "shieldMult": 1,
+          "healMult": 1
+        },
+        "combinationMask": 0,
+        "activeLabels": []
+      }
+    },
+    {
+      "mask": 1,
+      "proofs": {
+        "past": true,
+        "present": false,
+        "future": false,
+        "convergence": false
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 0.75,
+          "recoverySuppressMult": 1,
+          "counterDamageMult": 1,
+          "shieldMult": 1,
+          "healMult": 1
+        },
+        "combinationMask": 1,
+        "activeLabels": [
+          "过去之证（出力压制 ×0.75）"
+        ]
+      }
+    },
+    {
+      "mask": 2,
+      "proofs": {
+        "past": false,
+        "present": true,
+        "future": false,
+        "convergence": false
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 1,
+          "recoverySuppressMult": 0.75,
+          "counterDamageMult": 1,
+          "shieldMult": 1,
+          "healMult": 1
+        },
+        "combinationMask": 2,
+        "activeLabels": [
+          "现在之证（回复压制 ×0.75）"
+        ]
+      }
+    },
+    {
+      "mask": 3,
+      "proofs": {
+        "past": true,
+        "present": true,
+        "future": false,
+        "convergence": false
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 0.75,
+          "recoverySuppressMult": 0.75,
+          "counterDamageMult": 1,
+          "shieldMult": 1,
+          "healMult": 1
+        },
+        "combinationMask": 3,
+        "activeLabels": [
+          "过去之证（出力压制 ×0.75）",
+          "现在之证（回复压制 ×0.75）"
+        ]
+      }
+    },
+    {
+      "mask": 4,
+      "proofs": {
+        "past": false,
+        "present": false,
+        "future": true,
+        "convergence": false
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 1,
+          "recoverySuppressMult": 1,
+          "counterDamageMult": 0.8,
+          "shieldMult": 1,
+          "healMult": 1
+        },
+        "combinationMask": 4,
+        "activeLabels": [
+          "未来之证（反击伤害 ×0.80）"
+        ]
+      }
+    },
+    {
+      "mask": 5,
+      "proofs": {
+        "past": true,
+        "present": false,
+        "future": true,
+        "convergence": false
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 0.75,
+          "recoverySuppressMult": 1,
+          "counterDamageMult": 0.8,
+          "shieldMult": 1,
+          "healMult": 1
+        },
+        "combinationMask": 5,
+        "activeLabels": [
+          "过去之证（出力压制 ×0.75）",
+          "未来之证（反击伤害 ×0.80）"
+        ]
+      }
+    },
+    {
+      "mask": 6,
+      "proofs": {
+        "past": false,
+        "present": true,
+        "future": true,
+        "convergence": false
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 1,
+          "recoverySuppressMult": 0.75,
+          "counterDamageMult": 0.8,
+          "shieldMult": 1,
+          "healMult": 1
+        },
+        "combinationMask": 6,
+        "activeLabels": [
+          "现在之证（回复压制 ×0.75）",
+          "未来之证（反击伤害 ×0.80）"
+        ]
+      }
+    },
+    {
+      "mask": 7,
+      "proofs": {
+        "past": true,
+        "present": true,
+        "future": true,
+        "convergence": false
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 0.75,
+          "recoverySuppressMult": 0.75,
+          "counterDamageMult": 0.8,
+          "shieldMult": 1,
+          "healMult": 1
+        },
+        "combinationMask": 7,
+        "activeLabels": [
+          "过去之证（出力压制 ×0.75）",
+          "现在之证（回复压制 ×0.75）",
+          "未来之证（反击伤害 ×0.80）"
+        ]
+      }
+    },
+    {
+      "mask": 8,
+      "proofs": {
+        "past": false,
+        "present": false,
+        "future": false,
+        "convergence": true
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 1,
+          "recoverySuppressMult": 1,
+          "counterDamageMult": 1,
+          "shieldMult": 0.85,
+          "healMult": 0.85
+        },
+        "combinationMask": 8,
+        "activeLabels": [
+          "三世汇流（护盾与回血 ×0.85）"
+        ]
+      }
+    },
+    {
+      "mask": 9,
+      "proofs": {
+        "past": true,
+        "present": false,
+        "future": false,
+        "convergence": true
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 0.75,
+          "recoverySuppressMult": 1,
+          "counterDamageMult": 1,
+          "shieldMult": 0.85,
+          "healMult": 0.85
+        },
+        "combinationMask": 9,
+        "activeLabels": [
+          "过去之证（出力压制 ×0.75）",
+          "三世汇流（护盾与回血 ×0.85）"
+        ]
+      }
+    },
+    {
+      "mask": 10,
+      "proofs": {
+        "past": false,
+        "present": true,
+        "future": false,
+        "convergence": true
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 1,
+          "recoverySuppressMult": 0.75,
+          "counterDamageMult": 1,
+          "shieldMult": 0.85,
+          "healMult": 0.85
+        },
+        "combinationMask": 10,
+        "activeLabels": [
+          "现在之证（回复压制 ×0.75）",
+          "三世汇流（护盾与回血 ×0.85）"
+        ]
+      }
+    },
+    {
+      "mask": 11,
+      "proofs": {
+        "past": true,
+        "present": true,
+        "future": false,
+        "convergence": true
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 0.75,
+          "recoverySuppressMult": 0.75,
+          "counterDamageMult": 1,
+          "shieldMult": 0.85,
+          "healMult": 0.85
+        },
+        "combinationMask": 11,
+        "activeLabels": [
+          "过去之证（出力压制 ×0.75）",
+          "现在之证（回复压制 ×0.75）",
+          "三世汇流（护盾与回血 ×0.85）"
+        ]
+      }
+    },
+    {
+      "mask": 12,
+      "proofs": {
+        "past": false,
+        "present": false,
+        "future": true,
+        "convergence": true
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 1,
+          "recoverySuppressMult": 1,
+          "counterDamageMult": 0.8,
+          "shieldMult": 0.85,
+          "healMult": 0.85
+        },
+        "combinationMask": 12,
+        "activeLabels": [
+          "未来之证（反击伤害 ×0.80）",
+          "三世汇流（护盾与回血 ×0.85）"
+        ]
+      }
+    },
+    {
+      "mask": 13,
+      "proofs": {
+        "past": true,
+        "present": false,
+        "future": true,
+        "convergence": true
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 0.75,
+          "recoverySuppressMult": 1,
+          "counterDamageMult": 0.8,
+          "shieldMult": 0.85,
+          "healMult": 0.85
+        },
+        "combinationMask": 13,
+        "activeLabels": [
+          "过去之证（出力压制 ×0.75）",
+          "未来之证（反击伤害 ×0.80）",
+          "三世汇流（护盾与回血 ×0.85）"
+        ]
+      }
+    },
+    {
+      "mask": 14,
+      "proofs": {
+        "past": false,
+        "present": true,
+        "future": true,
+        "convergence": true
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 1,
+          "recoverySuppressMult": 0.75,
+          "counterDamageMult": 0.8,
+          "shieldMult": 0.85,
+          "healMult": 0.85
+        },
+        "combinationMask": 14,
+        "activeLabels": [
+          "现在之证（回复压制 ×0.75）",
+          "未来之证（反击伤害 ×0.80）",
+          "三世汇流（护盾与回血 ×0.85）"
+        ]
+      }
+    },
+    {
+      "mask": 15,
+      "proofs": {
+        "past": true,
+        "present": true,
+        "future": true,
+        "convergence": true
+      },
+      "multipliers": {
+        "multipliers": {
+          "outputSuppressMult": 0.75,
+          "recoverySuppressMult": 0.75,
+          "counterDamageMult": 0.8,
+          "shieldMult": 0.85,
+          "healMult": 0.85
+        },
+        "combinationMask": 15,
+        "activeLabels": [
+          "过去之证（出力压制 ×0.75）",
+          "现在之证（回复压制 ×0.75）",
+          "未来之证（反击伤害 ×0.80）",
+          "三世汇流（护盾与回血 ×0.85）"
+        ]
+      }
+    }
+  ],
+  "snapshotImmutabilityVerified": true
+}

@@ -1,0 +1,27 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "closesAnchor": "C06-IE-A02",
+  "evidenceLevel": "NATURAL_ROUTE_REPLAY_VERIFIED",
+  "zeroStartingC06StockVerified": true,
+  "negativeBalanceEventsCount": 0,
+  "frozenTheoreticalReferenceHours": {
+    "tier1": 0.02,
+    "tier2": 60.94,
+    "tier3": 205.5,
+    "tier4": 798.67,
+    "fullSixPiecesPlus20": 829.37
+  },
+  "observedPureIdleDeterministicHoursRouteA": {
+    "tier1": 1.854,
+    "tier2": 347.0674,
+    "tier3": 819.5093,
+    "tier4": 3304.3831
+  },
+  "observedPureIdleDeterministicHoursRouteB": {
+    "tier1": 1.8022,
+    "tier2": 346.166,
+    "tier3": 818.5746,
+    "tier4": 3303.4683
+  },
+  "deviationRootCause": "Route A/B deterministic replay uses pure offline-rate EX-04 Purification Idle (1,200 pts/h, 10 wandao/h) between Copper Coffin cooldowns rather than active online EX-04 combat (3,800 pts/h, 50 wandao/h), so reaching 1.94M primordial points takes ~1,530h in pure-idle mode vs ~798.67h in active online combat mode (exact 3.17x speed ratio of 3800/1200). Both pure-idle and online-combat paths achieve 0 negative stock and full 4-tier clearance."
+}

@@ -1,0 +1,41 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "workPackage": "WP-FINAL-19",
+  "closesAnchor": "C06-IE-A05",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "c06Registry": {
+    "totalRows": 176,
+    "onceRows": 136,
+    "repeatRows": 40,
+    "oncePts": 100000,
+    "onceUnits": 1000000,
+    "exactMatchFrozen": true
+  },
+  "c05Registry": {
+    "totalRows": 157,
+    "onceRows": 137,
+    "repeatRows": 20,
+    "oncePts": 34730,
+    "onceUnits": 347300,
+    "exactMatchFrozen": true
+  },
+  "combinedTotals": {
+    "totalRows": 333,
+    "onceRows": 273,
+    "repeatRows": 60,
+    "oncePts": 134730,
+    "onceUnits": 1347300,
+    "correctionNote": "Corrects IMPL-E prose error (C06-IE-A05): combined is 333 rows (273 once + 60 repeat) = 134,730 once pts / 1,347,300 units."
+  },
+  "postMPanelOnePointGain": {
+    "atkDelta": 1.6000000000036447e+24,
+    "defDelta": 5.199999999996452e+24,
+    "hpDelta": 5.200000000010526e+25,
+    "expected": {
+      "atk": 1.6e+24,
+      "def": 5.2e+24,
+      "hp": 5.2e+25
+    },
+    "exactMatch": true
+  }
+}

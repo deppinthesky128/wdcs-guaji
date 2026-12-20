@@ -1,0 +1,396 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "frozenCycleSeconds": 60,
+  "zoneChecks": {
+    "EX-01": {
+      "expectedPointsPerHour": 325,
+      "frozenPointsPerHour": 325,
+      "allDurationsPass": true,
+      "results": [
+        {
+          "durationSec": 0,
+          "started": true,
+          "settledCycles": 0,
+          "expectedCycles": 0,
+          "primordialUnitsGained": 0,
+          "expectedUnits": 0,
+          "materialsGranted": 0,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 59,
+          "started": true,
+          "settledCycles": 0,
+          "expectedCycles": 0,
+          "primordialUnitsGained": 0,
+          "expectedUnits": 0,
+          "materialsGranted": 0,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 60,
+          "started": true,
+          "settledCycles": 1,
+          "expectedCycles": 1,
+          "primordialUnitsGained": 54,
+          "expectedUnits": 54,
+          "materialsGranted": 0,
+          "remainderNum": 10,
+          "pass": true
+        },
+        {
+          "durationSec": 61,
+          "started": true,
+          "settledCycles": 1,
+          "expectedCycles": 1,
+          "primordialUnitsGained": 54,
+          "expectedUnits": 54,
+          "materialsGranted": 0,
+          "remainderNum": 10,
+          "pass": true
+        },
+        {
+          "durationSec": 3599,
+          "started": true,
+          "settledCycles": 59,
+          "expectedCycles": 59,
+          "primordialUnitsGained": 3195,
+          "expectedUnits": 3195,
+          "materialsGranted": 19,
+          "remainderNum": 50,
+          "pass": true
+        },
+        {
+          "durationSec": 3600,
+          "started": true,
+          "settledCycles": 60,
+          "expectedCycles": 60,
+          "primordialUnitsGained": 3250,
+          "expectedUnits": 3250,
+          "materialsGranted": 20,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 86400,
+          "started": true,
+          "settledCycles": 1440,
+          "expectedCycles": 1440,
+          "primordialUnitsGained": 78000,
+          "expectedUnits": 78000,
+          "materialsGranted": 480,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 100000,
+          "started": true,
+          "settledCycles": 1440,
+          "expectedCycles": 1440,
+          "primordialUnitsGained": 78000,
+          "expectedUnits": 78000,
+          "materialsGranted": 480,
+          "remainderNum": 0,
+          "pass": true
+        }
+      ]
+    },
+    "EX-02": {
+      "expectedPointsPerHour": 500,
+      "frozenPointsPerHour": 500,
+      "allDurationsPass": true,
+      "results": [
+        {
+          "durationSec": 0,
+          "started": true,
+          "settledCycles": 0,
+          "expectedCycles": 0,
+          "primordialUnitsGained": 0,
+          "expectedUnits": 0,
+          "materialsGranted": 0,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 59,
+          "started": true,
+          "settledCycles": 0,
+          "expectedCycles": 0,
+          "primordialUnitsGained": 0,
+          "expectedUnits": 0,
+          "materialsGranted": 0,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 60,
+          "started": true,
+          "settledCycles": 1,
+          "expectedCycles": 1,
+          "primordialUnitsGained": 83,
+          "expectedUnits": 83,
+          "materialsGranted": 0,
+          "remainderNum": 20,
+          "pass": true
+        },
+        {
+          "durationSec": 61,
+          "started": true,
+          "settledCycles": 1,
+          "expectedCycles": 1,
+          "primordialUnitsGained": 83,
+          "expectedUnits": 83,
+          "materialsGranted": 0,
+          "remainderNum": 20,
+          "pass": true
+        },
+        {
+          "durationSec": 3599,
+          "started": true,
+          "settledCycles": 59,
+          "expectedCycles": 59,
+          "primordialUnitsGained": 4916,
+          "expectedUnits": 4916,
+          "materialsGranted": 14,
+          "remainderNum": 40,
+          "pass": true
+        },
+        {
+          "durationSec": 3600,
+          "started": true,
+          "settledCycles": 60,
+          "expectedCycles": 60,
+          "primordialUnitsGained": 5000,
+          "expectedUnits": 5000,
+          "materialsGranted": 15,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 86400,
+          "started": true,
+          "settledCycles": 1440,
+          "expectedCycles": 1440,
+          "primordialUnitsGained": 120000,
+          "expectedUnits": 120000,
+          "materialsGranted": 360,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 100000,
+          "started": true,
+          "settledCycles": 1440,
+          "expectedCycles": 1440,
+          "primordialUnitsGained": 120000,
+          "expectedUnits": 120000,
+          "materialsGranted": 360,
+          "remainderNum": 0,
+          "pass": true
+        }
+      ]
+    },
+    "EX-03": {
+      "expectedPointsPerHour": 800,
+      "frozenPointsPerHour": 800,
+      "allDurationsPass": true,
+      "results": [
+        {
+          "durationSec": 0,
+          "started": true,
+          "settledCycles": 0,
+          "expectedCycles": 0,
+          "primordialUnitsGained": 0,
+          "expectedUnits": 0,
+          "materialsGranted": 0,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 59,
+          "started": true,
+          "settledCycles": 0,
+          "expectedCycles": 0,
+          "primordialUnitsGained": 0,
+          "expectedUnits": 0,
+          "materialsGranted": 0,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 60,
+          "started": true,
+          "settledCycles": 1,
+          "expectedCycles": 1,
+          "primordialUnitsGained": 133,
+          "expectedUnits": 133,
+          "materialsGranted": 0,
+          "remainderNum": 20,
+          "pass": true
+        },
+        {
+          "durationSec": 61,
+          "started": true,
+          "settledCycles": 1,
+          "expectedCycles": 1,
+          "primordialUnitsGained": 133,
+          "expectedUnits": 133,
+          "materialsGranted": 0,
+          "remainderNum": 20,
+          "pass": true
+        },
+        {
+          "durationSec": 3599,
+          "started": true,
+          "settledCycles": 59,
+          "expectedCycles": 59,
+          "primordialUnitsGained": 7866,
+          "expectedUnits": 7866,
+          "materialsGranted": 11,
+          "remainderNum": 40,
+          "pass": true
+        },
+        {
+          "durationSec": 3600,
+          "started": true,
+          "settledCycles": 60,
+          "expectedCycles": 60,
+          "primordialUnitsGained": 8000,
+          "expectedUnits": 8000,
+          "materialsGranted": 12,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 86400,
+          "started": true,
+          "settledCycles": 1440,
+          "expectedCycles": 1440,
+          "primordialUnitsGained": 192000,
+          "expectedUnits": 192000,
+          "materialsGranted": 288,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 100000,
+          "started": true,
+          "settledCycles": 1440,
+          "expectedCycles": 1440,
+          "primordialUnitsGained": 192000,
+          "expectedUnits": 192000,
+          "materialsGranted": 288,
+          "remainderNum": 0,
+          "pass": true
+        }
+      ]
+    },
+    "EX-04": {
+      "expectedPointsPerHour": 1200,
+      "frozenPointsPerHour": 1200,
+      "allDurationsPass": true,
+      "results": [
+        {
+          "durationSec": 0,
+          "started": true,
+          "settledCycles": 0,
+          "expectedCycles": 0,
+          "primordialUnitsGained": 0,
+          "expectedUnits": 0,
+          "materialsGranted": 0,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 59,
+          "started": true,
+          "settledCycles": 0,
+          "expectedCycles": 0,
+          "primordialUnitsGained": 0,
+          "expectedUnits": 0,
+          "materialsGranted": 0,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 60,
+          "started": true,
+          "settledCycles": 1,
+          "expectedCycles": 1,
+          "primordialUnitsGained": 200,
+          "expectedUnits": 200,
+          "materialsGranted": 0,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 61,
+          "started": true,
+          "settledCycles": 1,
+          "expectedCycles": 1,
+          "primordialUnitsGained": 200,
+          "expectedUnits": 200,
+          "materialsGranted": 0,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 3599,
+          "started": true,
+          "settledCycles": 59,
+          "expectedCycles": 59,
+          "primordialUnitsGained": 11800,
+          "expectedUnits": 11800,
+          "materialsGranted": 9,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 3600,
+          "started": true,
+          "settledCycles": 60,
+          "expectedCycles": 60,
+          "primordialUnitsGained": 12000,
+          "expectedUnits": 12000,
+          "materialsGranted": 10,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 86400,
+          "started": true,
+          "settledCycles": 1440,
+          "expectedCycles": 1440,
+          "primordialUnitsGained": 288000,
+          "expectedUnits": 288000,
+          "materialsGranted": 240,
+          "remainderNum": 0,
+          "pass": true
+        },
+        {
+          "durationSec": 100000,
+          "started": true,
+          "settledCycles": 1440,
+          "expectedCycles": 1440,
+          "primordialUnitsGained": 288000,
+          "expectedUnits": 288000,
+          "materialsGranted": 240,
+          "remainderNum": 0,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "batchedEquivalence": {
+    "batchUnits": 3250,
+    "singleUnits": 3250,
+    "equal": true
+  },
+  "duplicateSettlementZeroGain": true,
+  "clockRollbackZeroGain": true,
+  "stopClean": true,
+  "allZonesPass": true
+}

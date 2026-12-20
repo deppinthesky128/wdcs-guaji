@@ -1,0 +1,190 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "workPackage": "WP-FINAL-18",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "c06AchievementsCount": 12,
+  "c06AchievementsTotalPts": 10000,
+  "forgedC06AchievementRejected": true,
+  "legacyV12BackfillAudit": {
+    "count": 4,
+    "expectedCopper": 295000000,
+    "actualCopperDelta": 270000000,
+    "expectedNormalAttr": 510,
+    "actualNormalAttrDelta": 450,
+    "primordialUnitsDelta": 0,
+    "claims": [
+      {
+        "id": "ach_v12_three_channels_done",
+        "firstOk": true
+      },
+      {
+        "id": "ach_v12_netherworld_archive",
+        "firstOk": false,
+        "dupBlocked": true
+      },
+      {
+        "id": "ach_v12_ten_fiends_and_anlan",
+        "firstOk": true
+      },
+      {
+        "id": "ach_v12_true_ending_shatter_origin",
+        "firstOk": true
+      }
+    ],
+    "forgedLegacyRejected": true
+  },
+  "copperCoffinAchievementAndMemorialMismatch_C06_FINAL_A03": {
+    "anchorId": "C06-FINAL-A03",
+    "severityVerdict": "P0",
+    "realTier4ClaimResult": {
+      "ok": false,
+      "alreadyOwned": false,
+      "reasonCode": "TIER4_NOT_CLEARED",
+      "message": "需先通过三世铜棺 IV 档终极试炼，方可领取零属性纪念信物【万古终祭·寂灭之证】。"
+    },
+    "realTier4AchClaimResults": [
+      {
+        "achievementId": "ach_v12_c06_08_coffin_tier1",
+        "res": {
+          "ok": false,
+          "alreadyClaimed": false,
+          "creditedPoints": 0,
+          "creditedUnits": 0,
+          "reasonCode": "CONDITION_NOT_MET",
+          "message": "成就【初窥铜棺】实证条件尚未满足：通过三世铜棺 I 档试炼。"
+        }
+      },
+      {
+        "achievementId": "ach_v12_c06_09_coffin_tier2",
+        "res": {
+          "ok": false,
+          "alreadyClaimed": false,
+          "creditedPoints": 0,
+          "creditedUnits": 0,
+          "reasonCode": "CONDITION_NOT_MET",
+          "message": "成就【溯古镇渊】实证条件尚未满足：通过三世铜棺 II 档试炼。"
+        }
+      },
+      {
+        "achievementId": "ach_v12_c06_10_coffin_tier3",
+        "res": {
+          "ok": false,
+          "alreadyClaimed": false,
+          "creditedPoints": 0,
+          "creditedUnits": 0,
+          "reasonCode": "CONDITION_NOT_MET",
+          "message": "成就【断今截道】实证条件尚未满足：通过三世铜棺 III 档试炼。"
+        }
+      },
+      {
+        "achievementId": "ach_v12_c06_11_coffin_tier4",
+        "res": {
+          "ok": false,
+          "alreadyClaimed": false,
+          "creditedPoints": 0,
+          "creditedUnits": 0,
+          "reasonCode": "CONDITION_NOT_MET",
+          "message": "成就【三世归一·超脱之证】实证条件尚未满足：通过三世铜棺 IV 档终极试炼。"
+        }
+      }
+    ],
+    "claimedOnceIdsWrittenByRealSettlement": [
+      "c06_rew_coffin_tier_1_first",
+      "c06_rew_coffin_tier_2_first",
+      "c06_rew_coffin_tier_3_first",
+      "c06_rew_coffin_tier_4_first"
+    ],
+    "expectedByAchievementAndMemorialCode": [
+      "c06_rew_coffin_t1_first",
+      "c06_rew_coffin_t2_first",
+      "c06_rew_coffin_t3_first",
+      "c06_rew_coffin_t4_first"
+    ],
+    "sourceLocations": [
+      "src/game/systems/volume12Content06System.ts:4614 (c06_rew_coffin_t1_first)",
+      "src/game/systems/volume12Content06System.ts:4619 (c06_rew_coffin_t2_first)",
+      "src/game/systems/volume12Content06System.ts:4624 (c06_rew_coffin_t3_first)",
+      "src/game/systems/volume12Content06System.ts:4629 (c06_rew_coffin_t4_first)",
+      "src/game/systems/volume12Content06System.ts:4925 (claimV12C06MemorialToken)",
+      "src/game/systems/volume12Content06System.ts:4974 (getV12C06AchievementAndMemorialOverview)"
+    ],
+    "verdictReason": "CONFIRMED P0 PRODUCTION DEADLOCK: settleV12C06CopperCoffinVictory writes c06_rew_coffin_tier_1..4_first (matching frozen 18 registry), but evaluateV12C06Achievements & claimV12C06MemorialToken check c06_rew_coffin_t1..t4_first, making all 4 Copper Coffin achievements and the Tier IV memorial token 100% unclaimable in real production gameplay."
+  },
+  "memorialTokenAudit_C06_FINAL_A02": {
+    "anchorId": "C06-FINAL-A02",
+    "itemId": "item_v12_c06_eternal_sacrifice_token",
+    "itemDefinition": {
+      "category": "material",
+      "stackable": false,
+      "sellPrice": 0,
+      "baseStats": null
+    },
+    "normalClaimResult": {
+      "ok": true,
+      "alreadyOwned": false,
+      "reasonCode": "GRANTED",
+      "message": "已领取零属性终局纪念信物【万古终祭·寂灭之证】（零战斗属性、不可出售、已自动加锁）。"
+    },
+    "normalClaimOk": true,
+    "defaultLocked": true,
+    "sellWhileLockedResult": {
+      "ok": false,
+      "copperGained": 0,
+      "reason": "物品已锁定，请先解锁。"
+    },
+    "preservedAfterWdcs1And3xNorm": true,
+    "afterManualUnlock": {
+      "batchSellUnlockedEquipment": {
+        "result": {
+          "soldCount": 0,
+          "copperGained": 0
+        },
+        "stillPresent": true
+      },
+      "batchSellUnlockedCommon": {
+        "result": {
+          "soldCount": 2,
+          "copperGained": 38
+        },
+        "stillPresent": true
+      },
+      "dismantleEquipmentItem": {
+        "result": {
+          "ok": false,
+          "materialsGained": [],
+          "xpGained": 0,
+          "reason": "只有装备可以分解。"
+        },
+        "stillPresent": true
+      },
+      "batchDismantleUnlockedEquipment": {
+        "result": {
+          "dismantledCount": 0,
+          "materialsGained": [],
+          "xpGained": 0
+        },
+        "stillPresent": true
+      },
+      "sellInventoryItem": {
+        "result": {
+          "ok": true,
+          "copperGained": 1
+        },
+        "copperDelta": 1,
+        "countAfterSell": 0
+      },
+      "reclaimAfterSell": {
+        "result": {
+          "ok": true,
+          "alreadyOwned": false,
+          "reasonCode": "GRANTED",
+          "message": "已领取零属性终局纪念信物【万古终祭·寂灭之证】（零战斗属性、不可出售、已自动加锁）。"
+        },
+        "countAfterReclaim": 1
+      },
+      "threeCycleLoopCopperGained": 3
+    },
+    "severityVerdict": "P0",
+    "verdictReason": "CONFIRMED P0 INFINITE RESOURCE LOOP: Unlocking item_v12_c06_eternal_sacrifice_token allows sellInventoryItem() to sell it for 1 copper (Math.max(1, 0)), and claimV12C06MemorialToken() only checks getItemCount === 0 (no permanent claimed flag), allowing unlimited claim -> unlock -> sell copper loop (+3 copper in 3 test cycles)."
+  }
+}

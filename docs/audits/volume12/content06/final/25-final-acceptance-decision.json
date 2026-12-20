@@ -1,0 +1,151 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "workPackage": "WP-FINAL-25",
+  "generatedAt": "2026-12-20T10:40:52.410Z",
+  "parentBranch": "test/xii-content-06-impl-e",
+  "parentCommit": "ad852cff1f5484812287fdb584b53ec2625b5772",
+  "parentTree": "5249a2374bf44d5d65da2a56c4c8bce5a78f62d0",
+  "mainProtectedCommit": "c795116671eca35e4986c8c38813f89dac7d8079",
+  "candidateVerdict": "BLOCKED",
+  "volume12SealRecommendation": "DO_NOT_SEAL_UNTIL_P0_P1_FIXED",
+  "reasonForBlockedVerdict": "Per GPT总策划 acceptance rules, any open P0 or P1 defect mandates a BLOCKED verdict. Independent production-runtime verification confirmed 2 P0 defects (C06-FINAL-A03: Copper Coffin achievements & Tier IV memorial token 100% unclaimable due to key mismatch; C06-FINAL-A02: memorial token unlock -> sell +1 copper -> reclaim infinite resource loop) and 1 P1 defect (C06-FINAL-A01: evicted non-sequential/UUID tx replay re-deducts resources on 4 of 5 entrypoints).",
+  "severityCounts": {
+    "P0": 2,
+    "P1": 1,
+    "P2_including_env": 4,
+    "P3_historical_debt": 2
+  },
+  "blockingDefects": [
+    {
+      "id": "C06-FINAL-A02",
+      "severity": "P0",
+      "title": "零属性纪念信物 item_v12_c06_eternal_sacrifice_token 手动解锁后可 1 铜钱出售并无限重复领取",
+      "evidence": "18-achievement-payment-audit.json",
+      "recommendedFix": "(1) Hard-block selling/dismantling item_v12_c06_eternal_sacrifice_token (and any sellPrice === 0 non-sellable memorial/relic item) in inventorySystem.ts regardless of locked state; (2) Add a permanent memorialTokenClaimed boolean/once-key in Volume12C06State so claimV12C06MemorialToken is strictly once-only."
+    },
+    {
+      "id": "C06-FINAL-A03",
+      "severity": "P0",
+      "title": "铜棺四档成就与 IV 档纪念信物幂等键名不匹配导致真实生产玩法中 100% 不可领取死锁",
+      "evidence": "18-achievement-payment-audit.json",
+      "recommendedFix": "Update all 6 references in src/game/systems/volume12Content06System.ts (:4614, :4619, :4624, :4629, :4925, :4974) from c06_rew_coffin_t{1..4}_first to the canonical frozen keys c06_rew_coffin_tier_{1..4}_first, and add a real-settlement integration test without manual claimedC06OnceRewardIds injection."
+    },
+    {
+      "id": "C06-FINAL-A01",
+      "severity": "P1",
+      "title": "有界 200 笔事务历史淘汰后的非序号化/UUID 事务重放（可重复扣费并重执行 4 个生产入口）",
+      "evidence": "20-transaction-replay-audit.json",
+      "recommendedFix": "Require monotonic txSeq on all transactional C06 entrypoints (or reject non-sequential/evicted txIds when evictedCount > 0 and txSeq is absent, or maintain an unbounded/bloom+ledger completed-tx hash or server/client monotonic sequence cursor)."
+    }
+  ],
+  "nonBlockingItems": [
+    {
+      "id": "ANC-10",
+      "severity": "P2_ENV",
+      "status": "BLOCKED_BY_ENVIRONMENT",
+      "title": "真实浏览器端 UI/存档/战斗综合验证",
+      "evidence": "22-browser-runtime-verification.json (No browser binary or Playwright/Puppeteer installed in host runner; SSR not substituted)"
+    },
+    {
+      "id": "C06-IE-A03",
+      "severity": "P2",
+      "status": "CLOSED_WITH_DOWNGRADE",
+      "title": "IMPL-E 报告中 Tier II/III 重构面板（6件+8/204丹、6件+14/382丹）装备来源合法性",
+      "evidence": "12-equipment-provenance-audit.json (IMPL-E Tier II & III panels downgraded to CANDIDATE_ENGINE_INJECTED; true strictly legal panels 1pc+8/100p & 3pc+14/250p verified 5/5 in 14-copper-coffin-combat-matrix.json)"
+    },
+    {
+      "id": "C06-IE-A06",
+      "severity": "P2_ENV",
+      "status": "BLOCKED_BY_ENVIRONMENT",
+      "title": "真实浏览器端 UI/存档/战斗综合验证待 FINAL 阶段补齐（即 ANC-10）",
+      "evidence": "22-browser-runtime-verification.json"
+    },
+    {
+      "id": "C06-FINAL-A04",
+      "severity": "P2",
+      "status": "OPEN_NON_BLOCKING",
+      "title": "净世征战实测材料时薪与纯离线挂机自然通关周期偏离冻结 34 号理论值（非阻塞平衡性观察）",
+      "evidence": "09-combat-hourly-yield-verification.json + 11-long-term-resource-flow.json"
+    },
+    {
+      "id": "C06-IE-A01",
+      "severity": "P3",
+      "status": "OPEN_HISTORICAL_DEBT",
+      "title": "历史 IMPL-B 测试套件 11 处 TypeScript 编译诊断（历史测试禁止修改）",
+      "evidence": "23-full-regression-baseline-comparison.json (0 production TS errors; 11 pre-existing in stage_xii_content_06_impl_b.test.ts)"
+    },
+    {
+      "id": "C06-IE-A02",
+      "severity": "P3",
+      "status": "OPEN_HISTORICAL_DEBT",
+      "title": "旧版阶段测试套件与终局生产接线演进偏差（9 个 C06 历史套件）",
+      "evidence": "23-full-regression-baseline-comparison.json (23/23 failures across 9 C06 historical suites classified as EXPECTED_STAGE_EVOLUTION or HISTORICAL_TEST_DEBT; 0 PRODUCTION_REGRESSION)"
+    }
+  ],
+  "verifiedPassingPillars": {
+    "naturalRouteA_D3": {
+      "clearedAll4Tiers": true,
+      "totalEvents": 4475,
+      "negativeStockEvents": 0,
+      "t1WinHour": 1.854,
+      "t2WinHour": 347.0674,
+      "t3WinHour": 819.5093,
+      "t4WinHour": 3304.3831
+    },
+    "naturalRouteB_D5": {
+      "clearedAll4Tiers": true,
+      "totalEvents": 4478,
+      "negativeStockEvents": 0,
+      "t1WinHour": 1.8022,
+      "t2WinHour": 346.166,
+      "t3WinHour": 818.5746,
+      "t4WinHour": 3303.4683
+    },
+    "combatMatrix120Battles": {
+      "totalBattles": 120,
+      "d3LegalWinRateAll4Tiers": "5/5 on T1/T2/T3/T4 within target time bands",
+      "d5NoCrownNoNetherworldWinRateAll4Tiers": "5/5 on T1/T2/T3/T4 within target time bands"
+    },
+    "terminalEquipmentAndPills": {
+      "all6TemplatesMatchFrozen28": true,
+      "totalMarks275": true,
+      "strengthening120Of120ExactBudget": true,
+      "resonancePreMPanelIsolated": true,
+      "beyondPillCap510ExactCost30600_16100_11350": true,
+      "overCapLegacyPreserved": true
+    },
+    "saveCompatibility6Scenarios": true,
+    "buildAndProductionTypecheck": {
+      "npmRunBuildPassed": true,
+      "productionTsDiagnostics": 0,
+      "historicalImplBTsDiagnostics": 11
+    },
+    "historicalSuiteFailureClassification": {
+      "totalDomainSuites": 34,
+      "passedSuites": 25,
+      "failedSuites": 9,
+      "failedSuiteNames": [
+        "stage_xii_content_06_design_01.test.ts",
+        "stage_xii_content_06_design_04.test.ts",
+        "stage_xii_content_06_frozen_config_01.test.ts",
+        "stage_xii_content_06_impl_0.test.ts",
+        "stage_xii_content_06_impl_a.test.ts",
+        "stage_xii_content_06_impl_b.test.ts",
+        "stage_xii_content_06_impl_c.test.ts",
+        "stage_xii_content_06_impl_c_r1.test.ts",
+        "stage_xii_content_06_impl_d.test.ts"
+      ],
+      "totalFailuresAcross9Suites": 23,
+      "classifiedAsExpectedStageEvolutionOrHistoricalTestDebt": 23,
+      "classifiedAsProductionRegression": 0,
+      "classifiedAsUnresolved": 0,
+      "npmTestPreExistingFailures": 37
+    },
+    "browserRuntimeVerification": {
+      "anchorId": "ANC-10",
+      "status": "BLOCKED_BY_ENVIRONMENT",
+      "ssrSubstitutedAsBrowser": false
+    }
+  },
+  "nextStepForGeneralPlanner": "Authorize a targeted Stage XII-CONTENT-06-FINAL-FIX stage to resolve C06-FINAL-A03 (P0), C06-FINAL-A02 (P0), and C06-FINAL-A01 (P1), plus optional Playwright/browser closure of ANC-10, before Volume 12 seal approval."
+}

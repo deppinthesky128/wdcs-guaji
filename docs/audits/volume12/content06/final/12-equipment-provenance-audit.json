@@ -1,0 +1,70 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "frozen34ExactCosts": {
+    "pills100": {
+      "shard": 2840,
+      "law": 1420,
+      "wandao": 710
+    },
+    "pills250": {
+      "shard": 10160,
+      "law": 5080,
+      "wandao": 2920
+    },
+    "pills510": {
+      "shard": 30600,
+      "law": 16100,
+      "wandao": 11350
+    },
+    "sixPiecesExchangeMarks": 275,
+    "sixPiecesPlus20Strengthening": {
+      "essence": 12000,
+      "shard": 9000,
+      "law": 7500,
+      "wandao": 1800
+    }
+  },
+  "implEClaimedPanelsAudit": [
+    {
+      "tier": 1,
+      "implEClaim": "34,730 pts, 0 terminal gear, 0 beyond pills",
+      "implEOriginalLabel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "auditVerdict": "VERIFIED_LEGAL",
+      "finalEvidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "reason": "Matches post-C05 legal budget (34,730 pts, 0 marks, 0 terminal gear, 0 pills)."
+    },
+    {
+      "tier": 2,
+      "implEClaim": "181,400 pts @ 60.94h, 6pc +8, 40% pills (~204 pills)",
+      "implEOriginalLabel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "auditVerdict": "DOWNGRADED_OVERPROVISIONED",
+      "finalEvidenceLevel": "CANDIDATE_ENGINE_INJECTED",
+      "discrepancies": [
+        "Frozen 34 Tier II preparation marks = 60 marks, which legally exchanges at most 1 piece (e.g., weapon 60 marks), NOT 6 pieces (275 marks). Even with Tier I 2% random drop over ~60 kills, expected drops = 1.2 pieces, not 6 unique pieces.",
+        "Frozen 34 Tier II preparation beyond pills = 100 pills, whereas IMPL-E injected 40% of 510 = 204 pills."
+      ],
+      "trueLegalAlternativeVerified": "Verified in WP-FINAL-14 (recommended_legal & no_crown_no_netherworld): 1pc +8 (60 marks) + 100 pills + 181,400 pts wins Tier II 5/5 in 68.0-85.5s (inside [60, 120]s target) AND Route A/B natural replay clears Tier II with 1pc +0!"
+    },
+    {
+      "tier": 3,
+      "implEClaim": "499,586 pts @ 205.50h, 6pc +14, 75% pills (~382 pills)",
+      "implEOriginalLabel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "auditVerdict": "DOWNGRADED_OVERPROVISIONED",
+      "finalEvidenceLevel": "CANDIDATE_ENGINE_INJECTED",
+      "discrepancies": [
+        "Frozen 34 Tier III preparation marks = 145 marks, which legally exchanges at most 3 pieces (e.g., 60+40+45=145 marks), NOT 6 pieces (275 marks).",
+        "Frozen 34 Tier III preparation beyond pills = 250 pills, whereas IMPL-E injected 75% of 510 = 382 pills."
+      ],
+      "trueLegalAlternativeVerified": "Verified in WP-FINAL-14 (recommended_legal & no_crown_no_netherworld): 3pc +14 (145 marks) + 250 pills + 499,586 pts wins Tier III 5/5 in 122.0-135.0s (inside [90, 180]s target) AND Route A/B natural replay clears Tier III with 3pc +0!"
+    },
+    {
+      "tier": 4,
+      "implEClaim": "1,936,673 pts @ 798.67h, 6pc +20, 510 pills",
+      "implEOriginalLabel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "auditVerdict": "VERIFIED_LEGAL",
+      "finalEvidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "reason": "Matches frozen 34 Tier IV full preparation budget (>=275 marks for 6 pieces, 510 pills, +20 strengthening materials fully covered by 798.67h+ flow)."
+    }
+  ]
+}

@@ -1,0 +1,1719 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "closesAnchor": "C06-IE-A06",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "seeds": [
+    7,
+    42,
+    99,
+    12345,
+    777
+  ],
+  "totalBattles": 120,
+  "matrix": [
+    {
+      "tier": 1,
+      "profileId": "recommended_legal",
+      "label": "推荐合法成长面板 (按冻结34印记/丹药预算: T1 0件, T2 1件+8/100丹, T3 3件+14/250丹, T4 6件+20/510丹)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 34730,
+      "terminalGearCount": 0,
+      "enhanceLevel": 0,
+      "pillFraction": 0,
+      "targetTtkSec": [
+        45,
+        90
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 62.5,
+      "maxTtkSec": 70,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 64.5,
+          "remainingHpPct": 52.98,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 67.5,
+          "remainingHpPct": 50.5,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 70,
+          "remainingHpPct": 51.13,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 65.5,
+          "remainingHpPct": 48.07,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 62.5,
+          "remainingHpPct": 41.63,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 1,
+      "profileId": "no_crown_no_netherworld",
+      "label": "无冠甲且无古地府确定性合法面板 (D5基线, 严格按印记兑换预算)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 34730,
+      "terminalGearCount": 0,
+      "enhanceLevel": 0,
+      "pillFraction": 0,
+      "targetTtkSec": [
+        45,
+        90
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 56,
+      "maxTtkSec": 64.5,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 59.5,
+          "remainingHpPct": 55.34,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 61,
+          "remainingHpPct": 49.07,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 64.5,
+          "remainingHpPct": 51.69,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 59.5,
+          "remainingHpPct": 50.07,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 56,
+          "remainingHpPct": 45.01,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 1,
+      "profileId": "low_spec",
+      "label": "低配面板 (65%本源点, 低强化/少丹药)",
+      "evidenceLevel": "CANDIDATE_ENGINE_INJECTED",
+      "primordialPts": 22575,
+      "terminalGearCount": 0,
+      "enhanceLevel": 0,
+      "pillFraction": 0,
+      "targetTtkSec": [
+        45,
+        90
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 64.5,
+      "maxTtkSec": 72.5,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 69,
+          "remainingHpPct": 35.3,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 70.5,
+          "remainingHpPct": 31.86,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 72.5,
+          "remainingHpPct": 30.5,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 69,
+          "remainingHpPct": 28.87,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 64.5,
+          "remainingHpPct": 22.66,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 1,
+      "profileId": "high_spec",
+      "label": "高配面板 (130%本源点, 6件满强/高丹药)",
+      "evidenceLevel": "CANDIDATE_ENGINE_INJECTED",
+      "primordialPts": 45149,
+      "terminalGearCount": 0,
+      "enhanceLevel": 0,
+      "pillFraction": 0,
+      "targetTtkSec": [
+        45,
+        90
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 55,
+      "maxTtkSec": 60.5,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 57,
+          "remainingHpPct": 66.66,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 58.5,
+          "remainingHpPct": 64.61,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 60.5,
+          "remainingHpPct": 64.44,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 57.5,
+          "remainingHpPct": 63.51,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 55,
+          "remainingHpPct": 58.87,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 1,
+      "profileId": "atk_heavy",
+      "label": "攻击偏重面板 (65%攻 / 15%防 / 20%血)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 34730,
+      "terminalGearCount": 0,
+      "enhanceLevel": 0,
+      "pillFraction": 0,
+      "targetTtkSec": [
+        45,
+        90
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 56,
+      "maxTtkSec": 62,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 58,
+          "remainingHpPct": 48.08,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 59,
+          "remainingHpPct": 44.8,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 62,
+          "remainingHpPct": 45.25,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 58.5,
+          "remainingHpPct": 40.38,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 56,
+          "remainingHpPct": 34.3,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 1,
+      "profileId": "def_hp_heavy",
+      "label": "防御生命偏重面板 (25%攻 / 35%防 / 40%血)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 34730,
+      "terminalGearCount": 0,
+      "enhanceLevel": 0,
+      "pillFraction": 0,
+      "targetTtkSec": [
+        45,
+        90
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 71,
+      "maxTtkSec": 79,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 74,
+          "remainingHpPct": 60.53,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 75.5,
+          "remainingHpPct": 59.59,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 79,
+          "remainingHpPct": 58.74,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 74.5,
+          "remainingHpPct": 57.29,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 71,
+          "remainingHpPct": 53.95,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "profileId": "recommended_legal",
+      "label": "推荐合法成长面板 (按冻结34印记/丹药预算: T1 0件, T2 1件+8/100丹, T3 3件+14/250丹, T4 6件+20/510丹)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 181400,
+      "terminalGearCount": 1,
+      "enhanceLevel": 8,
+      "pillFraction": 0.196,
+      "targetTtkSec": [
+        60,
+        120
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 77,
+      "maxTtkSec": 85.5,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 78.5,
+          "remainingHpPct": 75.83,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 80.5,
+          "remainingHpPct": 79.69,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 77,
+          "remainingHpPct": 76.89,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 78,
+          "remainingHpPct": 81.49,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 85.5,
+          "remainingHpPct": 79.79,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "profileId": "no_crown_no_netherworld",
+      "label": "无冠甲且无古地府确定性合法面板 (D5基线, 严格按印记兑换预算)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 181400,
+      "terminalGearCount": 1,
+      "enhanceLevel": 8,
+      "pillFraction": 0.196,
+      "targetTtkSec": [
+        60,
+        120
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 68,
+      "maxTtkSec": 78.5,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 69,
+          "remainingHpPct": 75.91,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 72.5,
+          "remainingHpPct": 79.09,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 68,
+          "remainingHpPct": 76.67,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 72,
+          "remainingHpPct": 81.43,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 78.5,
+          "remainingHpPct": 79.18,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "profileId": "low_spec",
+      "label": "低配面板 (65%本源点, 低强化/少丹药)",
+      "evidenceLevel": "CANDIDATE_ENGINE_INJECTED",
+      "primordialPts": 117910,
+      "terminalGearCount": 0,
+      "enhanceLevel": 0,
+      "pillFraction": 0.1,
+      "targetTtkSec": [
+        60,
+        120
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 101,
+      "maxTtkSec": 108,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 101,
+          "remainingHpPct": 15.12,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 103,
+          "remainingHpPct": 18.2,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 108,
+          "remainingHpPct": 20.93,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 105.5,
+          "remainingHpPct": 28.6,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 101.5,
+          "remainingHpPct": 17.63,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "profileId": "high_spec",
+      "label": "高配面板 (130%本源点, 6件满强/高丹药)",
+      "evidenceLevel": "CANDIDATE_ENGINE_INJECTED",
+      "primordialPts": 235820,
+      "terminalGearCount": 6,
+      "enhanceLevel": 12,
+      "pillFraction": 0.6,
+      "targetTtkSec": [
+        60,
+        120
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 39,
+      "maxTtkSec": 41,
+      "withinTargetBand": false,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 39.5,
+          "remainingHpPct": 100,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 41,
+          "remainingHpPct": 100,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 40.5,
+          "remainingHpPct": 100,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 41,
+          "remainingHpPct": 100,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 39,
+          "remainingHpPct": 100,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "profileId": "atk_heavy",
+      "label": "攻击偏重面板 (65%攻 / 15%防 / 20%血)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 181400,
+      "terminalGearCount": 1,
+      "enhanceLevel": 8,
+      "pillFraction": 0.196,
+      "targetTtkSec": [
+        60,
+        120
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 61.5,
+      "maxTtkSec": 69.5,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 63,
+          "remainingHpPct": 43.97,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 65.5,
+          "remainingHpPct": 48.38,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 61.5,
+          "remainingHpPct": 44.75,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 63.5,
+          "remainingHpPct": 54.61,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 69.5,
+          "remainingHpPct": 52.69,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "profileId": "def_hp_heavy",
+      "label": "防御生命偏重面板 (25%攻 / 35%防 / 40%血)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 181400,
+      "terminalGearCount": 1,
+      "enhanceLevel": 8,
+      "pillFraction": 0.196,
+      "targetTtkSec": [
+        60,
+        120
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 102.5,
+      "maxTtkSec": 113.5,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 104.5,
+          "remainingHpPct": 100,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 108,
+          "remainingHpPct": 100,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 102.5,
+          "remainingHpPct": 100,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 103.5,
+          "remainingHpPct": 100,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 113.5,
+          "remainingHpPct": 100,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "profileId": "recommended_legal",
+      "label": "推荐合法成长面板 (按冻结34印记/丹药预算: T1 0件, T2 1件+8/100丹, T3 3件+14/250丹, T4 6件+20/510丹)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 499586,
+      "terminalGearCount": 3,
+      "enhanceLevel": 14,
+      "pillFraction": 0.49,
+      "targetTtkSec": [
+        90,
+        180
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 122,
+      "maxTtkSec": 130,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 126.5,
+          "remainingHpPct": 59.39,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 122,
+          "remainingHpPct": 59.57,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 126,
+          "remainingHpPct": 62.69,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 126.5,
+          "remainingHpPct": 63.29,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 130,
+          "remainingHpPct": 58.39,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "profileId": "no_crown_no_netherworld",
+      "label": "无冠甲且无古地府确定性合法面板 (D5基线, 严格按印记兑换预算)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 499586,
+      "terminalGearCount": 3,
+      "enhanceLevel": 14,
+      "pillFraction": 0.49,
+      "targetTtkSec": [
+        90,
+        180
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 127,
+      "maxTtkSec": 135,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 129.5,
+          "remainingHpPct": 56.54,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 127,
+          "remainingHpPct": 55.56,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 129.5,
+          "remainingHpPct": 60.58,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 130,
+          "remainingHpPct": 60.81,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 135,
+          "remainingHpPct": 55.62,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "profileId": "low_spec",
+      "label": "低配面板 (65%本源点, 低强化/少丹药)",
+      "evidenceLevel": "CANDIDATE_ENGINE_INJECTED",
+      "primordialPts": 324731,
+      "terminalGearCount": 2,
+      "enhanceLevel": 8,
+      "pillFraction": 0.25,
+      "targetTtkSec": [
+        90,
+        180
+      ],
+      "wins": 0,
+      "totalRuns": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null,
+      "withinTargetBand": false,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": false,
+          "lost": true,
+          "timeout": false,
+          "ttkSec": 71.5,
+          "remainingHpPct": 35,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": false,
+          "lost": true,
+          "timeout": false,
+          "ttkSec": 67.5,
+          "remainingHpPct": 35,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": false,
+          "lost": true,
+          "timeout": false,
+          "ttkSec": 84,
+          "remainingHpPct": 35,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": false,
+          "lost": true,
+          "timeout": false,
+          "ttkSec": 77,
+          "remainingHpPct": 35,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": false,
+          "lost": true,
+          "timeout": false,
+          "ttkSec": 91,
+          "remainingHpPct": 35,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "profileId": "high_spec",
+      "label": "高配面板 (130%本源点, 6件满强/高丹药)",
+      "evidenceLevel": "CANDIDATE_ENGINE_INJECTED",
+      "primordialPts": 649462,
+      "terminalGearCount": 6,
+      "enhanceLevel": 18,
+      "pillFraction": 0.9,
+      "targetTtkSec": [
+        90,
+        180
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 73,
+      "maxTtkSec": 76,
+      "withinTargetBand": false,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 74.5,
+          "remainingHpPct": 90.4,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 73,
+          "remainingHpPct": 90.4,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 76,
+          "remainingHpPct": 90.4,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 73.5,
+          "remainingHpPct": 90.4,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 74,
+          "remainingHpPct": 90.4,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "profileId": "atk_heavy",
+      "label": "攻击偏重面板 (65%攻 / 15%防 / 20%血)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 499586,
+      "terminalGearCount": 3,
+      "enhanceLevel": 14,
+      "pillFraction": 0.49,
+      "targetTtkSec": [
+        90,
+        180
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 94.5,
+      "maxTtkSec": 99,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 97,
+          "remainingHpPct": 4.87,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 94.5,
+          "remainingHpPct": 0.91,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 97.5,
+          "remainingHpPct": 17.27,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 97,
+          "remainingHpPct": 9.92,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 99,
+          "remainingHpPct": 18.03,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "profileId": "def_hp_heavy",
+      "label": "防御生命偏重面板 (25%攻 / 35%防 / 40%血)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 499586,
+      "terminalGearCount": 3,
+      "enhanceLevel": 14,
+      "pillFraction": 0.49,
+      "targetTtkSec": [
+        90,
+        180
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 173.5,
+      "maxTtkSec": 185,
+      "withinTargetBand": false,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 179.5,
+          "remainingHpPct": 90.4,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 173.5,
+          "remainingHpPct": 90.4,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 185,
+          "remainingHpPct": 90.4,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 183,
+          "remainingHpPct": 90.4,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 185,
+          "remainingHpPct": 90.4,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "profileId": "recommended_legal",
+      "label": "推荐合法成长面板 (按冻结34印记/丹药预算: T1 0件, T2 1件+8/100丹, T3 3件+14/250丹, T4 6件+20/510丹)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 1936673,
+      "terminalGearCount": 6,
+      "enhanceLevel": 20,
+      "pillFraction": 1,
+      "targetTtkSec": [
+        120,
+        240
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 179,
+      "maxTtkSec": 187.5,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 187,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 179,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 187.5,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 184,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 183.5,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "profileId": "no_crown_no_netherworld",
+      "label": "无冠甲且无古地府确定性合法面板 (D5基线, 严格按印记兑换预算)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 1936673,
+      "terminalGearCount": 6,
+      "enhanceLevel": 20,
+      "pillFraction": 1,
+      "targetTtkSec": [
+        120,
+        240
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 190.5,
+      "maxTtkSec": 200,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 200,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 190.5,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 197.5,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 194.5,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 194,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "profileId": "low_spec",
+      "label": "低配面板 (65%本源点, 低强化/少丹药)",
+      "evidenceLevel": "CANDIDATE_ENGINE_INJECTED",
+      "primordialPts": 1258837,
+      "terminalGearCount": 4,
+      "enhanceLevel": 14,
+      "pillFraction": 0.5,
+      "targetTtkSec": [
+        120,
+        240
+      ],
+      "wins": 0,
+      "totalRuns": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null,
+      "withinTargetBand": false,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": false,
+          "lost": true,
+          "timeout": false,
+          "ttkSec": 326.5,
+          "remainingHpPct": 35,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": false,
+          "lost": true,
+          "timeout": false,
+          "ttkSec": 312,
+          "remainingHpPct": 35,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": false,
+          "lost": true,
+          "timeout": false,
+          "ttkSec": 310,
+          "remainingHpPct": 35,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": false,
+          "lost": true,
+          "timeout": false,
+          "ttkSec": 314.5,
+          "remainingHpPct": 35,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": false,
+          "lost": true,
+          "timeout": false,
+          "ttkSec": 317.5,
+          "remainingHpPct": 35,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "profileId": "high_spec",
+      "label": "高配面板 (130%本源点, 6件满强/高丹药)",
+      "evidenceLevel": "CANDIDATE_ENGINE_INJECTED",
+      "primordialPts": 2517675,
+      "terminalGearCount": 6,
+      "enhanceLevel": 20,
+      "pillFraction": 1,
+      "targetTtkSec": [
+        120,
+        240
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 126.5,
+      "maxTtkSec": 134.5,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 134.5,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 126.5,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 133.5,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 129,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 130.5,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "profileId": "atk_heavy",
+      "label": "攻击偏重面板 (65%攻 / 15%防 / 20%血)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 1936673,
+      "terminalGearCount": 6,
+      "enhanceLevel": 20,
+      "pillFraction": 1,
+      "targetTtkSec": [
+        120,
+        240
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 129.5,
+      "maxTtkSec": 137,
+      "withinTargetBand": true,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 137,
+          "remainingHpPct": 47.33,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 129.5,
+          "remainingHpPct": 48.05,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 136,
+          "remainingHpPct": 46.88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 131.5,
+          "remainingHpPct": 51.13,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 132.5,
+          "remainingHpPct": 46.86,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "profileId": "def_hp_heavy",
+      "label": "防御生命偏重面板 (25%攻 / 35%防 / 40%血)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "primordialPts": 1936673,
+      "terminalGearCount": 6,
+      "enhanceLevel": 20,
+      "pillFraction": 1,
+      "targetTtkSec": [
+        120,
+        240
+      ],
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 293,
+      "maxTtkSec": 302.5,
+      "withinTargetBand": false,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 302.5,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 293,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 300.5,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 299.5,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 293.5,
+          "remainingHpPct": 88,
+          "maxPhaseReached": 1
+        }
+      ]
+    }
+  ]
+}

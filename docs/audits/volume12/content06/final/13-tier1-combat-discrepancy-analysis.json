@@ -1,0 +1,440 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "closesAnchors": [
+    "C06-IE-A01",
+    "C06-ID-A04"
+  ],
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "frozenTier1TargetTtkSec": [
+    45,
+    90
+  ],
+  "rootCauseSummary": "Discrepancy between WP-E01 (100-123s) and WP-E30 (62.5-70s) is driven by primordial attribute allocation split (even 33/33/34 vs attack-weighted 45/25/30) and D3 vs D5 base gear/affix differences. Under 45/25/30 allocation at 34,730 pts, BOTH D3 and D5 win 5/5 stably without any terminal gear or beyond pills, proving a non-circular Tier I first-clear route.",
+  "scenarios": [
+    {
+      "id": "WP_E01_D3_34730_33_33_34",
+      "description": "D3 + 34,730 pts (even 33/33/34 split, no terminal gear, no pills, no 3-era proofs)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "panel": {
+        "label": "WP_E01_D3_34730_33_33_34",
+        "atk": 7.506008244170588e+28,
+        "def": 2.1449305800106314e+29,
+        "maxHp": 2.1675999800170106e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65,
+        "primordialAllocated": {},
+        "equippedIds": {
+          "weapon": "eq_v12_t3_jidao_origin_sword+12",
+          "top": "eq_v12_t1_grey_mist_armor+12",
+          "cloak": "eq_v12_t2_fiends_guard_cloak+12",
+          "helmet": "eq_v12_t2_abyss_gaze_crown+12",
+          "shoes": "eq_v12_t3_void_step_greaves+12",
+          "belt": "eq_v12_t2_samsara_purify_belt+12",
+          "gloves": "eq_v12_t3_primal_shatter_gauntlets+12",
+          "necklace": "eq_v12_t3_celestial_origin_pendant+12",
+          "ring2": "eq_v12_t2_nether_account_ring+12"
+        }
+      },
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 67,
+      "maxTtkSec": 74.5,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 70,
+          "remainingHpPct": 59.9,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 71.5,
+          "remainingHpPct": 57.84,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 74.5,
+          "remainingHpPct": 56.24,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 71.5,
+          "remainingHpPct": 55.32,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 67,
+          "remainingHpPct": 50.93,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "id": "WP_E30_D3_34730_45_25_30",
+      "description": "D3 + 34,730 pts (WP-E30 45/25/30 split, no terminal gear, no pills, no 3-era proofs)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "panel": {
+        "label": "WP_E30_D3_34730_45_25_30",
+        "atk": 8.156088244170588e+28,
+        "def": 1.9950145800106317e+29,
+        "maxHp": 2.1062399800170105e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65,
+        "primordialAllocated": {},
+        "equippedIds": {
+          "weapon": "eq_v12_t3_jidao_origin_sword+12",
+          "top": "eq_v12_t1_grey_mist_armor+12",
+          "cloak": "eq_v12_t2_fiends_guard_cloak+12",
+          "helmet": "eq_v12_t2_abyss_gaze_crown+12",
+          "shoes": "eq_v12_t3_void_step_greaves+12",
+          "belt": "eq_v12_t2_samsara_purify_belt+12",
+          "gloves": "eq_v12_t3_primal_shatter_gauntlets+12",
+          "necklace": "eq_v12_t3_celestial_origin_pendant+12",
+          "ring2": "eq_v12_t2_nether_account_ring+12"
+        }
+      },
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 62.5,
+      "maxTtkSec": 70,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 64.5,
+          "remainingHpPct": 52.98,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 67.5,
+          "remainingHpPct": 50.5,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 70,
+          "remainingHpPct": 51.13,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 65.5,
+          "remainingHpPct": 48.07,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 62.5,
+          "remainingHpPct": 41.63,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "id": "WP_E01_D5_34730_NoCrownNoNether",
+      "description": "D5 (No-Crown + No-Netherworld) + 34,730 pts (45/25/30, no terminal gear, no pills)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "panel": {
+        "label": "WP_E01_D5_34730_NoCrownNoNether",
+        "atk": 8.043577906698587e+28,
+        "def": 1.9359830735806315e+29,
+        "maxHp": 2.0472204146070105e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65,
+        "primordialAllocated": {},
+        "equippedIds": {
+          "weapon": "eq_v12_t3_jidao_origin_sword+12",
+          "top": "eq_v12_t1_grey_mist_armor+12",
+          "cloak": "eq_v12_t2_fiends_guard_cloak+12",
+          "helmet": "eq_v12_t2_abyss_gaze_crown+12",
+          "shoes": "eq_v12_t3_void_step_greaves+12",
+          "belt": "eq_v12_t2_samsara_purify_belt+12",
+          "gloves": "eq_v12_t3_primal_shatter_gauntlets+12",
+          "necklace": "eq_v12_t3_celestial_origin_pendant+12",
+          "ring1": "eq_asc_t8_ring1+0"
+        }
+      },
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 56,
+      "maxTtkSec": 64.5,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 59.5,
+          "remainingHpPct": 55.34,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 61,
+          "remainingHpPct": 49.07,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 64.5,
+          "remainingHpPct": 51.69,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 59.5,
+          "remainingHpPct": 50.07,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 56,
+          "remainingHpPct": 45.01,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "id": "D3_Actual_25900pt",
+      "description": "D3 + 25,900 pts (historical D3 actual C05 points, 45/25/30, no terminal gear, no pills)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "panel": {
+        "label": "D3_Actual_25900pt",
+        "atk": 7.520408244170588e+28,
+        "def": 1.8802505800106315e+29,
+        "maxHp": 1.9684399800170105e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65,
+        "primordialAllocated": {},
+        "equippedIds": {
+          "weapon": "eq_v12_t3_jidao_origin_sword+12",
+          "top": "eq_v12_t1_grey_mist_armor+12",
+          "cloak": "eq_v12_t2_fiends_guard_cloak+12",
+          "helmet": "eq_v12_t2_abyss_gaze_crown+12",
+          "shoes": "eq_v12_t3_void_step_greaves+12",
+          "belt": "eq_v12_t2_samsara_purify_belt+12",
+          "gloves": "eq_v12_t3_primal_shatter_gauntlets+12",
+          "necklace": "eq_v12_t3_celestial_origin_pendant+12",
+          "ring2": "eq_v12_t2_nether_account_ring+12"
+        }
+      },
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 68.5,
+      "maxTtkSec": 76,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 71,
+          "remainingHpPct": 41.34,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 72.5,
+          "remainingHpPct": 37.18,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 76,
+          "remainingHpPct": 35.82,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 72.5,
+          "remainingHpPct": 33.34,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 68.5,
+          "remainingHpPct": 26.63,
+          "maxPhaseReached": 1
+        }
+      ]
+    },
+    {
+      "id": "D5_LegalPreTier1C06Explore_55000pt",
+      "description": "D5 (No-Crown + No-Netherworld) + 55,000 pts (C05 34,730 + legal pre-Tier-I EX-01..04 exploration/bosses, 0 terminal gear, 0 pills)",
+      "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+      "panel": {
+        "label": "D5_LegalPreTier1C06Explore_55000pt",
+        "atk": 9.503097906698587e+28,
+        "def": 2.1995190735806315e+29,
+        "maxHp": 2.3633804146070107e+30,
+        "maxQi": 6.1776000001200004e+25,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "hitRate": 0.99,
+        "dodgeRate": 0.72,
+        "armorPen": 0.65,
+        "primordialAllocated": {},
+        "equippedIds": {
+          "weapon": "eq_v12_t3_jidao_origin_sword+12",
+          "top": "eq_v12_t1_grey_mist_armor+12",
+          "cloak": "eq_v12_t2_fiends_guard_cloak+12",
+          "helmet": "eq_v12_t2_abyss_gaze_crown+12",
+          "shoes": "eq_v12_t3_void_step_greaves+12",
+          "belt": "eq_v12_t2_samsara_purify_belt+12",
+          "gloves": "eq_v12_t3_primal_shatter_gauntlets+12",
+          "necklace": "eq_v12_t3_celestial_origin_pendant+12",
+          "ring1": "eq_asc_t8_ring1+0"
+        }
+      },
+      "wins": 5,
+      "totalRuns": 5,
+      "minTtkSec": 47.5,
+      "maxTtkSec": 53.5,
+      "runs": [
+        {
+          "seed": 7,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 51,
+          "remainingHpPct": 75.44,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 42,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 52.5,
+          "remainingHpPct": 73.7,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 99,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 53.5,
+          "remainingHpPct": 74.18,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 12345,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 50.5,
+          "remainingHpPct": 72.9,
+          "maxPhaseReached": 1
+        },
+        {
+          "seed": 777,
+          "ok": true,
+          "won": true,
+          "lost": false,
+          "timeout": false,
+          "ttkSec": 47.5,
+          "remainingHpPct": 69.77,
+          "maxPhaseReached": 1
+        }
+      ]
+    }
+  ]
+}

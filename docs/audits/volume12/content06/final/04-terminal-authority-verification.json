@@ -1,0 +1,71 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "wpFinal03": {
+    "evidenceLevel": "LEGAL_RESOURCE_RECONSTRUCTED",
+    "note": "Uses verified legal D3/D5 terminal fixture (buildDPanelState) + real production altar final battle & resolveVolume12Ending; full XI-17 -> V12 continuous unaccelerated replay remains an upstream historical anchor rather than re-run from realm 0.",
+    "v12MainlineMapsCount": 24,
+    "v12MainlineMapsAllRegistered": true,
+    "authorityLevels": [
+      "P0",
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10"
+    ],
+    "daoTraceMax": 150,
+    "halfJidaoMaxLayer": 9,
+    "tenAncestorsRegistered": 10,
+    "noP11OrC12": true,
+    "realmsLength": 30,
+    "noR30OrR31": true,
+    "d3RealmIndex": 29,
+    "d3DaoMarkCount": null,
+    "d3AncestorsDefeatedCount": 0,
+    "d3PlateauConsciousnessTerminated": true,
+    "d3EndingId": null,
+    "d5EndingId": null
+  },
+  "wpFinal04": {
+    "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+    "shatterOriginAllowed": true,
+    "sealDarknessRejected": true,
+    "badEndingReadOnlyRejected": true,
+    "nonTrueEndingRejected": true,
+    "modOffEndingEligibilityOnly": true,
+    "modOffRejectedAtModuleAccess": true,
+    "sealDarknessModuleAccessDenied": true,
+    "modOffModuleAccessDenied": true,
+    "altarCannotReenterAfterTrueEnding": true,
+    "altarRetryReason": null,
+    "copperCoffinAccessTrueEnding": true,
+    "copperCoffinAccessSealDarknessDenied": true,
+    "canonicalCopperCoffinMapAccess": {
+      "mapId": "map_v12_c06_exb01_copper_coffin_arena",
+      "mapCode": "EX-B01",
+      "name": "三世铜棺终极试炼场",
+      "registered": true,
+      "unlocked": true,
+      "reachableInCurrentStage": true,
+      "blockedByUnwiredModule": false,
+      "missingPrereqs": [],
+      "reason": "已可凭真结局资格进入三世铜棺终极试炼场（剧情访问已开放；铜棺四档战斗待 IMPL-D 开放）。"
+    },
+    "legacyCopperCoffinMapEntry": {
+      "registeredInMaps": true,
+      "access": {
+        "allowed": true,
+        "hasTrueEndingEligibility": true,
+        "moduleWired": true,
+        "reason": "已满足 CONTENT-06 权限与模块接线条件。"
+      }
+    },
+    "realmsLength": 30,
+    "playerCannotBreakthroughAboveJidao": true
+  }
+}

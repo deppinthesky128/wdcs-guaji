@@ -1,0 +1,315 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "frozenConfigVersion": "v12.c06.frozen.1.0.0",
+  "effectiveConfigVersion": "v12.c06.frozen.1.0.1",
+  "materialEconomyAmendmentId": "v12.c06.frozen.amendment.r1",
+  "fixedBaseCommit": "ad852cff1f5484812287fdb584b53ec2625b5772",
+  "fixedBaseTree": "5249a2374bf44d5d65da2a56c4c8bce5a78f62d0",
+  "counts": {
+    "frozenConfigs": 40,
+    "r1Amendments": 3,
+    "historicalC06Reports": 13
+  },
+  "wanDaoOriginRingAuthorityCheck": {
+    "itemId": "eq_v12_c06_wan_dao_origin_ring",
+    "frozen28": {
+      "atk": 1.85e+22,
+      "def": 1.02e+23,
+      "maxHp": 1.02e+24
+    },
+    "runtimeItems": {
+      "atk": 1.85e+22,
+      "def": 1.02e+23,
+      "maxHp": 1.02e+24
+    },
+    "matchesFrozenAuthoritative": true,
+    "note": "Confirms frozen 28 authority (ATK 1.85e22, DEF 1.02e23, HP 1.02e24); rejects 10x prose typo from historical brief."
+  },
+  "frozenFiles": [
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/01-content06-global-authority.json",
+      "bytes": 1061,
+      "sha256": "2a4acca070af9c298377388b0bb3c888e1a88e3627106c7c140d227b3965dc83"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/02-design-source-manifest.json",
+      "bytes": 24929,
+      "sha256": "b6e7396ecbc0310fbe49696b1847b10dde9d2b39a96cc090be112896286e1904"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/03-design-conflict-reconciliation.json",
+      "bytes": 6884,
+      "sha256": "b82aeac065619b4d952c5b9562943eee29ce10242295bba9558e863cc7a2219a"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/04-worldview-and-realm-boundary.json",
+      "bytes": 925,
+      "sha256": "39d9ec8cb85cd388485e42efb322b2257efbed98e62dbdac7ed976c998984279"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/05-endgame-map-registry.json",
+      "bytes": 7517,
+      "sha256": "a507e2cfb871e026cdd171daa89dc7088fe4a5ff020d52c12f12a7c0efce15ae"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/06-exploration-node-config.json",
+      "bytes": 108694,
+      "sha256": "3d33753686368013871c15b7a3d5e5d0d63c7c134a5d28b5676534e79607d9af"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/07-main-quest-config.json",
+      "bytes": 11990,
+      "sha256": "8776d39210396b00e00a1a6f1d024816df751015637be302600daefed808833b"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/08-side-quest-config.json",
+      "bytes": 11828,
+      "sha256": "d27d07afd9dfc47dda94fa0b03400f36cdedab763b039041c704832b85d3f9d5"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/09-puzzle-and-stage-config.json",
+      "bytes": 29218,
+      "sha256": "ec61f6ba8d5b6cc366756c84bcca186b4acdda9db7f87a6c332d993a4b249755"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/10-map-and-authority-dependency-graph.json",
+      "bytes": 8419,
+      "sha256": "caf087514f1b0de48cb9979e19b44bd3f004e065b367dabd5d66279018597e3d"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/11-purification-zone-certification-config.json",
+      "bytes": 2822,
+      "sha256": "6a1d9f8aac177373a73c694577077bb827b5e7616ee9c83ff08940d3712c9e75"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/12-purification-idle-config.json",
+      "bytes": 1290,
+      "sha256": "038f319b07ddbd81138ca866f95a86f6ea23318bf96359808b2a620189338cf9"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/13-purification-integer-settlement-config.json",
+      "bytes": 1475,
+      "sha256": "82766f73d4af0cc6396bfb0ddaab52bd3ef9aa5ba87867a3ece877281380900b"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/14-purification-battle-config.json",
+      "bytes": 804,
+      "sha256": "7b1857430e87d754fd05bd54bd75c4640588a06dd0560891ba30277ec63424c0"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/15-residual-enemy-registry.json",
+      "bytes": 22673,
+      "sha256": "bcee7dbae4c6fecdd3f89d7e5ee01a1bec1e9ac62b14479953adfa14d436a0e4"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/16-region-boss-stat-config.json",
+      "bytes": 4532,
+      "sha256": "62d37164480388dc25c0035151c4527146f786111fad2166e4d95f30d019fc73"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/17-region-boss-mechanism-config.json",
+      "bytes": 4849,
+      "sha256": "d68cd749802dfe24879549d18e1788c50f3e48106f091f6cfca8b67c39d40760"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/18-unified-reward-source-registry.json",
+      "bytes": 62882,
+      "sha256": "833a3b6a0e3d22c6ccf8e64eb2e412ab453c263d88815dcd19db2967a9683852"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/19-once-and-repeat-reward-budget.json",
+      "bytes": 4188,
+      "sha256": "4302198c4bf01193ba21a3326378d10d35831b3314ff21c8b66bb3507818b071"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/20-material-registry.json",
+      "bytes": 5579,
+      "sha256": "b17ac0966e37ad7b61ac86c6701d3e1ab1c295c975071b9b49f2602e4a8aabe0"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/21-origin-refinement-recipe-config.json",
+      "bytes": 1617,
+      "sha256": "fb922d1eadd5146c68f4e13e1bbe4a5d086fcc38489bc9f04d473beb602e3291"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/22-beyond-pill-cap-and-cost-config.json",
+      "bytes": 1786,
+      "sha256": "806a61fe869eb1f758ec4da3d354f40162faa9e34b5db61498e67e94ad13f43b"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/23-copper-coffin-tier-stat-config.json",
+      "bytes": 1985,
+      "sha256": "4a27c99808367f6afcd4794b4d12b419c7cf9b18fd6903f4518d6e06ad7d9279"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/24-copper-coffin-tier-gate-config.json",
+      "bytes": 2135,
+      "sha256": "96c9633d2abde33d2277d32cbedec867a15c28934aad0ab507e852105c12c612"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/25-copper-coffin-mechanism-config.json",
+      "bytes": 3888,
+      "sha256": "16147355b86397e92787af543a9da561cd846c56d2a410a806a33588676741db"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/26-three-era-preparation-config.json",
+      "bytes": 2044,
+      "sha256": "42c8ea8c20a6e6e4281df1b3f23884577ed98a8864b9ff3fb9b0d472506d779c"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/27-copper-coffin-reward-and-respawn-config.json",
+      "bytes": 2139,
+      "sha256": "43384319cf43976b22ba670bef60edade1a66c1b611c304909d71ebd6d9e2f57"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/28-terminal-equipment-stat-config.json",
+      "bytes": 2410,
+      "sha256": "e5cf39c36609bad9e307a3a9068f2d78bc94e66026730b533060f53c8561c2f2"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/29-terminal-equipment-drop-and-exchange-config.json",
+      "bytes": 1833,
+      "sha256": "8aace3eb3bc82b137438e024c8391cad11c56b973e531a683f0b7dc8e1aff741"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/30-terminal-equipment-resonance-config.json",
+      "bytes": 702,
+      "sha256": "894b508efbd01bea7c68332771e55b8b080c12b8f8dcd2dbae48a764f90684c1"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/31-terminal-equipment-strengthening-config.json",
+      "bytes": 2809,
+      "sha256": "3550e0d008d33acd75705decda27d02e3d709bba90625e80ffbbe612753432c9"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/32-legacy-equipment-and-pill-migration.json",
+      "bytes": 1718,
+      "sha256": "8ec81ff540dba4a8176ca55f5196ce3b6831df7364f9eb153849923432ce96bd"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/33-achievement-and-memorial-config.json",
+      "bytes": 9145,
+      "sha256": "f66984ac1ee2a84d6cc691d23e923dbdf1c0d6bdc43b17d4e2446bb312a5c972"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/34-legal-growth-resource-flow-validation.json",
+      "bytes": 26360,
+      "sha256": "08d54fa373fab4152b62cf83fea096f6f980afab834192fe68dac777c5471366"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/35-save-and-settlement-authority-config.json",
+      "bytes": 2175,
+      "sha256": "6e2c70f1ada975434c03b83197636d21306b996d92405662f0860b571ca63cd5"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/36-ui-and-activity-integration-contract.json",
+      "bytes": 2985,
+      "sha256": "d3dcff03ceef47314c829697ff1d1ef95621de351a68df4079416880563aa5be"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/37-production-id-reconciliation.json",
+      "bytes": 2062,
+      "sha256": "d416bd41ad94bb20ed45f75f03f460e232db214310dcb3116fd7fd1906f6b69f"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/38-historical-anchor-ledger.json",
+      "bytes": 3114,
+      "sha256": "e5913600b96d43724147cd471a3c126826297d3b7f8cbb1add312929af9539eb"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/39-implementation-work-package-handoff.json",
+      "bytes": 6053,
+      "sha256": "b8fb78e06a83e25378abffd8119918fe48b5dc7facaf55b5389aa126fb31857c"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/frozen/40-frozen-config-validation-report.json",
+      "bytes": 23376,
+      "sha256": "8fe794f50da5ef3b93fe65ec6aefd8af99b118a5e63dd923468cfc20a675a4d4"
+    }
+  ],
+  "amendmentFiles": [
+    {
+      "relativePath": "docs/design/volume12/content06/amendments/01-material-economy-correction-r1.json",
+      "bytes": 3018,
+      "sha256": "92cd6b38892935bc0625b43e3c39f1a4b22ab5f6a15cde8c75036cb761ce303d"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/amendments/02-material-drop-authority-r1.json",
+      "bytes": 6299,
+      "sha256": "c1807dc45660d950eb33b5e217f7ba78178366273b4fd4c14a6605a9475a5478"
+    },
+    {
+      "relativePath": "docs/design/volume12/content06/amendments/03-material-economy-validation-r1.json",
+      "bytes": 37196,
+      "sha256": "bfc194c6a1a70fe4cfcba429851130df82a0a31cd716f957c71410ee3c1c7c02"
+    }
+  ],
+  "historicalC06Reports": [
+    {
+      "relativePath": "docs/reports/Stage-XII-CONTENT-06-AUDIT-01.md",
+      "bytes": 23727,
+      "sha256": "9a71055e2b89f59e797f5f737ff04766e095b61e47de2cefb02ae337e8f89ce1"
+    },
+    {
+      "relativePath": "docs/reports/Stage-XII-CONTENT-06-DESIGN-01.md",
+      "bytes": 11167,
+      "sha256": "f6eb379b9633e522f347a387f8f1a1d5542b3aa70af26166ec822a6d02c782d7"
+    },
+    {
+      "relativePath": "docs/reports/Stage-XII-CONTENT-06-DESIGN-02.md",
+      "bytes": 13153,
+      "sha256": "235a445410b732f28e426bfaf30d64096471731f37da4256ec90a89d3fb397c6"
+    },
+    {
+      "relativePath": "docs/reports/Stage-XII-CONTENT-06-DESIGN-03.md",
+      "bytes": 9862,
+      "sha256": "47f85ed6e1bfb4a301938484ea8d17eea399b02163ab59d9e8c423d2262e3df2"
+    },
+    {
+      "relativePath": "docs/reports/Stage-XII-CONTENT-06-DESIGN-04.md",
+      "bytes": 7710,
+      "sha256": "5d9189c6e8c95cbd4d6478a27a7eeb8c9f079cf3ea5a4f6b4d4b08dbcc79a29d"
+    },
+    {
+      "relativePath": "docs/reports/Stage-XII-CONTENT-06-FROZEN-CONFIG-01-R1.md",
+      "bytes": 8311,
+      "sha256": "2884f60af5321277b511da73f1da3eb9510b163efd17a2f4f3b600a86bf80f3f"
+    },
+    {
+      "relativePath": "docs/reports/Stage-XII-CONTENT-06-FROZEN-CONFIG-01.md",
+      "bytes": 11656,
+      "sha256": "6c1acbf26492532502dbd5b0813483ce581c7d6606b4961dc387a8bf5b376248"
+    },
+    {
+      "relativePath": "docs/reports/Stage-XII-CONTENT-06-IMPL-0.md",
+      "bytes": 14008,
+      "sha256": "2d264470b5d848a63b22cbdb3613ce36b8e45c2bdddb4a1df4da4ba761ffd1c4"
+    },
+    {
+      "relativePath": "docs/reports/Stage-XII-CONTENT-06-IMPL-A.md",
+      "bytes": 10283,
+      "sha256": "ce486ea09e037cd6ee178de17994b8a5cae6f3f71fcada522f9d459f8bb41b54"
+    },
+    {
+      "relativePath": "docs/reports/Stage-XII-CONTENT-06-IMPL-B.md",
+      "bytes": 13196,
+      "sha256": "037607b70d4bc460417c49f99986344a7c398959e237535485a9013a5daa261c"
+    },
+    {
+      "relativePath": "docs/reports/Stage-XII-CONTENT-06-IMPL-C.md",
+      "bytes": 7464,
+      "sha256": "d65f584238cd55c3119090a15e63a6b30c81a371347b614f9333f4b3d4b35807"
+    },
+    {
+      "relativePath": "docs/reports/Stage-XII-CONTENT-06-IMPL-D.md",
+      "bytes": 12977,
+      "sha256": "a6935e57f63eac10f1b88213bb82ae8ac94d1ffc02144e9bde18b2453fe67e3c"
+    },
+    {
+      "relativePath": "docs/reports/Stage-XII-CONTENT-06-IMPL-E.md",
+      "bytes": 9834,
+      "sha256": "8725cb45c3dd3949165633301ba107fe549fd9ed9e70e133560a18025eb799c5"
+    }
+  ]
+}

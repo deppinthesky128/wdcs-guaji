@@ -1,0 +1,181 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "r1IntegrityCheck": {
+    "ok": true,
+    "reasonCode": "OK",
+    "baseFrozenConfigVersion": "v12.c06.frozen.1.0.0",
+    "effectiveConfigVersion": "v12.c06.frozen.1.0.1",
+    "amendmentId": "v12.c06.frozen.amendment.r1",
+    "expectedBaseSourceSha256": "bcee7dbae4c6fecdd3f89d7e5ee01a1bec1e9ac62b14479953adfa14d436a0e4",
+    "actualBaseSourceSha256": "bcee7dbae4c6fecdd3f89d7e5ee01a1bec1e9ac62b14479953adfa14d436a0e4",
+    "errors": []
+  },
+  "frozenOnlineTargetMatPerHour": {
+    "EX-01": 85,
+    "EX-02": 70,
+    "EX-03": 60,
+    "EX-04": 50
+  },
+  "frozenIdleTargetMatPerHour": {
+    "EX01": 20,
+    "EX02": 15,
+    "EX03": 12,
+    "EX04": 10
+  },
+  "mainChainRecipesUnchanged": [
+    {},
+    {},
+    {}
+  ],
+  "totalOriginRecipesCount": 6,
+  "all16EnemiesMatchR1AndBelow1": true,
+  "dropProbChecks": [
+    {
+      "monsterId": "c06_mob_ember_wisp",
+      "runtimeProb": 0.1133,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_mob_dark_remnant_spirit",
+      "runtimeProb": 0.1818,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_mob_shattered_acolyte",
+      "runtimeProb": 0.3582,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_elite_origin_devourer_shade",
+      "runtimeProb": 0.5117,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_mob_era_wreckage",
+      "runtimeProb": 0.0933,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_mob_myriad_corroder",
+      "runtimeProb": 0.1433,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_mob_severed_realm_general",
+      "runtimeProb": 0.2878,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_elite_sunken_dao_shadow",
+      "runtimeProb": 0.4103,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_mob_primordial_remnant_mass",
+      "runtimeProb": 0.0762,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_mob_guixu_devourer",
+      "runtimeProb": 0.1228,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_mob_ownerless_law",
+      "runtimeProb": 0.2488,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_elite_chaos_dao_husk",
+      "runtimeProb": 0.3555,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_mob_myriad_dao_echo",
+      "runtimeProb": 0.0635,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_mob_annihilation_law_spirit",
+      "runtimeProb": 0.1024,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_mob_disordered_origin",
+      "runtimeProb": 0.2074,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    },
+    {
+      "monsterId": "c06_elite_terminus_dao_shadow",
+      "runtimeProb": 0.2944,
+      "amendmentR1Prob": null,
+      "matchesR1": true,
+      "notRevertedToPreR1": true
+    }
+  ],
+  "zoneObservedAndExpectedMatPerHour": [
+    {
+      "zoneId": "EX-01",
+      "targetMatPerHour": 85,
+      "equalTimeObservedMatPerHour": 70.5,
+      "equalTimeExpectedMatPerHour": 74.88,
+      "mix7030ExpectedMatPerHour": 75.21,
+      "matDeviationPct": -11.52
+    },
+    {
+      "zoneId": "EX-02",
+      "targetMatPerHour": 70,
+      "equalTimeObservedMatPerHour": 60,
+      "equalTimeExpectedMatPerHour": 61.44,
+      "mix7030ExpectedMatPerHour": 61.61,
+      "matDeviationPct": -11.99
+    },
+    {
+      "zoneId": "EX-03",
+      "targetMatPerHour": 60,
+      "equalTimeObservedMatPerHour": 24,
+      "equalTimeExpectedMatPerHour": 23.89,
+      "mix7030ExpectedMatPerHour": 22.29,
+      "matDeviationPct": -62.84
+    },
+    {
+      "zoneId": "EX-04",
+      "targetMatPerHour": 50,
+      "equalTimeObservedMatPerHour": 13.5,
+      "equalTimeExpectedMatPerHour": 17.04,
+      "mix7030ExpectedMatPerHour": 15.91,
+      "matDeviationPct": -68.19
+    }
+  ]
+}
