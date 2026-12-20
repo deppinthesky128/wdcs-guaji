@@ -1,0 +1,131 @@
+{
+  "version": "13.0.0-impl-0-overlay",
+  "stage": "XIII-IMPL-0",
+  "parentCommit": "a9292be7493f20d2c33f9c92823fffab305841df",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "supersedesScope": "Corrects D09..D12 on top of FROZEN-01 & FROZEN-01-R1 without modifying original frozen files.",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "decisions": {
+    "D09": {
+      "title": "Host Save Constants (Verified Directly from Production Source)",
+      "replacesR1Error": {
+        "hostSaveVersion": 11,
+        "hostMaxSlots": 5
+      },
+      "authoritative": {
+        "CURRENT_SAVE_VERSION": 2,
+        "MAX_SAVE_SLOTS": 6,
+        "SAVE_FORMAT_PREFIX": "WDCS1.",
+        "REALMS_LENGTH": 30,
+        "V13_INTERNAL_SCHEMA_VERSION": 1
+      },
+      "sourceFiles": [
+        "src/game/systems/saveSystem.ts",
+        "src/game/systems/saveCrypto.ts",
+        "src/game/data/realms.ts"
+      ]
+    },
+    "D10": {
+      "title": "World Reconstruction Persistence Contract",
+      "replacesR1Error": {
+        "maxPassiveWorlds": 2
+      },
+      "authoritative": {
+        "maxActiveReconstructedWorlds": 1,
+        "maxPassiveOutputWorlds": 3,
+        "completionStages": [
+          "WS0",
+          "WS1",
+          "WS2",
+          "WS3",
+          "WS4",
+          "WS5"
+        ],
+        "evolutionLevels": [
+          "WL0",
+          "WL1",
+          "WL2",
+          "WL3",
+          "WL4",
+          "WL5",
+          "WL6",
+          "WL7",
+          "WL8",
+          "WL9",
+          "WL10"
+        ],
+        "wl0State": "LOCKED",
+        "wl1UnlockPrerequisite": "WS5_COMPLETED",
+        "independentWarehouseCapHours": 72,
+        "mainIdleCapHoursUnchanged": 24,
+        "impl0ScopeNote": "Types and persistence contract only; actual world output calculation is deferred to IMPL-5."
+      }
+    },
+    "D11": {
+      "title": "Permanent Growth Fields Completion & Domain Level Correction",
+      "addedOrExplicitPermanentFields": [
+        "daoFruit",
+        "daoExpReserve",
+        "buildPresets",
+        "breakthroughHistory",
+        "worldEvolutionLevel",
+        "worldSettlementState",
+        "endingHistory",
+        "highestEnding",
+        "firstClearClaims"
+      ],
+      "noDuplicateAuthoritativeFields": true,
+      "domainLevels": {
+        "locked": "L0",
+        "formalGrowth": [
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "maxLevel": 5
+      }
+    },
+    "D12": {
+      "title": "Permission Event Ordering & T12 Atomic Breakthrough Contract",
+      "stageToRequiredQ": {
+        "T01": "Q1",
+        "T02": "Q3",
+        "T03": "Q5",
+        "T04": "Q5",
+        "T05": "Q7",
+        "T06": "Q8",
+        "T07": "Q8",
+        "T08": "Q9",
+        "T09": "Q9",
+        "T10": "Q10",
+        "T11": "Q10",
+        "T12": "Q10"
+      },
+      "qGrantPolicy": "Q1..Q10 are granted by official map, quest, investigation, and trial events—never simply bound as same-index T-stage post-breakthrough rewards.",
+      "proofS2BeforeT12": true,
+      "unifyCertBeforeT12": {
+        "txId": "C_AUTH_UNIFY_CERT",
+        "transcendMarkCost": 14,
+        "paidIndependentlyBeforeT12": true
+      },
+      "t12AtomicBreakthroughEffects": {
+        "requires": [
+          "T11",
+          "Q10",
+          "7_PROOFS_AT_S2",
+          "C_AUTH_UNIFY_CERT"
+        ],
+        "atomicOutputs": [
+          "STAGE_T12",
+          "7_PROOFS_S2_TO_S3",
+          "DAO_FRUIT_285_TO_300",
+          "GRANT_Q11"
+        ]
+      },
+      "q12GrantRule": "Granted ONLY by legal FB01 first clear."
+    }
+  }
+}

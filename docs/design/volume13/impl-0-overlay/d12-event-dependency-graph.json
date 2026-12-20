@@ -1,0 +1,274 @@
+{
+  "version": "13.0.0-impl-0-overlay",
+  "stage": "XIII-IMPL-0",
+  "nodeCount": 28,
+  "nodes": [
+    {
+      "id": "V12_C06_TRUE_ENDING",
+      "phase": "PRE_STAGE",
+      "requires": [],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "V13_ENTER_T00",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "V12_C06_TRUE_ENDING"
+      ],
+      "grantsQ": "Q0",
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "EVT_CH1_MAP_QUEST_Q1",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "V13_ENTER_T00"
+      ],
+      "grantsQ": "Q1",
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T01",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "V13_ENTER_T00",
+        "EVT_CH1_MAP_QUEST_Q1"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "EVT_CH1_INVESTIGATION_Q2",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T01"
+      ],
+      "grantsQ": "Q2",
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "EVT_CH2_MAP_TRIAL_Q3",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "EVT_CH1_INVESTIGATION_Q2"
+      ],
+      "grantsQ": "Q3",
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T02",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "BT_T01",
+        "EVT_CH2_MAP_TRIAL_Q3"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "EVT_CH2_INVESTIGATION_Q4",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T02"
+      ],
+      "grantsQ": "Q4",
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "EVT_CH3_MAP_QUEST_Q5",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "EVT_CH2_INVESTIGATION_Q4"
+      ],
+      "grantsQ": "Q5",
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T03",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "BT_T02",
+        "EVT_CH3_MAP_QUEST_Q5"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T04",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "BT_T03",
+        "EVT_CH3_MAP_QUEST_Q5"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "EVT_CH4_INVESTIGATION_Q6",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T04"
+      ],
+      "grantsQ": "Q6",
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "EVT_CH4_TRIAL_Q7",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "EVT_CH4_INVESTIGATION_Q6"
+      ],
+      "grantsQ": "Q7",
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T05",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "BT_T04",
+        "EVT_CH4_TRIAL_Q7"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "EVT_CH5_MAP_TRIAL_Q8",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T05"
+      ],
+      "grantsQ": "Q8",
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T06",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "BT_T05",
+        "EVT_CH5_MAP_TRIAL_Q8"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T07",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "BT_T06",
+        "EVT_CH5_MAP_TRIAL_Q8"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "EVT_CH6_INVESTIGATION_Q9",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T07"
+      ],
+      "grantsQ": "Q9",
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T08",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "BT_T07",
+        "EVT_CH6_INVESTIGATION_Q9"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T09",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "BT_T08",
+        "EVT_CH6_INVESTIGATION_Q9"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "EVT_CH7_TRIAL_Q10",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T09"
+      ],
+      "grantsQ": "Q10",
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T10",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "BT_T09",
+        "EVT_CH7_TRIAL_Q10"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T11",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "BT_T10",
+        "EVT_CH7_TRIAL_Q10"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PROOFS_7_REACH_S2",
+      "phase": "POST_STAGE",
+      "requires": [
+        "BT_T11"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "C_AUTH_UNIFY_CERT",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "BT_T11",
+        "PROOFS_7_REACH_S2"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T12_ATOMIC",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "BT_T11",
+        "EVT_CH7_TRIAL_Q10",
+        "PROOFS_7_REACH_S2",
+        "C_AUTH_UNIFY_CERT"
+      ],
+      "grantsQ": "Q11",
+      "upgradesProofsToS3": true,
+      "daoFruitTo300": true,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "FB01_FIRST_CLEAR",
+      "phase": "REWARD_SETTLE",
+      "requires": [
+        "BT_T12_ATOMIC"
+      ],
+      "grantsQ": "Q12",
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "ENDING_END01",
+      "phase": "POST_STAGE",
+      "requires": [
+        "FB01_FIRST_CLEAR"
+      ],
+      "grantsQ": null,
+      "requiredForNormalMainline": true
+    }
+  ]
+}
