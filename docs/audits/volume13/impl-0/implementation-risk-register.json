@@ -1,0 +1,33 @@
+{
+  "version": "13.0.0-impl-0",
+  "stage": "XIII-IMPL-0",
+  "frozenParentCommit": "a9292be7493f20d2c33f9c92823fffab305841df",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "openP0P1InImpl0Scope": 0,
+  "risks": [
+    {
+      "id": "RISK-I0-01",
+      "severity": "INFO",
+      "status": "OPEN_BY_DESIGN",
+      "title": "V13 Gameplay Not Yet Implemented",
+      "note": "IMPL-0 scope strictly excludes gameplay; fourLayerClosedLoopPassed=false, v13RuntimeVerified=false."
+    },
+    {
+      "id": "RISK-I0-02",
+      "severity": "MEDIUM",
+      "status": "MITIGATED",
+      "title": "Unmodified v12.0.0 Binary Cannot Read volume13",
+      "note": "Mitigated by pre-activation backup gate, honest notice, and new-binary import guard."
+    },
+    {
+      "id": "RISK-I0-03",
+      "severity": "LOW",
+      "status": "MITIGATED",
+      "title": "Browser Storage Single-Record Atomicity Boundary",
+      "note": "Explicitly modeled as IN_MEMORY_ATOMIC_SINGLE_RECORD_PERSIST; never claims multi-record DB transactions."
+    }
+  ]
+}

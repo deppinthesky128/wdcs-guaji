@@ -1,0 +1,95 @@
+{
+  "version": "13.0.0-impl-0",
+  "stage": "XIII-IMPL-0",
+  "frozenParentCommit": "a9292be7493f20d2c33f9c92823fffab305841df",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "totalControls": 20,
+  "passedControls": 20,
+  "allPassed": true,
+  "executedBy": "npm run test:v13-gates (src/game/stage_xiii_impl_0_gates.test.ts)",
+  "controls": [
+    {
+      "id": "NC-I0-01",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-02",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-03",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-04",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-05",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-06",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-07",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-08",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-09",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-10",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-11",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-12",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-13",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-14",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-15",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-16",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-17",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-18",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-19",
+      "passed": true
+    },
+    {
+      "id": "NC-I0-20",
+      "passed": true
+    }
+  ]
+}

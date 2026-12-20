@@ -1,0 +1,23 @@
+{
+  "version": "13.0.0-impl-0",
+  "stage": "XIII-IMPL-0",
+  "frozenParentCommit": "a9292be7493f20d2c33f9c92823fffab305841df",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "allPassed": true,
+  "atomicityBoundary": "IN_MEMORY_ATOMIC_SINGLE_RECORD_PERSIST",
+  "scenariosVerified": [
+    "happy_commit",
+    "duplicate_tx_id_rejected",
+    "duplicate_permanent_claim_same_or_diff_tx_id_rejected",
+    "insufficient_currency_zero_partial_deduction",
+    "insufficient_permission_before_cost",
+    "mutation_exception_full_rollback",
+    "candidate_validation_failure_rollback",
+    "persistence_failure_full_rollback",
+    "test_fixture_t12_atomic_breakthrough",
+    "test_fixture_fb01_abnormal_reload_reset"
+  ]
+}

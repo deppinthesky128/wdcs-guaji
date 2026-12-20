@@ -1,0 +1,38 @@
+{
+  "version": "13.0.0-impl-0-overlay",
+  "stage": "XIII-IMPL-0",
+  "frozenParentCommit": "a9292be7493f20d2c33f9c92823fffab305841df",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "allPassed": true,
+  "d09": {
+    "passed": true,
+    "saveVersion2": true,
+    "maxSlots6": true,
+    "wdcs1Prefix": true,
+    "realmsLength": 30
+  },
+  "d10": {
+    "passed": true,
+    "maxActive": 1,
+    "maxPassive": 3,
+    "warehouseCapHours": 72
+  },
+  "d11": {
+    "passed": true,
+    "fieldCount": 9,
+    "domainMaxLevel": 5
+  },
+  "d12": {
+    "passed": true,
+    "totalNodes": 28,
+    "reachableCount": 28,
+    "unreachable": [],
+    "prematureQ11": false,
+    "prematureS3": false,
+    "prematureQ12": false,
+    "orderChecks": true
+  }
+}

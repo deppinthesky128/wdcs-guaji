@@ -1,0 +1,23 @@
+{
+  "version": "13.0.0-impl-0",
+  "stage": "XIII-IMPL-0",
+  "frozenParentCommit": "a9292be7493f20d2c33f9c92823fffab305841df",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "verdict": "PASS",
+  "summary": {
+    "wp00OverlayPassed": true,
+    "registryConsistent": true,
+    "buildPassed": true,
+    "newV13TsErrors": 0,
+    "totalTsErrors": 147,
+    "saveSafety": "17/17",
+    "v12Closure": "7/7",
+    "v13Gates": "8/8",
+    "newCurrentGatesRegressions": 0,
+    "newFullTestDeterministicRegressions": 0,
+    "defaultV13StateJsonBytes": 3288
+  }
+}

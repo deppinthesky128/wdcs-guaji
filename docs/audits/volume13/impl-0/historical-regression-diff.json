@@ -1,0 +1,63 @@
+{
+  "version": "13.0.0-impl-0",
+  "stage": "XIII-IMPL-0",
+  "frozenParentCommit": "a9292be7493f20d2c33f9c92823fffab305841df",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "build": {
+    "passed": true,
+    "durationMs": 7252
+  },
+  "lint": {
+    "baselineErrors": 147,
+    "observedErrors": 147,
+    "newV13TsErrors": 0,
+    "newTsFingerprintsCount": 0,
+    "newTsFingerprints": []
+  },
+  "saveSafety": {
+    "exitCode": 0,
+    "pass": 17,
+    "total": 17,
+    "passed": true
+  },
+  "historicalBaselines": {
+    "exitCode": 0,
+    "pass": 1,
+    "total": 1,
+    "passed": true
+  },
+  "v13Gates": {
+    "exitCode": 0,
+    "pass": 8,
+    "total": 8,
+    "passed": true
+  },
+  "v12Closure": {
+    "exitCode": 0,
+    "pass": 7,
+    "total": 7,
+    "passed": true
+  },
+  "currentGates": {
+    "baselineFail": 19,
+    "observedFail": 19,
+    "newDeterministicRegressions": 0,
+    "newCurFails": []
+  },
+  "fullNpmTest": {
+    "baselineDeterministicFail": 37,
+    "observedPass": 364,
+    "observedFail": 41,
+    "b33PerfFailedInFullRun": false,
+    "b33PerfIsolatedRetest": {
+      "ran": false,
+      "passed": true,
+      "durationMs": 0
+    },
+    "newDeterministicRegressions": 0,
+    "newFullDetFails": []
+  }
+}

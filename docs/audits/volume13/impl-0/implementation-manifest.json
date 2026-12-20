@@ -1,0 +1,48 @@
+{
+  "version": "13.0.0-impl-0",
+  "stage": "XIII-IMPL-0",
+  "frozenParentCommit": "a9292be7493f20d2c33f9c92823fffab305841df",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "deliverableCount": 16,
+  "deliverables": [
+    "implementation-manifest.json",
+    "authority-overlay-validation.json",
+    "module-dependency-report.json",
+    "registry-reconciliation.json",
+    "save-schema-implementation.json",
+    "migration-test-matrix.json",
+    "save-roundtrip-results.json",
+    "downgrade-safety-report.json",
+    "transaction-test-matrix.json",
+    "persistence-failure-results.json",
+    "permanent-claims-stress-results.json",
+    "negative-control-results.json",
+    "historical-regression-diff.json",
+    "performance-baseline.json",
+    "implementation-risk-register.json",
+    "acceptance-result.json"
+  ],
+  "modifiedProductionFiles": [
+    "src/game/types.ts",
+    "src/game/systems/saveSystem.ts",
+    "package.json"
+  ],
+  "addedProductionFiles": [
+    "src/game/volume13/adapters/backupAndImport.ts",
+    "src/game/volume13/index.ts",
+    "src/game/volume13/migration/migrator.ts",
+    "src/game/volume13/registry/frozenRegistryData.ts",
+    "src/game/volume13/registry/index.ts",
+    "src/game/volume13/state/defaultState.ts",
+    "src/game/volume13/transactions/claimLedger.ts",
+    "src/game/volume13/transactions/txEngine.ts",
+    "src/game/volume13/types/index.ts",
+    "src/game/volume13/validation/validator.ts"
+  ],
+  "addedTestFiles": [
+    "src/game/stage_xiii_impl_0_gates.test.ts"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": "13.0.0-impl-0",
+  "stage": "XIII-IMPL-0",
+  "frozenParentCommit": "a9292be7493f20d2c33f9c92823fffab305841df",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "hostConstantsVerified": {
+    "CURRENT_SAVE_VERSION": 2,
+    "MAX_SAVE_SLOTS": 6,
+    "SAVE_CIPHER_PREFIX": "WDCS1.",
+    "REALMS_LENGTH": 30,
+    "V13_SCHEMA_VERSION": 1
+  },
+  "optionalNamespaceOnGameState": "volume13?: Volume13State",
+  "domainsImplemented": 19,
+  "d10WorldContract": {
+    "maxActive": 1,
+    "maxPassive": 3,
+    "completionStages": "WS0..WS5",
+    "evolutionLevels": "WL0..WL10",
+    "warehouseCapHours": 72,
+    "mainIdleCapHours": 24
+  },
+  "d11PermanentFields": [
+    "daoFruit",
+    "daoExpReserve",
+    "buildPresets",
+    "breakthroughHistory",
+    "worldEvolutionLevel",
+    "worldSettlementState",
+    "endingHistory",
+    "highestEnding",
+    "firstClearClaims"
+  ],
+  "d11DomainLevels": "L0 locked, L1..L5 growth"
+}

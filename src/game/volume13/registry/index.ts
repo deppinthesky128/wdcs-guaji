@@ -87,22 +87,22 @@ export const V13Registry = {
    */
   isMapEnterable: (mapId: string): boolean => {
     const om = V13_FROZEN_REGISTRY_DATA.officialMaps.find((m) => m.id === mapId);
-    if (om) return om.enterableInImpl0 === true;
+    if (om) return Boolean(om.enterableInImpl0);
     const hm = V13_FROZEN_REGISTRY_DATA.hiddenMaps.find((m) => m.id === mapId);
-    if (hm) return hm.enterableInImpl0 === true;
+    if (hm) return Boolean(hm.enterableInImpl0);
     return false;
   },
   isBossChallengeable: (bossId: string): boolean => {
     const b = V13_FROZEN_REGISTRY_DATA.bosses.find((x) => x.id === bossId);
-    return b ? b.challengeableInImpl0 === true : false;
+    return b ? Boolean(b.challengeableInImpl0) : false;
   },
   isPlaceholderRewardClaimable: (id: string): boolean => {
     const eq = V13_FROZEN_REGISTRY_DATA.equipments.find((x) => x.id === id);
-    if (eq) return eq.claimableInImpl0 === true;
+    if (eq) return Boolean(eq.claimableInImpl0);
     const st = V13_FROZEN_REGISTRY_DATA.legacySteles.find((x) => x.id === id);
-    if (st) return st.claimableInImpl0 === true;
+    if (st) return Boolean(st.claimableInImpl0);
     const tr = V13_FROZEN_REGISTRY_DATA.trueSelfTrials.find((x) => x.id === id);
-    if (tr) return tr.claimableInImpl0 === true;
+    if (tr) return Boolean(tr.claimableInImpl0);
     return false;
   },
 };

@@ -1,0 +1,123 @@
+{
+  "version": "13.0.0-impl-0",
+  "stage": "XIII-IMPL-0",
+  "frozenParentCommit": "a9292be7493f20d2c33f9c92823fffab305841df",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "fileCount": 10,
+  "files": [
+    "src/game/volume13/adapters/backupAndImport.ts",
+    "src/game/volume13/index.ts",
+    "src/game/volume13/migration/migrator.ts",
+    "src/game/volume13/registry/frozenRegistryData.ts",
+    "src/game/volume13/registry/index.ts",
+    "src/game/volume13/state/defaultState.ts",
+    "src/game/volume13/transactions/claimLedger.ts",
+    "src/game/volume13/transactions/txEngine.ts",
+    "src/game/volume13/types/index.ts",
+    "src/game/volume13/validation/validator.ts"
+  ],
+  "edges": [
+    {
+      "from": "adapters/backupAndImport.ts",
+      "to": "../types"
+    },
+    {
+      "from": "adapters/backupAndImport.ts",
+      "to": "../migration/migrator"
+    },
+    {
+      "from": "index.ts",
+      "to": "./types"
+    },
+    {
+      "from": "index.ts",
+      "to": "./registry"
+    },
+    {
+      "from": "index.ts",
+      "to": "./state/defaultState"
+    },
+    {
+      "from": "index.ts",
+      "to": "./validation/validator"
+    },
+    {
+      "from": "index.ts",
+      "to": "./migration/migrator"
+    },
+    {
+      "from": "index.ts",
+      "to": "./transactions/claimLedger"
+    },
+    {
+      "from": "index.ts",
+      "to": "./transactions/txEngine"
+    },
+    {
+      "from": "index.ts",
+      "to": "./adapters/backupAndImport"
+    },
+    {
+      "from": "migration/migrator.ts",
+      "to": "../types"
+    },
+    {
+      "from": "migration/migrator.ts",
+      "to": "../state/defaultState"
+    },
+    {
+      "from": "migration/migrator.ts",
+      "to": "../validation/validator"
+    },
+    {
+      "from": "registry/index.ts",
+      "to": "./frozenRegistryData"
+    },
+    {
+      "from": "registry/index.ts",
+      "to": "../types"
+    },
+    {
+      "from": "state/defaultState.ts",
+      "to": "../types"
+    },
+    {
+      "from": "state/defaultState.ts",
+      "to": "../registry"
+    },
+    {
+      "from": "transactions/claimLedger.ts",
+      "to": "../types"
+    },
+    {
+      "from": "transactions/txEngine.ts",
+      "to": "../types"
+    },
+    {
+      "from": "transactions/txEngine.ts",
+      "to": "../state/defaultState"
+    },
+    {
+      "from": "transactions/txEngine.ts",
+      "to": "../validation/validator"
+    },
+    {
+      "from": "transactions/txEngine.ts",
+      "to": "./claimLedger"
+    },
+    {
+      "from": "validation/validator.ts",
+      "to": "../types"
+    },
+    {
+      "from": "validation/validator.ts",
+      "to": "../registry"
+    }
+  ],
+  "docsImports": [],
+  "hasDocsRuntimeImport": false,
+  "cycleCount": 0
+}
