@@ -1,0 +1,96 @@
+{
+  "manifestType": "VOLUME_12_RETAINED_ANCHOR_LEDGER",
+  "volume": 12,
+  "closedItems": [
+    {
+      "id": "C06-FINAL-A03",
+      "severity": "P0",
+      "status": "CLOSED_VERIFIED",
+      "summary": "统一铜棺四档首胜权威键，拒绝错误/孤立首胜键"
+    },
+    {
+      "id": "C06-FINAL-A02",
+      "severity": "P0",
+      "status": "CLOSED_VERIFIED",
+      "summary": "Tier IV 纪念信物永久防售/防分解/防消耗/防重领与 WDCS1 往返保护"
+    },
+    {
+      "id": "C06-FINAL-A01",
+      "severity": "P1",
+      "status": "CLOSED_VERIFIED",
+      "summary": "五类事务入口单调 txSeq/txTs 与参数绑定防重放协议"
+    }
+  ],
+  "retainedNonBlockingItems": [
+    {
+      "id": "C06-FINAL-A04",
+      "category": "ECONOMY_OBSERVATION",
+      "severity": "P2",
+      "status": "RETAINED_NON_BLOCKING",
+      "description": "经济平衡观察锚点"
+    },
+    {
+      "id": "ANC-10",
+      "category": "ENVIRONMENT",
+      "severity": "ENV",
+      "status": "BLOCKED_BY_ENVIRONMENT",
+      "description": "当前 runner 未安装 Playwright/Puppeteer/Chromium，无法执行真实浏览器 UI 自动化"
+    },
+    {
+      "id": "XI-17-REPLAY-GAP",
+      "category": "UPSTREAM_DEBT",
+      "severity": "DEBT",
+      "status": "RETAINED_NON_BLOCKING",
+      "description": "XI-17 至真结局完整自然回放缺口"
+    },
+    {
+      "id": "NPM-TEST-COMMON-FAILURES",
+      "category": "HISTORICAL_TEST_DEBT",
+      "severity": "DEBT",
+      "status": "RETAINED_NON_BLOCKING",
+      "count": 73,
+      "description": "与 FINAL 生产基线共同的历史失败标识"
+    },
+    {
+      "id": "NPM-TEST-ADDED-NON-REGRESSION-DIFFS",
+      "category": "HISTORICAL_TEST_DEBT",
+      "severity": "DEBT",
+      "status": "RETAINED_NON_BLOCKING",
+      "count": 4,
+      "description": "4 条非生产回归差异（IMPL-E 旧错误键断言、FROZEN-CONFIG-01 洁净工作区断言、final_fix node --test 顶层包装差异、stage18_3b3_5 B35-PERF 抖动）"
+    },
+    {
+      "id": "TS-DIAG-IMPL-B-TEST",
+      "category": "HISTORICAL_TS_DEBT",
+      "severity": "DEBT",
+      "status": "RETAINED_NON_BLOCKING",
+      "count": 11,
+      "description": "IMPL-B 历史测试 11 条 TS 诊断"
+    },
+    {
+      "id": "TS-DIAG-FINAL-SCRIPTS",
+      "category": "HISTORICAL_AUDIT_SCRIPT_DEBT",
+      "severity": "DEBT",
+      "status": "RETAINED_NON_BLOCKING",
+      "count": 73,
+      "description": "FINAL 历史审计脚本 73 条 TS 诊断"
+    },
+    {
+      "id": "TS-DIAG-FINAL-FIX-SCRIPTS",
+      "category": "AUDIT_SCRIPT_DEBT",
+      "severity": "DEBT",
+      "status": "RETAINED_NON_BLOCKING",
+      "count": 24,
+      "description": "FINAL-FIX 审计脚本 24 条 TS 诊断"
+    },
+    {
+      "id": "TS-DIAG-FINAL-FIX-R1-SCRIPTS",
+      "category": "AUDIT_SCRIPT_DEBT",
+      "severity": "DEBT",
+      "status": "RETAINED_NON_BLOCKING",
+      "count": 37,
+      "description": "FINAL-FIX-R1 审计脚本 37 条 TS 诊断"
+    }
+  ],
+  "approvalNote": "全部保留事项均由 GPT 总策划批准为内部使用版本非阻断事项，未标记为已修复或已通过。"
+}

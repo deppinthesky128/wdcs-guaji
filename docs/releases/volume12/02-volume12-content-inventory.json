@@ -1,0 +1,67 @@
+{
+  "manifestType": "VOLUME_12_CONTENT_INVENTORY",
+  "volume": 12,
+  "effectiveFrozenConfigVersion": "v12.c06.frozen.1.0.1",
+  "maps": {
+    "mainStoryMaps": 24,
+    "ancientNetherworldIndependentMaps": 4,
+    "content06TerminalMaps": 9,
+    "volume12TotalMaps": 37
+  },
+  "systemBoundaries": {
+    "realmsLength": 30,
+    "internalGrowthTier": "R29",
+    "modSchemaVersion": 9,
+    "saveFormat": "WDCS1",
+    "saveSlots": 6,
+    "protectionRules": "P0~P10",
+    "consistencyRules": "C01~C11",
+    "daoMarkCap": 150,
+    "totalCorruptionResistCap": 0.85,
+    "tenAncestorsPermanentlyTerminated": true,
+    "plateauConsciousnessPermanentlyTerminated": true,
+    "trueEndingIrreversible": true,
+    "badEndingReadOnly": true,
+    "ancientNetherworldOptional": true,
+    "playerBreakthroughAboveSacrificeDaoOpen": false
+  },
+  "content06": {
+    "maps": 9,
+    "explorationNodes": 88,
+    "mainQuests": 8,
+    "sideQuests": 12,
+    "puzzles": 8,
+    "puzzleStages": 32,
+    "puzzleOptions": 128,
+    "purificationBattleEnemies": 16,
+    "regionBosses": 4,
+    "copperCoffinEntities": 1,
+    "copperCoffinTiers": 4,
+    "originMaterials": 5,
+    "originRefinementRecipes": 6,
+    "terminalEquipments": 6,
+    "beyondPillTypes": 7,
+    "beyondPillTotalCap": 510,
+    "newAchievements": 12,
+    "legacyAchievementBackfills": 4,
+    "terminalMemorialTokens": 1,
+    "featureModulesEnabled": 12,
+    "terminalUiTabs": 7
+  },
+  "unifiedRewardLedger": {
+    "content05": {
+      "entries": 157,
+      "oneTimePrimordialPoints": 34730
+    },
+    "content06": {
+      "entries": 176,
+      "oneTimePrimordialPoints": 100000
+    },
+    "totalEntries": 333,
+    "oneTimeSources": 273,
+    "repeatSources": 60,
+    "totalOneTimePrimordialPoints": 134730,
+    "totalOneTimeInternalUnits": 1347300,
+    "permanentPrimordialAuthorityFrozen": true
+  }
+}

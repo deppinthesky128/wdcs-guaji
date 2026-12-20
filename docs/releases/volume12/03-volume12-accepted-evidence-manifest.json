@@ -1,0 +1,66 @@
+{
+  "manifestType": "VOLUME_12_ACCEPTED_EVIDENCE_MANIFEST",
+  "volume": 12,
+  "executedDuringThisArchiveStage": false,
+  "note": "所有验收证据均继承自已完成的 Stage XII-CONTENT-06-FINAL-FIX-R1 与 Stage XII-CLOSURE-PRECHECK，本归档阶段未重新执行测试或模拟。",
+  "inheritedFromFinalFixR1": {
+    "sourceBranch": "test/xii-content-06-final-fix-r1",
+    "sourceCommit": "ac98be2af7946d0dd45a585f143459339abf6435",
+    "sourceTree": "1c93912ce92465f6d64f57420b0eeec5d1f085b6",
+    "reportPath": "docs/reports/Stage-XII-CONTENT-06-FINAL-FIX-R1.md",
+    "naturalRoutes": {
+      "totalProductionEvents": 10879,
+      "routeAD3Events": 5426,
+      "routeBD5NoCrownNoNetherworldEvents": 5453,
+      "zeroFutureResourceInjection": true,
+      "zeroNegativeStock": true,
+      "bothRoutesClearedAll4Tiers": true,
+      "bothRoutesClaimedAll4CoffinAchievements": true,
+      "achievementPointsPerRoute": 3800,
+      "memorialTokenClaimAndProtectionVerified": true,
+      "wdcs1RoundtripVerified": true
+    },
+    "copperCoffinCombatMatrix": {
+      "totalBattles": 120,
+      "totalWins": 110,
+      "coreLegalWins": 40,
+      "coreLegalTotal": 40,
+      "coreTtkBandsPassed": 8,
+      "coreTtkBandsTotal": 8
+    },
+    "referencedAssets": [
+      "docs/audits/volume12/content06/final-fix/05-natural-routes-reverification.json",
+      "docs/audits/volume12/content06/final-fix/05a-natural-route-a-event-ledger.json",
+      "docs/audits/volume12/content06/final-fix/05b-natural-route-b-event-ledger.json",
+      "docs/audits/volume12/content06/final-fix/06-combat-matrix-reverification.json"
+    ]
+  },
+  "inheritedFromClosurePrecheck": {
+    "sourceBranch": "test/xii-closure-precheck",
+    "sourceCommit": "ed42d4284b24bb5eed428e49f5320f71173fd984",
+    "sourceTree": "3e7a72063f15d61e65044f7605a3eae752a4fa20",
+    "reportPath": "docs/reports/Stage-XII-CLOSURE-PRECHECK.md",
+    "finalFixBehaviorAssertionsPassed": 350,
+    "finalFixTestTypeScriptDiagnostics": 0,
+    "closurePrecheckAcceptancePassed": "6/6",
+    "closurePrecheckTestTypeScriptDiagnostics": 0,
+    "productionSourceTypeScriptDiagnostics": 0,
+    "productionBuildPassed": true,
+    "c04FinalPassed": "4/4",
+    "c05FinalPassed": "2/2",
+    "historicalSuitesTriaged": 8,
+    "historicalFailingAssertionsClassified": 22,
+    "newRealProductionRegressions": 0,
+    "referencedAssets": [
+      "docs/audits/volume12/closure-precheck/01-git-and-scope-verification.json",
+      "docs/audits/volume12/closure-precheck/02-historical-test-triage.json",
+      "docs/audits/volume12/closure-precheck/03-final-fix-test-type-corrections.json",
+      "docs/audits/volume12/closure-precheck/04-memorial-positive-negative-controls.json",
+      "docs/audits/volume12/closure-precheck/05-transaction-regression-verification.json",
+      "docs/audits/volume12/closure-precheck/06-typescript-diagnostic-classification.json",
+      "docs/audits/volume12/closure-precheck/07-npm-test-failure-set-comparison.json",
+      "docs/audits/volume12/closure-precheck/08-final-version-acceptance.json",
+      "docs/audits/volume12/closure-precheck/09-closure-readiness-decision.json"
+    ]
+  }
+}

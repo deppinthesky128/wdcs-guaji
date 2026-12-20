@@ -1,0 +1,103 @@
+{
+  "manifestType": "VOLUME_12_NEXT_VOLUME_HANDOFF",
+  "volume": 12,
+  "nextVolume": 13,
+  "nextVolumePlanningAllowed": true,
+  "nextVolumeImplementationAllowed": false,
+  "authorizationRequirement": "第十三卷实施前必须完成独立规划与配置冻结授权。",
+  "closureParentBaseline": {
+    "repository": "deppinthesky128/wdcs-guaji",
+    "parentBranch": "test/xii-closure-precheck",
+    "parentCommit": "ed42d4284b24bb5eed428e49f5320f71173fd984",
+    "parentTree": "3e7a72063f15d61e65044f7605a3eae752a4fa20",
+    "archiveBranch": "test/xii-closure",
+    "mainProtectedBaseline": "c795116671eca35e4986c8c38813f89dac7d8079",
+    "effectiveFrozenConfigVersion": "v12.c06.frozen.1.0.1"
+  },
+  "contentAuthority": {
+    "totalMaps": 37,
+    "mainStoryMaps": 24,
+    "ancientNetherworldMaps": 4,
+    "content06TerminalMaps": 9,
+    "realmsLength": 30,
+    "internalGrowthTier": "R29",
+    "modSchemaVersion": 9,
+    "saveFormat": "WDCS1",
+    "saveSlots": 6
+  },
+  "canonAndProtectionRules": {
+    "rules": [
+      "P0~P10",
+      "C01~C11"
+    ],
+    "daoMarkCap": 150,
+    "totalCorruptionResistCap": 0.85,
+    "tenAncestorsPermanentlyTerminated": true,
+    "plateauConsciousnessPermanentlyTerminated": true,
+    "trueEndingIrreversible": true,
+    "badEndingReadOnly": true,
+    "ancientNetherworldOptional": true,
+    "playerBreakthroughAboveSacrificeDaoOpen": false
+  },
+  "completedTerminalStoryAndPostGame": {
+    "endingBranching": "真结局不可逆 / 坏结局只读",
+    "postGameArea": "祭道终极篇（CONTENT-06，9 张地图，88 个探索节点，8 主线 + 12 支线任务，8 机关/32 阶段/128 选项）",
+    "terminalBoss": "祭道之上·三世铜棺之主（1 个挑战实体，4 档挑战，共享冷却与奖励结算闭环）"
+  },
+  "terminalGrowthSystems": {
+    "purificationBattleEnemies": 16,
+    "regionBosses": 4,
+    "originMaterials": 5,
+    "originRefinementRecipes": 6,
+    "terminalEquipments": 6,
+    "beyondPillTypes": 7,
+    "beyondPillTotalCap": 510,
+    "newAchievements": 12,
+    "legacyAchievementBackfills": 4,
+    "terminalMemorialTokens": 1
+  },
+  "unifiedRewardLedger": {
+    "content05Entries": 157,
+    "content05OneTimePoints": 34730,
+    "content06Entries": 176,
+    "content06OneTimePoints": 100000,
+    "totalEntries": 333,
+    "oneTimeSources": 273,
+    "repeatSources": 60,
+    "totalOneTimePrimordialPoints": 134730,
+    "totalOneTimeInternalUnits": 1347300
+  },
+  "existingGameplayInterfacesAndModules": {
+    "c06ModuleWiringCount": 12,
+    "c06ModuleWiringAllEnabled": true,
+    "terminalUiTabs": 7,
+    "primaryModules": [
+      "src/game/data/volume12Content06FrozenData.ts",
+      "src/game/systems/volume12Content06State.ts",
+      "src/game/systems/volume12Content06System.ts",
+      "src/game/systems/volume12PrimordialAttributeSystem.ts",
+      "src/game/systems/inventorySystem.ts",
+      "src/game/systems/saveSystem.ts",
+      "src/components/Volume12C06StoryPanel.tsx"
+    ]
+  },
+  "historicalTechnicalDebt": {
+    "commonNpmTestFailures": 73,
+    "addedNonRegressionDiffs": 4,
+    "implBTestTsDiagnostics": 11,
+    "finalAuditScriptTsDiagnostics": 73,
+    "finalFixAuditScriptTsDiagnostics": 24,
+    "finalFixR1AuditScriptTsDiagnostics": 37,
+    "xi17NaturalReplayGap": true,
+    "anc10BrowserEnvBlocked": true,
+    "c06FinalA04P2Observation": true
+  },
+  "frozenConstraintsForFutureVolumes": [
+    "不得破坏 40 份 C06 冻结配置、3 份 R1 经济勘误及 v12.c06.frozen.1.0.1 权威版本",
+    "不得复活已永久终止的十大始祖与高原意识，不得逆转真结局或修改只读坏结局",
+    "不得移除纪念信物永久防售/防分解/防消耗/防重领硬保护及五类事务防重放协议",
+    "不得破坏统一奖励总账（333 条 / 134,730 一次性本源属性点 / 1,347,300 内部单位）与 R1 经济时薪权威",
+    "不得擅自开放玩家突破祭道之上或新增未经冻结批准的世界观设定",
+    "不得修改或回滚 WDCS1 存档头、Schema 9 与六槽位隔离结构"
+  ]
+}

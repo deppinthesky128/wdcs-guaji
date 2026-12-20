@@ -1,0 +1,27 @@
+{
+  "manifestType": "VOLUME_12_FORMAL_CLOSURE_MANIFEST",
+  "volume": 12,
+  "stage": "XII-CLOSURE",
+  "verdict": "PASS_WITH_ANCHORS",
+  "contentDevelopmentStatus": "CLOSED",
+  "productionAcceptanceStatus": "ACCEPTED_WITH_ANCHORS",
+  "closureApprovedByDirector": true,
+  "content01Through06Completed": true,
+  "productionBlockingDefects": 0,
+  "mainMerged": false,
+  "nextVolumePlanningAllowed": true,
+  "nextVolumeImplementationAllowed": false,
+  "effectiveFrozenConfigVersion": "v12.c06.frozen.1.0.1",
+  "archivedAt": "2026-12-20T13:05:41.105Z",
+  "gitBaseline": {
+    "repository": "deppinthesky128/wdcs-guaji",
+    "parentBranch": "test/xii-closure-precheck",
+    "parentCommit": "ed42d4284b24bb5eed428e49f5320f71173fd984",
+    "parentTree": "3e7a72063f15d61e65044f7605a3eae752a4fa20",
+    "archiveBranch": "test/xii-closure",
+    "mainProtectedBaseline": "c795116671eca35e4986c8c38813f89dac7d8079",
+    "pullRequestCreated": false,
+    "forcePushPerformed": false
+  },
+  "governanceNote": "第十三卷允许规划，但实施仍需独立规划与配置冻结授权。"
+}
