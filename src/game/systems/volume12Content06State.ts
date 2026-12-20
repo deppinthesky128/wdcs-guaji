@@ -78,7 +78,7 @@ export const V12_C06_MODULE_WIRING: Readonly<Record<Volume12C06ModuleKey, boolea
   threeEraInvestigation: true,
   copperCoffinChallenge: true,
   terminalEquipment: true,
-  beyondPillCap: false,
+  beyondPillCap: true,
   achievementBackfill: false,
   ui: false,
 });

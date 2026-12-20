@@ -5,10 +5,12 @@
 // and Single Activity Slot + Inventory Transaction Safety.
 
 import type {
+  BeyondDaoBonuses,
   ExplorationNodeDefinition,
   GameState,
   InventoryItem,
   PuzzleDefinition,
+  Volume12C06BeyondPillId,
   Volume12C06CopperCoffinPrepMultipliers,
   Volume12C06CopperCoffinPrepSnapshot,
   Volume12C06CopperCoffinTier,
@@ -26,6 +28,7 @@ import type {
   Volume12C06TxReplayGuardState,
 } from '../types';
 import {
+  V12_C06_BEYOND_PILL_BRACKETS,
   V12_C06_CANONICAL_COPPER_COFFIN_MAP_ID,
   V12_C06_COPPER_COFFIN_TIER_GATES,
   V12_C06_COPPER_COFFIN_TIER_MECHS,
@@ -68,6 +71,7 @@ import {
   VOLUME12_C06_RUNTIME_NODES,
   VOLUME12_C06_RUNTIME_PUZZLE_MAP,
   VOLUME12_C06_RUNTIME_PUZZLES,
+  getV12C06BeyondPillConfig,
   getV12C06ExplorationNodes,
   getV12C06MainQuests,
   getV12C06Puzzles,
@@ -4083,5 +4087,470 @@ export function getV12C06TerminalEquipmentOverview(state: GameState) {
     resonanceTiers: V12_C06_TERMINAL_EQUIPMENT_RESONANCE_TIERS,
     pendingDrops: state.volume12?.c06?.pendingCopperCoffinDrops ?? [],
     pieces,
+  };
+}
+
+// ============================================================================
+// Stage XII-CONTENT-06-IMPL-E (Commit 2): Beyond Pill Tiered Exchange (Bound
+// to Immediate Consumption) & Unified Cap Progress Overview
+// ============================================================================
+
+export function computeV12C06BeyondPillCostForRange(
+  startIndexInclusive: number,
+  quantity: number
+): { shard: number; law: number; wandao: number } | null {
+  if (
+    !Number.isInteger(startIndexInclusive) ||
+    startIndexInclusive < 0 ||
+    !Number.isInteger(quantity) ||
+    quantity <= 0
+  ) {
+    return null;
+  }
+  const total = { shard: 0, law: 0, wandao: 0 };
+  for (let i = 0; i < quantity; i++) {
+    const idx = startIndexInclusive + i;
+    const bracket = V12_C06_BEYOND_PILL_BRACKETS.find(
+      (b) => idx >= b.fromInclusive && idx <= b.toInclusive
+    );
+    if (!bracket) return null;
+    total.shard += bracket.shard;
+    total.law += bracket.law;
+    total.wandao += bracket.wandao;
+  }
+  return total;
+}
+
+const V12_C06_PILL_ID_TO_BONUS_KEY: Readonly<
+  Record<Volume12C06BeyondPillId, keyof BeyondDaoBonuses>
+> = Object.freeze({
+  pill_beyond_atk: 'atkPct',
+  pill_beyond_def: 'defPct',
+  pill_beyond_hp: 'maxHpPct',
+  pill_beyond_qi: 'maxQiPct',
+  pill_beyond_critdmg: 'critDmgPct',
+  pill_beyond_hit: 'hitRatePct',
+  pill_beyond_dodge: 'dodgeRatePct',
+});
+
+export function getV12C06EffectiveBeyondPillConsumed(
+  state: GameState,
+  pillId: Volume12C06BeyondPillId
+): number {
+  const bonusKey = V12_C06_PILL_ID_TO_BONUS_KEY[pillId];
+  if (!bonusKey) return 0;
+  const fromBonus = Math.max(
+    0,
+    Math.round(((state.beyondDaoBonuses?.[bonusKey] ?? 0) / 0.01) + 1e-6)
+  );
+  const fromC06 = Math.max(
+    0,
+    Math.floor(state.volume12?.c06?.beyondPillConsumed?.[pillId] ?? 0)
+  );
+  return Math.max(fromBonus, fromC06);
+}
+
+export interface V12C06BeyondPillExchangePreview {
+  ok: boolean;
+  reasonCode: string;
+  message: string;
+  pillId: Volume12C06BeyondPillId;
+  currentConsumed: number;
+  cap: number;
+  remainingCap: number;
+  requestedQuantity: number;
+  cost: { shard: number; law: number; wandao: number };
+  available: { shard: number; law: number; wandao: number };
+}
+
+/**
+ * WP-E17: Pure cross-bracket per-pill tiered pricing preview for Beyond Pills.
+ */
+export function previewV12C06BeyondPillExchange(
+  state: GameState,
+  params: {
+    pillId: Volume12C06BeyondPillId;
+    quantity: number;
+    source?: 'online' | 'offline';
+  }
+): V12C06BeyondPillExchangePreview {
+  const available = {
+    shard: getItemCount(state, 'mat_v12_c06_era_origin_shard'),
+    law: getItemCount(state, 'mat_v12_c06_myriad_dao_law_fragment'),
+    wandao: getItemCount(state, 'mat_v12_c06_wandao_source_crystal'),
+  };
+  const zeroCost = { shard: 0, law: 0, wandao: 0 };
+  const pillCfg = getV12C06BeyondPillConfig();
+  const bonusKey = V12_C06_PILL_ID_TO_BONUS_KEY[params.pillId];
+  const cap = pillCfg.caps[params.pillId];
+  if (!bonusKey || typeof cap !== 'number') {
+    return {
+      ok: false,
+      reasonCode: 'INVALID_PILL_ID',
+      message: `无效的超脱丹药 ID：${String(params.pillId)}。`,
+      pillId: params.pillId,
+      currentConsumed: 0,
+      cap: 0,
+      remainingCap: 0,
+      requestedQuantity: 0,
+      cost: zeroCost,
+      available,
+    };
+  }
+  const currentConsumed = getV12C06EffectiveBeyondPillConsumed(state, params.pillId);
+  const remainingCap = Math.max(0, cap - currentConsumed);
+
+  if (params.source === 'offline') {
+    return {
+      ok: false,
+      reasonCode: 'OFFLINE_FORBIDDEN',
+      message: '超脱丹药兑换仅支持在线操作。',
+      pillId: params.pillId,
+      currentConsumed,
+      cap,
+      remainingCap,
+      requestedQuantity: 0,
+      cost: zeroCost,
+      available,
+    };
+  }
+  const modAccess = resolveV12C06ModuleAccess(state, 'beyondPillCap');
+  if (!modAccess.operationAllowed) {
+    return {
+      ok: false,
+      reasonCode: modAccess.denialCode,
+      message: modAccess.reason,
+      pillId: params.pillId,
+      currentConsumed,
+      cap,
+      remainingCap,
+      requestedQuantity: 0,
+      cost: zeroCost,
+      available,
+    };
+  }
+
+  const qty = Math.floor(params.quantity);
+  if (!Number.isFinite(qty) || qty <= 0) {
+    return {
+      ok: false,
+      reasonCode: 'INVALID_QUANTITY',
+      message: '兑换数量必须为正整数。',
+      pillId: params.pillId,
+      currentConsumed,
+      cap,
+      remainingCap,
+      requestedQuantity: 0,
+      cost: zeroCost,
+      available,
+    };
+  }
+  if (remainingCap <= 0) {
+    return {
+      ok: false,
+      reasonCode: 'PILL_CAP_REACHED',
+      message: `【${ITEMS[params.pillId]?.name ?? params.pillId}】已达上限（${currentConsumed}/${cap}），不可继续兑换。`,
+      pillId: params.pillId,
+      currentConsumed,
+      cap,
+      remainingCap: 0,
+      requestedQuantity: qty,
+      cost: zeroCost,
+      available,
+    };
+  }
+  if (qty > remainingCap) {
+    return {
+      ok: false,
+      reasonCode: 'EXCEEDS_PILL_CAP',
+      message: `请求兑换 ${qty} 枚超出剩余上限（当前 ${currentConsumed}/${cap}，最多可再兑换 ${remainingCap} 枚）。`,
+      pillId: params.pillId,
+      currentConsumed,
+      cap,
+      remainingCap,
+      requestedQuantity: qty,
+      cost: zeroCost,
+      available,
+    };
+  }
+
+  const cost = computeV12C06BeyondPillCostForRange(currentConsumed, qty);
+  if (!cost) {
+    return {
+      ok: false,
+      reasonCode: 'BRACKET_OUT_OF_RANGE',
+      message: '超脱丹药阶梯档位计算越界。',
+      pillId: params.pillId,
+      currentConsumed,
+      cap,
+      remainingCap,
+      requestedQuantity: qty,
+      cost: zeroCost,
+      available,
+    };
+  }
+
+  if (
+    available.shard < cost.shard ||
+    available.law < cost.law ||
+    available.wandao < cost.wandao
+  ) {
+    return {
+      ok: false,
+      reasonCode: 'INSUFFICIENT_MATERIALS',
+      message: `材料不足（需 纪元碎片 ${cost.shard} / 万道法则 ${cost.law} / 万道源晶 ${cost.wandao}）。`,
+      pillId: params.pillId,
+      currentConsumed,
+      cap,
+      remainingCap,
+      requestedQuantity: qty,
+      cost,
+      available,
+    };
+  }
+
+  return {
+    ok: true,
+    reasonCode: 'READY',
+    message: `可兑换并立即服用【${ITEMS[params.pillId]?.name ?? params.pillId}】×${qty}（${currentConsumed} → ${currentConsumed + qty}/${cap}）。`,
+    pillId: params.pillId,
+    currentConsumed,
+    cap,
+    remainingCap,
+    requestedQuantity: qty,
+    cost,
+    available,
+  };
+}
+
+export interface V12C06BeyondPillExchangeResult {
+  ok: boolean;
+  idempotentReplay: boolean;
+  reasonCode: string;
+  message: string;
+  txId: string | null;
+  txSeq: number | null;
+  pillId: Volume12C06BeyondPillId;
+  consumedQuantity: number;
+  beforeConsumed: number;
+  afterConsumed: number;
+  cap: number;
+  costSpent: { shard: number; law: number; wandao: number };
+}
+
+/**
+ * WP-E17 / WP-E18: Atomic Beyond Pill tiered exchange BOUND to immediate consumption.
+ * Cannot hoard into inventory to bypass tiered bracket pricing.
+ */
+export function exchangeAndConsumeV12C06BeyondPill(
+  state: GameState,
+  params: {
+    pillId: Volume12C06BeyondPillId;
+    quantity: number;
+    txId?: string;
+    txSeq?: number;
+    now?: number;
+    source?: 'online' | 'offline';
+  }
+): V12C06BeyondPillExchangeResult {
+  const ts = params.now ?? getDeterministicStateNow(state);
+  const c06 = state.volume12?.c06;
+  const pillCfg = getV12C06BeyondPillConfig();
+  const bonusKey = V12_C06_PILL_ID_TO_BONUS_KEY[params.pillId];
+  const cap = pillCfg.caps[params.pillId] ?? 0;
+  const beforeConsumed = bonusKey ? getV12C06EffectiveBeyondPillConsumed(state, params.pillId) : 0;
+
+  const txId =
+    typeof params.txId === 'string' && params.txId.trim().length > 0
+      ? params.txId.trim()
+      : `c06_pill_${params.pillId}_${ts}_${c06?.txReplayGuard?.nextSeq ?? 1}`;
+
+  const replayCheck = checkV12C06TxReplay(state, txId, { txSeq: params.txSeq, txTs: ts });
+  if (replayCheck.status === 'REPLAY_IN_WINDOW') {
+    return {
+      ok: true,
+      idempotentReplay: true,
+      reasonCode: 'IDEMPOTENT_REPLAY',
+      message: `超脱丹药兑换事务 ${txId} 已执行，幂等返回。`,
+      txId,
+      txSeq: c06?.txReplayGuard?.recentTxMeta?.[txId]?.seq ?? null,
+      pillId: params.pillId,
+      consumedQuantity: 0,
+      beforeConsumed,
+      afterConsumed: beforeConsumed,
+      cap,
+      costSpent: { shard: 0, law: 0, wandao: 0 },
+    };
+  }
+  if (replayCheck.status === 'STALE_EVICTED_TX') {
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'STALE_EVICTED_TX',
+      message: replayCheck.reason,
+      txId: null,
+      txSeq: null,
+      pillId: params.pillId,
+      consumedQuantity: 0,
+      beforeConsumed,
+      afterConsumed: beforeConsumed,
+      cap,
+      costSpent: { shard: 0, law: 0, wandao: 0 },
+    };
+  }
+
+  const preview = previewV12C06BeyondPillExchange(state, {
+    pillId: params.pillId,
+    quantity: params.quantity,
+    source: params.source,
+  });
+  if (!preview.ok || !bonusKey) {
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: preview.reasonCode,
+      message: preview.message,
+      txId: null,
+      txSeq: null,
+      pillId: params.pillId,
+      consumedQuantity: 0,
+      beforeConsumed: preview.currentConsumed,
+      afterConsumed: preview.currentConsumed,
+      cap: preview.cap,
+      costSpent: { shard: 0, law: 0, wandao: 0 },
+    };
+  }
+
+  const invSnapshot = state.inventory.map((it) => ({ ...it }));
+  const bonusSnapshot: BeyondDaoBonuses = state.beyondDaoBonuses
+    ? { ...state.beyondDaoBonuses }
+    : {
+        atkPct: 0,
+        defPct: 0,
+        maxHpPct: 0,
+        maxQiPct: 0,
+        critDmgPct: 0,
+        hitRatePct: 0,
+        dodgeRatePct: 0,
+      };
+  const ensuredC06 = ensureV12C06State(state);
+  const consumedSnapshot = { ...ensuredC06.beyondPillConsumed };
+  const protectedBefore = Object.fromEntries(
+    V12_C06_PERMANENTLY_PROTECTED_ITEM_IDS.map((pid) => [pid, getItemCount(state, pid)])
+  );
+
+  const deductions: [string, number][] = [
+    ['mat_v12_c06_era_origin_shard', preview.cost.shard],
+    ['mat_v12_c06_myriad_dao_law_fragment', preview.cost.law],
+    ['mat_v12_c06_wandao_source_crystal', preview.cost.wandao],
+  ];
+  for (const [matId, qty] of deductions) {
+    if (qty > 0 && !removeItemFromInventory(state, matId, qty)) {
+      state.inventory = invSnapshot;
+      state.beyondDaoBonuses = bonusSnapshot;
+      ensuredC06.beyondPillConsumed = consumedSnapshot;
+      return {
+        ok: false,
+        idempotentReplay: false,
+        reasonCode: 'ATOMIC_ROLLBACK',
+        message: '超脱丹药兑换材料原子扣除失败，已完整回滚。',
+        txId: null,
+        txSeq: null,
+        pillId: params.pillId,
+        consumedQuantity: 0,
+        beforeConsumed: preview.currentConsumed,
+        afterConsumed: preview.currentConsumed,
+        cap: preview.cap,
+        costSpent: { shard: 0, law: 0, wandao: 0 },
+      };
+    }
+  }
+
+  const protectedIntact = V12_C06_PERMANENTLY_PROTECTED_ITEM_IDS.every(
+    (pid) => getItemCount(state, pid) === protectedBefore[pid]
+  );
+  if (!protectedIntact) {
+    state.inventory = invSnapshot;
+    state.beyondDaoBonuses = bonusSnapshot;
+    ensuredC06.beyondPillConsumed = consumedSnapshot;
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'ATOMIC_ROLLBACK',
+      message: '受保护物品校验异常，已完整回滚。',
+      txId: null,
+      txSeq: null,
+      pillId: params.pillId,
+      consumedQuantity: 0,
+      beforeConsumed: preview.currentConsumed,
+      afterConsumed: preview.currentConsumed,
+      cap: preview.cap,
+      costSpent: { shard: 0, law: 0, wandao: 0 },
+    };
+  }
+
+  if (!state.beyondDaoBonuses) {
+    state.beyondDaoBonuses = {
+      atkPct: 0,
+      defPct: 0,
+      maxHpPct: 0,
+      maxQiPct: 0,
+      critDmgPct: 0,
+      hitRatePct: 0,
+      dodgeRatePct: 0,
+    };
+  }
+  const afterConsumed = preview.currentConsumed + preview.requestedQuantity;
+  state.beyondDaoBonuses[bonusKey] = Number(
+    ((state.beyondDaoBonuses[bonusKey] ?? 0) + 0.01 * preview.requestedQuantity).toFixed(4)
+  );
+  ensuredC06.beyondPillConsumed[params.pillId] = afterConsumed;
+
+  const txSeq = recordV12C06TxReplay(state, txId, 'beyond_pill_exchange', ts, params.txSeq);
+  return {
+    ok: true,
+    idempotentReplay: false,
+    reasonCode: 'EXCHANGED_AND_CONSUMED',
+    message: `兑换并立即服用【${ITEMS[params.pillId]?.name ?? params.pillId}】×${preview.requestedQuantity}，永久加成 +${preview.requestedQuantity}%（${afterConsumed}/${preview.cap}）。`,
+    txId,
+    txSeq,
+    pillId: params.pillId,
+    consumedQuantity: preview.requestedQuantity,
+    beforeConsumed: preview.currentConsumed,
+    afterConsumed,
+    cap: preview.cap,
+    costSpent: preview.cost,
+  };
+}
+
+export function getV12C06BeyondPillOverview(state: GameState) {
+  const materials = {
+    shard: getItemCount(state, 'mat_v12_c06_era_origin_shard'),
+    law: getItemCount(state, 'mat_v12_c06_myriad_dao_law_fragment'),
+    wandao: getItemCount(state, 'mat_v12_c06_wandao_source_crystal'),
+  };
+  const pillCfg = getV12C06BeyondPillConfig();
+  const pills = pillCfg.preservedProductionPillIds.map((pillId) => {
+    const cap = pillCfg.caps[pillId];
+    const bonusKey = V12_C06_PILL_ID_TO_BONUS_KEY[pillId];
+    const consumed = getV12C06EffectiveBeyondPillConsumed(state, pillId);
+    const remainingCap = Math.max(0, cap - consumed);
+    const nextSingleCost =
+      remainingCap > 0 ? computeV12C06BeyondPillCostForRange(consumed, 1) : null;
+    return {
+      pillId,
+      name: ITEMS[pillId]?.name ?? pillId,
+      bonusKey,
+      consumed,
+      cap,
+      remainingCap,
+      overCapLegacyPreserved: consumed > cap,
+      nextSingleCost,
+    };
+  });
+  return {
+    materials,
+    brackets: V12_C06_BEYOND_PILL_BRACKETS,
+    pills,
   };
 }
