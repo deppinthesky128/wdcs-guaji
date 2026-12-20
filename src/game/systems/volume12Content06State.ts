@@ -927,10 +927,12 @@ export function sanitizeV12C06State(
     }
   }
 
-  // 11. txReplayGuard (IMPL-E / WP-E24 / closes C06-IC-A01): bounded replay window + monotonic eviction watermark
+  // 11. txReplayGuard (IMPL-E / WP-E24 + FINAL-FIX / WP-FIX-08~12 / closes C06-FINAL-A01):
+  //     bounded replay window + monotonic eviction watermark + op-kind & paramsHash binding
   const rawGuard = src && isRecord(src.txReplayGuard) ? src.txReplayGuard : null;
   const recentTxIds: string[] = [];
-  const recentTxMeta: Record<string, { seq: number; ts: number; kind: string }> = {};
+  const recentTxMeta: Record<string, { seq: number; ts: number; kind: string; paramsHash?: string }> = {};
+  let maxRecentSeq = 0;
   if (rawGuard && Array.isArray(rawGuard.recentTxIds)) {
     const seenGuard = new Set<string>();
     const rawMeta = isRecord(rawGuard.recentTxMeta) ? rawGuard.recentTxMeta : null;
@@ -945,15 +947,26 @@ export function sanitizeV12C06State(
         const seq = safeNonNegInt(m.seq, 0);
         const ts = safeTimestampMs(m.ts, nowCeil) ?? 0;
         const kind = typeof m.kind === 'string' && m.kind.length <= 40 ? m.kind : 'tx';
-        if (seq > 0) recentTxMeta[trimmed] = { seq, ts, kind };
+        const paramsHash =
+          typeof m.paramsHash === 'string' && m.paramsHash.length > 0 && m.paramsHash.length <= 256
+            ? m.paramsHash
+            : undefined;
+        if (seq > 0) {
+          recentTxMeta[trimmed] = paramsHash ? { seq, ts, kind, paramsHash } : { seq, ts, kind };
+          if (seq > maxRecentSeq) maxRecentSeq = seq;
+        }
       }
       if (recentTxIds.length >= 200) break;
     }
   }
+  const evictedCount = rawGuard ? safeNonNegInt(rawGuard.evictedCount, 0) : 0;
+  const rawHighWaterSeq = rawGuard ? safeNonNegInt(rawGuard.evictedHighWaterSeq, 0) : 0;
+  const evictedHighWaterSeq = evictedCount > 0 ? Math.max(rawHighWaterSeq, evictedCount) : rawHighWaterSeq;
+  const rawNextSeq = rawGuard ? safeNonNegInt(rawGuard.nextSeq, 1) : 1;
   const txReplayGuard: Volume12C06TxReplayGuardState = {
-    nextSeq: Math.max(1, rawGuard ? safeNonNegInt(rawGuard.nextSeq, 1) : 1),
-    evictedCount: rawGuard ? safeNonNegInt(rawGuard.evictedCount, 0) : 0,
-    evictedHighWaterSeq: rawGuard ? safeNonNegInt(rawGuard.evictedHighWaterSeq, 0) : 0,
+    nextSeq: Math.max(1, rawNextSeq, evictedHighWaterSeq + 1, maxRecentSeq + 1),
+    evictedCount,
+    evictedHighWaterSeq,
     evictedHighWaterTs: (rawGuard ? safeTimestampMs(rawGuard.evictedHighWaterTs, nowCeil) : null) ?? 0,
     recentTxIds,
     recentTxMeta,

@@ -48,6 +48,7 @@ import {
   discoverV12C06HiddenNode,
   exchangeAndConsumeV12C06BeyondPill,
   exchangeV12C06TerminalEquipment,
+  allocateV12C06TransactionIdentity,
   executeV12C06OriginRefinement,
   startV12C06ExplorationNode,
   startV12C06PurificationIdle,
@@ -4840,11 +4841,14 @@ export default function App() {
             }}
             onExecuteC06Refinement={(recipeId, mode, customCount) => {
               mutateGame((d) => {
+                const tx = allocateV12C06TransactionIdentity(d, 'origin_refinement', Date.now());
                 const res = executeV12C06OriginRefinement(d, {
                   recipeId,
                   mode,
                   customCount,
-                  now: Date.now(),
+                  txId: tx.txId,
+                  txSeq: tx.txSeq,
+                  now: tx.txTs,
                   source: 'online',
                 });
                 if (res.ok) persistIfFormal(d);
@@ -4854,9 +4858,12 @@ export default function App() {
             }}
             onExchangeC06TerminalGear={(itemId) => {
               mutateGame((d) => {
+                const tx = allocateV12C06TransactionIdentity(d, 'terminal_equipment_exchange', Date.now());
                 const res = exchangeV12C06TerminalEquipment(d, {
                   itemId,
-                  now: Date.now(),
+                  txId: tx.txId,
+                  txSeq: tx.txSeq,
+                  now: tx.txTs,
                   source: 'online',
                 });
                 if (res.ok) persistIfFormal(d);
@@ -4866,9 +4873,12 @@ export default function App() {
             }}
             onStrengthenC06TerminalGear={(uid) => {
               mutateGame((d) => {
+                const tx = allocateV12C06TransactionIdentity(d, 'terminal_equipment_strengthen', Date.now());
                 const res = strengthenV12C06TerminalEquipment(d, {
                   uid,
-                  now: Date.now(),
+                  txId: tx.txId,
+                  txSeq: tx.txSeq,
+                  now: tx.txTs,
                   source: 'online',
                 });
                 if (res.ok) persistIfFormal(d);
@@ -4878,7 +4888,12 @@ export default function App() {
             }}
             onClaimC06PendingDrops={() => {
               mutateGame((d) => {
-                const res = claimV12C06PendingCopperCoffinDrops(d, { now: Date.now() });
+                const tx = allocateV12C06TransactionIdentity(d, 'pending_coffin_drop_claim', Date.now());
+                const res = claimV12C06PendingCopperCoffinDrops(d, {
+                  txId: tx.txId,
+                  txSeq: tx.txSeq,
+                  now: tx.txTs,
+                });
                 if (res.ok) persistIfFormal(d);
                 showToast(res.message);
               });
@@ -4886,10 +4901,13 @@ export default function App() {
             }}
             onExchangeC06BeyondPill={(pillId, quantity) => {
               mutateGame((d) => {
+                const tx = allocateV12C06TransactionIdentity(d, 'beyond_pill_exchange', Date.now());
                 const res = exchangeAndConsumeV12C06BeyondPill(d, {
                   pillId,
                   quantity,
-                  now: Date.now(),
+                  txId: tx.txId,
+                  txSeq: tx.txSeq,
+                  now: tx.txTs,
                   source: 'online',
                 });
                 if (res.ok) persistIfFormal(d);

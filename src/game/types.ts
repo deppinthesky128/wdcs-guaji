@@ -4656,13 +4656,20 @@ export interface Volume12C06PendingCopperCoffinDrop {
   rolledAt: number;
 }
 
+export interface Volume12C06TxReplayMeta {
+  seq: number;
+  ts: number;
+  kind: string;
+  paramsHash?: string;
+}
+
 export interface Volume12C06TxReplayGuardState {
   nextSeq: number;
   evictedCount: number;
   evictedHighWaterSeq: number;
   evictedHighWaterTs: number;
   recentTxIds: string[];
-  recentTxMeta?: Record<string, { seq: number; ts: number; kind: string }>;
+  recentTxMeta?: Record<string, Volume12C06TxReplayMeta>;
 }
 
 export interface Volume12C06State {

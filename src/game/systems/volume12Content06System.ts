@@ -2120,10 +2120,15 @@ export interface V12C06OriginRefinementExecutionResult {
     | 'EXECUTED'
     | 'IDEMPOTENT_REPLAY'
     | 'STALE_EVICTED_TX'
+    | 'INVALID_TX_SEQ'
+    | 'TX_PARAM_MISMATCH'
+    | 'TX_KIND_MISMATCH'
+    | 'TX_SEQ_CONFLICT'
     | V12C06OriginRefinementPreview['reasonCode']
     | 'ATOMIC_CONSERVATION_ROLLBACK';
   message: string;
   txId: string | null;
+  txSeq?: number | null;
   recipeId: string;
   batchCount: number;
   inputId: string | null;
@@ -2411,6 +2416,22 @@ export function previewV12C06OriginRefinement(
  */
 export const C06_TX_REPLAY_WINDOW_CAP = 200;
 
+export type V12C06TxKind =
+  | 'origin_refinement'
+  | 'terminal_equipment_exchange'
+  | 'terminal_equipment_strengthen'
+  | 'beyond_pill_exchange'
+  | 'pending_coffin_drop_claim';
+
+export type V12C06TxReplayCheckStatus =
+  | 'NEW'
+  | 'REPLAY_IN_WINDOW'
+  | 'STALE_EVICTED_TX'
+  | 'INVALID_TX_SEQ'
+  | 'TX_PARAM_MISMATCH'
+  | 'TX_KIND_MISMATCH'
+  | 'TX_SEQ_CONFLICT';
+
 function ensureV12C06TxReplayGuard(c06: Volume12C06State): Volume12C06TxReplayGuardState {
   if (!c06.txReplayGuard) {
     c06.txReplayGuard = {
@@ -2428,65 +2449,217 @@ function ensureV12C06TxReplayGuard(c06: Volume12C06State): Volume12C06TxReplayGu
   if (!c06.txReplayGuard.recentTxMeta || typeof c06.txReplayGuard.recentTxMeta !== 'object') {
     c06.txReplayGuard.recentTxMeta = {};
   }
+  const maxRecentSeq = Object.values(c06.txReplayGuard.recentTxMeta).reduce(
+    (max, m) => (m && Number.isFinite(m.seq) && m.seq > max ? Math.floor(m.seq) : max),
+    0
+  );
+  c06.txReplayGuard.nextSeq = Math.max(
+    1,
+    Number.isFinite(c06.txReplayGuard.nextSeq) ? Math.floor(c06.txReplayGuard.nextSeq) : 1,
+    (c06.txReplayGuard.evictedHighWaterSeq ?? 0) + 1,
+    maxRecentSeq + 1
+  );
   return c06.txReplayGuard;
+}
+
+/**
+ * FINAL-FIX (WP-FIX-08 / WP-FIX-11 / C06-FINAL-A01):
+ * Unified server/state-side monotonic transaction identity allocator.
+ * Does NOT advance `nextSeq` until a transaction actually commits, so rejected
+ * preconditions (e.g., insufficient materials / full bag) never leak sequence numbers.
+ */
+export function allocateV12C06TransactionIdentity(
+  state: GameState,
+  kind: V12C06TxKind,
+  now?: number
+): { txId: string; txSeq: number; txTs: number } {
+  const guard = state.volume12?.c06?.txReplayGuard;
+  const maxRecentSeq = guard?.recentTxMeta
+    ? Object.values(guard.recentTxMeta).reduce(
+        (max, m) => (m && Number.isFinite(m.seq) && m.seq > max ? Math.floor(m.seq) : max),
+        0
+      )
+    : 0;
+  const txSeq = Math.max(
+    1,
+    guard && Number.isFinite(guard.nextSeq) ? Math.floor(guard.nextSeq) : 1,
+    (guard?.evictedHighWaterSeq ?? 0) + 1,
+    maxRecentSeq + 1
+  );
+  const rawTs = now ?? getDeterministicStateNow(state);
+  const txTs = Number.isFinite(rawTs) ? Math.floor(rawTs) : 0;
+  return {
+    txId: `c06_tx_${kind}_seq${txSeq}_${txTs}`,
+    txSeq,
+    txTs,
+  };
+}
+
+function buildV12C06TxParamsHash(kind: V12C06TxKind, payload: Record<string, unknown>): string {
+  const keys = Object.keys(payload).sort();
+  const normalized: Record<string, unknown> = {};
+  for (const k of keys) {
+    const v = payload[k];
+    normalized[k] = v === undefined ? null : v;
+  }
+  return `${kind}:${JSON.stringify(normalized)}`;
 }
 
 export function checkV12C06TxReplay(
   state: GameState,
   txId: string,
-  options?: { txSeq?: number; txTs?: number }
+  options?: { txSeq?: number; txTs?: number; kind?: V12C06TxKind; paramsHash?: string }
 ): {
-  status: 'NEW' | 'REPLAY_IN_WINDOW' | 'STALE_EVICTED_TX';
+  status: V12C06TxReplayCheckStatus;
   reason: string;
 } {
   const c06 = state.volume12?.c06;
   const guard = c06?.txReplayGuard;
-  if (guard) {
-    if (guard.recentTxIds.includes(txId)) {
+
+  // 1. Validate explicit txSeq if supplied (reject negative, 0, float, NaN, Infinity, unsafe int)
+  let explicitSeq: number | undefined;
+  if (options?.txSeq !== undefined) {
+    if (
+      typeof options.txSeq !== 'number' ||
+      !Number.isFinite(options.txSeq) ||
+      !Number.isInteger(options.txSeq) ||
+      options.txSeq < 1 ||
+      options.txSeq > Number.MAX_SAFE_INTEGER
+    ) {
       return {
-        status: 'REPLAY_IN_WINDOW',
-        reason: `事务 ${txId} 已在有界防重放窗口内执行，幂等拦截。`,
+        status: 'INVALID_TX_SEQ',
+        reason: `非法事务序号 ${String(options.txSeq)}：必须为 [1, MAX_SAFE_INTEGER] 范围内的正整数。`,
       };
     }
-    if (guard.evictedCount > 0) {
-      const explicitSeq =
-        typeof options?.txSeq === 'number' && Number.isFinite(options.txSeq)
-          ? Math.floor(options.txSeq)
-          : undefined;
-      if (explicitSeq !== undefined && explicitSeq <= guard.evictedHighWaterSeq) {
+    explicitSeq = options.txSeq;
+  }
+
+  // 2. Parse optional embedded seqN from txId and detect explicit/embedded mismatch
+  let embeddedSeq: number | undefined;
+  const seqMatch = /(?:^|[_:])seq(-?\d+)(?:$|[_:])/i.exec(txId);
+  if (seqMatch) {
+    const parsed = Number(seqMatch[1]);
+    if (!Number.isSafeInteger(parsed) || parsed < 1) {
+      return {
+        status: 'INVALID_TX_SEQ',
+        reason: `事务 ${txId} 内嵌序号非法（${seqMatch[1]}）。`,
+      };
+    }
+    embeddedSeq = parsed;
+    if (explicitSeq !== undefined && explicitSeq !== embeddedSeq) {
+      return {
+        status: 'TX_SEQ_CONFLICT',
+        reason: `事务 ${txId} 的显式序号 ${explicitSeq} 与内嵌序号 ${embeddedSeq} 冲突。`,
+      };
+    }
+  }
+
+  // 3. Check in-window replay + op-kind & paramsHash & seq binding
+  if (guard && guard.recentTxIds.includes(txId)) {
+    const meta = guard.recentTxMeta?.[txId];
+    if (meta) {
+      if (options?.kind && meta.kind && meta.kind !== options.kind) {
         return {
-          status: 'STALE_EVICTED_TX',
-          reason: `事务序号 ${explicitSeq} <= 已淘汰高水位 ${guard.evictedHighWaterSeq}，拒绝过期重放（C06-IC-A01 防护）。`,
+          status: 'TX_KIND_MISMATCH',
+          reason: `事务 ${txId} 已绑定操作类型 ${meta.kind}，拒绝跨类型重放为 ${options.kind}。`,
         };
       }
-      const seqMatch = /(?:^|[_:])seq(\d+)(?:$|[_:])/i.exec(txId);
-      if (seqMatch) {
-        const parsedSeq = Number(seqMatch[1]);
-        if (Number.isFinite(parsedSeq) && parsedSeq <= guard.evictedHighWaterSeq) {
-          return {
-            status: 'STALE_EVICTED_TX',
-            reason: `事务 ${txId} 内嵌序号 ${parsedSeq} <= 已淘汰高水位 ${guard.evictedHighWaterSeq}，拒绝过期重放。`,
-          };
-        }
-      }
-      const txTs =
-        typeof options?.txTs === 'number' && Number.isFinite(options.txTs)
-          ? Math.floor(options.txTs)
-          : undefined;
-      if (txTs !== undefined && guard.evictedHighWaterTs > 0 && txTs < guard.evictedHighWaterTs) {
+      if (options?.paramsHash && meta.paramsHash && meta.paramsHash !== options.paramsHash) {
         return {
-          status: 'STALE_EVICTED_TX',
-          reason: `事务时间戳 ${txTs} 早于已淘汰高水位时间戳 ${guard.evictedHighWaterTs}，拒绝过期重放。`,
+          status: 'TX_PARAM_MISMATCH',
+          reason: `事务 ${txId} 参数签名与已提交记录不一致，拒绝篡改参数重放。`,
+        };
+      }
+      if (explicitSeq !== undefined && explicitSeq !== meta.seq) {
+        return {
+          status: 'TX_SEQ_CONFLICT',
+          reason: `事务 ${txId} 已绑定序号 ${meta.seq}，拒绝以冲突序号 ${explicitSeq} 重放。`,
         };
       }
     }
+    return {
+      status: 'REPLAY_IN_WINDOW',
+      reason: `事务 ${txId} 已在有界防重放窗口内执行，幂等拦截。`,
+    };
   }
-  if (c06?.refinementTxHistory?.some((rec) => rec.txId === txId)) {
+
+  // 4. Legacy refinementTxHistory fallback check
+  const legacyRef = c06?.refinementTxHistory?.find((rec) => rec.txId === txId);
+  if (legacyRef) {
+    if (options?.kind && options.kind !== 'origin_refinement') {
+      return {
+        status: 'TX_KIND_MISMATCH',
+        reason: `事务 ${txId} 已作为万道归源兑换记录提交，拒绝跨类型重放为 ${options.kind}。`,
+      };
+    }
     return {
       status: 'REPLAY_IN_WINDOW',
       reason: `兑换事务 ${txId} 已执行，幂等拦截。`,
     };
   }
+
+  // 5. Reject new txId colliding with an already-committed txSeq in recentTxMeta
+  const effectiveSeq = explicitSeq ?? embeddedSeq;
+  if (effectiveSeq !== undefined && guard?.recentTxMeta) {
+    for (const [otherId, meta] of Object.entries(guard.recentTxMeta)) {
+      if (meta && meta.seq === effectiveSeq && otherId !== txId) {
+        return {
+          status: 'TX_SEQ_CONFLICT',
+          reason: `事务序号 ${effectiveSeq} 已被事务 ${otherId} 占用，拒绝序号冲突。`,
+        };
+      }
+    }
+  }
+
+  // 6. Monotonic sequence watermark & post-eviction unsequenced/legacy UUID rejection (C06-FINAL-A01)
+  if (guard) {
+    const maxRecentSeq = guard.recentTxMeta
+      ? Object.values(guard.recentTxMeta).reduce(
+          (max, m) => (m && Number.isFinite(m.seq) && m.seq > max ? Math.floor(m.seq) : max),
+          0
+        )
+      : 0;
+    const expectedNextSeq = Math.max(
+      1,
+      Number.isFinite(guard.nextSeq) ? Math.floor(guard.nextSeq) : 1,
+      (guard.evictedHighWaterSeq ?? 0) + 1,
+      maxRecentSeq + 1
+    );
+
+    if (effectiveSeq !== undefined) {
+      if (guard.evictedCount > 0 && effectiveSeq <= guard.evictedHighWaterSeq) {
+        return {
+          status: 'STALE_EVICTED_TX',
+          reason: `事务序号 ${effectiveSeq} <= 已淘汰高水位 ${guard.evictedHighWaterSeq}，拒绝过期重放（C06-FINAL-A01 防护）。`,
+        };
+      }
+      if (effectiveSeq < expectedNextSeq) {
+        return {
+          status: guard.evictedCount > 0 ? 'STALE_EVICTED_TX' : 'TX_SEQ_CONFLICT',
+          reason: `事务序号 ${effectiveSeq} 落后于当前单调序号 ${expectedNextSeq}，拒绝乱序/过期事务。`,
+        };
+      }
+      if (effectiveSeq > expectedNextSeq) {
+        return {
+          status: 'INVALID_TX_SEQ',
+          reason: `事务序号 ${effectiveSeq} 超前于当前单调序号 ${expectedNextSeq}，拒绝伪造未来序号。`,
+        };
+      }
+    } else if (guard.evictedCount > 0) {
+      // Once any eviction has occurred, unsequenced / legacy free-form UUID txIds cannot be
+      // proven to post-date the eviction boundary; reject unconditionally regardless of txTs.
+      return {
+        status: 'STALE_EVICTED_TX',
+        reason: `防重放窗口已发生淘汰（evictedCount=${guard.evictedCount}, highWaterSeq=${guard.evictedHighWaterSeq}），拒绝无单调序号的遗留/自由格式事务ID ${txId}（C06-FINAL-A01 防护）。`,
+      };
+    }
+  } else if (effectiveSeq !== undefined && effectiveSeq > 1) {
+    return {
+      status: 'INVALID_TX_SEQ',
+      reason: `事务序号 ${effectiveSeq} 超前于初始单调序号 1，拒绝伪造未来序号。`,
+    };
+  }
+
   return { status: 'NEW', reason: '新事务可放行。' };
 }
 
@@ -2495,20 +2668,23 @@ export function recordV12C06TxReplay(
   txId: string,
   kind: string,
   ts: number,
-  explicitSeq?: number
+  explicitSeq?: number,
+  paramsHash?: string
 ): number {
   const c06 = ensureV12C06State(state);
   const guard = ensureV12C06TxReplayGuard(c06);
   const safeTs = Number.isFinite(ts) ? Math.floor(ts) : 0;
   const seq =
-    typeof explicitSeq === 'number' && Number.isFinite(explicitSeq) && explicitSeq >= guard.nextSeq
-      ? Math.floor(explicitSeq)
+    typeof explicitSeq === 'number' &&
+    Number.isInteger(explicitSeq) &&
+    explicitSeq === guard.nextSeq
+      ? explicitSeq
       : guard.nextSeq;
-  guard.nextSeq = Math.max(guard.nextSeq + 1, seq + 1);
+  guard.nextSeq = seq + 1;
   if (!guard.recentTxIds.includes(txId)) {
     guard.recentTxIds.push(txId);
   }
-  guard.recentTxMeta![txId] = { seq, ts: safeTs, kind };
+  guard.recentTxMeta![txId] = paramsHash ? { seq, ts: safeTs, kind, paramsHash } : { seq, ts: safeTs, kind };
   while (guard.recentTxIds.length > C06_TX_REPLAY_WINDOW_CAP) {
     const evictedId = guard.recentTxIds.shift()!;
     const meta = guard.recentTxMeta?.[evictedId];
@@ -2539,13 +2715,26 @@ export function executeV12C06OriginRefinement(
 ): V12C06OriginRefinementExecutionResult {
   const ts = params.now ?? getDeterministicStateNow(state);
   const c06 = state.volume12?.c06;
-  const txId =
-    typeof params.txId === 'string' && params.txId.trim().length > 0
-      ? params.txId.trim()
-      : `c06_ref_${params.recipeId}_${ts}_${(c06?.txReplayGuard?.nextSeq ?? (c06?.refinementTxHistory?.length ?? 0) + 1)}`;
+  const hasExplicitTxId = typeof params.txId === 'string' && params.txId.trim().length > 0;
+  const allocatedTx = hasExplicitTxId
+    ? null
+    : allocateV12C06TransactionIdentity(state, 'origin_refinement', ts);
+  const txId = hasExplicitTxId ? params.txId!.trim() : allocatedTx!.txId;
+  const effectiveInputSeq = params.txSeq !== undefined ? params.txSeq : allocatedTx?.txSeq;
+  const paramsHash = buildV12C06TxParamsHash('origin_refinement', {
+    recipeId: params.recipeId,
+    mode: params.mode,
+    customCount: params.customCount ?? null,
+    source: params.source ?? 'online',
+  });
 
   // 1. Unified bounded replay & high-water stale-tx guard BEFORE any balance check or mutation
-  const replayCheck = checkV12C06TxReplay(state, txId, { txSeq: params.txSeq, txTs: ts });
+  const replayCheck = checkV12C06TxReplay(state, txId, {
+    txSeq: effectiveInputSeq,
+    txTs: ts,
+    kind: 'origin_refinement',
+    paramsHash,
+  });
   if (replayCheck.status === 'REPLAY_IN_WINDOW') {
     const existing = c06?.refinementTxHistory?.find((rec) => rec.txId === txId);
     const curIn = existing ? getItemCount(state, existing.inputId) : 0;
@@ -2556,6 +2745,7 @@ export function executeV12C06OriginRefinement(
       reasonCode: 'IDEMPOTENT_REPLAY',
       message: `兑换事务 ${txId} 已执行，幂等返回（无重复扣减/发放）。`,
       txId,
+      txSeq: c06?.txReplayGuard?.recentTxMeta?.[txId]?.seq ?? null,
       recipeId: existing?.recipeId ?? params.recipeId,
       batchCount: existing?.batchCount ?? 0,
       inputId: existing?.inputId ?? null,
@@ -2568,13 +2758,14 @@ export function executeV12C06OriginRefinement(
       afterOutputQty: curOut,
     };
   }
-  if (replayCheck.status === 'STALE_EVICTED_TX') {
+  if (replayCheck.status !== 'NEW') {
     return {
       ok: false,
       idempotentReplay: false,
-      reasonCode: 'STALE_EVICTED_TX',
+      reasonCode: replayCheck.status,
       message: replayCheck.reason,
       txId: null,
+      txSeq: null,
       recipeId: params.recipeId,
       batchCount: 0,
       inputId: null,
@@ -2700,7 +2891,7 @@ export function executeV12C06OriginRefinement(
   if (ensuredC06.refinementTxHistory.length > C06_REFINEMENT_TX_HISTORY_CAP) {
     ensuredC06.refinementTxHistory = ensuredC06.refinementTxHistory.slice(-C06_REFINEMENT_TX_HISTORY_CAP);
   }
-  recordV12C06TxReplay(state, txId, 'origin_refinement', ts, params.txSeq);
+  const txSeq = recordV12C06TxReplay(state, txId, 'origin_refinement', ts, effectiveInputSeq, paramsHash);
 
   return {
     ok: true,
@@ -2708,6 +2899,7 @@ export function executeV12C06OriginRefinement(
     reasonCode: 'EXECUTED',
     message: `万道归源兑换成功：消耗 ${ITEMS[preview.inputId]?.name ?? preview.inputId} ×${preview.inputRequired}，获得 ${ITEMS[preview.outputId]?.name ?? preview.outputId} ×${preview.outputProduced}。`,
     txId,
+    txSeq,
     recipeId: preview.recipeId,
     batchCount: preview.requestedBatches,
     inputId: preview.inputId,
@@ -3442,12 +3634,23 @@ export function exchangeV12C06TerminalEquipment(
   }
 
   const c06 = state.volume12?.c06;
-  const txId =
-    typeof params.txId === 'string' && params.txId.trim().length > 0
-      ? params.txId.trim()
-      : `c06_eq_ex_${params.itemId}_${ts}_${c06?.txReplayGuard?.nextSeq ?? 1}`;
+  const hasExplicitTxId = typeof params.txId === 'string' && params.txId.trim().length > 0;
+  const allocatedTx = hasExplicitTxId
+    ? null
+    : allocateV12C06TransactionIdentity(state, 'terminal_equipment_exchange', ts);
+  const txId = hasExplicitTxId ? params.txId!.trim() : allocatedTx!.txId;
+  const effectiveInputSeq = params.txSeq !== undefined ? params.txSeq : allocatedTx?.txSeq;
+  const paramsHash = buildV12C06TxParamsHash('terminal_equipment_exchange', {
+    itemId: params.itemId,
+    source: params.source ?? 'online',
+  });
 
-  const replayCheck = checkV12C06TxReplay(state, txId, { txSeq: params.txSeq, txTs: ts });
+  const replayCheck = checkV12C06TxReplay(state, txId, {
+    txSeq: effectiveInputSeq,
+    txTs: ts,
+    kind: 'terminal_equipment_exchange',
+    paramsHash,
+  });
   if (replayCheck.status === 'REPLAY_IN_WINDOW') {
     return {
       ok: true,
@@ -3461,11 +3664,11 @@ export function exchangeV12C06TerminalEquipment(
       createdItemUid: null,
     };
   }
-  if (replayCheck.status === 'STALE_EVICTED_TX') {
+  if (replayCheck.status !== 'NEW') {
     return {
       ok: false,
       idempotentReplay: false,
-      reasonCode: 'STALE_EVICTED_TX',
+      reasonCode: replayCheck.status,
       message: replayCheck.reason,
       txId: null,
       txSeq: null,
@@ -3556,7 +3759,14 @@ export function exchangeV12C06TerminalEquipment(
     };
   }
 
-  const txSeq = recordV12C06TxReplay(state, txId, 'terminal_equipment_exchange', ts, params.txSeq);
+  const txSeq = recordV12C06TxReplay(
+    state,
+    txId,
+    'terminal_equipment_exchange',
+    ts,
+    effectiveInputSeq,
+    paramsHash
+  );
   return {
     ok: true,
     idempotentReplay: false,
@@ -3575,18 +3785,68 @@ export function exchangeV12C06TerminalEquipment(
  */
 export function claimV12C06PendingCopperCoffinDrops(
   state: GameState,
-  params?: { inventorySlotCap?: number; now?: number }
+  params?: { inventorySlotCap?: number; now?: number; txId?: string; txSeq?: number }
 ): {
   ok: boolean;
+  idempotentReplay?: boolean;
+  txId?: string | null;
+  txSeq?: number | null;
   claimed: { dropTxId: string; itemId: Volume12C06TerminalEquipmentId; uid: string }[];
   remainingPendingCount: number;
   reasonCode: string;
   message: string;
 } {
+  const ts = params?.now ?? getDeterministicStateNow(state);
+  const existingC06 = state.volume12?.c06;
+  const hasExplicitTxId = typeof params?.txId === 'string' && params.txId.trim().length > 0;
+  const allocatedTx = hasExplicitTxId
+    ? null
+    : allocateV12C06TransactionIdentity(state, 'pending_coffin_drop_claim', ts);
+  const txId = hasExplicitTxId ? params!.txId!.trim() : allocatedTx!.txId;
+  const effectiveInputSeq = params?.txSeq !== undefined ? params.txSeq : allocatedTx?.txSeq;
+  const slotCap = params?.inventorySlotCap ?? V12_C06_INVENTORY_SLOT_CAP;
+  const paramsHash = buildV12C06TxParamsHash('pending_coffin_drop_claim', {
+    inventorySlotCap: slotCap,
+  });
+
+  const replayCheck = checkV12C06TxReplay(state, txId, {
+    txSeq: effectiveInputSeq,
+    txTs: ts,
+    kind: 'pending_coffin_drop_claim',
+    paramsHash,
+  });
+  if (replayCheck.status === 'REPLAY_IN_WINDOW') {
+    return {
+      ok: true,
+      idempotentReplay: true,
+      txId,
+      txSeq: existingC06?.txReplayGuard?.recentTxMeta?.[txId]?.seq ?? null,
+      claimed: [],
+      remainingPendingCount: existingC06?.pendingCopperCoffinDrops?.length ?? 0,
+      reasonCode: 'IDEMPOTENT_REPLAY',
+      message: `待领终极道装领取事务 ${txId} 已执行，幂等返回。`,
+    };
+  }
+  if (replayCheck.status !== 'NEW') {
+    return {
+      ok: false,
+      idempotentReplay: false,
+      txId: null,
+      txSeq: null,
+      claimed: [],
+      remainingPendingCount: existingC06?.pendingCopperCoffinDrops?.length ?? 0,
+      reasonCode: replayCheck.status,
+      message: replayCheck.reason,
+    };
+  }
+
   const modAccess = resolveV12C06ModuleAccess(state, 'terminalEquipment');
   if (!modAccess.operationAllowed) {
     return {
       ok: false,
+      idempotentReplay: false,
+      txId: null,
+      txSeq: null,
       claimed: [],
       remainingPendingCount: state.volume12?.c06?.pendingCopperCoffinDrops?.length ?? 0,
       reasonCode: modAccess.denialCode,
@@ -3598,6 +3858,9 @@ export function claimV12C06PendingCopperCoffinDrops(
   if (queue.length === 0) {
     return {
       ok: true,
+      idempotentReplay: false,
+      txId: null,
+      txSeq: null,
       claimed: [],
       remainingPendingCount: 0,
       reasonCode: 'NO_PENDING_DROPS',
@@ -3605,7 +3868,6 @@ export function claimV12C06PendingCopperCoffinDrops(
     };
   }
 
-  const slotCap = params?.inventorySlotCap ?? V12_C06_INVENTORY_SLOT_CAP;
   const claimed: { dropTxId: string; itemId: Volume12C06TerminalEquipmentId; uid: string }[] = [];
   const remaining: Volume12C06PendingCopperCoffinDrop[] = [];
 
@@ -3629,6 +3891,9 @@ export function claimV12C06PendingCopperCoffinDrops(
   if (claimed.length === 0) {
     return {
       ok: false,
+      idempotentReplay: false,
+      txId: null,
+      txSeq: null,
       claimed: [],
       remainingPendingCount: remaining.length,
       reasonCode: 'INVENTORY_FULL',
@@ -3636,8 +3901,19 @@ export function claimV12C06PendingCopperCoffinDrops(
     };
   }
 
+  const txSeq = recordV12C06TxReplay(
+    state,
+    txId,
+    'pending_coffin_drop_claim',
+    ts,
+    effectiveInputSeq,
+    paramsHash
+  );
   return {
     ok: true,
+    idempotentReplay: false,
+    txId,
+    txSeq,
     claimed,
     remainingPendingCount: remaining.length,
     reasonCode: 'CLAIMED',
@@ -3880,12 +4156,24 @@ export function strengthenV12C06TerminalEquipment(
 ): V12C06TerminalStrengthenResult {
   const ts = params.now ?? getDeterministicStateNow(state);
   const c06 = state.volume12?.c06;
-  const txId =
-    typeof params.txId === 'string' && params.txId.trim().length > 0
-      ? params.txId.trim()
-      : `c06_eq_str_${params.uid}_${ts}_${c06?.txReplayGuard?.nextSeq ?? 1}`;
+  const hasExplicitTxId = typeof params.txId === 'string' && params.txId.trim().length > 0;
+  const allocatedTx = hasExplicitTxId
+    ? null
+    : allocateV12C06TransactionIdentity(state, 'terminal_equipment_strengthen', ts);
+  const txId = hasExplicitTxId ? params.txId!.trim() : allocatedTx!.txId;
+  const effectiveInputSeq = params.txSeq !== undefined ? params.txSeq : allocatedTx?.txSeq;
+  const paramsHash = buildV12C06TxParamsHash('terminal_equipment_strengthen', {
+    uid: params.uid,
+    targetLevel: params.targetLevel ?? null,
+    source: params.source ?? 'online',
+  });
 
-  const replayCheck = checkV12C06TxReplay(state, txId, { txSeq: params.txSeq, txTs: ts });
+  const replayCheck = checkV12C06TxReplay(state, txId, {
+    txSeq: effectiveInputSeq,
+    txTs: ts,
+    kind: 'terminal_equipment_strengthen',
+    paramsHash,
+  });
   if (replayCheck.status === 'REPLAY_IN_WINDOW') {
     const loc = locateV12C06TerminalEquipmentInstance(state, params.uid);
     const curLv = loc?.item.enhanceLevel ?? 0;
@@ -3903,11 +4191,11 @@ export function strengthenV12C06TerminalEquipment(
       costSpent: { essence: 0, shard: 0, law: 0, wandao: 0 },
     };
   }
-  if (replayCheck.status === 'STALE_EVICTED_TX') {
+  if (replayCheck.status !== 'NEW') {
     return {
       ok: false,
       idempotentReplay: false,
-      reasonCode: 'STALE_EVICTED_TX',
+      reasonCode: replayCheck.status,
       message: replayCheck.reason,
       txId: null,
       txSeq: null,
@@ -4030,7 +4318,14 @@ export function strengthenV12C06TerminalEquipment(
   }
   targetObj.item.enhanceLevel = preview.targetLevel;
 
-  const txSeq = recordV12C06TxReplay(state, txId, 'terminal_equipment_strengthen', ts, params.txSeq);
+  const txSeq = recordV12C06TxReplay(
+    state,
+    txId,
+    'terminal_equipment_strengthen',
+    ts,
+    effectiveInputSeq,
+    paramsHash
+  );
   return {
     ok: true,
     idempotentReplay: false,
@@ -4364,12 +4659,24 @@ export function exchangeAndConsumeV12C06BeyondPill(
   const cap = pillCfg.caps[params.pillId] ?? 0;
   const beforeConsumed = bonusKey ? getV12C06EffectiveBeyondPillConsumed(state, params.pillId) : 0;
 
-  const txId =
-    typeof params.txId === 'string' && params.txId.trim().length > 0
-      ? params.txId.trim()
-      : `c06_pill_${params.pillId}_${ts}_${c06?.txReplayGuard?.nextSeq ?? 1}`;
+  const hasExplicitTxId = typeof params.txId === 'string' && params.txId.trim().length > 0;
+  const allocatedTx = hasExplicitTxId
+    ? null
+    : allocateV12C06TransactionIdentity(state, 'beyond_pill_exchange', ts);
+  const txId = hasExplicitTxId ? params.txId!.trim() : allocatedTx!.txId;
+  const effectiveInputSeq = params.txSeq !== undefined ? params.txSeq : allocatedTx?.txSeq;
+  const paramsHash = buildV12C06TxParamsHash('beyond_pill_exchange', {
+    pillId: params.pillId,
+    quantity: params.quantity,
+    source: params.source ?? 'online',
+  });
 
-  const replayCheck = checkV12C06TxReplay(state, txId, { txSeq: params.txSeq, txTs: ts });
+  const replayCheck = checkV12C06TxReplay(state, txId, {
+    txSeq: effectiveInputSeq,
+    txTs: ts,
+    kind: 'beyond_pill_exchange',
+    paramsHash,
+  });
   if (replayCheck.status === 'REPLAY_IN_WINDOW') {
     return {
       ok: true,
@@ -4386,11 +4693,11 @@ export function exchangeAndConsumeV12C06BeyondPill(
       costSpent: { shard: 0, law: 0, wandao: 0 },
     };
   }
-  if (replayCheck.status === 'STALE_EVICTED_TX') {
+  if (replayCheck.status !== 'NEW') {
     return {
       ok: false,
       idempotentReplay: false,
-      reasonCode: 'STALE_EVICTED_TX',
+      reasonCode: replayCheck.status,
       message: replayCheck.reason,
       txId: null,
       txSeq: null,
@@ -4510,7 +4817,14 @@ export function exchangeAndConsumeV12C06BeyondPill(
   );
   ensuredC06.beyondPillConsumed[params.pillId] = afterConsumed;
 
-  const txSeq = recordV12C06TxReplay(state, txId, 'beyond_pill_exchange', ts, params.txSeq);
+  const txSeq = recordV12C06TxReplay(
+    state,
+    txId,
+    'beyond_pill_exchange',
+    ts,
+    effectiveInputSeq,
+    paramsHash
+  );
   return {
     ok: true,
     idempotentReplay: false,
