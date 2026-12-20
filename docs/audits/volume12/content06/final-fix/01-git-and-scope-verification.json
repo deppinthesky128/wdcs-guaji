@@ -1,0 +1,38 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL-FIX",
+  "workPackage": "WP-FIX-00 & WP-FIX-21",
+  "capturedAt": "2026-12-20T11:58:21.959Z",
+  "branch": "test/xii-content-06-final-fix",
+  "headCommit": "1400e3dbbf1b39fdc446b8fdba38ae2652ddbe4f",
+  "headTree": "a42eed1407998cc68c2dbb7f9103e81271c47639",
+  "fixedParentCommit": "3585809cfe0d705427aa70274a67d893e989d534",
+  "fixedParentTree": "41eb6bb5e79677385d2e8d14da336e07caeec97d",
+  "productionBaselineCommit": "ad852cff1f5484812287fdb584b53ec2625b5772",
+  "productionBaselineTree": "5249a2374bf44d5d65da2a56c4c8bce5a78f62d0",
+  "mergeBaseWithParent": "3585809cfe0d705427aa70274a67d893e989d534",
+  "mergeBaseWithProdBaseline": "ad852cff1f5484812287fdb584b53ec2625b5772",
+  "mainCommit": "c795116671eca35e4986c8c38813f89dac7d8079",
+  "mainProtectedBaseline": "c795116671eca35e4986c8c38813f89dac7d8079",
+  "mainUnchanged": true,
+  "changedProductionFiles": [
+    "src/App.tsx",
+    "src/game/systems/inventorySystem.ts",
+    "src/game/systems/realmSystem.ts",
+    "src/game/systems/volume12Content06State.ts",
+    "src/game/systems/volume12Content06System.ts",
+    "src/game/types.ts"
+  ],
+  "frozenConfigCount": 40,
+  "frozenSha256MismatchCount": 0,
+  "r1AmendmentSha256": {
+    "01-material-economy-correction-r1.json": "92cd6b38892935bc0625b43e3c39f1a4b22ab5f6a15cde8c75036cb761ce303d",
+    "02-material-drop-authority-r1.json": "c1807dc45660d950eb33b5e217f7ba78178366273b4fd4c14a6605a9475a5478",
+    "03-material-economy-validation-r1.json": "bfc194c6a1a70fe4cfcba429851130df82a0a31cd716f957c71410ee3c1c7c02"
+  },
+  "forbiddenScopeViolations": [],
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "effectiveConfigVersion": "v12.c06.frozen.1.0.1",
+  "saveSchemaVersion": 9,
+  "exportPrefix": "WDCS1",
+  "status": "PASS"
+}

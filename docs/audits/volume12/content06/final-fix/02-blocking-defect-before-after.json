@@ -1,0 +1,152 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL-FIX",
+  "workPackage": "WP-FIX-00 & WP-FIX-17",
+  "before": {
+    "phase": "before",
+    "capturedAt": "2026-12-20T11:25:11.932Z",
+    "C06_FINAL_A03": {
+      "achievements": [
+        {
+          "id": "ach_v12_c06_08_coffin_tier1",
+          "ok": false,
+          "reasonCode": "CONDITION_NOT_MET",
+          "creditedPoints": 0
+        },
+        {
+          "id": "ach_v12_c06_09_coffin_tier2",
+          "ok": false,
+          "reasonCode": "CONDITION_NOT_MET",
+          "creditedPoints": 0
+        },
+        {
+          "id": "ach_v12_c06_10_coffin_tier3",
+          "ok": false,
+          "reasonCode": "CONDITION_NOT_MET",
+          "creditedPoints": 0
+        },
+        {
+          "id": "ach_v12_c06_11_coffin_tier4",
+          "ok": false,
+          "reasonCode": "CONDITION_NOT_MET",
+          "creditedPoints": 0
+        }
+      ],
+      "memorialClaim": {
+        "ok": false,
+        "reasonCode": "TIER4_NOT_CLEARED"
+      }
+    },
+    "C06_FINAL_A02": {
+      "firstClaimOk": true,
+      "sellAfterUnlockOk": true,
+      "copperDelta": 1,
+      "reclaimAfterSellOk": true,
+      "reclaimReasonCode": "GRANTED",
+      "tokenCountAfter": 1
+    },
+    "C06_FINAL_A01": {
+      "initialOk": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "replays": {
+        "refinement": {
+          "ok": true,
+          "reasonCode": "EXECUTED",
+          "essenceDelta": -85
+        },
+        "exchangeGear": {
+          "ok": true,
+          "reasonCode": "EXCHANGED",
+          "marksDelta": -40
+        },
+        "strengthenGear": {
+          "ok": true,
+          "reasonCode": "STRENGTHENED",
+          "lvDelta": 1
+        },
+        "beyondPill": {
+          "ok": true,
+          "reasonCode": "EXCHANGED_AND_CONSUMED",
+          "pillDelta": 0.01
+        }
+      }
+    }
+  },
+  "after": {
+    "phase": "after",
+    "capturedAt": "2026-12-20T11:37:04.118Z",
+    "C06_FINAL_A03": {
+      "achievements": [
+        {
+          "id": "ach_v12_c06_08_coffin_tier1",
+          "ok": true,
+          "reasonCode": "CLAIMED",
+          "creditedPoints": 600
+        },
+        {
+          "id": "ach_v12_c06_09_coffin_tier2",
+          "ok": true,
+          "reasonCode": "CLAIMED",
+          "creditedPoints": 800
+        },
+        {
+          "id": "ach_v12_c06_10_coffin_tier3",
+          "ok": true,
+          "reasonCode": "CLAIMED",
+          "creditedPoints": 1000
+        },
+        {
+          "id": "ach_v12_c06_11_coffin_tier4",
+          "ok": true,
+          "reasonCode": "CLAIMED",
+          "creditedPoints": 1400
+        }
+      ],
+      "memorialClaim": {
+        "ok": true,
+        "reasonCode": "GRANTED"
+      }
+    },
+    "C06_FINAL_A02": {
+      "firstClaimOk": true,
+      "sellAfterUnlockOk": false,
+      "copperDelta": 0,
+      "reclaimAfterSellOk": false,
+      "reclaimReasonCode": "ALREADY_CLAIMED",
+      "tokenCountAfter": 1
+    },
+    "C06_FINAL_A01": {
+      "initialOk": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "replays": {
+        "refinement": {
+          "ok": false,
+          "reasonCode": "STALE_EVICTED_TX",
+          "essenceDelta": 0
+        },
+        "exchangeGear": {
+          "ok": false,
+          "reasonCode": "STALE_EVICTED_TX",
+          "marksDelta": 0
+        },
+        "strengthenGear": {
+          "ok": false,
+          "reasonCode": "STALE_EVICTED_TX",
+          "lvDelta": 0
+        },
+        "beyondPill": {
+          "ok": false,
+          "reasonCode": "STALE_EVICTED_TX",
+          "pillDelta": 0
+        }
+      }
+    }
+  }
+}

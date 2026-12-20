@@ -1,0 +1,37 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL-FIX",
+  "closesAnchors": [
+    "C06-FINAL-A01"
+  ],
+  "windowCap": 200,
+  "coveredEntrypoints": [
+    "executeV12C06OriginRefinement",
+    "exchangeV12C06TerminalEquipment",
+    "strengthenV12C06TerminalEquipment",
+    "exchangeAndConsumeV12C06BeyondPill",
+    "claimV12C06PendingCopperCoffinDrops"
+  ],
+  "appTsxAllocatorCallSites": 5,
+  "initialSuccess": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "postEvictionState": {
+    "nextSeq": 211,
+    "evictedCount": 10,
+    "evictedHighWaterSeq": 10,
+    "recentWindowSize": 200
+  },
+  "evictedLegacyUuidReplayWithFutureTs": {
+    "origin_refinement": "STALE_EVICTED_TX",
+    "terminal_equipment_exchange": "STALE_EVICTED_TX",
+    "terminal_equipment_strengthen": "STALE_EVICTED_TX",
+    "beyond_pill_exchange": "STALE_EVICTED_TX",
+    "pending_coffin_drop_claim": "STALE_EVICTED_TX"
+  },
+  "allEvictedRejected": true,
+  "status": "PASS"
+}

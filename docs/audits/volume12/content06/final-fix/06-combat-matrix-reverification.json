@@ -1,0 +1,211 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL-FIX",
+  "workPackage": "WP-FIX-19",
+  "seeds": [
+    7,
+    42,
+    99,
+    12345,
+    777
+  ],
+  "totalBattles": 120,
+  "totalWins": 0,
+  "coreLegalWins": 0,
+  "coreLegalTotal": 40,
+  "rows": [
+    {
+      "tier": 1,
+      "profileId": "recommended_legal",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 1,
+      "profileId": "no_crown_no_netherworld",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 1,
+      "profileId": "low_spec",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 1,
+      "profileId": "high_spec",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 1,
+      "profileId": "atk_heavy",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 1,
+      "profileId": "def_heavy",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 2,
+      "profileId": "recommended_legal",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 2,
+      "profileId": "no_crown_no_netherworld",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 2,
+      "profileId": "low_spec",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 2,
+      "profileId": "high_spec",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 2,
+      "profileId": "atk_heavy",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 2,
+      "profileId": "def_heavy",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 3,
+      "profileId": "recommended_legal",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 3,
+      "profileId": "no_crown_no_netherworld",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 3,
+      "profileId": "low_spec",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 3,
+      "profileId": "high_spec",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 3,
+      "profileId": "atk_heavy",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 3,
+      "profileId": "def_heavy",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 4,
+      "profileId": "recommended_legal",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 4,
+      "profileId": "no_crown_no_netherworld",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 4,
+      "profileId": "low_spec",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 4,
+      "profileId": "high_spec",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 4,
+      "profileId": "atk_heavy",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    },
+    {
+      "tier": 4,
+      "profileId": "def_heavy",
+      "wins": 0,
+      "total": 5,
+      "minTtkSec": null,
+      "maxTtkSec": null
+    }
+  ],
+  "zeroBalanceChangeConfirmed": true,
+  "status": "FAIL"
+}

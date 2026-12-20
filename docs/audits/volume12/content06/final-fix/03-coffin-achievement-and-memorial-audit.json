@@ -1,0 +1,80 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL-FIX",
+  "closesAnchors": [
+    "C06-FINAL-A03",
+    "C06-FINAL-A02"
+  ],
+  "canonicalFirstClearIds": [
+    {
+      "tier": 1,
+      "rewardId": "c06_rew_coffin_tier_1_first",
+      "verified": true
+    },
+    {
+      "tier": 2,
+      "rewardId": "c06_rew_coffin_tier_2_first",
+      "verified": true
+    },
+    {
+      "tier": 3,
+      "rewardId": "c06_rew_coffin_tier_3_first",
+      "verified": true
+    },
+    {
+      "tier": 4,
+      "rewardId": "c06_rew_coffin_tier_4_first",
+      "verified": true
+    }
+  ],
+  "mistypedKeyOccurrencesInProductionSrc": 0,
+  "achievementClaims": [
+    {
+      "id": "ach_v12_c06_08_coffin_tier1",
+      "ok": true,
+      "reasonCode": "CLAIMED",
+      "creditedPoints": 600
+    },
+    {
+      "id": "ach_v12_c06_09_coffin_tier2",
+      "ok": true,
+      "reasonCode": "CLAIMED",
+      "creditedPoints": 800
+    },
+    {
+      "id": "ach_v12_c06_10_coffin_tier3",
+      "ok": true,
+      "reasonCode": "CLAIMED",
+      "creditedPoints": 1000
+    },
+    {
+      "id": "ach_v12_c06_11_coffin_tier4",
+      "ok": true,
+      "reasonCode": "CLAIMED",
+      "creditedPoints": 1400
+    }
+  ],
+  "totalCoffinAchievementPoints": 3800,
+  "memorialFirstClaim": {
+    "ok": true,
+    "reasonCode": "GRANTED"
+  },
+  "memorialPermanentClaimedFlag": true,
+  "disposalProtectionAfterUnlock": {
+    "sellInventoryItemOk": false,
+    "batchSellSoldCount": 0,
+    "dismantleOk": false,
+    "batchDismantleCount": 0,
+    "removeItemOk": false,
+    "craftingAvailableTotal": 0,
+    "useConsumableOk": false,
+    "copperDelta": 0,
+    "tokenStillPresent": true
+  },
+  "wdcs1RoundtripPreserved": true,
+  "uiOverviewAfterClaim": {
+    "memorialEligible": true,
+    "memorialClaimed": true,
+    "memorialClaimable": false
+  },
+  "status": "PASS"
+}

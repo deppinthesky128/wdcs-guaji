@@ -1,0 +1,120 @@
+{
+  "auditStage": "Stage XII-CONTENT-06-FINAL-FIX",
+  "workPackage": "WP-FIX-18",
+  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
+  "routeA": {
+    "route": "Route A (D3 Standard)",
+    "panel": "D3",
+    "seed": 42,
+    "allFourTiersCleared": false,
+    "allFourAchievementsClaimed": false,
+    "totalCoffinAchievementPoints": 0,
+    "memorialTokenClaimed": false,
+    "memorialDisposalBlockedAfterUnlock": false,
+    "memorialReclaimBlocked": false,
+    "tierResults": [
+      {
+        "tier": 1,
+        "won": false,
+        "ttkSec": null,
+        "settleOk": false,
+        "firstClearCreditedPoints": 0,
+        "marksGranted": 0,
+        "achievementId": "ach_v12_c06_08_coffin_tier1",
+        "achievementClaimed": false,
+        "achievementPoints": 0
+      },
+      {
+        "tier": 2,
+        "won": false,
+        "ttkSec": null,
+        "settleOk": false,
+        "firstClearCreditedPoints": 0,
+        "marksGranted": 0,
+        "achievementId": "ach_v12_c06_09_coffin_tier2",
+        "achievementClaimed": false,
+        "achievementPoints": 0
+      },
+      {
+        "tier": 3,
+        "won": false,
+        "ttkSec": null,
+        "settleOk": false,
+        "firstClearCreditedPoints": 0,
+        "marksGranted": 0,
+        "achievementId": "ach_v12_c06_10_coffin_tier3",
+        "achievementClaimed": false,
+        "achievementPoints": 0
+      },
+      {
+        "tier": 4,
+        "won": false,
+        "ttkSec": null,
+        "settleOk": false,
+        "firstClearCreditedPoints": 0,
+        "marksGranted": 0,
+        "achievementId": "ach_v12_c06_11_coffin_tier4",
+        "achievementClaimed": false,
+        "achievementPoints": 0
+      }
+    ]
+  },
+  "routeB": {
+    "route": "Route B (D5 No-Crown + No-Netherworld)",
+    "panel": "D5",
+    "seed": 42,
+    "allFourTiersCleared": false,
+    "allFourAchievementsClaimed": false,
+    "totalCoffinAchievementPoints": 0,
+    "memorialTokenClaimed": false,
+    "memorialDisposalBlockedAfterUnlock": false,
+    "memorialReclaimBlocked": false,
+    "tierResults": [
+      {
+        "tier": 1,
+        "won": false,
+        "ttkSec": null,
+        "settleOk": false,
+        "firstClearCreditedPoints": 0,
+        "marksGranted": 0,
+        "achievementId": "ach_v12_c06_08_coffin_tier1",
+        "achievementClaimed": false,
+        "achievementPoints": 0
+      },
+      {
+        "tier": 2,
+        "won": false,
+        "ttkSec": null,
+        "settleOk": false,
+        "firstClearCreditedPoints": 0,
+        "marksGranted": 0,
+        "achievementId": "ach_v12_c06_09_coffin_tier2",
+        "achievementClaimed": false,
+        "achievementPoints": 0
+      },
+      {
+        "tier": 3,
+        "won": false,
+        "ttkSec": null,
+        "settleOk": false,
+        "firstClearCreditedPoints": 0,
+        "marksGranted": 0,
+        "achievementId": "ach_v12_c06_10_coffin_tier3",
+        "achievementClaimed": false,
+        "achievementPoints": 0
+      },
+      {
+        "tier": 4,
+        "won": false,
+        "ttkSec": null,
+        "settleOk": false,
+        "firstClearCreditedPoints": 0,
+        "marksGranted": 0,
+        "achievementId": "ach_v12_c06_11_coffin_tier4",
+        "achievementClaimed": false,
+        "achievementPoints": 0
+      }
+    ]
+  },
+  "status": "FAIL"
+}
