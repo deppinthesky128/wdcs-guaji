@@ -23,6 +23,7 @@ import frozen21Recipes from '../../../docs/design/volume12/content06/frozen/21-o
 import frozen22Pills from '../../../docs/design/volume12/content06/frozen/22-beyond-pill-cap-and-cost-config.json';
 import frozen23CoffinStats from '../../../docs/design/volume12/content06/frozen/23-copper-coffin-tier-stat-config.json';
 import frozen24CoffinGates from '../../../docs/design/volume12/content06/frozen/24-copper-coffin-tier-gate-config.json';
+import frozen25CoffinMechs from '../../../docs/design/volume12/content06/frozen/25-copper-coffin-mechanism-config.json';
 import frozen26ThreeEra from '../../../docs/design/volume12/content06/frozen/26-three-era-preparation-config.json';
 import frozen27CoffinRespawn from '../../../docs/design/volume12/content06/frozen/27-copper-coffin-reward-and-respawn-config.json';
 import frozen28Gear from '../../../docs/design/volume12/content06/frozen/28-terminal-equipment-stat-config.json';
@@ -54,6 +55,23 @@ export const V12_C06_EFFECTIVE_CONFIG_VERSION = 'v12.c06.frozen.1.0.1' as const;
 export const V12_C06_MATERIAL_ECONOMY_AMENDMENT_ID = 'v12.c06.frozen.amendment.r1' as const;
 export const V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID = 'special_boss_copper_coffin_lord' as const;
 export const V12_C06_LEGACY_COPPER_COFFIN_MAP_ID = 'endgame_beyond_jidao_domain' as const;
+export const V12_C06_CANONICAL_COPPER_COFFIN_MAP_ID =
+  'map_v12_c06_exb01_copper_coffin_arena' as const;
+
+export function isV12C06CopperCoffinBossId(
+  monsterId: string | undefined | null
+): monsterId is typeof V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID {
+  return monsterId === V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID;
+}
+
+export function isV12C06CopperCoffinEntryMapId(
+  mapId: string | undefined | null
+): mapId is typeof V12_C06_LEGACY_COPPER_COFFIN_MAP_ID | typeof V12_C06_CANONICAL_COPPER_COFFIN_MAP_ID {
+  return (
+    mapId === V12_C06_LEGACY_COPPER_COFFIN_MAP_ID ||
+    mapId === V12_C06_CANONICAL_COPPER_COFFIN_MAP_ID
+  );
+}
 
 export const V12_C06_MAP_IDS: readonly Volume12C06MapId[] = Object.freeze([
   'map_v12_c06_ex01_ember_plains',
@@ -1297,3 +1315,254 @@ export const VOLUME12_C06_MONSTERS: Readonly<Record<string, MonsterDefinition>> 
     }),
   ])
 );
+
+// ============================================================================
+// IMPL-D (WP-D02 / WP-D03 / WP-D08 ~ WP-D13 / WP-D18):
+// Four-Tier Copper Coffin Frozen Stats, Gates, Mechanisms, Rewards & Runtime Builder
+// ============================================================================
+
+export interface V12C06CopperCoffinTierStatConfig {
+  readonly tier: Volume12C06CopperCoffinTier;
+  readonly code: 'I' | 'II' | 'III' | 'IV';
+  readonly name: string;
+  readonly stageCount: 1 | 2 | 3 | 4;
+  readonly targetTtkSecRange: readonly [number, number];
+  readonly stats: Readonly<{
+    hp: number;
+    atk: number;
+    def: number;
+    attackSpeed: number;
+    hitRate: number;
+    dodgeRate: number;
+    ignoreDefRate: number;
+    ignoreDodgeRate: number;
+    critDmgReduction: number;
+  }>;
+}
+
+export interface V12C06CopperCoffinTierGateConfig {
+  readonly tier: Volume12C06CopperCoffinTier;
+  readonly code: 'I' | 'II' | 'III' | 'IV';
+  readonly name: string;
+  readonly requires: readonly string[];
+  readonly directPostTrueEndingEntry: boolean;
+  readonly exQ08CanonicalChainRequired: boolean;
+  readonly onlineOnly: true;
+}
+
+export interface V12C06CopperCoffinThresholdTrigger {
+  readonly atHpPct: number;
+  readonly maxHpRatio: number;
+  readonly name: string;
+}
+
+export interface V12C06CopperCoffinTierMechConfig {
+  readonly tier: Volume12C06CopperCoffinTier;
+  readonly code: 'I' | 'II' | 'III' | 'IV';
+  readonly name: string;
+  readonly stageCount: 1 | 2 | 3 | 4;
+  readonly phaseThresholdsPct: readonly number[];
+  readonly outputSuppress?: Readonly<{
+    intervalSec: number;
+    ratio: number;
+    durationSec: number;
+    name: string;
+  }>;
+  readonly quakeBurst?: Readonly<{
+    intervalSec: number;
+    atkMult: number;
+    name: string;
+  }>;
+  readonly recoverySuppress?: Readonly<{
+    intervalSec: number;
+    ratio: number;
+    durationSec: number;
+    name: string;
+  }>;
+  readonly counterAttack?: Readonly<{
+    maxTriggers: number;
+    intervalSec: number;
+    playerMaxHpRatio: number;
+    name: string;
+  }>;
+  readonly shieldTriggers: readonly V12C06CopperCoffinThresholdTrigger[];
+  readonly healTriggers: readonly V12C06CopperCoffinThresholdTrigger[];
+  readonly finalStageAtkBoostPct: number;
+}
+
+export interface V12C06CopperCoffinTierRewardConfig {
+  readonly tier: Volume12C06CopperCoffinTier;
+  readonly code: 'I' | 'II' | 'III' | 'IV';
+  readonly firstClearAttrPoints: number;
+  readonly firstClearUnits: number;
+  readonly repeatAttrPoints: number;
+  readonly repeatUnits: number;
+  readonly copperCoffinMarks: number;
+  readonly sharedRespawnSec: number;
+  readonly futureEquipmentDropRate: number;
+  readonly firstClearRewardSourceId: string;
+  readonly repeatRewardSourceId: string;
+}
+
+export const V12_C06_COPPER_COFFIN_FIRST_CLEAR_TOTAL_POINTS =
+  frozen27CoffinRespawn.firstClearTotalPoints;
+
+export const V12_C06_COPPER_COFFIN_TIER_STATS: Readonly<
+  Record<Volume12C06CopperCoffinTier, V12C06CopperCoffinTierStatConfig>
+> = Object.freeze(
+  Object.fromEntries(
+    frozen23CoffinStats.tiers.map((t) => [
+      t.tier as Volume12C06CopperCoffinTier,
+      Object.freeze({
+        tier: t.tier as Volume12C06CopperCoffinTier,
+        code: t.code as 'I' | 'II' | 'III' | 'IV',
+        name: t.name,
+        stageCount: t.stageCount as 1 | 2 | 3 | 4,
+        targetTtkSecRange: Object.freeze([t.targetTtkRangeSec[0], t.targetTtkRangeSec[1]] as const),
+        stats: Object.freeze({
+          hp: t.hp,
+          atk: t.atk,
+          def: t.def,
+          attackSpeed: t.attackSpeed,
+          hitRate: t.hitRate,
+          dodgeRate: t.dodgeRate,
+          ignoreDefRate: t.ignoreDefRate,
+          ignoreDodgeRate: t.ignoreDodgeRate,
+          critDmgReduction: t.critDmgReduction,
+        }),
+      }),
+    ])
+  ) as Record<Volume12C06CopperCoffinTier, V12C06CopperCoffinTierStatConfig>
+);
+
+export const V12_C06_COPPER_COFFIN_TIER_GATES: Readonly<
+  Record<Volume12C06CopperCoffinTier, V12C06CopperCoffinTierGateConfig>
+> = Object.freeze(
+  Object.fromEntries(
+    frozen24CoffinGates.tiers.map((g) => [
+      g.tier as Volume12C06CopperCoffinTier,
+      Object.freeze({
+        tier: g.tier as Volume12C06CopperCoffinTier,
+        code: g.code as 'I' | 'II' | 'III' | 'IV',
+        name: g.name,
+        requires: Object.freeze([...g.prerequisites]),
+        directPostTrueEndingEntry: Boolean(g.directPostTrueEndingEntry),
+        exQ08CanonicalChainRequired: Boolean(g.exQ08CanonicalChainRequired),
+        onlineOnly: true as const,
+      }),
+    ])
+  ) as Record<Volume12C06CopperCoffinTier, V12C06CopperCoffinTierGateConfig>
+);
+
+export const V12_C06_COPPER_COFFIN_TIER_MECHS: Readonly<
+  Record<Volume12C06CopperCoffinTier, V12C06CopperCoffinTierMechConfig>
+> = Object.freeze(
+  Object.fromEntries(
+    frozen25CoffinMechs.tiers.map((m) => {
+      const tierNum = m.tier as Volume12C06CopperCoffinTier;
+      const raw = m.mechanisms as {
+        outputSuppress?: { intervalSec: number; ratio: number; durationSec: number; name: string };
+        quakeBurst?: { intervalSec: number; atkMult: number; name: string };
+        recoverySuppress?: { intervalSec: number; ratio: number; durationSec: number; name: string };
+        counterAttack?: { maxTriggers: number; intervalSec: number; playerMaxHpRatio: number; name: string };
+        shieldTriggers?: { atHpPct: number; maxHpRatio: number; name: string }[];
+        healTriggers?: { atHpPct: number; maxHpRatio: number; name: string }[];
+        finalStageAtkBoostPct?: number;
+      };
+      return [
+        tierNum,
+        Object.freeze({
+          tier: tierNum,
+          code: m.code as 'I' | 'II' | 'III' | 'IV',
+          name: V12_C06_COPPER_COFFIN_TIER_STATS[tierNum].name,
+          stageCount: m.stageCount as 1 | 2 | 3 | 4,
+          phaseThresholdsPct: Object.freeze([...m.phaseThresholdsPct]),
+          outputSuppress: raw.outputSuppress ? Object.freeze({ ...raw.outputSuppress }) : undefined,
+          quakeBurst: raw.quakeBurst ? Object.freeze({ ...raw.quakeBurst }) : undefined,
+          recoverySuppress: raw.recoverySuppress ? Object.freeze({ ...raw.recoverySuppress }) : undefined,
+          counterAttack: raw.counterAttack ? Object.freeze({ ...raw.counterAttack }) : undefined,
+          shieldTriggers: Object.freeze((raw.shieldTriggers ?? []).map((s) => Object.freeze({ ...s }))),
+          healTriggers: Object.freeze((raw.healTriggers ?? []).map((h) => Object.freeze({ ...h }))),
+          finalStageAtkBoostPct: Number(raw.finalStageAtkBoostPct ?? 0),
+        }),
+      ];
+    })
+  ) as Record<Volume12C06CopperCoffinTier, V12C06CopperCoffinTierMechConfig>
+);
+
+const ROMAN_TO_TIER: Readonly<Record<string, Volume12C06CopperCoffinTier>> = Object.freeze({
+  I: 1,
+  II: 2,
+  III: 3,
+  IV: 4,
+});
+
+export const V12_C06_COPPER_COFFIN_TIER_REWARDS: Readonly<
+  Record<Volume12C06CopperCoffinTier, V12C06CopperCoffinTierRewardConfig>
+> = Object.freeze(
+  Object.fromEntries(
+    frozen27CoffinRespawn.tiers.map((r) => {
+      const tierNum = ROMAN_TO_TIER[r.tier] ?? 1;
+      return [
+        tierNum,
+        Object.freeze({
+          tier: tierNum,
+          code: r.tier as 'I' | 'II' | 'III' | 'IV',
+          firstClearAttrPoints: r.firstClearPoints,
+          firstClearUnits: r.firstClearPoints * 10,
+          repeatAttrPoints: r.repeatPoints,
+          repeatUnits: r.repeatPoints * 10,
+          copperCoffinMarks: r.marks,
+          sharedRespawnSec: r.sharedRespawnSec,
+          futureEquipmentDropRate: r.randomAnyPieceDropRate,
+          firstClearRewardSourceId: `c06_rew_coffin_tier_${tierNum}_first`,
+          repeatRewardSourceId: `c06_rew_coffin_tier_${tierNum}_repeat`,
+        }),
+      ];
+    })
+  ) as Record<Volume12C06CopperCoffinTier, V12C06CopperCoffinTierRewardConfig>
+);
+
+export const V12_C06_COPPER_COFFIN_SAFETY_GUARANTEES = Object.freeze({
+  ...frozen25CoffinMechs.safetyGuarantees,
+});
+
+/**
+ * WP-D03: Construct a runtime MonsterDefinition for `special_boss_copper_coffin_lord` at Tier 1..4
+ * using strictly frozen stats (never legacy 3.14e39, never legacy drops, never global calibration).
+ */
+export function buildV12C06CopperCoffinRuntimeMonster(
+  baseMonster: MonsterDefinition,
+  tier: Volume12C06CopperCoffinTier,
+  entryMapId?: string
+): MonsterDefinition {
+  const statCfg = V12_C06_COPPER_COFFIN_TIER_STATS[tier];
+  const rewCfg = V12_C06_COPPER_COFFIN_TIER_REWARDS[tier];
+  return {
+    ...baseMonster,
+    id: V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID,
+    name: `三世铜棺之主·${statCfg.code}档【${statCfg.name}】`,
+    title: `祭道之上 · 四档终极试炼 ${statCfg.code}档（${statCfg.stageCount}阶段）`,
+    mapId:
+      entryMapId && isV12C06CopperCoffinEntryMapId(entryMapId)
+        ? entryMapId
+        : V12_C06_CANONICAL_COPPER_COFFIN_MAP_ID,
+    hp: statCfg.stats.hp,
+    atk: statCfg.stats.atk,
+    def: statCfg.stats.def,
+    attackSpeed: statCfg.stats.attackSpeed,
+    hitRate: statCfg.stats.hitRate,
+    dodgeRate: statCfg.stats.dodgeRate,
+    ignoreDefRate: statCfg.stats.ignoreDefRate,
+    ignoreDodgeRate: statCfg.stats.ignoreDodgeRate,
+    critDmgReduction: statCfg.stats.critDmgReduction,
+    respawnSec: rewCfg.sharedRespawnSec,
+    xpReward: 0,
+    petXpReward: '0',
+    cultivationReward: 0,
+    copperReward: [0, 0],
+    spiritStoneChance: 0,
+    drops: [],
+    isV12C06Entity: true,
+  };
+}

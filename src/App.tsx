@@ -4812,6 +4812,25 @@ export default function App() {
               });
               soundEngine.playClick();
             }}
+            onStartC06CopperCoffin={(mapId, tier) => {
+              mutateGame((d) => {
+                const res = startCombatActivity(
+                  d,
+                  mapId,
+                  'special_boss_copper_coffin_lord',
+                  false,
+                  Date.now(),
+                  { copperCoffinTier: tier }
+                );
+                if (res.ok) {
+                  persistIfFormal(d);
+                  showToast(`已发起【三世铜棺之主 · 第 ${tier} 档】在线试炼。`);
+                } else {
+                  showToast(res.reason ?? '无法发起三世铜棺试炼。');
+                }
+              });
+              soundEngine.playClick();
+            }}
             onExecuteC06Refinement={(recipeId, mode, customCount) => {
               mutateGame((d) => {
                 const res = executeV12C06OriginRefinement(d, {

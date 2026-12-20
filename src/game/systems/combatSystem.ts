@@ -6,10 +6,19 @@ import { ELEMENT_LABELS } from '../data/realms';
 import { PETS, TECHNIQUES } from '../data/techniques';
 import { TALENTS } from '../data/talentsData';
 import { formatCompactCn } from '../format';
-import { DerivedStats, GameState, MapDefinition, MonsterDefinition, MonsterTier } from '../types';
+import {
+  DerivedStats,
+  GameState,
+  MapDefinition,
+  MonsterDefinition,
+  MonsterTier,
+  Volume12C06CopperCoffinTier,
+} from '../types';
 import { recordBossCategoryKill, resolveBossCategory } from './bossCategorySystem';
 import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
 import {
+  abortCopperCoffinInFlightSession,
+  isCopperCoffinBossTarget,
   isLegacyCopperCoffinTarget,
   resolveV12C06CopperCoffinChallengeAccess,
   sanitizeLegacyCopperCoffinActivity,
@@ -128,15 +137,27 @@ import {
 import { settleV12C05CombatVictoryRewards } from './volume12Content05System';
 import {
   applyV12C06BossDamage,
+  applyV12C06CopperCoffinDamage,
   clearV12C06CombatRuntime,
   getV12C06BossRuntimeModifiers,
+  getV12C06CopperCoffinRuntimeModifiers,
   initV12C06BossMechState,
+  initV12C06CopperCoffinState,
   tickV12C06BossMechanics,
+  tickV12C06CopperCoffinMechanics,
 } from './volume12C06CombatMech';
-import { isV12C06EntityId } from '../data/volume12Content06FrozenData';
 import {
+  buildV12C06CopperCoffinRuntimeMonster,
+  isV12C06CopperCoffinBossId,
+  isV12C06CopperCoffinEntryMapId,
+  isV12C06EntityId,
+} from '../data/volume12Content06FrozenData';
+import {
+  buildV12C06CopperCoffinPrepSnapshot,
   checkV12C06CombatAccess,
+  evaluateV12C06CopperCoffinTierAccess,
   settleV12C06CombatVictory,
+  settleV12C06CopperCoffinVictory,
   stopV12C06PurificationIdle,
 } from './volume12Content06System';
 import {
@@ -434,7 +455,8 @@ export function startCombatActivity(
   mapId: string,
   monsterId: string,
   autoContinue = true,
-  now?: number
+  now?: number,
+  options?: { copperCoffinTier?: Volume12C06CopperCoffinTier }
 ): { ok: boolean; reason?: string } {
   const resolvedNow = resolveCombatNow(state, now);
   if (resolvedNow === null) {
@@ -451,15 +473,32 @@ export function startCombatActivity(
   if ((map.modId && !isModEnabled(state, map.modId)) || (monster.modId && !isModEnabled(state, monster.modId))) {
     return { ok: false, reason: '该区域或敌人属于未启用的 Mod 扩展包。' };
   }
-  if (isLegacyCopperCoffinTarget(mapId, monsterId, monster.mapId)) {
+  const isCopperCoffinEncounter = isV12C06CopperCoffinBossId(monsterId);
+  if (isCopperCoffinEncounter) {
+    if (!isV12C06CopperCoffinEntryMapId(mapId)) {
+      return {
+        ok: false,
+        reason:
+          '【三世铜棺之主】仅可从【祭道之上·源海极境】或【EX-B01 三世铜棺试炼场】进入，禁止在其他地图跨图锁定！',
+      };
+    }
+    const c06Gate = resolveV12C06CopperCoffinChallengeAccess(state);
+    if (!c06Gate.allowed) {
+      return { ok: false, reason: c06Gate.reason };
+    }
+    const requestedTier: Volume12C06CopperCoffinTier = options?.copperCoffinTier ?? 1;
+    const tierAccess = evaluateV12C06CopperCoffinTierAccess(state, requestedTier, resolvedNow);
+    if (!tierAccess.allowed) {
+      return { ok: false, reason: tierAccess.reason };
+    }
+  } else if (isLegacyCopperCoffinTarget(mapId, monsterId, monster.mapId)) {
     const c06Gate = resolveV12C06CopperCoffinChallengeAccess(state);
     if (!c06Gate.allowed) {
       return { ok: false, reason: c06Gate.reason };
     }
   }
   const copperLordV12Access =
-    monsterId === 'special_boss_copper_coffin_lord' &&
-    checkV12CopperCoffinLordUnlock(state).unlockedViaV12TrueEnding;
+    isCopperCoffinEncounter && checkV12CopperCoffinLordUnlock(state).unlockedViaV12TrueEnding;
   if (!state.unlockedMaps.includes(mapId) && !copperLordV12Access) {
     return { ok: false, reason: '尚未解锁该冒险地图。' };
   }
@@ -494,7 +533,7 @@ export function startCombatActivity(
       return { ok: false, reason: bossAuth.reason ?? '高原权能不足，无法迎战该目标。' };
     }
   }
-  if (monster.isV12C06Entity || isV12C06EntityId(monster.id)) {
+  if (!isCopperCoffinEncounter && (monster.isV12C06Entity || isV12C06EntityId(monster.id))) {
     if (monster.mapId && mapId !== monster.mapId) {
       return {
         ok: false,
@@ -515,31 +554,54 @@ export function startCombatActivity(
   if (state.activity.type === 'c06_purification_idle') {
     stopV12C06PurificationIdle(state, resolvedNow);
   }
+  const coffinTier: Volume12C06CopperCoffinTier | undefined = isCopperCoffinEncounter
+    ? (options?.copperCoffinTier ?? 1)
+    : undefined;
+  const effectiveMonster =
+    isCopperCoffinEncounter && coffinTier
+      ? buildV12C06CopperCoffinRuntimeMonster(monster, coffinTier, mapId)
+      : monster;
+  // WP-D07 (C06-IC-A02): Always re-derive immutable prep snapshot directly from live GameState
+  // BEFORE setting state.activity to combat (so normalization inside snapshot builder never aborts the new encounter).
+  const coffinPrepSnapshot =
+    isCopperCoffinEncounter && coffinTier
+      ? buildV12C06CopperCoffinPrepSnapshot(state, resolvedNow)
+      : undefined;
   state.currentMapId = mapId;
   state.activity = {
     type: 'combat',
     mapId,
     monsterId,
-    targetTier: monster.tier,
-    autoContinue,
+    targetTier: effectiveMonster.tier,
+    autoContinue: isCopperCoffinEncounter ? false : autoContinue,
+    ...(coffinTier ? { copperCoffinTier: coffinTier } : {}),
   };
-  state.combat.activeMonsterId = monster.id;
-  state.combat.monsterHp = monster.hp;
-  state.combat.monsterMaxHp = monster.hp;
+  state.combat.activeMonsterId = effectiveMonster.id;
+  state.combat.monsterHp = effectiveMonster.hp;
+  state.combat.monsterMaxHp = effectiveMonster.hp;
   state.combat.playerAttackTimer = 0;
   state.combat.monsterAttackTimer = 0;
   state.combat.respawnTimer = 0;
-  state.combat.bossPhaseState = isMultiPhaseMonster(monster)
-    ? initBossPhaseRuntimeState(monster, {
-        v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster),
+  state.combat.bossPhaseState = isMultiPhaseMonster(effectiveMonster)
+    ? initBossPhaseRuntimeState(effectiveMonster, {
+        v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, effectiveMonster),
       })
     : undefined;
-  state.combat.c03Revival = initV12C03RevivalState(state, monster);
-  state.combat.c03Mech = initV12C03MechState(state, monster);
-  state.combat.c04Mech = initV12C04MechState(state, monster);
-  state.combat.c05Mech = initV12C05MechState(state, monster);
-  state.combat.c05TerminalMech = initV12C05TerminalMechState(state, monster);
-  state.combat.c06Mech = initV12C06BossMechState(state, monster);
+  state.combat.c03Revival = initV12C03RevivalState(state, effectiveMonster);
+  state.combat.c03Mech = initV12C03MechState(state, effectiveMonster);
+  state.combat.c04Mech = initV12C04MechState(state, effectiveMonster);
+  state.combat.c05Mech = initV12C05MechState(state, effectiveMonster);
+  state.combat.c05TerminalMech = initV12C05TerminalMechState(state, effectiveMonster);
+  state.combat.c06Mech = initV12C06BossMechState(state, effectiveMonster);
+  state.combat.c06CopperCoffin =
+    isCopperCoffinEncounter && coffinTier && coffinPrepSnapshot
+      ? initV12C06CopperCoffinState(
+          coffinTier,
+          mapId,
+          coffinPrepSnapshot,
+          resolvedNow
+        )
+      : undefined;
   state.combat.daoRuntime = undefined;
 
   // Auto-switch preset on boss if configured
@@ -591,9 +653,15 @@ export function applyCombatPlayerHpRecovery(
       : undefined;
   const c05Mods =
     c05ActiveMon && c05Mech ? getV12C05BossRuntimeModifiers(c05ActiveMon, c05Mech) : null;
+  const c06Coffin = state.combat.c06CopperCoffin;
+  const c06CoffinMods =
+    activeMonId && c06Coffin && isV12C06CopperCoffinBossId(activeMonId)
+      ? getV12C06CopperCoffinRuntimeModifiers(MONSTERS[activeMonId], c06Coffin)
+      : null;
   const suppressRatio = Math.max(
     c04Mods?.playerHealSuppressRatio ?? 0,
-    c05Mods?.playerHealSuppressRatio ?? 0
+    c05Mods?.playerHealSuppressRatio ?? 0,
+    c06CoffinMods?.playerHealSuppressRatio ?? 0
   );
   const effectiveHeal =
     suppressRatio > 0
@@ -806,6 +874,14 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
   }
   if (state.activity.type !== 'combat') return result;
   if (
+    snapshot?.isOfflineCombat &&
+    (isCopperCoffinBossTarget(state.activity.mapId, state.activity.monsterId) ||
+      isCopperCoffinBossTarget(undefined, state.combat.activeMonsterId))
+  ) {
+    abortCopperCoffinInFlightSession(state);
+    return result;
+  }
+  if (
     isLegacyCopperCoffinTarget(state.activity.mapId, state.activity.monsterId, undefined) ||
     isLegacyCopperCoffinTarget(undefined, state.combat.activeMonsterId, undefined)
   ) {
@@ -972,9 +1048,17 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
     return result;
   }
 
-  const monster = state.combat.activeMonsterId
+  const baseMonster = state.combat.activeMonsterId
     ? snapshot?.monster ?? getDisplayMonster(state, state.combat.activeMonsterId)
     : undefined;
+  const monster =
+    baseMonster && isV12C06CopperCoffinBossId(baseMonster.id) && state.combat.c06CopperCoffin
+      ? buildV12C06CopperCoffinRuntimeMonster(
+          baseMonster,
+          state.combat.c06CopperCoffin.tier,
+          state.combat.c06CopperCoffin.entryMapId
+        )
+      : baseMonster;
   if (!monster) {
     state.combat.respawnTimer = 0.5;
     return result;
@@ -1085,6 +1169,39 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
     });
     for (const l of c05Tick.logs) {
       appendLog(state, 'combat', l.message, l.highlight);
+    }
+  }
+  if (state.combat.c06CopperCoffin && isV12C06CopperCoffinBossId(monster.id)) {
+    const coffinTick = tickV12C06CopperCoffinMechanics(state, monster, dt, stats);
+    for (const l of coffinTick.logs) {
+      appendLog(state, 'combat', l.message, l.highlight);
+    }
+    if (coffinTick.directPlayerDamage > 0 && state.currentHp > 0) {
+      const applied = Math.min(state.currentHp, coffinTick.directPlayerDamage);
+      state.currentHp = Math.max(0, state.currentHp - applied);
+      if (state.currentHp > 0) {
+        tryAutoHeal(state, stats.maxHp, stats.maxQi);
+      }
+      if (state.currentHp <= 0) {
+        const retreatTarget = resolveCombatDefeatRetreatTarget(state, state.activity.mapId);
+        state.currentHp = Math.max(1, Math.round(stats.maxHp * 0.35));
+        state.activity = { type: 'idle' };
+        state.combat.activeMonsterId = null;
+        state.combat.bossPhaseState = undefined;
+        clearV12C03CombatRuntime(state);
+        clearV12C04CombatRuntime(state);
+        clearV12C05CombatRuntime(state);
+        clearV12C06CombatRuntime(state);
+        state.combat.daoRuntime = undefined;
+        state.currentMapId = retreatTarget.mapId;
+        appendLog(
+          state,
+          'combat',
+          `你不敌 ${monster.name} 机制冲击重伤败退，已自动撤回【${retreatTarget.mapName}】休整！`,
+          'cinnabar'
+        );
+        return result;
+      }
     }
   }
   if (state.combat.c06Mech) {
@@ -1245,7 +1362,8 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         state.combat.bossPhaseState = undefined;
         clearV12C03CombatRuntime(state);
         clearV12C04CombatRuntime(state);
-    clearV12C05CombatRuntime(state);
+        clearV12C05CombatRuntime(state);
+        clearV12C06CombatRuntime(state);
         state.combat.daoRuntime = undefined;
         if (retreatTarget.isV11SafeHub && !state.unlockedMaps.includes(retreatTarget.mapId)) {
           state.unlockedMaps.push(retreatTarget.mapId);
@@ -1585,6 +1703,46 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
             }
           }
         }
+      } else if (state.combat.c06CopperCoffin && isV12C06CopperCoffinBossId(monster.id)) {
+        const coffinMods = getV12C06CopperCoffinRuntimeModifiers(
+          monster,
+          state.combat.c06CopperCoffin
+        );
+        const coffinAdjusted = Math.max(
+          1,
+          Math.round(effectiveAttackDmg * (1 - coffinMods.playerOutputSuppressRatio))
+        );
+        const coffinDmgRes = applyV12C06CopperCoffinDamage(
+          monster,
+          state.combat.monsterHp,
+          coffinAdjusted,
+          state.combat.c06CopperCoffin
+        );
+        state.combat.monsterHp = coffinDmgRes.nextMonsterHp;
+        for (const l of coffinDmgRes.logs) {
+          appendLog(state, 'combat', l.message, l.highlight);
+        }
+        const totalDealt = coffinDmgRes.hpDamageDealt + coffinDmgRes.shieldDamageDealt;
+        dealtForLeech = totalDealt > 0 ? totalDealt : coffinAdjusted;
+        const shieldTag =
+          coffinDmgRes.shieldDamageDealt > 0
+            ? `（破盾 ${formatCompactCn(coffinDmgRes.shieldDamageDealt)}）`
+            : '';
+        state.combat.lastDamageText =
+          tags.length > 0
+            ? `${tags.join('·')} -${formatCompactCn(dealtForLeech)}`
+            : `-${formatCompactCn(dealtForLeech)}`;
+        const elTag =
+          elCalc.relation === 'overcome' && attackElement
+            ? `（${ELEMENT_LABELS[attackElement].name}克制${resonanceTag}）`
+            : '';
+        const moveLabel = skillUsed ? `施展【${skillUsed.name}】` : '挥招攻击';
+        appendLog(
+          state,
+          'combat',
+          `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(dealtForLeech)} 点${tags.length > 0 ? tags.join('/') : ''}伤害${shieldTag}。`,
+          isCrit || executeTriggered ? 'cinnabar' : comboTriggered ? 'gold' : undefined
+        );
       } else if (state.combat.c06Mech) {
         const c06Mods = getV12C06BossRuntimeModifiers(monster, state.combat.c06Mech);
         const c06Adjusted = Math.max(
@@ -1853,6 +2011,23 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
             const burst = applyV11CorruptionBurst(state, cRes.phaseCorruptionBurst, `${monster.name}·换阶`);
             if (burst.triggeredCriticalRetreat) return result;
           }
+        } else if (state.combat.c06CopperCoffin && isV12C06CopperCoffinBossId(monster.id)) {
+          const coffinMods = getV12C06CopperCoffinRuntimeModifiers(
+            monster,
+            state.combat.c06CopperCoffin
+          );
+          const coffinCounter = Math.max(
+            1,
+            Math.round(counterHit * (1 - coffinMods.playerOutputSuppressRatio))
+          );
+          const coffinRes = applyV12C06CopperCoffinDamage(
+            monster,
+            state.combat.monsterHp,
+            coffinCounter,
+            state.combat.c06CopperCoffin
+          );
+          state.combat.monsterHp = coffinRes.nextMonsterHp;
+          for (const l of coffinRes.logs) appendLog(state, 'combat', l.message, l.highlight);
         } else if (state.combat.c06Mech) {
           const c06Mods = getV12C06BossRuntimeModifiers(monster, state.combat.c06Mech);
           const c06Counter = Math.max(
@@ -1905,9 +2080,17 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         0,
         stats.def * (1 - ignoreDef) * (1 - postHitMods.playerDefSuppressRatio)
       );
+      const coffinAtkMods =
+        state.combat.c06CopperCoffin && isV12C06CopperCoffinBossId(monster.id)
+          ? getV12C06CopperCoffinRuntimeModifiers(monster, state.combat.c06CopperCoffin)
+          : null;
       let effectiveMonsterAtk =
         postHitMods.xiandiAtkOverride ??
-        effBossStats.atk * postHitMods.atkMult * c04Mods.atkMult * c05Mods.atkMult;
+        effBossStats.atk *
+          postHitMods.atkMult *
+          c04Mods.atkMult *
+          c05Mods.atkMult *
+          (coffinAtkMods?.bossAtkMult ?? 1);
       if (monster.id === V12_C05_PLATEAU_ID && state.combat.bossPhaseState?.currentPhaseIndex === 2) {
         const nodes = state.volume12?.altarFinalBattle?.nodesRemaining;
         if (Array.isArray(nodes) && nodes[1] === false) effectiveMonsterAtk *= 0.85;
@@ -2122,7 +2305,8 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         state.combat.bossPhaseState = undefined;
         clearV12C03CombatRuntime(state);
         clearV12C04CombatRuntime(state);
-    clearV12C05CombatRuntime(state);
+        clearV12C05CombatRuntime(state);
+        clearV12C06CombatRuntime(state);
         state.combat.daoRuntime = undefined;
         if (retreatTarget.isV11SafeHub && !state.unlockedMaps.includes(retreatTarget.mapId)) {
           state.unlockedMaps.push(retreatTarget.mapId);
@@ -2283,8 +2467,14 @@ function handleMonsterDefeated(
 
   recordBossCategoryKill(state, monster, 1);
 
+  const isCopperCoffinKill = isV12C06CopperCoffinBossId(monster.id);
+  const copperCoffinTierForVictory: Volume12C06CopperCoffinTier =
+    state.combat.c06CopperCoffin?.tier ??
+    (state.activity.type === 'combat' ? state.activity.copperCoffinTier : undefined) ??
+    1;
+
   const effRespawnSec = getEffectiveRespawnSec(monster);
-  if (effRespawnSec > 0) {
+  if (effRespawnSec > 0 && !isCopperCoffinKill) {
     if (!state.bossRespawns) state.bossRespawns = {};
     state.bossRespawns[monster.id] = resolvedNow + effRespawnSec * 1000;
   }
@@ -2337,7 +2527,7 @@ function handleMonsterDefeated(
     }
   }
 
-  if (isModEnabled(state, 'perfect_zhetian')) {
+  if (isModEnabled(state, 'perfect_zhetian') && !isCopperCoffinKill) {
     const bossCategory = resolveBossCategory(monster);
     const marrowId = bossCategory ? BOSS_CATEGORY_TO_MARROW_ID[bossCategory] : undefined;
     if (marrowId && ITEMS[marrowId]) {
@@ -2389,7 +2579,20 @@ function handleMonsterDefeated(
   clearV12C04CombatRuntime(state);
     clearV12C05CombatRuntime(state);
   clearV12C06CombatRuntime(state);
-  if (monster.isV12C06Entity || isV12C06EntityId(monster.id)) {
+  if (isCopperCoffinKill) {
+    const coffinVictory = settleV12C06CopperCoffinVictory(state, {
+      tier: copperCoffinTierForVictory,
+      now: resolvedNow,
+    });
+    if (coffinVictory.message) {
+      appendLog(
+        state,
+        'realm',
+        coffinVictory.message,
+        coffinVictory.ok ? (coffinVictory.isFirstClear ? 'gold' : 'jade') : 'cinnabar'
+      );
+    }
+  } else if (monster.isV12C06Entity || isV12C06EntityId(monster.id)) {
     const c06Victory = settleV12C06CombatVictory(state, {
       monsterId: monster.id,
       now: resolvedNow,

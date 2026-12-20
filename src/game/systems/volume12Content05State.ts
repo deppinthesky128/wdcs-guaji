@@ -382,10 +382,10 @@ export function sanitizeV12C05AttributeGrowthState(
     }
   }
 
-  // Also reconcile verified wired IMPL-A + IMPL-B C06 unified reward txKeys
-  // (`c06_once:*`, `c06_repeat:*`, `c06_kill:*`, `c06_idle:*`) strictly using frozen
-  // C06 reward amounts and mathematical bounds (never trusting arbitrary saved numbers
-  // or unwired future IMPL-C/D/E categories such as copper coffin or achievement backfill).
+  // Also reconcile verified wired IMPL-A + IMPL-B + IMPL-D C06 unified reward txKeys
+  // (`c06_once:*`, `c06_repeat:*`, `c06_kill:*`, `c06_idle:*`, `c06_coffin_repeat:*`) strictly using
+  // frozen C06 reward amounts and mathematical bounds (never trusting arbitrary saved numbers
+  // or unwired future IMPL-E categories such as achievement backfill).
   const C06_WIRED_ONCE_CATS = new Set([
     'c06_explore_main',
     'c06_explore_side',
@@ -395,7 +395,14 @@ export function sanitizeV12C05AttributeGrowthState(
     'c06_side_quest',
     'c06_puzzle',
     'c06_purification_boss',
+    'c06_copper_coffin_first',
   ]);
+  const C06_COFFIN_REPEAT_UNITS_BY_TIER: Record<string, number> = {
+    t1: 5000,
+    t2: 12000,
+    t3: 25000,
+    t4: 60000,
+  };
   const C06_IDLE_UNITS_PER_HOUR: Record<string, number> = {
     'EX-01': 3250,
     'EX-02': 5000,
@@ -475,6 +482,28 @@ export function sanitizeV12C05AttributeGrowthState(
           const minUnits = Math.floor((settledCycles * unitsPerHour) / 60);
           const maxUnits = Math.ceil((settledCycles * unitsPerHour) / 60);
           if (units < minUnits || units > maxUnits) continue;
+          if (!Number.isSafeInteger(verifiedEarnedUnits + units)) break;
+          verifiedEarnedUnits += units;
+          claimedIds.push(rawTx);
+          seen.add(rawTx);
+        } else if (rawTx.startsWith('c06_coffin_repeat:')) {
+          // Format: c06_coffin_repeat:t${tier}:${ts}:${killSeq}
+          const parts = rawTx.slice('c06_coffin_repeat:'.length).split(':');
+          if (parts.length !== 3) continue;
+          const [tierKey, tsStr, seqStr] = parts;
+          const units = C06_COFFIN_REPEAT_UNITS_BY_TIER[tierKey];
+          if (!units) continue;
+          const tsVal = Number(tsStr);
+          const seqVal = Number(seqStr);
+          if (
+            !Number.isSafeInteger(tsVal) ||
+            tsVal < 0 ||
+            tsVal > MAX_CLOCK ||
+            !Number.isSafeInteger(seqVal) ||
+            seqVal <= 0
+          ) {
+            continue;
+          }
           if (!Number.isSafeInteger(verifiedEarnedUnits + units)) break;
           verifiedEarnedUnits += units;
           claimedIds.push(rawTx);

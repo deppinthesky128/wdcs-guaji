@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
-import { GameState, Volume12C06PurificationZoneId } from '../game/types';
+import {
+  GameState,
+  Volume12C06CopperCoffinTier,
+  Volume12C06PurificationZoneId,
+} from '../game/types';
 import {
   V12_C06_MAP_DESCRIPTOR_MAP,
   VOLUME12_C06_MATERIALS,
 } from '../game/data/volume12Content06FrozenData';
 import { getItemCount } from '../game/systems/inventorySystem';
 import {
+  getV12C06CopperCoffinOverview,
   getV12C06PurificationOverview,
   getV12C06RefinementAndPrepOverview,
   getV12C06StoryOverview,
@@ -22,7 +27,8 @@ export interface Volume12C06StoryPanelProps {
     | 'puzzles'
     | 'materials'
     | 'refinement'
-    | 'threeEraPrep';
+    | 'threeEraPrep'
+    | 'copperCoffin';
   onTravelC06Map?: (mapId: string) => void;
   onDiscoverC06HiddenNode?: (nodeId: string) => void;
   onStartC06ExploreNode?: (nodeId: string) => void;
@@ -33,6 +39,7 @@ export interface Volume12C06StoryPanelProps {
   onStartC06PurificationIdle?: (zoneId: Volume12C06PurificationZoneId) => void;
   onStopC06PurificationIdle?: () => void;
   onStartC06Combat?: (mapId: string, monsterId: string) => void;
+  onStartC06CopperCoffin?: (mapId: string, tier: Volume12C06CopperCoffinTier) => void;
   onExecuteC06Refinement?: (
     recipeId: string,
     mode: V12C06RefinementBatchMode,
@@ -61,16 +68,25 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
   onStartC06PurificationIdle,
   onStopC06PurificationIdle,
   onStartC06Combat,
+  onStartC06CopperCoffin,
   onExecuteC06Refinement,
 }) => {
   const overview = getV12C06StoryOverview(state);
   const purification = getV12C06PurificationOverview(state);
   const refAndPrep = getV12C06RefinementAndPrepOverview(state);
+  const copperCoffin = getV12C06CopperCoffinOverview(state);
   const [selectedMapId, setSelectedMapId] = useState<string>(
     overview.maps[0]?.mapId ?? 'map_v12_c06_ex01_ember_plains'
   );
   const [activeSubTab, setActiveSubTab] = useState<
-    'maps' | 'purification' | 'quests' | 'puzzles' | 'materials' | 'refinement' | 'threeEraPrep'
+    | 'maps'
+    | 'purification'
+    | 'quests'
+    | 'puzzles'
+    | 'materials'
+    | 'refinement'
+    | 'threeEraPrep'
+    | 'copperCoffin'
   >(initialSubTab);
 
   const selectedMap =
@@ -96,10 +112,10 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-[#E8C98A]">
-            第十二卷·终极篇【诸世长生】（CONTENT-06 IMPL-B · 地图剧情 / 净世挂机 / 净世征战 / 四大区域首领）
+            第十二卷·终极篇【诸世长生】（CONTENT-06 IMPL-D · 地图剧情 / 净世挂机征战 / 万道归源 / 三世铜棺四档试炼）
           </h3>
           <p className="text-[11px] text-[#9E9689]">
-            真结局【永久破源 (shatter_origin)】后长期成长篇 · 已开放 9 图剧情探索、4 档净世挂机（60s 整数余数守恒）、16 种残余敌人与 4 尊区域首领；材料兑换 / 铜棺四档挑战将于后续阶段开放。
+            真结局【永久破源 (shatter_origin)】后长期成长篇 · 已开放 9 图剧情探索、4 档净世挂机、16 种残余敌人、4 尊区域首领、6 条万道归源配方、三世调查与三世铜棺 I~IV 档终极试炼；终极装备、超脱丹药上限与历史成就补发将于 IMPL-E 开放。
           </p>
         </div>
         <div
@@ -153,17 +169,19 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
         data-testid="v12-c06-pending-modules-notice"
         className="p-2 bg-[#171A24] border border-[#C9A96E]/20 rounded-xs text-[11px] text-[#B8B0A0] space-y-0.5"
       >
-        <div className="text-[#C9A96E] font-medium">后续阶段开放模块（当前仍保持关闭与只读提示）：</div>
+        <div className="text-[#C9A96E] font-medium">后续阶段开放模块（IMPL-E 仍保持关闭与只读提示）：</div>
         <div>
-          • 三世铜棺四档终极挑战战斗 / 终极装备合成 / 超脱丹药上限突破：IMPL-D 开放（暂不结算 24,000 点铜棺首通权益）
+          • 终极装备（掉落 / 兑换 / 共鸣 / 强化）与超脱丹药上限突破：IMPL-E 开放（当前铜棺胜利仅结算本源属性点与铜棺印记）
         </div>
         <div>
-          • 历史成就追溯补发 / 完整终局终端 UI：IMPL-E 开放（暂不结算 10,000 点成就权益）
+          • 历史成就追溯补发（10,000 点）与完整终局终端 UI：IMPL-E 开放
         </div>
       </div>
 
-      {/* Live Purification Idle & Region Boss Mechanism HUD */}
-      {(state.activity.type === 'c06_purification_idle' || purification.activeBossMech) && (
+      {/* Live Purification Idle, Region Boss & Copper Coffin Mechanism HUD */}
+      {(state.activity.type === 'c06_purification_idle' ||
+        purification.activeBossMech ||
+        copperCoffin.activeSession) && (
         <div
           data-testid="v12-c06-live-hud"
           className="p-2.5 bg-[#121D1A] border border-[#67B996]/35 rounded-xs text-[11px] space-y-1"
@@ -197,6 +215,37 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
                 : ''}
             </div>
           )}
+          {copperCoffin.activeSession && (
+            <div data-testid="v12-c06-copper-coffin-live-hud" className="text-[#F5D89C] space-y-0.5">
+              <div>
+                三世铜棺激战中（仅在线）：第 {copperCoffin.activeSession.tierCode} 档·
+                {copperCoffin.activeSession.tierName} · 阶段 {copperCoffin.activeSession.phase}/
+                {copperCoffin.tiers.find((t) => t.tier === copperCoffin.activeSession?.tier)?.stat.stageCount ??
+                  copperCoffin.activeSession.tier}
+                {copperCoffin.activeSession.shieldHp > 0
+                  ? ` · 护盾 ${Math.round(copperCoffin.activeSession.shieldHp).toLocaleString()}`
+                  : ''}
+                {copperCoffin.activeSession.outputSuppressRemainingSec > 0
+                  ? ` · 输出压制 ${copperCoffin.activeSession.outputSuppressRemainingSec.toFixed(1)}s`
+                  : ''}
+                {copperCoffin.activeSession.recoverySuppressRemainingSec > 0
+                  ? ` · 回复压制 ${copperCoffin.activeSession.recoverySuppressRemainingSec.toFixed(1)}s`
+                  : ''}
+                {copperCoffin.activeSession.finalStageAtkBoostApplied
+                  ? ` · 终段攻强 +${Math.round(copperCoffin.activeSession.finalStageAtkBoostPct * 100)}%`
+                  : ''}
+              </div>
+              <div className="text-[10px] text-[#C8C0B0]">
+                本场锁定准备快照：
+                {copperCoffin.activeSession.prepSnapshot.activeLabels.length > 0
+                  ? copperCoffin.activeSession.prepSnapshot.activeLabels.join('、')
+                  : '无（1.00 倍基准）'}
+                {copperCoffin.activeSession.counterTriggers > 0
+                  ? ` · 已触发反制 ${copperCoffin.activeSession.counterTriggers} 次`
+                  : ''}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -211,6 +260,7 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
             { id: 'materials', label: '材料与原初总账' },
             { id: 'refinement', label: '万道归源 (6配方)' },
             { id: 'threeEraPrep', label: '三世调查与准备' },
+            { id: 'copperCoffin', label: '三世铜棺试炼 (I~IV档)' },
           ] as const
         ).map((tab) => (
           <button
@@ -710,7 +760,7 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
       {activeSubTab === 'threeEraPrep' && (
         <div data-testid="v12-c06-three-era-prep-tab" className="space-y-2.5 text-[11px]">
           <div className="text-xs font-medium text-[#E2C896]">
-            三世溯源调查与铜棺战斗准备快照（只读预览 · 铜棺挑战将于 IMPL-D 开放）
+            三世溯源调查与铜棺战斗准备快照（IMPL-D 开战时按当前真实存档重算并锁定）
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
             {(
@@ -775,6 +825,139 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
                 ? refAndPrep.prepSnapshot.activeLabels.join('、')
                 : '无（按未调查 1.00 倍基准进场）'}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 7: 三世铜棺四档终极试炼 (IMPL-D WP-D29) */}
+      {activeSubTab === 'copperCoffin' && (
+        <div data-testid="v12-c06-copper-coffin-tab" className="space-y-3 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs font-medium text-[#E2C896]">
+              祭道之上·三世铜棺之主（唯一首领实体 · I~IV 档四重终极试炼 · 仅支持在线挑战）
+            </div>
+            <div className="flex flex-wrap gap-2 text-[10px] font-num">
+              <span className="px-2 py-0.5 rounded-xs bg-[#171B24] border border-[#C9A96E]/35 text-[#F0D59B]">
+                最高首通：{copperCoffin.highestClearedTier}/4 档
+              </span>
+              <span className="px-2 py-0.5 rounded-xs bg-[#152822] border border-[#67B996]/35 text-[#67B996]">
+                铜棺印记：×{copperCoffin.marksCount}
+              </span>
+              <span
+                data-testid="v12-c06-copper-coffin-cooldown"
+                className={`px-2 py-0.5 rounded-xs border ${
+                  copperCoffin.respawnRemainingSec > 0
+                    ? 'bg-[#261818] border-[#D58C8C]/40 text-[#E8A0A0]'
+                    : 'bg-[#152822] border-[#67B996]/35 text-[#67B996]'
+                }`}
+              >
+                {copperCoffin.respawnRemainingSec > 0
+                  ? `共享冷却剩余：${copperCoffin.respawnRemainingSec}s`
+                  : '共享冷却：就绪'}
+              </span>
+            </div>
+          </div>
+
+          <div className="p-2 bg-[#171A24] border border-[#C9A96E]/25 rounded-xs text-[10px] text-[#B8B0A0] space-y-0.5">
+            <div>
+              在线规则：三世铜棺禁止离线挂机与自动结算，离线或读档将安全终止进行中挑战（0 奖励）；全四档共用单一冷却（60/90/120/180 分钟），切换档位不可绕过。
+            </div>
+            <div>
+              准备快照（开战实时重算并锁定）：输出压制 ×{copperCoffin.prepSnapshot.multipliers.outputSuppressMult} · 回复压制 ×
+              {copperCoffin.prepSnapshot.multipliers.recoverySuppressMult} · 反制伤害 ×
+              {copperCoffin.prepSnapshot.multipliers.counterDamageMult} · 护盾/自愈 ×
+              {copperCoffin.prepSnapshot.multipliers.shieldMult}
+            </div>
+            <div className="text-[#D5A36A]">
+              IMPL-E 边界：终极装备（掉落 / 兑换 / 共鸣 / 强化）与超脱丹药上限突破当前保持关闭，胜利后仅发放冻结本源属性点与铜棺印记。
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {copperCoffin.tiers.map((entry) => {
+              const disabled =
+                isTerminalReadOnly || !entry.access.allowed || !onStartC06CopperCoffin;
+              return (
+                <div
+                  key={entry.tier}
+                  data-testid={`v12-c06-copper-coffin-tier-${entry.tier}`}
+                  className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/12 rounded-xs space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#F5EFE3] font-semibold">
+                      第 {entry.stat.code} 档 · {entry.stat.name}（{entry.stat.stageCount} 阶段）
+                    </span>
+                    <span
+                      className={`px-1.5 py-0.5 text-[10px] rounded-xs ${
+                        entry.firstCleared
+                          ? 'bg-[#152822] text-[#67B996]'
+                          : entry.access.allowed
+                          ? 'bg-[#262015] text-[#F0D59B]'
+                          : 'bg-[#231A1A] text-[#A8A090]'
+                      }`}
+                    >
+                      {entry.firstCleared ? '已首通 ✓' : entry.access.allowed ? '可挑战' : '未解锁/冷却中'}
+                    </span>
+                  </div>
+                  <div className="text-[10px] text-[#9E9689] font-num">
+                    HP {entry.stat.stats.hp.toExponential(2)} · ATK {entry.stat.stats.atk.toExponential(2)} · DEF{' '}
+                    {entry.stat.stats.def.toExponential(2)} · 建议 TTK {entry.stat.targetTtkSecRange[0]}~
+                    {entry.stat.targetTtkSecRange[1]}s
+                  </div>
+                  <div className="text-[10px] text-[#B8B0A0]">
+                    机制：
+                    {[
+                      entry.mech.outputSuppress ? entry.mech.outputSuppress.name : null,
+                      entry.mech.quakeBurst ? entry.mech.quakeBurst.name : null,
+                      entry.mech.recoverySuppress ? entry.mech.recoverySuppress.name : null,
+                      entry.mech.counterAttack
+                        ? `${entry.mech.counterAttack.name}(上限${entry.mech.counterAttack.maxTriggers}次)`
+                        : null,
+                      entry.mech.shieldTriggers.length > 0
+                        ? `护盾(${entry.mech.shieldTriggers.map((s) => `${s.atHpPct}%`).join('/')})`
+                        : null,
+                      entry.mech.healTriggers.length > 0
+                        ? `一次性自愈(${entry.mech.healTriggers.map((h) => `${h.atHpPct}%`).join('/')})`
+                        : null,
+                      entry.mech.finalStageAtkBoostPct > 0
+                        ? `终段攻强+${Math.round(entry.mech.finalStageAtkBoostPct * 100)}%`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </div>
+                  <div className="text-[10px] text-[#E2C896] font-num">
+                    首通 +{entry.reward.firstClearAttrPoints} 点 · 重复 +{entry.reward.repeatAttrPoints} 点 · 印记 ×
+                    {entry.reward.copperCoffinMarks} · 冷却 {Math.round(entry.reward.sharedRespawnSec / 60)} 分钟
+                  </div>
+                  <div className="text-[10px] text-[#8E8677]">状态：{entry.access.reason}</div>
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
+                    <button
+                      type="button"
+                      data-testid={`v12-c06-copper-coffin-start-canonical-${entry.tier}`}
+                      disabled={disabled}
+                      onClick={() =>
+                        onStartC06CopperCoffin?.(copperCoffin.canonicalArenaMapId, entry.tier)
+                      }
+                      className="px-2 py-0.5 text-[10px] rounded-xs border bg-[#2B1F16] text-[#F0C886] border-[#C9A96E]/50 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                      祭坛入口挑战（第 {entry.stat.code} 档）
+                    </button>
+                    <button
+                      type="button"
+                      data-testid={`v12-c06-copper-coffin-start-legacy-${entry.tier}`}
+                      disabled={disabled}
+                      onClick={() =>
+                        onStartC06CopperCoffin?.(copperCoffin.legacyCompatMapId, entry.tier)
+                      }
+                      className="px-2 py-0.5 text-[10px] rounded-xs border bg-[#1A2633] text-[#8AC4F2] border-[#8AC4F2]/40 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                      旧入口兼容挑战
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}

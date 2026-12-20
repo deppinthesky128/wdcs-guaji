@@ -155,6 +155,7 @@ interface Volume12ViewProps {
   onStartC06PurificationIdle?: (zoneId: 'EX-01' | 'EX-02' | 'EX-03' | 'EX-04') => void;
   onStopC06PurificationIdle?: () => void;
   onStartC06Combat?: (mapId: string, monsterId: string) => void;
+  onStartC06CopperCoffin?: (mapId: string, tier: 1 | 2 | 3 | 4) => void;
   onExecuteC06Refinement?: (
     recipeId: string,
     mode: '1' | '10' | '100' | 'custom' | 'max',
@@ -203,6 +204,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onStartC06PurificationIdle,
   onStopC06PurificationIdle,
   onStartC06Combat,
+  onStartC06CopperCoffin,
   onExecuteC06Refinement,
 }) => {
   const entryGate = checkVolume12EntryEligibility(state);
@@ -3675,6 +3677,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
         onStartC06PurificationIdle={onStartC06PurificationIdle}
         onStopC06PurificationIdle={onStopC06PurificationIdle}
         onStartC06Combat={onStartC06Combat}
+        onStartC06CopperCoffin={onStartC06CopperCoffin}
         onExecuteC06Refinement={onExecuteC06Refinement}
       />
 

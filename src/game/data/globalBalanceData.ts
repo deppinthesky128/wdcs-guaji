@@ -1,5 +1,5 @@
 import { MapDefinition, MonsterDefinition } from '../types';
-import { isV12C06EntityId } from './volume12Content06FrozenData';
+import { isV12C06CopperCoffinBossId, isV12C06EntityId } from './volume12Content06FrozenData';
 
 export interface RealmTierStats {
   hp: number;
@@ -348,7 +348,7 @@ export function applyModGlobalMonsterCalibration(
 ): MonsterDefinition {
   if (monster.isV11WeirdEntity) return monster;
   if (monster.isV12PlateauEntity) return monster;
-  if (monster.isV12C06Entity || isV12C06EntityId(monster.id)) return monster;
+  if (monster.isV12C06Entity || isV12C06EntityId(monster.id) || isV12C06CopperCoffinBossId(monster.id)) return monster;
   if (monster.isSpecialBoss) return monster;
   if (monster.bossCategory === 'jidao' || monster.bossCategory === 'beyond_jidao') {
     return calibrateBeyondR29SequentialBoss(monster);

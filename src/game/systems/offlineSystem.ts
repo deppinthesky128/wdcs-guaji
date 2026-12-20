@@ -26,8 +26,11 @@ import { isV12C06EntityId } from '../data/volume12Content06FrozenData';
 import { settleV12C05CombatVictoryRewards } from './volume12Content05System';
 import { settleV12C06PurificationIdleCycles } from './volume12Content06System';
 import {
+  abortCopperCoffinInFlightSession,
+  isCopperCoffinBossTarget,
   isLegacyCopperCoffinTarget,
   sanitizeLegacyCopperCoffinActivity,
+  V12_C06_COPPER_COFFIN_ONLINE_ONLY_REASON,
   V12_C06_COPPER_COFFIN_UNAVAILABLE_REASON,
 } from './volume12Content06State';
 import { getElementCombatMultiplier } from './elementSystem';
@@ -894,6 +897,19 @@ function calculateAndApplyOfflineProgressInternal(
     const monster = getDisplayMonster(state, combatActivity.monsterId) ?? MONSTERS[combatActivity.monsterId];
     let stoppedLegacyCopperCoffin = false;
     if (
+      isCopperCoffinBossTarget(combatActivity.mapId, combatActivity.monsterId) ||
+      isCopperCoffinBossTarget(undefined, state.combat?.activeMonsterId)
+    ) {
+      const stopRes = abortCopperCoffinInFlightSession(state, V12_C06_COPPER_COFFIN_ONLINE_ONLY_REASON);
+      if (stopRes.stopped) {
+        stoppedLegacyCopperCoffin = true;
+        kills = 0;
+        retreatedSafely = true;
+        retreatReason = V12_C06_COPPER_COFFIN_ONLINE_ONLY_REASON;
+        activitySummary =
+          '【三世铜棺之主】为在线专属四档终极试炼，已安全中止离线活动并释放活动槽，未结算任何奖励';
+      }
+    } else if (
       isLegacyCopperCoffinTarget(combatActivity.mapId, combatActivity.monsterId, monster?.mapId) ||
       isLegacyCopperCoffinTarget(undefined, state.combat?.activeMonsterId, undefined)
     ) {

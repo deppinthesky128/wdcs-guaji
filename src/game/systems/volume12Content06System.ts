@@ -10,6 +10,7 @@ import type {
   PuzzleDefinition,
   Volume12C06CopperCoffinPrepMultipliers,
   Volume12C06CopperCoffinPrepSnapshot,
+  Volume12C06CopperCoffinTier,
   Volume12C06MapCode,
   Volume12C06MapId,
   Volume12C06ModuleKey,
@@ -21,7 +22,15 @@ import type {
   Volume12C06ThreeEraStoryEvidence,
 } from '../types';
 import {
+  V12_C06_CANONICAL_COPPER_COFFIN_MAP_ID,
+  V12_C06_COPPER_COFFIN_TIER_GATES,
+  V12_C06_COPPER_COFFIN_TIER_MECHS,
+  V12_C06_COPPER_COFFIN_TIER_REWARDS,
+  V12_C06_COPPER_COFFIN_TIER_STATS,
+  V12_C06_COPPER_COFFIN_TIERS,
   V12_C06_INTEGER_SETTLEMENT_AUTHORITY,
+  V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID,
+  V12_C06_LEGACY_COPPER_COFFIN_MAP_ID,
   V12_C06_MAIN_QUEST_MAP,
   V12_C06_MAP_CODE_TO_ID,
   V12_C06_MAP_DESCRIPTOR_MAP,
@@ -990,6 +999,15 @@ export function evaluateV12C06QuestStatus(
       };
     }
     if (o.type === 'boss_tier_clear' || t.includes('special_boss_copper_coffin_lord')) {
+      if (V12_C06_MODULE_WIRING.copperCoffinChallenge) {
+        const tier1Cleared = Boolean(c06?.copperCoffin?.tierFirstCleared?.[1]);
+        return {
+          targetId: t,
+          description: o.description,
+          completed: tier1Cleared,
+          blockedByUnwiredModule: false,
+        };
+      }
       // C06-IB-A06 (IMPL-C): Decouple EX-Q08 story completion & EX-B01 arrival from unwired
       // copperCoffinChallenge without forging any Copper Coffin clear record or reward!
       if (
@@ -2631,7 +2649,7 @@ export function buildV12C06CopperCoffinPrepSnapshot(
   const eligible = modEnabled && eligibility.eligible && modAccess.operationAllowed;
 
   if (state.volume12?.c06) {
-    reconcileV12C06SaveNormalization(state, ts);
+    reconcileV12C06SaveNormalization(state, ts, { preserveInFlightCopperCoffin: true });
   }
   const c06 = state.volume12?.c06;
   const proofs: Readonly<Volume12C06ThreeEraProofs> = Object.freeze(
@@ -2767,5 +2785,354 @@ export function getV12C06RefinementAndPrepOverview(state: GameState, now?: numbe
     prepAuthority: V12_C06_THREE_ERA_PREP_AUTHORITY,
     recentTxCount: state.volume12?.c06?.refinementTxHistory?.length ?? 0,
     moduleWiring: V12_C06_MODULE_WIRING,
+  };
+}
+
+// ============================================================================
+// IMPL-D (WP-D04 ~ WP-D22 / WP-D29):
+// Four-Tier Copper Coffin Gate Authority, Atomic Victory Settlement, Single Shared Cooldown,
+// and Minimal Usable UI Overview
+// ============================================================================
+
+export interface V12C06CopperCoffinTierAccessResult {
+  tier: Volume12C06CopperCoffinTier;
+  code: 'I' | 'II' | 'III' | 'IV';
+  name: string;
+  allowed: boolean;
+  gateUnlocked: boolean;
+  onCooldown: boolean;
+  respawnRemainingSec: number;
+  sharedRespawnUntil: number | null;
+  missingGates: string[];
+  reason: string;
+}
+
+export function evaluateV12C06CopperCoffinTierAccess(
+  state: GameState,
+  tier: Volume12C06CopperCoffinTier,
+  now?: number
+): V12C06CopperCoffinTierAccessResult {
+  const ts = now ?? getDeterministicStateNow(state);
+  const gateCfg = V12_C06_COPPER_COFFIN_TIER_GATES[tier];
+  const writeGate = checkGlobalSaveWriteAccess(state, ts, `挑战三世铜棺之主·${gateCfg.code}档`);
+  if (!writeGate.allowed) {
+    return {
+      tier,
+      code: gateCfg.code,
+      name: gateCfg.name,
+      allowed: false,
+      gateUnlocked: false,
+      onCooldown: false,
+      respawnRemainingSec: 0,
+      sharedRespawnUntil: null,
+      missingGates: ['save_read_only'],
+      reason: writeGate.reason ?? '当前存档处于只读保护状态，禁止挑战三世铜棺之主。',
+    };
+  }
+  if (!state.settings?.enabledMods?.perfect_zhetian) {
+    return {
+      tier,
+      code: gateCfg.code,
+      name: gateCfg.name,
+      allowed: false,
+      gateUnlocked: false,
+      onCooldown: false,
+      respawnRemainingSec: 0,
+      sharedRespawnUntil: null,
+      missingGates: ['mod:perfect_zhetian'],
+      reason: '未启用《完美/遮天》扩展包，无法挑战三世铜棺之主。',
+    };
+  }
+  const modAccess = resolveV12C06ModuleAccess(state, 'copperCoffinChallenge');
+  if (!modAccess.operationAllowed) {
+    return {
+      tier,
+      code: gateCfg.code,
+      name: gateCfg.name,
+      allowed: false,
+      gateUnlocked: false,
+      onCooldown: false,
+      respawnRemainingSec: 0,
+      sharedRespawnUntil: null,
+      missingGates: [modAccess.denialCode],
+      reason: modAccess.reason,
+    };
+  }
+
+  const c06 = ensureV12C06State(state);
+  const completedQuests = new Set(c06.completedQuests ?? []);
+  const missingGates: string[] = [];
+
+  for (const req of gateCfg.requires) {
+    if (req === 'v12_true_ending_shatter_origin') {
+      continue; // Already verified by resolveV12C06ModuleAccess
+    }
+    if (req.startsWith('quest_complete:')) {
+      const qId = req.slice('quest_complete:'.length);
+      if (!completedQuests.has(qId)) {
+        missingGates.push(`完成主线任务【${qId}】`);
+      }
+    } else if (req.startsWith('boss_tier_clear:tier_')) {
+      const prevTier = Number(req.slice('boss_tier_clear:tier_'.length)) as Volume12C06CopperCoffinTier;
+      if (!c06.copperCoffin.tierFirstCleared[prevTier]) {
+        missingGates.push(`首次击败铜棺 ${V12_C06_COPPER_COFFIN_TIER_STATS[prevTier].code} 档`);
+      }
+    } else if (req.startsWith('three_era_proof:')) {
+      const era = req.slice('three_era_proof:'.length) as 'past' | 'present' | 'future';
+      if (!c06.threeEraProofs[era]) {
+        const eraLabel = era === 'past' ? '过去之世' : era === 'present' ? '现在之世' : '未来之世';
+        missingGates.push(`完成【${eraLabel}】三世溯源实证`);
+      }
+    }
+  }
+
+  const gateUnlocked = missingGates.length === 0;
+  const rawRespawn = state.bossRespawns?.[V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID] ?? 0;
+  const sharedRespawnUntil =
+    typeof rawRespawn === 'number' && Number.isFinite(rawRespawn) && rawRespawn > 0
+      ? Math.floor(rawRespawn)
+      : null;
+  const onCooldown = sharedRespawnUntil !== null && sharedRespawnUntil > ts;
+  const respawnRemainingSec = onCooldown ? Math.ceil((sharedRespawnUntil! - ts) / 1000) : 0;
+
+  if (!gateUnlocked) {
+    return {
+      tier,
+      code: gateCfg.code,
+      name: gateCfg.name,
+      allowed: false,
+      gateUnlocked: false,
+      onCooldown,
+      respawnRemainingSec,
+      sharedRespawnUntil,
+      missingGates,
+      reason: `尚未满足铜棺 ${gateCfg.code} 档【${gateCfg.name}】解锁条件：缺少 ${missingGates.join('、')}。`,
+    };
+  }
+  if (onCooldown) {
+    return {
+      tier,
+      code: gateCfg.code,
+      name: gateCfg.name,
+      allowed: false,
+      gateUnlocked: true,
+      onCooldown: true,
+      respawnRemainingSec,
+      sharedRespawnUntil,
+      missingGates: [],
+      reason: `【三世铜棺之主】四档共享冷却中，剩余 ${respawnRemainingSec} 秒（切换档位不可重置冷却）。`,
+    };
+  }
+  return {
+    tier,
+    code: gateCfg.code,
+    name: gateCfg.name,
+    allowed: true,
+    gateUnlocked: true,
+    onCooldown: false,
+    respawnRemainingSec: 0,
+    sharedRespawnUntil,
+    missingGates: [],
+    reason: `已满足铜棺 ${gateCfg.code} 档【${gateCfg.name}】在线挑战条件。`,
+  };
+}
+
+export interface V12C06CopperCoffinVictorySettlementResult {
+  ok: boolean;
+  tier: Volume12C06CopperCoffinTier;
+  isFirstClear: boolean;
+  creditedUnits: number;
+  creditedPoints: number;
+  marksGranted: number;
+  sharedRespawnSec: number;
+  sharedRespawnUntil: number | null;
+  equipmentDropped: null;
+  futureEquipmentDropClosed: true;
+  reasonCode: string;
+  message: string;
+}
+
+/**
+ * WP-D18 ~ WP-D22: Atomic victory settlement for Four-Tier Copper Coffin Trials.
+ * - First clear grants ONLY firstClearAttrPoints (2000/4000/7000/11000) + marks (1/3/8/20),
+ *   strictly EXCLUDING repeat points.
+ * - Repeat clear grants repeatAttrPoints (500/1200/2500/6000) + marks (1/3/8/20).
+ * - Full-bag / atomic failure rolls back everything (0 marks, 0 attr points, 0 fake first clear, 0 respawn).
+ * - Sets single shared cooldown `state.bossRespawns['special_boss_copper_coffin_lord']` (3600/5400/7200/10800s).
+ * - Strictly blocks future IMPL-E terminal equipment random drop (`equipmentDropped: null`).
+ */
+export function settleV12C06CopperCoffinVictory(
+  state: GameState,
+  params: {
+    tier: Volume12C06CopperCoffinTier;
+    now?: number;
+    inventorySlotCap?: number;
+  }
+): V12C06CopperCoffinVictorySettlementResult {
+  const ts = params.now ?? getDeterministicStateNow(state);
+  const tier = params.tier;
+  const rewCfg = V12_C06_COPPER_COFFIN_TIER_REWARDS[tier];
+  const statCfg = V12_C06_COPPER_COFFIN_TIER_STATS[tier];
+
+  if (!rewCfg || !statCfg) {
+    return {
+      ok: false,
+      tier,
+      isFirstClear: false,
+      creditedUnits: 0,
+      creditedPoints: 0,
+      marksGranted: 0,
+      sharedRespawnSec: 0,
+      sharedRespawnUntil: null,
+      equipmentDropped: null,
+      futureEquipmentDropClosed: true,
+      reasonCode: 'INVALID_TIER',
+      message: '非法铜棺挑战档位，拒绝结算。',
+    };
+  }
+
+  const modAccess = resolveV12C06ModuleAccess(state, 'copperCoffinChallenge');
+  if (!modAccess.operationAllowed) {
+    return {
+      ok: false,
+      tier,
+      isFirstClear: false,
+      creditedUnits: 0,
+      creditedPoints: 0,
+      marksGranted: 0,
+      sharedRespawnSec: 0,
+      sharedRespawnUntil: null,
+      equipmentDropped: null,
+      futureEquipmentDropClosed: true,
+      reasonCode: modAccess.denialCode,
+      message: modAccess.reason,
+    };
+  }
+
+  const c06 = ensureV12C06State(state);
+  const firstClearSourceId = rewCfg.firstClearRewardSourceId;
+  const alreadyFirstCleared =
+    Boolean(c06.copperCoffin.tierFirstCleared[tier]) ||
+    c06.claimedC06OnceRewardIds.includes(firstClearSourceId);
+  const isFirstClear = !alreadyFirstCleared;
+
+  const killSeq = Math.max(1, state.codex?.monsters?.[V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID] ?? 1);
+  const sourceId = isFirstClear ? firstClearSourceId : rewCfg.repeatRewardSourceId;
+  const txKey = isFirstClear
+    ? `c06_once:${firstClearSourceId}`
+    : `c06_coffin_repeat:t${tier}:${ts}:${killSeq}`;
+  const overrideUnits = isFirstClear ? rewCfg.firstClearUnits : rewCfg.repeatUnits;
+
+  const settleRes = settleV12C06UnifiedRewardSource(state, {
+    sourceId,
+    txKey,
+    proofVerified: true,
+    overrideUnits,
+    materialGrants: [{ itemId: 'mat_v12_c06_copper_coffin_mark', quantity: rewCfg.copperCoffinMarks }],
+    inventorySlotCap: params.inventorySlotCap,
+    now: ts,
+  });
+
+  if (!settleRes.ok) {
+    return {
+      ok: false,
+      tier,
+      isFirstClear: false,
+      creditedUnits: 0,
+      creditedPoints: 0,
+      marksGranted: 0,
+      sharedRespawnSec: 0,
+      sharedRespawnUntil: c06.copperCoffin.sharedRespawnUntil,
+      equipmentDropped: null,
+      futureEquipmentDropClosed: true,
+      reasonCode: settleRes.reasonCode,
+      message: settleRes.message,
+    };
+  }
+
+  // Record verified first-clear & lastVictoryTier
+  if (isFirstClear) {
+    c06.copperCoffin.tierFirstCleared[tier] = true;
+    if (tier > c06.copperCoffin.highestClearedTier) {
+      c06.copperCoffin.highestClearedTier = tier;
+    }
+  }
+  c06.copperCoffin.lastVictoryTier = tier;
+
+  // Single shared cooldown authority: NEVER shortened by clock rollback
+  if (!state.bossRespawns) state.bossRespawns = {};
+  const existingRespawn = state.bossRespawns[V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID] ?? 0;
+  const nextRespawnUntil = Math.max(
+    Number.isFinite(existingRespawn) ? Math.floor(existingRespawn) : 0,
+    ts + rewCfg.sharedRespawnSec * 1000
+  );
+  state.bossRespawns[V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID] = nextRespawnUntil;
+  c06.copperCoffin.sharedRespawnUntil = nextRespawnUntil;
+
+  // Ensure defeatedBosses has the unique boss ID so sanitizer preserves real evidence
+  if (!state.defeatedBosses.includes(V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID)) {
+    state.defeatedBosses.push(V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID);
+  }
+  reconcileV12C06SaveNormalization(state, ts);
+
+  const label = isFirstClear ? '首胜' : '重复通关';
+  return {
+    ok: true,
+    tier,
+    isFirstClear,
+    creditedUnits: settleRes.creditedUnits,
+    creditedPoints: settleRes.creditedPoints,
+    marksGranted: rewCfg.copperCoffinMarks,
+    sharedRespawnSec: rewCfg.sharedRespawnSec,
+    sharedRespawnUntil: nextRespawnUntil,
+    equipmentDropped: null,
+    futureEquipmentDropClosed: true,
+    reasonCode: 'SETTLED',
+    message: `【三世铜棺之主·${statCfg.code}档（${statCfg.name}）】${label}！获得本源属性点 +${settleRes.creditedPoints} 点、铜棺印记 ×${rewCfg.copperCoffinMarks}；进入四档共享冷却（${Math.round(rewCfg.sharedRespawnSec / 60)} 分钟）。`,
+  };
+}
+
+/**
+ * WP-D29: Structured overview for minimal usable Copper Coffin UI & real HUD.
+ */
+export function getV12C06CopperCoffinOverview(state: GameState, now?: number) {
+  const ts = now ?? getDeterministicStateNow(state);
+  const c06 = state.volume12?.c06;
+  const prepSnapshot = buildV12C06CopperCoffinPrepSnapshot(state, ts);
+  const rawRespawn = state.bossRespawns?.[V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID] ?? 0;
+  const sharedRespawnUntil =
+    typeof rawRespawn === 'number' && Number.isFinite(rawRespawn) && rawRespawn > 0
+      ? Math.floor(rawRespawn)
+      : null;
+  const respawnRemainingSec =
+    sharedRespawnUntil !== null && sharedRespawnUntil > ts
+      ? Math.ceil((sharedRespawnUntil - ts) / 1000)
+      : 0;
+
+  const tiers = V12_C06_COPPER_COFFIN_TIERS.map((tier) => ({
+    tier,
+    stat: V12_C06_COPPER_COFFIN_TIER_STATS[tier],
+    gate: V12_C06_COPPER_COFFIN_TIER_GATES[tier],
+    mech: V12_C06_COPPER_COFFIN_TIER_MECHS[tier],
+    reward: V12_C06_COPPER_COFFIN_TIER_REWARDS[tier],
+    access: evaluateV12C06CopperCoffinTierAccess(state, tier, ts),
+    firstCleared: Boolean(c06?.copperCoffin?.tierFirstCleared?.[tier]),
+  }));
+
+  return {
+    now: ts,
+    bossId: V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID,
+    canonicalArenaMapId: V12_C06_CANONICAL_COPPER_COFFIN_MAP_ID,
+    legacyCompatMapId: V12_C06_LEGACY_COPPER_COFFIN_MAP_ID,
+    highestClearedTier: c06?.copperCoffin?.highestClearedTier ?? 0,
+    lastVictoryTier: c06?.copperCoffin?.lastVictoryTier ?? null,
+    marksCount: getItemCount(state, 'mat_v12_c06_copper_coffin_mark'),
+    sharedRespawnUntil,
+    respawnRemainingSec,
+    onlineOnly: true as const,
+    terminalEquipmentWired: V12_C06_MODULE_WIRING.terminalEquipment,
+    prepSnapshot,
+    activeSession: state.combat?.c06CopperCoffin ?? null,
+    tiers,
   };
 }

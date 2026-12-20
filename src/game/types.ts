@@ -1018,6 +1018,8 @@ export type ActiveActivity =
       monsterId: string;
       targetTier: MonsterTier;
       autoContinue: boolean;
+      /** IMPL-D: 三世铜棺之主当前挑战档位（1~4） */
+      copperCoffinTier?: Volume12C06CopperCoffinTier;
     }
   | {
       type: 'gathering';
@@ -1283,6 +1285,8 @@ export interface CombatRuntimeState {
   c05TerminalMech?: CombatC05TerminalMechState;
   /** IMPL-B: CONTENT-06 四尊净化区域首领独立运行时状态（完全隔离于 C03/C04/C05） */
   c06Mech?: CombatC06BossMechState;
+  /** IMPL-D: 三世铜棺之主四档独立试炼运行时状态（开战重算并固化快照，退战/死亡/读档清空） */
+  c06CopperCoffin?: CombatC06CopperCoffinState;
   /** 仙途道树 keystone runtime counters (ephemeral, optional for old saves) */
   daoRuntime?: DaoCombatRuntime;
 }
@@ -1317,6 +1321,61 @@ export interface CombatC06BossMechState {
   pulseTriggers: number;
   /** 累计战斗运行秒数 */
   elapsedCombatSec: number;
+}
+
+export interface CombatC06CopperCoffinState {
+  monsterId: 'special_boss_copper_coffin_lord';
+  tier: Volume12C06CopperCoffinTier;
+  tierCode: 'I' | 'II' | 'III' | 'IV';
+  tierName: string;
+  entryMapId: 'endgame_beyond_jidao_domain' | 'map_v12_c06_exb01_copper_coffin_arena';
+  startedAt: number;
+  /** 开战瞬间从实时 GameState 重算并固化的不可变准备快照（严禁战斗中动态重算） */
+  prepSnapshot: Volume12C06CopperCoffinPrepSnapshot;
+  /** 冻结四档静态战斗属性快照（绝无动态 Boss 膨胀） */
+  frozenStats: Readonly<{
+    hp: number;
+    atk: number;
+    def: number;
+    attackSpeed: number;
+    hitRate: number;
+    dodgeRate: number;
+    ignoreDefRate: number;
+    ignoreDodgeRate: number;
+    critDmgReduction: number;
+  }>;
+  /** 当前阶段（I=1, II=1~2, III=1~3, IV=1~4），单调递增、回血绝不回退 */
+  phase: 1 | 2 | 3 | 4;
+  phaseTransitions: number;
+  /** 单调一次性阈值账本（含 phase/shield/heal/finalBoost 标记），绝不因回血重触发 */
+  triggeredThresholds: string[];
+  /** 有限护盾当前剩余值与统计 */
+  shieldHp: number;
+  shieldTriggers: number;
+  totalShieldGenerated: number;
+  /** 有限回血统计（II 档 55% 一次；IV 档 25% 一次） */
+  healTriggers: number;
+  totalHealAmount: number;
+  /** 终段攻击增幅（III 档 +15%，IV 档 +25%，仅终段一次） */
+  finalStageAtkBoostApplied: boolean;
+  finalStageAtkBoostPct: number;
+  /** 周期机制计时器与生效状态 */
+  outputSuppressTimerSec: number;
+  outputSuppressRemainingSec: number;
+  outputSuppressRatio: number;
+  outputSuppressTriggers: number;
+  recoverySuppressTimerSec: number;
+  recoverySuppressRemainingSec: number;
+  recoverySuppressRatio: number;
+  recoverySuppressTriggers: number;
+  quakeTimerSec: number;
+  quakeTriggers: number;
+  counterTimerSec: number;
+  counterTriggers: number;
+  totalCounterDamage: number;
+  elapsedCombatSec: number;
+  /** 按冻结机制名称统计的触发次数 */
+  triggerCounts: Record<string, number>;
 }
 
 export interface DaoCombatRuntime {

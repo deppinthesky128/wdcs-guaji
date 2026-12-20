@@ -30,6 +30,7 @@ import type {
 import {
   V12_C06_BEYOND_PILL_IDS,
   V12_C06_FROZEN_CONFIG_VERSION,
+  V12_C06_CANONICAL_COPPER_COFFIN_MAP_ID,
   V12_C06_LEGACY_BASE_ACHIEVEMENT_ID_SET,
   V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID,
   V12_C06_LEGACY_COPPER_COFFIN_MAP_ID,
@@ -70,7 +71,7 @@ export const V12_C06_MODULE_WIRING: Readonly<Record<Volume12C06ModuleKey, boolea
   regionBoss: true,
   materialExchange: true,
   threeEraInvestigation: true,
-  copperCoffinChallenge: false,
+  copperCoffinChallenge: true,
   terminalEquipment: false,
   beyondPillCap: false,
   achievementBackfill: false,
@@ -78,10 +79,10 @@ export const V12_C06_MODULE_WIRING: Readonly<Record<Volume12C06ModuleKey, boolea
 });
 
 /**
- * WP-C01: Fine-grained C06 sub-feature gates.
- * IMPL-C opens originMaterialExchange and threeEraCombatPrepBonus (7 true / 5 false);
- * beyondPillCap, copperCoffinFourTierCombat, terminalEquipmentCrafting, legacyAchievementBackfill,
- * and fullEndgameTerminalUi remain strictly fail-closed (`false`).
+ * WP-D01: Fine-grained C06 sub-feature gates.
+ * IMPL-D opens copperCoffinFourTierCombat (8 true / 4 false in V12_C06_MODULE_WIRING);
+ * terminalEquipment, beyondPillCap, achievementBackfill, and fullEndgameTerminalUi
+ * remain strictly fail-closed (`false`).
  */
 export const V12_C06_STORY_SUBFEATURES = Object.freeze({
   mapsRegistry: true,
@@ -100,8 +101,9 @@ export const V12_C06_STORY_SUBFEATURES = Object.freeze({
   // Wired in IMPL-C:
   originMaterialExchange: true,
   threeEraCombatPrepBonus: true,
-  // Explicitly unwired until IMPL-D/E:
-  copperCoffinFourTierCombat: false,
+  // Wired in IMPL-D:
+  copperCoffinFourTierCombat: true,
+  // Explicitly unwired until IMPL-E:
   terminalEquipmentCrafting: false,
   beyondPillCapEnforcement: false,
   legacyAchievementBackfill: false,
@@ -110,6 +112,9 @@ export const V12_C06_STORY_SUBFEATURES = Object.freeze({
 
 export const V12_C06_COPPER_COFFIN_UNAVAILABLE_REASON =
   '【三世铜棺之主】属于第十二卷 CONTENT-06 铜棺挑战系统（C06铜棺系统尚未开放），当前暂不允许开启战斗；您的真结局资格与既有历史装备均已完整保留。' as const;
+
+export const V12_C06_COPPER_COFFIN_ONLINE_ONLY_REASON =
+  '【三世铜棺之主】四档终极试炼严格限定在线挑战，禁止离线结算或跨读档续战；已安全中止并释放活动槽，未结算任何奖励。' as const;
 
 const BEYOND_PILL_TO_BONUS_FIELD: Readonly<Record<Volume12C06BeyondPillId, keyof BeyondDaoBonuses>> =
   Object.freeze({
@@ -375,6 +380,28 @@ export function sanitizeV12C06State(
   const hasTrueEnd = ctx?.hasVerifiedTrueEnding === true;
   const hasBossEvidenceCtx = Array.isArray(ctx?.defeatedBosses);
   const defeatedBossSet = new Set<string>(hasBossEvidenceCtx ? ctx!.defeatedBosses! : []);
+  const hasUnifiedLedgerCtx = Array.isArray(ctx?.unifiedClaimedEntitlementIds);
+  const unifiedOnceSourceSet = new Set<string>();
+  if (hasTrueEnd && hasUnifiedLedgerCtx) {
+    for (const txKey of ctx!.unifiedClaimedEntitlementIds!) {
+      if (typeof txKey !== 'string') continue;
+      const sourceId = txKey.startsWith('c06_once:') ? txKey.slice('c06_once:'.length) : txKey;
+      if (V12_C06_ONCE_REWARD_SOURCE_ID_SET.has(sourceId)) {
+        unifiedOnceSourceSet.add(sourceId);
+      }
+    }
+  }
+  const rawCopperCoffinTfc =
+    src && isRecord(src.copperCoffin) && isRecord(src.copperCoffin.tierFirstCleared)
+      ? src.copperCoffin.tierFirstCleared
+      : null;
+  const verifiedCopperCoffinTier1Clear =
+    hasTrueEnd &&
+    V12_C06_MODULE_WIRING.copperCoffinChallenge &&
+    (!hasBossEvidenceCtx || defeatedBossSet.has(V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID)) &&
+    (hasUnifiedLedgerCtx
+      ? unifiedOnceSourceSet.has('c06_rew_coffin_tier_1_first')
+      : strictBoolTrue(rawCopperCoffinTfc?.['1']));
 
   // 0. Sanitize IMPL-A raw persisted story/exploration/quest/puzzle evidence first
   const visitedMaps: Volume12C06MapId[] = [];
@@ -518,12 +545,12 @@ export function sanitizeV12C06State(
         if (obj.type === 'map_visit' && !visitedMapSet.has(obj.targetId as Volume12C06MapId)) return false;
         if (obj.type === 'explore_node' && !completedNodeSet.has(obj.targetId)) return false;
         if (obj.type === 'boss_defeat' && hasBossEvidenceCtx && !defeatedBossSet.has(obj.targetId)) return false;
-        if (
-          obj.type === 'boss_tier_clear' &&
-          !V12_C06_MODULE_WIRING.copperCoffinChallenge &&
-          !(qId === 'EX-Q08' && V12_C06_MODULE_WIRING.threeEraInvestigation)
-        ) {
-          return false;
+        if (obj.type === 'boss_tier_clear') {
+          if (V12_C06_MODULE_WIRING.copperCoffinChallenge) {
+            if (!verifiedCopperCoffinTier1Clear) return false;
+          } else if (!(qId === 'EX-Q08' && V12_C06_MODULE_WIRING.threeEraInvestigation)) {
+            return false;
+          }
         }
       }
       return true;
@@ -758,25 +785,31 @@ export function sanitizeV12C06State(
       }
     : createDefaultV12C06ThreeEraProofs();
 
-  // 5. copperCoffin: fail-closed tier clears while copperCoffinChallenge is unwired;
-  //    sharedRespawnUntil strictly projected from single authority `state.bossRespawns`
+  // 5. copperCoffin (WP-D04 / C06-I0-A01): REAL-EVIDENCE verification ONLY!
+  //    NEVER trusts isolated imported tierFirstCleared booleans without unified ledger & boss/gate proof.
+  //    sharedRespawnUntil strictly projected from single authority `state.bossRespawns`.
   const copperCoffin = createDefaultV12C06CopperCoffinState();
-  if (V12_C06_MODULE_WIRING.copperCoffinChallenge && src && isRecord(src.copperCoffin)) {
-    const rawTfc = isRecord(src.copperCoffin.tierFirstCleared)
-      ? src.copperCoffin.tierFirstCleared
-      : null;
-    const t1 = strictBoolTrue(rawTfc?.['1']);
-    const t2 = t1 && strictBoolTrue(rawTfc?.['2']);
-    const t3 = t2 && strictBoolTrue(rawTfc?.['3']);
-    const t4 = t3 && strictBoolTrue(rawTfc?.['4']);
+  if (hasTrueEnd && V12_C06_MODULE_WIRING.copperCoffinChallenge) {
+    const bossEvidenceOk =
+      !hasBossEvidenceCtx || defeatedBossSet.has(V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID);
+    const hasTierLedgerProof = (tier: Volume12C06CopperCoffinTier): boolean =>
+      hasUnifiedLedgerCtx
+        ? unifiedOnceSourceSet.has(`c06_rew_coffin_tier_${tier}_first`)
+        : strictBoolTrue(rawCopperCoffinTfc?.[String(tier)]);
+    const t1 = bossEvidenceOk && hasTierLedgerProof(1);
+    const t2 = t1 && verifiedQuestSet.has('EX-Q08') && threeEraProofs.past && hasTierLedgerProof(2);
+    const t3 = t2 && threeEraProofs.present && hasTierLedgerProof(3);
+    const t4 = t3 && threeEraProofs.future && hasTierLedgerProof(4);
     copperCoffin.tierFirstCleared = { 1: t1, 2: t2, 3: t3, 4: t4 };
     copperCoffin.highestClearedTier = t4 ? 4 : t3 ? 3 : t2 ? 2 : t1 ? 1 : 0;
-    const rawLast = src.copperCoffin.lastVictoryTier;
+    const rawLast = src && isRecord(src.copperCoffin) ? src.copperCoffin.lastVictoryTier : null;
     if (
       (rawLast === 1 || rawLast === 2 || rawLast === 3 || rawLast === 4) &&
       copperCoffin.tierFirstCleared[rawLast as Volume12C06CopperCoffinTier]
     ) {
       copperCoffin.lastVictoryTier = rawLast;
+    } else if (copperCoffin.highestClearedTier > 0) {
+      copperCoffin.lastVictoryTier = copperCoffin.highestClearedTier as Volume12C06CopperCoffinTier;
     }
   }
   copperCoffin.sharedRespawnUntil = resolveV12C06CopperCoffinSharedRespawnUntil(ctx?.bossRespawns);
@@ -1078,6 +1111,62 @@ export function isLegacyCopperCoffinTarget(
 }
 
 /**
+ * WP-D05 / WP-D17: Exact Copper Coffin Boss / Canonical Arena target detector.
+ * Distinguishes `special_boss_copper_coffin_lord` & `map_v12_c06_exb01_copper_coffin_arena`
+ * from `beyond_dao_1..10` on `endgame_beyond_jidao_domain`!
+ */
+export function isCopperCoffinBossTarget(
+  mapId?: string | null,
+  monsterId?: string | null
+): boolean {
+  return (
+    monsterId === V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID ||
+    mapId === V12_C06_CANONICAL_COPPER_COFFIN_MAP_ID
+  );
+}
+
+/**
+ * WP-D05 / WP-D17 (ANC-07): Always abort any in-flight Copper Coffin combat session
+ * (on save load, WDCS1 import, or offline settlement).
+ * Strictly releases activity slot to `{ type: 'idle' }`, clears ephemeral combat runtime,
+ * grants ZERO rewards/marks/gear/points, and preserves `bossRespawns` & historical gear.
+ */
+export function abortCopperCoffinInFlightSession(
+  state: GameState,
+  reason: string = V12_C06_COPPER_COFFIN_ONLINE_ONLY_REASON
+): { stopped: boolean; reason?: string } {
+  const activityIsCopperCoffin =
+    state.activity?.type === 'combat' &&
+    isCopperCoffinBossTarget(state.activity.mapId, state.activity.monsterId);
+  const combatTargetIsCopperCoffin =
+    state.combat?.activeMonsterId === V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID ||
+    Boolean(state.combat?.c06CopperCoffin);
+
+  if (!activityIsCopperCoffin && !combatTargetIsCopperCoffin) {
+    return { stopped: false };
+  }
+
+  if (activityIsCopperCoffin) {
+    state.activity = { type: 'idle' };
+  }
+  if (state.combat) {
+    state.combat.activeMonsterId = null;
+    state.combat.monsterHp = 0;
+    state.combat.monsterMaxHp = 0;
+    state.combat.respawnTimer = 0;
+    state.combat.bossPhaseState = undefined;
+    state.combat.c06CopperCoffin = undefined;
+    state.combat.c06Mech = undefined;
+    state.combat.daoRuntime = undefined;
+  }
+  clearV12C03CombatRuntime(state);
+  clearV12C04CombatRuntime(state);
+  clearV12C05CombatRuntime(state);
+
+  return { stopped: true, reason };
+}
+
+/**
  * WP-07: Check Copper Coffin challenge availability through C06 unified gate.
  * While `copperCoffinChallenge` is unwired (IMPL-0 ~ IMPL-C), strictly blocks combat start
  * with a clear C06-not-open reason WITHOUT revoking the player's true ending eligibility.
@@ -1148,7 +1237,11 @@ export function sanitizeLegacyCopperCoffinActivity(
  * WP-04 / WP-08 / WP-11 / WP-12:
  * Reconcile C06 state during save normalization/import/load, BEFORE any offline settlement.
  */
-export function reconcileV12C06SaveNormalization(state: GameState, now?: number): void {
+export function reconcileV12C06SaveNormalization(
+  state: GameState,
+  now?: number,
+  options?: { preserveInFlightCopperCoffin?: boolean }
+): void {
   if (state.volume12) {
     const elig = hasVerifiedV12C06TrueEndingEligibility(state);
     state.volume12.c06 = sanitizeV12C06State(state.volume12.c06, {
@@ -1173,4 +1266,7 @@ export function reconcileV12C06SaveNormalization(state: GameState, now?: number)
     }
   }
   sanitizeLegacyCopperCoffinActivity(state);
+  if (!options?.preserveInFlightCopperCoffin) {
+    abortCopperCoffinInFlightSession(state);
+  }
 }
