@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import {
   GameState,
+  Volume12C06BeyondPillId,
   Volume12C06CopperCoffinTier,
   Volume12C06PurificationZoneId,
+  Volume12C06TerminalEquipmentId,
 } from '../game/types';
 import {
   V12_C06_MAP_DESCRIPTOR_MAP,
@@ -10,10 +12,13 @@ import {
 } from '../game/data/volume12Content06FrozenData';
 import { getItemCount } from '../game/systems/inventorySystem';
 import {
+  getV12C06AchievementAndMemorialOverview,
+  getV12C06BeyondPillOverview,
   getV12C06CopperCoffinOverview,
   getV12C06PurificationOverview,
   getV12C06RefinementAndPrepOverview,
   getV12C06StoryOverview,
+  getV12C06TerminalEquipmentOverview,
   V12C06RefinementBatchMode,
 } from '../game/systems/volume12Content06System';
 
@@ -28,7 +33,9 @@ export interface Volume12C06StoryPanelProps {
     | 'materials'
     | 'refinement'
     | 'threeEraPrep'
-    | 'copperCoffin';
+    | 'copperCoffin'
+    | 'terminalGear'
+    | 'achievements';
   onTravelC06Map?: (mapId: string) => void;
   onDiscoverC06HiddenNode?: (nodeId: string) => void;
   onStartC06ExploreNode?: (nodeId: string) => void;
@@ -45,6 +52,13 @@ export interface Volume12C06StoryPanelProps {
     mode: V12C06RefinementBatchMode,
     customCount?: number
   ) => void;
+  onExchangeC06TerminalGear?: (itemId: Volume12C06TerminalEquipmentId) => void;
+  onStrengthenC06TerminalGear?: (uid: string) => void;
+  onClaimC06PendingDrops?: () => void;
+  onExchangeC06BeyondPill?: (pillId: Volume12C06BeyondPillId, quantity: number) => void;
+  onClaimC06Achievement?: (achievementId: string) => void;
+  onClaimC06LegacyBackfill?: (achievementId?: string) => void;
+  onClaimC06MemorialToken?: () => void;
 }
 
 const NODE_CATEGORY_LABELS: Record<string, string> = {
@@ -70,11 +84,21 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
   onStartC06Combat,
   onStartC06CopperCoffin,
   onExecuteC06Refinement,
+  onExchangeC06TerminalGear,
+  onStrengthenC06TerminalGear,
+  onClaimC06PendingDrops,
+  onExchangeC06BeyondPill,
+  onClaimC06Achievement,
+  onClaimC06LegacyBackfill,
+  onClaimC06MemorialToken,
 }) => {
   const overview = getV12C06StoryOverview(state);
   const purification = getV12C06PurificationOverview(state);
   const refAndPrep = getV12C06RefinementAndPrepOverview(state);
   const copperCoffin = getV12C06CopperCoffinOverview(state);
+  const terminalGear = getV12C06TerminalEquipmentOverview(state);
+  const beyondPills = getV12C06BeyondPillOverview(state);
+  const achOverview = getV12C06AchievementAndMemorialOverview(state);
   const [selectedMapId, setSelectedMapId] = useState<string>(
     overview.maps[0]?.mapId ?? 'map_v12_c06_ex01_ember_plains'
   );
@@ -87,6 +111,8 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
     | 'refinement'
     | 'threeEraPrep'
     | 'copperCoffin'
+    | 'terminalGear'
+    | 'achievements'
   >(initialSubTab);
 
   const selectedMap =
@@ -112,10 +138,10 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-[#E8C98A]">
-            第十二卷·终极篇【诸世长生】（CONTENT-06 IMPL-D · 地图剧情 / 净世挂机征战 / 万道归源 / 三世铜棺四档试炼）
+            第十二卷·终极篇【诸世长生】（CONTENT-06 完整终端 · 净化 / 征战 / 归源 / 调查 / 试炼 / 装备 / 成就）
           </h3>
           <p className="text-[11px] text-[#9E9689]">
-            真结局【永久破源 (shatter_origin)】后长期成长篇 · 已开放 9 图剧情探索、4 档净世挂机、16 种残余敌人、4 尊区域首领、6 条万道归源配方、三世调查与三世铜棺 I~IV 档终极试炼；终极装备、超脱丹药上限与历史成就补发将于 IMPL-E 开放。
+            真结局【永久破源 (shatter_origin)】后完整终局成长终端 · 12/12 模块已全部生产接线：9 图剧情探索、4 档净世挂机、16 种残余敌人与 4 尊区域首领、万道归源、三世调查、三世铜棺 I~IV 档试炼、三世归一·超脱道装 6 件套与 +20 强化、7 种超脱丹药上限与阶梯兑换、12 项 C06 成就与 4 项历史第十二卷补发。
           </p>
         </div>
         <div
@@ -164,18 +190,25 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
         </div>
       </div>
 
-      {/* Pending Future Modules Explicit Notice */}
+      {/* Full 12/12 Module Wiring Status Banner */}
       <div
-        data-testid="v12-c06-pending-modules-notice"
-        className="p-2 bg-[#171A24] border border-[#C9A96E]/20 rounded-xs text-[11px] text-[#B8B0A0] space-y-0.5"
+        data-testid="v12-c06-terminal-status-banner"
+        className="p-2 bg-[#131F1B] border border-[#67B996]/30 rounded-xs text-[11px] text-[#B8D8C8] flex flex-wrap items-center justify-between gap-2"
       >
-        <div className="text-[#C9A96E] font-medium">后续阶段开放模块（IMPL-E 仍保持关闭与只读提示）：</div>
-        <div>
-          • 终极装备（掉落 / 兑换 / 共鸣 / 强化）与超脱丹药上限突破：IMPL-E 开放（当前铜棺胜利仅结算本源属性点与铜棺印记）
-        </div>
-        <div>
-          • 历史成就追溯补发（10,000 点）与完整终局终端 UI：IMPL-E 开放
-        </div>
+        <span>
+          【诸世长生】终局终端 12/12 模块已全部开放 · 超脱道装共鸣 {terminalGear.resonance.equippedUniquePieces}/6 件（+{Math.round(terminalGear.resonance.cumulativePct * 100)}%）· C06 成就 {achOverview.c06ClaimedCount}/{achOverview.c06TotalCount} · 历史补发 {achOverview.legacyPaidCount}/{achOverview.legacyTotalCount}
+        </span>
+        {terminalGear.pendingDrops.length > 0 && (
+          <button
+            type="button"
+            data-testid="v12-c06-claim-pending-drops"
+            disabled={isTerminalReadOnly || !onClaimC06PendingDrops}
+            onClick={() => onClaimC06PendingDrops?.()}
+            className="px-2 py-0.5 text-[10px] rounded-xs border bg-[#262015] text-[#F0D59B] border-[#C9A96E]/50 cursor-pointer disabled:opacity-40"
+          >
+            领取满包待领装备（{terminalGear.pendingDrops.length} 件）
+          </button>
+        )}
       </div>
 
       {/* Live Purification Idle, Region Boss & Copper Coffin Mechanism HUD */}
@@ -254,13 +287,15 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
         {(
           [
             { id: 'maps', label: '地图与探索 (9图/88点)' },
-            { id: 'purification', label: '净世挂机与征战 (4区/16怪/4首领)' },
+            { id: 'purification', label: '净化与征战 (4区/16怪/4首领)' },
             { id: 'quests', label: '主线与支线 (8主/12支)' },
             { id: 'puzzles', label: '机关推演 (8座/32阶)' },
             { id: 'materials', label: '材料与原初总账' },
-            { id: 'refinement', label: '万道归源 (6配方)' },
-            { id: 'threeEraPrep', label: '三世调查与准备' },
-            { id: 'copperCoffin', label: '三世铜棺试炼 (I~IV档)' },
+            { id: 'refinement', label: '归源 (6配方)' },
+            { id: 'threeEraPrep', label: '调查与准备' },
+            { id: 'copperCoffin', label: '试炼·三世铜棺 (I~IV档)' },
+            { id: 'terminalGear', label: '装备与丹药 (6件套/7丹)' },
+            { id: 'achievements', label: '成就与补发 (12+4/纪念)' },
           ] as const
         ).map((tab) => (
           <button
@@ -958,6 +993,229 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
                 </div>
               );
             })}
+          </div>
+        </div>
+      )}
+
+      {/* Terminal Gear & Beyond Pills Tab (WP-E25 / WP-E26) */}
+      {activeSubTab === 'terminalGear' && (
+        <div data-testid="v12-c06-terminal-gear-tab" className="space-y-3">
+          <div className="p-2.5 bg-[#10141C] border border-[#C9A96E]/30 rounded-xs text-[11px] space-y-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[#E8C98A] font-medium">
+                【{terminalGear.setName}】6 件套共鸣：{terminalGear.resonance.equippedUniquePieces}/6 件 · 当前加成 +{Math.round(terminalGear.resonance.cumulativePct * 100)}%（2件 +5% / 4件 +13% / 6件 +25%，仅乘算 M_panel 前基础装备面）
+              </span>
+              <span className="text-[#67B996] font-num">
+                铜棺印记 ×{terminalGear.marksCount} · 精华 {terminalGear.materials.essence} · 碎片 {terminalGear.materials.shard} · 法则 {terminalGear.materials.law} · 源晶 {terminalGear.materials.wandao}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+            {terminalGear.pieces.map((p) => (
+              <div
+                key={p.itemId}
+                data-testid={`v12-c06-gear-card-${p.itemId}`}
+                className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/12 rounded-xs space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="text-[#F5EFE3] font-medium">
+                    {p.name}（{p.slot}）
+                  </span>
+                  <span className="text-[10px] text-[#E2C896] font-num">
+                    {p.equipped ? '已穿戴' : p.ownedCount > 0 ? `背包持有 ×${p.ownedCount}` : '未持有'} · +{p.enhanceLevel}/+{p.maxEnhanceLevel}
+                  </span>
+                </div>
+                <div className="text-[10px] text-[#9E9689] font-num">
+                  保底兑换：{p.markCost} 枚铜棺印记
+                  {p.nextStrengthenCost
+                    ? ` · 下一级强化：精华 ${p.nextStrengthenCost.essence} / 碎片 ${p.nextStrengthenCost.shard} / 法则 ${p.nextStrengthenCost.law} / 源晶 ${p.nextStrengthenCost.wandao}（100%成功）`
+                    : p.primaryUid
+                      ? ' · 已满级 +20'
+                      : ''}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    data-testid={`v12-c06-gear-exchange-${p.itemId}`}
+                    disabled={isTerminalReadOnly || !onExchangeC06TerminalGear || terminalGear.marksCount < p.markCost}
+                    onClick={() => onExchangeC06TerminalGear?.(p.itemId)}
+                    className="px-2 py-0.5 text-[10px] rounded-xs border bg-[#262015] text-[#F0D59B] border-[#C9A96E]/50 cursor-pointer disabled:opacity-40"
+                  >
+                    印记兑换 ({p.markCost})
+                  </button>
+                  {p.primaryUid && p.enhanceLevel < p.maxEnhanceLevel && (
+                    <button
+                      type="button"
+                      data-testid={`v12-c06-gear-strengthen-${p.itemId}`}
+                      disabled={isTerminalReadOnly || !onStrengthenC06TerminalGear}
+                      onClick={() => onStrengthenC06TerminalGear?.(p.primaryUid!)}
+                      className="px-2 py-0.5 text-[10px] rounded-xs border bg-[#152822] text-[#67B996] border-[#67B996]/45 cursor-pointer disabled:opacity-40"
+                    >
+                      强化至 +{p.enhanceLevel + 1}
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* 7 Beyond Pills Cap & Tiered Exchange */}
+          <div className="p-2.5 bg-[#10141C] border border-[#C9A96E]/25 rounded-xs space-y-2">
+            <div className="text-xs text-[#E8C98A] font-medium">
+              超脱丹药上限与阶梯兑换（7 种合计 510 枚上限 · 兑换与立即服用原子绑定 · 历史超上限零回扣保留）
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+              {beyondPills.pills.map((pill) => (
+                <div
+                  key={pill.pillId}
+                  data-testid={`v12-c06-pill-card-${pill.pillId}`}
+                  className="p-2 bg-[#141923] border border-[#E8E2D5]/10 rounded-xs flex items-center justify-between gap-2 text-[11px]"
+                >
+                  <div>
+                    <div className="text-[#F5EFE3] font-medium">
+                      {pill.name} ·{' '}
+                      <span className="font-num text-[#67B996]">
+                        {pill.consumed}/{pill.cap}
+                      </span>
+                      {pill.overCapLegacyPreserved && (
+                        <span className="ml-1 text-[10px] text-[#E2C896]">[历史超限已保留]</span>
+                      )}
+                    </div>
+                    <div className="text-[10px] text-[#9E9689] font-num">
+                      {pill.nextSingleCost
+                        ? `下 1 枚消耗：碎片 ${pill.nextSingleCost.shard} / 法则 ${pill.nextSingleCost.law} / 源晶 ${pill.nextSingleCost.wandao}`
+                        : '已达服用上限'}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-testid={`v12-c06-pill-exchange-${pill.pillId}`}
+                    disabled={isTerminalReadOnly || !onExchangeC06BeyondPill || pill.remainingCap <= 0}
+                    onClick={() => onExchangeC06BeyondPill?.(pill.pillId, 1)}
+                    className="px-2 py-0.5 text-[10px] rounded-xs border bg-[#1A2633] text-[#8AC4F2] border-[#8AC4F2]/40 cursor-pointer disabled:opacity-40"
+                  >
+                    兑换并服用 ×1
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Achievements, Legacy Backfill & Zero-Stat Memorial Tab (WP-E19 ~ WP-E22) */}
+      {activeSubTab === 'achievements' && (
+        <div data-testid="v12-c06-achievements-tab" className="space-y-3">
+          {/* 12 C06 Achievements */}
+          <div className="p-2.5 bg-[#10141C] border border-[#C9A96E]/25 rounded-xs space-y-2">
+            <div className="text-xs text-[#E8C98A] font-medium">
+              CONTENT-06 终局成就（{achOverview.c06ClaimedCount}/{achOverview.c06TotalCount} · 合计 10,000 本源属性点）
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+              {achOverview.c06Achievements.map((ach) => (
+                <div
+                  key={ach.id}
+                  data-testid={`v12-c06-ach-${ach.id}`}
+                  className="p-2 bg-[#141923] border border-[#E8E2D5]/10 rounded-xs flex items-center justify-between gap-2 text-[11px]"
+                >
+                  <div>
+                    <div className="text-[#F5EFE3] font-medium">
+                      {ach.title} <span className="text-[#67B996] font-num">+{ach.rewardPoints} 点</span>
+                    </div>
+                    <div className="text-[10px] text-[#9E9689]">{ach.condition}</div>
+                  </div>
+                  <button
+                    type="button"
+                    data-testid={`v12-c06-ach-claim-${ach.id}`}
+                    disabled={isTerminalReadOnly || !onClaimC06Achievement || !ach.claimable}
+                    onClick={() => onClaimC06Achievement?.(ach.id)}
+                    className="px-2 py-0.5 text-[10px] rounded-xs border bg-[#152822] text-[#67B996] border-[#67B996]/45 cursor-pointer disabled:opacity-40"
+                  >
+                    {ach.claimed ? '已领取' : ach.conditionMet ? '领取' : '未达成'}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 4 Legacy V12 Base Achievements Backfill */}
+          <div className="p-2.5 bg-[#10141C] border border-[#C9A96E]/25 rounded-xs space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs text-[#E8C98A] font-medium">
+                第十二卷历史基础成就补发（{achOverview.legacyPaidCount}/{achOverview.legacyTotalCount} · 295,000,000 铜钱 + 510 普通属性点 · 严禁折算本源点）
+              </span>
+              <button
+                type="button"
+                data-testid="v12-c06-legacy-backfill-all"
+                disabled={
+                  isTerminalReadOnly ||
+                  !onClaimC06LegacyBackfill ||
+                  !achOverview.legacyBackfill.some((b) => b.claimable)
+                }
+                onClick={() => onClaimC06LegacyBackfill?.()}
+                className="px-2 py-0.5 text-[10px] rounded-xs border bg-[#262015] text-[#F0D59B] border-[#C9A96E]/50 cursor-pointer disabled:opacity-40"
+              >
+                一键补发全部已达成项
+              </button>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+              {achOverview.legacyBackfill.map((item) => (
+                <div
+                  key={item.achievementId}
+                  data-testid={`v12-c06-legacy-${item.achievementId}`}
+                  className="p-2 bg-[#141923] border border-[#E8E2D5]/10 rounded-xs flex items-center justify-between gap-2 text-[11px]"
+                >
+                  <div>
+                    <div className="text-[#F5EFE3] font-medium">{item.title}</div>
+                    <div className="text-[10px] text-[#9E9689] font-num">
+                      铜钱 +{item.rewardCopper.toLocaleString()} · 普通属性点 +{item.rewardNormalAttrPoints}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={isTerminalReadOnly || !onClaimC06LegacyBackfill || !item.claimable}
+                    onClick={() => onClaimC06LegacyBackfill?.(item.achievementId)}
+                    className="px-2 py-0.5 text-[10px] rounded-xs border bg-[#1A2633] text-[#8AC4F2] border-[#8AC4F2]/40 cursor-pointer disabled:opacity-40"
+                  >
+                    {item.paid ? '已补发' : item.multiEvidenceMet ? '补发' : '证据不足'}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Zero-Stat Memorial Token */}
+          <div
+            data-testid="v12-c06-memorial-card"
+            className="p-2.5 bg-[#10141C] border border-[#C9A96E]/30 rounded-xs flex flex-wrap items-center justify-between gap-2 text-[11px]"
+          >
+            <div>
+              <div className="text-[#E8C98A] font-medium">
+                零属性终局纪念信物：【{achOverview.memorialName}】
+              </div>
+              <div className="text-[10px] text-[#9E9689]">
+                通过三世铜棺 IV 档终极试炼后可领取；零战斗属性、不可出售、不可堆叠、无称号膨胀。
+              </div>
+            </div>
+            <button
+              type="button"
+              data-testid="v12-c06-claim-memorial"
+              disabled={
+                isTerminalReadOnly ||
+                !onClaimC06MemorialToken ||
+                !achOverview.memorialEligible ||
+                achOverview.memorialOwned
+              }
+              onClick={() => onClaimC06MemorialToken?.()}
+              className="px-2.5 py-1 text-[10px] rounded-xs border bg-[#262015] text-[#F0D59B] border-[#C9A96E]/50 cursor-pointer disabled:opacity-40"
+            >
+              {achOverview.memorialOwned
+                ? '已持有纪念信物'
+                : achOverview.memorialEligible
+                  ? '领取纪念信物'
+                  : '需通关铜棺 IV 档'}
+            </button>
           </div>
         </div>
       )}

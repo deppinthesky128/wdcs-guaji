@@ -396,6 +396,7 @@ export function sanitizeV12C05AttributeGrowthState(
     'c06_puzzle',
     'c06_purification_boss',
     'c06_copper_coffin_first',
+    'c06_achievement',
   ]);
   const C06_COFFIN_REPEAT_UNITS_BY_TIER: Record<string, number> = {
     t1: 5000,

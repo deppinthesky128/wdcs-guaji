@@ -161,6 +161,31 @@ interface Volume12ViewProps {
     mode: '1' | '10' | '100' | 'custom' | 'max',
     customCount?: number
   ) => void;
+  onExchangeC06TerminalGear?: (
+    itemId:
+      | 'eq_mod_three_era_copper_coffin'
+      | 'eq_v12_c06_past_dao_crown'
+      | 'eq_v12_c06_present_dao_robe'
+      | 'eq_v12_c06_future_dao_boots'
+      | 'eq_v12_c06_wan_dao_origin_ring'
+      | 'eq_v12_c06_three_era_origin_pendant'
+  ) => void;
+  onStrengthenC06TerminalGear?: (uid: string) => void;
+  onClaimC06PendingDrops?: () => void;
+  onExchangeC06BeyondPill?: (
+    pillId:
+      | 'pill_beyond_atk'
+      | 'pill_beyond_def'
+      | 'pill_beyond_hp'
+      | 'pill_beyond_qi'
+      | 'pill_beyond_critdmg'
+      | 'pill_beyond_hit'
+      | 'pill_beyond_dodge',
+    quantity: number
+  ) => void;
+  onClaimC06Achievement?: (achievementId: string) => void;
+  onClaimC06LegacyBackfill?: (achievementId?: string) => void;
+  onClaimC06MemorialToken?: () => void;
 }
 
 export const Volume12View: React.FC<Volume12ViewProps> = ({
@@ -206,6 +231,13 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onStartC06Combat,
   onStartC06CopperCoffin,
   onExecuteC06Refinement,
+  onExchangeC06TerminalGear,
+  onStrengthenC06TerminalGear,
+  onClaimC06PendingDrops,
+  onExchangeC06BeyondPill,
+  onClaimC06Achievement,
+  onClaimC06LegacyBackfill,
+  onClaimC06MemorialToken,
 }) => {
   const entryGate = checkVolume12EntryEligibility(state);
   const deterministicNow = getDeterministicStateNow(state);
@@ -3679,6 +3711,13 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
         onStartC06Combat={onStartC06Combat}
         onStartC06CopperCoffin={onStartC06CopperCoffin}
         onExecuteC06Refinement={onExecuteC06Refinement}
+        onExchangeC06TerminalGear={onExchangeC06TerminalGear}
+        onStrengthenC06TerminalGear={onStrengthenC06TerminalGear}
+        onClaimC06PendingDrops={onClaimC06PendingDrops}
+        onExchangeC06BeyondPill={onExchangeC06BeyondPill}
+        onClaimC06Achievement={onClaimC06Achievement}
+        onClaimC06LegacyBackfill={onClaimC06LegacyBackfill}
+        onClaimC06MemorialToken={onClaimC06MemorialToken}
       />
 
       {pendingRingReplaceItem && onEquipItem && (

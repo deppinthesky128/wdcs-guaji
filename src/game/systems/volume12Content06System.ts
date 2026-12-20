@@ -28,6 +28,8 @@ import type {
   Volume12C06TxReplayGuardState,
 } from '../types';
 import {
+  V12_C06_ACHIEVEMENTS,
+  V12_C06_ACHIEVEMENT_MAP,
   V12_C06_BEYOND_PILL_BRACKETS,
   V12_C06_CANONICAL_COPPER_COFFIN_MAP_ID,
   V12_C06_COPPER_COFFIN_TIER_GATES,
@@ -36,6 +38,7 @@ import {
   V12_C06_COPPER_COFFIN_TIER_STATS,
   V12_C06_COPPER_COFFIN_TIERS,
   V12_C06_INTEGER_SETTLEMENT_AUTHORITY,
+  V12_C06_LEGACY_BASE_ACHIEVEMENT_BACKFILL,
   V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID,
   V12_C06_LEGACY_COPPER_COFFIN_MAP_ID,
   V12_C06_MAIN_QUEST_MAP,
@@ -43,6 +46,7 @@ import {
   V12_C06_MAP_DESCRIPTOR_MAP,
   V12_C06_MAP_IDS,
   V12_C06_MATERIAL_ECONOMY_R1_INTEGRITY,
+  V12_C06_MEMORIAL_ITEM_ID,
   V12_C06_NODE_MAP,
   V12_C06_ORIGIN_REFINEMENT_RECIPE_MAP,
   V12_C06_ORIGIN_REFINEMENT_RECIPES,
@@ -3679,10 +3683,10 @@ export function previewV12C06TerminalEquipmentStrengthen(
   params: { uid: string; targetLevel?: number; source?: 'online' | 'offline' }
 ): V12C06TerminalStrengthenPreview {
   const available = {
-    essence: getItemCount(state, 'mat_v12_c06_dark_origin_essence'),
+    essence: getItemCount(state, 'mat_v12_c06_purification_essence'),
     shard: getItemCount(state, 'mat_v12_c06_era_origin_shard'),
-    law: getItemCount(state, 'mat_v12_c06_myriad_dao_law_fragment'),
-    wandao: getItemCount(state, 'mat_v12_c06_wandao_source_crystal'),
+    law: getItemCount(state, 'mat_v12_c06_primordial_law_crystal'),
+    wandao: getItemCount(state, 'mat_v12_c06_wan_dao_crystal'),
   };
   const emptyCost = { essence: 0, shard: 0, law: 0, wandao: 0 };
   const maxLevel = V12_C06_TERMINAL_EQUIPMENT_STRENGTHENING_MAX_LEVEL;
@@ -3960,10 +3964,10 @@ export function strengthenV12C06TerminalEquipment(
   );
 
   const deductions: [string, number][] = [
-    ['mat_v12_c06_dark_origin_essence', preview.cost.essence],
+    ['mat_v12_c06_purification_essence', preview.cost.essence],
     ['mat_v12_c06_era_origin_shard', preview.cost.shard],
-    ['mat_v12_c06_myriad_dao_law_fragment', preview.cost.law],
-    ['mat_v12_c06_wandao_source_crystal', preview.cost.wandao],
+    ['mat_v12_c06_primordial_law_crystal', preview.cost.law],
+    ['mat_v12_c06_wan_dao_crystal', preview.cost.wandao],
   ];
   for (const [matId, qty] of deductions) {
     if (qty > 0 && !removeItemFromInventory(state, matId, qty)) {
@@ -4049,10 +4053,10 @@ export function getV12C06TerminalEquipmentOverview(state: GameState) {
   const resonance = computeV12C06TerminalSetResonance(state);
   const marksCount = getItemCount(state, 'mat_v12_c06_copper_coffin_mark');
   const materials = {
-    essence: getItemCount(state, 'mat_v12_c06_dark_origin_essence'),
+    essence: getItemCount(state, 'mat_v12_c06_purification_essence'),
     shard: getItemCount(state, 'mat_v12_c06_era_origin_shard'),
-    law: getItemCount(state, 'mat_v12_c06_myriad_dao_law_fragment'),
-    wandao: getItemCount(state, 'mat_v12_c06_wandao_source_crystal'),
+    law: getItemCount(state, 'mat_v12_c06_primordial_law_crystal'),
+    wandao: getItemCount(state, 'mat_v12_c06_wan_dao_crystal'),
   };
 
   const pieces = V12_C06_TERMINAL_EQUIPMENT_IDS.map((itemId) => {
@@ -4176,8 +4180,8 @@ export function previewV12C06BeyondPillExchange(
 ): V12C06BeyondPillExchangePreview {
   const available = {
     shard: getItemCount(state, 'mat_v12_c06_era_origin_shard'),
-    law: getItemCount(state, 'mat_v12_c06_myriad_dao_law_fragment'),
-    wandao: getItemCount(state, 'mat_v12_c06_wandao_source_crystal'),
+    law: getItemCount(state, 'mat_v12_c06_primordial_law_crystal'),
+    wandao: getItemCount(state, 'mat_v12_c06_wan_dao_crystal'),
   };
   const zeroCost = { shard: 0, law: 0, wandao: 0 };
   const pillCfg = getV12C06BeyondPillConfig();
@@ -4441,8 +4445,8 @@ export function exchangeAndConsumeV12C06BeyondPill(
 
   const deductions: [string, number][] = [
     ['mat_v12_c06_era_origin_shard', preview.cost.shard],
-    ['mat_v12_c06_myriad_dao_law_fragment', preview.cost.law],
-    ['mat_v12_c06_wandao_source_crystal', preview.cost.wandao],
+    ['mat_v12_c06_primordial_law_crystal', preview.cost.law],
+    ['mat_v12_c06_wan_dao_crystal', preview.cost.wandao],
   ];
   for (const [matId, qty] of deductions) {
     if (qty > 0 && !removeItemFromInventory(state, matId, qty)) {
@@ -4526,8 +4530,8 @@ export function exchangeAndConsumeV12C06BeyondPill(
 export function getV12C06BeyondPillOverview(state: GameState) {
   const materials = {
     shard: getItemCount(state, 'mat_v12_c06_era_origin_shard'),
-    law: getItemCount(state, 'mat_v12_c06_myriad_dao_law_fragment'),
-    wandao: getItemCount(state, 'mat_v12_c06_wandao_source_crystal'),
+    law: getItemCount(state, 'mat_v12_c06_primordial_law_crystal'),
+    wandao: getItemCount(state, 'mat_v12_c06_wan_dao_crystal'),
   };
   const pillCfg = getV12C06BeyondPillConfig();
   const pills = pillCfg.preservedProductionPillIds.map((pillId) => {
@@ -4552,5 +4556,433 @@ export function getV12C06BeyondPillOverview(state: GameState) {
     materials,
     brackets: V12_C06_BEYOND_PILL_BRACKETS,
     pills,
+  };
+}
+
+// ============================================================================
+// Stage XII-CONTENT-06-IMPL-E (Commit 3): 12 C06 Achievements, 4 Legacy V12
+// Base Achievement Backfills, and Zero-Stat Memorial Token
+// ============================================================================
+
+export function isV12C06AchievementEvidenceMet(state: GameState, achievementId: string): boolean {
+  const c06 = state.volume12?.c06;
+  if (!c06) return false;
+  switch (achievementId) {
+    case 'ach_v12_c06_01_ember_cleared':
+      return Boolean(
+        c06.regionBossVictories?.c06_boss_ember_aggregate ||
+          (c06.zoneAuth?.['EX-01']?.bossDefeatedRecord &&
+            (state.codex?.monsters?.c06_boss_ember_aggregate ?? 0) >= 1)
+      );
+    case 'ach_v12_c06_02_ruins_calmed':
+      return Boolean(
+        c06.regionBossVictories?.c06_boss_myriad_burial_spirit ||
+          (c06.zoneAuth?.['EX-02']?.bossDefeatedRecord &&
+            (state.codex?.monsters?.c06_boss_myriad_burial_spirit ?? 0) >= 1)
+      );
+    case 'ach_v12_c06_03_abyss_sealed':
+      return Boolean(
+        c06.regionBossVictories?.c06_boss_primordial_guixu_beast ||
+          (c06.zoneAuth?.['EX-03']?.bossDefeatedRecord &&
+            (state.codex?.monsters?.c06_boss_primordial_guixu_beast ?? 0) >= 1)
+      );
+    case 'ach_v12_c06_04_purification_apex':
+      return Boolean(
+        c06.regionBossVictories?.c06_boss_myriad_annihilation_avatar ||
+          (c06.zoneAuth?.['EX-04']?.bossDefeatedRecord &&
+            (state.codex?.monsters?.c06_boss_myriad_annihilation_avatar ?? 0) >= 1)
+      );
+    case 'ach_v12_c06_05_origin_hall_lit':
+      return Boolean(c06.completedQuests?.includes('EX-Q03'));
+    case 'ach_v12_c06_06_three_eras_united':
+      return (
+        Boolean(c06.completedQuests?.includes('EX-Q04')) &&
+        Boolean(c06.completedQuests?.includes('EX-Q05')) &&
+        Boolean(c06.completedQuests?.includes('EX-Q06')) &&
+        Boolean(c06.completedQuests?.includes('EX-Q07'))
+      );
+    case 'ach_v12_c06_07_puzzle_scholar': {
+      const allPuzzleIds = Object.keys(V12_C06_PUZZLE_MAP);
+      return (
+        allPuzzleIds.length === 8 &&
+        allPuzzleIds.every((pid) => Boolean(c06.puzzleProgress?.[pid]?.completed))
+      );
+    }
+    case 'ach_v12_c06_08_coffin_tier1':
+      return (
+        Boolean(c06.copperCoffin?.tierFirstCleared?.[1]) &&
+        c06.claimedC06OnceRewardIds.includes('c06_rew_coffin_t1_first')
+      );
+    case 'ach_v12_c06_09_coffin_tier2':
+      return (
+        Boolean(c06.copperCoffin?.tierFirstCleared?.[2]) &&
+        c06.claimedC06OnceRewardIds.includes('c06_rew_coffin_t2_first')
+      );
+    case 'ach_v12_c06_10_coffin_tier3':
+      return (
+        Boolean(c06.copperCoffin?.tierFirstCleared?.[3]) &&
+        c06.claimedC06OnceRewardIds.includes('c06_rew_coffin_t3_first')
+      );
+    case 'ach_v12_c06_11_coffin_tier4':
+      return (
+        Boolean(c06.copperCoffin?.tierFirstCleared?.[4]) &&
+        c06.claimedC06OnceRewardIds.includes('c06_rew_coffin_t4_first')
+      );
+    case 'ach_v12_c06_12_six_piece_set': {
+      const ownedSet = new Set<string>();
+      for (const eq of Object.values(state.equipment ?? {})) {
+        if (eq?.itemId) ownedSet.add(eq.itemId);
+      }
+      for (const it of state.inventory ?? []) {
+        if (it?.itemId) ownedSet.add(it.itemId);
+      }
+      return V12_C06_TERMINAL_EQUIPMENT_IDS.every((id) => ownedSet.has(id));
+    }
+    default:
+      return false;
+  }
+}
+
+export function evaluateV12C06Achievements(state: GameState) {
+  const c06 = state.volume12?.c06;
+  return V12_C06_ACHIEVEMENTS.map((ach) => {
+    const conditionMet = isV12C06AchievementEvidenceMet(state, ach.id);
+    const claimed = Boolean(
+      c06?.claimedC06OnceRewardIds?.includes(ach.rewardSourceId) ||
+        state.volume12?.c05AttributeGrowth?.claimedEntitlementIds?.includes(`c06_once:${ach.rewardSourceId}`)
+    );
+    return {
+      ...ach,
+      conditionMet,
+      claimed,
+      claimable: conditionMet && !claimed,
+    };
+  });
+}
+
+/**
+ * WP-E19: Claim one of the 12 C06 achievements via the unified C05 primordial ledger (total 10,000 pts).
+ */
+export function claimV12C06Achievement(
+  state: GameState,
+  achievementId: string,
+  now?: number
+): {
+  ok: boolean;
+  alreadyClaimed: boolean;
+  creditedPoints: number;
+  creditedUnits: number;
+  reasonCode: string;
+  message: string;
+} {
+  const ts = now ?? getDeterministicStateNow(state);
+  const modAccess = resolveV12C06ModuleAccess(state, 'achievementBackfill');
+  if (!modAccess.operationAllowed) {
+    return {
+      ok: false,
+      alreadyClaimed: false,
+      creditedPoints: 0,
+      creditedUnits: 0,
+      reasonCode: modAccess.denialCode,
+      message: modAccess.reason,
+    };
+  }
+  const def = V12_C06_ACHIEVEMENT_MAP[achievementId];
+  if (!def) {
+    return {
+      ok: false,
+      alreadyClaimed: false,
+      creditedPoints: 0,
+      creditedUnits: 0,
+      reasonCode: 'UNKNOWN_ACHIEVEMENT',
+      message: `未知 C06 成就 ID：${achievementId}。`,
+    };
+  }
+
+  const c06 = ensureV12C06State(state);
+  const alreadyClaimed =
+    c06.claimedC06OnceRewardIds.includes(def.rewardSourceId) ||
+    Boolean(state.volume12?.c05AttributeGrowth?.claimedEntitlementIds?.includes(`c06_once:${def.rewardSourceId}`));
+  if (alreadyClaimed) {
+    return {
+      ok: true,
+      alreadyClaimed: true,
+      creditedPoints: 0,
+      creditedUnits: 0,
+      reasonCode: 'ALREADY_CLAIMED',
+      message: `成就【${def.title}】已领取，幂等返回。`,
+    };
+  }
+
+  if (!isV12C06AchievementEvidenceMet(state, achievementId)) {
+    return {
+      ok: false,
+      alreadyClaimed: false,
+      creditedPoints: 0,
+      creditedUnits: 0,
+      reasonCode: 'CONDITION_NOT_MET',
+      message: `成就【${def.title}】实证条件尚未满足：${def.condition}。`,
+    };
+  }
+
+  const settleRes = settleV12C06UnifiedRewardSource(state, {
+    sourceId: def.rewardSourceId,
+    txKey: `c06_once:${def.rewardSourceId}`,
+    proofVerified: true,
+    now: ts,
+  });
+  if (!settleRes.ok) {
+    return {
+      ok: false,
+      alreadyClaimed: false,
+      creditedPoints: 0,
+      creditedUnits: 0,
+      reasonCode: settleRes.reasonCode,
+      message: settleRes.message,
+    };
+  }
+
+  c06.unlockedC06AchievementIds = c06.unlockedC06AchievementIds ?? [];
+  if (!c06.unlockedC06AchievementIds.includes(achievementId)) {
+    c06.unlockedC06AchievementIds.push(achievementId);
+  }
+  if (!state.achievements.includes(achievementId)) {
+    state.achievements.push(achievementId);
+  }
+
+  return {
+    ok: true,
+    alreadyClaimed: false,
+    creditedPoints: settleRes.creditedPoints,
+    creditedUnits: settleRes.creditedUnits,
+    reasonCode: 'CLAIMED',
+    message: `达成 C06 成就【${def.title}】，获得本源属性点 +${settleRes.creditedPoints} 点！`,
+  };
+}
+
+export function isV12LegacyBaseAchievementEvidenceMet(
+  state: GameState,
+  achievementId: string
+): boolean {
+  const v12 = state.volume12;
+  if (!v12) return false;
+  switch (achievementId) {
+    case 'ach_v12_three_channels_done':
+      return Boolean(
+        v12.completedChannels?.soulRiver &&
+          v12.completedChannels?.emperorTomb &&
+          v12.completedChannels?.fourPoles
+      );
+    case 'ach_v12_netherworld_archive':
+      return Boolean(v12.primordialResearch?.netherworldEvidenceFound);
+    case 'ach_v12_ten_fiends_and_anlan':
+      return (v12.tenFiendsDefeated?.length ?? 0) >= 10 && Boolean(v12.anlanState?.jidaoDefeated);
+    case 'ach_v12_true_ending_shatter_origin':
+      return (
+        hasVerifiedV12C06TrueEndingEligibility(state).eligible &&
+        (state.codex?.monsters?.v12_boss_plateau_consciousness ?? 0) >= 1
+      );
+    default:
+      return false;
+  }
+}
+
+export function evaluateV12LegacyAchievementBackfill(state: GameState) {
+  const paidSet = new Set(state.volume12?.c06?.paidV12BaseAchievementIds ?? []);
+  return V12_C06_LEGACY_BASE_ACHIEVEMENT_BACKFILL.map((entry) => {
+    const hasAchievementId = state.achievements.includes(entry.achievementId);
+    const multiEvidenceMet = isV12LegacyBaseAchievementEvidenceMet(state, entry.achievementId);
+    const paid = paidSet.has(entry.achievementId);
+    return {
+      ...entry,
+      hasAchievementId,
+      multiEvidenceMet,
+      paid,
+      claimable: multiEvidenceMet && !paid,
+    };
+  });
+}
+
+/**
+ * WP-E20 / WP-E21: Claim verified legacy V12 base achievement backfill (295M copper + 510 normal unspentAttrPoints).
+ * Strictly NEVER converts to primordial attribute points; strictly verifies multi-evidence (rejects forged single ID).
+ */
+export function claimV12LegacyAchievementBackfill(
+  state: GameState,
+  achievementId?: string
+): {
+  ok: boolean;
+  paidIds: string[];
+  copperGranted: number;
+  normalAttrPointsGranted: number;
+  reasonCode: string;
+  message: string;
+} {
+  const modAccess = resolveV12C06ModuleAccess(state, 'achievementBackfill');
+  if (!modAccess.operationAllowed) {
+    return {
+      ok: false,
+      paidIds: [],
+      copperGranted: 0,
+      normalAttrPointsGranted: 0,
+      reasonCode: modAccess.denialCode,
+      message: modAccess.reason,
+    };
+  }
+
+  const c06 = ensureV12C06State(state);
+  const entries = achievementId
+    ? V12_C06_LEGACY_BASE_ACHIEVEMENT_BACKFILL.filter((e) => e.achievementId === achievementId)
+    : [...V12_C06_LEGACY_BASE_ACHIEVEMENT_BACKFILL];
+  if (achievementId && entries.length === 0) {
+    return {
+      ok: false,
+      paidIds: [],
+      copperGranted: 0,
+      normalAttrPointsGranted: 0,
+      reasonCode: 'UNKNOWN_LEGACY_ACHIEVEMENT',
+      message: `未知历史第十二卷基础成就 ID：${achievementId}。`,
+    };
+  }
+
+  const paidIds: string[] = [];
+  let copperGranted = 0;
+  let normalAttrPointsGranted = 0;
+
+  for (const entry of entries) {
+    if (c06.paidV12BaseAchievementIds.includes(entry.achievementId)) {
+      continue;
+    }
+    if (!isV12LegacyBaseAchievementEvidenceMet(state, entry.achievementId)) {
+      if (achievementId) {
+        return {
+          ok: false,
+          paidIds: [],
+          copperGranted: 0,
+          normalAttrPointsGranted: 0,
+          reasonCode: 'MULTI_EVIDENCE_NOT_MET',
+          message: `历史成就【${entry.title}】多证据实证校验未通过（禁止仅凭单一成就 ID 伪造补发）。`,
+        };
+      }
+      continue;
+    }
+    state.copper += entry.rewardCopper;
+    state.unspentAttrPoints += entry.rewardNormalAttrPoints;
+    c06.paidV12BaseAchievementIds.push(entry.achievementId);
+    if (!state.achievements.includes(entry.achievementId)) {
+      state.achievements.push(entry.achievementId);
+    }
+    paidIds.push(entry.achievementId);
+    copperGranted += entry.rewardCopper;
+    normalAttrPointsGranted += entry.rewardNormalAttrPoints;
+  }
+
+  if (paidIds.length === 0) {
+    return {
+      ok: true,
+      paidIds: [],
+      copperGranted: 0,
+      normalAttrPointsGranted: 0,
+      reasonCode: 'NOTHING_TO_BACKFILL',
+      message: '当前无可补发的历史第十二卷基础成就（已幂等补发或未满足多证据条件）。',
+    };
+  }
+
+  return {
+    ok: true,
+    paidIds,
+    copperGranted,
+    normalAttrPointsGranted,
+    reasonCode: 'BACKFILLED',
+    message: `已补发 ${paidIds.length} 项历史第十二卷基础成就：铜钱 +${copperGranted.toLocaleString()}、普通属性点 +${normalAttrPointsGranted}（严格不折算为本源属性点）。`,
+  };
+}
+
+/**
+ * WP-E22: Claim zero-stat memorial token `item_v12_c06_eternal_sacrifice_token` after verified Tier 4 clear.
+ */
+export function claimV12C06MemorialToken(
+  state: GameState,
+  params?: { inventorySlotCap?: number }
+): {
+  ok: boolean;
+  alreadyOwned: boolean;
+  reasonCode: string;
+  message: string;
+} {
+  const modAccess = resolveV12C06ModuleAccess(state, 'achievementBackfill');
+  if (!modAccess.operationAllowed) {
+    return {
+      ok: false,
+      alreadyOwned: false,
+      reasonCode: modAccess.denialCode,
+      message: modAccess.reason,
+    };
+  }
+  const c06 = ensureV12C06State(state);
+  const tier4Verified =
+    Boolean(c06.copperCoffin?.tierFirstCleared?.[4]) &&
+    c06.claimedC06OnceRewardIds.includes('c06_rew_coffin_t4_first');
+  if (!tier4Verified) {
+    return {
+      ok: false,
+      alreadyOwned: false,
+      reasonCode: 'TIER4_NOT_CLEARED',
+      message: '需先通过三世铜棺 IV 档终极试炼，方可领取零属性纪念信物【万古终祭·寂灭之证】。',
+    };
+  }
+  if (getItemCount(state, V12_C06_MEMORIAL_ITEM_ID) > 0) {
+    return {
+      ok: true,
+      alreadyOwned: true,
+      reasonCode: 'ALREADY_OWNED',
+      message: '已持有【万古终祭·寂灭之证】（不可堆叠、零战斗属性）。',
+    };
+  }
+  const slotCap = params?.inventorySlotCap ?? V12_C06_INVENTORY_SLOT_CAP;
+  if (state.inventory.length >= slotCap) {
+    return {
+      ok: false,
+      alreadyOwned: false,
+      reasonCode: 'INVENTORY_FULL',
+      message: `背包已满（上限 ${slotCap} 格），请预留 1 格后再领取【万古终祭·寂灭之证】。`,
+    };
+  }
+  const created = addItemToInventory(state, V12_C06_MEMORIAL_ITEM_ID, 1);
+  if (!created) {
+    return {
+      ok: false,
+      alreadyOwned: false,
+      reasonCode: 'GRANT_FAILED',
+      message: '发放【万古终祭·寂灭之证】失败。',
+    };
+  }
+  created.locked = true;
+  return {
+    ok: true,
+    alreadyOwned: false,
+    reasonCode: 'GRANTED',
+    message: '已领取零属性终局纪念信物【万古终祭·寂灭之证】（零战斗属性、不可出售、已自动加锁）。',
+  };
+}
+
+export function getV12C06AchievementAndMemorialOverview(state: GameState) {
+  const c06Achievements = evaluateV12C06Achievements(state);
+  const legacyBackfill = evaluateV12LegacyAchievementBackfill(state);
+  const tier4Verified =
+    Boolean(state.volume12?.c06?.copperCoffin?.tierFirstCleared?.[4]) &&
+    Boolean(state.volume12?.c06?.claimedC06OnceRewardIds?.includes('c06_rew_coffin_t4_first'));
+  const memorialOwned = getItemCount(state, V12_C06_MEMORIAL_ITEM_ID) > 0;
+  return {
+    c06Achievements,
+    c06ClaimedCount: c06Achievements.filter((a) => a.claimed).length,
+    c06TotalCount: c06Achievements.length,
+    legacyBackfill,
+    legacyPaidCount: legacyBackfill.filter((b) => b.paid).length,
+    legacyTotalCount: legacyBackfill.length,
+    memorialItemId: V12_C06_MEMORIAL_ITEM_ID,
+    memorialName: ITEMS[V12_C06_MEMORIAL_ITEM_ID]?.name ?? '万古终祭·寂灭之证',
+    memorialEligible: tier4Verified,
+    memorialOwned,
   };
 }

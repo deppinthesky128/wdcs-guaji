@@ -40,12 +40,19 @@ import { isV12C06MapId } from './game/data/volume12Content06FrozenData';
 import {
   acceptV12C06Quest,
   completeV12C06ExplorationNode,
+  claimV12C06Achievement,
+  claimV12C06MemorialToken,
+  claimV12C06PendingCopperCoffinDrops,
+  claimV12LegacyAchievementBackfill,
   completeV12C06Quest,
   discoverV12C06HiddenNode,
+  exchangeAndConsumeV12C06BeyondPill,
+  exchangeV12C06TerminalEquipment,
   executeV12C06OriginRefinement,
   startV12C06ExplorationNode,
   startV12C06PurificationIdle,
   stopV12C06PurificationIdle,
+  strengthenV12C06TerminalEquipment,
   submitV12C06PuzzleStageAnswer,
   travelToV12C06Map,
 } from './game/systems/volume12Content06System';
@@ -4840,6 +4847,75 @@ export default function App() {
                   now: Date.now(),
                   source: 'online',
                 });
+                if (res.ok) persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onExchangeC06TerminalGear={(itemId) => {
+              mutateGame((d) => {
+                const res = exchangeV12C06TerminalEquipment(d, {
+                  itemId,
+                  now: Date.now(),
+                  source: 'online',
+                });
+                if (res.ok) persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onStrengthenC06TerminalGear={(uid) => {
+              mutateGame((d) => {
+                const res = strengthenV12C06TerminalEquipment(d, {
+                  uid,
+                  now: Date.now(),
+                  source: 'online',
+                });
+                if (res.ok) persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onClaimC06PendingDrops={() => {
+              mutateGame((d) => {
+                const res = claimV12C06PendingCopperCoffinDrops(d, { now: Date.now() });
+                if (res.ok) persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onExchangeC06BeyondPill={(pillId, quantity) => {
+              mutateGame((d) => {
+                const res = exchangeAndConsumeV12C06BeyondPill(d, {
+                  pillId,
+                  quantity,
+                  now: Date.now(),
+                  source: 'online',
+                });
+                if (res.ok) persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onClaimC06Achievement={(achievementId) => {
+              mutateGame((d) => {
+                const res = claimV12C06Achievement(d, achievementId, Date.now());
+                if (res.ok) persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onClaimC06LegacyBackfill={(achievementId) => {
+              mutateGame((d) => {
+                const res = claimV12LegacyAchievementBackfill(d, achievementId);
+                if (res.ok) persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onClaimC06MemorialToken={() => {
+              mutateGame((d) => {
+                const res = claimV12C06MemorialToken(d);
                 if (res.ok) persistIfFormal(d);
                 showToast(res.message);
               });
