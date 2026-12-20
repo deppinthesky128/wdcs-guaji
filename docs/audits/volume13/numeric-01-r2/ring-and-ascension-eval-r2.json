@@ -1,0 +1,54 @@
+{
+  "r1FormulaDiscrepancyNote": "R1报告误写31.59%是把capped 1.28 vs 1.14^6(2.1950)按(1-1.28/2.195)=41.68%的错误手算成了31.59%；R2直接由evaluateRingLoadout按精确公式输出40.76%/41.68%。",
+  "loadouts": [
+    {
+      "name": "MIXED_2_V13_E4_PLUS_4_LEGACY",
+      "isSyntheticStress": false,
+      "ringsCount": 6,
+      "activeSpecialAffixes": 2,
+      "baseStatMult": 1.32,
+      "cappedSpecialMult": 1.2769,
+      "totalRingMult": 1.6855,
+      "uncappedHypotheticalTotal": 1.6855,
+      "exactBypassPreventedPct": 0
+    },
+    {
+      "name": "LEGAL_6_V13_RINGS_MIXED_TIER",
+      "isSyntheticStress": false,
+      "ringsCount": 6,
+      "activeSpecialAffixes": 2,
+      "baseStatMult": 1.64,
+      "cappedSpecialMult": 1.2996,
+      "totalRingMult": 2.1313,
+      "uncappedHypotheticalTotal": 3.4438,
+      "exactBypassPreventedPct": 38.11
+    },
+    {
+      "name": "SYNTHETIC_STRESS_6X_E5_RINGS",
+      "isSyntheticStress": true,
+      "ringsCount": 6,
+      "activeSpecialAffixes": 2,
+      "baseStatMult": 1.72,
+      "cappedSpecialMult": 1.2996,
+      "totalRingMult": 2.2353,
+      "uncappedHypotheticalTotal": 3.7754,
+      "exactBypassPreventedPct": 40.79
+    },
+    {
+      "name": "DUPLICATE_6X_E061_UNIQUE_BLOCK",
+      "isSyntheticStress": false,
+      "ringsCount": 6,
+      "activeSpecialAffixes": 1,
+      "baseStatMult": 1.72,
+      "cappedSpecialMult": 1.14,
+      "totalRingMult": 1.9608,
+      "uncappedHypotheticalTotal": 3.7754,
+      "exactBypassPreventedPct": 48.06
+    }
+  ],
+  "legacyMigrationReplayGuard": {
+    "rightsTokenOwner": "eq_v12_t2_nether_account_ring",
+    "transferredCount": 1,
+    "duplicateRejected": true
+  }
+}

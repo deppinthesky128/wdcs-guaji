@@ -1,0 +1,49 @@
+{
+  "stage": "XIII-NUMERIC-01-R2",
+  "verdict": "PASS_WITH_ANCHORS",
+  "hardFailures": [],
+  "openAnchors": [
+    {
+      "id": "ENG-ANCHOR-01",
+      "severity": "P1_ENGINEERING_ANCHOR",
+      "category": "运行时未实装",
+      "summary": "第十三卷全部系统、数值、Boss、装备、世界重构目前处于理论前向审计态，尚未进入生产源码实现与四层闭环验证。",
+      "status": "OPEN_FOR_IMPL"
+    },
+    {
+      "id": "ENG-ANCHOR-02",
+      "severity": "P1_NUMERIC_DESIGN",
+      "category": "T12前超脱印记缺口",
+      "summary": "T12前超脱印记确定性供给25份，而突破(20)+七权A1-A4(14)共需34份，存在-9份确定性缺口，需通过XIII-25~30重复任务补>=5次(每次2份)方可无阻通关。",
+      "status": "OPEN_FOR_GPT_CONFIRM"
+    },
+    {
+      "id": "ENG-ANCHOR-03",
+      "severity": "P2_BALANCE_DEVIATION",
+      "category": "FB01 G7偏快偏差",
+      "summary": "共用前向求解器下FB01在G6中位558.25s(534.5~615.5s)，在G7中位206.5s(202.0~217.5s，低于240s设计下限)，已如实标注LEGAL_THEORETICAL_PASS_FAST_DEVIATION。",
+      "status": "OPEN_FOR_TUNING"
+    },
+    {
+      "id": "ENG-ANCHOR-04",
+      "severity": "P1_ENGINEERING_ANCHOR",
+      "category": "P4->P5共享时钟与读档防绕过",
+      "summary": "P5七权能破除依赖进P5保底补势与读档重置锁(S10关闭保底即失败3窗)，实装时必须将共享时钟、补势与读档锁纳入生产状态机与单元测试。",
+      "status": "OPEN_FOR_IMPL"
+    },
+    {
+      "id": "ENG-ANCHOR-05",
+      "severity": "P1_ENGINEERING_ANCHOR",
+      "category": "六戒2条特殊词条上限与旧件升华迁移",
+      "summary": "6戒位特殊词条生效上限<=2条及10件V12历史升华白名单(限5件生效、权益令牌防双享)需在生产装备计算层强制约束。",
+      "status": "OPEN_FOR_IMPL"
+    },
+    {
+      "id": "ENG-ANCHOR-06",
+      "severity": "P2_ECONOMY_DESIGN",
+      "category": "RW02/RW03按需切换定位与72h离线结算",
+      "summary": "RW02(150/日)相对固定150基准无净增、RW03(160/日)相对被挤占RW01(180/日)净差-20，仅作专项材料按需切换位；世界独立72h上限不得与主挂机24h上限混淆。",
+      "status": "OPEN_FOR_IMPL"
+    }
+  ]
+}

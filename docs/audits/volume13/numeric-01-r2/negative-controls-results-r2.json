@@ -1,0 +1,171 @@
+{
+  "stage": "XIII-NUMERIC-01-R2",
+  "allControlsPassed": true,
+  "determinismPassed": true,
+  "totalControls": 11,
+  "passedControls": 11,
+  "r1FourHistoricalBugsReproStatus": {
+    "R1-BUG-01_daoFruit_285_300_Q10_Q11": "INTERCEPTED_BY_NC-02A_AND_NC-02B",
+    "R1-BUG-02_unauthorized_G5_FB01_and_CB_leaks": "INTERCEPTED_BY_NC-05",
+    "R1-BUG-03_FB01_split_solver_and_042_hack": "INTERCEPTED_BY_NC-07",
+    "R1-BUG-04_cross_table_cost_conflict_and_5600_plug": "INTERCEPTED_BY_NC-06A_AND_NC-06B"
+  },
+  "controls": [
+    {
+      "id": "PC-01",
+      "type": "POSITIVE_CONTROL",
+      "desc": "纯净基线(detA)独立复验应返回0且PASS_WITH_ANCHORS",
+      "expectedExitNonZero": false,
+      "actualExitCode": 0,
+      "expectedErrorCode": null,
+      "actualFailureCodes": [],
+      "interceptedAsExpected": true
+    },
+    {
+      "id": "NC-01_T05_SUPPLY_65_TO_45",
+      "type": "NEGATIVE_CONTROL",
+      "r1HistoricalBugRef": null,
+      "desc": "WP-01负控1：T05虚无精粹供给65改为45，正常支付变负余额",
+      "expectedExitNonZero": true,
+      "actualExitCode": 1,
+      "expectedErrorCode": "ERR_T05_NORMAL_INSUFFICIENT_VOID",
+      "actualFailureCodes": [
+        "ERR_T05_NORMAL_INSUFFICIENT_VOID"
+      ],
+      "parseError": false,
+      "interceptedAsExpected": true
+    },
+    {
+      "id": "NC-02A_DAO_FRUIT_PRE_5_TO_4",
+      "type": "NEGATIVE_CONTROL",
+      "r1HistoricalBugRef": "R1-BUG-01",
+      "desc": "WP-01负控2a / R1历史错判#1：DF_S12_PRE道果供给5改为4导致T12前仅284<285",
+      "expectedExitNonZero": true,
+      "actualExitCode": 1,
+      "expectedErrorCode": "ERR_DAO_FRUIT_PRE_T12_SHORTFALL",
+      "actualFailureCodes": [
+        "ERR_DAO_FRUIT_PRE_T12_SHORTFALL",
+        "ERR_DAO_FRUIT_TOTAL_OR_SUM_MISMATCH"
+      ],
+      "parseError": false,
+      "interceptedAsExpected": true
+    },
+    {
+      "id": "NC-02B_DAO_FRUIT_FAKE_299",
+      "type": "NEGATIVE_CONTROL",
+      "r1HistoricalBugRef": "R1-BUG-01",
+      "desc": "WP-01负控2b：篡改DF_S12_POST累计道果为299制造伪总计",
+      "expectedExitNonZero": true,
+      "actualExitCode": 1,
+      "expectedErrorCode": "ERR_DAO_FRUIT_TOTAL_OR_SUM_MISMATCH",
+      "actualFailureCodes": [
+        "ERR_DAO_FRUIT_TOTAL_OR_SUM_MISMATCH"
+      ],
+      "parseError": false,
+      "interceptedAsExpected": true
+    },
+    {
+      "id": "NC-03A_P5_S01_DROP_7TH_WINDOW",
+      "type": "NEGATIVE_CONTROL",
+      "r1HistoricalBugRef": null,
+      "desc": "WP-01负控3a：P5 S01丢弃第7个破除窗口(仅6窗)",
+      "expectedExitNonZero": true,
+      "actualExitCode": 1,
+      "expectedErrorCode": "ERR_P5_WINDOW_COUNT_BELOW_7",
+      "actualFailureCodes": [
+        "ERR_P5_WINDOW_COUNT_BELOW_7",
+        "ERR_P5_DUPLICATE_AUTHORITY"
+      ],
+      "parseError": false,
+      "interceptedAsExpected": true
+    },
+    {
+      "id": "NC-03B_P5_S01_DUP_AUTHORITY_7_WINDOWS",
+      "type": "NEGATIVE_CONTROL",
+      "r1HistoricalBugRef": null,
+      "desc": "WP-01负控3b：P5 S01第7窗改为重复AUTH-01(总窗7但去重权能仅6)",
+      "expectedExitNonZero": true,
+      "actualExitCode": 1,
+      "expectedErrorCode": "ERR_P5_DUPLICATE_AUTHORITY",
+      "actualFailureCodes": [
+        "ERR_P5_DUPLICATE_AUTHORITY"
+      ],
+      "parseError": false,
+      "interceptedAsExpected": true
+    },
+    {
+      "id": "NC-04_RING_FAKE_3RD_SPECIAL_AFFIX",
+      "type": "NEGATIVE_CONTROL",
+      "r1HistoricalBugRef": null,
+      "desc": "WP-01负控4：6戒位篡改为生效3条特殊词条(突破<=2上限)",
+      "expectedExitNonZero": true,
+      "actualExitCode": 1,
+      "expectedErrorCode": "ERR_RING_SPECIAL_AFFIX_CAP_EXCEEDED",
+      "actualFailureCodes": [
+        "ERR_RING_SPECIAL_AFFIX_CAP_EXCEEDED"
+      ],
+      "parseError": false,
+      "interceptedAsExpected": true
+    },
+    {
+      "id": "NC-05_G5_UNAUTHORIZED_FB01_ENTRY",
+      "type": "NEGATIVE_CONTROL",
+      "r1HistoricalBugRef": "R1-BUG-02",
+      "desc": "WP-01负控5 / R1历史错判#2：越权G5进入FB01并产生非零战斗结算",
+      "expectedExitNonZero": true,
+      "actualExitCode": 1,
+      "expectedErrorCode": "ERR_UNAUTHORIZED_BOSS_ENTRY_OR_SETTLEMENT",
+      "actualFailureCodes": [
+        "ERR_UNAUTHORIZED_BOSS_ENTRY_OR_SETTLEMENT",
+        "ERR_FB01_SOLVER_SPLIT_MISMATCH"
+      ],
+      "parseError": false,
+      "interceptedAsExpected": true
+    },
+    {
+      "id": "NC-06A_FULL_COLLECTION_PLUS_1",
+      "type": "NEGATIVE_CONTROL",
+      "r1HistoricalBugRef": "R1-BUG-04",
+      "desc": "WP-01负控6a / R1历史错判#4：全收藏实付总计+1制造跨表不一致",
+      "expectedExitNonZero": true,
+      "actualExitCode": 1,
+      "expectedErrorCode": "ERR_FULL_COLLECTION_MISMATCH",
+      "actualFailureCodes": [
+        "ERR_FULL_COLLECTION_MISMATCH"
+      ],
+      "parseError": false,
+      "interceptedAsExpected": true
+    },
+    {
+      "id": "NC-06B_DUPLICATE_COST_TX_ID",
+      "type": "NEGATIVE_CONTROL",
+      "r1HistoricalBugRef": "R1-BUG-04",
+      "desc": "WP-01负控6b：主支出表注入重复tx_id(C_BT_T01)",
+      "expectedExitNonZero": true,
+      "actualExitCode": 1,
+      "expectedErrorCode": "ERR_DUPLICATE_COST_TX_ID",
+      "actualFailureCodes": [
+        "ERR_DUPLICATE_COST_TX_ID",
+        "ERR_GRADUATION_LEDGER_MISMATCH",
+        "ERR_FULL_COLLECTION_MISMATCH",
+        "ERR_PREFIX_LEDGER_MISMATCH"
+      ],
+      "parseError": false,
+      "interceptedAsExpected": true
+    },
+    {
+      "id": "NC-07_R1_BUG3_FB01_SOLVER_SPLIT",
+      "type": "NEGATIVE_CONTROL",
+      "r1HistoricalBugRef": "R1-BUG-03",
+      "desc": "R1历史错判#3复现：篡改FB01专表P5耗时导致专表与矩阵求解器分裂",
+      "expectedExitNonZero": true,
+      "actualExitCode": 1,
+      "expectedErrorCode": "ERR_FB01_SOLVER_SPLIT_MISMATCH",
+      "actualFailureCodes": [
+        "ERR_FB01_SOLVER_SPLIT_MISMATCH"
+      ],
+      "parseError": false,
+      "interceptedAsExpected": true
+    }
+  ]
+}

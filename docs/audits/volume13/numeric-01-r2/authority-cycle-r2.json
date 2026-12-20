@@ -1,0 +1,922 @@
+{
+  "provenance": "THEORETICAL_SHARED_CLOCK_UNVERIFIED_RUNTIME",
+  "scenarios": [
+    {
+      "id": "S01_ZERO_SPIRIT_MAX_CD",
+      "desc": "0势+满CD进P5",
+      "safeguardEnabled": true,
+      "p4EndSpirit": 0,
+      "p5SupplyCount": 1,
+      "reloadBlocked": false,
+      "pausedTicks": 0,
+      "phaseEndT": 145,
+      "lastWindowT": 120,
+      "minSpirit": 42,
+      "clearedCount": 7,
+      "distinctClearedCount": 7,
+      "clearedAuthIds": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06",
+        "AUTH-07"
+      ],
+      "failedEvents": [],
+      "trace": [
+        {
+          "t": 12,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-01",
+          "authName": "斩道",
+          "spiritAfter": 52
+        },
+        {
+          "t": 30,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-02",
+          "authName": "断因",
+          "spiritAfter": 65
+        },
+        {
+          "t": 48,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-03",
+          "authName": "逆岁",
+          "spiritAfter": 73
+        },
+        {
+          "t": 66,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-04",
+          "authName": "破命",
+          "spiritAfter": 81
+        },
+        {
+          "t": 84,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-05",
+          "authName": "离世",
+          "spiritAfter": 94
+        },
+        {
+          "t": 102,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-06",
+          "authName": "寂灭",
+          "spiritAfter": 85
+        },
+        {
+          "t": 120,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-07",
+          "authName": "归真",
+          "spiritAfter": 90
+        }
+      ]
+    },
+    {
+      "id": "S02_LOW10_AI_CONTENTION",
+      "desc": "10势+24sCD+AI竞争",
+      "safeguardEnabled": true,
+      "p4EndSpirit": 10,
+      "p5SupplyCount": 1,
+      "reloadBlocked": false,
+      "pausedTicks": 0,
+      "phaseEndT": 145,
+      "lastWindowT": 120,
+      "minSpirit": 42,
+      "clearedCount": 7,
+      "distinctClearedCount": 7,
+      "clearedAuthIds": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06",
+        "AUTH-07"
+      ],
+      "failedEvents": [],
+      "trace": [
+        {
+          "t": 12,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-01",
+          "authName": "斩道",
+          "spiritAfter": 52
+        },
+        {
+          "t": 30,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-02",
+          "authName": "断因",
+          "spiritAfter": 65
+        },
+        {
+          "t": 48,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-03",
+          "authName": "逆岁",
+          "spiritAfter": 73
+        },
+        {
+          "t": 66,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-04",
+          "authName": "破命",
+          "spiritAfter": 81
+        },
+        {
+          "t": 70,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 65
+        },
+        {
+          "t": 84,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-05",
+          "authName": "离世",
+          "spiritAfter": 74
+        },
+        {
+          "t": 102,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-06",
+          "authName": "寂灭",
+          "spiritAfter": 77
+        },
+        {
+          "t": 120,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-07",
+          "authName": "归真",
+          "spiritAfter": 85
+        },
+        {
+          "t": 126,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 71
+        }
+      ]
+    },
+    {
+      "id": "S03_BACK_TO_BACK",
+      "desc": "连续双窗(间隔6s)",
+      "safeguardEnabled": true,
+      "p4EndSpirit": 5,
+      "p5SupplyCount": 1,
+      "reloadBlocked": false,
+      "pausedTicks": 0,
+      "phaseEndT": 145,
+      "lastWindowT": 118,
+      "minSpirit": 40,
+      "clearedCount": 7,
+      "distinctClearedCount": 7,
+      "clearedAuthIds": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06",
+        "AUTH-07"
+      ],
+      "failedEvents": [],
+      "trace": [
+        {
+          "t": 10,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-01",
+          "authName": "斩道",
+          "spiritAfter": 50
+        },
+        {
+          "t": 16,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-02",
+          "authName": "断因",
+          "spiritAfter": 51
+        },
+        {
+          "t": 38,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-03",
+          "authName": "逆岁",
+          "spiritAfter": 63
+        },
+        {
+          "t": 44,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-04",
+          "authName": "破命",
+          "spiritAfter": 59
+        },
+        {
+          "t": 56,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 51
+        },
+        {
+          "t": 70,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-05",
+          "authName": "离世",
+          "spiritAfter": 60
+        },
+        {
+          "t": 84,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 54
+        },
+        {
+          "t": 95,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-06",
+          "authName": "寂灭",
+          "spiritAfter": 50
+        },
+        {
+          "t": 118,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-07",
+          "authName": "归真",
+          "spiritAfter": 63
+        },
+        {
+          "t": 126,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 51
+        }
+      ]
+    },
+    {
+      "id": "S04_TRIPLE_CLUSTER",
+      "desc": "后段三连窗",
+      "safeguardEnabled": true,
+      "p4EndSpirit": 20,
+      "p5SupplyCount": 1,
+      "reloadBlocked": false,
+      "pausedTicks": 0,
+      "phaseEndT": 145,
+      "lastWindowT": 116,
+      "minSpirit": 42,
+      "clearedCount": 7,
+      "distinctClearedCount": 7,
+      "clearedAuthIds": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06",
+        "AUTH-07"
+      ],
+      "failedEvents": [],
+      "trace": [
+        {
+          "t": 12,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-01",
+          "authName": "斩道",
+          "spiritAfter": 52
+        },
+        {
+          "t": 32,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-02",
+          "authName": "断因",
+          "spiritAfter": 67
+        },
+        {
+          "t": 42,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 57
+        },
+        {
+          "t": 54,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-03",
+          "authName": "逆岁",
+          "spiritAfter": 59
+        },
+        {
+          "t": 76,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-04",
+          "authName": "破命",
+          "spiritAfter": 71
+        },
+        {
+          "t": 84,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-05",
+          "authName": "离世",
+          "spiritAfter": 74
+        },
+        {
+          "t": 92,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-06",
+          "authName": "寂灭",
+          "spiritAfter": 67
+        },
+        {
+          "t": 98,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 53
+        },
+        {
+          "t": 116,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-07",
+          "authName": "归真",
+          "spiritAfter": 61
+        },
+        {
+          "t": 126,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 51
+        }
+      ]
+    },
+    {
+      "id": "S05_JIMEI_FIRST",
+      "desc": "首发必为寂灭(AUTH-06,25势/32sCD)",
+      "safeguardEnabled": true,
+      "p4EndSpirit": 0,
+      "p5SupplyCount": 1,
+      "reloadBlocked": false,
+      "pausedTicks": 0,
+      "phaseEndT": 145,
+      "lastWindowT": 106,
+      "minSpirit": 35,
+      "clearedCount": 7,
+      "distinctClearedCount": 7,
+      "clearedAuthIds": [
+        "AUTH-06",
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-07"
+      ],
+      "failedEvents": [],
+      "trace": [
+        {
+          "t": 10,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-06",
+          "authName": "寂灭",
+          "spiritAfter": 45
+        },
+        {
+          "t": 26,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-01",
+          "authName": "斩道",
+          "spiritAfter": 51
+        },
+        {
+          "t": 42,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-02",
+          "authName": "断因",
+          "spiritAfter": 62
+        },
+        {
+          "t": 58,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-03",
+          "authName": "逆岁",
+          "spiritAfter": 68
+        },
+        {
+          "t": 74,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-04",
+          "authName": "破命",
+          "spiritAfter": 74
+        },
+        {
+          "t": 90,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-05",
+          "authName": "离世",
+          "spiritAfter": 85
+        },
+        {
+          "t": 106,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-07",
+          "authName": "归真",
+          "spiritAfter": 90
+        },
+        {
+          "t": 112,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 76
+        },
+        {
+          "t": 140,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 80
+        }
+      ]
+    },
+    {
+      "id": "S06_FULL_100_0CD",
+      "desc": "满100势+0CD顺风",
+      "safeguardEnabled": true,
+      "p4EndSpirit": 100,
+      "p5SupplyCount": 1,
+      "reloadBlocked": false,
+      "pausedTicks": 0,
+      "phaseEndT": 145,
+      "lastWindowT": 120,
+      "minSpirit": 73,
+      "clearedCount": 7,
+      "distinctClearedCount": 7,
+      "clearedAuthIds": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06",
+        "AUTH-07"
+      ],
+      "failedEvents": [],
+      "trace": [
+        {
+          "t": 12,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-01",
+          "authName": "斩道",
+          "spiritAfter": 90
+        },
+        {
+          "t": 30,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-02",
+          "authName": "断因",
+          "spiritAfter": 95
+        },
+        {
+          "t": 48,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-03",
+          "authName": "逆岁",
+          "spiritAfter": 90
+        },
+        {
+          "t": 66,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-04",
+          "authName": "破命",
+          "spiritAfter": 90
+        },
+        {
+          "t": 70,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 74
+        },
+        {
+          "t": 84,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-05",
+          "authName": "离世",
+          "spiritAfter": 83
+        },
+        {
+          "t": 102,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-06",
+          "authName": "寂灭",
+          "spiritAfter": 85
+        },
+        {
+          "t": 120,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-07",
+          "authName": "归真",
+          "spiritAfter": 90
+        },
+        {
+          "t": 126,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 76
+        }
+      ]
+    },
+    {
+      "id": "S07_REAL_PAUSE_VS_UNPAUSED",
+      "desc": "真实暂停[35,42]不漂移(与S02对照)",
+      "safeguardEnabled": true,
+      "p4EndSpirit": 10,
+      "p5SupplyCount": 1,
+      "reloadBlocked": false,
+      "pausedTicks": 8,
+      "phaseEndT": 145,
+      "lastWindowT": 120,
+      "minSpirit": 42,
+      "clearedCount": 7,
+      "distinctClearedCount": 7,
+      "clearedAuthIds": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06",
+        "AUTH-07"
+      ],
+      "failedEvents": [],
+      "trace": [
+        {
+          "t": 12,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-01",
+          "authName": "斩道",
+          "spiritAfter": 52
+        },
+        {
+          "t": 30,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-02",
+          "authName": "断因",
+          "spiritAfter": 65
+        },
+        {
+          "t": 48,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-03",
+          "authName": "逆岁",
+          "spiritAfter": 65
+        },
+        {
+          "t": 66,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-04",
+          "authName": "破命",
+          "spiritAfter": 73
+        },
+        {
+          "t": 70,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 57
+        },
+        {
+          "t": 84,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-05",
+          "authName": "离世",
+          "spiritAfter": 66
+        },
+        {
+          "t": 102,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-06",
+          "authName": "寂灭",
+          "spiritAfter": 69
+        },
+        {
+          "t": 120,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-07",
+          "authName": "归真",
+          "spiritAfter": 77
+        },
+        {
+          "t": 126,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 63
+        }
+      ]
+    },
+    {
+      "id": "S08_SERIALIZE_RELOAD_GUARD",
+      "desc": "真实序列化->反序列化->重复入场拦截",
+      "safeguardEnabled": true,
+      "p4EndSpirit": 0,
+      "p5SupplyCount": 1,
+      "reloadBlocked": true,
+      "pausedTicks": 0,
+      "phaseEndT": 145,
+      "lastWindowT": 120,
+      "minSpirit": 42,
+      "clearedCount": 7,
+      "distinctClearedCount": 7,
+      "clearedAuthIds": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06",
+        "AUTH-07"
+      ],
+      "failedEvents": [],
+      "trace": [
+        {
+          "t": 12,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-01",
+          "authName": "斩道",
+          "spiritAfter": 52
+        },
+        {
+          "t": 30,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-02",
+          "authName": "断因",
+          "spiritAfter": 65
+        },
+        {
+          "t": 48,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-03",
+          "authName": "逆岁",
+          "spiritAfter": 73
+        },
+        {
+          "t": 50,
+          "event": "SERIALIZE_RELOAD_P5_ATTEMPT",
+          "p5SupplyCount": 1,
+          "reloadBlocked": true,
+          "spirit": 74
+        },
+        {
+          "t": 66,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-04",
+          "authName": "破命",
+          "spiritAfter": 81
+        },
+        {
+          "t": 70,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 65
+        },
+        {
+          "t": 84,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-05",
+          "authName": "离世",
+          "spiritAfter": 74
+        },
+        {
+          "t": 102,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-06",
+          "authName": "寂灭",
+          "spiritAfter": 77
+        },
+        {
+          "t": 120,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-07",
+          "authName": "归真",
+          "spiritAfter": 85
+        },
+        {
+          "t": 126,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 71
+        }
+      ]
+    },
+    {
+      "id": "S09_TIGHT_14S",
+      "desc": "14s高密度连发",
+      "safeguardEnabled": true,
+      "p4EndSpirit": 0,
+      "p5SupplyCount": 1,
+      "reloadBlocked": false,
+      "pausedTicks": 0,
+      "phaseEndT": 145,
+      "lastWindowT": 94,
+      "minSpirit": 40,
+      "clearedCount": 7,
+      "distinctClearedCount": 7,
+      "clearedAuthIds": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06",
+        "AUTH-07"
+      ],
+      "failedEvents": [],
+      "trace": [
+        {
+          "t": 10,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-01",
+          "authName": "斩道",
+          "spiritAfter": 50
+        },
+        {
+          "t": 24,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-02",
+          "authName": "断因",
+          "spiritAfter": 59
+        },
+        {
+          "t": 38,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-03",
+          "authName": "逆岁",
+          "spiritAfter": 63
+        },
+        {
+          "t": 52,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-04",
+          "authName": "破命",
+          "spiritAfter": 67
+        },
+        {
+          "t": 66,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-05",
+          "authName": "离世",
+          "spiritAfter": 76
+        },
+        {
+          "t": 80,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-06",
+          "authName": "寂灭",
+          "spiritAfter": 75
+        },
+        {
+          "t": 94,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-07",
+          "authName": "归真",
+          "spiritAfter": 79
+        },
+        {
+          "t": 98,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 63
+        },
+        {
+          "t": 126,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 71
+        }
+      ]
+    },
+    {
+      "id": "S10_NEGATIVE_SAFEGUARD_OFF",
+      "desc": "关闭P5保障负向对照(预期失败)",
+      "safeguardEnabled": false,
+      "p4EndSpirit": 10,
+      "p5SupplyCount": 0,
+      "reloadBlocked": false,
+      "pausedTicks": 0,
+      "phaseEndT": 145,
+      "lastWindowT": 120,
+      "minSpirit": 1,
+      "clearedCount": 4,
+      "distinctClearedCount": 4,
+      "clearedAuthIds": [
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-06"
+      ],
+      "failedEvents": [
+        {
+          "t": 12,
+          "authId": "AUTH-01",
+          "reason": "ON_COOLDOWN",
+          "spirit": 22,
+          "cd": 12
+        },
+        {
+          "t": 84,
+          "authId": "AUTH-05",
+          "reason": "LOW_SPIRIT",
+          "spirit": 9,
+          "cd": 0
+        },
+        {
+          "t": 120,
+          "authId": "AUTH-07",
+          "reason": "LOW_SPIRIT",
+          "spirit": 10,
+          "cd": 0
+        }
+      ],
+      "trace": [
+        {
+          "t": 12,
+          "event": "RULE_FAILED",
+          "authId": "AUTH-01",
+          "reason": "ON_COOLDOWN",
+          "spirit": 22,
+          "cd": 12
+        },
+        {
+          "t": 28,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 18
+        },
+        {
+          "t": 30,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-02",
+          "authName": "断因",
+          "spiritAfter": 15
+        },
+        {
+          "t": 48,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-03",
+          "authName": "逆岁",
+          "spiritAfter": 23
+        },
+        {
+          "t": 56,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 11
+        },
+        {
+          "t": 66,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-04",
+          "authName": "破命",
+          "spiritAfter": 11
+        },
+        {
+          "t": 84,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 9
+        },
+        {
+          "t": 84,
+          "event": "RULE_FAILED",
+          "authId": "AUTH-05",
+          "reason": "LOW_SPIRIT",
+          "spirit": 9,
+          "cd": 0
+        },
+        {
+          "t": 102,
+          "event": "RULE_CLEARED",
+          "authId": "AUTH-06",
+          "authName": "寂灭",
+          "spiritAfter": 12
+        },
+        {
+          "t": 112,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 2
+        },
+        {
+          "t": 120,
+          "event": "RULE_FAILED",
+          "authId": "AUTH-07",
+          "reason": "LOW_SPIRIT",
+          "spirit": 10,
+          "cd": 0
+        },
+        {
+          "t": 140,
+          "event": "AI_OPTIONAL_CAST",
+          "authId": "AUTH-01",
+          "spiritAfter": 10
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "stage": "Stage XIII-NUMERIC-01-R2",
+  "seed": 20261220,
+  "floatTolerance": 0.000001,
+  "nodeVersion": "v24.11.1",
+  "outDir": "R:\\wdcs\\xiii-numeric-01-r2\\docs\\audits\\volume13\\numeric-01-r2",
+  "sourceHashes": {
+    "realmsTs": "4e8ef32a6f92f6f7468cc968382e16104b03d7cbc53731ac735ab07e72888731",
+    "statsSystemTs": "c2b8a18f9785b115071254b7450b11d839085ab65944a3e3b9d160eb1a34c013",
+    "combatSystemTs": "bf944866f2f048ca13c0a7fb59263ce356d960c70e31d2c170500a20650d2d47",
+    "offlineSystemTs": "dc9c3fd8a639ec6747ab189670d299050dc366d7ef84570e46645508f9e71c2b",
+    "typesTs": "ec1c85348ac4726b5346f818a73d17b21b815d769648cc792d9abe0128c44a1d"
+  }
+}

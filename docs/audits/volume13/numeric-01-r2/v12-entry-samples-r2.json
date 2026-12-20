@@ -1,0 +1,234 @@
+{
+  "provenance": "RUNTIME_VERIFIED_V12_FIXTURE_PLUS_THEORETICAL_V13_CHASE_CDR",
+  "realmsLength": 30,
+  "productionAttackSpeedCapSec": 0.35,
+  "productionMaxOfflineSeconds": 86400,
+  "entryFixtures": {
+    "D3": {
+      "panelKey": "D3",
+      "sampleKind": "TEST_FIXTURE_NOT_PLAYER_SAVE",
+      "provenance": "RUNTIME_VERIFIED_FROM_PRODUCTION_FIXTURE",
+      "realmIndex": 29,
+      "level": 354,
+      "copper": 120,
+      "derived": {
+        "atk": 5.655608244170588e+28,
+        "def": 1.5435505800106315e+29,
+        "maxHp": 1.5643999800170106e+30,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "attackSpeed": 3.2,
+        "effectiveHitsPerSec": 2.857143
+      },
+      "equippedCount": 9,
+      "equipment": {
+        "weapon": {
+          "id": "eq_v12_t3_jidao_origin_sword",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "top": {
+          "id": "eq_v12_t1_grey_mist_armor",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "cloak": {
+          "id": "eq_v12_t2_fiends_guard_cloak",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "helmet": {
+          "id": "eq_v12_t2_abyss_gaze_crown",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "shoes": {
+          "id": "eq_v12_t3_void_step_greaves",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "belt": {
+          "id": "eq_v12_t2_samsara_purify_belt",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "gloves": {
+          "id": "eq_v12_t3_primal_shatter_gauntlets",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "necklace": {
+          "id": "eq_v12_t3_celestial_origin_pendant",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "ring2": {
+          "id": "eq_v12_t2_nether_account_ring",
+          "name": "unknown",
+          "enhanceLevel": 12
+        }
+      },
+      "initialRingNote": "D3(shatter_origin)初始佩戴ring2(+12, 古地府幽冥归流戒链路)，攻速3.2"
+    },
+    "D5": {
+      "panelKey": "D5",
+      "sampleKind": "TEST_FIXTURE_NOT_PLAYER_SAVE",
+      "provenance": "RUNTIME_VERIFIED_FROM_PRODUCTION_FIXTURE",
+      "realmIndex": 29,
+      "level": 354,
+      "copper": 120,
+      "derived": {
+        "atk": 5.543097906698587e+28,
+        "def": 1.4845190735806315e+29,
+        "maxHp": 1.5053804146070106e+30,
+        "critRate": 0.85,
+        "critDmg": 1.68,
+        "attackSpeed": 3.2,
+        "effectiveHitsPerSec": 2.857143
+      },
+      "equippedCount": 9,
+      "equipment": {
+        "weapon": {
+          "id": "eq_v12_t3_jidao_origin_sword",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "top": {
+          "id": "eq_v12_t1_grey_mist_armor",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "cloak": {
+          "id": "eq_v12_t2_fiends_guard_cloak",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "helmet": {
+          "id": "eq_v12_t2_abyss_gaze_crown",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "shoes": {
+          "id": "eq_v12_t3_void_step_greaves",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "belt": {
+          "id": "eq_v12_t2_samsara_purify_belt",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "gloves": {
+          "id": "eq_v12_t3_primal_shatter_gauntlets",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "necklace": {
+          "id": "eq_v12_t3_celestial_origin_pendant",
+          "name": "unknown",
+          "enhanceLevel": 12
+        },
+        "ring1": {
+          "id": "eq_asc_t8_ring1",
+          "name": "unknown",
+          "enhanceLevel": 0
+        }
+      },
+      "initialRingNote": "D5(no_crown_no_netherworld)无古地府ring2+12，初始仅ring1(+0)，攻速3.2，故起点攻击低2.03%"
+    }
+  },
+  "c06FourTierRouteControls": {
+    "D3_routeA": {
+      "events": 5426,
+      "entryAtk": 5.655608244170588e+28,
+      "entryAttackSpeed": 3.2,
+      "postAltarCopper": 5920,
+      "endAtk": 1.8240546213248358e+30,
+      "endAttackSpeed": 2.61,
+      "note": "高成长对照(铜棺四阶收尾)，禁止新增为V13入卷强制前置"
+    },
+    "D5_routeB": {
+      "events": 5453,
+      "entryAtk": 5.543097906698587e+28,
+      "entryAttackSpeed": 3.2,
+      "endAtk": 1.802386066439836e+30,
+      "endAttackSpeed": 3.03,
+      "note": "无王冠无古地府路线对照"
+    },
+    "liveReplayAttached": true
+  },
+  "chaseCdrForwardComparison": [
+    {
+      "panelAttackSpeed": 2.61,
+      "clampedIntervalSec": 0.383142,
+      "saturatedAt035Cap": false,
+      "windowSec": 120,
+      "off": {
+        "basicHits": 313,
+        "skillCasts": 32,
+        "totalDmg": 3.530551904559549e+31,
+        "dps": 2.9421265871329576e+29
+      },
+      "on": {
+        "basicHits": 313,
+        "chaseTriggers": 78,
+        "chaseRecursiveTriggers": 0,
+        "chaseDamageSharePct": 11.199,
+        "skillCasts": 35,
+        "singleHitCapBreaches": 0,
+        "phaseLockRespectedAt": 0.5,
+        "totalDmg": 4.040143698670647e+31,
+        "dps": 3.366786415558872e+29
+      },
+      "measuredDpsGainPct": 14.434
+    },
+    {
+      "panelAttackSpeed": 3.03,
+      "clampedIntervalSec": 0.35,
+      "saturatedAt035Cap": true,
+      "windowSec": 120,
+      "off": {
+        "basicHits": 342,
+        "skillCasts": 32,
+        "totalDmg": 3.789363849029284e+31,
+        "dps": 3.157803207524403e+29
+      },
+      "on": {
+        "basicHits": 342,
+        "chaseTriggers": 85,
+        "chaseRecursiveTriggers": 0,
+        "chaseDamageSharePct": 11.362,
+        "skillCasts": 35,
+        "singleHitCapBreaches": 0,
+        "phaseLockRespectedAt": 0.5,
+        "totalDmg": 4.339562344772702e+31,
+        "dps": 3.616301953977252e+29
+      },
+      "measuredDpsGainPct": 14.52
+    },
+    {
+      "panelAttackSpeed": 3.2,
+      "clampedIntervalSec": 0.35,
+      "saturatedAt035Cap": true,
+      "windowSec": 120,
+      "off": {
+        "basicHits": 342,
+        "skillCasts": 32,
+        "totalDmg": 3.789363849029284e+31,
+        "dps": 3.157803207524403e+29
+      },
+      "on": {
+        "basicHits": 342,
+        "chaseTriggers": 85,
+        "chaseRecursiveTriggers": 0,
+        "chaseDamageSharePct": 11.362,
+        "skillCasts": 35,
+        "singleHitCapBreaches": 0,
+        "phaseLockRespectedAt": 0.5,
+        "totalDmg": 4.339562344772702e+31,
+        "dps": 3.616301953977252e+29
+      },
+      "measuredDpsGainPct": 14.52
+    }
+  ]
+}

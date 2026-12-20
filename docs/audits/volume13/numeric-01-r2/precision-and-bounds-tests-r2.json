@@ -1,0 +1,68 @@
+{
+  "tests": [
+    {
+      "case": "COMBAT_NAN",
+      "res": {
+        "valid": false,
+        "reason": "NON_FINITE"
+      },
+      "expectValid": false
+    },
+    {
+      "case": "COMBAT_INF",
+      "res": {
+        "valid": false,
+        "reason": "NON_FINITE"
+      },
+      "expectValid": false
+    },
+    {
+      "case": "COMBAT_LARGE_FINITE_1e34",
+      "res": {
+        "valid": true,
+        "reason": "OK"
+      },
+      "expectValid": true
+    },
+    {
+      "case": "MAT_NEGATIVE",
+      "res": {
+        "valid": false,
+        "reason": "NEGATIVE"
+      },
+      "expectValid": false
+    },
+    {
+      "case": "MAT_FRACTIONAL",
+      "res": {
+        "valid": false,
+        "reason": "NON_INTEGER"
+      },
+      "expectValid": false
+    },
+    {
+      "case": "MAT_OVER_1M_LEGAL_2500000",
+      "res": {
+        "valid": true,
+        "reason": "OK"
+      },
+      "expectValid": true
+    },
+    {
+      "case": "MAT_OVER_SAFE_INT",
+      "res": {
+        "valid": false,
+        "reason": "EXCEEDS_MAX_SAFE_INTEGER"
+      },
+      "expectValid": false
+    },
+    {
+      "case": "NO_BITWISE_TRUNCATION",
+      "res": {
+        "valid": true,
+        "reason": "BITWISE_FORBIDDEN_VERIFIED"
+      },
+      "expectValid": true
+    }
+  ]
+}

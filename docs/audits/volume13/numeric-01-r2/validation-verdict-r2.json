@@ -1,0 +1,225 @@
+{
+  "stage": "XIII-NUMERIC-01-R2",
+  "validatorMode": "INDEPENDENT_RECOMPUTATION",
+  "targetDir": "R:\\wdcs\\xiii-numeric-01-r2\\docs\\audits\\volume13\\numeric-01-r2",
+  "verdict": "PASS_WITH_ANCHORS",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "checksTotal": 28,
+  "checksPassed": 28,
+  "checksFailed": 0,
+  "failureCodes": [],
+  "failures": [],
+  "checks": [
+    {
+      "id": "WP02_FIXTURE_LABEL_D3_D5",
+      "category": "WP-02",
+      "passed": true,
+      "errorCode": null,
+      "detail": "D3=TEST_FIXTURE_NOT_PLAYER_SAVE, D5=TEST_FIXTURE_NOT_PLAYER_SAVE"
+    },
+    {
+      "id": "WP02_CHASE_CDR_THREE_SPEEDS",
+      "category": "WP-02",
+      "passed": true,
+      "errorCode": null,
+      "detail": "speeds=2.61,3.03,3.2"
+    },
+    {
+      "id": "WP02_MULT_DECOMPOSITION_200_VS_500",
+      "category": "WP-02",
+      "passed": true,
+      "errorCode": null,
+      "detail": "realmT12Mult=500, ratio=8993.1072, prod=8993.107"
+    },
+    {
+      "id": "WP03_NO_DUPLICATE_TX_ID",
+      "category": "WP-03",
+      "passed": true,
+      "errorCode": null,
+      "detail": "uniqueTx=39"
+    },
+    {
+      "id": "WP03_GRADUATION_LEDGER_EXACT_MATCH",
+      "category": "WP-03",
+      "passed": true,
+      "errorCode": null,
+      "detail": "4 tiers x 9 columns 100% matched"
+    },
+    {
+      "id": "WP03_FULL_COLLECTION_NO_DUP_TX",
+      "category": "WP-03",
+      "passed": true,
+      "errorCode": null,
+      "detail": "fullRows=39"
+    },
+    {
+      "id": "WP03_FULL_COLLECTION_EXACT_MATCH",
+      "category": "WP-03",
+      "passed": true,
+      "errorCode": null,
+      "detail": "fullOriginActual=272540"
+    },
+    {
+      "id": "WP03_NO_5600_PLUG",
+      "category": "WP-03",
+      "passed": true,
+      "errorCode": null,
+      "detail": "Zero unitemized plug"
+    },
+    {
+      "id": "WP03_PREFIX_LEDGER_EXACT_MATCH",
+      "category": "WP-03",
+      "passed": true,
+      "errorCode": null,
+      "detail": "rows=104 (13x8), normalOrigin=26680"
+    },
+    {
+      "id": "WP03_T05_NORMAL_VOID_NON_NEGATIVE",
+      "category": "WP-03",
+      "passed": true,
+      "errorCode": null,
+      "detail": "start=65, req=60, recompEnd=5"
+    },
+    {
+      "id": "WP03_T05_UNREACHABLE_BLOCKED",
+      "category": "WP-03",
+      "passed": true,
+      "errorCode": null,
+      "detail": "blocked=true, end=-15"
+    },
+    {
+      "id": "WP03_DAO_FRUIT_PRE_T12_285",
+      "category": "WP-03",
+      "passed": true,
+      "errorCode": null,
+      "detail": "recompPreT12=285, preRowCum=285"
+    },
+    {
+      "id": "WP03_DAO_FRUIT_TOTAL_300_AND_Q11_POST",
+      "category": "WP-03",
+      "passed": true,
+      "errorCode": null,
+      "detail": "recompTotal=300, mismatch=none, postQ=Q11(突破后授予)"
+    },
+    {
+      "id": "WP04_BOSS_COUNT_61",
+      "category": "WP-04",
+      "passed": true,
+      "errorCode": null,
+      "detail": "bossCount=61"
+    },
+    {
+      "id": "WP04_MATRIX_2562_UNIQUE_KEYS",
+      "category": "WP-04",
+      "passed": true,
+      "errorCode": null,
+      "detail": "rows=2562, uniqueKeys=2562"
+    },
+    {
+      "id": "WP04_G5_FB01_UNAUTHORIZED_BLOCKED",
+      "category": "WP-04",
+      "passed": true,
+      "errorCode": null,
+      "detail": "g5MatRows=6 (ok=true), g5SimRows=1 (ok=true)"
+    },
+    {
+      "id": "WP04_ZERO_PERMISSION_LEAKS_MATRIX",
+      "category": "WP-04",
+      "passed": true,
+      "errorCode": null,
+      "detail": "leaks=0"
+    },
+    {
+      "id": "WP04_FB01_SHARED_SOLVER_PARITY",
+      "category": "WP-04",
+      "passed": true,
+      "errorCode": null,
+      "detail": "12/12 (G6+G7 x 6 builds) 100% identical"
+    },
+    {
+      "id": "WP04_PERTURBATION_NON_CIRCULAR",
+      "category": "WP-04",
+      "passed": true,
+      "errorCode": null,
+      "detail": "bossesWithPositiveDelta=61/61"
+    },
+    {
+      "id": "WP04_DEATH_DAO_BOUNDARY_25PCT",
+      "category": "WP-04",
+      "passed": true,
+      "errorCode": null,
+      "detail": "tests=3, allMatched=true"
+    },
+    {
+      "id": "WP04_P5_S01_S09_SEVEN_WINDOWS",
+      "category": "WP-04",
+      "passed": true,
+      "errorCode": null,
+      "detail": "9/9 scenarios cleared 7 windows"
+    },
+    {
+      "id": "WP04_P5_S01_S09_SEVEN_DISTINCT_AUTHORITIES",
+      "category": "WP-04",
+      "passed": true,
+      "errorCode": null,
+      "detail": "9/9 scenarios cleared 7 distinct authorities"
+    },
+    {
+      "id": "WP04_P5_S05_S07_S08_S10_SPECIALS",
+      "category": "WP-04",
+      "passed": true,
+      "errorCode": null,
+      "detail": "S05first=AUTH-06, S07pause=8, S08reloadBlocked=true, S10failed=3"
+    },
+    {
+      "id": "WP05_CATALOG_72_AND_RING_IDS",
+      "category": "WP-05",
+      "passed": true,
+      "errorCode": null,
+      "detail": "count=72, ringIdsOk=true, whitelist=10"
+    },
+    {
+      "id": "WP05_RING_SPECIAL_AFFIX_CAP_2",
+      "category": "WP-05",
+      "passed": true,
+      "errorCode": null,
+      "detail": "checked=4, maxActiveSpecial<=2"
+    },
+    {
+      "id": "WP05_LEGACY_MIGRATION_REPLAY_GUARD",
+      "category": "WP-05",
+      "passed": true,
+      "errorCode": null,
+      "detail": "duplicateRejected=true"
+    },
+    {
+      "id": "WP05_WORLD_PAYBACK_AND_72H_CLAMP",
+      "category": "WP-05",
+      "passed": true,
+      "errorCode": null,
+      "detail": "worlds=6, ws96=72h"
+    },
+    {
+      "id": "WP05_PRECISION_AND_BOUNDS",
+      "category": "WP-05",
+      "passed": true,
+      "errorCode": null,
+      "detail": "passed=8/8"
+    }
+  ],
+  "keyRecomputedMetrics": {
+    "normalGraduationDaoOrigin": 26680,
+    "normalGraduationPrimalSource": 738,
+    "normalGraduationTranscendMark": 34,
+    "fullCollectionActualDaoOrigin": 272540,
+    "fullCollectionActualPrimalSource": 4479,
+    "daoFruitPreT12": 285,
+    "daoFruitPostT12Total": 300,
+    "t12DeterministicTranscendMarkGap": -9,
+    "bossCount": 61,
+    "matrixUniqueKeys": 2562,
+    "fb01G6MedianSec": 558.25,
+    "fb01G7MedianSec": 206.5
+  }
+}

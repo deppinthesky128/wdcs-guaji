@@ -1,0 +1,234 @@
+{
+  "provenance": "LIVE_REPRODUCED_FROM_V12_C06_FINAL_FIX_R1_FIXTURE_IN_TMP_COPY",
+  "fixtureKind": "TEST_FIXTURE_NOT_PLAYER_SAVE",
+  "routes": [
+    {
+      "totalEventsCount": 5426,
+      "negativeStockDetected": false,
+      "coffinAchPointsTotal": 3800,
+      "initialSnapshot": null,
+      "milestones": {
+        "tier1": {
+          "hours": 1.854,
+          "won": true,
+          "ttkSec": 44,
+          "snap": {
+            "essence": 166,
+            "shard": 162,
+            "law": 12,
+            "wandao": 0,
+            "marks": 1,
+            "primordialTotalPts": 86230,
+            "primordialUnallocatedPts": 0,
+            "pillsConsumedTotal": 0,
+            "highestCoffinTier": 1,
+            "coffinCooldownUntil": 1797670284000
+          }
+        },
+        "tier2": {
+          "hours": 372.1506,
+          "won": true,
+          "ttkSec": 43,
+          "tier1FarmKills": 59,
+          "snap": {
+            "essence": 46,
+            "shard": 112,
+            "law": 2762,
+            "wandao": 551,
+            "marks": 3,
+            "primordialTotalPts": 438620,
+            "primordialUnallocatedPts": 0,
+            "pillsConsumedTotal": 37,
+            "highestCoffinTier": 2,
+            "coffinCooldownUntil": 1799005151500
+          }
+        },
+        "tier3": {
+          "hours": 829.6122,
+          "won": true,
+          "ttkSec": 130.5,
+          "tier2FarmKills": 29,
+          "snap": {
+            "essence": 6,
+            "shard": 7,
+            "law": 1992,
+            "wandao": 1070,
+            "marks": 8,
+            "primordialTotalPts": 721243,
+            "primordialUnallocatedPts": 0,
+            "pillsConsumedTotal": 51,
+            "highestCoffinTier": 3,
+            "coffinCooldownUntil": 1800653813500
+          }
+        },
+        "tier4": {
+          "hours": 3342.4781,
+          "won": true,
+          "ttkSec": 221,
+          "tier3FarmKills": 15,
+          "weaponEnhancedTo": 20,
+          "snap": {
+            "essence": 7126,
+            "shard": 3027,
+            "law": 1788,
+            "wandao": 1584,
+            "marks": 23,
+            "primordialTotalPts": 2301980,
+            "primordialUnallocatedPts": 0,
+            "pillsConsumedTotal": 128,
+            "highestCoffinTier": 4,
+            "coffinCooldownUntil": 1809703730500
+          }
+        }
+      },
+      "finalStateSummary": {
+        "visitedMapsCount": 9,
+        "completedNodesCount": 88,
+        "completedQuestsCount": 19,
+        "threeEraProofs": {
+          "past": true,
+          "present": true,
+          "future": true,
+          "convergence": true
+        },
+        "copperCoffinCleared": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        },
+        "finalResources": {
+          "essence": 7126,
+          "shard": 3027,
+          "law": 1788,
+          "wandao": 1584,
+          "marks": 23,
+          "primordialTotalPts": 2304380,
+          "primordialUnallocatedPts": 0,
+          "pillsConsumedTotal": 128,
+          "highestCoffinTier": 4,
+          "coffinCooldownUntil": 1809703730500
+        },
+        "finalDerivedStats": {
+          "atk": 1.8240546213248358e+30,
+          "def": 3.4906896180016344e+30,
+          "maxHp": 4.098777289752615e+31
+        }
+      }
+    },
+    {
+      "totalEventsCount": 5453,
+      "negativeStockDetected": false,
+      "coffinAchPointsTotal": 3800,
+      "initialSnapshot": null,
+      "milestones": {
+        "tier1": {
+          "hours": 1.8022,
+          "won": true,
+          "ttkSec": 40.5,
+          "snap": {
+            "essence": 166,
+            "shard": 162,
+            "law": 12,
+            "wandao": 0,
+            "marks": 1,
+            "primordialTotalPts": 86230,
+            "primordialUnallocatedPts": 0,
+            "pillsConsumedTotal": 0,
+            "highestCoffinTier": 1,
+            "coffinCooldownUntil": 1797670097500
+          }
+        },
+        "tier2": {
+          "hours": 371.8501,
+          "won": true,
+          "ttkSec": 41,
+          "tier1FarmKills": 59,
+          "snap": {
+            "essence": 46,
+            "shard": 17,
+            "law": 3202,
+            "wandao": 621,
+            "marks": 3,
+            "primordialTotalPts": 446125,
+            "primordialUnallocatedPts": 0,
+            "pillsConsumedTotal": 24,
+            "highestCoffinTier": 2,
+            "coffinCooldownUntil": 1799004070000
+          }
+        },
+        "tier3": {
+          "hours": 828.266,
+          "won": true,
+          "ttkSec": 137.5,
+          "tier2FarmKills": 29,
+          "snap": {
+            "essence": 6,
+            "shard": 2,
+            "law": 2432,
+            "wandao": 1070,
+            "marks": 8,
+            "primordialTotalPts": 723348,
+            "primordialUnallocatedPts": 0,
+            "pillsConsumedTotal": 39,
+            "highestCoffinTier": 3,
+            "coffinCooldownUntil": 1800648967000
+          }
+        },
+        "tier4": {
+          "hours": 3304.1569,
+          "won": true,
+          "ttkSec": 226,
+          "tier3FarmKills": 15,
+          "weaponEnhancedTo": 20,
+          "snap": {
+            "essence": 7126,
+            "shard": 3222,
+            "law": 1884,
+            "wandao": 1634,
+            "marks": 23,
+            "primordialTotalPts": 2274485,
+            "primordialUnallocatedPts": 0,
+            "pillsConsumedTotal": 116,
+            "highestCoffinTier": 4,
+            "coffinCooldownUntil": 1809565774500
+          }
+        }
+      },
+      "finalStateSummary": {
+        "visitedMapsCount": 9,
+        "completedNodesCount": 88,
+        "completedQuestsCount": 19,
+        "threeEraProofs": {
+          "past": true,
+          "present": true,
+          "future": true,
+          "convergence": true
+        },
+        "copperCoffinCleared": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        },
+        "finalResources": {
+          "essence": 7126,
+          "shard": 3222,
+          "law": 1884,
+          "wandao": 1634,
+          "marks": 23,
+          "primordialTotalPts": 2276885,
+          "primordialUnallocatedPts": 0,
+          "pillsConsumedTotal": 116,
+          "highestCoffinTier": 4,
+          "coffinCooldownUntil": 1809565774500
+        },
+        "finalDerivedStats": {
+          "atk": 1.802386066439836e+30,
+          "def": 3.4458622981266345e+30,
+          "maxHp": 4.0065792536274025e+31
+        }
+      }
+    }
+  ]
+}

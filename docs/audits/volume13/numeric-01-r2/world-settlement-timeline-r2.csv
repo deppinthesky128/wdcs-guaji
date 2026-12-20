@@ -1,0 +1,9 @@
+case_id,elapsed_h,main_idle_h_clamped_24,world_settled_h_clamped_72,mult,rw01_origin_credited,duplicate_or_rollback_blocked
+WS_0H,0,0,0,1,0,false
+WS_24H,24,24,24,1,180,false
+WS_48H,48,24,48,1,360,false
+WS_72H_CAP,72,24,72,1,540,false
+WS_96H_CLAMPED,96,24,72,1,540,false
+WS_SWITCH_MULT_CHANGE,24,24,24,1.5,270,false
+WS_DUPLICATE_CLAIM,0,0,0,1,0,true
+WS_CLOCK_ROLLBACK,-12,0,0,1,0,true

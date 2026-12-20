@@ -1,0 +1,140 @@
+{
+  "stage": "XIII-NUMERIC-01-R2",
+  "allIdentical": true,
+  "fileCount": 22,
+  "note": "input-manifest.json normalizes outDir path before SHA-256 comparison; all other files hashed verbatim.",
+  "files": [
+    {
+      "file": "authority-cycle-r2.json",
+      "sha256A": "702afe96555e75f84c1c86e258cc9b8f1b488de7a53146cac1e21d4544860565",
+      "sha256B": "702afe96555e75f84c1c86e258cc9b8f1b488de7a53146cac1e21d4544860565",
+      "identical": true
+    },
+    {
+      "file": "boss-permissions-and-balance-r2.json",
+      "sha256A": "2e43b76c07522f13f2e0cd8e02166e0527a62ff716ac51882797d025c40a949c",
+      "sha256B": "2e43b76c07522f13f2e0cd8e02166e0527a62ff716ac51882797d025c40a949c",
+      "identical": true
+    },
+    {
+      "file": "combat-scenario-matrix-r2.csv",
+      "sha256A": "f25bcdfea3ce0bf0c78cb5ed80442a4d49ad11d2e38046badd09f9328dc2208a",
+      "sha256B": "f25bcdfea3ce0bf0c78cb5ed80442a4d49ad11d2e38046badd09f9328dc2208a",
+      "identical": true
+    },
+    {
+      "file": "cost-reconciliation-diff-r2.csv",
+      "sha256A": "b4ff0183335718946a613684b5e7c38e1201c50ed669003e9f5a28987d4cc030",
+      "sha256B": "b4ff0183335718946a613684b5e7c38e1201c50ed669003e9f5a28987d4cc030",
+      "identical": true
+    },
+    {
+      "file": "dao-fruit-prefix-ledger-r2.csv",
+      "sha256A": "d1db1aaf417e97b38a274367e370e871d79baa97ffa0a1115a900014970fc159",
+      "sha256B": "d1db1aaf417e97b38a274367e370e871d79baa97ffa0a1115a900014970fc159",
+      "identical": true
+    },
+    {
+      "file": "economic-events-ledger-r2.csv",
+      "sha256A": "95fce6366ba5df048e470d93fcbb014db8d2e3a4898b4c1f7c576162e1016255",
+      "sha256B": "95fce6366ba5df048e470d93fcbb014db8d2e3a4898b4c1f7c576162e1016255",
+      "identical": true
+    },
+    {
+      "file": "economy-prefix-ledger-r2.csv",
+      "sha256A": "8cc43b79da1effc6319b3c379d51ed4415d9e57d3e84979eb056a593e6aee09b",
+      "sha256B": "8cc43b79da1effc6319b3c379d51ed4415d9e57d3e84979eb056a593e6aee09b",
+      "identical": true
+    },
+    {
+      "file": "equipment-catalog-72-r2.json",
+      "sha256A": "85d4287d6ccccb34a2ce9cfab65f8789f36c5ea610ae8a452ecaaf533eb3fbeb",
+      "sha256B": "85d4287d6ccccb34a2ce9cfab65f8789f36c5ea610ae8a452ecaaf533eb3fbeb",
+      "identical": true
+    },
+    {
+      "file": "final-trial-simulation-r2.csv",
+      "sha256A": "925b0f0175fc2c6bf742430a2f9d5aef76dda93d177ca930a5e78ca58ae8df03",
+      "sha256B": "925b0f0175fc2c6bf742430a2f9d5aef76dda93d177ca930a5e78ca58ae8df03",
+      "identical": true
+    },
+    {
+      "file": "full-collection-cost-ledger-r2.csv",
+      "sha256A": "0f6369cb4fdfeeba5b59ced7597d91d5dd0d25f03137cc95e36b75e8f1889169",
+      "sha256B": "0f6369cb4fdfeeba5b59ced7597d91d5dd0d25f03137cc95e36b75e8f1889169",
+      "identical": true
+    },
+    {
+      "file": "graduation-cost-ledger-r2.csv",
+      "sha256A": "6b322735865853d721b0f84aeb1eee431fc30a98e83092e4a8e4fde83f7f2bba",
+      "sha256B": "6b322735865853d721b0f84aeb1eee431fc30a98e83092e4a8e4fde83f7f2bba",
+      "identical": true
+    },
+    {
+      "file": "input-manifest.json",
+      "sha256A": "5ae35fbed978e5efadbcc82474c4c17a7361e03d3ac14eabcb0dcbf0bbe0f38e",
+      "sha256B": "5ae35fbed978e5efadbcc82474c4c17a7361e03d3ac14eabcb0dcbf0bbe0f38e",
+      "identical": true
+    },
+    {
+      "file": "multiplier-decomposition-r2.json",
+      "sha256A": "66e889d0ca2a945771d1ee701fad6490edc4e0594147b743e2955dbd67b13814",
+      "sha256B": "66e889d0ca2a945771d1ee701fad6490edc4e0594147b743e2955dbd67b13814",
+      "identical": true
+    },
+    {
+      "file": "player-benchmark-r2.json",
+      "sha256A": "c48b59ffe9c3c142163d0b271181057efd54821128c20d669a278823fd9a3d73",
+      "sha256B": "c48b59ffe9c3c142163d0b271181057efd54821128c20d669a278823fd9a3d73",
+      "identical": true
+    },
+    {
+      "file": "precision-and-bounds-tests-r2.json",
+      "sha256A": "332b3817260b2994e6af130010e23b020d41cdfd72fdd59230c7dfc1c3c25608",
+      "sha256B": "332b3817260b2994e6af130010e23b020d41cdfd72fdd59230c7dfc1c3c25608",
+      "identical": true
+    },
+    {
+      "file": "progression-simulation-r2.csv",
+      "sha256A": "a0f0e286d13aa0aace2112216cdd7167ba84870a682b7b6771125a98e3467d4e",
+      "sha256B": "a0f0e286d13aa0aace2112216cdd7167ba84870a682b7b6771125a98e3467d4e",
+      "identical": true
+    },
+    {
+      "file": "realm-growth-r2.json",
+      "sha256A": "423cad7e86ecac2a0c8f3f7a6f7095dbe190223e0e7c7ba6766782892a9fa1e1",
+      "sha256B": "423cad7e86ecac2a0c8f3f7a6f7095dbe190223e0e7c7ba6766782892a9fa1e1",
+      "identical": true
+    },
+    {
+      "file": "ring-and-ascension-eval-r2.json",
+      "sha256A": "5363428e8895297b93ce28a2d119d812dc6f15bae7f37c1ad8576c49541e8d51",
+      "sha256B": "5363428e8895297b93ce28a2d119d812dc6f15bae7f37c1ad8576c49541e8d51",
+      "identical": true
+    },
+    {
+      "file": "t05-and-t12-paths-r2.json",
+      "sha256A": "cc5901b1f7aebe65e9913b4c9fd44c66b7468910c629f050550fd8aa0b372f7f",
+      "sha256B": "cc5901b1f7aebe65e9913b4c9fd44c66b7468910c629f050550fd8aa0b372f7f",
+      "identical": true
+    },
+    {
+      "file": "v12-entry-samples-r2.json",
+      "sha256A": "e87a35a2f066290e13397e79ac0ed6d986dd4b447fd81f195456039a172cf4f3",
+      "sha256B": "e87a35a2f066290e13397e79ac0ed6d986dd4b447fd81f195456039a172cf4f3",
+      "identical": true
+    },
+    {
+      "file": "world-payback-analysis-r2.csv",
+      "sha256A": "50d76cf29ca4bc14d92f4d6a5d242a462f5669449b843eade7525d5d5f6c0c2a",
+      "sha256B": "50d76cf29ca4bc14d92f4d6a5d242a462f5669449b843eade7525d5d5f6c0c2a",
+      "identical": true
+    },
+    {
+      "file": "world-settlement-timeline-r2.csv",
+      "sha256A": "22edad047d6168ebd2ef217c23e3e37245e44d02d846fcb67c3528d52ee68535",
+      "sha256B": "22edad047d6168ebd2ef217c23e3e37245e44d02d846fcb67c3528d52ee68535",
+      "identical": true
+    }
+  ]
+}

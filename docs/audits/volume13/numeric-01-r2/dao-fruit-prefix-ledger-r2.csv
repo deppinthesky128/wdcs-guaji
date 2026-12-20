@@ -1,0 +1,15 @@
+source_id,stage,map,q_req,grant,cum_dao_fruit,min_req,post_t12,hidden_or_31_32
+DF_S00,T00,V12毕业,Q0,0,0,0,false,false
+DF_S01,T01,XIII-01~04,Q1,26,26,24,false,false
+DF_S02,T02,XIII-05~08,Q3,26,52,48,false,false
+DF_S03,T03,XIII-09~12,Q5,26,78,72,false,false
+DF_S04,T04,XIII-12后置,Q5,20,98,90,false,false
+DF_S05,T05,XIII-13~17,Q7,28,126,120,false,false
+DF_S06,T06,XIII-18~20,Q8,28,154,150,false,false
+DF_S07,T07,XIII-21,Q8,22,176,170,false,false
+DF_S08,T08,XIII-22~24,Q9,28,204,200,false,false
+DF_S09,T09,XIII-25~27,Q9,26,230,225,false,false
+DF_S10,T10,XIII-28,Q10,25,255,250,false,false
+DF_S11,T11,XIII-29,Q10,25,280,280,false,false
+DF_S12_PRE,T12_PRE,XIII-30前置,Q10+归一资格,5,285,285,false,false
+DF_S12_POST,T12_POST,T12突破结算,Q11(突破后授予),15,300,300,true,false
