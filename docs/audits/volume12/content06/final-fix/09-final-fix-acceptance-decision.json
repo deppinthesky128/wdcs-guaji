@@ -1,42 +1,30 @@
 {
-  "auditStage": "Stage XII-CONTENT-06-FINAL-FIX",
-  "workPackage": "WP-FIX-22 & WP-FIX-23",
-  "capturedAt": "2026-12-20T11:58:36.853Z",
-  "verdict": "PASS_WITH_ANCHORS",
-  "blockingDefectsClosed": [
-    "C06-FINAL-A03",
-    "C06-FINAL-A02",
-    "C06-FINAL-A01"
-  ],
-  "remainingBlockingDefects": [],
-  "newProductionRegressions": 0,
-  "productionCommits": [
-    {
-      "commit": "3290988f955516262aba574ba07617f7ca18dea0",
-      "message": "fix(v12): unify coffin achievement evidence and protect memorial token",
-      "closes": [
-        "C06-FINAL-A03",
-        "C06-FINAL-A02"
-      ]
-    },
-    {
-      "commit": "1400e3dbbf1b39fdc446b8fdba38ae2652ddbe4f",
-      "message": "fix(v12): harden content06 transactional replay authority",
-      "closes": [
-        "C06-FINAL-A01"
-      ]
-    }
-  ],
-  "deliverablesVerified": [
-    "01-git-and-scope-verification.json",
-    "02-blocking-defect-before-after.json",
-    "03-coffin-achievement-and-memorial-audit.json",
-    "04-transaction-replay-authority-audit.json",
-    "05-natural-routes-reverification.json",
-    "06-combat-matrix-reverification.json",
-    "07-regression-and-build-matrix.json",
-    "08-environment-and-anchor-disposition.json",
-    "09-final-fix-acceptance-decision.json"
-  ],
-  "summary": "All 3 blocking production defects from Stage XII-CONTENT-06-FINAL (C06-FINAL-A03 P0, C06-FINAL-A02 P0, C06-FINAL-A01 P1) are closed and verified with live before/after snapshots, 339 dedicated behavioral assertions, adapted Route A/B natural progression with 4 achievements + memorial token + permanent disposal protection, and 120-battle Copper Coffin combat matrix with zero new production regressions. Volume 12 CONTENT-06 is ready for closure under PASS_WITH_ANCHORS."
+  "auditStage": "Stage XII-CONTENT-06-FINAL-FIX-R1",
+  "workPackage": "WP-R1-07",
+  "generatedAt": "2026-12-20T12:27:53.894Z",
+  "parentBranch": "test/xii-content-06-final-fix",
+  "parentCommit": "6cfcb3eb79a50852e337eb75ed621c0e4fdc733a",
+  "parentTree": "d25a312994242f33bf14d68df4f3c38650994dbb",
+  "activeBranch": "test/xii-content-06-final-fix-r1",
+  "mainProtectedBaseline": "c795116671eca35e4986c8c38813f89dac7d8079",
+  "productionSourceChanges": 0,
+  "historicalTestChanges": 0,
+  "frozenConfigChanges": 0,
+  "verdict": "BLOCKED",
+  "verdictRationale": "WP-R1-01 (Tier I smoke), WP-R1-02 (Natural Routes A & B: 4/4 tiers, +3,800 ach pts, memorial protection, WDCS1 roundtrip, 0 neg stock), and WP-R1-03 (120-battle matrix: 110/120 wins, 40/40 core legal, 8/8 in frozen TTK band) all PASS cleanly, and npm run build PASSES with 0 src/ production TS diagnostics. However, full regression gate WP-R1-05 reports npm run lint FAIL (18+ TS diags including 7 in stage_xii_content_06_final_fix.test.ts) and 8/11 C06 suites failing under npx tsx (including impl_e, material_economy_r1, and SSR suites), so verdict is strictly BLOCKED pending test-suite triage in a future authorized fix stage.",
+  "evidenceConsistency": {
+    "naturalRoutes05": "NATURAL_ROUTE_REPLAY_VERIFIED",
+    "bothClearedAll4Tiers": true,
+    "bothFullAchievementsAndMemorialProtected": true,
+    "combatMatrix06Status": "PASS",
+    "combatMatrix06TotalWins": "110/120",
+    "combatMatrix06CoreLegalWins": "40/40",
+    "combatMatrix06CoreInBand": "8/8",
+    "regression07KeySuitesPassed": "3/11",
+    "regression07LintPassed": false,
+    "regression07BuildPassed": true,
+    "regression07SrcProdTscErrors": 0,
+    "regression07SrcTestTscErrors": 25,
+    "browserEnvironmentAnc10": "BLOCKED_BY_ENVIRONMENT"
+  }
 }

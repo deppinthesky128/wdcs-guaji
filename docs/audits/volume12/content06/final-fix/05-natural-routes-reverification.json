@@ -1,120 +1,265 @@
 {
-  "auditStage": "Stage XII-CONTENT-06-FINAL-FIX",
-  "workPackage": "WP-FIX-18",
-  "evidenceLevel": "PRODUCTION_RUNTIME_VERIFIED",
-  "routeA": {
-    "route": "Route A (D3 Standard)",
-    "panel": "D3",
-    "seed": 42,
-    "allFourTiersCleared": false,
-    "allFourAchievementsClaimed": false,
-    "totalCoffinAchievementPoints": 0,
-    "memorialTokenClaimed": false,
-    "memorialDisposalBlockedAfterUnlock": false,
-    "memorialReclaimBlocked": false,
-    "tierResults": [
-      {
-        "tier": 1,
-        "won": false,
-        "ttkSec": null,
-        "settleOk": false,
-        "firstClearCreditedPoints": 0,
-        "marksGranted": 0,
-        "achievementId": "ach_v12_c06_08_coffin_tier1",
-        "achievementClaimed": false,
-        "achievementPoints": 0
-      },
-      {
-        "tier": 2,
-        "won": false,
-        "ttkSec": null,
-        "settleOk": false,
-        "firstClearCreditedPoints": 0,
-        "marksGranted": 0,
-        "achievementId": "ach_v12_c06_09_coffin_tier2",
-        "achievementClaimed": false,
-        "achievementPoints": 0
-      },
-      {
-        "tier": 3,
-        "won": false,
-        "ttkSec": null,
-        "settleOk": false,
-        "firstClearCreditedPoints": 0,
-        "marksGranted": 0,
-        "achievementId": "ach_v12_c06_10_coffin_tier3",
-        "achievementClaimed": false,
-        "achievementPoints": 0
-      },
-      {
-        "tier": 4,
-        "won": false,
-        "ttkSec": null,
-        "settleOk": false,
-        "firstClearCreditedPoints": 0,
-        "marksGranted": 0,
-        "achievementId": "ach_v12_c06_11_coffin_tier4",
-        "achievementClaimed": false,
-        "achievementPoints": 0
-      }
-    ]
+  "auditStage": "Stage XII-CONTENT-06-FINAL-FIX-R1",
+  "workPackage": "WP-R1-02",
+  "generatedAt": "2026-12-20T12:20:48.973Z",
+  "overallEvidenceLevel": "NATURAL_ROUTE_REPLAY_VERIFIED",
+  "bothClearedAll4TiersDeterministically": true,
+  "bothFullAchievementsAndMemorialProtected": true,
+  "hardenedMonotonicTxProtocolUsed": true,
+  "fullEventLedgers": {
+    "routeA": "05a-natural-route-a-event-ledger.json",
+    "routeB": "05b-natural-route-b-event-ledger.json"
   },
-  "routeB": {
-    "route": "Route B (D5 No-Crown + No-Netherworld)",
-    "panel": "D5",
-    "seed": 42,
-    "allFourTiersCleared": false,
-    "allFourAchievementsClaimed": false,
-    "totalCoffinAchievementPoints": 0,
-    "memorialTokenClaimed": false,
-    "memorialDisposalBlockedAfterUnlock": false,
-    "memorialReclaimBlocked": false,
-    "tierResults": [
-      {
-        "tier": 1,
-        "won": false,
-        "ttkSec": null,
-        "settleOk": false,
-        "firstClearCreditedPoints": 0,
-        "marksGranted": 0,
-        "achievementId": "ach_v12_c06_08_coffin_tier1",
-        "achievementClaimed": false,
-        "achievementPoints": 0
+  "routes": [
+    {
+      "route": "Route A (Legal D3 True Ending)",
+      "panel": "D3",
+      "evidenceLevel": "NATURAL_ROUTE_REPLAY_VERIFIED",
+      "zeroFutureResourceInjection": true,
+      "negativeStockDetected": false,
+      "totalEventsCount": 5426,
+      "coffinAchPointsTotal": 3800,
+      "coffinAchVerified": [
+        {
+          "achId": "ach_v12_c06_08_coffin_tier1",
+          "claimed": true,
+          "rewardPoints": 600
+        },
+        {
+          "achId": "ach_v12_c06_09_coffin_tier2",
+          "claimed": true,
+          "rewardPoints": 800
+        },
+        {
+          "achId": "ach_v12_c06_10_coffin_tier3",
+          "claimed": true,
+          "rewardPoints": 1000
+        },
+        {
+          "achId": "ach_v12_c06_11_coffin_tier4",
+          "claimed": true,
+          "rewardPoints": 1400
+        }
+      ],
+      "tierEvidenceVerified": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
       },
-      {
-        "tier": 2,
-        "won": false,
-        "ttkSec": null,
-        "settleOk": false,
-        "firstClearCreditedPoints": 0,
-        "marksGranted": 0,
-        "achievementId": "ach_v12_c06_09_coffin_tier2",
-        "achievementClaimed": false,
-        "achievementPoints": 0
+      "memorialProtection": {
+        "claimOk": true,
+        "claimReasonCode": "GRANTED",
+        "tokenCountAfterClaim": 1,
+        "unlockedSellBlocked": true,
+        "unlockedSellResult": {
+          "ok": false,
+          "copperGained": 0,
+          "reason": "该物品为永久终局纪念信物，不可出售。"
+        },
+        "duplicateClaimBlocked": true,
+        "duplicateClaimReasonCode": "ALREADY_CLAIMED"
       },
-      {
-        "tier": 3,
-        "won": false,
-        "ttkSec": null,
-        "settleOk": false,
-        "firstClearCreditedPoints": 0,
-        "marksGranted": 0,
-        "achievementId": "ach_v12_c06_10_coffin_tier3",
-        "achievementClaimed": false,
-        "achievementPoints": 0
+      "wdcs1Roundtrip": {
+        "ok": true,
+        "tierEvidenceAfterRoundtrip": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        },
+        "memorialCountAfterRoundtrip": 1,
+        "reclaimAfterRoundtripReasonCode": "ALREADY_CLAIMED"
       },
-      {
-        "tier": 4,
-        "won": false,
-        "ttkSec": null,
-        "settleOk": false,
-        "firstClearCreditedPoints": 0,
-        "marksGranted": 0,
-        "achievementId": "ach_v12_c06_11_coffin_tier4",
-        "achievementClaimed": false,
-        "achievementPoints": 0
+      "milestones": {
+        "tier1": {
+          "hours": 1.854,
+          "won": true,
+          "ttkSec": 44,
+          "primordialTotalPts": 86230
+        },
+        "tier2": {
+          "hours": 372.1506,
+          "won": true,
+          "ttkSec": 43,
+          "tier1FarmKills": 59,
+          "primordialTotalPts": 438620
+        },
+        "tier3": {
+          "hours": 829.6122,
+          "won": true,
+          "ttkSec": 130.5,
+          "tier2FarmKills": 29,
+          "primordialTotalPts": 721243
+        },
+        "tier4": {
+          "hours": 3342.4781,
+          "won": true,
+          "ttkSec": 221,
+          "tier3FarmKills": 15,
+          "weaponEnhancedTo": 20,
+          "primordialTotalPts": 2301980
+        }
+      },
+      "finalStateSummary": {
+        "visitedMapsCount": 9,
+        "completedNodesCount": 88,
+        "completedQuestsCount": 19,
+        "threeEraProofs": {
+          "past": true,
+          "present": true,
+          "future": true,
+          "convergence": true
+        },
+        "copperCoffinCleared": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        },
+        "finalResources": {
+          "essence": 7126,
+          "shard": 3027,
+          "law": 1788,
+          "wandao": 1584,
+          "marks": 23,
+          "primordialTotalPts": 2304380,
+          "primordialUnallocatedPts": 0,
+          "pillsConsumedTotal": 128,
+          "highestCoffinTier": 4,
+          "coffinCooldownUntil": 1809703730500
+        },
+        "finalDerivedStats": {
+          "atk": 1.8240546213248358e+30,
+          "def": 3.4906896180016344e+30,
+          "maxHp": 4.098777289752615e+31
+        }
       }
-    ]
-  },
-  "status": "FAIL"
+    },
+    {
+      "route": "Route B (Legal D5 No-Crown No-Netherworld)",
+      "panel": "D5",
+      "evidenceLevel": "NATURAL_ROUTE_REPLAY_VERIFIED",
+      "zeroFutureResourceInjection": true,
+      "negativeStockDetected": false,
+      "totalEventsCount": 5453,
+      "coffinAchPointsTotal": 3800,
+      "coffinAchVerified": [
+        {
+          "achId": "ach_v12_c06_08_coffin_tier1",
+          "claimed": true,
+          "rewardPoints": 600
+        },
+        {
+          "achId": "ach_v12_c06_09_coffin_tier2",
+          "claimed": true,
+          "rewardPoints": 800
+        },
+        {
+          "achId": "ach_v12_c06_10_coffin_tier3",
+          "claimed": true,
+          "rewardPoints": 1000
+        },
+        {
+          "achId": "ach_v12_c06_11_coffin_tier4",
+          "claimed": true,
+          "rewardPoints": 1400
+        }
+      ],
+      "tierEvidenceVerified": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
+      },
+      "memorialProtection": {
+        "claimOk": true,
+        "claimReasonCode": "GRANTED",
+        "tokenCountAfterClaim": 1,
+        "unlockedSellBlocked": true,
+        "unlockedSellResult": {
+          "ok": false,
+          "copperGained": 0,
+          "reason": "该物品为永久终局纪念信物，不可出售。"
+        },
+        "duplicateClaimBlocked": true,
+        "duplicateClaimReasonCode": "ALREADY_CLAIMED"
+      },
+      "wdcs1Roundtrip": {
+        "ok": true,
+        "tierEvidenceAfterRoundtrip": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        },
+        "memorialCountAfterRoundtrip": 1,
+        "reclaimAfterRoundtripReasonCode": "ALREADY_CLAIMED"
+      },
+      "milestones": {
+        "tier1": {
+          "hours": 1.8022,
+          "won": true,
+          "ttkSec": 40.5,
+          "primordialTotalPts": 86230
+        },
+        "tier2": {
+          "hours": 371.8501,
+          "won": true,
+          "ttkSec": 41,
+          "tier1FarmKills": 59,
+          "primordialTotalPts": 446125
+        },
+        "tier3": {
+          "hours": 828.266,
+          "won": true,
+          "ttkSec": 137.5,
+          "tier2FarmKills": 29,
+          "primordialTotalPts": 723348
+        },
+        "tier4": {
+          "hours": 3304.1569,
+          "won": true,
+          "ttkSec": 226,
+          "tier3FarmKills": 15,
+          "weaponEnhancedTo": 20,
+          "primordialTotalPts": 2274485
+        }
+      },
+      "finalStateSummary": {
+        "visitedMapsCount": 9,
+        "completedNodesCount": 88,
+        "completedQuestsCount": 19,
+        "threeEraProofs": {
+          "past": true,
+          "present": true,
+          "future": true,
+          "convergence": true
+        },
+        "copperCoffinCleared": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        },
+        "finalResources": {
+          "essence": 7126,
+          "shard": 3222,
+          "law": 1884,
+          "wandao": 1634,
+          "marks": 23,
+          "primordialTotalPts": 2276885,
+          "primordialUnallocatedPts": 0,
+          "pillsConsumedTotal": 116,
+          "highestCoffinTier": 4,
+          "coffinCooldownUntil": 1809565774500
+        },
+        "finalDerivedStats": {
+          "atk": 1.802386066439836e+30,
+          "def": 3.4458622981266345e+30,
+          "maxHp": 4.0065792536274025e+31
+        }
+      }
+    }
+  ]
 }

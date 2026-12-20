@@ -1,55 +1,60 @@
 {
-  "auditStage": "Stage XII-CONTENT-06-FINAL-FIX",
-  "workPackage": "WP-FIX-20 & WP-FIX-21",
-  "browserEnvironmentCheck": {
+  "auditStage": "Stage XII-CONTENT-06-FINAL-FIX-R1",
+  "workPackage": "WP-R1-06",
+  "generatedAt": "2026-12-20T12:27:53.893Z",
+  "environmentCheck": {
+    "nodeVersion": "v24.11.1",
     "playwrightInstalled": false,
-    "anc10Status": "BLOCKED_BY_ENVIRONMENT",
-    "note": "Headless Playwright/Chromium binary remains unavailable in runner environment; ANC-10 retained as non-blocking environment anchor."
+    "puppeteerInstalled": false,
+    "browserExecutableDetected": false
   },
-  "closedBlockingAnchors": [
+  "anchors": [
     {
       "id": "C06-FINAL-A03",
       "severity": "P0",
-      "previousStatus": "OPEN_BLOCKING",
-      "currentStatus": "CLOSED",
-      "closingCommit": "3290988f955516262aba574ba07617f7ca18dea0",
-      "summary": "Unified Copper Coffin tier first-clear evidence resolver (`resolveV12C06CopperCoffinFirstClearRewardId` + `hasVerifiedV12C06CopperCoffinTierFirstClear`) backed by frozen `c06_rew_coffin_tier_1..4_first`; all 4 achievements (+3,800 pts) and Tier IV memorial token unlock cleanly on real victories while rejecting isolated/mistyped keys."
+      "status": "CLOSED",
+      "evidence": "stage_xii_content_06_final_fix.test.ts PASS + Route A/B 4/4 coffin achievements (+3,800 pts) verified"
     },
     {
       "id": "C06-FINAL-A02",
       "severity": "P0",
-      "previousStatus": "OPEN_BLOCKING",
-      "currentStatus": "CLOSED",
-      "closingCommit": "3290988f955516262aba574ba07617f7ca18dea0",
-      "summary": "Added permanent per-slot `memorialTokenClaimed` / `memorialTokenClaimedAt` authority with legacy migration and exact-ID hard disposal protection (`PERMANENTLY_NON_DISPOSABLE_ITEM_IDS`) across all sell/batch-sell/dismantle/batch-dismantle/remove/craft/consume paths without blanket-banning zero-price items."
+      "status": "CLOSED",
+      "evidence": "stage_xii_content_06_final_fix.test.ts PASS + Route A/B memorial token claim/unlocked sell block/ALREADY_CLAIMED/WDCS1 roundtrip verified"
     },
     {
       "id": "C06-FINAL-A01",
       "severity": "P1",
-      "previousStatus": "OPEN_BLOCKING",
-      "currentStatus": "CLOSED",
-      "closingCommit": "1400e3d",
-      "summary": "Unified monotonic transaction identity (`allocateV12C06TransactionIdentity`) + `paramsHash` & op-kind binding across all 5 C06 transactional entrypoints and all 5 `src/App.tsx` callbacks; unconditionally rejects evicted legacy/unsequenced UUID replays (`STALE_EVICTED_TX`) even with forged future timestamps while keeping 1,000+ consecutive normal operations seamless."
-    }
-  ],
-  "retainedNonBlockingAnchors": [
-    {
-      "id": "C06-FINAL-A04",
-      "severity": "P2",
-      "status": "RETAINED_NON_BLOCKING",
-      "summary": "Natural progression growth duration vs theoretical frozen pacing target (balance parameter explicitly frozen in FINAL-FIX scope)."
+      "status": "CLOSED",
+      "evidence": "stage_xii_content_06_final_fix.test.ts PASS + Route A/B executed with allocateV12C06TransactionIdentity monotonic tx protocol"
     },
     {
       "id": "ANC-10",
       "severity": "ENV",
       "status": "BLOCKED_BY_ENVIRONMENT",
-      "summary": "Real headless browser DOM/click E2E remains blocked by runner environment lacking Playwright/Chromium."
+      "reason": "Playwright/Puppeteer/Chromium unavailable in current runner environment"
+    },
+    {
+      "id": "C06-FINAL-A04",
+      "severity": "P2",
+      "status": "OPEN_RETAINED",
+      "reason": "Retained per R1 scope freeze"
     },
     {
       "id": "HIST-TEST-DEBT",
-      "severity": "INFO",
-      "status": "RETAINED_NON_BLOCKING",
-      "summary": "Pre-existing historical test debt + EXPECTED_STAGE_EVOLUTION in frozen C06 stage tests (including IMPL-E WP-E19~22 mistyped-key fixture)."
+      "severity": "DEBT",
+      "status": "OPEN_RETAINED",
+      "reason": "Historical npm test failures and 11 IMPL-B TS diagnostics retained"
+    },
+    {
+      "id": "XI-17-REPLAY-GAP",
+      "severity": "DEBT",
+      "status": "OPEN_RETAINED",
+      "reason": "Upstream XI-17 replay gap retained"
     }
+  ],
+  "newRegressionsOrDebtObservedInR1": [
+    "npm run lint exitCode=1: 7 TS diagnostics in src/game/stage_xii_content_06_final_fix.test.ts (from parent commit 6cfcb3eb) + 11 historical TS diagnostics in src/game/stage_xii_content_06_impl_b.test.ts",
+    "keySuites 8/11 failed when run directly under npx tsx (including impl_e line 705, material_economy_r1 R1-05, SSR tests impl_a..d, and git-clean checks impl_0/frozen_config_01)",
+    "src/ production code itself has 0 TypeScript diagnostics and npm run build passed"
   ]
 }
