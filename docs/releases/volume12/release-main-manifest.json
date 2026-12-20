@@ -1,0 +1,117 @@
+{
+    "stage":  "XII-RELEASE-MAIN-R1",
+    "releasedAtUtc":  "2026-12-20T13:30:26Z",
+    "r1DiffSummary":  {
+                          "frozenConfigChanged":  0,
+                          "closureArchiveChanged":  0,
+                          "baseCommit":  "cdf9590b9fdc76e6e6a3d60d68e7cb56f13754d3",
+                          "headCommit":  "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+                          "productionSrcChanged":  0,
+                          "filesChanged":  [
+                                               {
+                                                   "status":  "D",
+                                                   "path":  "docs/audits/volume12/closure-precheck/scripts/fix_closure_test.mjs"
+                                               },
+                                               {
+                                                   "status":  "D",
+                                                   "path":  "docs/audits/volume12/closure-precheck/scripts/fix_closure_test2.mjs"
+                                               },
+                                               {
+                                                   "status":  "D",
+                                                   "path":  "docs/audits/volume12/closure-precheck/scripts/isolate_memorial_test.mjs"
+                                               },
+                                               {
+                                                   "status":  "D",
+                                                   "path":  "docs/audits/volume12/closure-precheck/scripts/patch_final_fix_test.mjs"
+                                               },
+                                               {
+                                                   "from":  "docs/audits/volume12/closure-precheck/scripts/run_npm_test_diff.mjs",
+                                                   "status":  "R",
+                                                   "path":  "docs/audits/volume12/closure-precheck/scripts/run_npm_suite_diff.mjs"
+                                               },
+                                               {
+                                                   "status":  "A",
+                                                   "path":  "docs/audits/volume12/closure-precheck/scripts/verify_release_immutability.mjs"
+                                               },
+                                               {
+                                                   "status":  "M",
+                                                   "path":  "src/game/stage_xii_closure_precheck.test.ts"
+                                               },
+                                               {
+                                                   "status":  "M",
+                                                   "path":  "src/game/stage_xii_content_06_final_fix.test.ts"
+                                               }
+                                           ]
+                      },
+    "volume":  12,
+    "cleanWorktreeVerification":  {
+                                      "c05FinalAuditTest":  "PASS (2/2)",
+                                      "tscNoEmit":  {
+                                                        "prodSrc":  0,
+                                                        "total":  145,
+                                                        "closureTest":  0,
+                                                        "implBTestHistoricalDebt":  11,
+                                                        "finalFixTest":  0,
+                                                        "auditScriptsHistoricalDebt":  134
+                                                    },
+                                      "immutabilityTwoRoundFull":  {
+                                                                       "filesHashed":  340,
+                                                                       "totalChangedAcross2Rounds":  0,
+                                                                       "round1DurationSec":  258.3,
+                                                                       "allInvariantsHeld":  true,
+                                                                       "round2DurationSec":  246.6
+                                                                   },
+                                      "immutabilityTwoRoundCleanQuick":  {
+                                                                             "mutatingScriptTriggered":  false,
+                                                                             "filesHashed":  340,
+                                                                             "totalChangedAcross2Rounds":  0,
+                                                                             "allInvariantsHeld":  true
+                                                                         },
+                                      "tree":  "6e23b5fccf1a92571916eeb51b79a75d1df36d2e",
+                                      "commit":  "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+                                      "closurePrecheckTest":  "PASS (6/6)",
+                                      "npmRunBuild":  "PASS (2.06s, 1861 modules)",
+                                      "finalFixTest":  "PASS (350 assertions verified)",
+                                      "c04FinalTest":  "PASS (4/4)"
+                                  },
+    "reportBranch":  {
+                         "mergedToMain":  false,
+                         "branch":  "origin/audit/xii-release-main"
+                     },
+    "mainMerged":  true,
+    "verdict":  "RELEASED_TO_MAIN / PASS_WITH_ANCHORS",
+    "releaseStatus":  "RELEASED_TO_MAIN",
+    "baselines":  {
+                      "releasedMainCommit":  "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+                      "releaseCandidateBranch":  "origin/test/xii-release-main-r1",
+                      "backupBranchCommit":  "c795116671eca35e4986c8c38813f89dac7d8079",
+                      "originalClosureTree":  "4757b2a88e56b39d0a7df1d6b3d56ea08aa2c273",
+                      "releaseTag":  "v12.0.0",
+                      "originalClosureBranch":  "origin/test/xii-closure",
+                      "originalClosureCommit":  "cdf9590b9fdc76e6e6a3d60d68e7cb56f13754d3",
+                      "releaseTagObject":  "e340f8e2097d898470e8844b4094389ae9986c31",
+                      "backupTag":  "backup-main-pre-v12-release",
+                      "backupTagObject":  "2aeaecf55d9281fdb12b3614a0700d6f342fe9b5",
+                      "releasedMainTree":  "6e23b5fccf1a92571916eeb51b79a75d1df36d2e",
+                      "releaseTagTarget":  "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+                      "backupBranch":  "origin/backup/main-before-volume12-release",
+                      "preReleaseMain":  "c795116671eca35e4986c8c38813f89dac7d8079",
+                      "backupTagTarget":  "c795116671eca35e4986c8c38813f89dac7d8079"
+                  },
+    "mergeStrategy":  "FAST_FORWARD",
+    "schemaVersion":  "1.0.0",
+    "repository":  "deppinthesky128/wdcs-guaji",
+    "deployment":  {
+                       "headBranch":  "main",
+                       "runId":  50631497889,
+                       "htmlUrl":  "https://github.com/deppinthesky128/wdcs-guaji/actions/runs/50631497889",
+                       "workflowName":  "Sync to deppinthesky128.github.io",
+                       "headSha":  "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+                       "conclusion":  "success",
+                       "createdAtUtc":  "2026-12-20T13:30:26Z",
+                       "triggerEvent":  "push",
+                       "status":  "completed",
+                       "workflowPath":  ".github/workflows/sync-to-pages.yml",
+                       "updatedAtUtc":  "2026-12-20T13:30:46Z"
+                   }
+}
