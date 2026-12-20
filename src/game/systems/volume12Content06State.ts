@@ -43,6 +43,7 @@ import {
   V12_C06_MAP_CODE_TO_ID,
   V12_C06_MAP_DESCRIPTOR_MAP,
   V12_C06_MAP_ID_SET,
+  V12_C06_MEMORIAL_ITEM_ID,
   V12_C06_NODE_MAP,
   V12_C06_ONCE_REWARD_SOURCE_ID_SET,
   V12_C06_ORIGIN_REFINEMENT_RECIPE_MAP,
@@ -360,6 +361,8 @@ export interface SanitizeV12C06Context {
   hasVerifiedTrueEnding?: boolean;
   defeatedBosses?: readonly string[] | null;
   unifiedClaimedEntitlementIds?: readonly string[] | null;
+  /** FINAL-FIX (WP-FIX-04 / WP-FIX-05): Optional inventory snapshot for migrating legacy memorial token holders */
+  inventory?: readonly { itemId?: string }[] | null;
 }
 
 function strictBoolTrue(v: unknown): boolean {
@@ -966,6 +969,17 @@ export function sanitizeV12C06State(
     }
   }
 
+  // 13. memorialTokenClaimed (FINAL-FIX / WP-FIX-04 & WP-FIX-05 / C06-FINAL-A02):
+  //     Permanent per-slot claim authority. Once true (or migrated from legacy inventory ownership),
+  //     NEVER resets on missing item, map switch, Mod off, repeated normalization, or tx eviction.
+  const hasMemorialInInventory = Array.isArray(ctx?.inventory)
+    ? ctx!.inventory.some((it) => it?.itemId === V12_C06_MEMORIAL_ITEM_ID)
+    : false;
+  const memorialTokenClaimed = Boolean(src?.memorialTokenClaimed === true || hasMemorialInInventory);
+  const memorialTokenClaimedAt = memorialTokenClaimed
+    ? safeTimestampMs(src?.memorialTokenClaimedAt, nowCeil)
+    : null;
+
   return {
     configVersion: defaults.configVersion,
     unlockedMaps,
@@ -992,6 +1006,8 @@ export function sanitizeV12C06State(
     pendingCopperCoffinDrops,
     txReplayGuard,
     unlockedC06AchievementIds,
+    memorialTokenClaimed,
+    memorialTokenClaimedAt,
   };
 }
 
@@ -1325,6 +1341,7 @@ export function reconcileV12C06SaveNormalization(
       hasVerifiedTrueEnding: elig.eligible,
       defeatedBosses: state.defeatedBosses,
       unifiedClaimedEntitlementIds: state.volume12.c05AttributeGrowth?.claimedEntitlementIds,
+      inventory: state.inventory,
     });
     // Sync derived unlocked C06 maps into state.unlockedMaps (remove any forged C06 map IDs!)
     if (Array.isArray(state.unlockedMaps)) {

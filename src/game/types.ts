@@ -4700,6 +4700,10 @@ export interface Volume12C06State {
   txReplayGuard?: Volume12C06TxReplayGuardState;
   /** IMPL-E: 已实证解锁的 12 项 C06 新增成就 ID 投影 */
   unlockedC06AchievementIds?: string[];
+  /** FINAL-FIX (C06-FINAL-A02): 零属性纪念信物永久已领取权威（每槽位独立、不可重置、跨地图/关Mod/归一化/事务淘汰均保留） */
+  memorialTokenClaimed?: boolean;
+  /** FINAL-FIX (C06-FINAL-A02): 纪念信物首次合法领取时间戳（可选元信息） */
+  memorialTokenClaimedAt?: number | null;
 }
 
 export interface Volume12C06PermissionResult {

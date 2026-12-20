@@ -4564,6 +4564,46 @@ export function getV12C06BeyondPillOverview(state: GameState) {
 // Base Achievement Backfills, and Zero-Stat Memorial Token
 // ============================================================================
 
+/**
+ * FINAL-FIX (WP-FIX-01 / WP-FIX-03 / C06-FINAL-A03):
+ * Single authoritative resolver for Copper Coffin tier first-clear reward IDs
+ * backed directly by the frozen unified reward registry (`c06_rew_coffin_tier_1..4_first`).
+ */
+export function resolveV12C06CopperCoffinFirstClearRewardId(
+  tier: Volume12C06CopperCoffinTier
+): string {
+  return V12_C06_COPPER_COFFIN_TIER_REWARDS[tier].firstClearRewardSourceId;
+}
+
+/**
+ * FINAL-FIX (WP-FIX-01 / WP-FIX-03 / C06-FINAL-A03):
+ * Authoritative multi-evidence verification for Copper Coffin tier first-clear.
+ * Requires ALL of:
+ * 1. `c06.copperCoffin.tierFirstCleared[tier] === true`
+ * 2. `state.defeatedBosses` includes `special_boss_copper_coffin_lord`
+ * 3. Unified C05/C06 primordial ledger holds `c06_once:c06_rew_coffin_tier_${tier}_first`
+ * 4. Controlled C06 projection `claimedC06OnceRewardIds` holds `c06_rew_coffin_tier_${tier}_first`
+ * Strictly rejects isolated mistyped keys (`c06_rew_coffin_t1..t4_first`), isolated canonical keys,
+ * isolated `highestClearedTier`, isolated `tierFirstCleared`, or forged boss records.
+ */
+export function hasVerifiedV12C06CopperCoffinTierFirstClear(
+  state: GameState,
+  tier: Volume12C06CopperCoffinTier
+): boolean {
+  const c06 = state.volume12?.c06;
+  if (!c06) return false;
+  if (!Boolean(c06.copperCoffin?.tierFirstCleared?.[tier])) return false;
+  if (!Array.isArray(state.defeatedBosses) || !state.defeatedBosses.includes(V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID)) {
+    return false;
+  }
+  const canonicalRewardId = resolveV12C06CopperCoffinFirstClearRewardId(tier);
+  const inProjection = Array.isArray(c06.claimedC06OnceRewardIds) && c06.claimedC06OnceRewardIds.includes(canonicalRewardId);
+  const inUnifiedLedger = Boolean(
+    state.volume12?.c05AttributeGrowth?.claimedEntitlementIds?.includes(`c06_once:${canonicalRewardId}`)
+  );
+  return inProjection && inUnifiedLedger;
+}
+
 export function isV12C06AchievementEvidenceMet(state: GameState, achievementId: string): boolean {
   const c06 = state.volume12?.c06;
   if (!c06) return false;
@@ -4609,25 +4649,13 @@ export function isV12C06AchievementEvidenceMet(state: GameState, achievementId: 
       );
     }
     case 'ach_v12_c06_08_coffin_tier1':
-      return (
-        Boolean(c06.copperCoffin?.tierFirstCleared?.[1]) &&
-        c06.claimedC06OnceRewardIds.includes('c06_rew_coffin_t1_first')
-      );
+      return hasVerifiedV12C06CopperCoffinTierFirstClear(state, 1);
     case 'ach_v12_c06_09_coffin_tier2':
-      return (
-        Boolean(c06.copperCoffin?.tierFirstCleared?.[2]) &&
-        c06.claimedC06OnceRewardIds.includes('c06_rew_coffin_t2_first')
-      );
+      return hasVerifiedV12C06CopperCoffinTierFirstClear(state, 2);
     case 'ach_v12_c06_10_coffin_tier3':
-      return (
-        Boolean(c06.copperCoffin?.tierFirstCleared?.[3]) &&
-        c06.claimedC06OnceRewardIds.includes('c06_rew_coffin_t3_first')
-      );
+      return hasVerifiedV12C06CopperCoffinTierFirstClear(state, 3);
     case 'ach_v12_c06_11_coffin_tier4':
-      return (
-        Boolean(c06.copperCoffin?.tierFirstCleared?.[4]) &&
-        c06.claimedC06OnceRewardIds.includes('c06_rew_coffin_t4_first')
-      );
+      return hasVerifiedV12C06CopperCoffinTierFirstClear(state, 4);
     case 'ach_v12_c06_12_six_piece_set': {
       const ownedSet = new Set<string>();
       for (const eq of Object.values(state.equipment ?? {})) {
@@ -4899,14 +4927,18 @@ export function claimV12LegacyAchievementBackfill(
 }
 
 /**
- * WP-E22: Claim zero-stat memorial token `item_v12_c06_eternal_sacrifice_token` after verified Tier 4 clear.
+ * WP-E22 / FINAL-FIX (WP-FIX-04 / WP-FIX-05 / C06-FINAL-A02 & C06-FINAL-A03):
+ * Claim zero-stat memorial token `item_v12_c06_eternal_sacrifice_token` after verified Tier 4 clear.
+ * Enforces permanent per-slot `memorialTokenClaimed` authority, atomic bag-capacity check before grant,
+ * and strict rejection of repeat claims (never resets when item is absent).
  */
 export function claimV12C06MemorialToken(
   state: GameState,
-  params?: { inventorySlotCap?: number }
+  params?: { inventorySlotCap?: number; now?: number }
 ): {
   ok: boolean;
   alreadyOwned: boolean;
+  alreadyClaimed?: boolean;
   reasonCode: string;
   message: string;
 } {
@@ -4915,28 +4947,33 @@ export function claimV12C06MemorialToken(
     return {
       ok: false,
       alreadyOwned: false,
+      alreadyClaimed: false,
       reasonCode: modAccess.denialCode,
       message: modAccess.reason,
     };
   }
   const c06 = ensureV12C06State(state);
-  const tier4Verified =
-    Boolean(c06.copperCoffin?.tierFirstCleared?.[4]) &&
-    c06.claimedC06OnceRewardIds.includes('c06_rew_coffin_t4_first');
+  const ownedNow = getItemCount(state, V12_C06_MEMORIAL_ITEM_ID) > 0;
+  if (ownedNow && !c06.memorialTokenClaimed) {
+    c06.memorialTokenClaimed = true;
+  }
+  if (Boolean(c06.memorialTokenClaimed) || ownedNow) {
+    return {
+      ok: false,
+      alreadyOwned: ownedNow,
+      alreadyClaimed: true,
+      reasonCode: 'ALREADY_CLAIMED',
+      message: '已领取过零属性终局纪念信物【万古终祭·寂灭之证】（永久限领一次，不可重复领取）。',
+    };
+  }
+  const tier4Verified = hasVerifiedV12C06CopperCoffinTierFirstClear(state, 4);
   if (!tier4Verified) {
     return {
       ok: false,
       alreadyOwned: false,
+      alreadyClaimed: false,
       reasonCode: 'TIER4_NOT_CLEARED',
       message: '需先通过三世铜棺 IV 档终极试炼，方可领取零属性纪念信物【万古终祭·寂灭之证】。',
-    };
-  }
-  if (getItemCount(state, V12_C06_MEMORIAL_ITEM_ID) > 0) {
-    return {
-      ok: true,
-      alreadyOwned: true,
-      reasonCode: 'ALREADY_OWNED',
-      message: '已持有【万古终祭·寂灭之证】（不可堆叠、零战斗属性）。',
     };
   }
   const slotCap = params?.inventorySlotCap ?? V12_C06_INVENTORY_SLOT_CAP;
@@ -4944,6 +4981,7 @@ export function claimV12C06MemorialToken(
     return {
       ok: false,
       alreadyOwned: false,
+      alreadyClaimed: false,
       reasonCode: 'INVENTORY_FULL',
       message: `背包已满（上限 ${slotCap} 格），请预留 1 格后再领取【万古终祭·寂灭之证】。`,
     };
@@ -4953,26 +4991,29 @@ export function claimV12C06MemorialToken(
     return {
       ok: false,
       alreadyOwned: false,
+      alreadyClaimed: false,
       reasonCode: 'GRANT_FAILED',
       message: '发放【万古终祭·寂灭之证】失败。',
     };
   }
   created.locked = true;
+  c06.memorialTokenClaimed = true;
+  c06.memorialTokenClaimedAt = params?.now ?? getDeterministicStateNow(state);
   return {
     ok: true,
     alreadyOwned: false,
+    alreadyClaimed: false,
     reasonCode: 'GRANTED',
-    message: '已领取零属性终局纪念信物【万古终祭·寂灭之证】（零战斗属性、不可出售、已自动加锁）。',
+    message: '已领取零属性终局纪念信物【万古终祭·寂灭之证】（零战斗属性、永久不可出售/分解、已自动加锁）。',
   };
 }
 
 export function getV12C06AchievementAndMemorialOverview(state: GameState) {
   const c06Achievements = evaluateV12C06Achievements(state);
   const legacyBackfill = evaluateV12LegacyAchievementBackfill(state);
-  const tier4Verified =
-    Boolean(state.volume12?.c06?.copperCoffin?.tierFirstCleared?.[4]) &&
-    Boolean(state.volume12?.c06?.claimedC06OnceRewardIds?.includes('c06_rew_coffin_t4_first'));
+  const tier4Verified = hasVerifiedV12C06CopperCoffinTierFirstClear(state, 4);
   const memorialOwned = getItemCount(state, V12_C06_MEMORIAL_ITEM_ID) > 0;
+  const memorialClaimed = Boolean(state.volume12?.c06?.memorialTokenClaimed || memorialOwned);
   return {
     c06Achievements,
     c06ClaimedCount: c06Achievements.filter((a) => a.claimed).length,
@@ -4984,5 +5025,7 @@ export function getV12C06AchievementAndMemorialOverview(state: GameState) {
     memorialName: ITEMS[V12_C06_MEMORIAL_ITEM_ID]?.name ?? '万古终祭·寂灭之证',
     memorialEligible: tier4Verified,
     memorialOwned,
+    memorialClaimed,
+    memorialClaimable: tier4Verified && !memorialClaimed && !memorialOwned,
   };
 }

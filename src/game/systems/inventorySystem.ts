@@ -200,11 +200,26 @@ export function getItemCount(state: GameState, itemId: string): number {
 
 export const countItemInInventory = getItemCount;
 
+/**
+ * FINAL-FIX (WP-FIX-06 / C06-FINAL-A02):
+ * Explicit permanently non-disposable item authority by exact item ID.
+ * Never blanket-bans all `sellPrice === 0` items; protects memorial/token items
+ * regardless of `locked` state across sell, batch-sell, dismantle, crafting, discard, and consumption.
+ */
+export const PERMANENTLY_NON_DISPOSABLE_ITEM_IDS: ReadonlySet<string> = new Set([
+  'item_v12_c06_eternal_sacrifice_token',
+]);
+
+export function isPermanentlyNonDisposableItemId(itemId: string | undefined | null): boolean {
+  return typeof itemId === 'string' && PERMANENTLY_NON_DISPOSABLE_ITEM_IDS.has(itemId);
+}
+
 export function removeItemFromInventory(
   state: GameState,
   itemId: string,
   quantity: number
 ): boolean {
+  if (isPermanentlyNonDisposableItemId(itemId)) return false;
   if (getItemCount(state, itemId) < quantity) return false;
   let remaining = quantity;
   for (let i = state.inventory.length - 1; i >= 0 && remaining > 0; i--) {
@@ -257,6 +272,9 @@ export function getCraftingAvailableItemCount(
   state: GameState,
   itemId: string
 ): { total: number; inBag: number; equipped: number } {
+  if (isPermanentlyNonDisposableItemId(itemId)) {
+    return { total: 0, inBag: 0, equipped: 0 };
+  }
   const inBag = getItemCount(state, itemId);
   const equipped = isNonStackableEquipmentId(itemId) ? countEquippedByItemId(state, itemId) : 0;
   return {
@@ -288,6 +306,7 @@ function removeFromInventoryPreferUnlocked(
   itemId: string,
   quantity: number
 ): number {
+  if (isPermanentlyNonDisposableItemId(itemId)) return 0;
   let remaining = quantity;
   for (let pass = 0; pass < 2 && remaining > 0; pass++) {
     const targetLocked = pass === 1;
@@ -524,6 +543,9 @@ export function sellInventoryItem(
   const idx = state.inventory.findIndex((i) => i.uid === uid);
   if (idx === -1) return { ok: false, copperGained: 0, reason: '物品不存在。' };
   const entry = state.inventory[idx];
+  if (isPermanentlyNonDisposableItemId(entry.itemId)) {
+    return { ok: false, copperGained: 0, reason: '该物品为永久终局纪念信物，不可出售。' };
+  }
   if (entry.itemId.startsWith('relic_xii_') || entry.locked) return { ok: false, copperGained: 0, reason: '物品已锁定，请先解锁。' };
 
   const def = ITEMS[entry.itemId];
@@ -560,6 +582,7 @@ export function countMatchingUnlockedEquipment(
 ): number {
   let count = 0;
   for (const entry of state.inventory) {
+    if (isPermanentlyNonDisposableItemId(entry.itemId)) continue;
     const def = ITEMS[entry.itemId];
     if (!def || def.category !== 'equipment') continue;
     if (entry.locked) continue;
@@ -583,6 +606,7 @@ export function batchSellUnlockedEquipment(
   let copperGained = 0;
   for (let i = state.inventory.length - 1; i >= 0; i--) {
     const entry = state.inventory[i];
+    if (isPermanentlyNonDisposableItemId(entry.itemId)) continue;
     const def = ITEMS[entry.itemId];
     if (!def || def.category !== 'equipment') continue;
     if (entry.locked) continue;
@@ -677,6 +701,9 @@ export function dismantleEquipmentItem(
   const idx = state.inventory.findIndex((i) => i.uid === uid);
   if (idx === -1) return { ok: false, materialsGained: [], xpGained: 0, reason: '物品不存在。' };
   const entry = state.inventory[idx];
+  if (isPermanentlyNonDisposableItemId(entry.itemId)) {
+    return { ok: false, materialsGained: [], xpGained: 0, reason: '该物品为永久终局纪念信物，不可分解。' };
+  }
   if (entry.locked) {
     return { ok: false, materialsGained: [], xpGained: 0, reason: '物品已锁定，请先解锁。' };
   }
@@ -724,6 +751,7 @@ export function batchDismantleUnlockedEquipment(
 
   for (let i = state.inventory.length - 1; i >= 0; i--) {
     const entry = state.inventory[i];
+    if (isPermanentlyNonDisposableItemId(entry.itemId)) continue;
     const def = ITEMS[entry.itemId];
     if (!def || def.category !== 'equipment') continue;
     if (entry.locked) continue;

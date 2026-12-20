@@ -18,7 +18,7 @@ import { syncAllWorldLore } from './characterAppearanceSystem';
 import { ensureCombatBuildState } from './combatBuildSystem';
 import { rollSpiritRoots, upgradeSpiritRootQuality } from './elementSystem';
 import { getMapExplorationStatus } from './explorationSystem';
-import { getItemCount, removeItemFromInventory } from './inventorySystem';
+import { getItemCount, isPermanentlyNonDisposableItemId, removeItemFromInventory } from './inventorySystem';
 import { V12_C06_MODULE_WIRING } from './volume12Content06State';
 import { syncDaoTreePointsForRealm } from './daoTreeSystem';
 import {
@@ -670,6 +670,9 @@ export function useConsumableItem(
   }
   const entry = state.inventory.find((i) => i.uid === uid);
   if (!entry) return { ok: false, message: '未找到该物品。' };
+  if (isPermanentlyNonDisposableItemId(entry.itemId)) {
+    return { ok: false, message: '该物品为永久终局纪念信物，不可消耗使用。' };
+  }
   const def = ITEMS[entry.itemId];
   if (!def?.consumeEffect) return { ok: false, message: '该物品不可直接使用。' };
   if (
