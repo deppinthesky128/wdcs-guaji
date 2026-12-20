@@ -8,12 +8,17 @@ import type {
   ExplorationNodeDefinition,
   GameState,
   PuzzleDefinition,
+  Volume12C06CopperCoffinPrepMultipliers,
+  Volume12C06CopperCoffinPrepSnapshot,
   Volume12C06MapCode,
   Volume12C06MapId,
   Volume12C06ModuleKey,
   Volume12C06PurificationZoneId,
+  Volume12C06RefinementTxRecord,
   Volume12C06RegionBossId,
   Volume12C06State,
+  Volume12C06ThreeEraProofs,
+  Volume12C06ThreeEraStoryEvidence,
 } from '../types';
 import {
   V12_C06_INTEGER_SETTLEMENT_AUTHORITY,
@@ -23,6 +28,10 @@ import {
   V12_C06_MAP_IDS,
   V12_C06_MATERIAL_ECONOMY_R1_INTEGRITY,
   V12_C06_NODE_MAP,
+  V12_C06_ORIGIN_REFINEMENT_RECIPE_MAP,
+  V12_C06_ORIGIN_REFINEMENT_RECIPES,
+  V12_C06_PERMANENTLY_PROTECTED_ITEM_IDS,
+  V12_C06_PERMANENTLY_PROTECTED_ITEM_SET,
   V12_C06_PURIFICATION_IDLE_TIERS,
   V12_C06_PUZZLE_MAP,
   V12_C06_REGION_BOSS_IDS,
@@ -32,6 +41,7 @@ import {
   V12_C06_RESIDUAL_REWARD_MAP,
   V12_C06_REWARD_ROW_MAP,
   V12_C06_SIDE_QUEST_MAP,
+  V12_C06_THREE_ERA_PREP_AUTHORITY,
   VOLUME12_C06_MONSTERS,
   VOLUME12_C06_RUNTIME_NODE_MAP,
   VOLUME12_C06_RUNTIME_NODES,
@@ -55,7 +65,7 @@ import {
   reconcileV12C06SaveNormalization,
   resolveV12C06ModuleAccess,
 } from './volume12Content06State';
-import { addItemToInventory, getItemCount } from './inventorySystem';
+import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
 import { creditV12C06UnifiedPrimordialRewardUnits } from './volume12PrimordialAttributeSystem';
 import { checkGlobalSaveWriteAccess, ensureVolume12State, getDeterministicStateNow } from './volume12System';
 
@@ -980,6 +990,23 @@ export function evaluateV12C06QuestStatus(
       };
     }
     if (o.type === 'boss_tier_clear' || t.includes('special_boss_copper_coffin_lord')) {
+      // C06-IB-A06 (IMPL-C): Decouple EX-Q08 story completion & EX-B01 arrival from unwired
+      // copperCoffinChallenge without forging any Copper Coffin clear record or reward!
+      if (
+        questId === 'EX-Q08' &&
+        !V12_C06_MODULE_WIRING.copperCoffinChallenge &&
+        V12_C06_MODULE_WIRING.threeEraInvestigation
+      ) {
+        const arenaVisited =
+          visitedMaps.has('map_v12_c06_exb01_copper_coffin_arena') ||
+          state.currentMapId === 'map_v12_c06_exb01_copper_coffin_arena';
+        return {
+          targetId: t,
+          description: `${o.description}（IMPL-C 已解耦剧情收束与试炼场抵达；铜棺 I 档实战将于 IMPL-D 开放）`,
+          completed: completedQuests.has('EX-Q07') && arenaVisited,
+          blockedByUnwiredModule: false,
+        };
+      }
       const unwired = !V12_C06_MODULE_WIRING.copperCoffinChallenge;
       if (unwired) blockedByUnwiredModule = true;
       return {
@@ -2004,6 +2031,741 @@ export function getV12C06PurificationOverview(state: GameState, now?: number) {
     activeBossMech: state.combat?.c06Mech ?? null,
     totalRegionBossIds: V12_C06_REGION_BOSS_IDS.length,
     totalResidualEnemyIds: V12_C06_RESIDUAL_ENEMY_IDS.length,
+    moduleWiring: V12_C06_MODULE_WIRING,
+  };
+}
+
+// ============================================================================
+// IMPL-C (WP-C02 ~ WP-C22):
+// Authoritative Origin Refinement Atomic Transaction Engine, Permanent Protection
+// of `item_v12_netherworld_broken_seal`, DAG / Zero-Arbitrage Verifier,
+// Three-Era Combat Prep Multipliers & Immutable Copper Coffin Prep Snapshot
+// ============================================================================
+
+export type V12C06RefinementBatchMode = '1' | '10' | '100' | 'custom' | 'max';
+
+export interface V12C06OriginRefinementPreview {
+  ok: boolean;
+  reasonCode:
+    | 'READY'
+    | 'MOD_DISABLED'
+    | 'MODULE_ACCESS_DENIED'
+    | 'SAVE_READ_ONLY'
+    | 'OFFLINE_FORBIDDEN'
+    | 'COMBAT_ACTIVITY_FORBIDDEN'
+    | 'UNKNOWN_RECIPE'
+    | 'PROTECTED_ITEM_FORBIDDEN'
+    | 'INVALID_BATCH_COUNT'
+    | 'INSUFFICIENT_MATERIAL'
+    | 'INVENTORY_FULL_ROLLBACK'
+    | 'OVERFLOW_GUARD';
+  message: string;
+  recipeId: string;
+  inputId: string | null;
+  outputId: string | null;
+  availableInput: number;
+  maxExecutableBatches: number;
+  requestedBatches: number;
+  inputRequired: number;
+  outputProduced: number;
+  willFreeInputSlot: boolean;
+  outputStacksIntoExistingSlot: boolean;
+  projectedSlotsAfter: number;
+  inventorySlotCap: number;
+}
+
+export interface V12C06OriginRefinementExecutionResult {
+  ok: boolean;
+  idempotentReplay: boolean;
+  reasonCode:
+    | 'EXECUTED'
+    | 'IDEMPOTENT_REPLAY'
+    | V12C06OriginRefinementPreview['reasonCode']
+    | 'ATOMIC_CONSERVATION_ROLLBACK';
+  message: string;
+  txId: string | null;
+  recipeId: string;
+  batchCount: number;
+  inputId: string | null;
+  inputConsumed: number;
+  outputId: string | null;
+  outputProduced: number;
+  beforeInputQty: number;
+  afterInputQty: number;
+  beforeOutputQty: number;
+  afterOutputQty: number;
+}
+
+const C06_REFINEMENT_TX_HISTORY_CAP = 200;
+
+/**
+ * WP-C09: Verify all 6 Origin Refinement recipes form a strict DAG with zero cycles
+ * and zero arbitrage loops (unidirectional only).
+ */
+export function verifyV12C06OriginRefinementGraphAcyclic(): {
+  ok: boolean;
+  acyclic: boolean;
+  zeroArbitrage: boolean;
+  recipeCount: number;
+  protectedItemZeroTouch: boolean;
+  topologicalOrder: readonly string[];
+} {
+  const adj = new Map<string, string[]>();
+  const inDegree = new Map<string, number>();
+  let protectedItemZeroTouch = true;
+
+  for (const r of V12_C06_ORIGIN_REFINEMENT_RECIPES) {
+    if (
+      V12_C06_PERMANENTLY_PROTECTED_ITEM_SET.has(r.inputId) ||
+      V12_C06_PERMANENTLY_PROTECTED_ITEM_SET.has(r.outputId)
+    ) {
+      protectedItemZeroTouch = false;
+    }
+    if (!adj.has(r.inputId)) adj.set(r.inputId, []);
+    if (!adj.has(r.outputId)) adj.set(r.outputId, []);
+    if (!inDegree.has(r.inputId)) inDegree.set(r.inputId, 0);
+    if (!inDegree.has(r.outputId)) inDegree.set(r.outputId, 0);
+    adj.get(r.inputId)!.push(r.outputId);
+    inDegree.set(r.outputId, (inDegree.get(r.outputId) ?? 0) + 1);
+  }
+
+  const queue: string[] = [];
+  for (const [node, deg] of inDegree.entries()) {
+    if (deg === 0) queue.push(node);
+  }
+  const order: string[] = [];
+  while (queue.length > 0) {
+    const u = queue.shift()!;
+    order.push(u);
+    for (const v of adj.get(u) ?? []) {
+      const nextDeg = (inDegree.get(v) ?? 0) - 1;
+      inDegree.set(v, nextDeg);
+      if (nextDeg === 0) queue.push(v);
+    }
+  }
+
+  const acyclic = order.length === inDegree.size;
+  return {
+    ok: acyclic && protectedItemZeroTouch && V12_C06_ORIGIN_REFINEMENT_RECIPES.length === 6,
+    acyclic,
+    zeroArbitrage: acyclic,
+    recipeCount: V12_C06_ORIGIN_REFINEMENT_RECIPES.length,
+    protectedItemZeroTouch,
+    topologicalOrder: Object.freeze(order),
+  };
+}
+
+/**
+ * Pure read-only preview of an Origin Refinement transaction, including exact
+ * full-bag slot-freeing simulation (consuming an entire input stack frees 1 slot
+ * for a newly created output stack!).
+ */
+export function previewV12C06OriginRefinement(
+  state: GameState,
+  params: {
+    recipeId: string;
+    mode: V12C06RefinementBatchMode;
+    customCount?: number;
+    source?: 'online' | 'offline';
+    inventorySlotCap?: number;
+  }
+): V12C06OriginRefinementPreview {
+  const cap = params.inventorySlotCap ?? V12_C06_INVENTORY_SLOT_CAP;
+  const fail = (
+    reasonCode: V12C06OriginRefinementPreview['reasonCode'],
+    message: string,
+    extra?: Partial<V12C06OriginRefinementPreview>
+  ): V12C06OriginRefinementPreview => ({
+    ok: false,
+    reasonCode,
+    message,
+    recipeId: params.recipeId,
+    inputId: null,
+    outputId: null,
+    availableInput: 0,
+    maxExecutableBatches: 0,
+    requestedBatches: 0,
+    inputRequired: 0,
+    outputProduced: 0,
+    willFreeInputSlot: false,
+    outputStacksIntoExistingSlot: false,
+    projectedSlotsAfter: state.inventory.length,
+    inventorySlotCap: cap,
+    ...extra,
+  });
+
+  if (params.source === 'offline') {
+    return fail('OFFLINE_FORBIDDEN', '万道归源材料兑换仅支持在线操作，禁止离线自动结算。');
+  }
+  if (!state.settings?.enabledMods?.perfect_zhetian) {
+    return fail('MOD_DISABLED', '《完美世界 × 遮天》扩展包未启用，禁止执行万道归源材料兑换。');
+  }
+  const writeCheck = checkGlobalSaveWriteAccess(
+    state,
+    getDeterministicStateNow(state),
+    '万道归源材料兑换'
+  );
+  if (!writeCheck.allowed) {
+    return fail('SAVE_READ_ONLY', writeCheck.reason ?? '当前存档处于只读状态，禁止执行材料兑换。');
+  }
+  const modAccess = resolveV12C06ModuleAccess(state, 'materialExchange');
+  if (!modAccess.operationAllowed) {
+    return fail('MODULE_ACCESS_DENIED', modAccess.reason);
+  }
+  if (state.activity.type === 'combat') {
+    return fail('COMBAT_ACTIVITY_FORBIDDEN', '战斗进行中禁止执行万道归源材料兑换，请先退出战斗。');
+  }
+
+  const recipe = V12_C06_ORIGIN_REFINEMENT_RECIPE_MAP[params.recipeId];
+  if (!recipe) {
+    return fail('UNKNOWN_RECIPE', `未知的万道归源配方：${params.recipeId}`);
+  }
+  if (
+    V12_C06_PERMANENTLY_PROTECTED_ITEM_SET.has(recipe.inputId) ||
+    V12_C06_PERMANENTLY_PROTECTED_ITEM_SET.has(recipe.outputId)
+  ) {
+    return fail('PROTECTED_ITEM_FORBIDDEN', '该配方涉及永久受保护纪念物品，已强制阻断。', {
+      inputId: recipe.inputId,
+      outputId: recipe.outputId,
+    });
+  }
+
+  const availableInput = getItemCount(state, recipe.inputId);
+  const maxExecutableBatches = Math.floor(availableInput / recipe.inputQty);
+
+  let requestedBatches = 0;
+  if (params.mode === '1') requestedBatches = 1;
+  else if (params.mode === '10') requestedBatches = 10;
+  else if (params.mode === '100') requestedBatches = 100;
+  else if (params.mode === 'max') requestedBatches = maxExecutableBatches;
+  else if (params.mode === 'custom') {
+    const c = params.customCount;
+    if (typeof c !== 'number' || !Number.isFinite(c) || !Number.isSafeInteger(c) || c <= 0) {
+      return fail('INVALID_BATCH_COUNT', '自定义兑换次数必须为正安全整数。', {
+        inputId: recipe.inputId,
+        outputId: recipe.outputId,
+        availableInput,
+        maxExecutableBatches,
+      });
+    }
+    requestedBatches = c;
+  } else {
+    return fail('INVALID_BATCH_COUNT', '无效的批量兑换模式。', {
+      inputId: recipe.inputId,
+      outputId: recipe.outputId,
+      availableInput,
+      maxExecutableBatches,
+    });
+  }
+
+  if (requestedBatches <= 0) {
+    return fail('INSUFFICIENT_MATERIAL', `材料【${ITEMS[recipe.inputId]?.name ?? recipe.inputId}】不足，无法兑换。`, {
+      inputId: recipe.inputId,
+      outputId: recipe.outputId,
+      availableInput,
+      maxExecutableBatches,
+    });
+  }
+
+  const inputRequired = requestedBatches * recipe.inputQty;
+  const outputProduced = requestedBatches * recipe.outputQty;
+  if (
+    !Number.isSafeInteger(inputRequired) ||
+    !Number.isSafeInteger(outputProduced) ||
+    inputRequired <= 0 ||
+    outputProduced <= 0
+  ) {
+    return fail('OVERFLOW_GUARD', '兑换数量超出安全整数范围，已阻断。', {
+      inputId: recipe.inputId,
+      outputId: recipe.outputId,
+      availableInput,
+      maxExecutableBatches,
+      requestedBatches,
+    });
+  }
+
+  if (availableInput < inputRequired) {
+    return fail(
+      'INSUFFICIENT_MATERIAL',
+      `材料【${ITEMS[recipe.inputId]?.name ?? recipe.inputId}】不足：需 ${inputRequired}，当前仅 ${availableInput}。`,
+      {
+        inputId: recipe.inputId,
+        outputId: recipe.outputId,
+        availableInput,
+        maxExecutableBatches,
+        requestedBatches,
+        inputRequired,
+        outputProduced,
+      }
+    );
+  }
+
+  // Exact full-bag slot-freeing calculation:
+  // If we consume all input stacks of `recipe.inputId`, count how many inventory slots will be freed.
+  const inputStackCount = state.inventory.filter((it) => it.itemId === recipe.inputId).length;
+  let slotsFreed = 0;
+  if (inputRequired === availableInput) {
+    slotsFreed = inputStackCount;
+  } else {
+    let rem = inputRequired;
+    for (let i = state.inventory.length - 1; i >= 0 && rem > 0; i--) {
+      const entry = state.inventory[i];
+      if (entry.itemId !== recipe.inputId) continue;
+      if (entry.quantity <= rem) {
+        rem -= entry.quantity;
+        slotsFreed += 1;
+      } else {
+        rem = 0;
+      }
+    }
+  }
+  const outputDef = ITEMS[recipe.outputId];
+  const outputStacksIntoExistingSlot = Boolean(
+    outputDef?.stackable && state.inventory.some((it) => it.itemId === recipe.outputId)
+  );
+  const additionalSlotsNeeded = outputStacksIntoExistingSlot ? 0 : 1;
+  const projectedSlotsAfter = state.inventory.length - slotsFreed + additionalSlotsNeeded;
+
+  if (projectedSlotsAfter > cap) {
+    return fail(
+      'INVENTORY_FULL_ROLLBACK',
+      `背包槽位已满（${state.inventory.length}/${cap}），且本次兑换无法腾出空位，已中止交易。`,
+      {
+        inputId: recipe.inputId,
+        outputId: recipe.outputId,
+        availableInput,
+        maxExecutableBatches,
+        requestedBatches,
+        inputRequired,
+        outputProduced,
+        willFreeInputSlot: slotsFreed > 0,
+        outputStacksIntoExistingSlot,
+        projectedSlotsAfter,
+      }
+    );
+  }
+
+  return {
+    ok: true,
+    reasonCode: 'READY',
+    message: `可执行【${recipe.label}】×${requestedBatches}：消耗 ${inputRequired}，产出 ${outputProduced}。`,
+    recipeId: recipe.id,
+    inputId: recipe.inputId,
+    outputId: recipe.outputId,
+    availableInput,
+    maxExecutableBatches,
+    requestedBatches,
+    inputRequired,
+    outputProduced,
+    willFreeInputSlot: slotsFreed > 0,
+    outputStacksIntoExistingSlot,
+    projectedSlotsAfter,
+    inventorySlotCap: cap,
+  };
+}
+
+/**
+ * WP-C03 ~ WP-C13: Single authoritative atomic Origin Refinement transaction entry.
+ * Enforces txId idempotency, full-bag slot-freeing atomicity, rollback on any anomaly,
+ * permanent protection of `item_v12_netherworld_broken_seal`, and zero arbitrage.
+ */
+export function executeV12C06OriginRefinement(
+  state: GameState,
+  params: {
+    recipeId: string;
+    mode: V12C06RefinementBatchMode;
+    customCount?: number;
+    txId?: string;
+    now?: number;
+    source?: 'online' | 'offline';
+    inventorySlotCap?: number;
+  }
+): V12C06OriginRefinementExecutionResult {
+  const ts = params.now ?? getDeterministicStateNow(state);
+  const c06 = state.volume12?.c06;
+  const txId =
+    typeof params.txId === 'string' && params.txId.trim().length > 0
+      ? params.txId.trim()
+      : `c06_ref_${params.recipeId}_${ts}_${(c06?.refinementTxHistory?.length ?? 0) + 1}`;
+
+  // 1. Idempotency check BEFORE any balance check or mutation
+  if (c06?.refinementTxHistory) {
+    const existing = c06.refinementTxHistory.find((rec) => rec.txId === txId);
+    if (existing) {
+      const curIn = getItemCount(state, existing.inputId);
+      const curOut = getItemCount(state, existing.outputId);
+      return {
+        ok: true,
+        idempotentReplay: true,
+        reasonCode: 'IDEMPOTENT_REPLAY',
+        message: `兑换事务 ${txId} 已执行，幂等返回（无重复扣减/发放）。`,
+        txId,
+        recipeId: existing.recipeId,
+        batchCount: existing.batchCount,
+        inputId: existing.inputId,
+        inputConsumed: 0,
+        outputId: existing.outputId,
+        outputProduced: 0,
+        beforeInputQty: curIn,
+        afterInputQty: curIn,
+        beforeOutputQty: curOut,
+        afterOutputQty: curOut,
+      };
+    }
+  }
+
+  // 2. Full pre-validation via pure preview
+  const preview = previewV12C06OriginRefinement(state, {
+    recipeId: params.recipeId,
+    mode: params.mode,
+    customCount: params.customCount,
+    source: params.source,
+    inventorySlotCap: params.inventorySlotCap,
+  });
+  if (!preview.ok || !preview.inputId || !preview.outputId) {
+    const curIn = preview.inputId ? getItemCount(state, preview.inputId) : 0;
+    const curOut = preview.outputId ? getItemCount(state, preview.outputId) : 0;
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: preview.reasonCode,
+      message: preview.message,
+      txId: null,
+      recipeId: params.recipeId,
+      batchCount: 0,
+      inputId: preview.inputId,
+      inputConsumed: 0,
+      outputId: preview.outputId,
+      outputProduced: 0,
+      beforeInputQty: curIn,
+      afterInputQty: curIn,
+      beforeOutputQty: curOut,
+      afterOutputQty: curOut,
+    };
+  }
+
+  // 3. Atomic execution with inventory snapshot rollback safety
+  const invSnapshot = state.inventory.map((item) => ({ ...item }));
+  const protectedBefore = Object.fromEntries(
+    V12_C06_PERMANENTLY_PROTECTED_ITEM_IDS.map((pid) => [pid, getItemCount(state, pid)])
+  );
+  const beforeIn = getItemCount(state, preview.inputId);
+  const beforeOut = getItemCount(state, preview.outputId);
+
+  const removed = removeItemFromInventory(state, preview.inputId, preview.inputRequired);
+  if (!removed) {
+    state.inventory = invSnapshot;
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'ATOMIC_CONSERVATION_ROLLBACK',
+      message: '原子扣减失败，已完整回滚背包。',
+      txId: null,
+      recipeId: preview.recipeId,
+      batchCount: 0,
+      inputId: preview.inputId,
+      inputConsumed: 0,
+      outputId: preview.outputId,
+      outputProduced: 0,
+      beforeInputQty: beforeIn,
+      afterInputQty: beforeIn,
+      beforeOutputQty: beforeOut,
+      afterOutputQty: beforeOut,
+    };
+  }
+
+  addItemToInventory(state, preview.outputId, preview.outputProduced);
+
+  const afterIn = getItemCount(state, preview.inputId);
+  const afterOut = getItemCount(state, preview.outputId);
+  const protectedIntact = V12_C06_PERMANENTLY_PROTECTED_ITEM_IDS.every(
+    (pid) => getItemCount(state, pid) === protectedBefore[pid]
+  );
+
+  if (
+    beforeIn - afterIn !== preview.inputRequired ||
+    afterOut - beforeOut !== preview.outputProduced ||
+    afterIn < 0 ||
+    afterOut < 0 ||
+    state.inventory.length > preview.inventorySlotCap ||
+    !protectedIntact
+  ) {
+    state.inventory = invSnapshot;
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'ATOMIC_CONSERVATION_ROLLBACK',
+      message: '原子守恒或保护物品校验异常，已完整回滚背包。',
+      txId: null,
+      recipeId: preview.recipeId,
+      batchCount: 0,
+      inputId: preview.inputId,
+      inputConsumed: 0,
+      outputId: preview.outputId,
+      outputProduced: 0,
+      beforeInputQty: beforeIn,
+      afterInputQty: beforeIn,
+      beforeOutputQty: beforeOut,
+      afterOutputQty: beforeOut,
+    };
+  }
+
+  const ensuredC06 = ensureV12C06State(state);
+  ensuredC06.refinementTxHistory = ensuredC06.refinementTxHistory ?? [];
+  const txRecord: Volume12C06RefinementTxRecord = {
+    txId,
+    recipeId: preview.recipeId,
+    batchCount: preview.requestedBatches,
+    inputId: preview.inputId,
+    inputConsumed: preview.inputRequired,
+    outputId: preview.outputId,
+    outputProduced: preview.outputProduced,
+    executedAt: ts,
+  };
+  ensuredC06.refinementTxHistory.push(txRecord);
+  if (ensuredC06.refinementTxHistory.length > C06_REFINEMENT_TX_HISTORY_CAP) {
+    ensuredC06.refinementTxHistory = ensuredC06.refinementTxHistory.slice(-C06_REFINEMENT_TX_HISTORY_CAP);
+  }
+
+  return {
+    ok: true,
+    idempotentReplay: false,
+    reasonCode: 'EXECUTED',
+    message: `万道归源兑换成功：消耗 ${ITEMS[preview.inputId]?.name ?? preview.inputId} ×${preview.inputRequired}，获得 ${ITEMS[preview.outputId]?.name ?? preview.outputId} ×${preview.outputProduced}。`,
+    txId,
+    recipeId: preview.recipeId,
+    batchCount: preview.requestedBatches,
+    inputId: preview.inputId,
+    inputConsumed: preview.inputRequired,
+    outputId: preview.outputId,
+    outputProduced: preview.outputProduced,
+    beforeInputQty: beforeIn,
+    afterInputQty: afterIn,
+    beforeOutputQty: beforeOut,
+    afterOutputQty: afterOut,
+  };
+}
+
+/**
+ * WP-C15: Exact relative multiplication helper for the 4 Three-Era combat prep proofs
+ * and 16-combination bitmask (0..15).
+ */
+export function computeV12C06ThreeEraMultipliers(proofs: Volume12C06ThreeEraProofs): {
+  multipliers: Volume12C06CopperCoffinPrepMultipliers;
+  combinationMask: number;
+  activeLabels: readonly string[];
+} {
+  const past = Boolean(proofs.past);
+  const present = Boolean(proofs.present);
+  const future = Boolean(proofs.future);
+  const convergence = Boolean(proofs.convergence);
+
+  const multipliers: Volume12C06CopperCoffinPrepMultipliers = Object.freeze({
+    outputSuppressMult: past ? V12_C06_THREE_ERA_PREP_AUTHORITY.past.multiplier : 1,
+    recoverySuppressMult: present ? V12_C06_THREE_ERA_PREP_AUTHORITY.present.multiplier : 1,
+    counterDamageMult: future ? V12_C06_THREE_ERA_PREP_AUTHORITY.future.multiplier : 1,
+    shieldMult: convergence ? V12_C06_THREE_ERA_PREP_AUTHORITY.convergence.multiplier : 1,
+    healMult: convergence ? V12_C06_THREE_ERA_PREP_AUTHORITY.convergence.multiplier : 1,
+  });
+
+  const combinationMask =
+    (past ? 1 : 0) | (present ? 2 : 0) | (future ? 4 : 0) | (convergence ? 8 : 0);
+
+  const activeLabels: string[] = [];
+  if (past) activeLabels.push(V12_C06_THREE_ERA_PREP_AUTHORITY.past.label);
+  if (present) activeLabels.push(V12_C06_THREE_ERA_PREP_AUTHORITY.present.label);
+  if (future) activeLabels.push(V12_C06_THREE_ERA_PREP_AUTHORITY.future.label);
+  if (convergence) activeLabels.push(V12_C06_THREE_ERA_PREP_AUTHORITY.convergence.label);
+
+  return {
+    multipliers,
+    combinationMask,
+    activeLabels: Object.freeze(activeLabels),
+  };
+}
+
+function computePrepSnapshotSignature(parts: {
+  capturedAt: number;
+  eligible: boolean;
+  proofs: Volume12C06ThreeEraProofs;
+  multipliers: Volume12C06CopperCoffinPrepMultipliers;
+  combinationMask: number;
+}): string {
+  const raw = [
+    'v12.c06.prep_snapshot.1',
+    parts.capturedAt,
+    parts.eligible ? 1 : 0,
+    parts.proofs.past ? 1 : 0,
+    parts.proofs.present ? 1 : 0,
+    parts.proofs.future ? 1 : 0,
+    parts.proofs.convergence ? 1 : 0,
+    parts.multipliers.outputSuppressMult,
+    parts.multipliers.recoverySuppressMult,
+    parts.multipliers.counterDamageMult,
+    parts.multipliers.shieldMult,
+    parts.multipliers.healMult,
+    parts.combinationMask,
+  ].join('|');
+  // Deterministic FNV-1a 32-bit hex signature (browser-safe, Node-crypto-free)
+  let h = 0x811c9dc5;
+  for (let i = 0; i < raw.length; i++) {
+    h ^= raw.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return `c06prep_${h.toString(16).padStart(8, '0')}`;
+}
+
+/**
+ * WP-C17 / WP-C18: Construct an immutable Copper Coffin combat-start preparation snapshot
+ * from verified raw evidence (re-normalized first so forged isolated booleans are stripped).
+ * Strictly does NOT launch Copper Coffin combat or mutate `copperCoffin.tierFirstCleared`.
+ */
+export function buildV12C06CopperCoffinPrepSnapshot(
+  state: GameState,
+  now?: number
+): Volume12C06CopperCoffinPrepSnapshot {
+  const ts = now ?? getDeterministicStateNow(state);
+  const eligibility = hasVerifiedV12C06TrueEndingEligibility(state);
+  const modAccess = resolveV12C06ModuleAccess(state, 'threeEraInvestigation');
+  const modEnabled = Boolean(state.settings?.enabledMods?.perfect_zhetian);
+  const eligible = modEnabled && eligibility.eligible && modAccess.operationAllowed;
+
+  if (state.volume12?.c06) {
+    reconcileV12C06SaveNormalization(state, ts);
+  }
+  const c06 = state.volume12?.c06;
+  const proofs: Readonly<Volume12C06ThreeEraProofs> = Object.freeze(
+    eligible && c06
+      ? {
+          past: Boolean(c06.threeEraProofs.past),
+          present: Boolean(c06.threeEraProofs.present),
+          future: Boolean(c06.threeEraProofs.future),
+          convergence: Boolean(c06.threeEraProofs.convergence),
+        }
+      : { past: false, present: false, future: false, convergence: false }
+  );
+  const storyEvidence: Readonly<Volume12C06ThreeEraStoryEvidence> = Object.freeze(
+    eligible && c06?.threeEraStoryEvidence
+      ? {
+          past: Boolean(c06.threeEraStoryEvidence.past),
+          present: Boolean(c06.threeEraStoryEvidence.present),
+          future: Boolean(c06.threeEraStoryEvidence.future),
+          convergence: Boolean(c06.threeEraStoryEvidence.convergence),
+        }
+      : { past: false, present: false, future: false, convergence: false }
+  );
+
+  const { multipliers, combinationMask, activeLabels } = computeV12C06ThreeEraMultipliers(proofs);
+  const visitedMaps = Object.freeze([...(c06?.visitedMaps ?? [])]);
+  const completedNodes = Object.freeze([...(c06?.completedExploreNodes ?? [])]);
+  const completedQuests = Object.freeze([...(c06?.completedQuests ?? [])]);
+  const solvedPuzzles = Object.freeze(
+    Object.entries(c06?.puzzleProgress ?? {})
+      .filter(([, p]) => Boolean(p?.completed))
+      .map(([id]) => id)
+  );
+
+  const signature = computePrepSnapshotSignature({
+    capturedAt: ts,
+    eligible,
+    proofs,
+    multipliers,
+    combinationMask,
+  });
+
+  return Object.freeze({
+    schemaVersion: 'v12.c06.prep_snapshot.1' as const,
+    capturedAt: ts,
+    eligible,
+    proofs,
+    storyEvidence,
+    multipliers,
+    combinationMask,
+    activeLabels,
+    evidenceRefs: Object.freeze({
+      visitedMaps,
+      completedNodes,
+      completedQuests,
+      solvedPuzzles,
+    }),
+    signature,
+  });
+}
+
+/**
+ * Validate an immutable Copper Coffin prep snapshot (used by IMPL-D combat start & tests)
+ * to ensure zero tampering, exact multiplier correspondence, and valid signature.
+ */
+export function validateV12C06CopperCoffinPrepSnapshot(
+  snapshot: unknown
+): { ok: boolean; errors: readonly string[] } {
+  const errors: string[] = [];
+  if (!snapshot || typeof snapshot !== 'object') {
+    return { ok: false, errors: Object.freeze(['Snapshot is missing or non-object.']) };
+  }
+  const s = snapshot as Volume12C06CopperCoffinPrepSnapshot;
+  if (s.schemaVersion !== 'v12.c06.prep_snapshot.1') {
+    errors.push(`Invalid schemaVersion: ${String(s.schemaVersion)}`);
+  }
+  if (typeof s.capturedAt !== 'number' || !Number.isFinite(s.capturedAt) || s.capturedAt <= 0) {
+    errors.push(`Invalid capturedAt: ${String(s.capturedAt)}`);
+  }
+  if (!s.proofs || !s.multipliers) {
+    errors.push('Missing proofs or multipliers.');
+    return { ok: false, errors: Object.freeze(errors) };
+  }
+  const recomputed = computeV12C06ThreeEraMultipliers(s.proofs);
+  if (s.combinationMask !== recomputed.combinationMask) {
+    errors.push(`combinationMask mismatch: ${s.combinationMask} vs ${recomputed.combinationMask}`);
+  }
+  if (
+    s.multipliers.outputSuppressMult !== recomputed.multipliers.outputSuppressMult ||
+    s.multipliers.recoverySuppressMult !== recomputed.multipliers.recoverySuppressMult ||
+    s.multipliers.counterDamageMult !== recomputed.multipliers.counterDamageMult ||
+    s.multipliers.shieldMult !== recomputed.multipliers.shieldMult ||
+    s.multipliers.healMult !== recomputed.multipliers.healMult
+  ) {
+    errors.push('Multiplier mismatch with proofs.');
+  }
+  const expectedSig = computePrepSnapshotSignature({
+    capturedAt: s.capturedAt,
+    eligible: Boolean(s.eligible),
+    proofs: s.proofs,
+    multipliers: s.multipliers,
+    combinationMask: s.combinationMask,
+  });
+  if (s.signature !== expectedSig) {
+    errors.push(`Signature mismatch: expected=${expectedSig}, actual=${String(s.signature)}`);
+  }
+  return { ok: errors.length === 0, errors: Object.freeze(errors) };
+}
+
+/**
+ * Structured overview for IMPL-C minimal usable UI (`万道归源` & `三世调查与准备`).
+ */
+export function getV12C06RefinementAndPrepOverview(state: GameState, now?: number) {
+  const ts = now ?? getDeterministicStateNow(state);
+  const recipes = V12_C06_ORIGIN_REFINEMENT_RECIPES.map((r) => ({
+    recipe: r,
+    inputName: ITEMS[r.inputId]?.name ?? r.inputId,
+    outputName: ITEMS[r.outputId]?.name ?? r.outputId,
+    inputCount: getItemCount(state, r.inputId),
+    outputCount: getItemCount(state, r.outputId),
+    preview1: previewV12C06OriginRefinement(state, { recipeId: r.id, mode: '1' }),
+    previewMax: previewV12C06OriginRefinement(state, { recipeId: r.id, mode: 'max' }),
+  }));
+  const prepSnapshot = buildV12C06CopperCoffinPrepSnapshot(state, ts);
+  return {
+    now: ts,
+    recipes,
+    protectedItems: V12_C06_PERMANENTLY_PROTECTED_ITEM_IDS.map((id) => ({
+      id,
+      name: ITEMS[id]?.name ?? id,
+      count: getItemCount(state, id),
+    })),
+    prepSnapshot,
+    prepAuthority: V12_C06_THREE_ERA_PREP_AUTHORITY,
+    recentTxCount: state.volume12?.c06?.refinementTxHistory?.length ?? 0,
     moduleWiring: V12_C06_MODULE_WIRING,
   };
 }

@@ -4545,12 +4545,49 @@ export interface Volume12C06ThreeEraStoryEvidence {
   convergence: boolean;
 }
 
+export interface Volume12C06RefinementTxRecord {
+  txId: string;
+  recipeId: string;
+  batchCount: number;
+  inputId: string;
+  inputConsumed: number;
+  outputId: string;
+  outputProduced: number;
+  executedAt: number;
+}
+
+export interface Volume12C06CopperCoffinPrepMultipliers {
+  readonly outputSuppressMult: number;
+  readonly recoverySuppressMult: number;
+  readonly counterDamageMult: number;
+  readonly shieldMult: number;
+  readonly healMult: number;
+}
+
+export interface Volume12C06CopperCoffinPrepSnapshot {
+  readonly schemaVersion: 'v12.c06.prep_snapshot.1';
+  readonly capturedAt: number;
+  readonly eligible: boolean;
+  readonly proofs: Readonly<Volume12C06ThreeEraProofs>;
+  readonly storyEvidence: Readonly<Volume12C06ThreeEraStoryEvidence>;
+  readonly multipliers: Readonly<Volume12C06CopperCoffinPrepMultipliers>;
+  readonly combinationMask: number;
+  readonly activeLabels: readonly string[];
+  readonly evidenceRefs: {
+    readonly visitedMaps: readonly string[];
+    readonly completedNodes: readonly string[];
+    readonly completedQuests: readonly string[];
+    readonly solvedPuzzles: readonly string[];
+  };
+  readonly signature: string;
+}
+
 export interface Volume12C06State {
   configVersion: Volume12C06ConfigVersion;
   unlockedMaps: Volume12C06MapId[];
   zoneAuth: Volume12C06ZoneAuthMap;
   purificationIdle: Volume12C06PurificationIdleState;
-  /** Formal combat-prep snapshot proofs (IMPL-C); stays false in IMPL-A */
+  /** Formal combat-prep snapshot proofs (IMPL-C); derived strictly from verified evidence */
   threeEraProofs: Volume12C06ThreeEraProofs;
   /** IMPL-A: Three-era story investigation completion evidence (distinct from IMPL-C combat prep) */
   threeEraStoryEvidence?: Volume12C06ThreeEraStoryEvidence;
@@ -4572,6 +4609,8 @@ export interface Volume12C06State {
   activeExploreRun?: Volume12C06ActiveExploreRun | null;
   /** IMPL-B: 四尊净化区域首领真实胜利记录 */
   regionBossVictories?: Partial<Record<Volume12C06RegionBossId, Volume12C06RegionBossVictoryRecord>>;
+  /** IMPL-C: 万道归源原子兑换事务幂等记录（上限 200 条） */
+  refinementTxHistory?: Volume12C06RefinementTxRecord[];
 }
 
 export interface Volume12C06PermissionResult {

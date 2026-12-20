@@ -7,13 +7,22 @@ import {
 import { getItemCount } from '../game/systems/inventorySystem';
 import {
   getV12C06PurificationOverview,
+  getV12C06RefinementAndPrepOverview,
   getV12C06StoryOverview,
+  V12C06RefinementBatchMode,
 } from '../game/systems/volume12Content06System';
 
 export interface Volume12C06StoryPanelProps {
   state: GameState;
   isTerminalReadOnly: boolean;
-  initialSubTab?: 'maps' | 'purification' | 'quests' | 'puzzles' | 'materials';
+  initialSubTab?:
+    | 'maps'
+    | 'purification'
+    | 'quests'
+    | 'puzzles'
+    | 'materials'
+    | 'refinement'
+    | 'threeEraPrep';
   onTravelC06Map?: (mapId: string) => void;
   onDiscoverC06HiddenNode?: (nodeId: string) => void;
   onStartC06ExploreNode?: (nodeId: string) => void;
@@ -24,6 +33,11 @@ export interface Volume12C06StoryPanelProps {
   onStartC06PurificationIdle?: (zoneId: Volume12C06PurificationZoneId) => void;
   onStopC06PurificationIdle?: () => void;
   onStartC06Combat?: (mapId: string, monsterId: string) => void;
+  onExecuteC06Refinement?: (
+    recipeId: string,
+    mode: V12C06RefinementBatchMode,
+    customCount?: number
+  ) => void;
 }
 
 const NODE_CATEGORY_LABELS: Record<string, string> = {
@@ -47,14 +61,16 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
   onStartC06PurificationIdle,
   onStopC06PurificationIdle,
   onStartC06Combat,
+  onExecuteC06Refinement,
 }) => {
   const overview = getV12C06StoryOverview(state);
   const purification = getV12C06PurificationOverview(state);
+  const refAndPrep = getV12C06RefinementAndPrepOverview(state);
   const [selectedMapId, setSelectedMapId] = useState<string>(
     overview.maps[0]?.mapId ?? 'map_v12_c06_ex01_ember_plains'
   );
   const [activeSubTab, setActiveSubTab] = useState<
-    'maps' | 'purification' | 'quests' | 'puzzles' | 'materials'
+    'maps' | 'purification' | 'quests' | 'puzzles' | 'materials' | 'refinement' | 'threeEraPrep'
   >(initialSubTab);
 
   const selectedMap =
@@ -139,10 +155,7 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
       >
         <div className="text-[#C9A96E] font-medium">后续阶段开放模块（当前仍保持关闭与只读提示）：</div>
         <div>
-          • 材料兑换 / 万道长生丹药 / 终极装备合成：IMPL-C 开放（当前仅展示基础材料产出与库存）
-        </div>
-        <div>
-          • 三世铜棺四档终极挑战战斗 / 三世战斗减压实证：IMPL-D 开放（暂不结算 24,000 点铜棺首通权益）
+          • 三世铜棺四档终极挑战战斗 / 终极装备合成 / 超脱丹药上限突破：IMPL-D 开放（暂不结算 24,000 点铜棺首通权益）
         </div>
         <div>
           • 历史成就追溯补发 / 完整终局终端 UI：IMPL-E 开放（暂不结算 10,000 点成就权益）
@@ -196,6 +209,8 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
             { id: 'quests', label: '主线与支线 (8主/12支)' },
             { id: 'puzzles', label: '机关推演 (8座/32阶)' },
             { id: 'materials', label: '材料与原初总账' },
+            { id: 'refinement', label: '万道归源 (6配方)' },
+            { id: 'threeEraPrep', label: '三世调查与准备' },
           ] as const
         ).map((tab) => (
           <button
@@ -605,7 +620,7 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
       {activeSubTab === 'materials' && (
         <div className="space-y-2 text-[11px]">
           <div className="text-xs font-medium text-[#E2C896]">
-            C06 终极材料库存（5 种基础注册 · 兑换与丹药将于 IMPL-C 开放）
+            C06 终极材料库存（5 种基础注册 · 主链与历史兑换请切换至“万道归源”页签）
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
             {materials.map((mat) => (
@@ -622,10 +637,144 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
             ))}
           </div>
           <div className="p-2 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs text-[10px] text-[#A8A090]">
-            三世剧情探索线索（非战斗减压实证）：过去世 {overview.threeEraStoryEvidence.past ? '✓' : '○'} · 现在世{' '}
-            {overview.threeEraStoryEvidence.present ? '✓' : '○'} · 未来世{' '}
-            {overview.threeEraStoryEvidence.future ? '✓' : '○'} · 汇流{' '}
-            {overview.threeEraStoryEvidence.convergence ? '✓' : '○'}（铜棺战斗减压实证 threeEraProofs 仅于 IMPL-D 开放）
+            三世证据实证（IMPL-C 已由真实证据链派生）：过去世{' '}
+            {refAndPrep.prepSnapshot.proofs.past ? '✓' : '○'} · 现在世{' '}
+            {refAndPrep.prepSnapshot.proofs.present ? '✓' : '○'} · 未来世{' '}
+            {refAndPrep.prepSnapshot.proofs.future ? '✓' : '○'} · 汇流{' '}
+            {refAndPrep.prepSnapshot.proofs.convergence ? '✓' : '○'}（详见“三世调查与准备”页签）
+          </div>
+        </div>
+      )}
+
+      {/* Tab 5: 万道归源 Material Exchange (6 Recipes: 3 Main-Chain + 3 Legacy Optional) */}
+      {activeSubTab === 'refinement' && (
+        <div data-testid="v12-c06-refinement-tab" className="space-y-2.5 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs font-medium text-[#E2C896]">
+              万道归源·终局材料转换（3 条主链单向合成 + 3 条历史材料可选兑换 · 原子事务）
+            </div>
+            <div className="text-[10px] text-[#8E8677]">
+              已记录事务数：{refAndPrep.recentTxCount}
+            </div>
+          </div>
+          <div className="p-2 bg-[#171A24] border border-[#C9A96E]/25 rounded-xs text-[10px] text-[#B8B0A0]">
+            永久保护锁：
+            {refAndPrep.protectedItems.map((p) => `${p.name}（当前持有 ×${p.count}）`).join('、')}
+            不可被任何转换或兑换配方消耗。
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+            {refAndPrep.recipes.map((entry) => {
+              const r = entry.recipe;
+              const canOne = !isTerminalReadOnly && entry.preview1.ok;
+              const maxBatch = entry.previewMax.ok ? entry.previewMax.requestedBatches : 0;
+              return (
+                <div
+                  key={r.id}
+                  data-testid={`v12-c06-recipe-${r.id}`}
+                  className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/12 rounded-xs space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium text-[#F5EFE3]">{r.label}</span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded-xs bg-[#1E2330] text-[#C9A96E]">
+                      {r.category === 'main_chain' ? '主链升级' : '历史可选'}
+                    </span>
+                  </div>
+                  <div className="text-[10px] text-[#A8A090]">
+                    消耗：{entry.inputName} ×{r.inputQty}（当前 ×{entry.inputCount}） → 产出：
+                    {entry.outputName} ×{r.outputQty}（当前 ×{entry.outputCount}）
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {(['1', '10', '100', 'max'] as const).map((mode) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        disabled={!canOne || !onExecuteC06Refinement}
+                        onClick={() => onExecuteC06Refinement?.(r.id, mode)}
+                        className="px-2 py-0.5 text-[10px] rounded-xs border border-[#C9A96E]/40 bg-[#1F1B14] text-[#F0D59B] disabled:opacity-40 cursor-pointer"
+                      >
+                        {mode === 'max' ? `最大(${maxBatch})` : `×${mode}`}
+                      </button>
+                    ))}
+                  </div>
+                  {!entry.preview1.ok && (
+                    <div className="text-[10px] text-[#D89A6A]">{entry.preview1.message}</div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Tab 6: 三世调查与准备 (Three-Era Evidence & Immutable Copper Coffin Prep Snapshot) */}
+      {activeSubTab === 'threeEraPrep' && (
+        <div data-testid="v12-c06-three-era-prep-tab" className="space-y-2.5 text-[11px]">
+          <div className="text-xs font-medium text-[#E2C896]">
+            三世溯源调查与铜棺战斗准备快照（只读预览 · 铜棺挑战将于 IMPL-D 开放）
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+            {(
+              [
+                {
+                  key: 'past',
+                  label: '过去世实证',
+                  active: refAndPrep.prepSnapshot.proofs.past,
+                  effect: '铜棺输出压制 ×0.75',
+                },
+                {
+                  key: 'present',
+                  label: '现在世实证',
+                  active: refAndPrep.prepSnapshot.proofs.present,
+                  effect: '铜棺回复压制 ×0.75',
+                },
+                {
+                  key: 'future',
+                  label: '未来世实证',
+                  active: refAndPrep.prepSnapshot.proofs.future,
+                  effect: '铜棺反制伤害 ×0.80',
+                },
+                {
+                  key: 'convergence',
+                  label: '三世汇流实证',
+                  active: refAndPrep.prepSnapshot.proofs.convergence,
+                  effect: '铜棺护盾与自愈 ×0.85',
+                },
+              ] as const
+            ).map((item) => (
+              <div
+                key={item.key}
+                className={`p-2 rounded-xs border ${
+                  item.active
+                    ? 'bg-[#121D1A] border-[#67B996]/45 text-[#E8F5EE]'
+                    : 'bg-[#10141C] border-[#E8E2D5]/10 text-[#A8A090]'
+                }`}
+              >
+                <div className="font-medium">
+                  {item.label}：{item.active ? '已验证 ✓' : '未完成 ○'}
+                </div>
+                <div className="text-[10px] opacity-80">{item.effect}</div>
+              </div>
+            ))}
+          </div>
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/12 rounded-xs space-y-1 text-[10px] text-[#C8C0B0]">
+            <div>
+              准备快照状态：{refAndPrep.prepSnapshot.eligible ? '有效（可交接 IMPL-D）' : '未就绪'} ·
+              组合掩码：{refAndPrep.prepSnapshot.combinationMask}/15 · 签名：
+              {refAndPrep.prepSnapshot.signature}
+            </div>
+            <div>
+              倍率预览：输出压制 ×{refAndPrep.prepSnapshot.multipliers.outputSuppressMult} · 回复压制 ×
+              {refAndPrep.prepSnapshot.multipliers.recoverySuppressMult} · 反制伤害 ×
+              {refAndPrep.prepSnapshot.multipliers.counterDamageMult} · 护盾倍率 ×
+              {refAndPrep.prepSnapshot.multipliers.shieldMult} · 自愈倍率 ×
+              {refAndPrep.prepSnapshot.multipliers.healMult}
+            </div>
+            <div>
+              已生效词条：
+              {refAndPrep.prepSnapshot.activeLabels.length > 0
+                ? refAndPrep.prepSnapshot.activeLabels.join('、')
+                : '无（按未调查 1.00 倍基准进场）'}
+            </div>
           </div>
         </div>
       )}

@@ -42,6 +42,7 @@ import {
   completeV12C06ExplorationNode,
   completeV12C06Quest,
   discoverV12C06HiddenNode,
+  executeV12C06OriginRefinement,
   startV12C06ExplorationNode,
   startV12C06PurificationIdle,
   stopV12C06PurificationIdle,
@@ -4808,6 +4809,20 @@ export default function App() {
                 } else {
                   showToast(res.reason ?? '无法发起净世战斗。');
                 }
+              });
+              soundEngine.playClick();
+            }}
+            onExecuteC06Refinement={(recipeId, mode, customCount) => {
+              mutateGame((d) => {
+                const res = executeV12C06OriginRefinement(d, {
+                  recipeId,
+                  mode,
+                  customCount,
+                  now: Date.now(),
+                  source: 'online',
+                });
+                if (res.ok) persistIfFormal(d);
+                showToast(res.message);
               });
               soundEngine.playClick();
             }}

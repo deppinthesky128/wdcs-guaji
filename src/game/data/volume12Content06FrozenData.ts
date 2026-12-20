@@ -19,6 +19,7 @@ import frozen17BossMechs from '../../../docs/design/volume12/content06/frozen/17
 import frozen18Rewards from '../../../docs/design/volume12/content06/frozen/18-unified-reward-source-registry.json';
 import frozen19Budget from '../../../docs/design/volume12/content06/frozen/19-once-and-repeat-reward-budget.json';
 import frozen20Materials from '../../../docs/design/volume12/content06/frozen/20-material-registry.json';
+import frozen21Recipes from '../../../docs/design/volume12/content06/frozen/21-origin-refinement-recipe-config.json';
 import frozen22Pills from '../../../docs/design/volume12/content06/frozen/22-beyond-pill-cap-and-cost-config.json';
 import frozen23CoffinStats from '../../../docs/design/volume12/content06/frozen/23-copper-coffin-tier-stat-config.json';
 import frozen24CoffinGates from '../../../docs/design/volume12/content06/frozen/24-copper-coffin-tier-gate-config.json';
@@ -645,6 +646,137 @@ export function getV12C06Puzzles(): readonly V12C06FrozenPuzzleDescriptor[] {
 export function getV12C06ThreeEraConfig() {
   return frozen26ThreeEra;
 }
+
+// ============================================================================
+// IMPL-C (WP-C02 ~ WP-C22):
+// Origin Refinement Recipes (6 unidirectional DAG recipes), Permanent Protected Items,
+// and Three-Era Combat Prep Authority
+// ============================================================================
+
+export const V12_C06_PERMANENTLY_PROTECTED_ITEM_IDS = Object.freeze([
+  'item_v12_netherworld_broken_seal',
+] as const);
+
+export const V12_C06_PERMANENTLY_PROTECTED_ITEM_SET: ReadonlySet<string> = new Set<string>(
+  V12_C06_PERMANENTLY_PROTECTED_ITEM_IDS
+);
+
+export type V12C06OriginRefinementRecipeCategory = 'main_chain' | 'legacy_optional';
+
+export interface V12C06OriginRefinementRecipe {
+  readonly id: string;
+  readonly category: V12C06OriginRefinementRecipeCategory;
+  readonly label: string;
+  readonly inputId: string;
+  readonly inputQty: number;
+  readonly outputId: string;
+  readonly outputQty: number;
+  readonly unidirectional: true;
+}
+
+const RECIPE_LABELS: Readonly<Record<string, string>> = Object.freeze({
+  rec_c06_essence_to_shard: '净世精华 → 纪元本源碎片 (5:1)',
+  rec_c06_shard_to_law: '纪元本源碎片 → 原初法则结晶 (4:1)',
+  rec_c06_law_to_wandao: '原初法则结晶 → 万道归源晶 (4:1)',
+  rec_c06_legacy_residue_to_essence: '道痕余烬 → 净世精华 (1:10)',
+  rec_c06_legacy_ash_to_shard: '祭道余灰 → 纪元本源碎片 (5:1)',
+  rec_c06_legacy_spark_to_wandao: '祭道之上星火 → 万道归源晶 (10:1)',
+});
+
+export const V12_C06_MAIN_CHAIN_RECIPES: readonly V12C06OriginRefinementRecipe[] = Object.freeze(
+  frozen21Recipes.mainChainRecipes.map((r) =>
+    Object.freeze({
+      id: r.id,
+      category: 'main_chain' as const,
+      label: RECIPE_LABELS[r.id] ?? r.id,
+      inputId: r.inputId,
+      inputQty: r.inputQty,
+      outputId: r.outputId,
+      outputQty: r.outputQty,
+      unidirectional: true as const,
+    })
+  )
+);
+
+export const V12_C06_LEGACY_OPTIONAL_RECIPES: readonly V12C06OriginRefinementRecipe[] = Object.freeze(
+  frozen21Recipes.legacyOptionalRecipes.map((r) =>
+    Object.freeze({
+      id: r.id,
+      category: 'legacy_optional' as const,
+      label: RECIPE_LABELS[r.id] ?? r.id,
+      inputId: r.inputId,
+      inputQty: r.inputQty,
+      outputId: r.outputId,
+      outputQty: r.outputQty,
+      unidirectional: true as const,
+    })
+  )
+);
+
+export const V12_C06_ORIGIN_REFINEMENT_RECIPES: readonly V12C06OriginRefinementRecipe[] = Object.freeze([
+  ...V12_C06_MAIN_CHAIN_RECIPES,
+  ...V12_C06_LEGACY_OPTIONAL_RECIPES,
+]);
+
+export const V12_C06_ORIGIN_REFINEMENT_RECIPE_MAP: Readonly<
+  Record<string, V12C06OriginRefinementRecipe>
+> = Object.freeze(
+  Object.fromEntries(V12_C06_ORIGIN_REFINEMENT_RECIPES.map((r) => [r.id, r]))
+);
+
+export function getV12C06OriginRefinementRecipes(): readonly V12C06OriginRefinementRecipe[] {
+  return V12_C06_ORIGIN_REFINEMENT_RECIPES;
+}
+
+export const V12_C06_THREE_ERA_PREP_AUTHORITY = Object.freeze({
+  past: Object.freeze({
+    era: 'past' as const,
+    label: '过去之证（出力压制 ×0.75）',
+    mapCode: 'EX-06' as const,
+    mapId: 'map_v12_c06_ex06_past_burial_river' as Volume12C06MapId,
+    questId: 'EX-Q04',
+    finalNodeId: 'node_v12_c06_ex06_m04',
+    puzzleId: 'puzzle_v12_c06_05',
+    target: 'outputSuppress' as const,
+    reductionPct: 0.25,
+    multiplier: 0.75,
+  }),
+  present: Object.freeze({
+    era: 'present' as const,
+    label: '现在之证（回复压制 ×0.75）',
+    mapCode: 'EX-07' as const,
+    mapId: 'map_v12_c06_ex07_present_heavens_silence' as Volume12C06MapId,
+    questId: 'EX-Q05',
+    finalNodeId: 'node_v12_c06_ex07_m04',
+    puzzleId: 'puzzle_v12_c06_06',
+    target: 'recoverySuppress' as const,
+    reductionPct: 0.25,
+    multiplier: 0.75,
+  }),
+  future: Object.freeze({
+    era: 'future' as const,
+    label: '未来之证（反击伤害 ×0.80）',
+    mapCode: 'EX-08' as const,
+    mapId: 'map_v12_c06_ex08_future_originless_shore' as Volume12C06MapId,
+    questId: 'EX-Q06',
+    finalNodeId: 'node_v12_c06_ex08_m04',
+    puzzleId: 'puzzle_v12_c06_07',
+    target: 'counterDamage' as const,
+    reductionPct: 0.2,
+    multiplier: 0.8,
+  }),
+  convergence: Object.freeze({
+    era: 'convergence' as const,
+    label: '三世汇流（护盾与回血 ×0.85）',
+    mapCode: 'EX-05' as const,
+    mapId: 'map_v12_c06_ex05_wan_dao_origin_hall' as Volume12C06MapId,
+    questId: 'EX-Q07',
+    fullTrialUnlockQuestId: 'EX-Q08',
+    target: 'shieldAndHeal' as const,
+    reductionPct: 0.15,
+    multiplier: 0.85,
+  }),
+});
 
 /**
  * Runtime adapters for production explorationSystem.ts (`resolveExplorationNode` / `resolveExplorationPuzzle`).

@@ -155,6 +155,11 @@ interface Volume12ViewProps {
   onStartC06PurificationIdle?: (zoneId: 'EX-01' | 'EX-02' | 'EX-03' | 'EX-04') => void;
   onStopC06PurificationIdle?: () => void;
   onStartC06Combat?: (mapId: string, monsterId: string) => void;
+  onExecuteC06Refinement?: (
+    recipeId: string,
+    mode: '1' | '10' | '100' | 'custom' | 'max',
+    customCount?: number
+  ) => void;
 }
 
 export const Volume12View: React.FC<Volume12ViewProps> = ({
@@ -198,6 +203,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onStartC06PurificationIdle,
   onStopC06PurificationIdle,
   onStartC06Combat,
+  onExecuteC06Refinement,
 }) => {
   const entryGate = checkVolume12EntryEligibility(state);
   const deterministicNow = getDeterministicStateNow(state);
@@ -3669,6 +3675,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
         onStartC06PurificationIdle={onStartC06PurificationIdle}
         onStopC06PurificationIdle={onStopC06PurificationIdle}
         onStartC06Combat={onStartC06Combat}
+        onExecuteC06Refinement={onExecuteC06Refinement}
       />
 
       {pendingRingReplaceItem && onEquipItem && (
