@@ -1,0 +1,158 @@
+{
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "hostTransactionPrimitive": "createGuardedStateActionExecutor (src/game/systems/appActionTransaction.ts:60)",
+  "globalInvariants": [
+    "All V13 mutations execute inside a single synchronous draft clone + atomic persist transaction.",
+    "Check-Then-Deduct-Then-Commit: if any precondition fails, return { ok: false, reasonCode } with ZERO partial currency or item deduction.",
+    "Every non-repeatable grant or rights transfer carries a deterministic txId verified against firstClearFlags / txReplayLog.",
+    "copper_fee deducts from host player gold/copper only after all V13 currency preconditions pass."
+  ],
+  "contracts": [
+    {
+      "txKind": "v13_enter_volume",
+      "preconditions": [
+        "realmIndex === 29",
+        "V12 C06 ending completed",
+        "!volume13?.unlocked"
+      ],
+      "mutations": [
+        "init Volume13State",
+        "unlock XIII-01"
+      ],
+      "idempotentKey": "v13:enter",
+      "rollbackOnFail": true
+    },
+    {
+      "txKind": "v13_realm_breakthrough",
+      "preconditions": [
+        "stage === expectedNext",
+        "daoFruitCount >= req",
+        "daoExp >= req",
+        "all required currencies >= cost",
+        "required boss/map cleared"
+      ],
+      "mutations": [
+        "deduct currencies",
+        "advance realmStage & authorityTier",
+        "recompute derived stats"
+      ],
+      "idempotentKey": "v13:bt:{stage}",
+      "rollbackOnFail": true
+    },
+    {
+      "txKind": "v13_authority_upgrade",
+      "preconditions": [
+        "authority unlocked",
+        "targetLevel === curLevel + 1",
+        "targetLevel <= 5",
+        "currencies >= cost (incl. transcend_mark)"
+      ],
+      "mutations": [
+        "deduct currencies",
+        "set authority.level = targetLevel"
+      ],
+      "idempotentKey": "v13:auth:{id}:L{lvl}",
+      "rollbackOnFail": true
+    },
+    {
+      "txKind": "v13_equipment_craft",
+      "preconditions": [
+        "recipe unlocked",
+        "itemId !== E072 (E072 is first-clear free)",
+        "currencies >= actualCraftOriginCost + mats",
+        "inventory capacity ok"
+      ],
+      "mutations": [
+        "deduct currencies",
+        "mint equipment item"
+      ],
+      "idempotentKey": "v13:craft:{itemId}:{nonce}",
+      "rollbackOnFail": true
+    },
+    {
+      "txKind": "v13_legacy_ascension_transfer",
+      "preconditions": [
+        "itemId in 10-item real V12 whitelist",
+        "itemId not already transferred in transferredRightsTokens",
+        "currencies >= ascensionCost"
+      ],
+      "mutations": [
+        "deduct currencies",
+        "record transferredRightsTokens[itemId]",
+        "add to ascendedWhitelistIds"
+      ],
+      "idempotentKey": "v13:ascend:{itemId}",
+      "rollbackOnFail": true
+    },
+    {
+      "txKind": "v13_toggle_active_ascension",
+      "preconditions": [
+        "selectedIds subset of ascendedWhitelistIds",
+        "selectedIds.length <= 5"
+      ],
+      "mutations": [
+        "set legacyAscension.activeAscensionIds",
+        "recompute stats"
+      ],
+      "idempotentKey": "state_replace",
+      "rollbackOnFail": true
+    },
+    {
+      "txKind": "v13_toggle_active_v13_rings",
+      "preconditions": [
+        "slots subset of ring1..ring6",
+        "slots.length <= 2",
+        "no duplicate uniqueEffectId"
+      ],
+      "mutations": [
+        "set ringPolicy.activeV13PrimaryRingSlots",
+        "recompute stats"
+      ],
+      "idempotentKey": "state_replace",
+      "rollbackOnFail": true
+    },
+    {
+      "txKind": "v13_boss_first_clear_grant",
+      "preconditions": [
+        "bossId defeated legitimately in live combat",
+        "!firstClearBossIds.includes(bossId)"
+      ],
+      "mutations": [
+        "append firstClearBossIds",
+        "credit deterministic rewards (incl. E072 on FB01)"
+      ],
+      "idempotentKey": "v13:first_clear:{bossId}",
+      "rollbackOnFail": true
+    },
+    {
+      "txKind": "v13_world_reconstruct_or_upgrade",
+      "preconditions": [
+        "world unlocked",
+        "targetLevel === cur + 1 <= 10",
+        "currencies >= cost"
+      ],
+      "mutations": [
+        "settle accrued world output first (snapshot old mult)",
+        "deduct currencies",
+        "increment world.level",
+        "update activeMultSnapshot"
+      ],
+      "idempotentKey": "v13:world:{id}:L{lvl}",
+      "rollbackOnFail": true
+    },
+    {
+      "txKind": "v13_world_settle_claim",
+      "preconditions": [
+        "world.reconstructed === true",
+        "nowMs >= world.lastSettledAtMs"
+      ],
+      "mutations": [
+        "elapsedH = min(72, (nowMs - lastSettledAtMs)/3600000)",
+        "credit floor(rate * mult * elapsedH)",
+        "set lastSettledAtMs = nowMs"
+      ],
+      "idempotentKey": "v13:world_claim:{id}:{nowMs}",
+      "rollbackOnFail": true
+    }
+  ]
+}

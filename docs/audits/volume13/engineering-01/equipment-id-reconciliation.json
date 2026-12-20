@@ -1,0 +1,247 @@
+{
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "anchorId": "ADD-A01",
+  "productionSlotContract": {
+    "file": "src/game/types.ts:18-37",
+    "totalSlots": 19,
+    "ringSlotCount": 6,
+    "ringSlotIds": [
+      "ring1",
+      "ring2",
+      "ring3",
+      "ring4",
+      "ring5",
+      "ring6"
+    ],
+    "slotCountModified": false
+  },
+  "v13CatalogSummary": {
+    "totalNewEquipments": 72,
+    "v13RingCatalogCount": 8,
+    "v13RingCatalogIds": [
+      "E011",
+      "E028",
+      "E029",
+      "E046",
+      "E047",
+      "E061",
+      "E062",
+      "E069"
+    ],
+    "e072Contract": {
+      "id": "E072",
+      "actualCraftOriginCost": 0,
+      "valuationOriginCost": 1180,
+      "acquisition": "FB01 first-clear free reward only; excluded from craftable shop pool"
+    }
+  },
+  "eightRingsVsSixSlotsResolution": {
+    "historicalDiscrepancy": "R2 text summary once listed 6 ring IDs (omitting E011 & E028), while ECONOMY-01 & equipment-catalog-72-r2.json define 8 ring catalog items (E011, E028, E029, E046, E047, E061, E062, E069) against 6 production ring slots (ring1..ring6).",
+    "canonicalEngineeringRule": [
+      "1. Catalog Capacity vs Slot Capacity: All 8 V13 ring items are valid catalog items with generic slotClass = \"ring\", equippable into ANY of the 6 production slots (ring1..ring6) via existing RingReplaceModal.tsx.",
+      "2. Max 6 Equipped Simultaneously: Hard-bounded by src/game/types.ts ring1..ring6 (6 slots total, shared with V1-V12 rings).",
+      "3. Max 2 Active V13 Special Ring Primary Affixes: statsSystem.ts (via v13EquipmentSystem.ts) enables base stats on all equipped V13 rings, but activates special primary affixes on AT MOST 2 distinct V13 rings.",
+      "4. Deterministic Priority & Player Selection: Players may pin up to 2 equipped V13 ring slots in volume13.ringPolicy.activeV13PrimaryRingSlots; if unset or invalid, engine deterministically selects top-2 by (tier desc -> specialAffixPct desc -> catalogId asc).",
+      "5. Duplicate UniqueEffectId Block: Equipping two copies of the same catalog ring (same uniqueEffectId) counts as at most 1 active primary affix (prevents 6x E061 stacking)."
+    ],
+    "ringCatalogTable": [
+      {
+        "id": "E011",
+        "tier": "E1",
+        "rawCatalogSlotTag": "ring1..ring6",
+        "equippableHostSlots": [
+          "ring1",
+          "ring2",
+          "ring3",
+          "ring4",
+          "ring5",
+          "ring6"
+        ],
+        "uniqueEffectId": "UNIQ_E011",
+        "baseAtkPct": 0.04,
+        "specialAffixPct": 0.06
+      },
+      {
+        "id": "E028",
+        "tier": "E2",
+        "rawCatalogSlotTag": "ring1..ring6",
+        "equippableHostSlots": [
+          "ring1",
+          "ring2",
+          "ring3",
+          "ring4",
+          "ring5",
+          "ring6"
+        ],
+        "uniqueEffectId": "UNIQ_E028",
+        "baseAtkPct": 0.06,
+        "specialAffixPct": 0.09
+      },
+      {
+        "id": "E029",
+        "tier": "E2",
+        "rawCatalogSlotTag": "ring1..ring6",
+        "equippableHostSlots": [
+          "ring1",
+          "ring2",
+          "ring3",
+          "ring4",
+          "ring5",
+          "ring6"
+        ],
+        "uniqueEffectId": "UNIQ_E029",
+        "baseAtkPct": 0.06,
+        "specialAffixPct": 0.09
+      },
+      {
+        "id": "E046",
+        "tier": "E3",
+        "rawCatalogSlotTag": "ring1..ring6",
+        "equippableHostSlots": [
+          "ring1",
+          "ring2",
+          "ring3",
+          "ring4",
+          "ring5",
+          "ring6"
+        ],
+        "uniqueEffectId": "UNIQ_E046",
+        "baseAtkPct": 0.08,
+        "specialAffixPct": 0.11
+      },
+      {
+        "id": "E047",
+        "tier": "E3",
+        "rawCatalogSlotTag": "ring1..ring6",
+        "equippableHostSlots": [
+          "ring1",
+          "ring2",
+          "ring3",
+          "ring4",
+          "ring5",
+          "ring6"
+        ],
+        "uniqueEffectId": "UNIQ_E047",
+        "baseAtkPct": 0.08,
+        "specialAffixPct": 0.11
+      },
+      {
+        "id": "E061",
+        "tier": "E4",
+        "rawCatalogSlotTag": "ring1..ring6",
+        "equippableHostSlots": [
+          "ring1",
+          "ring2",
+          "ring3",
+          "ring4",
+          "ring5",
+          "ring6"
+        ],
+        "uniqueEffectId": "UNIQ_E061",
+        "baseAtkPct": 0.1,
+        "specialAffixPct": 0.13
+      },
+      {
+        "id": "E062",
+        "tier": "E4",
+        "rawCatalogSlotTag": "ring1..ring6",
+        "equippableHostSlots": [
+          "ring1",
+          "ring2",
+          "ring3",
+          "ring4",
+          "ring5",
+          "ring6"
+        ],
+        "uniqueEffectId": "UNIQ_E062",
+        "baseAtkPct": 0.1,
+        "specialAffixPct": 0.13
+      },
+      {
+        "id": "E069",
+        "tier": "E5",
+        "rawCatalogSlotTag": "ring1..ring6",
+        "equippableHostSlots": [
+          "ring1",
+          "ring2",
+          "ring3",
+          "ring4",
+          "ring5",
+          "ring6"
+        ],
+        "uniqueEffectId": "UNIQ_E069",
+        "baseAtkPct": 0.12,
+        "specialAffixPct": 0.14
+      }
+    ]
+  },
+  "legacyAscensionContract": {
+    "whitelistCount": 10,
+    "maxSimultaneouslyActiveRights": 5,
+    "rightsTransferReplayGuard": "Single-use rights token per whitelist itemId recorded in volume13.legacyAscension.transferredRightsTokens",
+    "whitelistItems": [
+      {
+        "id": "eq_v12_t2_samsara_purify_belt",
+        "prodName": "V12-T2·净世束心带",
+        "slot": "belt",
+        "group": "ECO-H"
+      },
+      {
+        "id": "eq_v12_t2_nether_account_ring",
+        "prodName": "V12-T2·幽冥归流戒",
+        "slot": "ring2",
+        "group": "ECO-H",
+        "isRing": true
+      },
+      {
+        "id": "eq_v12_t3_primal_shatter_gauntlets",
+        "prodName": "V12-T3·震源裂岳腕",
+        "slot": "gloves",
+        "group": "ECO-H"
+      },
+      {
+        "id": "eq_v12_t3_celestial_origin_pendant",
+        "prodName": "V12-T3·源初共鸣珏",
+        "slot": "necklace",
+        "group": "ECO-H"
+      },
+      {
+        "id": "eq_v12_t3_void_step_greaves",
+        "prodName": "V12-T3·踏雾断界靴",
+        "slot": "shoes",
+        "group": "ECO-H"
+      },
+      {
+        "id": "eq_v12_c06_past_dao_crown",
+        "prodName": "过去道冠",
+        "slot": "helmet",
+        "group": "V12_C06"
+      },
+      {
+        "id": "eq_v12_c06_present_dao_robe",
+        "prodName": "现在道衣",
+        "slot": "top",
+        "group": "V12_C06"
+      },
+      {
+        "id": "eq_v12_c06_future_dao_boots",
+        "prodName": "未来道靴",
+        "slot": "shoes",
+        "group": "V12_C06"
+      },
+      {
+        "id": "eq_v12_c06_wan_dao_origin_ring",
+        "prodName": "万道归源戒",
+        "slot": "ring1",
+        "group": "V12_C06",
+        "isRing": true
+      },
+      {
+        "id": "eq_v12_c06_three_era_origin_pendant",
+        "prodName": "三世同源坠",
+        "slot": "necklace",
+        "group": "V12_C06"
+      }
+    ]
+  }
+}

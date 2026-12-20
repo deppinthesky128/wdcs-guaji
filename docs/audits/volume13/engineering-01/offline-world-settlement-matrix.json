@@ -1,0 +1,119 @@
+{
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "decouplingArchitecture": {
+    "mainIdleClock": {
+      "file": "src/game/systems/offlineSystem.ts:132",
+      "constant": "MAX_OFFLINE_SECONDS = 86400 (24h)",
+      "untouched": true
+    },
+    "worldSettlementClock": {
+      "module": "src/game/volume13/systems/v13WorldSettlementSystem.ts",
+      "capSec": 259200,
+      "capHours": 72,
+      "perWorldIndependent": true,
+      "neverCoupledToMainOfflineCap": true
+    }
+  },
+  "sixWorlds": [
+    {
+      "id": "RW01",
+      "name": "源初古界",
+      "maxLevel": 10,
+      "primaryOutput": "dao_origin",
+      "settlementCapH": 72
+    },
+    {
+      "id": "RW02",
+      "name": "太初灵界",
+      "maxLevel": 10,
+      "primaryOutput": "primal_source",
+      "settlementCapH": 72
+    },
+    {
+      "id": "RW03",
+      "name": "岁月长河界",
+      "maxLevel": 10,
+      "primaryOutput": "time_crystal",
+      "settlementCapH": 72
+    },
+    {
+      "id": "RW04",
+      "name": "因果轮回界",
+      "maxLevel": 10,
+      "primaryOutput": "karma_shard",
+      "settlementCapH": 72
+    },
+    {
+      "id": "RW05",
+      "name": "虚无归墟界",
+      "maxLevel": 10,
+      "primaryOutput": "void_essence + world_heart",
+      "settlementCapH": 72
+    },
+    {
+      "id": "RW06",
+      "name": "真我超脱界",
+      "maxLevel": 10,
+      "primaryOutput": "true_self_mark + transcend_mark",
+      "settlementCapH": 72
+    }
+  ],
+  "testCases": [
+    {
+      "caseId": "WS-01",
+      "elapsedH": 0,
+      "mainIdleClampedH": 0,
+      "worldSettledH": 0,
+      "rule": "No-op zero elapsed"
+    },
+    {
+      "caseId": "WS-02",
+      "elapsedH": 24,
+      "mainIdleClampedH": 24,
+      "worldSettledH": 24,
+      "rule": "Both within caps"
+    },
+    {
+      "caseId": "WS-03",
+      "elapsedH": 48,
+      "mainIdleClampedH": 24,
+      "worldSettledH": 48,
+      "rule": "Main clamped at 24h; worlds continue to 48h"
+    },
+    {
+      "caseId": "WS-04",
+      "elapsedH": 72,
+      "mainIdleClampedH": 24,
+      "worldSettledH": 72,
+      "rule": "Worlds reach exact 72h cap"
+    },
+    {
+      "caseId": "WS-05",
+      "elapsedH": 96,
+      "mainIdleClampedH": 24,
+      "worldSettledH": 72,
+      "rule": "Worlds strictly clamped at 72h"
+    },
+    {
+      "caseId": "WS-06",
+      "elapsedH": 24,
+      "mainIdleClampedH": 24,
+      "worldSettledH": 24,
+      "rule": "Before changing world level/multiplier, force settle accrued hours using activeMultSnapshot"
+    },
+    {
+      "caseId": "WS-07",
+      "elapsedH": -5,
+      "mainIdleClampedH": 0,
+      "worldSettledH": 0,
+      "rule": "Clock rollback guard: clamp elapsed to 0, zero negative deduction"
+    },
+    {
+      "caseId": "WS-08",
+      "elapsedH": 0,
+      "mainIdleClampedH": 0,
+      "worldSettledH": 0,
+      "rule": "Duplicate claim in same tick blocked by lastSettledAtMs === nowMs"
+    }
+  ]
+}

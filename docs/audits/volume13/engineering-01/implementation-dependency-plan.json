@@ -1,0 +1,87 @@
+{
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "dagAcyclicVerified": true,
+  "phases": [
+    {
+      "id": "XIII-FROZEN-01",
+      "name": "Design & Numeric Freeze Contract",
+      "dependsOn": [],
+      "scope": "Freeze 12 GPT adjudication revisions (incl. +15 transcend_mark overlay, 8-ring vs 6-slot rule, 720h exp-rate rule, G6/G7 TTK bands, 10-item V12 whitelist) into machine-checkable JSON contracts.",
+      "exitGate": "100% schema & cross-table check pass"
+    },
+    {
+      "id": "IMPL-0",
+      "name": "V13 Types, Save Schema, Migration & Transaction Kernel",
+      "dependsOn": [
+        "XIII-FROZEN-01"
+      ],
+      "scope": "src/game/volume13/types.ts, v13StateSystem.ts, v13TransactionSystem.ts, saveSystem.ts & volumeVisibilitySystem.ts hooks",
+      "exitGate": "test:save-safety 17/17 + V13 migration 12/12 + 0 src TS errors"
+    },
+    {
+      "id": "IMPL-1",
+      "name": "Realm T00-T12, Permission Q0-Q12 & Non-Wall-Clock Exp Pool",
+      "dependsOn": [
+        "IMPL-0"
+      ],
+      "scope": "v13RealmPermissionSystem.ts, realmsData.ts, statsSystem.ts hook",
+      "exitGate": "REALMS.length===30 invariant + T00..T12 prefix & permission tests"
+    },
+    {
+      "id": "IMPL-2",
+      "name": "Equipment 72, 8-Ring-vs-6-Slot Engine & 10-Item Legacy Ascension",
+      "dependsOn": [
+        "IMPL-1"
+      ],
+      "scope": "equipment72Data.ts, v13EquipmentSystem.ts, RingReplaceModal/Inventory hooks",
+      "exitGate": "Max-2 active V13 ring affixes + max-5 active ascension + replay guard tests"
+    },
+    {
+      "id": "IMPL-3",
+      "name": "Combat Integration, 61 Bosses & FB01 5-Phase State Machine",
+      "dependsOn": [
+        "IMPL-2"
+      ],
+      "scope": "v13CombatMechSystem.ts, v13FinalTrialEngine.ts, combatSystem.ts & bossPhaseEngine.ts hooks",
+      "exitGate": "0.35s floor intact + G5 blocked + G6/G7 runtime TTK + P4->P5 7/7 authority safeguard"
+    },
+    {
+      "id": "IMPL-4",
+      "name": "6 Reconstructed Worlds & Decoupled 72h Settlement Engine",
+      "dependsOn": [
+        "IMPL-1"
+      ],
+      "scope": "worldsData.ts, v13WorldSettlementSystem.ts, offlineSystem.ts hook",
+      "exitGate": "24h main idle untouched + 72h world cap + rollback/dup-claim tests"
+    },
+    {
+      "id": "IMPL-5",
+      "name": "Lazy Volume13View UI & Final Trial HUD",
+      "dependsOn": [
+        "IMPL-2",
+        "IMPL-3",
+        "IMPL-4"
+      ],
+      "scope": "Volume13View.tsx, FinalTrialPhaseHud.tsx, WorldSettlementPanel.tsx, App.tsx tab hook",
+      "exitGate": "vite build pass + initial bundle delta <= 30KB + E2E UI smoke"
+    },
+    {
+      "id": "CONTENT-01..08",
+      "name": "Chapter-by-Chapter Content Population (XIII-01..30 + 8 Hidden)",
+      "dependsOn": [
+        "IMPL-5"
+      ],
+      "scope": "Populate 8 chapters, 61 bosses, 36 techniques, 12+48 daos/fusions, 7 authorities, 3 domains, quests & narratives",
+      "exitGate": "Chapter prefix balance >= 0 + deterministic 40 transcend_mark supply verified"
+    },
+    {
+      "id": "XIII-FINAL",
+      "name": "Full 4-Layer Closed-Loop Runtime Audit & Release Gate",
+      "dependsOn": [
+        "CONTENT-01..08"
+      ],
+      "scope": "Natural route runtime playthroughs, online/offline parity, save-safety, V12 non-regression, final verdict",
+      "exitGate": "100% V13 runtime gates + V12 closure 7/7 + save-safety 17/17 + build pass"
+    }
+  ]
+}

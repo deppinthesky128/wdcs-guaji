@@ -1,0 +1,75 @@
+{
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "risks": [
+    {
+      "id": "RISK-P0-01",
+      "severity": "P0",
+      "area": "Save & State Isolation",
+      "title": "Modifying REALMS.length or CURRENT_SAVE_VERSION breaks V1-V12 & 6-slot saves",
+      "mitigation": "Keep REALMS.length === 30 and CURRENT_SAVE_VERSION = 2; isolate V13 under optional GameState.volume13 with internal schemaVersion = 1."
+    },
+    {
+      "id": "RISK-P0-02",
+      "severity": "P0",
+      "area": "Offline Clock Coupling",
+      "title": "Coupling 72h world settlement to offlineSystem.ts MAX_OFFLINE_SECONDS (86400s) breaks V1-V12 parity or truncates worlds at 24h",
+      "mitigation": "Keep offlineSystem.ts 24h cap untouched; maintain independent per-world lastSettledAtMs and 72h clamp in v13WorldSettlementSystem.ts."
+    },
+    {
+      "id": "RISK-P0-03",
+      "severity": "P0",
+      "area": "Economy Prefix & Idempotency",
+      "title": "Missing first-clear idempotency or unguarded partial deduction allows infinite E072/transcend_mark farming or resource soft-lock",
+      "mitigation": "All V13 mutations route through createGuardedStateActionExecutor + v13TransactionSystem with permanent firstClearBossIds & bounded txReplayLog."
+    },
+    {
+      "id": "RISK-P1-01",
+      "severity": "P1",
+      "area": "Equipment Ring Slot Mapping (ADD-A01)",
+      "title": "8 V13 ring catalog IDs vs 6 ring slots (ring1..ring6) can cause slot mismatch or >2 special affix stacking",
+      "mitigation": "Allow all 8 rings in any of ring1..ring6; enforce max-2 active V13 primary affixes + duplicate uniqueEffectId block in v13EquipmentSystem.ts."
+    },
+    {
+      "id": "RISK-P1-02",
+      "severity": "P1",
+      "area": "Experience Gate (ADD-A02)",
+      "title": "Implementing 720h exp gate as real-time waiting creates illegal 30-day hard time-wall",
+      "mitigation": "Implement as numeric V13 Dao-Exp pool accelerated by V13 combat/dao/world/first-clear bursts; never gate on wall-clock timestamps."
+    },
+    {
+      "id": "RISK-P1-03",
+      "severity": "P1",
+      "area": "TypeScript Lint Noise",
+      "title": "tsconfig.json includes docs/audits/ causing 136 historical docs TS errors + 11 errors in stage_xii_content_06_impl_b.test.ts to fail npm run lint",
+      "mitigation": "Do not mutate historical files during audit; in IMPL-0 add a dedicated tsconfig.v13.json or npm run lint:src-prod gate while keeping every new V13 file at 0 TS errors."
+    },
+    {
+      "id": "RISK-P1-04",
+      "severity": "P1",
+      "area": "Monolith Maintenance Risk",
+      "title": "volume12System.ts (12,365L) and App.tsx (5,441L) are already oversized; copying that pattern for V13 will hurt velocity and bundle size",
+      "mitigation": "Enforce modular src/game/volume13/ architecture + React.lazy() for Volume13View.tsx."
+    },
+    {
+      "id": "RISK-P2-01",
+      "severity": "P2",
+      "area": "FB01 P5 Reload Exploit",
+      "title": "Reloading browser mid-FB01 P5 could reset authority windows or bypass cooldowns",
+      "mitigation": "Set reloadedMidFight flag on mid-battle resume to cleanly reset FB01 attempt."
+    },
+    {
+      "id": "RISK-P2-02",
+      "severity": "P2",
+      "area": "localStorage 6-Slot Quota",
+      "title": "6 slots + raw backups + reset archives share ~5MB browser localStorage",
+      "mitigation": "Keep Volume13State serialized payload <= 20 KB via compact ID arrays and bounded 512-entry txReplayLog."
+    },
+    {
+      "id": "RISK-P3-01",
+      "severity": "P3",
+      "area": "Historical Test Debt Noise",
+      "title": "37 pre-existing failures in npm test (19 in test:current-gates) could mask new V13 regressions",
+      "mitigation": "Add dedicated npm run test:v13-gates (100% pass mandatory) alongside test:save-safety (17/17) and V12 closure tests (7/7)."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "targetHostType": "GameState (src/game/types.ts:5106)",
+  "hostSaveVersion": 2,
+  "strategy": "Additive optional top-level namespace GameState.volume13?: Volume13State; keep CURRENT_SAVE_VERSION = 2 to guarantee zero breakage across 6-slot saves, legacy single-save migration, and WDCS1 export/import; version V13 internally via volume13.schemaVersion = 1.",
+  "schema": {
+    "Volume13State": {
+      "schemaVersion": "1 (number, literal)",
+      "unlocked": "boolean",
+      "enteredAt": "number | null (epoch ms)",
+      "realmStage": "\"T00\"..\"T12\"",
+      "authorityTier": "\"Q0\"..\"Q12\"",
+      "daoExp": "string (decimal BigInt string to avoid IEEE-754 precision loss)",
+      "daoFruitCount": "number",
+      "currencies": {
+        "dao_origin": "number (non-negative integer)",
+        "primal_source": "number",
+        "time_crystal": "number",
+        "karma_shard": "number",
+        "void_essence": "number",
+        "true_self_mark": "number",
+        "world_heart": "number",
+        "transcend_mark": "number"
+      },
+      "daos": "Record<DaoId, { level: number; unlocked: boolean }>",
+      "fusions": "Record<FusionId, { completed: boolean; tier: \"basic\" | \"advanced\" }>",
+      "authorities": "Record<AuthorityId, { level: 0 | 1 | 2 | 3 | 4 | 5 }>",
+      "domains": "Record<DomainId, { unlocked: boolean; level: number }>",
+      "worlds": "Record<WorldId, { reconstructed: boolean; level: number; lastSettledAtMs: number; pendingOrigin: number; activeMultSnapshot: number; totalSettledHours: number }>",
+      "ringPolicy": {
+        "activeV13PrimaryRingSlots": "EquipmentSlot[] (max length 2, subset of ring1..ring6; deterministic fallback if unset)"
+      },
+      "legacyAscension": {
+        "ascendedWhitelistIds": "string[] (subset of 10 real V12 whitelist IDs, unique)",
+        "activeAscensionIds": "string[] (max length 5, subset of ascendedWhitelistIds)",
+        "transferredRightsTokens": "Record<string, { targetItemId: string; txId: string; transferredAtMs: number }>"
+      },
+      "progression": {
+        "unlockedMaps": "string[] (XIII-01..30 + hidden)",
+        "firstClearBossIds": "string[] (unique, idempotent)",
+        "firstClearChapterRewardIds": "string[] (unique, idempotent)",
+        "repeatableTaskCounts": "Record<string, number>",
+        "endingFlags": "string[]"
+      },
+      "finalTrialRuntime": {
+        "activeAttemptId": "string | null",
+        "phase": "1 | 2 | 3 | 4 | 5 | null",
+        "p5ClearedAuthorities": "string[]",
+        "reloadedMidFight": "boolean (forces clean phase/attempt anti-exploit reset)"
+      },
+      "txReplayLog": "Record<string, number> (bounded LRU/ring map of idempotency txId -> appliedAtMs, max 512 entries + permanent firstClearFlags set)"
+    }
+  },
+  "estimatedSerializedBytes": {
+    "freshUnlocked": 2400,
+    "normalGraduation": 9500,
+    "fullCollectionMax": 18500,
+    "localStorageBudgetSharePct": 0.37
+  }
+}

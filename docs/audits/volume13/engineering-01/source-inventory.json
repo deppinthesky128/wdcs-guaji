@@ -1,0 +1,414 @@
+{
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "generatedAt": "2026-12-20T18:01:28.959Z",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "summary": {
+    "totalFiles": 295,
+    "productionFileCount": 167,
+    "testFileCount": 128,
+    "totalProductionCodeLines": 227708,
+    "totalTestLines": 94195,
+    "byCategory": {
+      "entry": {
+        "count": 3,
+        "lines": 5546,
+        "bytes": 210585
+      },
+      "asset": {
+        "count": 3,
+        "lines": 0,
+        "bytes": 2742645
+      },
+      "ui_component": {
+        "count": 28,
+        "lines": 31263,
+        "bytes": 1536560
+      },
+      "game_data": {
+        "count": 47,
+        "lines": 100327,
+        "bytes": 4252295
+      },
+      "game_test": {
+        "count": 128,
+        "lines": 94195,
+        "bytes": 4374697
+      },
+      "game_core": {
+        "count": 14,
+        "lines": 10139,
+        "bytes": 375033
+      },
+      "game_system": {
+        "count": 70,
+        "lines": 80129,
+        "bytes": 2955367
+      },
+      "service": {
+        "count": 2,
+        "lines": 304,
+        "bytes": 9489
+      }
+    }
+  },
+  "largestProductionFiles": [
+    {
+      "path": "src/game/data/aboveHeavensWorldData.ts",
+      "category": "game_data",
+      "lines": 15078,
+      "bytes": 761805
+    },
+    {
+      "path": "src/game/data/volume12Content03Data.ts",
+      "category": "game_data",
+      "lines": 14440,
+      "bytes": 413828
+    },
+    {
+      "path": "src/game/systems/volume12System.ts",
+      "category": "game_system",
+      "lines": 12365,
+      "bytes": 457865
+    },
+    {
+      "path": "src/game/data/volume12Content04Data.ts",
+      "category": "game_data",
+      "lines": 11951,
+      "bytes": 370970
+    },
+    {
+      "path": "src/game/data/volume12WorldData.ts",
+      "category": "game_data",
+      "lines": 6884,
+      "bytes": 292678
+    },
+    {
+      "path": "src/App.tsx",
+      "category": "entry",
+      "lines": 5441,
+      "bytes": 208376
+    },
+    {
+      "path": "src/game/systems/volume12Content06System.ts",
+      "category": "game_system",
+      "lines": 5345,
+      "bytes": 179711
+    },
+    {
+      "path": "src/game/types.ts",
+      "category": "game_core",
+      "lines": 5322,
+      "bytes": 158810
+    },
+    {
+      "path": "src/game/systems/saveSystem.ts",
+      "category": "game_system",
+      "lines": 4950,
+      "bytes": 166069
+    },
+    {
+      "path": "src/components/Volume12View.tsx",
+      "category": "ui_component",
+      "lines": 3741,
+      "bytes": 197503
+    },
+    {
+      "path": "src/game/data/aboveHeavensSystemsData.ts",
+      "category": "game_data",
+      "lines": 3072,
+      "bytes": 115374
+    },
+    {
+      "path": "src/game/systems/explorationSystem.ts",
+      "category": "game_system",
+      "lines": 2965,
+      "bytes": 114277
+    },
+    {
+      "path": "src/components/ExplorationView.tsx",
+      "category": "ui_component",
+      "lines": 2801,
+      "bytes": 146214
+    },
+    {
+      "path": "src/game/stage18_3b1_v2_runner.ts",
+      "category": "game_core",
+      "lines": 2738,
+      "bytes": 120509
+    },
+    {
+      "path": "src/game/systems/combatSystem.ts",
+      "category": "game_system",
+      "lines": 2674,
+      "bytes": 108102
+    },
+    {
+      "path": "src/game/data/volume2Data.ts",
+      "category": "game_data",
+      "lines": 2357,
+      "bytes": 93294
+    },
+    {
+      "path": "src/game/data/exoticRealmWorldData.ts",
+      "category": "game_data",
+      "lines": 2331,
+      "bytes": 99623
+    },
+    {
+      "path": "src/game/data/immortalDomainWorldData.ts",
+      "category": "game_data",
+      "lines": 2246,
+      "bytes": 113950
+    },
+    {
+      "path": "src/game/systems/petXpSystem.ts",
+      "category": "game_system",
+      "lines": 2222,
+      "bytes": 70542
+    },
+    {
+      "path": "src/game/data/battlefieldData.ts",
+      "category": "game_data",
+      "lines": 2190,
+      "bytes": 90939
+    }
+  ],
+  "volume12Modules": [
+    {
+      "path": "src/components/Volume12C06StoryPanel.tsx",
+      "category": "ui_component",
+      "lines": 1225
+    },
+    {
+      "path": "src/components/Volume12View.tsx",
+      "category": "ui_component",
+      "lines": 3741
+    },
+    {
+      "path": "src/game/data/volume12Content03Data.ts",
+      "category": "game_data",
+      "lines": 14440
+    },
+    {
+      "path": "src/game/data/volume12Content04Data.ts",
+      "category": "game_data",
+      "lines": 11951
+    },
+    {
+      "path": "src/game/data/volume12Content05Data.ts",
+      "category": "game_data",
+      "lines": 28
+    },
+    {
+      "path": "src/game/data/volume12Content06FrozenData.ts",
+      "category": "game_data",
+      "lines": 1877
+    },
+    {
+      "path": "src/game/data/volume12StrengtheningData.ts",
+      "category": "game_data",
+      "lines": 18
+    },
+    {
+      "path": "src/game/data/volume12WorldData.ts",
+      "category": "game_data",
+      "lines": 6884
+    },
+    {
+      "path": "src/game/systems/v12ScalingMath.ts",
+      "category": "game_system",
+      "lines": 417
+    },
+    {
+      "path": "src/game/systems/v12ScalingSystem.ts",
+      "category": "game_system",
+      "lines": 21
+    },
+    {
+      "path": "src/game/systems/volume12AncestorLifecycleSystem.ts",
+      "category": "game_system",
+      "lines": 581
+    },
+    {
+      "path": "src/game/systems/volume12C03CombatMech.ts",
+      "category": "game_system",
+      "lines": 952
+    },
+    {
+      "path": "src/game/systems/volume12C04CombatMech.ts",
+      "category": "game_system",
+      "lines": 1121
+    },
+    {
+      "path": "src/game/systems/volume12C05CombatMech.ts",
+      "category": "game_system",
+      "lines": 947
+    },
+    {
+      "path": "src/game/systems/volume12C06CombatMech.ts",
+      "category": "game_system",
+      "lines": 645
+    },
+    {
+      "path": "src/game/systems/volume12Content03System.ts",
+      "category": "game_system",
+      "lines": 1830
+    },
+    {
+      "path": "src/game/systems/volume12Content04System.ts",
+      "category": "game_system",
+      "lines": 1792
+    },
+    {
+      "path": "src/game/systems/volume12Content05State.ts",
+      "category": "game_system",
+      "lines": 590
+    },
+    {
+      "path": "src/game/systems/volume12Content05System.ts",
+      "category": "game_system",
+      "lines": 891
+    },
+    {
+      "path": "src/game/systems/volume12Content05TerminalSystem.ts",
+      "category": "game_system",
+      "lines": 452
+    },
+    {
+      "path": "src/game/systems/volume12Content06State.ts",
+      "category": "game_system",
+      "lines": 1414
+    },
+    {
+      "path": "src/game/systems/volume12Content06System.ts",
+      "category": "game_system",
+      "lines": 5345
+    },
+    {
+      "path": "src/game/systems/volume12EquipmentStrengtheningSystem.ts",
+      "category": "game_system",
+      "lines": 675
+    },
+    {
+      "path": "src/game/systems/volume12PrimordialAttributeSystem.ts",
+      "category": "game_system",
+      "lines": 1564
+    },
+    {
+      "path": "src/game/systems/volume12StrengtheningState.ts",
+      "category": "game_system",
+      "lines": 45
+    },
+    {
+      "path": "src/game/systems/volume12System.ts",
+      "category": "game_system",
+      "lines": 12365
+    },
+    {
+      "path": "src/game/testHelpers/v12TestHelpers.ts",
+      "category": "game_core",
+      "lines": 633
+    },
+    {
+      "path": "src/game/testHelpers/volume12TerminalPanelFixture.ts",
+      "category": "game_core",
+      "lines": 166
+    }
+  ],
+  "keyAnchorFiles": {
+    "types": {
+      "path": "src/game/types.ts",
+      "lines": 5322,
+      "anchors": {
+        "EquipmentSlot": 18,
+        "EquipmentAffix": 304,
+        "BossPhaseDefinition": 526,
+        "MonsterDefinition": 582,
+        "Volume12State": 4320,
+        "GameState": 5106
+      }
+    },
+    "saveSystem": {
+      "path": "src/game/systems/saveSystem.ts",
+      "lines": 4950,
+      "anchors": {
+        "CURRENT_SAVE_VERSION": 119,
+        "MAX_SAVE_SLOTS": 121,
+        "createInitialGameState": 514,
+        "saveGameToStorage": 3432,
+        "loadGameFromStorage": 3446,
+        "migrateLegacySingleSaveToSlot1": 3763,
+        "loadSaveSlot": 4314,
+        "exportEncryptedSave": 4852,
+        "importEncryptedSave": 4907
+      }
+    },
+    "combatSystem": {
+      "path": "src/game/systems/combatSystem.ts",
+      "lines": 2674,
+      "anchors": {
+        "bossPhaseIntegration": 99,
+        "attackIntervalFloor035": 1391
+      }
+    },
+    "offlineSystem": {
+      "path": "src/game/systems/offlineSystem.ts",
+      "lines": 1887,
+      "anchors": {
+        "MAX_OFFLINE_SECONDS_86400": 132,
+        "calculateAndApplyOfflineProgress": 512
+      }
+    },
+    "statsSystem": {
+      "path": "src/game/systems/statsSystem.ts",
+      "lines": 1310,
+      "anchors": {
+        "computeV12C06TerminalSetResonance": 41,
+        "computeDerivedStats": 1158,
+        "getUnlockedRingCount": 1301
+      }
+    },
+    "realmSystem": {
+      "path": "src/game/systems/realmSystem.ts",
+      "lines": 964,
+      "anchors": {
+        "checkBreakthroughRequirements": 277,
+        "attemptRealmBreakthrough": 491
+      }
+    },
+    "bossPhaseEngine": {
+      "path": "src/game/systems/bossPhaseEngine.ts",
+      "lines": 640,
+      "anchors": {
+        "initBossPhaseRuntimeState": 59,
+        "applyDamageWithPhaseLocks": 136,
+        "advanceBossMechanics": 310
+      }
+    },
+    "appActionTransaction": {
+      "path": "src/game/systems/appActionTransaction.ts",
+      "lines": 266,
+      "anchors": {
+        "createGuardedStateActionExecutor": 60
+      }
+    },
+    "volumeVisibilitySystem": {
+      "path": "src/game/systems/volumeVisibilitySystem.ts",
+      "lines": 162,
+      "anchors": {
+        "GATED_MOD_VOLUME_TABS": 24,
+        "isModVolumeMenuUnlocked": 49,
+        "getMapGatedVolumeTab": 109
+      }
+    },
+    "appTsx": {
+      "path": "src/App.tsx",
+      "lines": 5441,
+      "anchors": {
+        "volume12Tab": 434,
+        "volume12Label": 480,
+        "guardedStateAction": 785
+      }
+    }
+  }
+}

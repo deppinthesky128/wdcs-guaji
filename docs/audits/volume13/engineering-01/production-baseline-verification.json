@@ -1,0 +1,71 @@
+{
+  "evidenceTier": "RUNTIME_VERIFIED",
+  "gitRefs": {
+    "branch": "audit/xiii-engineering-01",
+    "headCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+    "headTree": "01c6ef5505a9e42b8d7461299e9a710e07632f8b",
+    "expectedParentCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+    "expectedParentTree": "01c6ef5505a9e42b8d7461299e9a710e07632f8b",
+    "originMainCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "expectedOriginMainCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "tagV12Commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "srcDiffCountVsOriginMain": 0,
+    "r2DiffCount": 0
+  },
+  "productionInvariants": {
+    "realmsLengthInvariant": {
+      "expected": 30,
+      "runtimeObserved": 30,
+      "file": "src/game/data/realms.ts",
+      "status": "RUNTIME_VERIFIED"
+    },
+    "equipmentSlotCount": {
+      "expected": 19,
+      "ringSlots": 6,
+      "ringSlotIds": [
+        "ring1",
+        "ring2",
+        "ring3",
+        "ring4",
+        "ring5",
+        "ring6"
+      ],
+      "file": "src/game/types.ts:18-37",
+      "status": "STATIC_SOURCE_VERIFIED"
+    },
+    "attackIntervalFloorSec": {
+      "expected": 0.35,
+      "file": "src/game/systems/combatSystem.ts:1391",
+      "status": "STATIC_SOURCE_VERIFIED"
+    },
+    "offlineCapSec": {
+      "expected": 86400,
+      "file": "src/game/systems/offlineSystem.ts:132",
+      "status": "STATIC_SOURCE_VERIFIED"
+    },
+    "saveVersionAndSlots": {
+      "CURRENT_SAVE_VERSION": 2,
+      "MAX_SAVE_SLOTS": 6,
+      "encryptionPrefix": "WDCS1",
+      "file": "src/game/systems/saveSystem.ts:119-134",
+      "status": "STATIC_SOURCE_VERIFIED"
+    }
+  },
+  "distBuildBundleAssets": [
+    {
+      "file": "index-BwR2UIfC.js",
+      "bytes": 6581441,
+      "kb": 6427.19
+    },
+    {
+      "file": "index-BX4D2wQY.css",
+      "bytes": 160439,
+      "kb": 156.68
+    },
+    {
+      "file": "aistudio",
+      "bytes": 0,
+      "kb": 0
+    }
+  ]
+}

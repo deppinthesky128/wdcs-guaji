@@ -1,0 +1,53 @@
+{
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "hostUiAnchors": [
+    {
+      "file": "src/App.tsx",
+      "lines": "434, 480, 785",
+      "integration": "Add \"volume13\" to NavTab union & lazy-loaded tab renderer; reuse createGuardedStateActionExecutor"
+    },
+    {
+      "file": "src/game/systems/volumeVisibilitySystem.ts",
+      "lines": "11-109",
+      "integration": "Add \"volume13\" to GATED_MOD_VOLUME_TABS; visible only when R29 + V12 C06 ending unlocked"
+    },
+    {
+      "file": "src/components/EquipmentInventoryView.tsx",
+      "lines": "707L",
+      "integration": "Show V13 ring active-2 primary affix badge & 5/5 legacy ascension active toggle chip"
+    },
+    {
+      "file": "src/components/RingReplaceModal.tsx",
+      "lines": "236L",
+      "integration": "Support equipping any of the 8 V13 ring catalog items into ring1..ring6 with duplicate uniqueEffectId warning"
+    },
+    {
+      "file": "src/components/WorldMapView.tsx",
+      "lines": "2167L",
+      "integration": "Add Volume 13 world entry link without altering V1-V12 map nodes"
+    }
+  ],
+  "newComponents": [
+    {
+      "file": "src/components/Volume13View.tsx",
+      "loading": "React.lazy() dynamic import (code-split chunk)",
+      "subTabs": [
+        "Realm & Authority",
+        "Maps & Bosses",
+        "Dao & Fusion",
+        "Seven Authorities & Domains",
+        "6 Reconstructed Worlds (72h Settlement)",
+        "Equipment & Legacy Ascension",
+        "Final Trial (FB01) HUD"
+      ]
+    },
+    {
+      "file": "src/components/volume13/FinalTrialPhaseHud.tsx",
+      "purpose": "Displays P1-P5 HP lock bars, P5 7/7 distinct authority checklist, spirit & CD safeguard status"
+    },
+    {
+      "file": "src/components/volume13/WorldSettlementPanel.tsx",
+      "purpose": "Independent 72h clock progress bar per world RW01..RW06 with atomic claim button"
+    }
+  ]
+}

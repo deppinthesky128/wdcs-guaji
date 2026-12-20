@@ -1,0 +1,168 @@
+{
+  "evidenceTier": "PROTOTYPE_VERIFIED",
+  "overlayPolicy": "Non-destructive independent overlay over R2 (numeric-01-r2/ remains byte-for-byte untouched).",
+  "gptTranscendMarkRevision": {
+    "r2DeterministicSupplyPreT12": 25,
+    "addedDeterministicSupply": 15,
+    "mapDistribution": {
+      "XIII-25": 2,
+      "XIII-26": 2,
+      "XIII-27": 2,
+      "XIII-28": 3,
+      "XIII-29": 3,
+      "XIII-30": 3
+    },
+    "newDeterministicSupplyPreT12": 40,
+    "normalGraduationDemand": {
+      "breakthroughT11": 8,
+      "breakthroughT12": 12,
+      "sevenAuthoritiesA1ToA4": 14,
+      "total": 34
+    },
+    "repeatableRunsRequiredForNormalGraduation": 0,
+    "targetAndVerifiedSurplus": 6,
+    "stagePrefixLumpedAtT11": [
+      {
+        "stage": "T09",
+        "maps": "XIII-25~27",
+        "baseDet": 4,
+        "overlayDelta": 6,
+        "totalIncome": 10,
+        "requiredCost": 0,
+        "cumBalance": 10,
+        "ok": true
+      },
+      {
+        "stage": "T10",
+        "maps": "XIII-28",
+        "baseDet": 6,
+        "overlayDelta": 3,
+        "totalIncome": 9,
+        "requiredCost": 0,
+        "cumBalance": 19,
+        "ok": true
+      },
+      {
+        "stage": "T11",
+        "maps": "XIII-29",
+        "baseDet": 8,
+        "overlayDelta": 3,
+        "totalIncome": 11,
+        "requiredCost": 22,
+        "cumBalance": 8,
+        "ok": true
+      },
+      {
+        "stage": "T12",
+        "maps": "XIII-30 (pre-BT)",
+        "baseDet": 7,
+        "overlayDelta": 3,
+        "totalIncome": 10,
+        "requiredCost": 12,
+        "cumBalance": 6,
+        "ok": true
+      }
+    ],
+    "addA03_ProgressiveAuthorityReachability": {
+      "anchorId": "ADD-A03",
+      "allStagesNonNegative": true,
+      "finalSurplus": 6,
+      "trace": [
+        {
+          "stage": "T09",
+          "income": 10,
+          "btCost": 0,
+          "authA1A4Spend": 4,
+          "note": "2 authorities A1-A4 (2x2=4)",
+          "cumBalanceAfter": 6,
+          "ok": true
+        },
+        {
+          "stage": "T10",
+          "income": 9,
+          "btCost": 0,
+          "authA1A4Spend": 4,
+          "note": "2 authorities A1-A4 (2x2=4)",
+          "cumBalanceAfter": 11,
+          "ok": true
+        },
+        {
+          "stage": "T11",
+          "income": 11,
+          "btCost": 8,
+          "authA1A4Spend": 6,
+          "note": "3 authorities A1-A4 (3x2=6) + T11 bt (8)",
+          "cumBalanceAfter": 8,
+          "ok": true
+        },
+        {
+          "stage": "T12",
+          "income": 10,
+          "btCost": 12,
+          "authA1A4Spend": 0,
+          "note": "T12 bt (12)",
+          "cumBalanceAfter": 6,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "allEightResourcesSummary": {
+    "dao_origin": {
+      "totalIncome": 37600,
+      "totalCost": 26680,
+      "finalBalance": 10920,
+      "minBalance": 0,
+      "allStagesNonNegative": true
+    },
+    "primal_source": {
+      "totalIncome": 928,
+      "totalCost": 738,
+      "finalBalance": 190,
+      "minBalance": 0,
+      "allStagesNonNegative": true
+    },
+    "time_crystal": {
+      "totalIncome": 390,
+      "totalCost": 208,
+      "finalBalance": 182,
+      "minBalance": 0,
+      "allStagesNonNegative": true
+    },
+    "karma_shard": {
+      "totalIncome": 480,
+      "totalCost": 238,
+      "finalBalance": 242,
+      "minBalance": 0,
+      "allStagesNonNegative": true
+    },
+    "void_essence": {
+      "totalIncome": 715,
+      "totalCost": 420,
+      "finalBalance": 295,
+      "minBalance": 0,
+      "allStagesNonNegative": true
+    },
+    "true_self_mark": {
+      "totalIncome": 98,
+      "totalCost": 63,
+      "finalBalance": 35,
+      "minBalance": 0,
+      "allStagesNonNegative": true
+    },
+    "world_heart": {
+      "totalIncome": 16,
+      "totalCost": 12,
+      "finalBalance": 4,
+      "minBalance": 0,
+      "allStagesNonNegative": true
+    },
+    "transcend_mark": {
+      "totalIncome": 40,
+      "totalCost": 34,
+      "finalBalance": 6,
+      "minBalance": 0,
+      "allStagesNonNegative": true
+    }
+  }
+}

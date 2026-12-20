@@ -1,0 +1,70 @@
+{
+  "evidenceTier": "RUNTIME_VERIFIED",
+  "executedInWorktree": "R:/wdcs/xiii-engineering-01",
+  "commitSha": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "commands": [
+    {
+      "command": "npm run lint (tsc --noEmit)",
+      "exitCode": 1,
+      "durationMs": 6927,
+      "summary": "147 TS errors total: 0 in production src/ runtime code; 11 in historical test file src/game/stage_xii_content_06_impl_b.test.ts; 136 in historical audit scripts under docs/audits/ (134 in volume12/, 1 in numeric-01, 1 in numeric-01-r1, 0 in numeric-01-r2).",
+      "prodRuntimeSrcTsErrors": 0,
+      "srcTestTsErrors": 11,
+      "docsAuditTsErrors": 136,
+      "rootCause": "tsconfig.json omits an include whitelist and only excludes [\"dist\"], causing tsc to compile historical docs/audits scripts."
+    },
+    {
+      "command": "npm run build (vite build)",
+      "exitCode": 0,
+      "durationMs": 4559,
+      "viteBuildSec": 2.59,
+      "summary": "PASS (0 errors; dist/ is gitignored)."
+    },
+    {
+      "command": "npm run test:current-gates",
+      "exitCode": 1,
+      "durationMs": 36835,
+      "tests": 300,
+      "pass": 281,
+      "fail": 19,
+      "summary": "281/300 passed; 19 pre-existing historical Stage 7 / Stage 18.x / R4-GATE failures inherited verbatim from origin/main (v12.0.0)."
+    },
+    {
+      "command": "npm run test:save-safety",
+      "exitCode": 0,
+      "durationMs": 3733,
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "summary": "17/17 PASS (6-slot saves, backups, WDCS1 crypto & save safety intact)."
+    },
+    {
+      "command": "npm run test:historical-baselines",
+      "exitCode": 0,
+      "durationMs": 729,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "summary": "1/1 PASS."
+    },
+    {
+      "command": "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts src/game/stage_xii_content_06_final_fix.test.ts",
+      "exitCode": 0,
+      "durationMs": 3742,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "summary": "7/7 PASS (Volume 12 closure & final-fix gates 100% green)."
+    },
+    {
+      "command": "npm test",
+      "exitCode": 1,
+      "durationMs": 62601,
+      "tests": 405,
+      "pass": 368,
+      "fail": 37,
+      "summary": "368/405 passed; 37 pre-existing historical Stage 7 / Stage 18.x / B32-B35 failures inherited verbatim from origin/main (v12.0.0)."
+    }
+  ],
+  "v13NewGatePolicy": "All V13 implementation stages must ship dedicated npm run test:v13-gates requiring 100% pass (0 fail) plus 0 new TS errors in src/ and docs/audits/volume13/, while keeping test:save-safety, test:historical-baselines, V12 closure tests, and vite build 100% green."
+}

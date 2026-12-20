@@ -1,0 +1,525 @@
+{
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "existingCoreGraph": [
+    {
+      "from": "src/App.tsx",
+      "imports": [
+        "./components/AboveHeavensView",
+        "./components/BorderWarView",
+        "./components/ChronicleView",
+        "./components/CombatView",
+        "./components/CultivationView",
+        "./components/DaoTreeView",
+        "./components/DeveloperDiagnosticsView",
+        "./components/EquipmentInventoryView",
+        "./components/ExoticRealmView",
+        "./components/ExplorationView",
+        "./components/ImmortalDomainView",
+        "./components/Modals",
+        "./components/NineHeavensView",
+        "./components/OverviewCharacterView",
+        "./components/ProgressionViews",
+        "./components/QianlongLeaderboardView",
+        "./components/RightSidebar",
+        "./components/SeaOfRealmsView",
+        "./components/SkillsCraftingView",
+        "./components/TalentsView",
+        "./components/TitleScreen",
+        "./components/UltimateAncientLandView",
+        "./components/UpperRealmView",
+        "./components/VirtualGodRealmView",
+        "./components/Volume12View",
+        "./components/WorldMapView",
+        "./game/data/aboveHeavensSystemsData",
+        "./game/data/explorationData",
+        "./game/data/maps",
+        "./game/data/realms",
+        "./game/data/volume12Content06FrozenData",
+        "./game/data/worldLore",
+        "./game/format",
+        "./game/sound",
+        "./game/systems/aboveHeavensSystem",
+        "./game/systems/appActionTransaction",
+        "./game/systems/appLifecycle",
+        "./game/systems/borderWarSystem",
+        "./game/systems/cdkAndDiagnosticsSystem",
+        "./game/systems/characterAppearanceSystem",
+        "./game/systems/combatBuildSystem",
+        "./game/systems/combatSystem",
+        "./game/systems/daoTreeSystem",
+        "./game/systems/darkErosionSystem",
+        "./game/systems/engine",
+        "./game/systems/exoticRealmSystem",
+        "./game/systems/explorationSystem",
+        "./game/systems/historicalClueSystem",
+        "./game/systems/immortalDomainSystem",
+        "./game/systems/inventorySystem",
+        "./game/systems/leaderboardSystem",
+        "./game/systems/modSystem",
+        "./game/systems/nineHeavensSystem",
+        "./game/systems/offlineSystem",
+        "./game/systems/questSystem",
+        "./game/systems/realmSystem",
+        "./game/systems/saveSystem",
+        "./game/systems/seaVoyageSystem",
+        "./game/systems/statsSystem",
+        "./game/systems/talentsSystem",
+        "./game/systems/tenFiendsSystem",
+        "./game/systems/titlesSystem",
+        "./game/systems/ultimateAncientLandSystem",
+        "./game/systems/upperRealmSystem",
+        "./game/systems/v11CorruptionSystem",
+        "./game/systems/virtualGodRealmSystem",
+        "./game/systems/volume12Content03System",
+        "./game/systems/volume12Content04System",
+        "./game/systems/volume12Content05System",
+        "./game/systems/volume12Content06System",
+        "./game/systems/volume12EquipmentStrengtheningSystem",
+        "./game/systems/volume12PrimordialAttributeSystem",
+        "./game/systems/volume12System",
+        "./game/systems/volumeVisibilitySystem",
+        "./game/systems/worldLawAnomalySystem",
+        "./game/types"
+      ]
+    },
+    {
+      "from": "src/game/types.ts",
+      "imports": []
+    },
+    {
+      "from": "src/game/data/realms.ts",
+      "imports": [
+        "../types"
+      ]
+    },
+    {
+      "from": "src/game/systems/engine.ts",
+      "imports": [
+        "../data/items",
+        "../data/maps",
+        "../data/skills",
+        "../data/volume12WorldData",
+        "../types",
+        "./bossPhaseEngine",
+        "./combatSystem",
+        "./explorationSystem",
+        "./inventorySystem",
+        "./leaderboardSystem",
+        "./modSystem",
+        "./questSystem",
+        "./skillSystem",
+        "./statsSystem",
+        "./v11CorruptionSystem",
+        "./volume12C03CombatMech",
+        "./volume12C04CombatMech",
+        "./volume12C06CombatMech",
+        "./volume12Content06System",
+        "./volume12System"
+      ]
+    },
+    {
+      "from": "src/game/systems/saveSystem.ts",
+      "imports": [
+        "../data/maps",
+        "../data/realms",
+        "../data/skills",
+        "../types",
+        "./borderWarSystem",
+        "./bossCategorySystem",
+        "./characterAppearanceSystem",
+        "./combatBuildSystem",
+        "./daoTreeSystem",
+        "./exoticRealmSystem",
+        "./explorationSystem",
+        "./immortalDomainSystem",
+        "./inventorySystem",
+        "./leaderboardSystem",
+        "./modSaveMigration",
+        "./modSystem",
+        "./nineHeavensSystem",
+        "./petXpSystem",
+        "./questSystem",
+        "./saveCrypto",
+        "./seaVoyageSystem",
+        "./statsSystem",
+        "./talentsSystem",
+        "./tenFiendsSystem",
+        "./titlesSystem",
+        "./ultimateAncientLandSystem",
+        "./upperRealmSystem",
+        "./virtualGodRealmSystem",
+        "./volume12Content06State",
+        "./volume12EquipmentStrengtheningSystem",
+        "./volume12System"
+      ]
+    },
+    {
+      "from": "src/game/systems/saveCrypto.ts",
+      "imports": []
+    },
+    {
+      "from": "src/game/systems/modSaveMigration.ts",
+      "imports": [
+        "../data/aboveHeavensSystemsData",
+        "../types",
+        "./volume12System"
+      ]
+    },
+    {
+      "from": "src/game/systems/combatSystem.ts",
+      "imports": [
+        "../data/aboveHeavensSystemsData",
+        "../data/ascensionGearChainData",
+        "../data/items",
+        "../data/maps",
+        "../data/realms",
+        "../data/talentsData",
+        "../data/techniques",
+        "../data/volume12Content06FrozenData",
+        "../data/volume12WorldData",
+        "../format",
+        "../types",
+        "./aboveHeavensSystem",
+        "./bossCategorySystem",
+        "./bossPhaseEngine",
+        "./characterAppearanceSystem",
+        "./combatBuildSystem",
+        "./daoTreeSystem",
+        "./elementSystem",
+        "./inventorySystem",
+        "./modSystem",
+        "./pityAndSupplySystem",
+        "./plotProgressSystem",
+        "./questSystem",
+        "./skillSystem",
+        "./statsSystem",
+        "./talentsSystem",
+        "./tenFiendsSystem",
+        "./v11CombatBalance",
+        "./v11CorruptionSystem",
+        "./volume12AncestorLifecycleSystem",
+        "./volume12C03CombatMech",
+        "./volume12C04CombatMech",
+        "./volume12C05CombatMech",
+        "./volume12C06CombatMech",
+        "./volume12Content03System",
+        "./volume12Content04System",
+        "./volume12Content05System",
+        "./volume12Content05TerminalSystem",
+        "./volume12Content06State",
+        "./volume12Content06System",
+        "./volume12System"
+      ]
+    },
+    {
+      "from": "src/game/systems/bossPhaseEngine.ts",
+      "imports": [
+        "../data/items",
+        "../data/volume12WorldData",
+        "../types",
+        "./combatSystem",
+        "./v11CombatBalance",
+        "./v11CorruptionSystem",
+        "./volume12C03CombatMech",
+        "./volume12C04CombatMech",
+        "./volume12C05CombatMech",
+        "./volume12Content05TerminalSystem",
+        "./volume12System"
+      ]
+    },
+    {
+      "from": "src/game/systems/statsSystem.ts",
+      "imports": [
+        "../data/combatStylesData",
+        "../data/items",
+        "../data/realms",
+        "../data/techniques",
+        "../data/volume12Content06FrozenData",
+        "../types",
+        "./aboveHeavensSystem",
+        "./borderWarSystem",
+        "./daoTreeSystem",
+        "./elementSystem",
+        "./exoticRealmSystem",
+        "./immortalDomainSystem",
+        "./modSystem",
+        "./nineHeavensSystem",
+        "./petXpSystem",
+        "./seaVoyageSystem",
+        "./talentsSystem",
+        "./tenFiendsSystem",
+        "./titlesSystem",
+        "./ultimateAncientLandSystem",
+        "./upperRealmSystem",
+        "./v12ScalingMath",
+        "./volume12Content05State"
+      ]
+    },
+    {
+      "from": "src/game/systems/offlineSystem.ts",
+      "imports": [
+        "../data/aboveHeavensSystemsData",
+        "../data/ascensionGearChainData",
+        "../data/items",
+        "../data/maps",
+        "../data/skills",
+        "../data/talentsData",
+        "../data/techniques",
+        "../data/volume12Content06FrozenData",
+        "../data/volume12WorldData",
+        "../types",
+        "./aboveHeavensSystem",
+        "./bossCategorySystem",
+        "./bossPhaseEngine",
+        "./characterAppearanceSystem",
+        "./combatBuildSystem",
+        "./combatSystem",
+        "./daoTreeSystem",
+        "./elementSystem",
+        "./explorationSystem",
+        "./inventorySystem",
+        "./leaderboardSystem",
+        "./modSystem",
+        "./pityAndSupplySystem",
+        "./plotProgressSystem",
+        "./questSystem",
+        "./skillSystem",
+        "./statsSystem",
+        "./talentsSystem",
+        "./tenFiendsSystem",
+        "./v11CombatBalance",
+        "./v11CorruptionSystem",
+        "./virtualGodRealmSystem",
+        "./volume12C03CombatMech",
+        "./volume12C04CombatMech",
+        "./volume12C05CombatMech",
+        "./volume12C06CombatMech",
+        "./volume12Content03System",
+        "./volume12Content05System",
+        "./volume12Content06State",
+        "./volume12Content06System",
+        "./volume12System"
+      ]
+    },
+    {
+      "from": "src/game/systems/realmSystem.ts",
+      "imports": [
+        "../data/ascensionGearChainData",
+        "../data/items",
+        "../data/maps",
+        "../data/realms",
+        "../data/skills",
+        "../data/techniques",
+        "../data/volume12Content06FrozenData",
+        "../format",
+        "../types",
+        "./bossCategorySystem",
+        "./characterAppearanceSystem",
+        "./combatBuildSystem",
+        "./daoTreeSystem",
+        "./elementSystem",
+        "./explorationSystem",
+        "./inventorySystem",
+        "./modSystem",
+        "./questSystem",
+        "./statsSystem",
+        "./talentsSystem",
+        "./volume12Content06State",
+        "./volume12System"
+      ]
+    },
+    {
+      "from": "src/game/systems/inventorySystem.ts",
+      "imports": [
+        "../data/combatStylesData",
+        "../data/items",
+        "../data/maps",
+        "../types",
+        "./skillSystem",
+        "./statsSystem",
+        "./volume12System"
+      ]
+    },
+    {
+      "from": "src/game/systems/appActionTransaction.ts",
+      "imports": [
+        "../data/maps",
+        "../types",
+        "./combatSystem",
+        "./explorationSystem",
+        "./questSystem",
+        "./volume12System"
+      ]
+    },
+    {
+      "from": "src/game/systems/volumeVisibilitySystem.ts",
+      "imports": [
+        "../types",
+        "./aboveHeavensSystem",
+        "./borderWarSystem",
+        "./exoticRealmSystem",
+        "./immortalDomainSystem",
+        "./modSystem",
+        "./nineHeavensSystem",
+        "./ultimateAncientLandSystem",
+        "./upperRealmSystem"
+      ]
+    },
+    {
+      "from": "src/game/systems/volume12System.ts",
+      "imports": [
+        "../data/aboveHeavensSystemsData",
+        "../data/endgameBossData",
+        "../data/items",
+        "../data/maps",
+        "../data/skills",
+        "../data/titlesData",
+        "../data/volume12Content04Data",
+        "../data/volume12Content05Data",
+        "../data/volume12Content06FrozenData",
+        "../data/volume12WorldData",
+        "../format",
+        "../types",
+        "./inventorySystem",
+        "./modSystem",
+        "./plotProgressSystem",
+        "./questSystem",
+        "./statsSystem",
+        "./v12ScalingMath",
+        "./volume12AncestorLifecycleSystem",
+        "./volume12Content05State",
+        "./volume12Content05System",
+        "./volume12Content05TerminalSystem",
+        "./volume12Content06State",
+        "./volume12StrengtheningState"
+      ]
+    },
+    {
+      "from": "src/game/systems/volume12Content06System.ts",
+      "imports": [
+        "../data/items",
+        "../data/volume12Content06FrozenData",
+        "../types",
+        "./inventorySystem",
+        "./statsSystem",
+        "./volume12Content06State",
+        "./volume12PrimordialAttributeSystem",
+        "./volume12System"
+      ]
+    },
+    {
+      "from": "src/components/Volume12View.tsx",
+      "imports": [
+        "../game/data/items",
+        "../game/data/maps",
+        "../game/data/skills",
+        "../game/data/volume12WorldData",
+        "../game/format",
+        "../game/systems/explorationSystem",
+        "../game/systems/inventorySystem",
+        "../game/systems/skillSystem",
+        "../game/systems/statsSystem",
+        "../game/systems/volume12AncestorLifecycleSystem",
+        "../game/systems/volume12C05CombatMech",
+        "../game/systems/volume12Content03System",
+        "../game/systems/volume12Content04System",
+        "../game/systems/volume12Content05System",
+        "../game/systems/volume12Content05TerminalSystem",
+        "../game/systems/volume12EquipmentStrengtheningSystem",
+        "../game/systems/volume12PrimordialAttributeSystem",
+        "../game/systems/volume12System",
+        "../game/types",
+        "./RingReplaceModal",
+        "./Volume12C06StoryPanel"
+      ]
+    }
+  ],
+  "architecturalObservation": {
+    "monolithRisk": "src/game/systems/volume12System.ts (12,365L), src/App.tsx (5,441L), src/game/types.ts (5,322L), src/game/systems/volume12Content06System.ts (5,345L) already carry heavy vertical coupling; V13 MUST NOT copy the monolithic volume12System.ts pattern.",
+    "recommendedV13Layering": [
+      {
+        "layer": "L0_TypesAndContracts",
+        "modules": [
+          "src/game/volume13/types.ts"
+        ],
+        "allowedImports": [
+          "src/game/types.ts (type-only)"
+        ],
+        "forbids": [
+          "systems/*",
+          "components/*"
+        ]
+      },
+      {
+        "layer": "L1_FrozenDataCatalogs",
+        "modules": [
+          "src/game/volume13/data/realmsData.ts",
+          "src/game/volume13/data/mapsAndBossesData.ts",
+          "src/game/volume13/data/equipment72Data.ts",
+          "src/game/volume13/data/daoAndAuthorityData.ts",
+          "src/game/volume13/data/worldsData.ts"
+        ],
+        "allowedImports": [
+          "L0_TypesAndContracts"
+        ],
+        "forbids": [
+          "L2_DomainSystems",
+          "L3_HostAdapters"
+        ]
+      },
+      {
+        "layer": "L2_DomainSystems",
+        "modules": [
+          "src/game/volume13/systems/v13StateSystem.ts",
+          "src/game/volume13/systems/v13RealmPermissionSystem.ts",
+          "src/game/volume13/systems/v13TransactionSystem.ts",
+          "src/game/volume13/systems/v13EconomyLedgerSystem.ts",
+          "src/game/volume13/systems/v13EquipmentSystem.ts",
+          "src/game/volume13/systems/v13CombatMechSystem.ts",
+          "src/game/volume13/systems/v13FinalTrialEngine.ts",
+          "src/game/volume13/systems/v13WorldSettlementSystem.ts"
+        ],
+        "allowedImports": [
+          "L0_TypesAndContracts",
+          "L1_FrozenDataCatalogs",
+          "src/game/systems/bossPhaseEngine.ts",
+          "src/game/systems/appActionTransaction.ts"
+        ],
+        "forbids": [
+          "src/App.tsx",
+          "src/components/*"
+        ]
+      },
+      {
+        "layer": "L3_HostAdapters",
+        "modules": [
+          "saveSystem.ts (hook)",
+          "statsSystem.ts (hook)",
+          "combatSystem.ts (hook)",
+          "offlineSystem.ts (hook)",
+          "volumeVisibilitySystem.ts (hook)"
+        ],
+        "allowedImports": [
+          "L2_DomainSystems (narrow facade only)"
+        ],
+        "forbids": [
+          "direct mutation of V13 internal maps without v13TransactionSystem"
+        ]
+      },
+      {
+        "layer": "L4_UIPresentation",
+        "modules": [
+          "src/components/Volume13View.tsx (lazy)",
+          "src/components/volume13/*"
+        ],
+        "allowedImports": [
+          "L0_TypesAndContracts",
+          "L2_DomainSystems (read-only selectors + guarded tx dispatchers)"
+        ],
+        "forbids": [
+          "direct GameState mutation outside createGuardedStateActionExecutor"
+        ]
+      }
+    ]
+  }
+}

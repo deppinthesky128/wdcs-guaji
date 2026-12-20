@@ -1,0 +1,66 @@
+{
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "namespaceIsolationRule": "All V13 IDs use strict prefixes (v13_map_XIII_01..30, v13_hmap_01..08, v13_boss_*, eq_v13_E001..E072, v13_dao_*, v13_auth_01..07, v13_world_RW01..06, v13_tech_01..36) to guarantee 0 ID collision with V1-V12 registries.",
+  "budgets": [
+    {
+      "registry": "Main Maps",
+      "count": 30,
+      "idPattern": "XIII-01..XIII-30",
+      "collisionRisk": "NONE"
+    },
+    {
+      "registry": "Hidden Maps",
+      "count": 8,
+      "idPattern": "XIII-H01..XIII-H08",
+      "collisionRisk": "NONE"
+    },
+    {
+      "registry": "Bosses (Regional + Chapter + Hidden + Final)",
+      "count": 61,
+      "idPattern": "RB*/CB*/HB*/FB01",
+      "collisionRisk": "NONE"
+    },
+    {
+      "registry": "New Equipments",
+      "count": 72,
+      "idPattern": "eq_v13_E001..eq_v13_E072",
+      "collisionRisk": "NONE"
+    },
+    {
+      "registry": "Legacy Ascension Whitelist Bindings",
+      "count": 10,
+      "idPattern": "exact existing V12 eq_v12_* IDs",
+      "collisionRisk": "VERIFIED_EXACT_MATCH"
+    },
+    {
+      "registry": "Daos & Fusions",
+      "count": 60,
+      "breakdown": "12 base Daos + 36 basic fusions + 12 advanced fusions",
+      "collisionRisk": "NONE"
+    },
+    {
+      "registry": "Seven Authorities",
+      "count": 7,
+      "idPattern": "AUTH-01..AUTH-07 (A1..A5)",
+      "collisionRisk": "NONE"
+    },
+    {
+      "registry": "Transcendent Domains",
+      "count": 3,
+      "idPattern": "DOM-01..DOM-03",
+      "collisionRisk": "NONE"
+    },
+    {
+      "registry": "Techniques",
+      "count": 36,
+      "idPattern": "v13_tech_01..36",
+      "collisionRisk": "NONE"
+    },
+    {
+      "registry": "Reconstructed Worlds",
+      "count": 6,
+      "idPattern": "RW01..RW06 (WL1..WL10)",
+      "collisionRisk": "NONE"
+    }
+  ]
+}

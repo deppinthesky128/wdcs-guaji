@@ -1,0 +1,82 @@
+{
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "anchoredProductionFiles": [
+    "src/game/systems/saveSystem.ts (4950L)",
+    "src/game/systems/saveCrypto.ts (501L)",
+    "src/game/systems/modSaveMigration.ts (559L)"
+  ],
+  "scenarios": [
+    {
+      "id": "MIG-01",
+      "source": "V1-V11 Vanilla Save (no volume12/volume13)",
+      "action": "Leave volume13 undefined until V13 entry unlocked; zero mutation to V1-V11 fields",
+      "expectedResult": "PASS_ZERO_DIFF"
+    },
+    {
+      "id": "MIG-02",
+      "source": "V12 C01-C05 Mid-Progress Save",
+      "action": "Keep volume13 undefined; V13 menu hidden via volumeVisibilitySystem.ts",
+      "expectedResult": "PASS_HIDDEN_LOCKED"
+    },
+    {
+      "id": "MIG-03",
+      "source": "V12 C06 Completed Save (R29 + Ending)",
+      "action": "Show V13 entry gate; initialize Volume13State lazily upon explicit enterVolume13() tx",
+      "expectedResult": "PASS_LAZY_INIT"
+    },
+    {
+      "id": "MIG-04",
+      "source": "6-Slot Save Index (wdcs_save_slots_index_v1)",
+      "action": "Slot metadata stores optional v13Stage summary without breaking existing SaveSlotSummary parsers",
+      "expectedResult": "PASS_6SLOT_COMPAT"
+    },
+    {
+      "id": "MIG-05",
+      "source": "Legacy Single-Save -> slot_1 (migrateLegacySingleSaveToSlot1)",
+      "action": "Runs untouched before V13 normalization; preserves pre-recovery backup",
+      "expectedResult": "PASS_LEGACY_COMPAT"
+    },
+    {
+      "id": "MIG-06",
+      "source": "WDCS1 Encrypted Export/Import (saveCrypto.ts)",
+      "action": "JSON payload includes volume13 when present; HMAC/checksum covers full payload identically",
+      "expectedResult": "PASS_WDCS1_ROUNDTRIP"
+    },
+    {
+      "id": "MIG-07",
+      "source": "Mod-Enabled Save (modSaveMigration.ts)",
+      "action": "Mod migration runs prior to V13 normalizer; V13 respects mod realm freeze invariants",
+      "expectedResult": "PASS_MOD_ISOLATION"
+    },
+    {
+      "id": "MIG-08",
+      "source": "Partial / Corrupted volume13 Object (missing keys, NaN, negative currencies)",
+      "action": "normalizeVolume13State() clamps negatives to 0, repairs missing sub-objects, rejects NaN/Infinity",
+      "expectedResult": "PASS_SELF_HEAL"
+    },
+    {
+      "id": "MIG-09",
+      "source": "Tampered volume13.realmStage = T12 on R25 Save",
+      "action": "Cross-check host realmIndex === 29 && V12 C06 completed; downgrade/lock V13 execution and flag diagnostic warning",
+      "expectedResult": "BLOCKED_INTEGRITY_GUARD"
+    },
+    {
+      "id": "MIG-10",
+      "source": "Duplicate First-Clear / Rights-Token Transfer Replay",
+      "action": "txReplayLog + permanent firstClearBossIds / transferredRightsTokens reject replay with delta = 0",
+      "expectedResult": "BLOCKED_IDEMPOTENT"
+    },
+    {
+      "id": "MIG-11",
+      "source": "Clock Rollback (now < world.lastSettledAtMs)",
+      "action": "Clamp elapsed to 0, do not credit negative or wrapped hours, log anomaly",
+      "expectedResult": "BLOCKED_ROLLBACK_SAFE"
+    },
+    {
+      "id": "MIG-12",
+      "source": "Downgrade / Rollback to v12.0.0 Binary",
+      "action": "Because CURRENT_SAVE_VERSION remains 2 and V1-V12 fields are untouched, v12.0.0 ignores unknown volume13 key cleanly",
+      "expectedResult": "PASS_ROLLBACK_COMPAT"
+    }
+  ]
+}

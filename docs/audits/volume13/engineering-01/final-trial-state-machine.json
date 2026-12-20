@@ -1,0 +1,91 @@
+{
+  "evidenceTier": "THEORETICAL_MODEL",
+  "bossId": "FB01",
+  "bossName": "终末证道·诸世归寂之主",
+  "hostEngineIntegration": {
+    "phaseDriver": "src/game/systems/bossPhaseEngine.ts (initBossPhaseRuntimeState:59, applyDamageWithPhaseLocks:136, advanceBossMechanics:310)",
+    "combatLoop": "src/game/systems/combatSystem.ts (attackIntervalFloor 0.35s at line 1391)",
+    "v13Adapter": "src/game/volume13/systems/v13FinalTrialEngine.ts (new isolated module)"
+  },
+  "entryPermissions": {
+    "requiredStage": "T12",
+    "requiredQ": "Q11",
+    "g5Blocked": true,
+    "g6TargetDurationSec": {
+      "min": 420,
+      "max": 660,
+      "standardMedianTarget": "540-600s",
+      "r2ObservedMedianSec": 558.25,
+      "hardFailAt660s": false
+    },
+    "g7TargetDurationSec": {
+      "min": 180,
+      "max": 420,
+      "r2ObservedMedianSec": 206.5,
+      "fb01HpBuffProhibited": true,
+      "g7NerfProhibited": true
+    }
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "hpRange": "100% -> 80%",
+      "lockThreshold": 0.8,
+      "mechanics": [
+        "Baseline domain pressure",
+        "Telegraphed rule pulse"
+      ],
+      "transitionRule": "HP lock at 80% via applyDamageWithPhaseLocks"
+    },
+    {
+      "phase": 2,
+      "hpRange": "80% -> 60%",
+      "lockThreshold": 0.6,
+      "mechanics": [
+        "Karma/Time disruption",
+        "Authority counter check"
+      ],
+      "transitionRule": "HP lock at 60%"
+    },
+    {
+      "phase": 3,
+      "hpRange": "60% -> 40%",
+      "lockThreshold": 0.4,
+      "mechanics": [
+        "Void erosion stack",
+        "Shield break window"
+      ],
+      "transitionRule": "HP lock at 40%"
+    },
+    {
+      "phase": 4,
+      "hpRange": "40% -> 25%",
+      "lockThreshold": 0.25,
+      "mechanics": [
+        "Death Dao boundary check (hpRatio <= 0.25 exact operator)",
+        "Pre-P5 spirit drain stress"
+      ],
+      "transitionRule": "HP lock at 25% -> triggers P4->P5 transition safeguard"
+    },
+    {
+      "phase": 5,
+      "hpRange": "25% -> 0%",
+      "lockThreshold": 0,
+      "mechanics": [
+        "Seven Authorities 7/7 distinct rule-clear cycle (AUTH-01..AUTH-07)",
+        "P4->P5 Transition Safeguard: spirit floor + CD compress + emergency supply",
+        "Death Dao active at hpRatio <= 0.25 (1.25x dmg, 30% anti-heal)"
+      ],
+      "transitionRule": "Defeat requires 7/7 distinct authorities cleared + HP -> 0"
+    }
+  ],
+  "p4ToP5SafeguardVerificationFromR2": {
+    "provenance": "THEORETICAL_SHARED_CLOCK_UNVERIFIED_RUNTIME",
+    "scenarioCount": 10,
+    "allSafeguardScenariosCleared7of7": true
+  },
+  "antiExploitRules": [
+    "Save/reload mid-FB01 sets reloadedMidFight = true and resets attempt cleanly to pre-fight state (prevents P5 window RNG scumming).",
+    "E072 first-clear free reward is gated by v13_boss_first_clear_grant idempotent key v13:first_clear:FB01 (actualCraftOriginCost = 0, valuation = 1180)."
+  ]
+}

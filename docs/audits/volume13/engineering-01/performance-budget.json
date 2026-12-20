@@ -1,0 +1,39 @@
+{
+  "evidenceTier": "RUNTIME_VERIFIED",
+  "measuredDistBundle": {
+    "assetCount": 3,
+    "totalBytes": 6741880,
+    "totalKb": 6583.87,
+    "assets": [
+      {
+        "file": "index-BwR2UIfC.js",
+        "bytes": 6581441,
+        "kb": 6427.19
+      },
+      {
+        "file": "index-BX4D2wQY.css",
+        "bytes": 160439,
+        "kb": 156.68
+      },
+      {
+        "file": "aistudio",
+        "bytes": 0,
+        "kb": 0
+      }
+    ]
+  },
+  "v13Budgets": {
+    "initialBundleDeltaKbMax": 30,
+    "v13LazyChunkKbMax": 250,
+    "savePayloadDeltaKbMax": 20,
+    "sixSlotLocalStorageCeilingMb": 5,
+    "statsRecomputeBudgetMs": 1,
+    "combatTickBudgetMs": 2,
+    "offlineSettlementBudgetMs": 15,
+    "mitigations": [
+      "Code-split Volume13View.tsx and V13 static catalogs via React.lazy() so V1-V12 initial load pays <= 30 KB.",
+      "Bound volume13.txReplayLog to 512 entries (permanent first-clear flags stored compactly as string[]).",
+      "Memoize computeV13StatBonuses(state.volume13, state.equipment) keyed on equipment revision + V13 state version."
+    ]
+  }
+}
