@@ -31,6 +31,7 @@ import { acceptQuest, appendLog, normalizePetsState, syncUnlockedMaps } from './
 import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
 import { sanitizeV12EquipmentEnhanceLevels } from './volume12EquipmentStrengtheningSystem';
 import { reconcileV12C06SaveNormalization } from './volume12Content06State';
+import { migrateVolume13Namespace } from '../volume13/migration/migrator';
 import { cloneTalentsState, createInitialTalentsState } from './talentsSystem';
 import {
   clonePersistedDaoTree,
@@ -1203,6 +1204,26 @@ function parsePlainSaveJsonDetailed(
     // CONTENT-06 IMPL-0: Normalize state.volume12.c06 (with live beyondDaoBonuses & bossRespawns)
     // and safely stop any in-progress legacy Copper Coffin activity BEFORE any offline settlement.
     reconcileV12C06SaveNormalization(merged, now);
+
+    // Stage XIII-IMPL-0: Optional Volume 13 namespace migration & permanent-field protection.
+    // Legacy saves lacking `volume13` stay completely untouched (`merged.volume13 === undefined`).
+    if (data.volume13 !== undefined && data.volume13 !== null) {
+      const v13Mig = migrateVolume13Namespace(data.volume13);
+      if (v13Mig.status === 'QUARANTINED_CORRUPT_OR_UNSUPPORTED') {
+        const isUnsupportedVer = v13Mig.diagnostics.some(
+          (d) => d.code === 'ERR_V13_UNSUPPORTED_SCHEMA_VERSION'
+        );
+        return {
+          ok: false,
+          status: isUnsupportedVer ? 'UNSUPPORTED_VERSION' : 'CORRUPTED',
+          detectedVersion,
+          reason: `第十三卷存档数据保护拦截（已保留原始数据，阻断覆盖）：${v13Mig.diagnostics.map((d) => d.code).join(', ')}`,
+        };
+      }
+      if (v13Mig.state) {
+        merged.volume13 = v13Mig.state;
+      }
+    }
 
     return { ok: true, state: merged, detectedVersion };
   } catch (err) {
@@ -2563,6 +2584,12 @@ function trySaveGameWithKeys(
   try {
     const nextSaveCount = (state.autoSaveMeta?.saveCount ?? 0) + 1;
     const toSave: GameState = structuredClone(state);
+    // Stage XIII-IMPL-0: Block unsafe writeback if Volume 13 namespace is quarantined
+    if (toSave.volume13?.quarantine?.blockUnsafeWriteback) {
+      const reason = `v13_quarantined_refused_save:${toSave.volume13.quarantine.reason ?? 'unknown'}`;
+      setNamespaceFailureReason(keys.namespaceId, reason);
+      return { ok: false, reason };
+    }
     if (isModEnabled(toSave, 'perfect_zhetian')) {
       snapshotModSaveBucket(toSave, 'perfect_zhetian', now);
     }

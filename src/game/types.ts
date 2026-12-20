@@ -1,3 +1,4 @@
+import type { Volume13State } from './volume13/types';
 export type GameStage = 'mortal' | 'immortal';
 
 export type ElementType = 'metal' | 'wood' | 'water' | 'fire' | 'earth';
@@ -5077,6 +5078,8 @@ export interface ModPackSaveBucket {
   ultimateAncientLand?: UltimateAncientLandState;
   aboveHeavens?: AboveHeavensState;
   volume12?: Volume12State;
+  /** Optional Volume 13 namespace (Stage XIII-IMPL-0). Absent on V12 and earlier saves. */
+  volume13?: Volume13State;
   v12ResearchTransactions?: Volume12ResearchActionTransaction[];
   v12AncestorVictoryEvents?: Volume12AncestorVictoryEvent[];
   modQuests: Record<string, QuestStateEntry>;
