@@ -1,0 +1,84 @@
+{
+  "workPackage": "WP-03",
+  "policySummary": {
+    "preserveSixRingSlots": true,
+    "maxActiveV13AndAscendedRingSpecialAffixes": 2,
+    "remainingFourRingsContribution": "仅计入基础面板属性(纳入完整6槽属性预算)，不激活第3-6枚V13/升华戒指的特殊主词条",
+    "sameNameUniqueEffectNonStackable": true,
+    "dualRingResonanceAddsNoExtraSlot": true
+  },
+  "benchmarks": [
+    {
+      "buildId": "RB_LEGACY_V12",
+      "name": "历史V12毕业6槽(无V13戒指)",
+      "ringsEquipped": [
+        "eq_v12_c06_wan_dao_origin_ring",
+        "eq_v12_t2_nether_account_ring",
+        "v11_ring_a",
+        "v11_ring_b",
+        "v11_ring_c",
+        "v11_ring_d"
+      ],
+      "activeV13SpecialAffixes": 0,
+      "baseStatBudgetMult": 1,
+      "specialAffixMult": 1,
+      "totalRingSlotAtkMult": 1,
+      "bypassDetected": false
+    },
+    {
+      "buildId": "RB_MIXED_STANDARD",
+      "name": "标准混合构筑(2枚E4 V13戒 + 4枚历史/过渡戒)",
+      "ringsEquipped": [
+        "E046(V13-E4)",
+        "E047(V13-E4)",
+        "eq_v12_c06_wan_dao_origin_ring",
+        "eq_v12_t2_nether_account_ring",
+        "E011(基础)",
+        "E028(基础)"
+      ],
+      "activeV13SpecialAffixes": 2,
+      "baseStatBudgetMult": 1.18,
+      "specialAffixMult": 1.24,
+      "totalRingSlotAtkMult": 1.4632,
+      "bypassDetected": false
+    },
+    {
+      "buildId": "RB_SIX_V13_RINGS",
+      "name": "六枚V13高阶戒(仅2特殊主词条激活 + 4基础属性)",
+      "ringsEquipped": [
+        "E061(E5-激活)",
+        "E062(E5-激活)",
+        "E069(E5-仅基础)",
+        "E046(E4-仅基础)",
+        "E047(E4-仅基础)",
+        "E029(E3-仅基础)"
+      ],
+      "activeV13SpecialAffixes": 2,
+      "baseStatBudgetMult": 1.26,
+      "specialAffixMult": 1.28,
+      "totalRingSlotAtkMult": 1.6128,
+      "unrestrictedHypotheticalMultWithoutCap": 2.7657,
+      "bypassPreventedSavingPct": 41.68,
+      "bypassDetected": false
+    },
+    {
+      "buildId": "RB_DUPLICATE_UNIQUE_EXTREME",
+      "name": "同类/同名戒指极端堆叠测试(6xE061)",
+      "ringsEquipped": [
+        "E061",
+        "E061",
+        "E061",
+        "E061",
+        "E061",
+        "E061"
+      ],
+      "activeV13SpecialAffixes": 1,
+      "baseStatBudgetMult": 1.26,
+      "specialAffixMult": 1.14,
+      "totalRingSlotAtkMult": 1.4364,
+      "note": "同名唯一效果禁止叠加，仅激活1条特殊主词条，低于双异名V13戒合法共鸣",
+      "bypassDetected": false
+    }
+  ],
+  "allBypassTestsBlocked": true
+}

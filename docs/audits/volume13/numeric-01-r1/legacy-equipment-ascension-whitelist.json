@@ -1,0 +1,147 @@
+{
+  "workPackage": "WP-06",
+  "provenance": "PRODUCTION_IDS_VERIFIED_THEORETICAL_ASCENSION_STATS",
+  "whitelistCount": 10,
+  "maxSimultaneousActiveAscensionEffects": 5,
+  "inheritanceTransferAllowed": true,
+  "duplicationForbidden": true,
+  "economicBudgets": {
+    "fiveActiveSimultaneousBudget": {
+      "daoOrigin": 11000,
+      "primalSource": 90,
+      "worldHeart": 5,
+      "note": "5件C06终局装同时升华生效上限"
+    },
+    "allTenCandidateCollectionBudget": {
+      "daoOrigin": 22000,
+      "primalSource": 165,
+      "worldHeart": 5,
+      "note": "10件白名单全部升华收藏总成本(同时仍仅最多5件生效)"
+    }
+  },
+  "competitivenessVsNewEquipment": {
+    "fiveAscendedC06VsFourE4PlusOneE5": "5件升华C06约等于标准4xE4+1xE3.5强度(约96%-102%标准G6装备预算)，可平滑衔接至T12首通，终局仍略低于完整E5超脱圣物套(约88%-92%)"
+  },
+  "whitelist": [
+    {
+      "id": "eq_v12_t2_samsara_purify_belt",
+      "name": "轮回净世带",
+      "slot": "belt",
+      "sourceGroup": "ECO-H_CORE",
+      "verifiedInSource": true,
+      "originCost": 2200,
+      "primalCost": 15,
+      "worldHeartCost": 0,
+      "ascendedTierEquiv": "E4_EQUIV",
+      "atkMult": 1.12
+    },
+    {
+      "id": "eq_v12_t2_nether_account_ring",
+      "name": "幽冥因果戒",
+      "slot": "ring1..ring6",
+      "sourceGroup": "ECO-H_CORE",
+      "verifiedInSource": true,
+      "originCost": 2200,
+      "primalCost": 15,
+      "worldHeartCost": 0,
+      "ascendedTierEquiv": "E4_EQUIV",
+      "atkMult": 1.13
+    },
+    {
+      "id": "eq_v12_t3_primal_shatter_gauntlets",
+      "name": "破源碎道护手",
+      "slot": "gloves",
+      "sourceGroup": "ECO-H_CORE",
+      "verifiedInSource": true,
+      "originCost": 2200,
+      "primalCost": 15,
+      "worldHeartCost": 0,
+      "ascendedTierEquiv": "E4_EQUIV",
+      "atkMult": 1.14
+    },
+    {
+      "id": "eq_v12_t3_celestial_origin_pendant",
+      "name": "天源本心坠",
+      "slot": "necklace",
+      "sourceGroup": "ECO-H_CORE",
+      "verifiedInSource": true,
+      "originCost": 2200,
+      "primalCost": 15,
+      "worldHeartCost": 0,
+      "ascendedTierEquiv": "E4_EQUIV",
+      "atkMult": 1.13
+    },
+    {
+      "id": "eq_v12_t3_void_step_greaves",
+      "name": "虚步踏天靴",
+      "slot": "shoes",
+      "sourceGroup": "ECO-H_CORE",
+      "verifiedInSource": true,
+      "originCost": 2200,
+      "primalCost": 15,
+      "worldHeartCost": 0,
+      "ascendedTierEquiv": "E4_EQUIV",
+      "atkMult": 1.12
+    },
+    {
+      "id": "eq_v12_c06_past_dao_crown",
+      "name": "昔世道冠",
+      "slot": "helmet",
+      "sourceGroup": "V12_C06_TERMINAL",
+      "verifiedInSource": true,
+      "originCost": 2200,
+      "primalCost": 18,
+      "worldHeartCost": 1,
+      "ascendedTierEquiv": "E4_PLUS_EQUIV",
+      "atkMult": 1.16
+    },
+    {
+      "id": "eq_v12_c06_present_dao_robe",
+      "name": "今世道袍",
+      "slot": "top",
+      "sourceGroup": "V12_C06_TERMINAL",
+      "verifiedInSource": true,
+      "originCost": 2200,
+      "primalCost": 18,
+      "worldHeartCost": 1,
+      "ascendedTierEquiv": "E4_PLUS_EQUIV",
+      "atkMult": 1.16
+    },
+    {
+      "id": "eq_v12_c06_future_dao_boots",
+      "name": "来世道履",
+      "slot": "shoes",
+      "sourceGroup": "V12_C06_TERMINAL",
+      "verifiedInSource": true,
+      "originCost": 2200,
+      "primalCost": 18,
+      "worldHeartCost": 1,
+      "ascendedTierEquiv": "E4_PLUS_EQUIV",
+      "atkMult": 1.15
+    },
+    {
+      "id": "eq_v12_c06_wan_dao_origin_ring",
+      "name": "万道本源戒",
+      "slot": "ring1..ring6",
+      "sourceGroup": "V12_C06_TERMINAL",
+      "verifiedInSource": true,
+      "originCost": 2200,
+      "primalCost": 18,
+      "worldHeartCost": 1,
+      "ascendedTierEquiv": "E4_PLUS_EQUIV",
+      "atkMult": 1.17
+    },
+    {
+      "id": "eq_v12_c06_three_era_origin_pendant",
+      "name": "三世本源坠",
+      "slot": "necklace",
+      "sourceGroup": "V12_C06_TERMINAL",
+      "verifiedInSource": true,
+      "originCost": 2200,
+      "primalCost": 18,
+      "worldHeartCost": 1,
+      "ascendedTierEquiv": "E4_PLUS_EQUIV",
+      "atkMult": 1.16
+    }
+  ]
+}

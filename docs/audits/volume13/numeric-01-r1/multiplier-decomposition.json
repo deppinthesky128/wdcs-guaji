@@ -1,0 +1,40 @@
+{
+  "workPackage": "ADD-02",
+  "explanation": "严格隔离永久面板乘区(计入sheetAtk)与战斗临时增伤乘区(仅计入战斗结算DPS，不重复计入面板攻击)。",
+  "g1SheetAtk": 5.655608244170588e+28,
+  "g6SheetAtk": 5.086149122102987e+32,
+  "g6VsG1TotalSheetAtkRatio": 8993.11,
+  "decompositionOfG6SheetAtk": {
+    "realmStageT12BaseMult": 500,
+    "nonRealmPermanentCombinedMult": 17.9862,
+    "productCheck": 8993.1,
+    "nonRealmPermanentBreakdown": {
+      "daoPermanentMastery_MainD9_SubD8_D6": {
+        "mult": 2.2,
+        "bucket": "dao_perm",
+        "note": "大道常驻本源基础加成，不含条件触发增伤"
+      },
+      "equipment19SlotFullBudget": {
+        "mult": 3.85,
+        "bucket": "equip_19slot_perm",
+        "note": "完整19槽位(含4xE4+4xE3+6戒基础预算+2激活V13戒主词条+历史/过渡槽位)"
+      },
+      "techniquePermanentBase_3xC3": {
+        "mult": 1.92,
+        "bucket": "tech_perm",
+        "note": "功法常驻属性乘区(base_add + dao_mult)，不含战斗条件触发"
+      },
+      "proofsAndDomainBasePassive": {
+        "mult": 1.106,
+        "bucket": "proof_domain_perm",
+        "note": "七项超脱证明S3与初始领域常驻基底"
+      }
+    }
+  },
+  "combatOnlyMultipliersNotInSheetAtk": {
+    "skillRotationAndWp05ChaseCdr": 1.88,
+    "conditionalFusionAndRuleAmp": 1.36,
+    "critExpectedMult": 2.054,
+    "note": "上述战斗期乘区仅作用于有效DPS计算，严禁写回面板sheetAtk，避免面板虚高与双重乘算。"
+  }
+}

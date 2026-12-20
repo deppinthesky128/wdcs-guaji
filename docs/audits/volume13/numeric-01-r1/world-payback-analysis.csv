@@ -1,0 +1,7 @@
+world_id,world_name,first_recon_total_eq_origin,wl2_to_wl10_upgrade_eq_origin,full_invest_eq_origin,wl1_daily_eq_origin,wl10_daily_eq_origin,gross_payback_wl1_days,gross_payback_wl10_days,slot_opp_cost_wl1_daily,net_payback_with_opp_wl1_days,net_payback_with_opp_wl10_days
+RW01,末法残界,1200,18500,19700,180,360,6.7,54.7,150,40,328.3
+RW02,永夜诸天,2200,18500,20700,150,300,14.7,69,150,SPECIALTY_DEMAND_ONLY,SPECIALTY_DEMAND_ONLY
+RW03,百世轮回界,3000,18500,21500,160,320,18.8,67.2,150,300,1075
+RW04,万灵寂灭界,3850,18500,22350,220,440,17.5,50.8,150,55,159.6
+RW05,无道遗世,4550,18500,23050,240,480,19,48,150,50.6,128.1
+RW06,原初新界,9600,18500,28100,450,900,21.3,31.2,150,32,46.8

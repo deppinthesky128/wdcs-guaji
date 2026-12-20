@@ -1,0 +1,125 @@
+{
+  "stage": "Stage XIII-NUMERIC-01-R1",
+  "parentCommit": "c2b0edd6b53699a360f160659258c34ba6215872",
+  "productionBaseline": "origin/main = cdd3e45d1823ddfdbcb846e757aca241f2489aa6 (v12.0.0)",
+  "original10Risks": [
+    {
+      "id": "XIII-NUM-P0-01",
+      "prevSeverity": "P0",
+      "r1Status": "CLOSED_IN_THEORETICAL_MODEL",
+      "engAnchorRetained": true,
+      "evidence": "economy-prefix-ledger-r1.csv",
+      "summary": "XIII-15(20)+XIII-16 CB04(25)+XIII-17(20)=65虚无精粹+XIII-16重复任务(5/次)，T05前缀余额由-50修正为+15，早花与零余额恢复均PASS。"
+    },
+    {
+      "id": "XIII-NUM-P1-01",
+      "prevSeverity": "P1",
+      "r1Status": "CLOSED_IN_THEORETICAL_MODEL",
+      "engAnchorRetained": true,
+      "evidence": "authority-cycle-r1.json & final-trial-simulation-r1.csv",
+      "summary": "P5一次性补给(势>=50,CD<=8s)+10s动态保护+幂等防重载；9项极端/状态机场景9/9 PASS，保留V13运行时复验锚点。"
+    },
+    {
+      "id": "XIII-NUM-P1-02",
+      "prevSeverity": "P1",
+      "r1Status": "CLOSED_IN_THEORETICAL_MODEL",
+      "engAnchorRetained": true,
+      "evidence": "equipment-slot-mapping.json & ring-resonance-budget.json",
+      "summary": "建立19槽位完整映射，保留6戒指槽但限制V13/升华戒特殊主词条<=2且同名唯一不叠加，阻断多戒绕过。"
+    },
+    {
+      "id": "XIII-NUM-P1-03",
+      "prevSeverity": "P1",
+      "r1Status": "CLOSED_IN_THEORETICAL_MODEL",
+      "engAnchorRetained": true,
+      "evidence": "economy-prefix-ledger-r1.csv & progression-simulation-r1.csv",
+      "summary": "T12前诸世之心提至16(留4余量)+XIII-25~30可重复补充，早锻/升华恢复路径均PASS。"
+    },
+    {
+      "id": "XIII-NUM-P1-04",
+      "prevSeverity": "P1",
+      "r1Status": "CLOSED_IN_THEORETICAL_MODEL",
+      "engAnchorRetained": true,
+      "evidence": "player-benchmark-r1.json",
+      "summary": "保持前12卷0.35s上限不动；V13攻速词条转为非递归有限追击/技能CDR，有效DPS提升+6.2%~+14.8%。"
+    },
+    {
+      "id": "XIII-NUM-P1-05",
+      "prevSeverity": "P1",
+      "r1Status": "CLOSED_IN_THEORETICAL_MODEL",
+      "engAnchorRetained": true,
+      "evidence": "legacy-equipment-ascension-whitelist.json",
+      "summary": "核验10件生产ID(5 ECO-H + 5 C06终局)纳入白名单，限5件同时生效、允许迁移禁止复制。"
+    },
+    {
+      "id": "XIII-NUM-P2-01",
+      "prevSeverity": "P2",
+      "r1Status": "CLOSED_IN_THEORETICAL_MODEL",
+      "engAnchorRetained": true,
+      "evidence": "economy-prefix-ledger-r1.csv & full-collection-cost-ledger.csv",
+      "summary": "取消生之大道865本源税，统一3550；专项真我印记5:1向上取整并解决早期可达性。"
+    },
+    {
+      "id": "XIII-NUM-P2-02",
+      "prevSeverity": "P2",
+      "r1Status": "CLOSED_IN_THEORETICAL_MODEL",
+      "engAnchorRetained": true,
+      "evidence": "combat-scenario-matrix.csv",
+      "summary": "死之大道斩杀阈值调至25%(保持25%斩杀伤+30%禁疗，不叠加+8%规则易伤)。"
+    },
+    {
+      "id": "XIII-NUM-P2-03",
+      "prevSeverity": "P2",
+      "r1Status": "CLOSED_IN_THEORETICAL_MODEL",
+      "engAnchorRetained": true,
+      "evidence": "world-economy-r1.json",
+      "summary": "保持主挂机24h上限，世界仓库独立72h结算模型并记录启停/倍率/余额/结算区间。"
+    },
+    {
+      "id": "XIII-NUM-P3-01",
+      "prevSeverity": "P3",
+      "r1Status": "CLOSED_IN_THEORETICAL_MODEL",
+      "engAnchorRetained": true,
+      "evidence": "player-benchmark-r1.json",
+      "summary": "战斗属性有限float64、材料安全非负整数(不设100万硬上限)、证明/权限/权能独立状态。"
+    }
+  ],
+  "add01To06Reverifications": [
+    {
+      "id": "ADD-01",
+      "status": "VERIFIED",
+      "evidence": "player-benchmark-r1.json",
+      "summary": "完整输出G1实测输入及裸R29 vs D3/D5毕业面板差异原因。"
+    },
+    {
+      "id": "ADD-02",
+      "status": "VERIFIED",
+      "evidence": "multiplier-decomposition.json",
+      "summary": "分解G6/G1=500x17.99永久面板乘区，严格隔离战斗临时增伤。"
+    },
+    {
+      "id": "ADD-03",
+      "status": "VERIFIED",
+      "evidence": "final-trial-simulation-r1.csv",
+      "summary": "G6中位570.0s(540-600s)、G7约332.9s(240-420s)、660s非强制失败、G5强制权限阻断。"
+    },
+    {
+      "id": "ADD-04",
+      "status": "VERIFIED",
+      "evidence": "world-payback-analysis.csv",
+      "summary": "纳入首次重构+WL2-WL10升级+三世界席位机会成本重算六世界回本周期。"
+    },
+    {
+      "id": "ADD-05",
+      "status": "VERIFIED",
+      "evidence": "dao-fruit-prefix-ledger.csv",
+      "summary": "T00-T12逐阶道果前缀账本(T12前285/后300)，零依赖XIII-31/32与隐藏地图。"
+    },
+    {
+      "id": "ADD-06",
+      "status": "VERIFIED",
+      "evidence": "graduation-cost-ledger.csv & full-collection-cost-ledger.csv",
+      "summary": "建立4套完整账本，证明完整全收藏为273350大道本源(含184950基础+88400深化项)及全部专项材料与铜钱。"
+    }
+  ]
+}

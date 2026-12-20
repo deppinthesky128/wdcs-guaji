@@ -1,0 +1,132 @@
+{
+  "workPackages": [
+    "WP-07",
+    "ADD-04"
+  ],
+  "maxConcurrentPassiveYieldWorlds": 3,
+  "warehouseModel": {
+    "mainIdleCapHours": 24,
+    "productionOfflineConstant": 86400,
+    "worldWarehouseCapHours": 72,
+    "decoupledIndependentSettlement": true,
+    "auditLedgerFields": [
+      "activeWorlds[]",
+      "toggledAtTimestamps[]",
+      "multiplierSnapshot",
+      "warehouseBalances{}",
+      "settledIntervals[]"
+    ]
+  },
+  "wlUpgradesPerWorld": {
+    "daoOrigin": 10400,
+    "primalSource": 270
+  },
+  "allSixWorldsWl2ToWl10Total": {
+    "daoOrigin": 62400,
+    "primalSource": 1620
+  },
+  "worlds": [
+    {
+      "id": "RW01",
+      "name": "末法残界",
+      "firstOrigin": 600,
+      "firstPrimal": 20,
+      "firstHeart": 0,
+      "firstTrans": 0,
+      "firstSpecialEqOrigin": 0,
+      "wl1DailyEqOrigin": 180,
+      "firstTotalEqOrigin": 1200,
+      "wl2ToWl10OriginCost": 10400,
+      "wl2ToWl10PrimalCost": 270,
+      "fullTotalEqOrigin": 19700,
+      "grossPaybackWl1Days": 6.7,
+      "grossPaybackFullWl10Days": 54.7,
+      "netPaybackWithOppWl1Days": 40
+    },
+    {
+      "id": "RW02",
+      "name": "永夜诸天",
+      "firstOrigin": 800,
+      "firstPrimal": 30,
+      "firstHeart": 0,
+      "firstTrans": 0,
+      "firstSpecialEqOrigin": 500,
+      "wl1DailyEqOrigin": 150,
+      "firstTotalEqOrigin": 2200,
+      "wl2ToWl10OriginCost": 10400,
+      "wl2ToWl10PrimalCost": 270,
+      "fullTotalEqOrigin": 20700,
+      "grossPaybackWl1Days": 14.7,
+      "grossPaybackFullWl10Days": 69,
+      "netPaybackWithOppWl1Days": -1
+    },
+    {
+      "id": "RW03",
+      "name": "百世轮回界",
+      "firstOrigin": 1000,
+      "firstPrimal": 40,
+      "firstHeart": 0,
+      "firstTrans": 0,
+      "firstSpecialEqOrigin": 800,
+      "wl1DailyEqOrigin": 160,
+      "firstTotalEqOrigin": 3000,
+      "wl2ToWl10OriginCost": 10400,
+      "wl2ToWl10PrimalCost": 270,
+      "fullTotalEqOrigin": 21500,
+      "grossPaybackWl1Days": 18.8,
+      "grossPaybackFullWl10Days": 67.2,
+      "netPaybackWithOppWl1Days": 300
+    },
+    {
+      "id": "RW04",
+      "name": "万灵寂灭界",
+      "firstOrigin": 1200,
+      "firstPrimal": 50,
+      "firstHeart": 1,
+      "firstTrans": 0,
+      "firstSpecialEqOrigin": 900,
+      "wl1DailyEqOrigin": 220,
+      "firstTotalEqOrigin": 3850,
+      "wl2ToWl10OriginCost": 10400,
+      "wl2ToWl10PrimalCost": 270,
+      "fullTotalEqOrigin": 22350,
+      "grossPaybackWl1Days": 17.5,
+      "grossPaybackFullWl10Days": 50.8,
+      "netPaybackWithOppWl1Days": 55
+    },
+    {
+      "id": "RW05",
+      "name": "无道遗世",
+      "firstOrigin": 1500,
+      "firstPrimal": 60,
+      "firstHeart": 2,
+      "firstTrans": 0,
+      "firstSpecialEqOrigin": 750,
+      "wl1DailyEqOrigin": 240,
+      "firstTotalEqOrigin": 4550,
+      "wl2ToWl10OriginCost": 10400,
+      "wl2ToWl10PrimalCost": 270,
+      "fullTotalEqOrigin": 23050,
+      "grossPaybackWl1Days": 19,
+      "grossPaybackFullWl10Days": 48,
+      "netPaybackWithOppWl1Days": 50.6
+    },
+    {
+      "id": "RW06",
+      "name": "原初新界",
+      "firstOrigin": 2500,
+      "firstPrimal": 100,
+      "firstHeart": 4,
+      "firstTrans": 8,
+      "firstSpecialEqOrigin": 1500,
+      "wl1DailyEqOrigin": 450,
+      "firstTotalEqOrigin": 9600,
+      "wl2ToWl10OriginCost": 10400,
+      "wl2ToWl10PrimalCost": 270,
+      "fullTotalEqOrigin": 28100,
+      "grossPaybackWl1Days": 21.3,
+      "grossPaybackFullWl10Days": 31.2,
+      "netPaybackWithOppWl1Days": 32
+    }
+  ]
+}

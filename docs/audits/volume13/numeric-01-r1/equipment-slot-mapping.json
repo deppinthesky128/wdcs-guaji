@@ -1,0 +1,58 @@
+{
+  "workPackage": "WP-03",
+  "provenance": "RUNTIME_VERIFIED_SLOTS_THEORETICAL_V13_MAPPING",
+  "productionSlotCount": 19,
+  "productionSlots": [
+    "helmet",
+    "necklace",
+    "earring",
+    "eyewear",
+    "medal",
+    "belt",
+    "ring1",
+    "ring2",
+    "ring3",
+    "ring4",
+    "ring5",
+    "ring6",
+    "top",
+    "bottom",
+    "shoes",
+    "gloves",
+    "cloak",
+    "shoulder",
+    "weapon"
+  ],
+  "ringSlots": [
+    "ring1",
+    "ring2",
+    "ring3",
+    "ring4",
+    "ring5",
+    "ring6"
+  ],
+  "ringPolicy": {
+    "preserveSixRingSlots": true,
+    "maxActiveV13AndAscendedRingSpecialAffixes": 2,
+    "remainingFourRingsContribution": "仅计入基础面板属性(纳入完整6槽属性预算)，不激活第3-6枚V13/升华戒指的特殊主词条",
+    "sameNameUniqueEffectNonStackable": true,
+    "dualRingResonanceAddsNoExtraSlot": true
+  },
+  "slotDistribution72NewItems": {
+    "weapon": 10,
+    "top": 6,
+    "bottom": 4,
+    "helmet": 6,
+    "shoes": 6,
+    "gloves": 6,
+    "belt": 6,
+    "necklace": 6,
+    "cloak": 4,
+    "shoulder": 4,
+    "earring": 2,
+    "eyewear": 2,
+    "medal": 2,
+    "ring_pool_for_ring1_to_ring6": 8,
+    "total": 72
+  }
+}

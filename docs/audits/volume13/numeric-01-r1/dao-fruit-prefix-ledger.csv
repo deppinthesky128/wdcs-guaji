@@ -1,0 +1,15 @@
+stage,map_scope,stage_dao_fruit_earned,cum_dao_fruit,min_required,surplus,uses_xiii31_32_or_hidden,status,sources
+T00,V12毕业继承,0,0,0,0,false,PASS,V12真结局毕业初始化
+T01,XIII-01~04,26,26,24,2,false,PASS,第一篇探索+CB01首胜
+T02,XIII-05~08,26,52,48,4,false,PASS,第二篇岁月锚点+CB02首胜
+T03,XIII-09~12,26,78,72,6,false,PASS,第三篇因果收束+CB03首胜
+T04,XIII-12后置试炼,20,98,90,8,false,PASS,逆岁后置试炼与因果传承
+T05,XIII-13~17,28,126,120,6,false,PASS,第四篇大道试炼+CB04+XIII-17边界
+T06,XIII-18~20,28,154,150,4,false,PASS,第五篇虚无海+CB05首胜
+T07,XIII-21,22,176,170,6,false,PASS,寂灭初悟与真我镜海入口
+T08,XIII-22~24,28,204,200,4,false,PASS,第六篇真我试炼+CB06首胜
+T09,XIII-25~27,26,230,225,5,false,PASS,第七篇原初调查与遗迹
+T10,XIII-28,25,255,250,5,false,PASS,CB07原初残响+原初证道
+T11,XIII-29,25,280,280,0,false,PASS,生死界限试炼+PROOF-05
+T12_PRE,XIII-30前置,5,285,285,0,false,PASS,归真A4前置+永恒无相(累计285)
+T12_POST,T12突破结算,15,300,300,0,false,PASS,T12突破成功发放最后15点(总计300)

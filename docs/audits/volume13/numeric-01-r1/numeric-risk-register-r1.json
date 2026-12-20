@@ -1,0 +1,63 @@
+{
+  "stage": "Stage XIII-NUMERIC-01-R1",
+  "verdict": "PASS_WITH_ANCHORS",
+  "fourLayerClosedLoopPassed": false,
+  "theoreticalModelCounts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "engineeringRuntimeAnchorsRetained": [
+    {
+      "id": "ENG-ANCHOR-01",
+      "severity": "P1_RUNTIME_GATE",
+      "fromRisk": "XIII-NUM-P0-01 / P1-03",
+      "requirement": "V13落盘后必须用真实任务/掉落/突破事务跑通T00-T12前缀余额与重复任务恢复测试。"
+    },
+    {
+      "id": "ENG-ANCHOR-02",
+      "severity": "P1_RUNTIME_GATE",
+      "fromRisk": "XIII-NUM-P1-01",
+      "requirement": "V13最终证道实装后必须验证P5入口幂等补给、动态预留、暂停恢复与断线重连。"
+    },
+    {
+      "id": "ENG-ANCHOR-03",
+      "severity": "P1_RUNTIME_GATE",
+      "fromRisk": "XIII-NUM-P1-02 / P1-05",
+      "requirement": "生产装备系统必须实装19槽位V13戒指2主词条上限、唯一效果去重与10件历史升华(限5生效+禁止复制)。"
+    },
+    {
+      "id": "ENG-ANCHOR-04",
+      "severity": "P1_RUNTIME_GATE",
+      "fromRisk": "XIII-NUM-P1-04",
+      "requirement": "实装有限追击/CDR时必须做非递归、单hit上限与Boss阶段锁血保护单元测试，且不改0.35s全局攻速上限。"
+    },
+    {
+      "id": "ENG-ANCHOR-05",
+      "severity": "P2_RUNTIME_GATE",
+      "fromRisk": "XIII-NUM-P2-03",
+      "requirement": "世界72h仓库独立结算与主挂机24h上限解耦回归测试。"
+    },
+    {
+      "id": "ENG-ANCHOR-06",
+      "severity": "P2_RUNTIME_GATE",
+      "fromRisk": "WP-09",
+      "requirement": "61 Boss与2562场景当前仅完成理论推演，需在V13战斗引擎落盘后进行真实运行时TTK与存活率验收。"
+    }
+  ],
+  "allPassCriteriaCheck": {
+    "c01_theoreticalP0Zero": true,
+    "c02_fiveP1RevisedAndVerified": true,
+    "c03_all8ResourcesPrefixNonNegative": true,
+    "c04_allDaoFruitStagesLegal": true,
+    "c05_sevenAuthorityNoTheoreticalDeadlock": true,
+    "c06_19SlotNoMultiplierBypass": true,
+    "c07_c06EquipmentInWhitelist": true,
+    "c08_legacyAttackSpeedCapUntouched": true,
+    "c09_legacy24hOfflineCapUntouched": true,
+    "c10_runtimeVsTheoreticalSeparated": true,
+    "c11_fullyReproducible": true,
+    "c12_zeroPollutionMainSrcHistory": true
+  }
+}
