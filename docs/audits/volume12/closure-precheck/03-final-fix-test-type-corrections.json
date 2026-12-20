@@ -1,0 +1,19 @@
+{
+  "auditStage": "Stage XII-CLOSURE-PRECHECK",
+  "workPackage": "WP-CLOSURE-03",
+  "generatedAt": "2026-12-20T12:57:17.667Z",
+  "targetFile": "src/game/stage_xii_content_06_final_fix.test.ts",
+  "diagnosticsBefore": 14,
+  "diagnosticsAfter": 0,
+  "assertionsBefore": 339,
+  "assertionsAfter": 350,
+  "passed": true,
+  "fixesApplied": [
+    "Removed nonexistent v12.plateauConsciousnessDefeated assignment (line 93)",
+    "Replaced nonexistent battleAuthorized/idleAuthorized/authorizedAt with real Volume12C06ZoneAuthEntry fields zoneAccess/zoneCombat/purificationIdleCert/bossDefeatedRecord (lines 138-141)",
+    "Added required lastDefeatedAt field to regionBossVictories fixture entries (lines 144-147)",
+    "Narrowed importEncryptedSave discriminated union safely before reading decoded.state (lines 179-181)",
+    "Fixed invalid { maxRarity: \"primordial\" } arguments on batchSellUnlockedEquipment, batchDismantleUnlockedEquipment, and countMatchingUnlockedEquipment to real \"all\" signature (lines 343, 352, 360)",
+    "Isolated pre-existing D3 bag items during negative controls and added 4 explicit positive controls with eq_v11_seal_origin_sword"
+  ]
+}

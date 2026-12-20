@@ -1,0 +1,23 @@
+{
+  "auditStage": "Stage XII-CLOSURE-PRECHECK",
+  "workPackage": "WP-CLOSURE-00 & WP-CLOSURE-01",
+  "generatedAt": "2026-12-20T12:57:17.665Z",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "parentBranch": "test/xii-content-06-final-fix-r1",
+  "parentCommit": "ac98be2af7946d0dd45a585f143459339abf6435",
+  "parentTree": "1c93912ce92465f6d64f57420b0eeec5d1f085b6",
+  "targetBranch": "test/xii-closure-precheck",
+  "mainProtectedBaseline": "c795116671eca35e4986c8c38813f89dac7d8079",
+  "productionBusinessSourceModified": 0,
+  "historicalTestsModified": 0,
+  "frozenConfigsModified": 0,
+  "r1AmendmentsModified": 0,
+  "upstreamDesignAssetsModified": 0,
+  "finalOriginalAssetsModified": 0,
+  "allowedModifiedFiles": [
+    "src/game/stage_xii_content_06_final_fix.test.ts",
+    "src/game/stage_xii_closure_precheck.test.ts",
+    "docs/audits/volume12/closure-precheck/*",
+    "docs/reports/Stage-XII-CLOSURE-PRECHECK.md"
+  ]
+}

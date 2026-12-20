@@ -1,0 +1,60 @@
+{
+  "auditStage": "Stage XII-CLOSURE-PRECHECK",
+  "workPackage": "WP-CLOSURE-04",
+  "generatedAt": "2026-12-20T12:57:17.667Z",
+  "productionHardProtectionConfirmed": true,
+  "falsePositiveEliminated": true,
+  "rootCauseOfPriorFalsePositive": "Prior test passed invalid { maxRarity: \"primordial\" } object instead of \"all\" | ItemRarity, causing isRarityWithinCeiling to skip all items indiscriminately.",
+  "productionGuardLocationsInInventorySystem": [
+    "removeItemFromInventory (line 222)",
+    "getCraftingAvailableItemCount (line 275)",
+    "consumeItem (line 309)",
+    "sellInventoryItem (line 546)",
+    "countMatchingUnlockedEquipment (line 585)",
+    "batchSellUnlockedEquipment (line 609)",
+    "dismantleEquipmentItem (line 704)",
+    "batchDismantleUnlockedEquipment (line 754)"
+  ],
+  "positiveAndNegativeControlsVerified": [
+    {
+      "entrypoint": "sellInventoryItem",
+      "positiveControlNormalGear": "PASS (ok: true)",
+      "negativeControlUnlockedMemorial": "PASS (ok: false, copper delta 0, item intact)"
+    },
+    {
+      "entrypoint": "dismantleEquipmentItem",
+      "positiveControlNormalGear": "PASS (ok: true)",
+      "negativeControlUnlockedMemorial": "PASS (ok: false, item intact)"
+    },
+    {
+      "entrypoint": "batchSellUnlockedEquipment(s, \"all\")",
+      "positiveControlNormalGear": "PASS (soldCount >= 1)",
+      "negativeControlUnlockedMemorial": "PASS (soldCount === 0 when isolated, item intact)"
+    },
+    {
+      "entrypoint": "batchDismantleUnlockedEquipment(s, \"all\")",
+      "positiveControlNormalGear": "PASS (dismantledCount >= 1)",
+      "negativeControlUnlockedMemorial": "PASS (dismantledCount === 0 when isolated, item intact)"
+    },
+    {
+      "entrypoint": "countMatchingUnlockedEquipment(s, \"all\")",
+      "positiveControlNormalGear": "PASS (>= 1)",
+      "negativeControlUnlockedMemorial": "PASS (0 when isolated)"
+    },
+    {
+      "entrypoint": "removeItemFromInventory",
+      "positiveControlNormalGear": "PASS (MAT.essence removed)",
+      "negativeControlUnlockedMemorial": "PASS (false, item intact)"
+    },
+    {
+      "entrypoint": "getCraftingAvailableItemCount",
+      "positiveControlNormalGear": "N/A",
+      "negativeControlUnlockedMemorial": "PASS (total: 0, inBag: 0)"
+    },
+    {
+      "entrypoint": "useConsumableItem",
+      "positiveControlNormalGear": "N/A",
+      "negativeControlUnlockedMemorial": "PASS (ok: false, item intact)"
+    }
+  ]
+}

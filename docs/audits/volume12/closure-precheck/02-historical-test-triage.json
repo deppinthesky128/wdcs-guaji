@@ -1,0 +1,235 @@
+{
+  "auditStage": "Stage XII-CLOSURE-PRECHECK",
+  "workPackage": "WP-CLOSURE-02",
+  "generatedAt": "2026-12-20T12:57:17.666Z",
+  "totalSuitesTriaged": 8,
+  "totalFailingAssertionsTriaged": 22,
+  "productionRegressionsFound": 0,
+  "unresolvedCount": 0,
+  "summaryByClassification": {
+    "EXPECTED_STAGE_EVOLUTION": 20,
+    "WORKTREE_SCOPE_ASSERTION": 2
+  },
+  "items": [
+    {
+      "suiteId": "IMPL-E",
+      "file": "src/game/stage_xii_content_06_impl_e.test.ts",
+      "location": "stage_xii_content_06_impl_e.test.ts:1:19521",
+      "testName": "not ok 6 - WP-E19 ~ WP-E22: 12 C06 achievements (10,000 pts), 4 legacy backfills (295M/510), zero-stat memorial",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Line 705 injects deprecated mistyped keys c06_rew_coffin_t2/t3/t4_first which C06-FINAL-A03 P0 fix intentionally rejects."
+    },
+    {
+      "suiteId": "IMPL-D",
+      "file": "src/game/stage_xii_content_06_impl_d.test.ts",
+      "location": "stage_xii_content_06_impl_d.test.ts:1:8273",
+      "testName": "not ok 1 - T1 [WP-D01]: IMPL-D module switches are strictly 8 true / 4 false, 164/176 rows wired, 90,000 once-pts wired, REALMS=30",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 8/12 modules enabled (now 12/12), 164/176 rewards wired (now 176/176), and IMPL-E UI closed."
+    },
+    {
+      "suiteId": "IMPL-D",
+      "file": "src/game/stage_xii_content_06_impl_d.test.ts",
+      "location": "stage_xii_content_06_impl_d.test.ts:1:28367",
+      "testName": "not ok 8 - T8 [WP-D18~D22]: First-clear (24,000 total, excludes repeat) vs repeat, marks (1/3/8/20), full-bag atomic rollback, IMPL-E equip closed, EX-Q08 chain",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 8/12 modules enabled (now 12/12), 164/176 rewards wired (now 176/176), and IMPL-E UI closed."
+    },
+    {
+      "suiteId": "IMPL-D",
+      "file": "src/game/stage_xii_content_06_impl_d.test.ts",
+      "location": "stage_xii_content_06_impl_d.test.ts:1:33913",
+      "testName": "not ok 10 - T10 [WP-D29]: SSR render of Volume12C06StoryPanel (copperCoffin tab + live HUD) and real onStartC06CopperCoffin callback",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 8/12 modules enabled (now 12/12), 164/176 rewards wired (now 176/176), and IMPL-E UI closed."
+    },
+    {
+      "suiteId": "IMPL-C",
+      "file": "src/game/stage_xii_content_06_impl_c.test.ts",
+      "location": "stage_xii_content_06_impl_c.test.ts:1:4980",
+      "testName": "not ok 1 - T1 [WP-C00/C01]: IMPL-C module wiring is strictly 7 true / 5 false and preserves stage guardrails",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 7/12 modules enabled (now 12/12) and pre-IMPL-D/E stage boundaries."
+    },
+    {
+      "suiteId": "IMPL-C",
+      "file": "src/game/stage_xii_content_06_impl_c.test.ts",
+      "location": "stage_xii_content_06_impl_c.test.ts:1:17768",
+      "testName": "not ok 7 - T7 [WP-C20~C22]: All 6 permutations of EX-Q04/05/06 -> EX-Q07 -> EX-Q08 decouple EX-Q08 (closes C06-IB-A06) without forging Copper Coffin clears",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 7/12 modules enabled (now 12/12) and pre-IMPL-D/E stage boundaries."
+    },
+    {
+      "suiteId": "IMPL-C",
+      "file": "src/game/stage_xii_content_06_impl_c.test.ts",
+      "location": "stage_xii_content_06_impl_c.test.ts:1:19024",
+      "testName": "not ok 8 - T8 [WP-C23]: Combined No-Crown + No-Netherworld 5-seed route completes main-chain refinement, all 4 proofs & EX-Q08",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 7/12 modules enabled (now 12/12) and pre-IMPL-D/E stage boundaries."
+    },
+    {
+      "suiteId": "IMPL-C",
+      "file": "src/game/stage_xii_content_06_impl_c.test.ts",
+      "location": "stage_xii_content_06_impl_c.test.ts:1:20636",
+      "testName": "not ok 9 - T9 [WP-C24~C26]: 6-slot & WDCS1 roundtrip preservation plus SSR rendering of refinement & threeEraPrep tabs",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 7/12 modules enabled (now 12/12) and pre-IMPL-D/E stage boundaries."
+    },
+    {
+      "suiteId": "MATERIAL-ECONOMY-R1",
+      "file": "src/game/stage_xii_content_06_material_economy_r1.test.ts",
+      "location": "stage_xii_content_06_material_economy_r1.test.ts:1:8827",
+      "testName": "not ok 5 - R1-05: non-modified authorities preserved (idle 20/15/12/10, battle targets 85/70/60/50, legacy inventory no clawback, WDCS1)",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "All 8 economic authority checks (idle 20/15/12/10, battle targets 85/70/60/50) PASS; line 240 asserts V12_C06_MODULE_WIRING.copperCoffinChallenge === false (pre-IMPL-D switch)."
+    },
+    {
+      "suiteId": "IMPL-B",
+      "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+      "location": "stage_xii_content_06_impl_b.test.ts:1:7758",
+      "testName": "not ok 1 - WP-B01/B02: module wiring opens ONLY IMPL-0/A/B modules, keeps 7 future modules closed & REALMS.length === 30",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 5/12 modules enabled, 156/176 rewards wired (now 176/176), and closed future modules."
+    },
+    {
+      "suiteId": "IMPL-B",
+      "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+      "location": "stage_xii_content_06_impl_b.test.ts:1:23717",
+      "testName": "not ok 9 - WP-B14/B15: 176-row budget partition (156 wired / 66,000 once pts; 20 closed / 34,000 once pts) & IMPL-A blocker lift",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 5/12 modules enabled, 156/176 rewards wired (now 176/176), and closed future modules."
+    },
+    {
+      "suiteId": "IMPL-B",
+      "file": "src/game/stage_xii_content_06_impl_b.test.ts",
+      "location": "stage_xii_content_06_impl_b.test.ts:1:26219",
+      "testName": "not ok 10 - WP-B16~B22: 6-slot & WDCS1 save/load roundtrip preserves IMPL-B progress, strips forged future tx & renders SSR UI",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 5/12 modules enabled, 156/176 rewards wired (now 176/176), and closed future modules."
+    },
+    {
+      "suiteId": "IMPL-A",
+      "file": "src/game/stage_xii_content_06_impl_a.test.ts",
+      "location": "stage_xii_content_06_impl_a.test.ts:1:4144",
+      "testName": "not ok 1 - WP-A01/A20: preserves REALMS=30, VOLUME12_MAPS=28, registers 9 C06 maps, 5 materials, 88 nodes, 8 puzzles, and keeps 10 future modules OFF",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 2/12 modules enabled, 132/176 rewards wired (now 176/176), and closed IMPL-B..E modules."
+    },
+    {
+      "suiteId": "IMPL-A",
+      "file": "src/game/stage_xii_content_06_impl_a.test.ts",
+      "location": "stage_xii_content_06_impl_a.test.ts:1:10439",
+      "testName": "not ok 4 - WP-A04: unlocks EX-01 & EX-B01 naturally, blocks EX-02..EX-08 on unwired IMPL-B prereqs, and wires canTravelVolume12Map",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 2/12 modules enabled, 132/176 rewards wired (now 176/176), and closed IMPL-B..E modules."
+    },
+    {
+      "suiteId": "IMPL-A",
+      "file": "src/game/stage_xii_content_06_impl_a.test.ts",
+      "location": "stage_xii_content_06_impl_a.test.ts:1:16818",
+      "testName": "not ok 6 - WP-A08/A09/A11: completes EX-Q01 naturally, validates all 6 permutations of EX-Q04/05/06 -> EX-Q07 (test-injected prereqs), keeps EX-Q08 blocked & 12 side quests optional",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 2/12 modules enabled, 132/176 rewards wired (now 176/176), and closed IMPL-B..E modules."
+    },
+    {
+      "suiteId": "IMPL-A",
+      "file": "src/game/stage_xii_content_06_impl_a.test.ts",
+      "location": "stage_xii_content_06_impl_a.test.ts:1:22100",
+      "testName": "not ok 8 - WP-A13/A14/A15/A16: verifies 176-row registry, 100,000-pt budget partition, future reward refusal, and full-inventory atomic rollback",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 2/12 modules enabled, 132/176 rewards wired (now 176/176), and closed IMPL-B..E modules."
+    },
+    {
+      "suiteId": "IMPL-A",
+      "file": "src/game/stage_xii_content_06_impl_a.test.ts",
+      "location": "stage_xii_content_06_impl_a.test.ts:1:27598",
+      "testName": "not ok 10 - WP-A18/A22 (SSR Verification): renders Volume12C06StoryPanel cleanly for both ineligible and verified true-ending states with zero fake/debug buttons",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 2/12 modules enabled, 132/176 rewards wired (now 176/176), and closed IMPL-B..E modules."
+    },
+    {
+      "suiteId": "IMPL-0",
+      "file": "src/game/stage_xii_content_06_impl_0.test.ts",
+      "location": "stage_xii_content_06_impl_0.test.ts:1:9794",
+      "testName": "not ok 3 - WP-05/06: Unified permission resolver is fail-closed for all 11 unwired modules and respects endings",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 11 unwired modules fail-closed, legacy Copper Coffin blocked, and clean git diff."
+    },
+    {
+      "suiteId": "IMPL-0",
+      "file": "src/game/stage_xii_content_06_impl_0.test.ts",
+      "location": "stage_xii_content_06_impl_0.test.ts:1:11892",
+      "testName": "not ok 4 - WP-07/08: Legacy Copper Coffin is safely blocked online & offline and migrated without side effects",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 11 unwired modules fail-closed, legacy Copper Coffin blocked, and clean git diff."
+    },
+    {
+      "suiteId": "IMPL-0",
+      "file": "src/game/stage_xii_content_06_impl_0.test.ts",
+      "location": "stage_xii_content_06_impl_0.test.ts:1:19223",
+      "testName": "not ok 7 - WP-15: Hostile C06 payloads never crash, grant zero permissions/rewards, and preserve C05 state",
+      "classification": "EXPECTED_STAGE_EVOLUTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Historical assertions expect 11 unwired modules fail-closed, legacy Copper Coffin blocked, and clean git diff."
+    },
+    {
+      "suiteId": "IMPL-0",
+      "file": "src/game/stage_xii_content_06_impl_0.test.ts",
+      "location": "stage_xii_content_06_impl_0.test.ts:1:21675",
+      "testName": "not ok 8 - Git baseline: main untouched & frozen/upstream design assets remain read-only",
+      "classification": "WORKTREE_SCOPE_ASSERTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Asserts clean git working tree / unmodified tracked paths."
+    },
+    {
+      "suiteId": "FROZEN-CONFIG-01",
+      "file": "src/game/stage_xii_content_06_frozen_config_01.test.ts",
+      "location": "stage_xii_content_06_frozen_config_01.test.ts:1:6964",
+      "testName": "not ok 6 - WP-F17/F19/F20/F22: D04-A01 zero-negative-balance ledger, prod ID reconciliation, anchors & IMPL-0~E handoff",
+      "classification": "WORKTREE_SCOPE_ASSERTION",
+      "isNewProductionRegression": false,
+      "affectsFinalGameplay": false,
+      "reason": "Line 196 asserts git diff --name-only === [] in working tree; passes on clean checkout."
+    }
+  ]
+}

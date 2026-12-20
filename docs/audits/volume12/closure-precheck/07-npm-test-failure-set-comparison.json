@@ -1,0 +1,1185 @@
+{
+  "auditStage": "Stage XII-CLOSURE-PRECHECK",
+  "workPackage": "WP-CLOSURE-07",
+  "generatedAt": "2026-12-20T12:56:18.187Z",
+  "nodeVersion": "v24.11.1",
+  "baselineRun": {
+    "label": "baseline",
+    "cwd": "R:/wdcs/xii-content-06-final",
+    "exitCode": 1,
+    "durationMs": 300362,
+    "stats": {
+      "tests": 1167,
+      "pass": 1097,
+      "fail": 70,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "uniqueFailureCount": 73,
+    "failures": [
+      {
+        "key": "src//game//engine.test.ts :: Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+        "location": "src//game//engine.test.ts",
+        "name": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills"
+      },
+      {
+        "key": "src//game//engine.test.ts :: R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+        "location": "src//game//engine.test.ts",
+        "name": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）"
+      },
+      {
+        "key": "src//game//engine.test.ts :: Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+        "location": "src//game//engine.test.ts",
+        "name": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla"
+      },
+      {
+        "key": "src//game//equipmentNumericalFix.test.ts :: Phase 2 Batch 1-2: Exact 18 calibrated equipment definitions match target stats, rarity & realm gate",
+        "location": "src//game//equipmentNumericalFix.test.ts",
+        "name": "Phase 2 Batch 1-2: Exact 18 calibrated equipment definitions match target stats, rarity & realm gate"
+      },
+      {
+        "key": "src//game//equipmentNumericalFix.test.ts :: Phase 2 Numerical Guard: Monotonic R28/R29 weapon ladders, zero slot ATK inversion, and R29 hard caps",
+        "location": "src//game//equipmentNumericalFix.test.ts",
+        "name": "Phase 2 Numerical Guard: Monotonic R28/R29 weapon ladders, zero slot ATK inversion, and R29 hard caps"
+      },
+      {
+        "key": "src//game//globalBalance.test.ts :: Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+        "location": "src//game//globalBalance.test.ts",
+        "name": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed"
+      },
+      {
+        "key": "src//game//globalBalance.test.ts :: Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+        "location": "src//game//globalBalance.test.ts",
+        "name": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation"
+      },
+      {
+        "key": "src//game//stage18Audit.test.ts :: Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+        "location": "src//game//stage18Audit.test.ts",
+        "name": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched"
+      },
+      {
+        "key": "src//game//stage18Audit.test.ts :: Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+        "location": "src//game//stage18Audit.test.ts",
+        "name": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility"
+      },
+      {
+        "key": "src//game//stage18Audit.test.ts :: Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+        "location": "src//game//stage18Audit.test.ts",
+        "name": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording"
+      },
+      {
+        "key": "src//game//stage18Audit.test.ts :: Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+        "location": "src//game//stage18Audit.test.ts",
+        "name": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit"
+      },
+      {
+        "key": "src//game//stage18_3a.test.ts :: Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+        "location": "src//game//stage18_3a.test.ts",
+        "name": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)"
+      },
+      {
+        "key": "src//game//stage18_3a.test.ts :: Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+        "location": "src//game//stage18_3a.test.ts",
+        "name": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2.test.ts :: Stage 18.3-B-1-V2 (Task C): P1 completes V1-V10 systems + Dam Crossing + R28 breakthrough legitimately",
+        "location": "src//game//stage18_3b1_v2.test.ts",
+        "name": "Stage 18.3-B-1-V2 (Task C): P1 completes V1-V10 systems + Dam Crossing + R28 breakthrough legitimately"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2.test.ts :: Stage 18.3-B-1-V2 (Task D): P2 unlocks Sect >=3000, Pet Lv.1 active, Kunpeng Stage 4 (Stage 5 sealed), and V3-V10 Titles via official entries",
+        "location": "src//game//stage18_3b1_v2.test.ts",
+        "name": "Stage 18.3-B-1-V2 (Task D): P2 unlocks Sect >=3000, Pet Lv.1 active, Kunpeng Stage 4 (Stage 5 sealed), and V3-V10 Titles via official entries"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2.test.ts :: Stage 18.3-B-1-V2 (Tasks F & G): Q1 -> Q10 sequential unlock gates pass strictly and all 10 Q-Bosses are defeated legitimately",
+        "location": "src//game//stage18_3b1_v2.test.ts",
+        "name": "Stage 18.3-B-1-V2 (Tasks F & G): Q1 -> Q10 sequential unlock gates pass strictly and all 10 Q-Bosses are defeated legitimately"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2.test.ts :: Stage 18.3-B-1-V2 (Tasks H & I): Online vs Offline OutcomeParity matches 10/10, ProcessParity honestly distinguishes OUTCOME_ONLY, and 7 CSVs export cleanly",
+        "location": "src//game//stage18_3b1_v2.test.ts",
+        "name": "Stage 18.3-B-1-V2 (Tasks H & I): Online vs Offline OutcomeParity matches 10/10, ProcessParity honestly distinguishes OUTCOME_ONLY, and 7 CSVs export cleanly"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2_1.test.ts :: V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regression + R00 Calibration Wall",
+        "location": "src//game//stage18_3b1_v2_1.test.ts",
+        "name": "V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regression + R00 Calibration Wall"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2_1_r1.test.ts :: R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & exact material/currency conservation",
+        "location": "src//game//stage18_3b1_v2_1_r1.test.ts",
+        "name": "R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & exact material/currency conservation"
+      },
+      {
+        "key": "src//game//stage18_3b3_2_pet_curve_catchup.test.ts :: B32-PARITY-01: Online vs Offline identical player XP + active pet XP + multi-pet catch-up parity",
+        "location": "src//game//stage18_3b3_2_pet_curve_catchup.test.ts",
+        "name": "B32-PARITY-01: Online vs Offline identical player XP + active pet XP + multi-pet catch-up parity"
+      },
+      {
+        "key": "src//game//stage18_3b3_2_r1_1_audit.test.ts :: R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=100k, NOT_EXHAUSTIVELY_VERIFIED >100k)",
+        "location": "src//game//stage18_3b3_2_r1_1_audit.test.ts",
+        "name": "R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=100k, NOT_EXHAUSTIVELY_VERIFIED >100k)"
+      },
+      {
+        "key": "src//game//stage18_3b3_3_pet_scale_model_b.test.ts :: B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants",
+        "location": "src//game//stage18_3b3_3_pet_scale_model_b.test.ts",
+        "name": "B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants"
+      },
+      {
+        "key": "src//game//stage18_3b3_3_pet_scale_model_b.test.ts :: B33-PERF: O(1) performance benchmarks (10,000x single pet, 3 pets, Lv.41.7M & MAX_SAFE_INTEGER)",
+        "location": "src//game//stage18_3b3_3_pet_scale_model_b.test.ts",
+        "name": "B33-PERF: O(1) performance benchmarks (10,000x single pet, 3 pets, Lv.41.7M & MAX_SAFE_INTEGER)"
+      },
+      {
+        "key": "src//game//stage18_3b3_4_pet_special_rewards.test.ts :: B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity",
+        "location": "src//game//stage18_3b3_4_pet_special_rewards.test.ts",
+        "name": "B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity"
+      },
+      {
+        "key": "src//game//stage18_3b3_4_pet_special_rewards.test.ts :: B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard)",
+        "location": "src//game//stage18_3b3_4_pet_special_rewards.test.ts",
+        "name": "B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard)"
+      },
+      {
+        "key": "src//game//stage18_3b3_4_pet_special_rewards.test.ts :: B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses",
+        "location": "src//game//stage18_3b3_4_pet_special_rewards.test.ts",
+        "name": "B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PHASE2: Independent BigInt XP conservation, multi-pet catch-up & anomaly guards",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PHASE2: Independent BigInt XP conservation, multi-pet catch-up & anomaly guards"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, R29, Copper Coffin)",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, R29, Copper Coffin)"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanilla/V11 isolation",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanilla/V11 isolation"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_r1_1_evidence_audit.test.ts :: B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3)",
+        "location": "src//game//stage18_3b3_5_r1_1_evidence_audit.test.ts",
+        "name": "B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3)"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_r1_real_progression.test.ts :: B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_dao_1..10 + Copper Coffin online/offline & 3 styles",
+        "location": "src//game//stage18_3b3_5_r1_real_progression.test.ts",
+        "name": "B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_dao_1..10 + Copper Coffin online/offline & 3 styles"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_r2_realm_breakthrough.test.ts :: B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+        "location": "src//game//stage18_3b3_5_r2_realm_breakthrough.test.ts",
+        "name": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11"
+      },
+      {
+        "key": "src//game//stage18_7_r4_current_realm_breakthrough.test.ts :: R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+        "location": "src//game//stage18_7_r4_current_realm_breakthrough.test.ts",
+        "name": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability"
+      },
+      {
+        "key": "src//game//stage_xi17_explore_stat_reward.test.ts :: V11 Explore Stat Reward Scope: 234 non-repeatable nodes + 1 puzzle have randomStatBonusPct=0.01 & incidental XP; 16 repeatables, V1-10, quests & clues untouched",
+        "location": "src//game//stage_xi17_explore_stat_reward.test.ts",
+        "name": "V11 Explore Stat Reward Scope: 234 non-repeatable nodes + 1 puzzle have randomStatBonusPct=0.01 & incidental XP; 16 repeatables, V1-10, quests & clues untouched"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a3_2.test.ts :: 3A3-2-19: Branch A preserves BEYOND_JIDAO_TIER (beyond_dao_1..10) Copper Coffin unlock with Mod ON or OFF",
+        "location": "src//game//stage_xii_batch3_3a3_2.test.ts",
+        "name": "3A3-2-19: Branch A preserves BEYOND_JIDAO_TIER (beyond_dao_1..10) Copper Coffin unlock with Mod ON or OFF"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a3_2.test.ts :: 3A3-2-38: Copper Coffin Lord supports online/offline parity only after OR gate unlocks while plateau boss stays online-only",
+        "location": "src//game//stage_xii_batch3_3a3_2.test.ts",
+        "name": "3A3-2-38: Copper Coffin Lord supports online/offline parity only after OR gate unlocks while plateau boss stays online-only"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a3_2.test.ts :: Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings & Copper Coffin OR Gate",
+        "location": "src//game//stage_xii_batch3_3a3_2.test.ts",
+        "name": "Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings & Copper Coffin OR Gate"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: T01: 真实锁定档读档全字段递归深度不变（零进度/日志/派生/未分类变异）",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "T01: 真实锁定档读档全字段递归深度不变（零进度/日志/派生/未分类变异）"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: T02: 含未同步 V2/V4/V6 旗标的合法锁定档读档后不新增地图、旗标、人物阶段、十凶资格或 Mod 桶变化",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "T02: 含未同步 V2/V4/V6 旗标的合法锁定档读档后不新增地图、旗标、人物阶段、十凶资格或 Mod 桶变化"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: T05: 即时导出严格只读——不改原对象、不写 localStorage、不更新 lastSavedAt 或 Mod 桶时间戳",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "T05: 即时导出严格只读——不改原对象、不写 localStorage、不更新 lastSavedAt 或 Mod 桶时间戳"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: T08: 所有正式读档/解析/导入入口均执行一致的锁定态隔离且零进度变异",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "T08: 所有正式读档/解析/导入入口均执行一致的锁定态隔离且零进度变异"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: Stage XII-BATCH3-3A4-4-R3: 终局锁定存档读档与导出全局只读修复回归测试",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "Stage XII-BATCH3-3A4-4-R3: 终局锁定存档读档与导出全局只读修复回归测试"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_design_01.test.ts :: verifies all 45 design invariants passed and zero production/C05/historical files were modified",
+        "location": "src//game//stage_xii_content_06_design_01.test.ts",
+        "name": "verifies all 45 design invariants passed and zero production/C05/historical files were modified"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_design_01.test.ts :: Stage XII-CONTENT-06-DESIGN-01 Formal Design Asset Verification",
+        "location": "src//game//stage_xii_content_06_design_01.test.ts",
+        "name": "Stage XII-CONTENT-06-DESIGN-01 Formal Design Asset Verification"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_design_04.test.ts :: Stage XII-CONTENT-06-DESIGN-04: worldview boundary, 4-tier calibration, terminal gear, and FROZEN-CONFIG handoff hold",
+        "location": "src//game//stage_xii_content_06_design_04.test.ts",
+        "name": "Stage XII-CONTENT-06-DESIGN-04: worldview boundary, 4-tier calibration, terminal gear, and FROZEN-CONFIG handoff hold"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_frozen_config_01.test.ts :: WP-F17/F19/F20/F22: D04-A01 zero-negative-balance ledger, prod ID reconciliation, anchors & IMPL-0~E handoff",
+        "location": "src//game//stage_xii_content_06_frozen_config_01.test.ts",
+        "name": "WP-F17/F19/F20/F22: D04-A01 zero-negative-balance ledger, prod ID reconciliation, anchors & IMPL-0~E handoff"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_0.test.ts :: WP-05/06: Unified permission resolver is fail-closed for all 11 unwired modules and respects endings",
+        "location": "src//game//stage_xii_content_06_impl_0.test.ts",
+        "name": "WP-05/06: Unified permission resolver is fail-closed for all 11 unwired modules and respects endings"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_0.test.ts :: WP-07/08: Legacy Copper Coffin is safely blocked online & offline and migrated without side effects",
+        "location": "src//game//stage_xii_content_06_impl_0.test.ts",
+        "name": "WP-07/08: Legacy Copper Coffin is safely blocked online & offline and migrated without side effects"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_0.test.ts :: WP-15: Hostile C06 payloads never crash, grant zero permissions/rewards, and preserve C05 state",
+        "location": "src//game//stage_xii_content_06_impl_0.test.ts",
+        "name": "WP-15: Hostile C06 payloads never crash, grant zero permissions/rewards, and preserve C05 state"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_0.test.ts :: Git baseline: main untouched & frozen/upstream design assets remain read-only",
+        "location": "src//game//stage_xii_content_06_impl_0.test.ts",
+        "name": "Git baseline: main untouched & frozen/upstream design assets remain read-only"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A01/A20: preserves REALMS=30, VOLUME12_MAPS=28, registers 9 C06 maps, 5 materials, 88 nodes, 8 puzzles, and keeps 10 future modules OFF",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A01/A20: preserves REALMS=30, VOLUME12_MAPS=28, registers 9 C06 maps, 5 materials, 88 nodes, 8 puzzles, and keeps 10 future modules OFF"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A04: unlocks EX-01 & EX-B01 naturally, blocks EX-02..EX-08 on unwired IMPL-B prereqs, and wires canTravelVolume12Map",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A04: unlocks EX-01 & EX-B01 naturally, blocks EX-02..EX-08 on unwired IMPL-B prereqs, and wires canTravelVolume12Map"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A08/A09/A11: completes EX-Q01 naturally, validates all 6 permutations of EX-Q04/05/06 -> EX-Q07 (test-injected prereqs), keeps EX-Q08 blocked & 12 side quests optional",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A08/A09/A11: completes EX-Q01 naturally, validates all 6 permutations of EX-Q04/05/06 -> EX-Q07 (test-injected prereqs), keeps EX-Q08 blocked & 12 side quests optional"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A13/A14/A15/A16: verifies 176-row registry, 100,000-pt budget partition, future reward refusal, and full-inventory atomic rollback",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A13/A14/A15/A16: verifies 176-row registry, 100,000-pt budget partition, future reward refusal, and full-inventory atomic rollback"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A18/A22 (SSR Verification): renders Volume12C06StoryPanel cleanly for both ineligible and verified true-ending states with zero fake/debug buttons",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A18/A22 (SSR Verification): renders Volume12C06StoryPanel cleanly for both ineligible and verified true-ending states with zero fake/debug buttons"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_b.test.ts :: WP-B01/B02: module wiring opens ONLY IMPL-0/A/B modules, keeps 7 future modules closed & REALMS.length === 30",
+        "location": "src//game//stage_xii_content_06_impl_b.test.ts",
+        "name": "WP-B01/B02: module wiring opens ONLY IMPL-0/A/B modules, keeps 7 future modules closed & REALMS.length === 30"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_b.test.ts :: WP-B14/B15: 176-row budget partition (156 wired / 66,000 once pts; 20 closed / 34,000 once pts) & IMPL-A blocker lift",
+        "location": "src//game//stage_xii_content_06_impl_b.test.ts",
+        "name": "WP-B14/B15: 176-row budget partition (156 wired / 66,000 once pts; 20 closed / 34,000 once pts) & IMPL-A blocker lift"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_b.test.ts :: WP-B16~B22: 6-slot & WDCS1 save/load roundtrip preserves IMPL-B progress, strips forged future tx & renders SSR UI",
+        "location": "src//game//stage_xii_content_06_impl_b.test.ts",
+        "name": "WP-B16~B22: 6-slot & WDCS1 save/load roundtrip preserves IMPL-B progress, strips forged future tx & renders SSR UI"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_c.test.ts :: T1 [WP-C00/C01]: IMPL-C module wiring is strictly 7 true / 5 false and preserves stage guardrails",
+        "location": "src//game//stage_xii_content_06_impl_c.test.ts",
+        "name": "T1 [WP-C00/C01]: IMPL-C module wiring is strictly 7 true / 5 false and preserves stage guardrails"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_c.test.ts :: T7 [WP-C20~C22]: All 6 permutations of EX-Q04/05/06 -> EX-Q07 -> EX-Q08 decouple EX-Q08 (closes C06-IB-A06) without forging Copper Coffin clears",
+        "location": "src//game//stage_xii_content_06_impl_c.test.ts",
+        "name": "T7 [WP-C20~C22]: All 6 permutations of EX-Q04/05/06 -> EX-Q07 -> EX-Q08 decouple EX-Q08 (closes C06-IB-A06) without forging Copper Coffin clears"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_c.test.ts :: T8 [WP-C23]: Combined No-Crown + No-Netherworld 5-seed route completes main-chain refinement, all 4 proofs & EX-Q08",
+        "location": "src//game//stage_xii_content_06_impl_c.test.ts",
+        "name": "T8 [WP-C23]: Combined No-Crown + No-Netherworld 5-seed route completes main-chain refinement, all 4 proofs & EX-Q08"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_c.test.ts :: T9 [WP-C24~C26]: 6-slot & WDCS1 roundtrip preservation plus SSR rendering of refinement & threeEraPrep tabs",
+        "location": "src//game//stage_xii_content_06_impl_c.test.ts",
+        "name": "T9 [WP-C24~C26]: 6-slot & WDCS1 roundtrip preservation plus SSR rendering of refinement & threeEraPrep tabs"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_d.test.ts :: T1 [WP-D01]: IMPL-D module switches are strictly 8 true / 4 false, 164/176 rows wired, 90,000 once-pts wired, REALMS=30",
+        "location": "src//game//stage_xii_content_06_impl_d.test.ts",
+        "name": "T1 [WP-D01]: IMPL-D module switches are strictly 8 true / 4 false, 164/176 rows wired, 90,000 once-pts wired, REALMS=30"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_d.test.ts :: T8 [WP-D18~D22]: First-clear (24,000 total, excludes repeat) vs repeat, marks (1/3/8/20), full-bag atomic rollback, IMPL-E equip closed, EX-Q08 chain",
+        "location": "src//game//stage_xii_content_06_impl_d.test.ts",
+        "name": "T8 [WP-D18~D22]: First-clear (24,000 total, excludes repeat) vs repeat, marks (1/3/8/20), full-bag atomic rollback, IMPL-E equip closed, EX-Q08 chain"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_d.test.ts :: T10 [WP-D29]: SSR render of Volume12C06StoryPanel (copperCoffin tab + live HUD) and real onStartC06CopperCoffin callback",
+        "location": "src//game//stage_xii_content_06_impl_d.test.ts",
+        "name": "T10 [WP-D29]: SSR render of Volume12C06StoryPanel (copperCoffin tab + live HUD) and real onStartC06CopperCoffin callback"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_material_economy_r1.test.ts :: R1-05: non-modified authorities preserved (idle 20/15/12/10, battle targets 85/70/60/50, legacy inventory no clawback, WDCS1)",
+        "location": "src//game//stage_xii_content_06_material_economy_r1.test.ts",
+        "name": "R1-05: non-modified authorities preserved (idle 20/15/12/10, battle targets 85/70/60/50, legacy inventory no clawback, WDCS1)"
+      }
+    ]
+  },
+  "currentRun": {
+    "label": "current",
+    "cwd": "R:/wdcs/xii-closure-precheck",
+    "exitCode": 1,
+    "durationMs": 253473,
+    "stats": {
+      "tests": 1177,
+      "pass": 1103,
+      "fail": 74,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "uniqueFailureCount": 77,
+    "failures": [
+      {
+        "key": "src//game//engine.test.ts :: Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+        "location": "src//game//engine.test.ts",
+        "name": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills"
+      },
+      {
+        "key": "src//game//engine.test.ts :: R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+        "location": "src//game//engine.test.ts",
+        "name": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）"
+      },
+      {
+        "key": "src//game//engine.test.ts :: Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+        "location": "src//game//engine.test.ts",
+        "name": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla"
+      },
+      {
+        "key": "src//game//equipmentNumericalFix.test.ts :: Phase 2 Batch 1-2: Exact 18 calibrated equipment definitions match target stats, rarity & realm gate",
+        "location": "src//game//equipmentNumericalFix.test.ts",
+        "name": "Phase 2 Batch 1-2: Exact 18 calibrated equipment definitions match target stats, rarity & realm gate"
+      },
+      {
+        "key": "src//game//equipmentNumericalFix.test.ts :: Phase 2 Numerical Guard: Monotonic R28/R29 weapon ladders, zero slot ATK inversion, and R29 hard caps",
+        "location": "src//game//equipmentNumericalFix.test.ts",
+        "name": "Phase 2 Numerical Guard: Monotonic R28/R29 weapon ladders, zero slot ATK inversion, and R29 hard caps"
+      },
+      {
+        "key": "src//game//globalBalance.test.ts :: Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+        "location": "src//game//globalBalance.test.ts",
+        "name": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed"
+      },
+      {
+        "key": "src//game//globalBalance.test.ts :: Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+        "location": "src//game//globalBalance.test.ts",
+        "name": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation"
+      },
+      {
+        "key": "src//game//stage18Audit.test.ts :: Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+        "location": "src//game//stage18Audit.test.ts",
+        "name": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched"
+      },
+      {
+        "key": "src//game//stage18Audit.test.ts :: Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+        "location": "src//game//stage18Audit.test.ts",
+        "name": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility"
+      },
+      {
+        "key": "src//game//stage18Audit.test.ts :: Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+        "location": "src//game//stage18Audit.test.ts",
+        "name": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording"
+      },
+      {
+        "key": "src//game//stage18Audit.test.ts :: Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+        "location": "src//game//stage18Audit.test.ts",
+        "name": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit"
+      },
+      {
+        "key": "src//game//stage18_3a.test.ts :: Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+        "location": "src//game//stage18_3a.test.ts",
+        "name": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)"
+      },
+      {
+        "key": "src//game//stage18_3a.test.ts :: Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+        "location": "src//game//stage18_3a.test.ts",
+        "name": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2.test.ts :: Stage 18.3-B-1-V2 (Task C): P1 completes V1-V10 systems + Dam Crossing + R28 breakthrough legitimately",
+        "location": "src//game//stage18_3b1_v2.test.ts",
+        "name": "Stage 18.3-B-1-V2 (Task C): P1 completes V1-V10 systems + Dam Crossing + R28 breakthrough legitimately"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2.test.ts :: Stage 18.3-B-1-V2 (Task D): P2 unlocks Sect >=3000, Pet Lv.1 active, Kunpeng Stage 4 (Stage 5 sealed), and V3-V10 Titles via official entries",
+        "location": "src//game//stage18_3b1_v2.test.ts",
+        "name": "Stage 18.3-B-1-V2 (Task D): P2 unlocks Sect >=3000, Pet Lv.1 active, Kunpeng Stage 4 (Stage 5 sealed), and V3-V10 Titles via official entries"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2.test.ts :: Stage 18.3-B-1-V2 (Tasks F & G): Q1 -> Q10 sequential unlock gates pass strictly and all 10 Q-Bosses are defeated legitimately",
+        "location": "src//game//stage18_3b1_v2.test.ts",
+        "name": "Stage 18.3-B-1-V2 (Tasks F & G): Q1 -> Q10 sequential unlock gates pass strictly and all 10 Q-Bosses are defeated legitimately"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2.test.ts :: Stage 18.3-B-1-V2 (Tasks H & I): Online vs Offline OutcomeParity matches 10/10, ProcessParity honestly distinguishes OUTCOME_ONLY, and 7 CSVs export cleanly",
+        "location": "src//game//stage18_3b1_v2.test.ts",
+        "name": "Stage 18.3-B-1-V2 (Tasks H & I): Online vs Offline OutcomeParity matches 10/10, ProcessParity honestly distinguishes OUTCOME_ONLY, and 7 CSVs export cleanly"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2_1.test.ts :: V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regression + R00 Calibration Wall",
+        "location": "src//game//stage18_3b1_v2_1.test.ts",
+        "name": "V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regression + R00 Calibration Wall"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2_1_r1.test.ts :: R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & exact material/currency conservation",
+        "location": "src//game//stage18_3b1_v2_1_r1.test.ts",
+        "name": "R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & exact material/currency conservation"
+      },
+      {
+        "key": "src//game//stage18_3b3_2_pet_curve_catchup.test.ts :: B32-PARITY-01: Online vs Offline identical player XP + active pet XP + multi-pet catch-up parity",
+        "location": "src//game//stage18_3b3_2_pet_curve_catchup.test.ts",
+        "name": "B32-PARITY-01: Online vs Offline identical player XP + active pet XP + multi-pet catch-up parity"
+      },
+      {
+        "key": "src//game//stage18_3b3_2_r1_1_audit.test.ts :: R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=100k, NOT_EXHAUSTIVELY_VERIFIED >100k)",
+        "location": "src//game//stage18_3b3_2_r1_1_audit.test.ts",
+        "name": "R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=100k, NOT_EXHAUSTIVELY_VERIFIED >100k)"
+      },
+      {
+        "key": "src//game//stage18_3b3_3_pet_scale_model_b.test.ts :: B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants",
+        "location": "src//game//stage18_3b3_3_pet_scale_model_b.test.ts",
+        "name": "B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants"
+      },
+      {
+        "key": "src//game//stage18_3b3_3_pet_scale_model_b.test.ts :: B33-PERF: O(1) performance benchmarks (10,000x single pet, 3 pets, Lv.41.7M & MAX_SAFE_INTEGER)",
+        "location": "src//game//stage18_3b3_3_pet_scale_model_b.test.ts",
+        "name": "B33-PERF: O(1) performance benchmarks (10,000x single pet, 3 pets, Lv.41.7M & MAX_SAFE_INTEGER)"
+      },
+      {
+        "key": "src//game//stage18_3b3_4_pet_special_rewards.test.ts :: B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity",
+        "location": "src//game//stage18_3b3_4_pet_special_rewards.test.ts",
+        "name": "B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity"
+      },
+      {
+        "key": "src//game//stage18_3b3_4_pet_special_rewards.test.ts :: B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard)",
+        "location": "src//game//stage18_3b3_4_pet_special_rewards.test.ts",
+        "name": "B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard)"
+      },
+      {
+        "key": "src//game//stage18_3b3_4_pet_special_rewards.test.ts :: B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses",
+        "location": "src//game//stage18_3b3_4_pet_special_rewards.test.ts",
+        "name": "B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PHASE2: Independent BigInt XP conservation, multi-pet catch-up & anomaly guards",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PHASE2: Independent BigInt XP conservation, multi-pet catch-up & anomaly guards"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, R29, Copper Coffin)",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, R29, Copper Coffin)"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanilla/V11 isolation",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanilla/V11 isolation"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PERF: Full-stack O(1) & O(log N) performance benchmarks",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PERF: Full-stack O(1) & O(log N) performance benchmarks"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_r1_1_evidence_audit.test.ts :: B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3)",
+        "location": "src//game//stage18_3b3_5_r1_1_evidence_audit.test.ts",
+        "name": "B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3)"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_r1_real_progression.test.ts :: B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_dao_1..10 + Copper Coffin online/offline & 3 styles",
+        "location": "src//game//stage18_3b3_5_r1_real_progression.test.ts",
+        "name": "B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_dao_1..10 + Copper Coffin online/offline & 3 styles"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_r2_realm_breakthrough.test.ts :: B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+        "location": "src//game//stage18_3b3_5_r2_realm_breakthrough.test.ts",
+        "name": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11"
+      },
+      {
+        "key": "src//game//stage18_7_r4_current_realm_breakthrough.test.ts :: R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+        "location": "src//game//stage18_7_r4_current_realm_breakthrough.test.ts",
+        "name": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability"
+      },
+      {
+        "key": "src//game//stage_xi17_explore_stat_reward.test.ts :: V11 Explore Stat Reward Scope: 234 non-repeatable nodes + 1 puzzle have randomStatBonusPct=0.01 & incidental XP; 16 repeatables, V1-10, quests & clues untouched",
+        "location": "src//game//stage_xi17_explore_stat_reward.test.ts",
+        "name": "V11 Explore Stat Reward Scope: 234 non-repeatable nodes + 1 puzzle have randomStatBonusPct=0.01 & incidental XP; 16 repeatables, V1-10, quests & clues untouched"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a3_2.test.ts :: 3A3-2-19: Branch A preserves BEYOND_JIDAO_TIER (beyond_dao_1..10) Copper Coffin unlock with Mod ON or OFF",
+        "location": "src//game//stage_xii_batch3_3a3_2.test.ts",
+        "name": "3A3-2-19: Branch A preserves BEYOND_JIDAO_TIER (beyond_dao_1..10) Copper Coffin unlock with Mod ON or OFF"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a3_2.test.ts :: 3A3-2-38: Copper Coffin Lord supports online/offline parity only after OR gate unlocks while plateau boss stays online-only",
+        "location": "src//game//stage_xii_batch3_3a3_2.test.ts",
+        "name": "3A3-2-38: Copper Coffin Lord supports online/offline parity only after OR gate unlocks while plateau boss stays online-only"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a3_2.test.ts :: Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings & Copper Coffin OR Gate",
+        "location": "src//game//stage_xii_batch3_3a3_2.test.ts",
+        "name": "Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings & Copper Coffin OR Gate"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: T01: 真实锁定档读档全字段递归深度不变（零进度/日志/派生/未分类变异）",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "T01: 真实锁定档读档全字段递归深度不变（零进度/日志/派生/未分类变异）"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: T02: 含未同步 V2/V4/V6 旗标的合法锁定档读档后不新增地图、旗标、人物阶段、十凶资格或 Mod 桶变化",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "T02: 含未同步 V2/V4/V6 旗标的合法锁定档读档后不新增地图、旗标、人物阶段、十凶资格或 Mod 桶变化"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: T05: 即时导出严格只读——不改原对象、不写 localStorage、不更新 lastSavedAt 或 Mod 桶时间戳",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "T05: 即时导出严格只读——不改原对象、不写 localStorage、不更新 lastSavedAt 或 Mod 桶时间戳"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: T08: 所有正式读档/解析/导入入口均执行一致的锁定态隔离且零进度变异",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "T08: 所有正式读档/解析/导入入口均执行一致的锁定态隔离且零进度变异"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: Stage XII-BATCH3-3A4-4-R3: 终局锁定存档读档与导出全局只读修复回归测试",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "Stage XII-BATCH3-3A4-4-R3: 终局锁定存档读档与导出全局只读修复回归测试"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_design_01.test.ts :: verifies all 45 design invariants passed and zero production/C05/historical files were modified",
+        "location": "src//game//stage_xii_content_06_design_01.test.ts",
+        "name": "verifies all 45 design invariants passed and zero production/C05/historical files were modified"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_design_01.test.ts :: Stage XII-CONTENT-06-DESIGN-01 Formal Design Asset Verification",
+        "location": "src//game//stage_xii_content_06_design_01.test.ts",
+        "name": "Stage XII-CONTENT-06-DESIGN-01 Formal Design Asset Verification"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_design_04.test.ts :: Stage XII-CONTENT-06-DESIGN-04: worldview boundary, 4-tier calibration, terminal gear, and FROZEN-CONFIG handoff hold",
+        "location": "src//game//stage_xii_content_06_design_04.test.ts",
+        "name": "Stage XII-CONTENT-06-DESIGN-04: worldview boundary, 4-tier calibration, terminal gear, and FROZEN-CONFIG handoff hold"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_final_fix.test.ts :: src\\\\game\\\\stage_xii_content_06_final_fix.test.ts",
+        "location": "src//game//stage_xii_content_06_final_fix.test.ts",
+        "name": "src\\\\game\\\\stage_xii_content_06_final_fix.test.ts"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_frozen_config_01.test.ts :: WP-F17/F19/F20/F22: D04-A01 zero-negative-balance ledger, prod ID reconciliation, anchors & IMPL-0~E handoff",
+        "location": "src//game//stage_xii_content_06_frozen_config_01.test.ts",
+        "name": "WP-F17/F19/F20/F22: D04-A01 zero-negative-balance ledger, prod ID reconciliation, anchors & IMPL-0~E handoff"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_frozen_config_01.test.ts :: Git protection baseline: main untouched & zero tracked production/upstream files modified",
+        "location": "src//game//stage_xii_content_06_frozen_config_01.test.ts",
+        "name": "Git protection baseline: main untouched & zero tracked production/upstream files modified"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_0.test.ts :: WP-05/06: Unified permission resolver is fail-closed for all 11 unwired modules and respects endings",
+        "location": "src//game//stage_xii_content_06_impl_0.test.ts",
+        "name": "WP-05/06: Unified permission resolver is fail-closed for all 11 unwired modules and respects endings"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_0.test.ts :: WP-07/08: Legacy Copper Coffin is safely blocked online & offline and migrated without side effects",
+        "location": "src//game//stage_xii_content_06_impl_0.test.ts",
+        "name": "WP-07/08: Legacy Copper Coffin is safely blocked online & offline and migrated without side effects"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_0.test.ts :: WP-15: Hostile C06 payloads never crash, grant zero permissions/rewards, and preserve C05 state",
+        "location": "src//game//stage_xii_content_06_impl_0.test.ts",
+        "name": "WP-15: Hostile C06 payloads never crash, grant zero permissions/rewards, and preserve C05 state"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_0.test.ts :: Git baseline: main untouched & frozen/upstream design assets remain read-only",
+        "location": "src//game//stage_xii_content_06_impl_0.test.ts",
+        "name": "Git baseline: main untouched & frozen/upstream design assets remain read-only"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A01/A20: preserves REALMS=30, VOLUME12_MAPS=28, registers 9 C06 maps, 5 materials, 88 nodes, 8 puzzles, and keeps 10 future modules OFF",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A01/A20: preserves REALMS=30, VOLUME12_MAPS=28, registers 9 C06 maps, 5 materials, 88 nodes, 8 puzzles, and keeps 10 future modules OFF"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A04: unlocks EX-01 & EX-B01 naturally, blocks EX-02..EX-08 on unwired IMPL-B prereqs, and wires canTravelVolume12Map",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A04: unlocks EX-01 & EX-B01 naturally, blocks EX-02..EX-08 on unwired IMPL-B prereqs, and wires canTravelVolume12Map"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A08/A09/A11: completes EX-Q01 naturally, validates all 6 permutations of EX-Q04/05/06 -> EX-Q07 (test-injected prereqs), keeps EX-Q08 blocked & 12 side quests optional",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A08/A09/A11: completes EX-Q01 naturally, validates all 6 permutations of EX-Q04/05/06 -> EX-Q07 (test-injected prereqs), keeps EX-Q08 blocked & 12 side quests optional"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A13/A14/A15/A16: verifies 176-row registry, 100,000-pt budget partition, future reward refusal, and full-inventory atomic rollback",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A13/A14/A15/A16: verifies 176-row registry, 100,000-pt budget partition, future reward refusal, and full-inventory atomic rollback"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A18/A22 (SSR Verification): renders Volume12C06StoryPanel cleanly for both ineligible and verified true-ending states with zero fake/debug buttons",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A18/A22 (SSR Verification): renders Volume12C06StoryPanel cleanly for both ineligible and verified true-ending states with zero fake/debug buttons"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_b.test.ts :: WP-B01/B02: module wiring opens ONLY IMPL-0/A/B modules, keeps 7 future modules closed & REALMS.length === 30",
+        "location": "src//game//stage_xii_content_06_impl_b.test.ts",
+        "name": "WP-B01/B02: module wiring opens ONLY IMPL-0/A/B modules, keeps 7 future modules closed & REALMS.length === 30"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_b.test.ts :: WP-B14/B15: 176-row budget partition (156 wired / 66,000 once pts; 20 closed / 34,000 once pts) & IMPL-A blocker lift",
+        "location": "src//game//stage_xii_content_06_impl_b.test.ts",
+        "name": "WP-B14/B15: 176-row budget partition (156 wired / 66,000 once pts; 20 closed / 34,000 once pts) & IMPL-A blocker lift"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_b.test.ts :: WP-B16~B22: 6-slot & WDCS1 save/load roundtrip preserves IMPL-B progress, strips forged future tx & renders SSR UI",
+        "location": "src//game//stage_xii_content_06_impl_b.test.ts",
+        "name": "WP-B16~B22: 6-slot & WDCS1 save/load roundtrip preserves IMPL-B progress, strips forged future tx & renders SSR UI"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_c.test.ts :: T1 [WP-C00/C01]: IMPL-C module wiring is strictly 7 true / 5 false and preserves stage guardrails",
+        "location": "src//game//stage_xii_content_06_impl_c.test.ts",
+        "name": "T1 [WP-C00/C01]: IMPL-C module wiring is strictly 7 true / 5 false and preserves stage guardrails"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_c.test.ts :: T7 [WP-C20~C22]: All 6 permutations of EX-Q04/05/06 -> EX-Q07 -> EX-Q08 decouple EX-Q08 (closes C06-IB-A06) without forging Copper Coffin clears",
+        "location": "src//game//stage_xii_content_06_impl_c.test.ts",
+        "name": "T7 [WP-C20~C22]: All 6 permutations of EX-Q04/05/06 -> EX-Q07 -> EX-Q08 decouple EX-Q08 (closes C06-IB-A06) without forging Copper Coffin clears"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_c.test.ts :: T8 [WP-C23]: Combined No-Crown + No-Netherworld 5-seed route completes main-chain refinement, all 4 proofs & EX-Q08",
+        "location": "src//game//stage_xii_content_06_impl_c.test.ts",
+        "name": "T8 [WP-C23]: Combined No-Crown + No-Netherworld 5-seed route completes main-chain refinement, all 4 proofs & EX-Q08"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_c.test.ts :: T9 [WP-C24~C26]: 6-slot & WDCS1 roundtrip preservation plus SSR rendering of refinement & threeEraPrep tabs",
+        "location": "src//game//stage_xii_content_06_impl_c.test.ts",
+        "name": "T9 [WP-C24~C26]: 6-slot & WDCS1 roundtrip preservation plus SSR rendering of refinement & threeEraPrep tabs"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_d.test.ts :: T1 [WP-D01]: IMPL-D module switches are strictly 8 true / 4 false, 164/176 rows wired, 90,000 once-pts wired, REALMS=30",
+        "location": "src//game//stage_xii_content_06_impl_d.test.ts",
+        "name": "T1 [WP-D01]: IMPL-D module switches are strictly 8 true / 4 false, 164/176 rows wired, 90,000 once-pts wired, REALMS=30"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_d.test.ts :: T8 [WP-D18~D22]: First-clear (24,000 total, excludes repeat) vs repeat, marks (1/3/8/20), full-bag atomic rollback, IMPL-E equip closed, EX-Q08 chain",
+        "location": "src//game//stage_xii_content_06_impl_d.test.ts",
+        "name": "T8 [WP-D18~D22]: First-clear (24,000 total, excludes repeat) vs repeat, marks (1/3/8/20), full-bag atomic rollback, IMPL-E equip closed, EX-Q08 chain"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_d.test.ts :: T10 [WP-D29]: SSR render of Volume12C06StoryPanel (copperCoffin tab + live HUD) and real onStartC06CopperCoffin callback",
+        "location": "src//game//stage_xii_content_06_impl_d.test.ts",
+        "name": "T10 [WP-D29]: SSR render of Volume12C06StoryPanel (copperCoffin tab + live HUD) and real onStartC06CopperCoffin callback"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_e.test.ts :: WP-E19 ~ WP-E22: 12 C06 achievements (10,000 pts), 4 legacy backfills (295M/510), zero-stat memorial",
+        "location": "src//game//stage_xii_content_06_impl_e.test.ts",
+        "name": "WP-E19 ~ WP-E22: 12 C06 achievements (10,000 pts), 4 legacy backfills (295M/510), zero-stat memorial"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_material_economy_r1.test.ts :: R1-05: non-modified authorities preserved (idle 20/15/12/10, battle targets 85/70/60/50, legacy inventory no clawback, WDCS1)",
+        "location": "src//game//stage_xii_content_06_material_economy_r1.test.ts",
+        "name": "R1-05: non-modified authorities preserved (idle 20/15/12/10, battle targets 85/70/60/50, legacy inventory no clawback, WDCS1)"
+      }
+    ]
+  },
+  "comparison": {
+    "commonFailureCount": 73,
+    "addedFailureCount": 4,
+    "removedFailureCount": 0,
+    "addedFailures": [
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PERF: Full-stack O(1) & O(log N) performance benchmarks",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PERF: Full-stack O(1) & O(log N) performance benchmarks"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_final_fix.test.ts :: src\\\\game\\\\stage_xii_content_06_final_fix.test.ts",
+        "location": "src//game//stage_xii_content_06_final_fix.test.ts",
+        "name": "src\\\\game\\\\stage_xii_content_06_final_fix.test.ts"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_frozen_config_01.test.ts :: Git protection baseline: main untouched & zero tracked production/upstream files modified",
+        "location": "src//game//stage_xii_content_06_frozen_config_01.test.ts",
+        "name": "Git protection baseline: main untouched & zero tracked production/upstream files modified"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_e.test.ts :: WP-E19 ~ WP-E22: 12 C06 achievements (10,000 pts), 4 legacy backfills (295M/510), zero-stat memorial",
+        "location": "src//game//stage_xii_content_06_impl_e.test.ts",
+        "name": "WP-E19 ~ WP-E22: 12 C06 achievements (10,000 pts), 4 legacy backfills (295M/510), zero-stat memorial"
+      }
+    ],
+    "removedFailures": [],
+    "commonFailures": [
+      {
+        "key": "src//game//engine.test.ts :: Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+        "location": "src//game//engine.test.ts",
+        "name": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills"
+      },
+      {
+        "key": "src//game//engine.test.ts :: R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+        "location": "src//game//engine.test.ts",
+        "name": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）"
+      },
+      {
+        "key": "src//game//engine.test.ts :: Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+        "location": "src//game//engine.test.ts",
+        "name": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla"
+      },
+      {
+        "key": "src//game//equipmentNumericalFix.test.ts :: Phase 2 Batch 1-2: Exact 18 calibrated equipment definitions match target stats, rarity & realm gate",
+        "location": "src//game//equipmentNumericalFix.test.ts",
+        "name": "Phase 2 Batch 1-2: Exact 18 calibrated equipment definitions match target stats, rarity & realm gate"
+      },
+      {
+        "key": "src//game//equipmentNumericalFix.test.ts :: Phase 2 Numerical Guard: Monotonic R28/R29 weapon ladders, zero slot ATK inversion, and R29 hard caps",
+        "location": "src//game//equipmentNumericalFix.test.ts",
+        "name": "Phase 2 Numerical Guard: Monotonic R28/R29 weapon ladders, zero slot ATK inversion, and R29 hard caps"
+      },
+      {
+        "key": "src//game//globalBalance.test.ts :: Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+        "location": "src//game//globalBalance.test.ts",
+        "name": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed"
+      },
+      {
+        "key": "src//game//globalBalance.test.ts :: Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+        "location": "src//game//globalBalance.test.ts",
+        "name": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation"
+      },
+      {
+        "key": "src//game//stage18Audit.test.ts :: Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+        "location": "src//game//stage18Audit.test.ts",
+        "name": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched"
+      },
+      {
+        "key": "src//game//stage18Audit.test.ts :: Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+        "location": "src//game//stage18Audit.test.ts",
+        "name": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility"
+      },
+      {
+        "key": "src//game//stage18Audit.test.ts :: Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+        "location": "src//game//stage18Audit.test.ts",
+        "name": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording"
+      },
+      {
+        "key": "src//game//stage18Audit.test.ts :: Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+        "location": "src//game//stage18Audit.test.ts",
+        "name": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit"
+      },
+      {
+        "key": "src//game//stage18_3a.test.ts :: Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+        "location": "src//game//stage18_3a.test.ts",
+        "name": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)"
+      },
+      {
+        "key": "src//game//stage18_3a.test.ts :: Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+        "location": "src//game//stage18_3a.test.ts",
+        "name": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility"
+      },
+      {
+        "key": "src//game//stage18_3b1.test.ts :: Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+        "location": "src//game//stage18_3b1.test.ts",
+        "name": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2.test.ts :: Stage 18.3-B-1-V2 (Task C): P1 completes V1-V10 systems + Dam Crossing + R28 breakthrough legitimately",
+        "location": "src//game//stage18_3b1_v2.test.ts",
+        "name": "Stage 18.3-B-1-V2 (Task C): P1 completes V1-V10 systems + Dam Crossing + R28 breakthrough legitimately"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2.test.ts :: Stage 18.3-B-1-V2 (Task D): P2 unlocks Sect >=3000, Pet Lv.1 active, Kunpeng Stage 4 (Stage 5 sealed), and V3-V10 Titles via official entries",
+        "location": "src//game//stage18_3b1_v2.test.ts",
+        "name": "Stage 18.3-B-1-V2 (Task D): P2 unlocks Sect >=3000, Pet Lv.1 active, Kunpeng Stage 4 (Stage 5 sealed), and V3-V10 Titles via official entries"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2.test.ts :: Stage 18.3-B-1-V2 (Tasks F & G): Q1 -> Q10 sequential unlock gates pass strictly and all 10 Q-Bosses are defeated legitimately",
+        "location": "src//game//stage18_3b1_v2.test.ts",
+        "name": "Stage 18.3-B-1-V2 (Tasks F & G): Q1 -> Q10 sequential unlock gates pass strictly and all 10 Q-Bosses are defeated legitimately"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2.test.ts :: Stage 18.3-B-1-V2 (Tasks H & I): Online vs Offline OutcomeParity matches 10/10, ProcessParity honestly distinguishes OUTCOME_ONLY, and 7 CSVs export cleanly",
+        "location": "src//game//stage18_3b1_v2.test.ts",
+        "name": "Stage 18.3-B-1-V2 (Tasks H & I): Online vs Offline OutcomeParity matches 10/10, ProcessParity honestly distinguishes OUTCOME_ONLY, and 7 CSVs export cleanly"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2_1.test.ts :: V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regression + R00 Calibration Wall",
+        "location": "src//game//stage18_3b1_v2_1.test.ts",
+        "name": "V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regression + R00 Calibration Wall"
+      },
+      {
+        "key": "src//game//stage18_3b1_v2_1_r1.test.ts :: R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & exact material/currency conservation",
+        "location": "src//game//stage18_3b1_v2_1_r1.test.ts",
+        "name": "R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & exact material/currency conservation"
+      },
+      {
+        "key": "src//game//stage18_3b3_2_pet_curve_catchup.test.ts :: B32-PARITY-01: Online vs Offline identical player XP + active pet XP + multi-pet catch-up parity",
+        "location": "src//game//stage18_3b3_2_pet_curve_catchup.test.ts",
+        "name": "B32-PARITY-01: Online vs Offline identical player XP + active pet XP + multi-pet catch-up parity"
+      },
+      {
+        "key": "src//game//stage18_3b3_2_r1_1_audit.test.ts :: R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=100k, NOT_EXHAUSTIVELY_VERIFIED >100k)",
+        "location": "src//game//stage18_3b3_2_r1_1_audit.test.ts",
+        "name": "R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=100k, NOT_EXHAUSTIVELY_VERIFIED >100k)"
+      },
+      {
+        "key": "src//game//stage18_3b3_3_pet_scale_model_b.test.ts :: B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants",
+        "location": "src//game//stage18_3b3_3_pet_scale_model_b.test.ts",
+        "name": "B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants"
+      },
+      {
+        "key": "src//game//stage18_3b3_3_pet_scale_model_b.test.ts :: B33-PERF: O(1) performance benchmarks (10,000x single pet, 3 pets, Lv.41.7M & MAX_SAFE_INTEGER)",
+        "location": "src//game//stage18_3b3_3_pet_scale_model_b.test.ts",
+        "name": "B33-PERF: O(1) performance benchmarks (10,000x single pet, 3 pets, Lv.41.7M & MAX_SAFE_INTEGER)"
+      },
+      {
+        "key": "src//game//stage18_3b3_4_pet_special_rewards.test.ts :: B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity",
+        "location": "src//game//stage18_3b3_4_pet_special_rewards.test.ts",
+        "name": "B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity"
+      },
+      {
+        "key": "src//game//stage18_3b3_4_pet_special_rewards.test.ts :: B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard)",
+        "location": "src//game//stage18_3b3_4_pet_special_rewards.test.ts",
+        "name": "B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard)"
+      },
+      {
+        "key": "src//game//stage18_3b3_4_pet_special_rewards.test.ts :: B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses",
+        "location": "src//game//stage18_3b3_4_pet_special_rewards.test.ts",
+        "name": "B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PHASE2: Independent BigInt XP conservation, multi-pet catch-up & anomaly guards",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PHASE2: Independent BigInt XP conservation, multi-pet catch-up & anomaly guards"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, R29, Copper Coffin)",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, R29, Copper Coffin)"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_final_acceptance.test.ts :: B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanilla/V11 isolation",
+        "location": "src//game//stage18_3b3_5_final_acceptance.test.ts",
+        "name": "B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanilla/V11 isolation"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_r1_1_evidence_audit.test.ts :: B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3)",
+        "location": "src//game//stage18_3b3_5_r1_1_evidence_audit.test.ts",
+        "name": "B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3)"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_r1_real_progression.test.ts :: B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_dao_1..10 + Copper Coffin online/offline & 3 styles",
+        "location": "src//game//stage18_3b3_5_r1_real_progression.test.ts",
+        "name": "B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_dao_1..10 + Copper Coffin online/offline & 3 styles"
+      },
+      {
+        "key": "src//game//stage18_3b3_5_r2_realm_breakthrough.test.ts :: B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+        "location": "src//game//stage18_3b3_5_r2_realm_breakthrough.test.ts",
+        "name": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11"
+      },
+      {
+        "key": "src//game//stage18_7_r4_current_realm_breakthrough.test.ts :: R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+        "location": "src//game//stage18_7_r4_current_realm_breakthrough.test.ts",
+        "name": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability"
+      },
+      {
+        "key": "src//game//stage_xi17_explore_stat_reward.test.ts :: V11 Explore Stat Reward Scope: 234 non-repeatable nodes + 1 puzzle have randomStatBonusPct=0.01 & incidental XP; 16 repeatables, V1-10, quests & clues untouched",
+        "location": "src//game//stage_xi17_explore_stat_reward.test.ts",
+        "name": "V11 Explore Stat Reward Scope: 234 non-repeatable nodes + 1 puzzle have randomStatBonusPct=0.01 & incidental XP; 16 repeatables, V1-10, quests & clues untouched"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a3_2.test.ts :: 3A3-2-19: Branch A preserves BEYOND_JIDAO_TIER (beyond_dao_1..10) Copper Coffin unlock with Mod ON or OFF",
+        "location": "src//game//stage_xii_batch3_3a3_2.test.ts",
+        "name": "3A3-2-19: Branch A preserves BEYOND_JIDAO_TIER (beyond_dao_1..10) Copper Coffin unlock with Mod ON or OFF"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a3_2.test.ts :: 3A3-2-38: Copper Coffin Lord supports online/offline parity only after OR gate unlocks while plateau boss stays online-only",
+        "location": "src//game//stage_xii_batch3_3a3_2.test.ts",
+        "name": "3A3-2-38: Copper Coffin Lord supports online/offline parity only after OR gate unlocks while plateau boss stays online-only"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a3_2.test.ts :: Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings & Copper Coffin OR Gate",
+        "location": "src//game//stage_xii_batch3_3a3_2.test.ts",
+        "name": "Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings & Copper Coffin OR Gate"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: T01: 真实锁定档读档全字段递归深度不变（零进度/日志/派生/未分类变异）",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "T01: 真实锁定档读档全字段递归深度不变（零进度/日志/派生/未分类变异）"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: T02: 含未同步 V2/V4/V6 旗标的合法锁定档读档后不新增地图、旗标、人物阶段、十凶资格或 Mod 桶变化",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "T02: 含未同步 V2/V4/V6 旗标的合法锁定档读档后不新增地图、旗标、人物阶段、十凶资格或 Mod 桶变化"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: T05: 即时导出严格只读——不改原对象、不写 localStorage、不更新 lastSavedAt 或 Mod 桶时间戳",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "T05: 即时导出严格只读——不改原对象、不写 localStorage、不更新 lastSavedAt 或 Mod 桶时间戳"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: T08: 所有正式读档/解析/导入入口均执行一致的锁定态隔离且零进度变异",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "T08: 所有正式读档/解析/导入入口均执行一致的锁定态隔离且零进度变异"
+      },
+      {
+        "key": "src//game//stage_xii_batch3_3a4_4_r3.test.ts :: Stage XII-BATCH3-3A4-4-R3: 终局锁定存档读档与导出全局只读修复回归测试",
+        "location": "src//game//stage_xii_batch3_3a4_4_r3.test.ts",
+        "name": "Stage XII-BATCH3-3A4-4-R3: 终局锁定存档读档与导出全局只读修复回归测试"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_design_01.test.ts :: verifies all 45 design invariants passed and zero production/C05/historical files were modified",
+        "location": "src//game//stage_xii_content_06_design_01.test.ts",
+        "name": "verifies all 45 design invariants passed and zero production/C05/historical files were modified"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_design_01.test.ts :: Stage XII-CONTENT-06-DESIGN-01 Formal Design Asset Verification",
+        "location": "src//game//stage_xii_content_06_design_01.test.ts",
+        "name": "Stage XII-CONTENT-06-DESIGN-01 Formal Design Asset Verification"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_design_04.test.ts :: Stage XII-CONTENT-06-DESIGN-04: worldview boundary, 4-tier calibration, terminal gear, and FROZEN-CONFIG handoff hold",
+        "location": "src//game//stage_xii_content_06_design_04.test.ts",
+        "name": "Stage XII-CONTENT-06-DESIGN-04: worldview boundary, 4-tier calibration, terminal gear, and FROZEN-CONFIG handoff hold"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_frozen_config_01.test.ts :: WP-F17/F19/F20/F22: D04-A01 zero-negative-balance ledger, prod ID reconciliation, anchors & IMPL-0~E handoff",
+        "location": "src//game//stage_xii_content_06_frozen_config_01.test.ts",
+        "name": "WP-F17/F19/F20/F22: D04-A01 zero-negative-balance ledger, prod ID reconciliation, anchors & IMPL-0~E handoff"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_0.test.ts :: WP-05/06: Unified permission resolver is fail-closed for all 11 unwired modules and respects endings",
+        "location": "src//game//stage_xii_content_06_impl_0.test.ts",
+        "name": "WP-05/06: Unified permission resolver is fail-closed for all 11 unwired modules and respects endings"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_0.test.ts :: WP-07/08: Legacy Copper Coffin is safely blocked online & offline and migrated without side effects",
+        "location": "src//game//stage_xii_content_06_impl_0.test.ts",
+        "name": "WP-07/08: Legacy Copper Coffin is safely blocked online & offline and migrated without side effects"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_0.test.ts :: WP-15: Hostile C06 payloads never crash, grant zero permissions/rewards, and preserve C05 state",
+        "location": "src//game//stage_xii_content_06_impl_0.test.ts",
+        "name": "WP-15: Hostile C06 payloads never crash, grant zero permissions/rewards, and preserve C05 state"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_0.test.ts :: Git baseline: main untouched & frozen/upstream design assets remain read-only",
+        "location": "src//game//stage_xii_content_06_impl_0.test.ts",
+        "name": "Git baseline: main untouched & frozen/upstream design assets remain read-only"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A01/A20: preserves REALMS=30, VOLUME12_MAPS=28, registers 9 C06 maps, 5 materials, 88 nodes, 8 puzzles, and keeps 10 future modules OFF",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A01/A20: preserves REALMS=30, VOLUME12_MAPS=28, registers 9 C06 maps, 5 materials, 88 nodes, 8 puzzles, and keeps 10 future modules OFF"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A04: unlocks EX-01 & EX-B01 naturally, blocks EX-02..EX-08 on unwired IMPL-B prereqs, and wires canTravelVolume12Map",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A04: unlocks EX-01 & EX-B01 naturally, blocks EX-02..EX-08 on unwired IMPL-B prereqs, and wires canTravelVolume12Map"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A08/A09/A11: completes EX-Q01 naturally, validates all 6 permutations of EX-Q04/05/06 -> EX-Q07 (test-injected prereqs), keeps EX-Q08 blocked & 12 side quests optional",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A08/A09/A11: completes EX-Q01 naturally, validates all 6 permutations of EX-Q04/05/06 -> EX-Q07 (test-injected prereqs), keeps EX-Q08 blocked & 12 side quests optional"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A13/A14/A15/A16: verifies 176-row registry, 100,000-pt budget partition, future reward refusal, and full-inventory atomic rollback",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A13/A14/A15/A16: verifies 176-row registry, 100,000-pt budget partition, future reward refusal, and full-inventory atomic rollback"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_a.test.ts :: WP-A18/A22 (SSR Verification): renders Volume12C06StoryPanel cleanly for both ineligible and verified true-ending states with zero fake/debug buttons",
+        "location": "src//game//stage_xii_content_06_impl_a.test.ts",
+        "name": "WP-A18/A22 (SSR Verification): renders Volume12C06StoryPanel cleanly for both ineligible and verified true-ending states with zero fake/debug buttons"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_b.test.ts :: WP-B01/B02: module wiring opens ONLY IMPL-0/A/B modules, keeps 7 future modules closed & REALMS.length === 30",
+        "location": "src//game//stage_xii_content_06_impl_b.test.ts",
+        "name": "WP-B01/B02: module wiring opens ONLY IMPL-0/A/B modules, keeps 7 future modules closed & REALMS.length === 30"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_b.test.ts :: WP-B14/B15: 176-row budget partition (156 wired / 66,000 once pts; 20 closed / 34,000 once pts) & IMPL-A blocker lift",
+        "location": "src//game//stage_xii_content_06_impl_b.test.ts",
+        "name": "WP-B14/B15: 176-row budget partition (156 wired / 66,000 once pts; 20 closed / 34,000 once pts) & IMPL-A blocker lift"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_b.test.ts :: WP-B16~B22: 6-slot & WDCS1 save/load roundtrip preserves IMPL-B progress, strips forged future tx & renders SSR UI",
+        "location": "src//game//stage_xii_content_06_impl_b.test.ts",
+        "name": "WP-B16~B22: 6-slot & WDCS1 save/load roundtrip preserves IMPL-B progress, strips forged future tx & renders SSR UI"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_c.test.ts :: T1 [WP-C00/C01]: IMPL-C module wiring is strictly 7 true / 5 false and preserves stage guardrails",
+        "location": "src//game//stage_xii_content_06_impl_c.test.ts",
+        "name": "T1 [WP-C00/C01]: IMPL-C module wiring is strictly 7 true / 5 false and preserves stage guardrails"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_c.test.ts :: T7 [WP-C20~C22]: All 6 permutations of EX-Q04/05/06 -> EX-Q07 -> EX-Q08 decouple EX-Q08 (closes C06-IB-A06) without forging Copper Coffin clears",
+        "location": "src//game//stage_xii_content_06_impl_c.test.ts",
+        "name": "T7 [WP-C20~C22]: All 6 permutations of EX-Q04/05/06 -> EX-Q07 -> EX-Q08 decouple EX-Q08 (closes C06-IB-A06) without forging Copper Coffin clears"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_c.test.ts :: T8 [WP-C23]: Combined No-Crown + No-Netherworld 5-seed route completes main-chain refinement, all 4 proofs & EX-Q08",
+        "location": "src//game//stage_xii_content_06_impl_c.test.ts",
+        "name": "T8 [WP-C23]: Combined No-Crown + No-Netherworld 5-seed route completes main-chain refinement, all 4 proofs & EX-Q08"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_c.test.ts :: T9 [WP-C24~C26]: 6-slot & WDCS1 roundtrip preservation plus SSR rendering of refinement & threeEraPrep tabs",
+        "location": "src//game//stage_xii_content_06_impl_c.test.ts",
+        "name": "T9 [WP-C24~C26]: 6-slot & WDCS1 roundtrip preservation plus SSR rendering of refinement & threeEraPrep tabs"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_d.test.ts :: T1 [WP-D01]: IMPL-D module switches are strictly 8 true / 4 false, 164/176 rows wired, 90,000 once-pts wired, REALMS=30",
+        "location": "src//game//stage_xii_content_06_impl_d.test.ts",
+        "name": "T1 [WP-D01]: IMPL-D module switches are strictly 8 true / 4 false, 164/176 rows wired, 90,000 once-pts wired, REALMS=30"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_d.test.ts :: T8 [WP-D18~D22]: First-clear (24,000 total, excludes repeat) vs repeat, marks (1/3/8/20), full-bag atomic rollback, IMPL-E equip closed, EX-Q08 chain",
+        "location": "src//game//stage_xii_content_06_impl_d.test.ts",
+        "name": "T8 [WP-D18~D22]: First-clear (24,000 total, excludes repeat) vs repeat, marks (1/3/8/20), full-bag atomic rollback, IMPL-E equip closed, EX-Q08 chain"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_impl_d.test.ts :: T10 [WP-D29]: SSR render of Volume12C06StoryPanel (copperCoffin tab + live HUD) and real onStartC06CopperCoffin callback",
+        "location": "src//game//stage_xii_content_06_impl_d.test.ts",
+        "name": "T10 [WP-D29]: SSR render of Volume12C06StoryPanel (copperCoffin tab + live HUD) and real onStartC06CopperCoffin callback"
+      },
+      {
+        "key": "src//game//stage_xii_content_06_material_economy_r1.test.ts :: R1-05: non-modified authorities preserved (idle 20/15/12/10, battle targets 85/70/60/50, legacy inventory no clawback, WDCS1)",
+        "location": "src//game//stage_xii_content_06_material_economy_r1.test.ts",
+        "name": "R1-05: non-modified authorities preserved (idle 20/15/12/10, battle targets 85/70/60/50, legacy inventory no clawback, WDCS1)"
+      }
+    ]
+  }
+}
