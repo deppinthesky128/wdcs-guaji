@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-SY01",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "domainCount": 3,
+  "maxActiveSimultaneously": 1,
+  "levels": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+  ],
+  "domains": [
+    {
+      "id": "DOM-01",
+      "name": "万道归墟领域",
+      "unlockStage": "T12",
+      "focus": "攻伐与大道融合协同"
+    },
+    {
+      "id": "DOM-02",
+      "name": "永恒真我领域",
+      "unlockStage": "T12",
+      "focus": "存在稳定与持续生存"
+    },
+    {
+      "id": "DOM-03",
+      "name": "诸世无界领域",
+      "unlockStage": "T12",
+      "focus": "规则反制与诸世适应"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "GPT_LATEST_ADJUDICATION_D01_TO_D08",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "decisions": [
+    {
+      "id": "D01",
+      "topic": "Content Count Correction",
+      "supersededValue": "AUDIT-01: 30 official maps, 12 daos",
+      "frozenValue": "32 official maps (XIII-01..32), 8 hidden maps (XIII-H01..08), 40 total maps; 6 independent worlds (excluded from 40); 9 daos (DAO-01..09); 36 basic fusions; 12 derived advanced fusions."
+    },
+    {
+      "id": "D02",
+      "topic": "Complete Gameplay Ownership",
+      "supersededValue": "Partial system mapping in AUDIT-01",
+      "frozenValue": "All 10 core gameplay pillars explicitly mapped in implementation-dag.json with phase, I/O, dependencies & exit gates."
+    },
+    {
+      "id": "D03",
+      "topic": "Transcend Mark Payment Order",
+      "supersededValue": "R2: 14 marks charged during early A1-A4 upgrades; 25 det + 6 repeats",
+      "frozenValue": "Deterministic pre-T12 supply = 40 (+15 across XIII-25..30 as 2,2,2,3,3,3); early A1-A4 cost 0 transcend_mark; 14 marks migrated to pre-T12 Seven-Authority Unification Certification (C_AUTH_UNIFY_CERT) executed BEFORE Q11 grant; breakthrough = 20; total = 34; surplus = 6; 0 mandatory repeats; zero double-charging."
+    },
+    {
+      "id": "D04",
+      "topic": "Final Trial Safety",
+      "supersededValue": "AUDIT-01 P2 reload risk",
+      "frozenValue": "FB01=T12+Q11, RB24=T12+Q12, G5 blocked zero-settlement, G6 420-660s (med 540-600s, non-fail), G7 180-420s; normal pause retains state; refresh/reload terminates attempt with zero temp inheritance; retry uses new attemptInstanceId; permanent first-clear decoupled from 512-entry txReplayLog; reload bypass risk elevated to P1."
+    },
+    {
+      "id": "D05",
+      "topic": "Save Compatibility & Downgrade Safety",
+      "supersededValue": "AUDIT-01 claimed lossless downgrade via optional field",
+      "frozenValue": "REALMS.length===30, CURRENT_SAVE_VERSION=2, 6 slots, WDCS1, optional volume13 (schemaVersion=1); downgrade MUST NOT silently drop V13 progression — requires pre-downgrade raw backup + explicit version/field guard or explicit rejection."
+    },
+    {
+      "id": "D06",
+      "topic": "Growth & Time Model",
+      "supersededValue": "R2 growth simulation mixed post-T12 world output",
+      "frozenValue": "720h ONLY as equivalent Dao-Exp scale candidate; zero real-time countdown breakthrough gate; strictly prohibit post-T12 world output in pre-T12 growth model; 3-tier growth cycles re-verified from legal pre-T12 sources only."
+    },
+    {
+      "id": "D07",
+      "topic": "Equipment & Legacy Ascension",
+      "supersededValue": "R2 prose once listed 6 ring IDs",
+      "frozenValue": "19 slots, 6 ring slots (ring1..ring6), 8 V13 ring catalog IDs (E011,E028,E029,E046,E047,E061,E062,E069), max 2 active V13 ring special primary affixes, base stats active, duplicate uniqueEffectId deduplicated; 10 V12 whitelist items, max 5 active simultaneously, zero double-rights; E072 actual paid 0 / valuation 1180."
+    },
+    {
+      "id": "D08",
+      "topic": "Offline Rules",
+      "supersededValue": "Single world clock ambiguity",
+      "frozenValue": "Main idle 24h untouched (86400s); world warehouse independent 72h (259200s); max 1 active reconstructed world + max 3 passive output worlds; settle at old snapshot before multiplier/seat change; zero duplicate claim & zero clock-rollback gain."
+    }
+  ]
+}

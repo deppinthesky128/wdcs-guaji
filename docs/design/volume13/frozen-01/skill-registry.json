@@ -1,0 +1,232 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-EC01 + CFG-E",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "totalSkills": 27,
+  "singleAuthorityTriggerRule": "Nine-Dao ultimate skills and combat skill triggers share one canonical trigger table in skill-registry.json to prevent duplicate procs.",
+  "skills": [
+    {
+      "id": "SK-01",
+      "daoId": "DAO-01",
+      "category": "basic",
+      "name": "破天一击",
+      "maxDaoOriginCost": 250,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-02",
+      "daoId": "DAO-01",
+      "category": "secret",
+      "name": "万钧破势",
+      "maxDaoOriginCost": 500,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-03",
+      "daoId": "DAO-01",
+      "category": "ultimate",
+      "name": "一力破诸天",
+      "maxDaoOriginCost": 1000,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-04",
+      "daoId": "DAO-02",
+      "category": "basic",
+      "name": "生机回流",
+      "maxDaoOriginCost": 250,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-05",
+      "daoId": "DAO-02",
+      "category": "secret",
+      "name": "万灵护体",
+      "maxDaoOriginCost": 500,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-06",
+      "daoId": "DAO-02",
+      "category": "ultimate",
+      "name": "万灵长生",
+      "maxDaoOriginCost": 1000,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-07",
+      "daoId": "DAO-03",
+      "category": "basic",
+      "name": "寂灭斩",
+      "maxDaoOriginCost": 250,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-08",
+      "daoId": "DAO-03",
+      "category": "secret",
+      "name": "终焉刻印",
+      "maxDaoOriginCost": 500,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-09",
+      "daoId": "DAO-03",
+      "category": "ultimate",
+      "name": "万物归寂",
+      "maxDaoOriginCost": 1000,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-10",
+      "daoId": "DAO-04",
+      "category": "basic",
+      "name": "时序之刃",
+      "maxDaoOriginCost": 250,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-11",
+      "daoId": "DAO-04",
+      "category": "secret",
+      "name": "古今轮转",
+      "maxDaoOriginCost": 500,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-12",
+      "daoId": "DAO-04",
+      "category": "ultimate",
+      "name": "一念万古",
+      "maxDaoOriginCost": 1000,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-13",
+      "daoId": "DAO-05",
+      "category": "basic",
+      "name": "裂界之击",
+      "maxDaoOriginCost": 250,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-14",
+      "daoId": "DAO-05",
+      "category": "secret",
+      "name": "无界穿行",
+      "maxDaoOriginCost": 500,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-15",
+      "daoId": "DAO-05",
+      "category": "ultimate",
+      "name": "诸世无距",
+      "maxDaoOriginCost": 1000,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-16",
+      "daoId": "DAO-06",
+      "category": "basic",
+      "name": "因果道印",
+      "maxDaoOriginCost": 250,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-17",
+      "daoId": "DAO-06",
+      "category": "secret",
+      "name": "万因反制",
+      "maxDaoOriginCost": 500,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-18",
+      "daoId": "DAO-06",
+      "category": "ultimate",
+      "name": "诸因皆断",
+      "maxDaoOriginCost": 1000,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-19",
+      "daoId": "DAO-07",
+      "category": "basic",
+      "name": "轮回道击",
+      "maxDaoOriginCost": 250,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-20",
+      "daoId": "DAO-07",
+      "category": "secret",
+      "name": "百世归来",
+      "maxDaoOriginCost": 500,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-21",
+      "daoId": "DAO-07",
+      "category": "ultimate",
+      "name": "万世轮回",
+      "maxDaoOriginCost": 1000,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-22",
+      "daoId": "DAO-08",
+      "category": "basic",
+      "name": "虚空湮灭",
+      "maxDaoOriginCost": 250,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-23",
+      "daoId": "DAO-08",
+      "category": "secret",
+      "name": "万法消解",
+      "maxDaoOriginCost": 500,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-24",
+      "daoId": "DAO-08",
+      "category": "ultimate",
+      "name": "万法皆空",
+      "maxDaoOriginCost": 1000,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-25",
+      "daoId": "DAO-09",
+      "category": "basic",
+      "name": "原初道光",
+      "maxDaoOriginCost": 250,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-26",
+      "daoId": "DAO-09",
+      "category": "secret",
+      "name": "万道共鸣",
+      "maxDaoOriginCost": 500,
+      "singleAuthorityTrigger": true
+    },
+    {
+      "id": "SK-27",
+      "daoId": "DAO-09",
+      "category": "ultimate",
+      "name": "一念生万道",
+      "maxDaoOriginCost": 1000,
+      "singleAuthorityTrigger": true
+    }
+  ]
+}

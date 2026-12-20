@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-CB01 + SRC-R2 + D04",
+  "evidenceTier": "THEORETICAL_MODEL",
+  "bossId": "FB01",
+  "bossName": "三世铜棺之主·终末证道",
+  "entryGate": {
+    "requiredStage": "T12",
+    "requiredQ": "Q11",
+    "g5BlockedZeroSettlement": true
+  },
+  "rb24SeparateGate": {
+    "requiredStage": "T12",
+    "requiredQ": "Q12",
+    "optionalTrialInXIII32": true
+  },
+  "durationTargets": {
+    "g6MinSec": 420,
+    "g6MaxSec": 660,
+    "g6StandardMedianTarget": "540-600s",
+    "g6R2MedianSec": 558.25,
+    "hardFailAt660s": false,
+    "g7MinSec": 180,
+    "g7MaxSec": 420,
+    "g7R2MedianSec": 206.5,
+    "fb01HpBuffProhibited": true,
+    "g7NerfProhibited": true
+  },
+  "p5Safeguards": {
+    "spiritReplenishment": true,
+    "cooldownSafeguard": true,
+    "dynamicSpiritReserve": true,
+    "distinctSevenAuthoritiesRequired": 7,
+    "r2AuthorityCycleProvenance": "THEORETICAL_SHARED_CLOCK_UNVERIFIED_RUNTIME",
+    "r2ScenariosAll7of7WithSafeguard": true
+  },
+  "lifecycleSafetyD04": {
+    "normalPauseRetainsState": true,
+    "refreshOrReloadTerminatesAttempt": true,
+    "inheritTempProgressOnReload": false,
+    "retryRequiresNewAttemptInstanceId": true,
+    "permanentFirstClearLedgerDecoupledFromTxReplayLog": true,
+    "permanentFirstClearKey": "volume13.permanentClaims.firstClearBossIds[\"FB01\"]"
+  }
+}

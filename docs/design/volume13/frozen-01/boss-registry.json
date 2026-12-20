@@ -1,0 +1,5173 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-CB01 + SRC-R2 + D04",
+  "evidenceTier": "THEORETICAL_MODEL",
+  "totalBossCount": 61,
+  "expectedCategoryBreakdown": {
+    "regional_boss": 24,
+    "chapter_boss": 7,
+    "dao_boss": 9,
+    "hidden_boss": 8,
+    "true_self_boss": 6,
+    "final_trial_boss": 1,
+    "world_boss": 6
+  },
+  "observedCategoryCountsFromR2": {
+    "regional_boss": 24,
+    "chapter_boss": 7,
+    "dao_trial_boss": 9,
+    "hidden_challenge_boss": 8,
+    "true_self_trial_boss": 6,
+    "final_trial_boss": 1,
+    "reconstructed_world_boss": 6
+  },
+  "r2SharedForwardSolverSummary": {
+    "evidenceTier": "THEORETICAL_MODEL",
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "scenarioMatrixRows": 2562,
+    "fb01G6TargetSec": {
+      "min": 420,
+      "max": 660,
+      "standardMedianTarget": "540-600s",
+      "r2ObservedMedianSec": 558.25,
+      "hardFailAt660s": false
+    },
+    "fb01G7TargetSec": {
+      "min": 180,
+      "max": 420,
+      "r2ObservedMedianSec": 206.5
+    },
+    "deathDaoBoundaryVerified": [
+      {
+        "hpRatio": 0.2501,
+        "operator": "<=",
+        "expectedTriggered": false,
+        "actualTriggered": false,
+        "dmgMult": 1,
+        "antiHealPct": 30,
+        "extraRuleVulnPct": 0
+      },
+      {
+        "hpRatio": 0.25,
+        "operator": "<=",
+        "expectedTriggered": true,
+        "actualTriggered": true,
+        "dmgMult": 1.25,
+        "antiHealPct": 30,
+        "extraRuleVulnPct": 0
+      },
+      {
+        "hpRatio": 0.2499,
+        "operator": "<=",
+        "expectedTriggered": true,
+        "actualTriggered": true,
+        "dmgMult": 1.25,
+        "antiHealPct": 30,
+        "extraRuleVulnPct": 0
+      }
+    ]
+  },
+  "bosses": [
+    {
+      "id": "RB01",
+      "category": "regional_boss",
+      "name": "高原余烬之主",
+      "targetTier": "G2",
+      "minLegalTier": "G2",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 5.878294926465397e+31,
+      "atk": 3.596008553597112e+29,
+      "def": 3.667333396226019e+29,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.6242657033654387e+30,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB02",
+      "category": "regional_boss",
+      "name": "祭坛残魂聚合体",
+      "targetTier": "G2",
+      "minLegalTier": "G2",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 5.878294926465397e+31,
+      "atk": 3.596008553597112e+29,
+      "def": 3.667333396226019e+29,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.6242657033654387e+30,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB03",
+      "category": "regional_boss",
+      "name": "万古沉寂守灵",
+      "targetTier": "G2",
+      "minLegalTier": "G2",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 5.878294926465397e+31,
+      "atk": 3.596008553597112e+29,
+      "def": 3.667333396226019e+29,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.6242657033654387e+30,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB04",
+      "category": "regional_boss",
+      "name": "岁月长河守灵",
+      "targetTier": "G2",
+      "minLegalTier": "G2",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 5.878294926465397e+31,
+      "atk": 3.596008553597112e+29,
+      "def": 3.667333396226019e+29,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.6242657033654387e+30,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB05",
+      "category": "regional_boss",
+      "name": "太古纪元战皇残影",
+      "targetTier": "G2",
+      "minLegalTier": "G2",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 5.878294926465397e+31,
+      "atk": 3.596008553597112e+29,
+      "def": 3.667333396226019e+29,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.6242657033654387e+30,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB06",
+      "category": "regional_boss",
+      "name": "未来命影",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 4.059872929138198e+32,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB07",
+      "category": "regional_boss",
+      "name": "万因海主",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 4.059872929138198e+32,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB08",
+      "category": "regional_boss",
+      "name": "命运织界者",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 4.059872929138198e+32,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB09",
+      "category": "regional_boss",
+      "name": "九转轮回守灵",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 4.059872929138198e+32,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB10",
+      "category": "regional_boss",
+      "name": "万道源海守卫",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 4.059872929138198e+32,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB11",
+      "category": "regional_boss",
+      "name": "三千道纹聚合体",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 4.059872929138198e+32,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB12",
+      "category": "regional_boss",
+      "name": "无道界皇",
+      "targetTier": "G4",
+      "minLegalTier": "G4",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 4.9322867437201144e+33,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 50,
+        "damageSec": 38,
+        "mechSec": 12,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25,
+            "end_sec": 50,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 6,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB13",
+      "category": "regional_boss",
+      "name": "诸世边界镇守者",
+      "targetTier": "G4",
+      "minLegalTier": "G4",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 4.9322867437201144e+33,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 50,
+        "damageSec": 38,
+        "mechSec": 12,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25,
+            "end_sec": 50,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 6,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB14",
+      "category": "regional_boss",
+      "name": "虚无海皇",
+      "targetTier": "G4",
+      "minLegalTier": "G4",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 4.9322867437201144e+33,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 50,
+        "damageSec": 38,
+        "mechSec": 12,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25,
+            "end_sec": 50,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 6,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB15",
+      "category": "regional_boss",
+      "name": "遗世文明守望者",
+      "targetTier": "G4",
+      "minLegalTier": "G4",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 4.9322867437201144e+33,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 50,
+        "damageSec": 38,
+        "mechSec": 12,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25,
+            "end_sec": 50,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 6,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB16",
+      "category": "regional_boss",
+      "name": "万世镜灵",
+      "targetTier": "G4",
+      "minLegalTier": "G4",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 4.9322867437201144e+33,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 50,
+        "damageSec": 38,
+        "mechSec": 12,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25,
+            "end_sec": 50,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 6,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB17",
+      "category": "regional_boss",
+      "name": "昔日道心之影",
+      "targetTier": "G4",
+      "minLegalTier": "G4",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 4.9322867437201144e+33,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 50,
+        "damageSec": 38,
+        "mechSec": 12,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25,
+            "end_sec": 50,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 6,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB18",
+      "category": "regional_boss",
+      "name": "未来道果之影",
+      "targetTier": "G5",
+      "minLegalTier": "G5",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 5.817279693447833e+34,
+      "atk": 1.0050897529828381e+32,
+      "def": 1.732372767305402e+32,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.60740623108427e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB19",
+      "category": "regional_boss",
+      "name": "原初源海巨灵",
+      "targetTier": "G5",
+      "minLegalTier": "G5",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 5.817279693447833e+34,
+      "atk": 1.0050897529828381e+32,
+      "def": 1.732372767305402e+32,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.60740623108427e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB20",
+      "category": "regional_boss",
+      "name": "葬世铜棺守灵",
+      "targetTier": "G5",
+      "minLegalTier": "G5",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 5.817279693447833e+34,
+      "atk": 1.0050897529828381e+32,
+      "def": 1.732372767305402e+32,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.60740623108427e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB21",
+      "category": "regional_boss",
+      "name": "原初记忆聚合体",
+      "targetTier": "G5",
+      "minLegalTier": "G5",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 5.817279693447833e+34,
+      "atk": 1.0050897529828381e+32,
+      "def": 1.732372767305402e+32,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.60740623108427e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB22",
+      "category": "regional_boss",
+      "name": "生死界限化身",
+      "targetTier": "G5",
+      "minLegalTier": "G5",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 5.817279693447833e+34,
+      "atk": 1.0050897529828381e+32,
+      "def": 1.732372767305402e+32,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 1.60740623108427e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB23",
+      "category": "regional_boss",
+      "name": "永恒无相",
+      "targetTier": "G6",
+      "minLegalTier": "G6",
+      "reqStage": "T-matched",
+      "reqQ": "Q-matched",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.644005467632925e+35,
+      "atk": 2.1649514990825804e+32,
+      "def": 4.0689192976823904e+32,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 51,
+        "damageSec": 39,
+        "mechSec": 12,
+        "effectiveDps": 4.542646686880451e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25.5,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25.5,
+            "end_sec": 51,
+            "dmg_sec": 19.5,
+            "mech_sec": 6,
+            "phase_duration_sec": 25.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "RB24",
+      "category": "regional_boss",
+      "name": "超脱彼岸守望者",
+      "targetTier": "G7",
+      "minLegalTier": "G7",
+      "reqStage": "T12",
+      "reqQ": "Q12",
+      "targetMin": 25,
+      "targetMax": 75,
+      "fitDmgSec": 38,
+      "mechSec": 12,
+      "shieldPct": 0.05,
+      "healPct": 0,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "初段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "终段",
+          "hpShare": 0.5,
+          "mechSec": 6,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 6.263233248237566e+35,
+      "atk": 4.331897144181076e+32,
+      "def": 1.0662376832528707e+33,
+      "healPerSec": 0,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 50,
+        "damageSec": 38,
+        "mechSec": 12,
+        "effectiveDps": 1.7306302396445908e+34,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "初段",
+            "start_sec": 0,
+            "end_sec": 25,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "终段",
+            "start_sec": 25,
+            "end_sec": 50,
+            "dmg_sec": 19,
+            "mech_sec": 6,
+            "phase_duration_sec": 25,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 56,
+      "perturbationDeltaSec": 6,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "CB01",
+      "category": "chapter_boss",
+      "name": "原初残念",
+      "targetTier": "G2",
+      "minLegalTier": "G2",
+      "reqStage": "T01",
+      "reqQ": "Q1",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 129,
+      "mechSec": 36,
+      "shieldPct": 0.08,
+      "healPct": 0.02,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.2,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P4",
+          "name": "P4",
+          "hpShare": 0.3,
+          "mechSec": 10,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.9400951456864963e+32,
+      "atk": 3.596008553597112e+29,
+      "def": 3.667333396226019e+29,
+      "healPerSec": 3.0078994506767388e+28,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 132,
+        "mechSec": 36,
+        "effectiveDps": 1.6242657033654387e+30,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 34.5,
+            "dmg_sec": 26.5,
+            "mech_sec": 8,
+            "phase_duration_sec": 34.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 34.5,
+            "end_sec": 76.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 76.5,
+            "end_sec": 118.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "P4",
+            "start_sec": 118.5,
+            "end_sec": 168,
+            "dmg_sec": 39.5,
+            "mech_sec": 10,
+            "phase_duration_sec": 49.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 188,
+      "perturbationDeltaSec": 20,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "CB02",
+      "category": "chapter_boss",
+      "name": "岁月守望者",
+      "targetTier": "G2",
+      "minLegalTier": "G2",
+      "reqStage": "T02",
+      "reqQ": "Q3",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 129,
+      "mechSec": 36,
+      "shieldPct": 0.08,
+      "healPct": 0.02,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.2,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P4",
+          "name": "P4",
+          "hpShare": 0.3,
+          "mechSec": 10,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.9400951456864963e+32,
+      "atk": 3.596008553597112e+29,
+      "def": 3.667333396226019e+29,
+      "healPerSec": 3.0078994506767388e+28,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 132,
+        "mechSec": 36,
+        "effectiveDps": 1.6242657033654387e+30,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 34.5,
+            "dmg_sec": 26.5,
+            "mech_sec": 8,
+            "phase_duration_sec": 34.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 34.5,
+            "end_sec": 76.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 76.5,
+            "end_sec": 118.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "P4",
+            "start_sec": 118.5,
+            "end_sec": 168,
+            "dmg_sec": 39.5,
+            "mech_sec": 10,
+            "phase_duration_sec": 49.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 188,
+      "perturbationDeltaSec": 20,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "CB03",
+      "category": "chapter_boss",
+      "name": "因果执掌者",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "T03",
+      "reqQ": "Q5",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 129,
+      "mechSec": 36,
+      "shieldPct": 0.08,
+      "healPct": 0.02,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.2,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P4",
+          "name": "P4",
+          "hpShare": 0.3,
+          "mechSec": 10,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.3399361312177604e+33,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 2.077420358477148e+29,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 132,
+        "mechSec": 36,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 34.5,
+            "dmg_sec": 26.5,
+            "mech_sec": 8,
+            "phase_duration_sec": 34.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 34.5,
+            "end_sec": 76.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 76.5,
+            "end_sec": 118.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "P4",
+            "start_sec": 118.5,
+            "end_sec": 168,
+            "dmg_sec": 39.5,
+            "mech_sec": 10,
+            "phase_duration_sec": 49.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 188,
+      "perturbationDeltaSec": 20,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "CB04",
+      "category": "chapter_boss",
+      "name": "大道终焉",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "T05",
+      "reqQ": "Q7",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 129,
+      "mechSec": 36,
+      "shieldPct": 0.08,
+      "healPct": 0.02,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.2,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P4",
+          "name": "P4",
+          "hpShare": 0.3,
+          "mechSec": 10,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.3399361312177604e+33,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 2.077420358477148e+29,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 132,
+        "mechSec": 36,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 34.5,
+            "dmg_sec": 26.5,
+            "mech_sec": 8,
+            "phase_duration_sec": 34.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 34.5,
+            "end_sec": 76.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 76.5,
+            "end_sec": 118.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "P4",
+            "start_sec": 118.5,
+            "end_sec": 168,
+            "dmg_sec": 39.5,
+            "mech_sec": 10,
+            "phase_duration_sec": 49.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 188,
+      "perturbationDeltaSec": 20,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "CB05",
+      "category": "chapter_boss",
+      "name": "存在吞噬者",
+      "targetTier": "G4",
+      "minLegalTier": "G4",
+      "reqStage": "T06",
+      "reqQ": "Q8",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 129,
+      "mechSec": 36,
+      "shieldPct": 0.08,
+      "healPct": 0.02,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.2,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P4",
+          "name": "P4",
+          "hpShare": 0.3,
+          "mechSec": 10,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.6278709537935905e+34,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 2.523830936114094e+30,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 132,
+        "mechSec": 36,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 34.5,
+            "dmg_sec": 26.5,
+            "mech_sec": 8,
+            "phase_duration_sec": 34.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 34.5,
+            "end_sec": 76.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 76.5,
+            "end_sec": 118.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "P4",
+            "start_sec": 118.5,
+            "end_sec": 168,
+            "dmg_sec": 39.5,
+            "mech_sec": 10,
+            "phase_duration_sec": 49.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 188,
+      "perturbationDeltaSec": 20,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "CB06",
+      "category": "chapter_boss",
+      "name": "诸世真我",
+      "targetTier": "G4",
+      "minLegalTier": "G4",
+      "reqStage": "T08",
+      "reqQ": "Q9",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 129,
+      "mechSec": 36,
+      "shieldPct": 0.08,
+      "healPct": 0.02,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.2,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P4",
+          "name": "P4",
+          "hpShare": 0.3,
+          "mechSec": 10,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.6278709537935905e+34,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 2.523830936114094e+30,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 132,
+        "mechSec": 36,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 34.5,
+            "dmg_sec": 26.5,
+            "mech_sec": 8,
+            "phase_duration_sec": 34.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 34.5,
+            "end_sec": 76.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 76.5,
+            "end_sec": 118.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "P4",
+            "start_sec": 118.5,
+            "end_sec": 168,
+            "dmg_sec": 39.5,
+            "mech_sec": 10,
+            "phase_duration_sec": 49.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 188,
+      "perturbationDeltaSec": 20,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "CB07",
+      "category": "chapter_boss",
+      "name": "原初残响",
+      "targetTier": "G5",
+      "minLegalTier": "G5",
+      "reqStage": "T10",
+      "reqQ": "Q10",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 129,
+      "mechSec": 36,
+      "shieldPct": 0.08,
+      "healPct": 0.02,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.2,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P4",
+          "name": "P4",
+          "hpShare": 0.3,
+          "mechSec": 10,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.919957442683989e+35,
+      "atk": 1.0050897529828381e+32,
+      "def": 1.732372767305402e+32,
+      "healPerSec": 2.976678205711611e+31,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 132,
+        "mechSec": 36,
+        "effectiveDps": 1.60740623108427e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 34.5,
+            "dmg_sec": 26.5,
+            "mech_sec": 8,
+            "phase_duration_sec": 34.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 34.5,
+            "end_sec": 76.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 76.5,
+            "end_sec": 118.5,
+            "dmg_sec": 33,
+            "mech_sec": 9,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "P4",
+            "start_sec": 118.5,
+            "end_sec": 168,
+            "dmg_sec": 39.5,
+            "mech_sec": 10,
+            "phase_duration_sec": 49.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 188,
+      "perturbationDeltaSec": 20,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "DT01",
+      "category": "dao_trial_boss",
+      "name": "力之大道试炼化身",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "T05+",
+      "reqQ": "Q6+",
+      "targetMin": 60,
+      "targetMax": 180,
+      "fitDmgSec": 95,
+      "mechSec": 25,
+      "shieldPct": 0.06,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 9,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.005393060281865e+33,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 1.0583084845072264e+29,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 122,
+        "damageSec": 97,
+        "mechSec": 25,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 37,
+            "dmg_sec": 29,
+            "mech_sec": 8,
+            "phase_duration_sec": 37,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 37,
+            "end_sec": 79,
+            "dmg_sec": 34,
+            "mech_sec": 8,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 79,
+            "end_sec": 122,
+            "dmg_sec": 34,
+            "mech_sec": 9,
+            "phase_duration_sec": 43,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 136.5,
+      "perturbationDeltaSec": 14.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "DT02",
+      "category": "dao_trial_boss",
+      "name": "生之大道试炼化身",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "T05+",
+      "reqQ": "Q6+",
+      "targetMin": 60,
+      "targetMax": 180,
+      "fitDmgSec": 95,
+      "mechSec": 25,
+      "shieldPct": 0.06,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 9,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.005393060281865e+33,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 1.0583084845072264e+29,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 122,
+        "damageSec": 97,
+        "mechSec": 25,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 37,
+            "dmg_sec": 29,
+            "mech_sec": 8,
+            "phase_duration_sec": 37,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 37,
+            "end_sec": 79,
+            "dmg_sec": 34,
+            "mech_sec": 8,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 79,
+            "end_sec": 122,
+            "dmg_sec": 34,
+            "mech_sec": 9,
+            "phase_duration_sec": 43,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 136.5,
+      "perturbationDeltaSec": 14.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "DT03",
+      "category": "dao_trial_boss",
+      "name": "死之大道试炼化身",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "T05+",
+      "reqQ": "Q6+",
+      "targetMin": 60,
+      "targetMax": 180,
+      "fitDmgSec": 95,
+      "mechSec": 25,
+      "shieldPct": 0.06,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 9,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.005393060281865e+33,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 1.0583084845072264e+29,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 122,
+        "damageSec": 97,
+        "mechSec": 25,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 37,
+            "dmg_sec": 29,
+            "mech_sec": 8,
+            "phase_duration_sec": 37,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 37,
+            "end_sec": 79,
+            "dmg_sec": 34,
+            "mech_sec": 8,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 79,
+            "end_sec": 122,
+            "dmg_sec": 34,
+            "mech_sec": 9,
+            "phase_duration_sec": 43,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 136.5,
+      "perturbationDeltaSec": 14.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "DT04",
+      "category": "dao_trial_boss",
+      "name": "岁月大道试炼化身",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "T05+",
+      "reqQ": "Q6+",
+      "targetMin": 60,
+      "targetMax": 180,
+      "fitDmgSec": 95,
+      "mechSec": 25,
+      "shieldPct": 0.06,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 9,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.005393060281865e+33,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 1.0583084845072264e+29,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 122,
+        "damageSec": 97,
+        "mechSec": 25,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 37,
+            "dmg_sec": 29,
+            "mech_sec": 8,
+            "phase_duration_sec": 37,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 37,
+            "end_sec": 79,
+            "dmg_sec": 34,
+            "mech_sec": 8,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 79,
+            "end_sec": 122,
+            "dmg_sec": 34,
+            "mech_sec": 9,
+            "phase_duration_sec": 43,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 136.5,
+      "perturbationDeltaSec": 14.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "DT05",
+      "category": "dao_trial_boss",
+      "name": "空间大道试炼化身",
+      "targetTier": "G4",
+      "minLegalTier": "G3",
+      "reqStage": "T05+",
+      "reqQ": "Q6+",
+      "targetMin": 60,
+      "targetMax": 180,
+      "fitDmgSec": 95,
+      "mechSec": 25,
+      "shieldPct": 0.06,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 9,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.2214389341759716e+34,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 1.2857251938694438e+30,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 122,
+        "damageSec": 97,
+        "mechSec": 25,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 37,
+            "dmg_sec": 29,
+            "mech_sec": 8,
+            "phase_duration_sec": 37,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 37,
+            "end_sec": 79,
+            "dmg_sec": 34,
+            "mech_sec": 8,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 79,
+            "end_sec": 122,
+            "dmg_sec": 34,
+            "mech_sec": 9,
+            "phase_duration_sec": 43,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 136.5,
+      "perturbationDeltaSec": 14.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "DT06",
+      "category": "dao_trial_boss",
+      "name": "因果大道试炼化身",
+      "targetTier": "G4",
+      "minLegalTier": "G3",
+      "reqStage": "T05+",
+      "reqQ": "Q6+",
+      "targetMin": 60,
+      "targetMax": 180,
+      "fitDmgSec": 95,
+      "mechSec": 25,
+      "shieldPct": 0.06,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 9,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.2214389341759716e+34,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 1.2857251938694438e+30,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 122,
+        "damageSec": 97,
+        "mechSec": 25,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 37,
+            "dmg_sec": 29,
+            "mech_sec": 8,
+            "phase_duration_sec": 37,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 37,
+            "end_sec": 79,
+            "dmg_sec": 34,
+            "mech_sec": 8,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 79,
+            "end_sec": 122,
+            "dmg_sec": 34,
+            "mech_sec": 9,
+            "phase_duration_sec": 43,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 136.5,
+      "perturbationDeltaSec": 14.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "DT07",
+      "category": "dao_trial_boss",
+      "name": "轮回大道试炼化身",
+      "targetTier": "G4",
+      "minLegalTier": "G3",
+      "reqStage": "T05+",
+      "reqQ": "Q6+",
+      "targetMin": 60,
+      "targetMax": 180,
+      "fitDmgSec": 95,
+      "mechSec": 25,
+      "shieldPct": 0.06,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 9,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.2214389341759716e+34,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 1.2857251938694438e+30,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 122,
+        "damageSec": 97,
+        "mechSec": 25,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 37,
+            "dmg_sec": 29,
+            "mech_sec": 8,
+            "phase_duration_sec": 37,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 37,
+            "end_sec": 79,
+            "dmg_sec": 34,
+            "mech_sec": 8,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 79,
+            "end_sec": 122,
+            "dmg_sec": 34,
+            "mech_sec": 9,
+            "phase_duration_sec": 43,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 136.5,
+      "perturbationDeltaSec": 14.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "DT08",
+      "category": "dao_trial_boss",
+      "name": "虚无大道试炼化身",
+      "targetTier": "G4",
+      "minLegalTier": "G3",
+      "reqStage": "T05+",
+      "reqQ": "Q6+",
+      "targetMin": 60,
+      "targetMax": 180,
+      "fitDmgSec": 95,
+      "mechSec": 25,
+      "shieldPct": 0.06,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 9,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.2214389341759716e+34,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 1.2857251938694438e+30,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 122,
+        "damageSec": 97,
+        "mechSec": 25,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 37,
+            "dmg_sec": 29,
+            "mech_sec": 8,
+            "phase_duration_sec": 37,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 37,
+            "end_sec": 79,
+            "dmg_sec": 34,
+            "mech_sec": 8,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 79,
+            "end_sec": 122,
+            "dmg_sec": 34,
+            "mech_sec": 9,
+            "phase_duration_sec": 43,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 136.5,
+      "perturbationDeltaSec": 14.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "DT09",
+      "category": "dao_trial_boss",
+      "name": "原初大道试炼化身",
+      "targetTier": "G4",
+      "minLegalTier": "G3",
+      "reqStage": "T05+",
+      "reqQ": "Q6+",
+      "targetMin": 60,
+      "targetMax": 180,
+      "fitDmgSec": 95,
+      "mechSec": 25,
+      "shieldPct": 0.06,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 8,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 9,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.2214389341759716e+34,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 1.2857251938694438e+30,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 122,
+        "damageSec": 97,
+        "mechSec": 25,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 37,
+            "dmg_sec": 29,
+            "mech_sec": 8,
+            "phase_duration_sec": 37,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 37,
+            "end_sec": 79,
+            "dmg_sec": 34,
+            "mech_sec": 8,
+            "phase_duration_sec": 42,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 79,
+            "end_sec": 122,
+            "dmg_sec": 34,
+            "mech_sec": 9,
+            "phase_duration_sec": 43,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 136.5,
+      "perturbationDeltaSec": 14.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "HC01",
+      "category": "hidden_challenge_boss",
+      "name": "隐藏秘境守界者#1",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "Hidden",
+      "reqQ": "Q-matched",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 127,
+      "mechSec": 38,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.3191619276329888e+33,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 1.5580652688578609e+29,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 130,
+        "mechSec": 38,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 51,
+            "dmg_sec": 39,
+            "mech_sec": 12,
+            "phase_duration_sec": 51,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 51,
+            "end_sec": 109.5,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 109.5,
+            "end_sec": 168,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 18.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "HC02",
+      "category": "hidden_challenge_boss",
+      "name": "隐藏秘境守界者#2",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "Hidden",
+      "reqQ": "Q-matched",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 127,
+      "mechSec": 38,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.3191619276329888e+33,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 1.5580652688578609e+29,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 130,
+        "mechSec": 38,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 51,
+            "dmg_sec": 39,
+            "mech_sec": 12,
+            "phase_duration_sec": 51,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 51,
+            "end_sec": 109.5,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 109.5,
+            "end_sec": 168,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 18.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "HC03",
+      "category": "hidden_challenge_boss",
+      "name": "隐藏秘境守界者#3",
+      "targetTier": "G3",
+      "minLegalTier": "G3",
+      "reqStage": "Hidden",
+      "reqQ": "Q-matched",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 127,
+      "mechSec": 38,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.3191619276329888e+33,
+      "atk": 1.6428957543655243e+30,
+      "def": 2.0061585146407597e+30,
+      "healPerSec": 1.5580652688578609e+29,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 130,
+        "mechSec": 38,
+        "effectiveDps": 1.12180699357766e+31,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 51,
+            "dmg_sec": 39,
+            "mech_sec": 12,
+            "phase_duration_sec": 51,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 51,
+            "end_sec": 109.5,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 109.5,
+            "end_sec": 168,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 18.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "HC04",
+      "category": "hidden_challenge_boss",
+      "name": "隐藏秘境守界者#4",
+      "targetTier": "G4",
+      "minLegalTier": "G4",
+      "reqStage": "Hidden",
+      "reqQ": "Q-matched",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 127,
+      "mechSec": 38,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.6026326444324495e+34,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 1.8928732020855702e+30,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 130,
+        "mechSec": 38,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 51,
+            "dmg_sec": 39,
+            "mech_sec": 12,
+            "phase_duration_sec": 51,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 51,
+            "end_sec": 109.5,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 109.5,
+            "end_sec": 168,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 18.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "HC05",
+      "category": "hidden_challenge_boss",
+      "name": "隐藏秘境守界者#5",
+      "targetTier": "G4",
+      "minLegalTier": "G4",
+      "reqStage": "Hidden",
+      "reqQ": "Q-matched",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 127,
+      "mechSec": 38,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.6026326444324495e+34,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 1.8928732020855702e+30,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 130,
+        "mechSec": 38,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 51,
+            "dmg_sec": 39,
+            "mech_sec": 12,
+            "phase_duration_sec": 51,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 51,
+            "end_sec": 109.5,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 109.5,
+            "end_sec": 168,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 18.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "HC06",
+      "category": "hidden_challenge_boss",
+      "name": "隐藏秘境守界者#6",
+      "targetTier": "G4",
+      "minLegalTier": "G4",
+      "reqStage": "Hidden",
+      "reqQ": "Q-matched",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 127,
+      "mechSec": 38,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.6026326444324495e+34,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 1.8928732020855702e+30,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 130,
+        "mechSec": 38,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 51,
+            "dmg_sec": 39,
+            "mech_sec": 12,
+            "phase_duration_sec": 51,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 51,
+            "end_sec": 109.5,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 109.5,
+            "end_sec": 168,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 18.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "HC07",
+      "category": "hidden_challenge_boss",
+      "name": "隐藏秘境守界者#7",
+      "targetTier": "G5",
+      "minLegalTier": "G5",
+      "reqStage": "Hidden",
+      "reqQ": "Q-matched",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 127,
+      "mechSec": 38,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.8901906606268725e+35,
+      "atk": 1.0050897529828381e+32,
+      "def": 1.732372767305402e+32,
+      "healPerSec": 2.232508654283708e+31,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 130,
+        "mechSec": 38,
+        "effectiveDps": 1.60740623108427e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 51,
+            "dmg_sec": 39,
+            "mech_sec": 12,
+            "phase_duration_sec": 51,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 51,
+            "end_sec": 109.5,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 109.5,
+            "end_sec": 168,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 18.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "HC08",
+      "category": "hidden_challenge_boss",
+      "name": "隐藏秘境守界者#8",
+      "targetTier": "G5",
+      "minLegalTier": "G5",
+      "reqStage": "Hidden",
+      "reqQ": "Q-matched",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 127,
+      "mechSec": 38,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 13,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 1.8901906606268725e+35,
+      "atk": 1.0050897529828381e+32,
+      "def": 1.732372767305402e+32,
+      "healPerSec": 2.232508654283708e+31,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 168,
+        "damageSec": 130,
+        "mechSec": 38,
+        "effectiveDps": 1.60740623108427e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 51,
+            "dmg_sec": 39,
+            "mech_sec": 12,
+            "phase_duration_sec": 51,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 51,
+            "end_sec": 109.5,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 109.5,
+            "end_sec": 168,
+            "dmg_sec": 45.5,
+            "mech_sec": 13,
+            "phase_duration_sec": 58.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 18.5,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "TS01",
+      "category": "true_self_trial_boss",
+      "name": "真我试炼镜像#1",
+      "targetTier": "G4",
+      "minLegalTier": "G4",
+      "reqStage": "T08+",
+      "reqQ": "Q9+",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 130,
+      "mechSec": 35,
+      "shieldPct": 0.07,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 11,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 12,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.6558217917309288e+34,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 1.273709070562253e+30,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 166.5,
+        "damageSec": 131.5,
+        "mechSec": 35,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 50.5,
+            "dmg_sec": 39.5,
+            "mech_sec": 11,
+            "phase_duration_sec": 50.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 50.5,
+            "end_sec": 108.5,
+            "dmg_sec": 46,
+            "mech_sec": 12,
+            "phase_duration_sec": 58,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 108.5,
+            "end_sec": 166.5,
+            "dmg_sec": 46,
+            "mech_sec": 12,
+            "phase_duration_sec": 58,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 20,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "TS02",
+      "category": "true_self_trial_boss",
+      "name": "真我试炼镜像#2",
+      "targetTier": "G4",
+      "minLegalTier": "G4",
+      "reqStage": "T08+",
+      "reqQ": "Q9+",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 130,
+      "mechSec": 35,
+      "shieldPct": 0.07,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 11,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 12,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.6558217917309288e+34,
+      "atk": 1.2884252077654787e+31,
+      "def": 1.8936447764523933e+31,
+      "healPerSec": 1.273709070562253e+30,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 166.5,
+        "damageSec": 131.5,
+        "mechSec": 35,
+        "effectiveDps": 1.3628687055016107e+32,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 50.5,
+            "dmg_sec": 39.5,
+            "mech_sec": 11,
+            "phase_duration_sec": 50.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 50.5,
+            "end_sec": 108.5,
+            "dmg_sec": 46,
+            "mech_sec": 12,
+            "phase_duration_sec": 58,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 108.5,
+            "end_sec": 166.5,
+            "dmg_sec": 46,
+            "mech_sec": 12,
+            "phase_duration_sec": 58,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 20,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "TS03",
+      "category": "true_self_trial_boss",
+      "name": "真我试炼镜像#3",
+      "targetTier": "G5",
+      "minLegalTier": "G4",
+      "reqStage": "T08+",
+      "reqQ": "Q9+",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 130,
+      "mechSec": 35,
+      "shieldPct": 0.07,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 11,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 12,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.952923458326683e+35,
+      "atk": 1.0050897529828381e+32,
+      "def": 1.732372767305402e+32,
+      "healPerSec": 1.5022488140974485e+31,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 166.5,
+        "damageSec": 131.5,
+        "mechSec": 35,
+        "effectiveDps": 1.60740623108427e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 50.5,
+            "dmg_sec": 39.5,
+            "mech_sec": 11,
+            "phase_duration_sec": 50.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 50.5,
+            "end_sec": 108.5,
+            "dmg_sec": 46,
+            "mech_sec": 12,
+            "phase_duration_sec": 58,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 108.5,
+            "end_sec": 166.5,
+            "dmg_sec": 46,
+            "mech_sec": 12,
+            "phase_duration_sec": 58,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 20,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "TS04",
+      "category": "true_self_trial_boss",
+      "name": "真我试炼镜像#4",
+      "targetTier": "G5",
+      "minLegalTier": "G4",
+      "reqStage": "T08+",
+      "reqQ": "Q9+",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 130,
+      "mechSec": 35,
+      "shieldPct": 0.07,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 11,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 12,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.952923458326683e+35,
+      "atk": 1.0050897529828381e+32,
+      "def": 1.732372767305402e+32,
+      "healPerSec": 1.5022488140974485e+31,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 166.5,
+        "damageSec": 131.5,
+        "mechSec": 35,
+        "effectiveDps": 1.60740623108427e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 50.5,
+            "dmg_sec": 39.5,
+            "mech_sec": 11,
+            "phase_duration_sec": 50.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 50.5,
+            "end_sec": 108.5,
+            "dmg_sec": 46,
+            "mech_sec": 12,
+            "phase_duration_sec": 58,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 108.5,
+            "end_sec": 166.5,
+            "dmg_sec": 46,
+            "mech_sec": 12,
+            "phase_duration_sec": 58,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 20,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "TS05",
+      "category": "true_self_trial_boss",
+      "name": "真我试炼镜像#5",
+      "targetTier": "G5",
+      "minLegalTier": "G4",
+      "reqStage": "T08+",
+      "reqQ": "Q9+",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 130,
+      "mechSec": 35,
+      "shieldPct": 0.07,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 11,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 12,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.952923458326683e+35,
+      "atk": 1.0050897529828381e+32,
+      "def": 1.732372767305402e+32,
+      "healPerSec": 1.5022488140974485e+31,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 166.5,
+        "damageSec": 131.5,
+        "mechSec": 35,
+        "effectiveDps": 1.60740623108427e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 50.5,
+            "dmg_sec": 39.5,
+            "mech_sec": 11,
+            "phase_duration_sec": 50.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 50.5,
+            "end_sec": 108.5,
+            "dmg_sec": 46,
+            "mech_sec": 12,
+            "phase_duration_sec": 58,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 108.5,
+            "end_sec": 166.5,
+            "dmg_sec": 46,
+            "mech_sec": 12,
+            "phase_duration_sec": 58,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 20,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "TS06",
+      "category": "true_self_trial_boss",
+      "name": "真我试炼镜像#6",
+      "targetTier": "G5",
+      "minLegalTier": "G4",
+      "reqStage": "T08+",
+      "reqQ": "Q9+",
+      "targetMin": 90,
+      "targetMax": 240,
+      "fitDmgSec": 130,
+      "mechSec": 35,
+      "shieldPct": 0.07,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.3,
+          "mechSec": 11,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.35,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.35,
+          "mechSec": 12,
+          "ruleCount": 1
+        }
+      ],
+      "hp": 1.952923458326683e+35,
+      "atk": 1.0050897529828381e+32,
+      "def": 1.732372767305402e+32,
+      "healPerSec": 1.5022488140974485e+31,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 166.5,
+        "damageSec": 131.5,
+        "mechSec": 35,
+        "effectiveDps": 1.60740623108427e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 50.5,
+            "dmg_sec": 39.5,
+            "mech_sec": 11,
+            "phase_duration_sec": 50.5,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 50.5,
+            "end_sec": 108.5,
+            "dmg_sec": 46,
+            "mech_sec": 12,
+            "phase_duration_sec": 58,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 108.5,
+            "end_sec": 166.5,
+            "dmg_sec": 46,
+            "mech_sec": 12,
+            "phase_duration_sec": 58,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 186.5,
+      "perturbationDeltaSec": 20,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "FB01",
+      "category": "final_trial_boss",
+      "name": "三世铜棺之主",
+      "targetTier": "G6",
+      "minLegalTier": "G6",
+      "reqStage": "T12",
+      "reqQ": "Q11",
+      "targetMin": 420,
+      "targetMax": 660,
+      "fitDmgSec": 450,
+      "mechSec": 120,
+      "shieldPct": 0.06,
+      "healPct": 0.01,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "万道寂灭",
+          "hpShare": 0.16,
+          "mechSec": 18,
+          "ruleCount": 2
+        },
+        {
+          "phase": "P2",
+          "name": "古今皆空",
+          "hpShare": 0.18,
+          "mechSec": 22,
+          "ruleCount": 2
+        },
+        {
+          "phase": "P3",
+          "name": "诸因皆断",
+          "hpShare": 0.2,
+          "mechSec": 24,
+          "ruleCount": 2
+        },
+        {
+          "phase": "P4",
+          "name": "真我不存",
+          "hpShare": 0.22,
+          "mechSec": 26,
+          "ruleCount": 2
+        },
+        {
+          "phase": "P5",
+          "name": "超脱之证",
+          "hpShare": 0.24,
+          "mechSec": 30,
+          "ruleCount": 7
+        }
+      ],
+      "hp": 1.9284820840530216e+36,
+      "atk": 2.1649514990825804e+32,
+      "def": 4.0689192976823904e+32,
+      "healPerSec": 4.285515742340048e+31,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 575.5,
+        "damageSec": 455.5,
+        "mechSec": 120,
+        "effectiveDps": 4.542646686880451e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "万道寂灭",
+            "start_sec": 0,
+            "end_sec": 91,
+            "dmg_sec": 73,
+            "mech_sec": 18,
+            "phase_duration_sec": 91,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "古今皆空",
+            "start_sec": 91,
+            "end_sec": 195,
+            "dmg_sec": 82,
+            "mech_sec": 22,
+            "phase_duration_sec": 104,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "诸因皆断",
+            "start_sec": 195,
+            "end_sec": 310,
+            "dmg_sec": 91,
+            "mech_sec": 24,
+            "phase_duration_sec": 115,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "真我不存",
+            "start_sec": 310,
+            "end_sec": 436,
+            "dmg_sec": 100,
+            "mech_sec": 26,
+            "phase_duration_sec": 126,
+            "survived": true
+          },
+          {
+            "phase": "P5",
+            "name": "超脱之证",
+            "start_sec": 436,
+            "end_sec": 575.5,
+            "dmg_sec": 109.5,
+            "mech_sec": 30,
+            "phase_duration_sec": 139.5,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 643.5,
+      "perturbationDeltaSec": 68,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "WB01",
+      "category": "reconstructed_world_boss",
+      "name": "末法终焉化身",
+      "targetTier": "G6",
+      "minLegalTier": "G6",
+      "reqStage": "T12+WS4",
+      "reqQ": "Q11+",
+      "targetMin": 120,
+      "targetMax": 300,
+      "fitDmgSec": 165,
+      "mechSec": 45,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.22,
+          "mechSec": 10,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.26,
+          "mechSec": 11,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.26,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P4",
+          "name": "P4",
+          "hpShare": 0.26,
+          "mechSec": 12,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 6.940154660511799e+35,
+      "atk": 2.1649514990825804e+32,
+      "def": 4.0689192976823904e+32,
+      "healPerSec": 6.3092315095561805e+31,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 214,
+        "damageSec": 169,
+        "mechSec": 45,
+        "effectiveDps": 4.542646686880451e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 47,
+            "dmg_sec": 37,
+            "mech_sec": 10,
+            "phase_duration_sec": 47,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 47,
+            "end_sec": 102,
+            "dmg_sec": 44,
+            "mech_sec": 11,
+            "phase_duration_sec": 55,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 102,
+            "end_sec": 158,
+            "dmg_sec": 44,
+            "mech_sec": 12,
+            "phase_duration_sec": 56,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "P4",
+            "start_sec": 158,
+            "end_sec": 214,
+            "dmg_sec": 44,
+            "mech_sec": 12,
+            "phase_duration_sec": 56,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 239,
+      "perturbationDeltaSec": 25,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "WB02",
+      "category": "reconstructed_world_boss",
+      "name": "永夜界主",
+      "targetTier": "G6",
+      "minLegalTier": "G6",
+      "reqStage": "T12+WS4",
+      "reqQ": "Q11+",
+      "targetMin": 120,
+      "targetMax": 300,
+      "fitDmgSec": 165,
+      "mechSec": 45,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.22,
+          "mechSec": 10,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.26,
+          "mechSec": 11,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.26,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P4",
+          "name": "P4",
+          "hpShare": 0.26,
+          "mechSec": 12,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 6.940154660511799e+35,
+      "atk": 2.1649514990825804e+32,
+      "def": 4.0689192976823904e+32,
+      "healPerSec": 6.3092315095561805e+31,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 214,
+        "damageSec": 169,
+        "mechSec": 45,
+        "effectiveDps": 4.542646686880451e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 47,
+            "dmg_sec": 37,
+            "mech_sec": 10,
+            "phase_duration_sec": 47,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 47,
+            "end_sec": 102,
+            "dmg_sec": 44,
+            "mech_sec": 11,
+            "phase_duration_sec": 55,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 102,
+            "end_sec": 158,
+            "dmg_sec": 44,
+            "mech_sec": 12,
+            "phase_duration_sec": 56,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "P4",
+            "start_sec": 158,
+            "end_sec": 214,
+            "dmg_sec": 44,
+            "mech_sec": 12,
+            "phase_duration_sec": 56,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 239,
+      "perturbationDeltaSec": 25,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "WB03",
+      "category": "reconstructed_world_boss",
+      "name": "百世宿命之灵",
+      "targetTier": "G6",
+      "minLegalTier": "G6",
+      "reqStage": "T12+WS4",
+      "reqQ": "Q11+",
+      "targetMin": 120,
+      "targetMax": 300,
+      "fitDmgSec": 165,
+      "mechSec": 45,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.22,
+          "mechSec": 10,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.26,
+          "mechSec": 11,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.26,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P4",
+          "name": "P4",
+          "hpShare": 0.26,
+          "mechSec": 12,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 6.940154660511799e+35,
+      "atk": 2.1649514990825804e+32,
+      "def": 4.0689192976823904e+32,
+      "healPerSec": 6.3092315095561805e+31,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 214,
+        "damageSec": 169,
+        "mechSec": 45,
+        "effectiveDps": 4.542646686880451e+33,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 47,
+            "dmg_sec": 37,
+            "mech_sec": 10,
+            "phase_duration_sec": 47,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 47,
+            "end_sec": 102,
+            "dmg_sec": 44,
+            "mech_sec": 11,
+            "phase_duration_sec": 55,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 102,
+            "end_sec": 158,
+            "dmg_sec": 44,
+            "mech_sec": 12,
+            "phase_duration_sec": 56,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "P4",
+            "start_sec": 158,
+            "end_sec": 214,
+            "dmg_sec": 44,
+            "mech_sec": 12,
+            "phase_duration_sec": 56,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 239,
+      "perturbationDeltaSec": 25,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "WB04",
+      "category": "reconstructed_world_boss",
+      "name": "万灵寂灭化身",
+      "targetTier": "G7",
+      "minLegalTier": "G6",
+      "reqStage": "T12+WS4",
+      "reqQ": "Q11+",
+      "targetMin": 120,
+      "targetMax": 300,
+      "fitDmgSec": 165,
+      "mechSec": 45,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.22,
+          "mechSec": 10,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.26,
+          "mechSec": 11,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.26,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P4",
+          "name": "P4",
+          "hpShare": 0.26,
+          "mechSec": 12,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 2.644018421679236e+36,
+      "atk": 4.331897144181076e+32,
+      "def": 1.0662376832528707e+33,
+      "healPerSec": 2.4036531106174874e+32,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 214,
+        "damageSec": 169,
+        "mechSec": 45,
+        "effectiveDps": 1.7306302396445908e+34,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 47,
+            "dmg_sec": 37,
+            "mech_sec": 10,
+            "phase_duration_sec": 47,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 47,
+            "end_sec": 102,
+            "dmg_sec": 44,
+            "mech_sec": 11,
+            "phase_duration_sec": 55,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 102,
+            "end_sec": 158,
+            "dmg_sec": 44,
+            "mech_sec": 12,
+            "phase_duration_sec": 56,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "P4",
+            "start_sec": 158,
+            "end_sec": 214,
+            "dmg_sec": 44,
+            "mech_sec": 12,
+            "phase_duration_sec": 56,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 239,
+      "perturbationDeltaSec": 25,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "WB05",
+      "category": "reconstructed_world_boss",
+      "name": "无道界灵",
+      "targetTier": "G7",
+      "minLegalTier": "G6",
+      "reqStage": "T12+WS4",
+      "reqQ": "Q11+",
+      "targetMin": 120,
+      "targetMax": 300,
+      "fitDmgSec": 165,
+      "mechSec": 45,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.22,
+          "mechSec": 10,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.26,
+          "mechSec": 11,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.26,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P4",
+          "name": "P4",
+          "hpShare": 0.26,
+          "mechSec": 12,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 2.644018421679236e+36,
+      "atk": 4.331897144181076e+32,
+      "def": 1.0662376832528707e+33,
+      "healPerSec": 2.4036531106174874e+32,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 214,
+        "damageSec": 169,
+        "mechSec": 45,
+        "effectiveDps": 1.7306302396445908e+34,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 47,
+            "dmg_sec": 37,
+            "mech_sec": 10,
+            "phase_duration_sec": 47,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 47,
+            "end_sec": 102,
+            "dmg_sec": 44,
+            "mech_sec": 11,
+            "phase_duration_sec": 55,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 102,
+            "end_sec": 158,
+            "dmg_sec": 44,
+            "mech_sec": 12,
+            "phase_duration_sec": 56,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "P4",
+            "start_sec": 158,
+            "end_sec": 214,
+            "dmg_sec": 44,
+            "mech_sec": 12,
+            "phase_duration_sec": 56,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 239,
+      "perturbationDeltaSec": 25,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    },
+    {
+      "id": "WB06",
+      "category": "reconstructed_world_boss",
+      "name": "原初失序化身",
+      "targetTier": "G7",
+      "minLegalTier": "G6",
+      "reqStage": "T12+WS4",
+      "reqQ": "Q11+",
+      "targetMin": 120,
+      "targetMax": 300,
+      "fitDmgSec": 165,
+      "mechSec": 45,
+      "shieldPct": 0.08,
+      "healPct": 0.015,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "P1",
+          "hpShare": 0.22,
+          "mechSec": 10,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P2",
+          "name": "P2",
+          "hpShare": 0.26,
+          "mechSec": 11,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P3",
+          "name": "P3",
+          "hpShare": 0.26,
+          "mechSec": 12,
+          "ruleCount": 1
+        },
+        {
+          "phase": "P4",
+          "name": "P4",
+          "hpShare": 0.26,
+          "mechSec": 12,
+          "ruleCount": 2
+        }
+      ],
+      "hp": 2.644018421679236e+36,
+      "atk": 4.331897144181076e+32,
+      "def": 1.0662376832528707e+33,
+      "healPerSec": 2.4036531106174874e+32,
+      "forwardEvalTargetTier": {
+        "won": true,
+        "failReason": "NONE",
+        "totalTtkSec": 214,
+        "damageSec": 169,
+        "mechSec": 45,
+        "effectiveDps": 1.7306302396445908e+34,
+        "phaseLogs": [
+          {
+            "phase": "P1",
+            "name": "P1",
+            "start_sec": 0,
+            "end_sec": 47,
+            "dmg_sec": 37,
+            "mech_sec": 10,
+            "phase_duration_sec": 47,
+            "survived": true
+          },
+          {
+            "phase": "P2",
+            "name": "P2",
+            "start_sec": 47,
+            "end_sec": 102,
+            "dmg_sec": 44,
+            "mech_sec": 11,
+            "phase_duration_sec": 55,
+            "survived": true
+          },
+          {
+            "phase": "P3",
+            "name": "P3",
+            "start_sec": 102,
+            "end_sec": 158,
+            "dmg_sec": 44,
+            "mech_sec": 12,
+            "phase_duration_sec": 56,
+            "survived": true
+          },
+          {
+            "phase": "P4",
+            "name": "P4",
+            "start_sec": 158,
+            "end_sec": 214,
+            "dmg_sec": 44,
+            "mech_sec": 12,
+            "phase_duration_sec": 56,
+            "survived": true
+          }
+        ]
+      },
+      "perturbationPlus15HpTtkSec": 239,
+      "perturbationDeltaSec": 25,
+      "provenance": "THEORETICAL_FORWARD_SOLVER_UNVERIFIED_RUNTIME",
+      "evidenceTier": "THEORETICAL_MODEL"
+    }
+  ]
+}

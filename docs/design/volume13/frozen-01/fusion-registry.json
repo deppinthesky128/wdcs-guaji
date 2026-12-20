@@ -1,0 +1,331 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-SY01 + SRC-CB01 + D01",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "basicFusionCount": 36,
+  "advancedFusionCount": 12,
+  "allAdvancedDerivedFromBasic": true,
+  "basicFusions": [
+    {
+      "id": "FUS-B01",
+      "daoA": "DAO-01",
+      "daoB": "DAO-02",
+      "name": "力之·生之融合"
+    },
+    {
+      "id": "FUS-B02",
+      "daoA": "DAO-01",
+      "daoB": "DAO-03",
+      "name": "力之·死之融合"
+    },
+    {
+      "id": "FUS-B03",
+      "daoA": "DAO-01",
+      "daoB": "DAO-04",
+      "name": "力之·岁月融合"
+    },
+    {
+      "id": "FUS-B04",
+      "daoA": "DAO-01",
+      "daoB": "DAO-05",
+      "name": "力之·空间融合"
+    },
+    {
+      "id": "FUS-B05",
+      "daoA": "DAO-01",
+      "daoB": "DAO-06",
+      "name": "力之·因果融合"
+    },
+    {
+      "id": "FUS-B06",
+      "daoA": "DAO-01",
+      "daoB": "DAO-07",
+      "name": "力之·轮回融合"
+    },
+    {
+      "id": "FUS-B07",
+      "daoA": "DAO-01",
+      "daoB": "DAO-08",
+      "name": "力之·虚无融合"
+    },
+    {
+      "id": "FUS-B08",
+      "daoA": "DAO-01",
+      "daoB": "DAO-09",
+      "name": "力之·原初融合"
+    },
+    {
+      "id": "FUS-B09",
+      "daoA": "DAO-02",
+      "daoB": "DAO-03",
+      "name": "生之·死之融合"
+    },
+    {
+      "id": "FUS-B10",
+      "daoA": "DAO-02",
+      "daoB": "DAO-04",
+      "name": "生之·岁月融合"
+    },
+    {
+      "id": "FUS-B11",
+      "daoA": "DAO-02",
+      "daoB": "DAO-05",
+      "name": "生之·空间融合"
+    },
+    {
+      "id": "FUS-B12",
+      "daoA": "DAO-02",
+      "daoB": "DAO-06",
+      "name": "生之·因果融合"
+    },
+    {
+      "id": "FUS-B13",
+      "daoA": "DAO-02",
+      "daoB": "DAO-07",
+      "name": "生之·轮回融合"
+    },
+    {
+      "id": "FUS-B14",
+      "daoA": "DAO-02",
+      "daoB": "DAO-08",
+      "name": "生之·虚无融合"
+    },
+    {
+      "id": "FUS-B15",
+      "daoA": "DAO-02",
+      "daoB": "DAO-09",
+      "name": "生之·原初融合"
+    },
+    {
+      "id": "FUS-B16",
+      "daoA": "DAO-03",
+      "daoB": "DAO-04",
+      "name": "死之·岁月融合"
+    },
+    {
+      "id": "FUS-B17",
+      "daoA": "DAO-03",
+      "daoB": "DAO-05",
+      "name": "死之·空间融合"
+    },
+    {
+      "id": "FUS-B18",
+      "daoA": "DAO-03",
+      "daoB": "DAO-06",
+      "name": "死之·因果融合"
+    },
+    {
+      "id": "FUS-B19",
+      "daoA": "DAO-03",
+      "daoB": "DAO-07",
+      "name": "死之·轮回融合"
+    },
+    {
+      "id": "FUS-B20",
+      "daoA": "DAO-03",
+      "daoB": "DAO-08",
+      "name": "死之·虚无融合"
+    },
+    {
+      "id": "FUS-B21",
+      "daoA": "DAO-03",
+      "daoB": "DAO-09",
+      "name": "死之·原初融合"
+    },
+    {
+      "id": "FUS-B22",
+      "daoA": "DAO-04",
+      "daoB": "DAO-05",
+      "name": "岁月·空间融合"
+    },
+    {
+      "id": "FUS-B23",
+      "daoA": "DAO-04",
+      "daoB": "DAO-06",
+      "name": "岁月·因果融合"
+    },
+    {
+      "id": "FUS-B24",
+      "daoA": "DAO-04",
+      "daoB": "DAO-07",
+      "name": "岁月·轮回融合"
+    },
+    {
+      "id": "FUS-B25",
+      "daoA": "DAO-04",
+      "daoB": "DAO-08",
+      "name": "岁月·虚无融合"
+    },
+    {
+      "id": "FUS-B26",
+      "daoA": "DAO-04",
+      "daoB": "DAO-09",
+      "name": "岁月·原初融合"
+    },
+    {
+      "id": "FUS-B27",
+      "daoA": "DAO-05",
+      "daoB": "DAO-06",
+      "name": "空间·因果融合"
+    },
+    {
+      "id": "FUS-B28",
+      "daoA": "DAO-05",
+      "daoB": "DAO-07",
+      "name": "空间·轮回融合"
+    },
+    {
+      "id": "FUS-B29",
+      "daoA": "DAO-05",
+      "daoB": "DAO-08",
+      "name": "空间·虚无融合"
+    },
+    {
+      "id": "FUS-B30",
+      "daoA": "DAO-05",
+      "daoB": "DAO-09",
+      "name": "空间·原初融合"
+    },
+    {
+      "id": "FUS-B31",
+      "daoA": "DAO-06",
+      "daoB": "DAO-07",
+      "name": "因果·轮回融合"
+    },
+    {
+      "id": "FUS-B32",
+      "daoA": "DAO-06",
+      "daoB": "DAO-08",
+      "name": "因果·虚无融合"
+    },
+    {
+      "id": "FUS-B33",
+      "daoA": "DAO-06",
+      "daoB": "DAO-09",
+      "name": "因果·原初融合"
+    },
+    {
+      "id": "FUS-B34",
+      "daoA": "DAO-07",
+      "daoB": "DAO-08",
+      "name": "轮回·虚无融合"
+    },
+    {
+      "id": "FUS-B35",
+      "daoA": "DAO-07",
+      "daoB": "DAO-09",
+      "name": "轮回·原初融合"
+    },
+    {
+      "id": "FUS-B36",
+      "daoA": "DAO-08",
+      "daoB": "DAO-09",
+      "name": "虚无·原初融合"
+    }
+  ],
+  "advancedFusions": [
+    {
+      "id": "FUS-A01",
+      "derivedFromBasicFusionId": "FUS-B01",
+      "unlockDaoLevel": "D7",
+      "unlockMap": "XIII-16",
+      "name": "力之·生之融合·高阶奥义",
+      "costDaoOrigin": 500
+    },
+    {
+      "id": "FUS-A02",
+      "derivedFromBasicFusionId": "FUS-B02",
+      "unlockDaoLevel": "D7",
+      "unlockMap": "XIII-16",
+      "name": "力之·死之融合·高阶奥义",
+      "costDaoOrigin": 500
+    },
+    {
+      "id": "FUS-A03",
+      "derivedFromBasicFusionId": "FUS-B03",
+      "unlockDaoLevel": "D7",
+      "unlockMap": "XIII-16",
+      "name": "力之·岁月融合·高阶奥义",
+      "costDaoOrigin": 500
+    },
+    {
+      "id": "FUS-A04",
+      "derivedFromBasicFusionId": "FUS-B04",
+      "unlockDaoLevel": "D7",
+      "unlockMap": "XIII-16",
+      "name": "力之·空间融合·高阶奥义",
+      "costDaoOrigin": 500
+    },
+    {
+      "id": "FUS-A05",
+      "derivedFromBasicFusionId": "FUS-B05",
+      "unlockDaoLevel": "D7",
+      "unlockMap": "XIII-16",
+      "name": "力之·因果融合·高阶奥义",
+      "costDaoOrigin": 500
+    },
+    {
+      "id": "FUS-A06",
+      "derivedFromBasicFusionId": "FUS-B06",
+      "unlockDaoLevel": "D7",
+      "unlockMap": "XIII-16",
+      "name": "力之·轮回融合·高阶奥义",
+      "costDaoOrigin": 500
+    },
+    {
+      "id": "FUS-A07",
+      "derivedFromBasicFusionId": "FUS-B07",
+      "unlockDaoLevel": "D7",
+      "unlockMap": "XIII-16",
+      "name": "力之·虚无融合·高阶奥义",
+      "costDaoOrigin": 500
+    },
+    {
+      "id": "FUS-A08",
+      "derivedFromBasicFusionId": "FUS-B08",
+      "unlockDaoLevel": "D7",
+      "unlockMap": "XIII-16",
+      "name": "力之·原初融合·高阶奥义",
+      "costDaoOrigin": 500
+    },
+    {
+      "id": "FUS-A09",
+      "derivedFromBasicFusionId": "FUS-B09",
+      "unlockDaoLevel": "D7",
+      "unlockMap": "XIII-16",
+      "name": "生之·死之融合·高阶奥义",
+      "costDaoOrigin": 500
+    },
+    {
+      "id": "FUS-A10",
+      "derivedFromBasicFusionId": "FUS-B10",
+      "unlockDaoLevel": "D7",
+      "unlockMap": "XIII-16",
+      "name": "生之·岁月融合·高阶奥义",
+      "costDaoOrigin": 500
+    },
+    {
+      "id": "FUS-A11",
+      "derivedFromBasicFusionId": "FUS-B11",
+      "unlockDaoLevel": "D7",
+      "unlockMap": "XIII-16",
+      "name": "生之·空间融合·高阶奥义",
+      "costDaoOrigin": 500
+    },
+    {
+      "id": "FUS-A12",
+      "derivedFromBasicFusionId": "FUS-B12",
+      "unlockDaoLevel": "D7",
+      "unlockMap": "XIII-16",
+      "name": "生之·因果融合·高阶奥义",
+      "costDaoOrigin": 500
+    }
+  ]
+}

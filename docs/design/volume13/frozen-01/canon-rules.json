@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-WV01 + SRC-RM01 + D01..D08",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "hardInvariants": {
+    "REALMS_length": 30,
+    "R00_to_R29_backwardCompatible": true,
+    "CURRENT_SAVE_VERSION": 2,
+    "MAX_SAVE_SLOTS": 6,
+    "saveEncryptionFormat": "WDCS1",
+    "equipmentSlotCount": 19,
+    "ringSlotCount": 6,
+    "maxActiveV13RingSpecialAffixes": 2,
+    "maxActiveLegacyAscensionRights": 5,
+    "attackIntervalFloorSec": 0.35,
+    "mainIdleOfflineCapSec": 86400,
+    "worldWarehouseCapSec": 259200,
+    "maxActiveReconstructedWorlds": 1,
+    "maxPassiveOutputWorlds": 3,
+    "normalMainlineRequiresHiddenMaps": false,
+    "v13EntryRequiresV12C06CopperCoffinTier4": false,
+    "hiddenEndingRequiresFullCollection": false,
+    "mandatoryRealTimeWaitGateAllowed": false,
+    "postT12WorldOutputAllowedBeforeT12": false
+  }
+}

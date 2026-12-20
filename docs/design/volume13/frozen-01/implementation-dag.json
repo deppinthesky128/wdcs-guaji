@@ -1,0 +1,148 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "GPT_LATEST_ADJUDICATION_CFG_I + D02",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "requiredCoreSystems": [
+    "world_exploration",
+    "causal_tree",
+    "nine_daos",
+    "dao_fusions",
+    "seven_authorities",
+    "true_self_trials",
+    "legacy_steles",
+    "three_domains",
+    "six_world_reconstruction",
+    "three_endings"
+  ],
+  "phases": [
+    {
+      "id": "XIII-FROZEN-01",
+      "name": "全系统正式配置、设计权威与工程契约冻结",
+      "dependsOn": [],
+      "systemsOwned": [],
+      "exitGate": "34 frozen assets + 13/13 NC-F + R2 28/28 + dual-empty-dir determinism"
+    },
+    {
+      "id": "IMPL-0",
+      "name": "基础架构、存档与事务",
+      "dependsOn": [
+        "XIII-FROZEN-01"
+      ],
+      "systemsOwned": [
+        "save_schema",
+        "transaction_kernel",
+        "downgrade_backup_guard"
+      ],
+      "exitGate": "0 new TS errors + test:save-safety 17/17 + V13 migration & tx tests 100%"
+    },
+    {
+      "id": "IMPL-1",
+      "name": "境界、权限与经济",
+      "dependsOn": [
+        "IMPL-0"
+      ],
+      "systemsOwned": [
+        "realm_t00_t12",
+        "permission_q0_q12",
+        "proofs_p01_p07",
+        "economy_ledger_and_cert"
+      ],
+      "exitGate": "REALMS.length===30 + C_AUTH_UNIFY_CERT before Q11 + 8-res prefix >= 0"
+    },
+    {
+      "id": "IMPL-2",
+      "name": "探索、因果、大道、融合、权能与构筑",
+      "dependsOn": [
+        "IMPL-1"
+      ],
+      "systemsOwned": [
+        "world_exploration",
+        "causal_tree",
+        "nine_daos",
+        "dao_fusions",
+        "seven_authorities",
+        "build_presets"
+      ],
+      "exitGate": "4 states + 4 anchors + 84 causal nodes + 9 daos + 36/12 fusions + 7 auths A0-A5"
+    },
+    {
+      "id": "IMPL-3",
+      "name": "战斗、装备、功法、技能及历史升华",
+      "dependsOn": [
+        "IMPL-2"
+      ],
+      "systemsOwned": [
+        "combat_61_bosses",
+        "fb01_state_machine",
+        "equipment_72_and_8_rings",
+        "techniques_36",
+        "skills_27",
+        "legacy_ascension_10"
+      ],
+      "exitGate": "0.35s floor + max-2 ring affix + max-5 ascension + G5 block + FB01 reload terminate"
+    },
+    {
+      "id": "IMPL-4",
+      "name": "真我、历史传承、世界重构、领域与结局",
+      "dependsOn": [
+        "IMPL-3"
+      ],
+      "systemsOwned": [
+        "true_self_trials",
+        "legacy_steles",
+        "six_world_reconstruction",
+        "three_domains",
+        "three_endings"
+      ],
+      "exitGate": "6 trials + 13 steles + 6 worlds (1 active/3 passive/72h) + 3 domains + 3 endings"
+    },
+    {
+      "id": "IMPL-5",
+      "name": "UI、自动化与系统整合",
+      "dependsOn": [
+        "IMPL-4"
+      ],
+      "systemsOwned": [
+        "lazy_volume13_view",
+        "final_trial_hud",
+        "world_settlement_panel",
+        "auto_strategies"
+      ],
+      "exitGate": "vite build pass + initial bundle delta <= 30KB + E2E UI smoke"
+    },
+    {
+      "id": "CONTENT-01..08",
+      "name": "八篇完整内容填充（XIII-01..32 + XIII-H01..08）",
+      "dependsOn": [
+        "IMPL-5"
+      ],
+      "systemsOwned": [
+        "32_official_maps",
+        "8_hidden_maps",
+        "64_main_quests",
+        "80_side_quests",
+        "560_explore_nodes",
+        "120_regular_monsters"
+      ],
+      "exitGate": "All 8 chapters playable, deterministic 40 transcend_mark supply verified in runtime"
+    },
+    {
+      "id": "XIII-FINAL",
+      "name": "全卷四层闭环实测与发布门禁",
+      "dependsOn": [
+        "CONTENT-01..08"
+      ],
+      "systemsOwned": [
+        "four_layer_closed_loop_audit"
+      ],
+      "exitGate": "test:v13-gates 100% + V12 closure 7/7 + test:save-safety 17/17 + runtime G6/G7 verified"
+    }
+  ]
+}

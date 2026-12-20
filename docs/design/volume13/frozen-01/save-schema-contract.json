@@ -1,0 +1,92 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "AUDIT-01 + D04 + D05 + CFG-H",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "hostSaveVersion": 2,
+  "hostMaxSlots": 6,
+  "hostEncryptionFormat": "WDCS1",
+  "v13InternalSchemaVersion": 1,
+  "downgradeSafetyPolicyD05": {
+    "claimsLosslessDowngradeByOptionalFieldAlone": false,
+    "mandatoryPolicy": "If an older binary cannot preserve GameState.volume13, it MUST NOT silently overwrite and erase V13 progress. Before any downgrade load/save, create an immutable pre-downgrade raw backup in slot backup namespace and explicitly warn/reject write-back unless user confirms archive export.",
+    "silentV13LossProhibited": true
+  },
+  "permanentClaimsVsTxReplaySeparation": {
+    "permanentClaimsLedger": "volume13.permanentClaims (firstClearBossIds, firstClearChapterRewards, unificationCertCompleted, legacySteleClaimedIds, transferredRightsTokens, endingClaimedIds) — NEVER evicted or bounded.",
+    "boundedTxReplayLog": "volume13.txReplayLog (max 512 entries) — auxiliary recent-tx dedup ONLY; NEVER sole source of truth for any permanent reward."
+  },
+  "payloadBudgetCandidate": {
+    "targetDeltaKb": 20,
+    "hardRule": "20KB is a candidate performance target; NEVER delete permanentClaims or required history to force-fit 20KB."
+  },
+  "fields": {
+    "schemaVersion": {
+      "type": "number",
+      "default": 1,
+      "range": "1",
+      "recovery": "reject unknown >1; normalize missing to 1"
+    },
+    "unlocked": {
+      "type": "boolean",
+      "default": false,
+      "recovery": "cross-check host realmIndex===29 && V12 C06 ended"
+    },
+    "realmStage": {
+      "type": "\"T00\"..\"T12\"",
+      "default": "T00",
+      "recovery": "clamp to highest verified breakthrough"
+    },
+    "authorityTier": {
+      "type": "\"Q0\"..\"Q12\"",
+      "default": "Q0",
+      "recovery": "never grant Q11 without C_AUTH_UNIFY_CERT; never grant Q12 without FB01 firstClear"
+    },
+    "daoExp": {
+      "type": "string (BigInt decimal)",
+      "default": "\"0\"",
+      "recovery": "parse BigInt >= 0n"
+    },
+    "currencies": {
+      "type": "Record<8 V13 currencies, number>",
+      "default": "all 0",
+      "recovery": "clamp NaN/negative to 0"
+    },
+    "permanentClaims": {
+      "type": "PermanentClaimsLedger",
+      "default": "empty sets",
+      "recovery": "never truncate"
+    },
+    "ringPolicy": {
+      "type": "{ activeV13PrimaryRingSlots: EquipmentSlot[] }",
+      "default": "[]",
+      "recovery": "truncate to max 2 valid ring1..ring6 slots"
+    },
+    "legacyAscension": {
+      "type": "{ ascendedIds: string[]; activeIds: string[] }",
+      "default": "empty",
+      "recovery": "whitelist filter (10) & activeIds <= 5"
+    },
+    "worlds": {
+      "type": "Record<RW01..RW06, WorldState>",
+      "default": "unreconstructed",
+      "recovery": "enforce active <= 1, passive <= 3, clock rollback clamp 0"
+    },
+    "finalTrialRuntime": {
+      "type": "{ attemptInstanceId: string | null; phase: number | null; paused: boolean }",
+      "default": "null",
+      "recovery": "on page refresh/reload safely terminate attempt with zero temp inheritance"
+    },
+    "txReplayLog": {
+      "type": "Record<string, number>",
+      "default": "{}",
+      "recovery": "bounded 512 LRU auxiliary only"
+    }
+  }
+}

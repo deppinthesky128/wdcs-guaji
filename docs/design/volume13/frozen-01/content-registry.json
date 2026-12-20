@@ -1,0 +1,437 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-WV01 + SRC-WV02 + D01",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "totals": {
+    "chapters": 8,
+    "officialMaps": 32,
+    "hiddenMaps": 8,
+    "totalMaps": 40,
+    "reconstructedWorldsExcludedFromMaps": 6,
+    "mainQuests": 64,
+    "sideQuests": 80,
+    "hiddenQuestChains": 8,
+    "explorationNodes": 560,
+    "causalTreeLogicNodesExcludedFromExploreNodes": 84,
+    "hiddenEvents": 48,
+    "repeatableEvents": 40,
+    "regularMonsters": 120,
+    "bosses": 61
+  },
+  "taxonomySeparationRule": "Exploration nodes (560) include regular(160)+echo(80)+fate(64)+dao(64)+void(56)+mechanism(48)+hidden(48)+repeatable(40)=560. The 84 causal tree logic nodes, quest stages, and 6 reconstructed world instances are strictly separate registries and NEVER double-counted into 560 or 40.",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "第一篇·高原余烬",
+      "maps": [
+        "XIII-01",
+        "XIII-02",
+        "XIII-03",
+        "XIII-04"
+      ],
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 10,
+      "contentStatus": "FROZEN_BUDGET_DETAILED_IN_CONTENT_01"
+    },
+    {
+      "chapter": 2,
+      "title": "第二篇·万古岁月",
+      "maps": [
+        "XIII-05",
+        "XIII-06",
+        "XIII-07",
+        "XIII-08"
+      ],
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 10,
+      "contentStatus": "FROZEN_BUDGET_DETAILED_IN_CONTENT_02"
+    },
+    {
+      "chapter": 3,
+      "title": "第三篇·诸世因果",
+      "maps": [
+        "XIII-09",
+        "XIII-10",
+        "XIII-11",
+        "XIII-12"
+      ],
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 10,
+      "contentStatus": "FROZEN_BUDGET_DETAILED_IN_CONTENT_03"
+    },
+    {
+      "chapter": 4,
+      "title": "第四篇·大道尽头",
+      "maps": [
+        "XIII-13",
+        "XIII-14",
+        "XIII-15",
+        "XIII-16"
+      ],
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 10,
+      "contentStatus": "FROZEN_BUDGET_DETAILED_IN_CONTENT_04"
+    },
+    {
+      "chapter": 5,
+      "title": "第五篇·诸世之外",
+      "maps": [
+        "XIII-17",
+        "XIII-18",
+        "XIII-19",
+        "XIII-20"
+      ],
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 10,
+      "contentStatus": "FROZEN_BUDGET_DETAILED_IN_CONTENT_05"
+    },
+    {
+      "chapter": 6,
+      "title": "第六篇·真我唯一",
+      "maps": [
+        "XIII-21",
+        "XIII-22",
+        "XIII-23",
+        "XIII-24"
+      ],
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 10,
+      "contentStatus": "FROZEN_BUDGET_DETAILED_IN_CONTENT_06"
+    },
+    {
+      "chapter": 7,
+      "title": "第七篇·原初之地",
+      "maps": [
+        "XIII-25",
+        "XIII-26",
+        "XIII-27",
+        "XIII-28"
+      ],
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 10,
+      "contentStatus": "FROZEN_BUDGET_DETAILED_IN_CONTENT_07"
+    },
+    {
+      "chapter": 8,
+      "title": "第八篇·超脱诸世",
+      "maps": [
+        "XIII-29",
+        "XIII-30",
+        "XIII-31",
+        "XIII-32"
+      ],
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 10,
+      "contentStatus": "FROZEN_BUDGET_DETAILED_IN_CONTENT_08"
+    }
+  ],
+  "officialMaps": [
+    {
+      "id": "XIII-01",
+      "name": "高原寂灭之墟",
+      "chapter": 1,
+      "unlockStage": "T00",
+      "type": "official"
+    },
+    {
+      "id": "XIII-02",
+      "name": "黑暗祭坛残界",
+      "chapter": 1,
+      "unlockStage": "T00",
+      "type": "official"
+    },
+    {
+      "id": "XIII-03",
+      "name": "万古无声之地",
+      "chapter": 1,
+      "unlockStage": "T01",
+      "type": "official"
+    },
+    {
+      "id": "XIII-04",
+      "name": "铜棺遗迹",
+      "chapter": 1,
+      "unlockStage": "T01",
+      "type": "official"
+    },
+    {
+      "id": "XIII-05",
+      "name": "岁月长河彼岸",
+      "chapter": 2,
+      "unlockStage": "T01",
+      "type": "official"
+    },
+    {
+      "id": "XIII-06",
+      "name": "太古纪元源头",
+      "chapter": 2,
+      "unlockStage": "T02",
+      "type": "official"
+    },
+    {
+      "id": "XIII-07",
+      "name": "当世诸天投影",
+      "chapter": 2,
+      "unlockStage": "T02",
+      "type": "official"
+    },
+    {
+      "id": "XIII-08",
+      "name": "未至之世",
+      "chapter": 2,
+      "unlockStage": "T02",
+      "type": "official"
+    },
+    {
+      "id": "XIII-09",
+      "name": "万界因果海",
+      "chapter": 3,
+      "unlockStage": "T03",
+      "type": "official"
+    },
+    {
+      "id": "XIII-10",
+      "name": "命运交汇之地",
+      "chapter": 3,
+      "unlockStage": "T03",
+      "type": "official"
+    },
+    {
+      "id": "XIII-11",
+      "name": "无尽轮回天",
+      "chapter": 3,
+      "unlockStage": "T03",
+      "type": "official"
+    },
+    {
+      "id": "XIII-12",
+      "name": "因果尽头",
+      "chapter": 3,
+      "unlockStage": "T04",
+      "type": "official"
+    },
+    {
+      "id": "XIII-13",
+      "name": "万道起源之海",
+      "chapter": 4,
+      "unlockStage": "T04",
+      "type": "official"
+    },
+    {
+      "id": "XIII-14",
+      "name": "三千大道天",
+      "chapter": 4,
+      "unlockStage": "T05",
+      "type": "official"
+    },
+    {
+      "id": "XIII-15",
+      "name": "无道之境",
+      "chapter": 4,
+      "unlockStage": "T05",
+      "type": "official"
+    },
+    {
+      "id": "XIII-16",
+      "name": "大道终焉",
+      "chapter": 4,
+      "unlockStage": "T05",
+      "type": "official"
+    },
+    {
+      "id": "XIII-17",
+      "name": "诸世边界",
+      "chapter": 5,
+      "unlockStage": "T06",
+      "type": "official"
+    },
+    {
+      "id": "XIII-18",
+      "name": "无量虚无海",
+      "chapter": 5,
+      "unlockStage": "T06",
+      "type": "official"
+    },
+    {
+      "id": "XIII-19",
+      "name": "被遗忘的诸世",
+      "chapter": 5,
+      "unlockStage": "T07",
+      "type": "official"
+    },
+    {
+      "id": "XIII-20",
+      "name": "永恒寂静之地",
+      "chapter": 5,
+      "unlockStage": "T07",
+      "type": "official"
+    },
+    {
+      "id": "XIII-21",
+      "name": "万世真我镜海",
+      "chapter": 6,
+      "unlockStage": "T07",
+      "type": "official"
+    },
+    {
+      "id": "XIII-22",
+      "name": "昔日之我",
+      "chapter": 6,
+      "unlockStage": "T08",
+      "type": "official"
+    },
+    {
+      "id": "XIII-23",
+      "name": "未来之我",
+      "chapter": 6,
+      "unlockStage": "T08",
+      "type": "official"
+    },
+    {
+      "id": "XIII-24",
+      "name": "唯一真我之境",
+      "chapter": 6,
+      "unlockStage": "T08",
+      "type": "official"
+    },
+    {
+      "id": "XIII-25",
+      "name": "原初物质之海",
+      "chapter": 7,
+      "unlockStage": "T09",
+      "type": "official"
+    },
+    {
+      "id": "XIII-26",
+      "name": "铜棺葬世之地",
+      "chapter": 7,
+      "unlockStage": "T09",
+      "type": "official"
+    },
+    {
+      "id": "XIII-27",
+      "name": "无名病者旧居",
+      "chapter": 7,
+      "unlockStage": "T09",
+      "type": "official"
+    },
+    {
+      "id": "XIII-28",
+      "name": "一切起始之地",
+      "chapter": 7,
+      "unlockStage": "T10",
+      "type": "official"
+    },
+    {
+      "id": "XIII-29",
+      "name": "生死之外",
+      "chapter": 8,
+      "unlockStage": "T11",
+      "type": "official"
+    },
+    {
+      "id": "XIII-30",
+      "name": "永恒无相之境",
+      "chapter": 8,
+      "unlockStage": "T11",
+      "type": "official"
+    },
+    {
+      "id": "XIII-31",
+      "name": "三世铜棺终极之地",
+      "chapter": 8,
+      "unlockStage": "T12",
+      "type": "official"
+    },
+    {
+      "id": "XIII-32",
+      "name": "超脱彼岸",
+      "chapter": 8,
+      "unlockStage": "T12",
+      "type": "official"
+    }
+  ],
+  "hiddenMaps": [
+    {
+      "id": "XIII-H01",
+      "name": "荒天帝道场",
+      "chapter": 2,
+      "type": "hidden",
+      "requiredForNormalMainline": false
+    },
+    {
+      "id": "XIII-H02",
+      "name": "天帝故土",
+      "chapter": 3,
+      "type": "hidden",
+      "requiredForNormalMainline": false
+    },
+    {
+      "id": "XIII-H03",
+      "name": "楚天帝轮回地",
+      "chapter": 4,
+      "type": "hidden",
+      "requiredForNormalMainline": false
+    },
+    {
+      "id": "XIII-H04",
+      "name": "三帝论道之地",
+      "chapter": 7,
+      "type": "hidden",
+      "requiredForNormalMainline": false
+    },
+    {
+      "id": "XIII-H05",
+      "name": "石罐原初秘境",
+      "chapter": 5,
+      "type": "hidden",
+      "requiredForNormalMainline": false
+    },
+    {
+      "id": "XIII-H06",
+      "name": "铜棺三世梦境",
+      "chapter": 6,
+      "type": "hidden",
+      "requiredForNormalMainline": false
+    },
+    {
+      "id": "XIII-H07",
+      "name": "无名者的故乡",
+      "chapter": 7,
+      "type": "hidden",
+      "requiredForNormalMainline": false
+    },
+    {
+      "id": "XIII-H08",
+      "name": "万古长生殿",
+      "chapter": 8,
+      "type": "hidden",
+      "requiredForNormalMainline": false
+    }
+  ],
+  "pendingContentDesignPlaceholders": {
+    "mainQuestDialogueAndSteps": {
+      "count": 64,
+      "status": "BUDGET_PLACEHOLDER_PENDING_CONTENT_01_08"
+    },
+    "sideQuestDialogueAndSteps": {
+      "count": 80,
+      "status": "BUDGET_PLACEHOLDER_PENDING_CONTENT_01_08"
+    },
+    "regularMonsterDetailedStatSheets": {
+      "count": 120,
+      "status": "BUDGET_PLACEHOLDER_PENDING_CONTENT_01_08"
+    },
+    "explorationNodeCopywriting": {
+      "count": 560,
+      "status": "BUDGET_PLACEHOLDER_PENDING_CONTENT_01_08"
+    }
+  }
+}

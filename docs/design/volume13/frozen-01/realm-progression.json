@@ -1,0 +1,367 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-RM01 + SRC-R2 + D03 + D06",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "realmsLengthInvariant": 30,
+  "entryFixturesPreserved": [
+    {
+      "id": "V12_NORMAL_TRUE_ENDING",
+      "label": "D3 Normal True Ending (C06 Route A)",
+      "requiresCopperCoffinTier4": false
+    },
+    {
+      "id": "V12_DEEP_GRADUATION",
+      "label": "D5 Deep Graduation (C06 Route B)",
+      "requiresCopperCoffinTier4": false
+    }
+  ],
+  "daoFruitContract": {
+    "preT12DeterministicTotal": 285,
+    "postT12BreakthroughTotal": 300,
+    "normalMainlineUsesHiddenMaps": false,
+    "r2PrefixTrace": [
+      {
+        "sourceId": "DF_S00",
+        "stage": "T00",
+        "map": "V12毕业",
+        "qReq": "Q0",
+        "gain": 0,
+        "cumDaoFruits": 0,
+        "reqDaoFruits": 0,
+        "postT12": false,
+        "hiddenOr3132": false
+      },
+      {
+        "sourceId": "DF_S01",
+        "stage": "T01",
+        "map": "XIII-01~04",
+        "qReq": "Q1",
+        "gain": 26,
+        "cumDaoFruits": 26,
+        "reqDaoFruits": 24,
+        "postT12": false,
+        "hiddenOr3132": false
+      },
+      {
+        "sourceId": "DF_S02",
+        "stage": "T02",
+        "map": "XIII-05~08",
+        "qReq": "Q3",
+        "gain": 26,
+        "cumDaoFruits": 52,
+        "reqDaoFruits": 48,
+        "postT12": false,
+        "hiddenOr3132": false
+      },
+      {
+        "sourceId": "DF_S03",
+        "stage": "T03",
+        "map": "XIII-09~12",
+        "qReq": "Q5",
+        "gain": 26,
+        "cumDaoFruits": 78,
+        "reqDaoFruits": 72,
+        "postT12": false,
+        "hiddenOr3132": false
+      },
+      {
+        "sourceId": "DF_S04",
+        "stage": "T04",
+        "map": "XIII-12后置",
+        "qReq": "Q5",
+        "gain": 20,
+        "cumDaoFruits": 98,
+        "reqDaoFruits": 90,
+        "postT12": false,
+        "hiddenOr3132": false
+      },
+      {
+        "sourceId": "DF_S05",
+        "stage": "T05",
+        "map": "XIII-13~17",
+        "qReq": "Q7",
+        "gain": 28,
+        "cumDaoFruits": 126,
+        "reqDaoFruits": 120,
+        "postT12": false,
+        "hiddenOr3132": false
+      },
+      {
+        "sourceId": "DF_S06",
+        "stage": "T06",
+        "map": "XIII-18~20",
+        "qReq": "Q8",
+        "gain": 28,
+        "cumDaoFruits": 154,
+        "reqDaoFruits": 150,
+        "postT12": false,
+        "hiddenOr3132": false
+      },
+      {
+        "sourceId": "DF_S07",
+        "stage": "T07",
+        "map": "XIII-21",
+        "qReq": "Q8",
+        "gain": 22,
+        "cumDaoFruits": 176,
+        "reqDaoFruits": 170,
+        "postT12": false,
+        "hiddenOr3132": false
+      },
+      {
+        "sourceId": "DF_S08",
+        "stage": "T08",
+        "map": "XIII-22~24",
+        "qReq": "Q9",
+        "gain": 28,
+        "cumDaoFruits": 204,
+        "reqDaoFruits": 200,
+        "postT12": false,
+        "hiddenOr3132": false
+      },
+      {
+        "sourceId": "DF_S09",
+        "stage": "T09",
+        "map": "XIII-25~27",
+        "qReq": "Q9",
+        "gain": 26,
+        "cumDaoFruits": 230,
+        "reqDaoFruits": 225,
+        "postT12": false,
+        "hiddenOr3132": false
+      },
+      {
+        "sourceId": "DF_S10",
+        "stage": "T10",
+        "map": "XIII-28",
+        "qReq": "Q10",
+        "gain": 25,
+        "cumDaoFruits": 255,
+        "reqDaoFruits": 250,
+        "postT12": false,
+        "hiddenOr3132": false
+      },
+      {
+        "sourceId": "DF_S11",
+        "stage": "T11",
+        "map": "XIII-29",
+        "qReq": "Q10",
+        "gain": 25,
+        "cumDaoFruits": 280,
+        "reqDaoFruits": 280,
+        "postT12": false,
+        "hiddenOr3132": false
+      },
+      {
+        "sourceId": "DF_S12_PRE",
+        "stage": "T12_PRE",
+        "map": "XIII-30前置",
+        "qReq": "Q10+归一资格",
+        "gain": 5,
+        "cumDaoFruits": 285,
+        "reqDaoFruits": 285,
+        "postT12": false,
+        "hiddenOr3132": false
+      },
+      {
+        "sourceId": "DF_S12_POST",
+        "stage": "T12_POST",
+        "map": "T12突破结算",
+        "qReq": "Q11(突破后授予)",
+        "gain": 15,
+        "cumDaoFruits": 300,
+        "reqDaoFruits": 300,
+        "postT12": true,
+        "hiddenOr3132": false
+      }
+    ]
+  },
+  "daoExpPoolContract": {
+    "nominalScaleHoursCandidate": 720,
+    "realTimeCountdownAllowed": false,
+    "postT12WorldOutputAllowedPreT12": false,
+    "legalPreT12AccelerationSources": [
+      "V13 map base combat/explore exp gradient",
+      "Active Dao Resonance (+15%..+35%)",
+      "Chapter/Boss first-clear Dao-Exp bursts"
+    ]
+  },
+  "stages": [
+    {
+      "stage": "T00",
+      "name": "祭道稳固",
+      "map": "V12毕业",
+      "qReq": "Q0",
+      "qGrant": "Q0",
+      "dfReq": 0,
+      "expHours": 0,
+      "oldAtkMult": 1,
+      "r2AtkMult": 1,
+      "defMult": 1,
+      "hpMult": 1
+    },
+    {
+      "stage": "T01",
+      "name": "祭道圆满",
+      "map": "XIII-04",
+      "qReq": "Q1",
+      "qGrant": "Q1",
+      "dfReq": 24,
+      "expHours": 18,
+      "oldAtkMult": 1.45,
+      "r2AtkMult": 1.5,
+      "defMult": 1.45,
+      "hpMult": 1.55
+    },
+    {
+      "stage": "T02",
+      "name": "超脱一重·斩道",
+      "map": "XIII-08",
+      "qReq": "Q3",
+      "qGrant": "Q3",
+      "dfReq": 48,
+      "expHours": 36,
+      "oldAtkMult": 2.15,
+      "r2AtkMult": 2.4,
+      "defMult": 2.25,
+      "hpMult": 2.5
+    },
+    {
+      "stage": "T03",
+      "name": "超脱二重·断因",
+      "map": "XIII-12",
+      "qReq": "Q5",
+      "qGrant": "Q5",
+      "dfReq": 72,
+      "expHours": 48,
+      "oldAtkMult": 3.2,
+      "r2AtkMult": 4,
+      "defMult": 3.6,
+      "hpMult": 4.2
+    },
+    {
+      "stage": "T04",
+      "name": "超脱三重·逆岁",
+      "map": "XIII-12后置",
+      "qReq": "Q5",
+      "qGrant": "Q5",
+      "dfReq": 90,
+      "expHours": 48,
+      "oldAtkMult": 4.8,
+      "r2AtkMult": 6.8,
+      "defMult": 5.9,
+      "hpMult": 7.2
+    },
+    {
+      "stage": "T05",
+      "name": "超脱四重·离世",
+      "map": "XIII-17",
+      "qReq": "Q7",
+      "qGrant": "Q8",
+      "dfReq": 120,
+      "expHours": 60,
+      "oldAtkMult": 7.4,
+      "r2AtkMult": 11.5,
+      "defMult": 9.8,
+      "hpMult": 12.2
+    },
+    {
+      "stage": "T06",
+      "name": "超脱五重·破命",
+      "map": "XIII-20",
+      "qReq": "Q8",
+      "qGrant": "Q8",
+      "dfReq": 150,
+      "expHours": 66,
+      "oldAtkMult": 11.5,
+      "r2AtkMult": 19.5,
+      "defMult": 16.2,
+      "hpMult": 21
+    },
+    {
+      "stage": "T07",
+      "name": "超脱六重·寂灭",
+      "map": "XIII-21",
+      "qReq": "Q8",
+      "qGrant": "Q8",
+      "dfReq": 170,
+      "expHours": 60,
+      "oldAtkMult": 18,
+      "r2AtkMult": 33,
+      "defMult": 27,
+      "hpMult": 36
+    },
+    {
+      "stage": "T08",
+      "name": "超脱七重·归真",
+      "map": "XIII-24",
+      "qReq": "Q9",
+      "qGrant": "Q9",
+      "dfReq": 200,
+      "expHours": 72,
+      "oldAtkMult": 28.5,
+      "r2AtkMult": 56,
+      "defMult": 45,
+      "hpMult": 62
+    },
+    {
+      "stage": "T09",
+      "name": "超脱八重·无相",
+      "map": "XIII-27",
+      "qReq": "Q9",
+      "qGrant": "Q9",
+      "dfReq": 225,
+      "expHours": 72,
+      "oldAtkMult": 45,
+      "r2AtkMult": 95,
+      "defMult": 75,
+      "hpMult": 106
+    },
+    {
+      "stage": "T10",
+      "name": "超脱九重·唯一",
+      "map": "XIII-28",
+      "qReq": "Q10",
+      "qGrant": "Q10",
+      "dfReq": 250,
+      "expHours": 78,
+      "oldAtkMult": 72,
+      "r2AtkMult": 165,
+      "defMult": 128,
+      "hpMult": 185
+    },
+    {
+      "stage": "T11",
+      "name": "半步祭道之上",
+      "map": "XIII-29",
+      "qReq": "Q10",
+      "qGrant": "Q10",
+      "dfReq": 280,
+      "expHours": 84,
+      "oldAtkMult": 118,
+      "r2AtkMult": 290,
+      "defMult": 220,
+      "hpMult": 330
+    },
+    {
+      "stage": "T12",
+      "name": "祭道之上",
+      "map": "XIII-30",
+      "qReq": "Q10+归一资格",
+      "qGrant": "Q11",
+      "dfReq": 285,
+      "expHours": 78,
+      "oldAtkMult": 200,
+      "r2AtkMult": 500,
+      "defMult": 380,
+      "hpMult": 560
+    }
+  ]
+}

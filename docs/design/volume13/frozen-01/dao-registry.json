@@ -1,0 +1,153 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-SY01 + D01",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "daoCount": 9,
+  "levels": [
+    "D0",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "D10"
+  ],
+  "simultaneousActiveBuildLimit": {
+    "mainDao": 1,
+    "subDaos": 2,
+    "fullNineStackingProhibited": true
+  },
+  "buildPresetSlots": 6,
+  "recommendedPresets": [
+    {
+      "id": "BP-01",
+      "name": "力死爆发流",
+      "mainDao": "DAO-01",
+      "subDaos": [
+        "DAO-03",
+        "DAO-05"
+      ]
+    },
+    {
+      "id": "BP-02",
+      "name": "生轮不灭流",
+      "mainDao": "DAO-02",
+      "subDaos": [
+        "DAO-07",
+        "DAO-09"
+      ]
+    },
+    {
+      "id": "BP-03",
+      "name": "岁因反制流",
+      "mainDao": "DAO-04",
+      "subDaos": [
+        "DAO-06",
+        "DAO-05"
+      ]
+    },
+    {
+      "id": "BP-04",
+      "name": "虚空破盾流",
+      "mainDao": "DAO-08",
+      "subDaos": [
+        "DAO-01",
+        "DAO-06"
+      ]
+    },
+    {
+      "id": "BP-05",
+      "name": "原初万道流",
+      "mainDao": "DAO-09",
+      "subDaos": [
+        "DAO-02",
+        "DAO-04"
+      ]
+    },
+    {
+      "id": "BP-06",
+      "name": "真我综合流",
+      "mainDao": "DAO-09",
+      "subDaos": [
+        "DAO-07",
+        "DAO-08"
+      ]
+    }
+  ],
+  "daos": [
+    {
+      "id": "DAO-01",
+      "name": "力之大道",
+      "motto": "极致攻伐",
+      "focus": "高伤害、破防、爆发",
+      "multiplierBucket": "daoPerm (single authority; never double-counted)"
+    },
+    {
+      "id": "DAO-02",
+      "name": "生之大道",
+      "motto": "生机不绝",
+      "focus": "恢复、护盾、持续作战",
+      "multiplierBucket": "daoPerm (single authority; never double-counted)"
+    },
+    {
+      "id": "DAO-03",
+      "name": "死之大道",
+      "motto": "万物寂灭",
+      "focus": "斩杀(hpRatio<=0.25)、抑制恢复",
+      "multiplierBucket": "daoPerm (single authority; never double-counted)"
+    },
+    {
+      "id": "DAO-04",
+      "name": "岁月大道",
+      "motto": "古今无界",
+      "focus": "冷却、节奏、回溯抵抗",
+      "multiplierBucket": "daoPerm (single authority; never double-counted)"
+    },
+    {
+      "id": "DAO-05",
+      "name": "空间大道",
+      "motto": "诸世无距",
+      "focus": "穿透、闪避、探索",
+      "multiplierBucket": "daoPerm (single authority; never double-counted)"
+    },
+    {
+      "id": "DAO-06",
+      "name": "因果大道",
+      "motto": "万因归一",
+      "focus": "标记、反制、规则解除",
+      "multiplierBucket": "daoPerm (single authority; never double-counted)"
+    },
+    {
+      "id": "DAO-07",
+      "name": "轮回大道",
+      "motto": "生死循环",
+      "focus": "持续战斗、周期强化",
+      "multiplierBucket": "daoPerm (single authority; never double-counted)"
+    },
+    {
+      "id": "DAO-08",
+      "name": "虚无大道",
+      "motto": "万法归墟",
+      "focus": "消解、防御压制",
+      "multiplierBucket": "daoPerm (single authority; never double-counted)"
+    },
+    {
+      "id": "DAO-09",
+      "name": "原初大道",
+      "motto": "万道之源",
+      "focus": "融合、均衡、综合强化",
+      "multiplierBucket": "daoPerm (single authority; never double-counted)"
+    }
+  ]
+}

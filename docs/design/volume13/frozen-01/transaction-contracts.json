@@ -1,0 +1,97 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "AUDIT-01 + D03 + D04 + D08 + CFG-H",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "hostPrimitive": "createGuardedStateActionExecutor (src/game/systems/appActionTransaction.ts:60)",
+  "permanentLedgerDecoupledFromTxReplayLog": true,
+  "contracts": [
+    {
+      "id": "TX-01",
+      "txKind": "v13_enter_volume",
+      "permanentKey": "volume13.unlocked",
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-02",
+      "txKind": "v13_realm_breakthrough",
+      "permanentKey": "volume13.permanentClaims.breakthroughStages[stage]",
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-03",
+      "txKind": "v13_authority_early_upgrade_a1_a4",
+      "transcendMarkCost": 0,
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-04",
+      "txKind": "v13_authority_unification_cert",
+      "txId": "C_AUTH_UNIFY_CERT",
+      "transcendMarkCost": 14,
+      "mustPrecedeQ11": true,
+      "permanentKey": "volume13.permanentClaims.unificationCertCompleted",
+      "zeroCostOnFailCancelDup": true,
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-05",
+      "txKind": "v13_authority_deep_upgrade_a5",
+      "unlockStage": "T12+",
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-06",
+      "txKind": "v13_equipment_craft",
+      "excludesE072": true,
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-07",
+      "txKind": "v13_legacy_ascension_transfer",
+      "permanentKey": "volume13.permanentClaims.transferredRightsTokens[itemId]",
+      "maxActive": 5,
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-08",
+      "txKind": "v13_ring_policy_update",
+      "maxActiveV13SpecialAffixes": 2,
+      "dedupUniqueEffectId": true,
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-09",
+      "txKind": "v13_boss_first_clear_grant",
+      "permanentKey": "volume13.permanentClaims.firstClearBossIds[bossId]",
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-10",
+      "txKind": "v13_legacy_stele_claim",
+      "permanentKey": "volume13.permanentClaims.legacySteleClaimedIds[steleId]",
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-11",
+      "txKind": "v13_world_reconstruct_upgrade_or_seat_switch",
+      "settleOldSnapshotFirst": true,
+      "maxActive": 1,
+      "maxPassive": 3,
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-12",
+      "txKind": "v13_world_warehouse_claim",
+      "capSec": 259200,
+      "clockRollbackSafe": true,
+      "atomicRollback": true
+    }
+  ]
+}

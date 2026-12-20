@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-SY01 + SRC-DR01",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "steleCount": 13,
+  "resonancesPerStele": 4,
+  "totalBaseResonances": 52,
+  "hiddenEndingMinLevel": "L2",
+  "antiCycleRule": "ST-13 (Volume 13 Stele) base L2 resonance is satisfied by ordinary ending (END-01 or END-02), eliminating circular dependency with END-03.",
+  "rewardLedgerType": "PERMANENT_IDEMPOTENT_SET (decoupled from bounded txReplayLog)",
+  "steles": [
+    {
+      "id": "ST-01",
+      "volume": 1,
+      "name": "第1卷长生碑",
+      "resonanceCount": 4
+    },
+    {
+      "id": "ST-02",
+      "volume": 2,
+      "name": "第2卷长生碑",
+      "resonanceCount": 4
+    },
+    {
+      "id": "ST-03",
+      "volume": 3,
+      "name": "第3卷长生碑",
+      "resonanceCount": 4
+    },
+    {
+      "id": "ST-04",
+      "volume": 4,
+      "name": "第4卷长生碑",
+      "resonanceCount": 4
+    },
+    {
+      "id": "ST-05",
+      "volume": 5,
+      "name": "第5卷长生碑",
+      "resonanceCount": 4
+    },
+    {
+      "id": "ST-06",
+      "volume": 6,
+      "name": "第6卷长生碑",
+      "resonanceCount": 4
+    },
+    {
+      "id": "ST-07",
+      "volume": 7,
+      "name": "第7卷长生碑",
+      "resonanceCount": 4
+    },
+    {
+      "id": "ST-08",
+      "volume": 8,
+      "name": "第8卷长生碑",
+      "resonanceCount": 4
+    },
+    {
+      "id": "ST-09",
+      "volume": 9,
+      "name": "第9卷长生碑",
+      "resonanceCount": 4
+    },
+    {
+      "id": "ST-10",
+      "volume": 10,
+      "name": "第10卷长生碑",
+      "resonanceCount": 4
+    },
+    {
+      "id": "ST-11",
+      "volume": 11,
+      "name": "第11卷长生碑",
+      "resonanceCount": 4
+    },
+    {
+      "id": "ST-12",
+      "volume": 12,
+      "name": "第12卷长生碑",
+      "resonanceCount": 4
+    },
+    {
+      "id": "ST-13",
+      "volume": 13,
+      "name": "第13卷长生碑",
+      "resonanceCount": 4
+    }
+  ]
+}

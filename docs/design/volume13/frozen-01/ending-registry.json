@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-WV01 + SRC-DR01 + CFG-G",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "endingCount": 3,
+  "hiddenEndingRequiresFullCollection": false,
+  "endings": [
+    {
+      "id": "END-01",
+      "name": "永恒守望",
+      "type": "normal",
+      "prerequisites": [
+        "T12 + Q11",
+        "FB01 first clear"
+      ],
+      "unlocksSt13BaseResonance": true
+    },
+    {
+      "id": "END-02",
+      "name": "超脱诸世",
+      "type": "normal",
+      "prerequisites": [
+        "T12 + Q11",
+        "FB01 first clear",
+        "1+ reconstructed world anchor"
+      ],
+      "unlocksSt13BaseResonance": true
+    },
+    {
+      "id": "END-03",
+      "name": "万古长生（隐藏真结局）",
+      "type": "hidden_true_ending",
+      "prerequisites": [
+        "FB01 first clear",
+        "8 hidden maps explored",
+        "6 true-self trials cleared at 问道 difficulty",
+        "13 legacy steles >= L2 (ST-13 unlocked by END-01/END-02)",
+        "1st domain max"
+      ],
+      "requiresFullCollection": false
+    }
+  ]
+}

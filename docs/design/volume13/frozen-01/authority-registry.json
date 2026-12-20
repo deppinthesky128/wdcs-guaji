@@ -1,0 +1,108 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-SY01 + D03",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "authorityCount": 7,
+  "levels": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "transcendMarkPaymentPolicyD03": {
+    "earlyA1ToA4TranscendMarkCost": 0,
+    "unificationCertificationTxId": "C_AUTH_UNIFY_CERT",
+    "unificationCertificationPerAuthorityCost": 2,
+    "unificationCertificationTotalCost": 14,
+    "mustExecuteBeforeQ11Grant": true,
+    "failedOrCancelledOrDuplicateExtraCost": 0,
+    "a5PostT12DeepUpgradeTotalCost": 14
+  },
+  "spiritResource": {
+    "name": "超脱势",
+    "max": 100,
+    "normalCombatInit": 30,
+    "retainedOutsideCombat": false
+  },
+  "authorities": [
+    {
+      "id": "AUTH-01",
+      "name": "斩道",
+      "activeSkill": "万道皆断",
+      "counterTarget": "大道封锁",
+      "spiritCost": 25,
+      "cdSec": 30,
+      "earlyA1ToA4TranscendMarkCost": 0,
+      "unificationCertTranscendMarkCost": 2
+    },
+    {
+      "id": "AUTH-02",
+      "name": "断因",
+      "activeSkill": "因果不沾",
+      "counterTarget": "因果负担",
+      "spiritCost": 20,
+      "cdSec": 25,
+      "earlyA1ToA4TranscendMarkCost": 0,
+      "unificationCertTranscendMarkCost": 2
+    },
+    {
+      "id": "AUTH-03",
+      "name": "逆岁",
+      "activeSkill": "古今定锚",
+      "counterTarget": "岁月回溯",
+      "spiritCost": 25,
+      "cdSec": 35,
+      "earlyA1ToA4TranscendMarkCost": 0,
+      "unificationCertTranscendMarkCost": 2
+    },
+    {
+      "id": "AUTH-04",
+      "name": "破命",
+      "activeSkill": "命由己定",
+      "counterTarget": "命运锁定",
+      "spiritCost": 25,
+      "cdSec": 30,
+      "earlyA1ToA4TranscendMarkCost": 0,
+      "unificationCertTranscendMarkCost": 2
+    },
+    {
+      "id": "AUTH-05",
+      "name": "离世",
+      "activeSkill": "诸世无界",
+      "counterTarget": "世界压制",
+      "spiritCost": 20,
+      "cdSec": 25,
+      "earlyA1ToA4TranscendMarkCost": 0,
+      "unificationCertTranscendMarkCost": 2
+    },
+    {
+      "id": "AUTH-06",
+      "name": "寂灭",
+      "activeSkill": "万物归寂",
+      "counterTarget": "复苏机制",
+      "spiritCost": 30,
+      "cdSec": 40,
+      "earlyA1ToA4TranscendMarkCost": 0,
+      "unificationCertTranscendMarkCost": 2
+    },
+    {
+      "id": "AUTH-07",
+      "name": "归真",
+      "activeSkill": "真我永恒",
+      "counterTarget": "存在消散",
+      "spiritCost": 25,
+      "cdSec": 30,
+      "earlyA1ToA4TranscendMarkCost": 0,
+      "unificationCertTranscendMarkCost": 2
+    }
+  ]
+}

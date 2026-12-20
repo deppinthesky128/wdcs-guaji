@@ -1,0 +1,140 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-RM01 + D03 + D04",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "qLevels": [
+    {
+      "qLevel": "Q0",
+      "grantEvent": "V13_ENTER_VOLUME (R29 + V12 C06 Normal True Ending)",
+      "requiresStage": "T00",
+      "unlocks": [
+        "Matched chapter maps & bosses"
+      ]
+    },
+    {
+      "qLevel": "Q1",
+      "grantEvent": "T01_BREAKTHROUGH",
+      "requiresStage": "T01",
+      "unlocks": [
+        "Matched chapter maps & bosses"
+      ]
+    },
+    {
+      "qLevel": "Q2",
+      "grantEvent": "T02_BREAKTHROUGH",
+      "requiresStage": "T02",
+      "unlocks": [
+        "Matched chapter maps & bosses"
+      ]
+    },
+    {
+      "qLevel": "Q3",
+      "grantEvent": "T03_BREAKTHROUGH",
+      "requiresStage": "T03",
+      "unlocks": [
+        "Matched chapter maps & bosses"
+      ]
+    },
+    {
+      "qLevel": "Q4",
+      "grantEvent": "T04_BREAKTHROUGH",
+      "requiresStage": "T04",
+      "unlocks": [
+        "Matched chapter maps & bosses"
+      ]
+    },
+    {
+      "qLevel": "Q5",
+      "grantEvent": "T05_BREAKTHROUGH",
+      "requiresStage": "T05",
+      "unlocks": [
+        "Matched chapter maps & bosses"
+      ]
+    },
+    {
+      "qLevel": "Q6",
+      "grantEvent": "T06_BREAKTHROUGH",
+      "requiresStage": "T06",
+      "unlocks": [
+        "Matched chapter maps & bosses"
+      ]
+    },
+    {
+      "qLevel": "Q7",
+      "grantEvent": "T07_BREAKTHROUGH",
+      "requiresStage": "T07",
+      "unlocks": [
+        "Matched chapter maps & bosses"
+      ]
+    },
+    {
+      "qLevel": "Q8",
+      "grantEvent": "T08_BREAKTHROUGH",
+      "requiresStage": "T08",
+      "unlocks": [
+        "Matched chapter maps & bosses"
+      ]
+    },
+    {
+      "qLevel": "Q9",
+      "grantEvent": "T09_BREAKTHROUGH",
+      "requiresStage": "T09",
+      "unlocks": [
+        "Matched chapter maps & bosses"
+      ]
+    },
+    {
+      "qLevel": "Q10",
+      "grantEvent": "T10_BREAKTHROUGH",
+      "requiresStage": "T10",
+      "unlocks": [
+        "Matched chapter maps & bosses"
+      ]
+    },
+    {
+      "qLevel": "Q11",
+      "grantEvent": "T12_BREAKTHROUGH_AFTER_C_AUTH_UNIFY_CERT (requires T12 + 7/7 proofs S3 + C_AUTH_UNIFY_CERT 14 transcend_mark)",
+      "requiresStage": "T12",
+      "unlocks": [
+        "XIII-31 三世铜棺终极之地",
+        "FB01 最终证道挑战"
+      ]
+    },
+    {
+      "qLevel": "Q12",
+      "grantEvent": "FB01_FIRST_CLEAR_VICTORY (never granted before FB01 first clear)",
+      "requiresStage": "T12",
+      "unlocks": [
+        "XIII-32 超脱彼岸",
+        "RB24 独立可选试炼",
+        "RW01..RW06 终局完全重构权限"
+      ]
+    }
+  ],
+  "hardGates": {
+    "FB01": {
+      "requiredStage": "T12",
+      "requiredQ": "Q11",
+      "g5BlockedZeroSettlement": true
+    },
+    "RB24": {
+      "requiredStage": "T12",
+      "requiredQ": "Q12",
+      "optionalTrialInXIII32": true
+    },
+    "Q11_precondition": {
+      "requiresCAuthUnifyCertBeforeGrant": true,
+      "requiresT12Breakthrough": true
+    },
+    "Q12_precondition": {
+      "requiresFb01FirstClear": true
+    }
+  }
+}

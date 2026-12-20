@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-SY01 + SRC-DR01",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "trialCount": 6,
+  "difficulties": [
+    "问道",
+    "证道",
+    "超脱"
+  ],
+  "hiddenEndingRequiredDifficulty": "问道",
+  "blocksNormalMainline": false,
+  "permanentStatLossProhibited": true,
+  "trials": [
+    {
+      "id": "TS-01",
+      "name": "武道真我",
+      "historyLink": "V1-V4",
+      "reward": "武道初心传承"
+    },
+    {
+      "id": "TS-02",
+      "name": "仙道真我",
+      "historyLink": "V5-V10",
+      "reward": "仙道长生传承"
+    },
+    {
+      "id": "TS-03",
+      "name": "帝道真我",
+      "historyLink": "V11",
+      "reward": "帝道归一传承"
+    },
+    {
+      "id": "TS-04",
+      "name": "祭道真我",
+      "historyLink": "V12",
+      "reward": "祭道不灭传承"
+    },
+    {
+      "id": "TS-05",
+      "name": "大道真我",
+      "historyLink": "V13 Ch4",
+      "reward": "万道真我传承"
+    },
+    {
+      "id": "TS-06",
+      "name": "超脱真我",
+      "historyLink": "V13 All",
+      "reward": "超脱真我传承"
+    }
+  ]
+}

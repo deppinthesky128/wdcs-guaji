@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-RM01",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "states": [
+    "S0_UNOBTAINED",
+    "S1_IN_PROGRESS",
+    "S2_OBTAINED",
+    "S3_UNIFIED_AT_XIII_30"
+  ],
+  "proofs": [
+    {
+      "id": "P01",
+      "name": "大道超脱证明",
+      "obtainMap": "XIII-16",
+      "unifyMap": "XIII-30",
+      "s2ByStage": "T05"
+    },
+    {
+      "id": "P02",
+      "name": "因果超脱证明",
+      "obtainMap": "XIII-12",
+      "unifyMap": "XIII-30",
+      "s2ByStage": "T04"
+    },
+    {
+      "id": "P03",
+      "name": "岁月超脱证明",
+      "obtainMap": "XIII-08",
+      "unifyMap": "XIII-30",
+      "s2ByStage": "T02"
+    },
+    {
+      "id": "P04",
+      "name": "命运超脱证明",
+      "obtainMap": "XIII-20",
+      "unifyMap": "XIII-30",
+      "s2ByStage": "T07"
+    },
+    {
+      "id": "P05",
+      "name": "生死超脱证明",
+      "obtainMap": "XIII-29",
+      "unifyMap": "XIII-30",
+      "s2ByStage": "T11"
+    },
+    {
+      "id": "P06",
+      "name": "真我唯一证明",
+      "obtainMap": "XIII-24",
+      "unifyMap": "XIII-30",
+      "s2ByStage": "T08"
+    },
+    {
+      "id": "P07",
+      "name": "原初证道证明",
+      "obtainMap": "XIII-28",
+      "unifyMap": "XIII-30",
+      "s2ByStage": "T10"
+    }
+  ]
+}

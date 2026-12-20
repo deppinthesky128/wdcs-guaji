@@ -1,0 +1,121 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-EC01 + SRC-R2 + D07",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "whitelistCount": 10,
+  "maxSimultaneouslyActiveRights": 5,
+  "doubleRightsProhibited": true,
+  "ascensionTiers": [
+    {
+      "tier": "H1",
+      "name": "诸世洗炼",
+      "unlockStage": "T01",
+      "primalSource": 8,
+      "daoOrigin": 100,
+      "voidEssence": 0,
+      "worldHeart": 0,
+      "transcendMark": 0
+    },
+    {
+      "tier": "H2",
+      "name": "大道重铸",
+      "unlockStage": "T05",
+      "primalSource": 20,
+      "daoOrigin": 300,
+      "voidEssence": 20,
+      "worldHeart": 0,
+      "transcendMark": 0
+    },
+    {
+      "tier": "H3",
+      "name": "原初归源",
+      "unlockStage": "T10",
+      "primalSource": 40,
+      "daoOrigin": 600,
+      "voidEssence": 40,
+      "worldHeart": 1,
+      "transcendMark": 0
+    },
+    {
+      "tier": "H4",
+      "name": "超脱演化",
+      "unlockStage": "T12",
+      "primalSource": 80,
+      "daoOrigin": 1200,
+      "voidEssence": 80,
+      "worldHeart": 3,
+      "transcendMark": 4
+    }
+  ],
+  "whitelistItems": [
+    {
+      "id": "eq_v12_t2_samsara_purify_belt",
+      "prodName": "V12-T2·净世束心带",
+      "slot": "belt",
+      "group": "ECO-H"
+    },
+    {
+      "id": "eq_v12_t2_nether_account_ring",
+      "prodName": "V12-T2·幽冥归流戒",
+      "slot": "ring2",
+      "group": "ECO-H",
+      "isRing": true
+    },
+    {
+      "id": "eq_v12_t3_primal_shatter_gauntlets",
+      "prodName": "V12-T3·震源裂岳腕",
+      "slot": "gloves",
+      "group": "ECO-H"
+    },
+    {
+      "id": "eq_v12_t3_celestial_origin_pendant",
+      "prodName": "V12-T3·源初共鸣珏",
+      "slot": "necklace",
+      "group": "ECO-H"
+    },
+    {
+      "id": "eq_v12_t3_void_step_greaves",
+      "prodName": "V12-T3·踏雾断界靴",
+      "slot": "shoes",
+      "group": "ECO-H"
+    },
+    {
+      "id": "eq_v12_c06_past_dao_crown",
+      "prodName": "过去道冠",
+      "slot": "helmet",
+      "group": "V12_C06"
+    },
+    {
+      "id": "eq_v12_c06_present_dao_robe",
+      "prodName": "现在道衣",
+      "slot": "top",
+      "group": "V12_C06"
+    },
+    {
+      "id": "eq_v12_c06_future_dao_boots",
+      "prodName": "未来道靴",
+      "slot": "shoes",
+      "group": "V12_C06"
+    },
+    {
+      "id": "eq_v12_c06_wan_dao_origin_ring",
+      "prodName": "万道归源戒",
+      "slot": "ring1",
+      "group": "V12_C06",
+      "isRing": true
+    },
+    {
+      "id": "eq_v12_c06_three_era_origin_pendant",
+      "prodName": "三世同源坠",
+      "slot": "necklace",
+      "group": "V12_C06"
+    }
+  ]
+}

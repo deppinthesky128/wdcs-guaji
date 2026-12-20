@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-SY01",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "worldStates": [
+    {
+      "id": "present",
+      "name": "现世",
+      "role": "主世界常规探索与主线"
+    },
+    {
+      "id": "past",
+      "name": "昔世",
+      "role": "历史残响与失落传承"
+    },
+    {
+      "id": "future",
+      "name": "未来",
+      "role": "可能世界与命运推演"
+    },
+    {
+      "id": "void",
+      "name": "虚世",
+      "role": "脱离常规规则的存在试炼"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "ANCHOR-01",
+      "name": "岁月锚点",
+      "unlockMap": "XIII-05",
+      "levels": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "scope": "昔世与未来探索"
+    },
+    {
+      "id": "ANCHOR-02",
+      "name": "因果锚点",
+      "unlockMap": "XIII-09",
+      "levels": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "scope": "原创世界分支切换"
+    },
+    {
+      "id": "ANCHOR-03",
+      "name": "存在锚点",
+      "unlockMap": "XIII-17",
+      "levels": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "scope": "虚世探索"
+    },
+    {
+      "id": "ANCHOR-04",
+      "name": "超脱锚点",
+      "unlockMap": "XIII-30",
+      "levels": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "scope": "综合世界状态通行"
+    }
+  ],
+  "exploreNodeBreakdown": {
+    "regular": 160,
+    "echo": 80,
+    "fate": 64,
+    "dao": 64,
+    "void": 56,
+    "mechanism": 48,
+    "hidden": 48,
+    "repeatable": 40,
+    "total": 560
+  },
+  "autoExploreStrategies": [
+    "主线优先",
+    "资源优先",
+    "大道优先",
+    "深度探索",
+    "自由挂机"
+  ]
+}

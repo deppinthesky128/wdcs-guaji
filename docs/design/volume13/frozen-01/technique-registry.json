@@ -1,0 +1,340 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-EC01 + CFG-E",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "totalTechniques": 36,
+  "sixWorldExclusiveIncludedInBudget36": true,
+  "techniques": [
+    {
+      "id": "TECH-01",
+      "daoId": "DAO-01",
+      "tier": "C1",
+      "name": "力极道经",
+      "fullMasteryDaoOriginCost": 300,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-02",
+      "daoId": "DAO-01",
+      "tier": "C2",
+      "name": "万古战天诀",
+      "fullMasteryDaoOriginCost": 600,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-03",
+      "daoId": "DAO-01",
+      "tier": "C3",
+      "name": "一力破万法",
+      "fullMasteryDaoOriginCost": 1200,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-04",
+      "daoId": "DAO-01",
+      "tier": "C4",
+      "name": "独断诸世经",
+      "fullMasteryDaoOriginCost": 2400,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": "RW01"
+    },
+    {
+      "id": "TECH-05",
+      "daoId": "DAO-02",
+      "tier": "C1",
+      "name": "万灵生机经",
+      "fullMasteryDaoOriginCost": 300,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-06",
+      "daoId": "DAO-02",
+      "tier": "C2",
+      "name": "长生不灭诀",
+      "fullMasteryDaoOriginCost": 600,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-07",
+      "daoId": "DAO-02",
+      "tier": "C3",
+      "name": "万世长生天经",
+      "fullMasteryDaoOriginCost": 1200,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-08",
+      "daoId": "DAO-02",
+      "tier": "C4",
+      "name": "永恒造化经",
+      "fullMasteryDaoOriginCost": 2400,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": "RW02"
+    },
+    {
+      "id": "TECH-09",
+      "daoId": "DAO-03",
+      "tier": "C1",
+      "name": "寂灭道经",
+      "fullMasteryDaoOriginCost": 300,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-10",
+      "daoId": "DAO-03",
+      "tier": "C2",
+      "name": "万物归寂诀",
+      "fullMasteryDaoOriginCost": 600,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-11",
+      "daoId": "DAO-03",
+      "tier": "C3",
+      "name": "生死终焉天经",
+      "fullMasteryDaoOriginCost": 1200,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-12",
+      "daoId": "DAO-03",
+      "tier": "C4",
+      "name": "寂灭超脱经",
+      "fullMasteryDaoOriginCost": 2400,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": "RW03"
+    },
+    {
+      "id": "TECH-13",
+      "daoId": "DAO-04",
+      "tier": "C1",
+      "name": "岁月道经",
+      "fullMasteryDaoOriginCost": 300,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-14",
+      "daoId": "DAO-04",
+      "tier": "C2",
+      "name": "古今轮转诀",
+      "fullMasteryDaoOriginCost": 600,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-15",
+      "daoId": "DAO-04",
+      "tier": "C3",
+      "name": "万古时序天经",
+      "fullMasteryDaoOriginCost": 1200,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-16",
+      "daoId": "DAO-04",
+      "tier": "C4",
+      "name": "永恒无岁经",
+      "fullMasteryDaoOriginCost": 2400,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": "RW04"
+    },
+    {
+      "id": "TECH-17",
+      "daoId": "DAO-05",
+      "tier": "C1",
+      "name": "界域道经",
+      "fullMasteryDaoOriginCost": 300,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-18",
+      "daoId": "DAO-05",
+      "tier": "C2",
+      "name": "诸世无距诀",
+      "fullMasteryDaoOriginCost": 600,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-19",
+      "daoId": "DAO-05",
+      "tier": "C3",
+      "name": "万界无疆天经",
+      "fullMasteryDaoOriginCost": 1200,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-20",
+      "daoId": "DAO-05",
+      "tier": "C4",
+      "name": "界外超脱经",
+      "fullMasteryDaoOriginCost": 2400,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": "RW05"
+    },
+    {
+      "id": "TECH-21",
+      "daoId": "DAO-06",
+      "tier": "C1",
+      "name": "万因道经",
+      "fullMasteryDaoOriginCost": 300,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-22",
+      "daoId": "DAO-06",
+      "tier": "C2",
+      "name": "宿命无束诀",
+      "fullMasteryDaoOriginCost": 600,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-23",
+      "daoId": "DAO-06",
+      "tier": "C3",
+      "name": "诸因皆断天经",
+      "fullMasteryDaoOriginCost": 1200,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-24",
+      "daoId": "DAO-06",
+      "tier": "C4",
+      "name": "无因永恒经",
+      "fullMasteryDaoOriginCost": 2400,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": "RW06"
+    },
+    {
+      "id": "TECH-25",
+      "daoId": "DAO-07",
+      "tier": "C1",
+      "name": "轮回道经",
+      "fullMasteryDaoOriginCost": 300,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-26",
+      "daoId": "DAO-07",
+      "tier": "C2",
+      "name": "百世归来诀",
+      "fullMasteryDaoOriginCost": 600,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-27",
+      "daoId": "DAO-07",
+      "tier": "C3",
+      "name": "万世轮回天经",
+      "fullMasteryDaoOriginCost": 1200,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-28",
+      "daoId": "DAO-07",
+      "tier": "C4",
+      "name": "生死无界经",
+      "fullMasteryDaoOriginCost": 2400,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-29",
+      "daoId": "DAO-08",
+      "tier": "C1",
+      "name": "虚空道经",
+      "fullMasteryDaoOriginCost": 300,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-30",
+      "daoId": "DAO-08",
+      "tier": "C2",
+      "name": "万法皆空诀",
+      "fullMasteryDaoOriginCost": 600,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-31",
+      "daoId": "DAO-08",
+      "tier": "C3",
+      "name": "无相归墟天经",
+      "fullMasteryDaoOriginCost": 1200,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-32",
+      "daoId": "DAO-08",
+      "tier": "C4",
+      "name": "虚无超脱经",
+      "fullMasteryDaoOriginCost": 2400,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-33",
+      "daoId": "DAO-09",
+      "tier": "C1",
+      "name": "原初道经",
+      "fullMasteryDaoOriginCost": 300,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-34",
+      "daoId": "DAO-09",
+      "tier": "C2",
+      "name": "万道归源诀",
+      "fullMasteryDaoOriginCost": 600,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-35",
+      "daoId": "DAO-09",
+      "tier": "C3",
+      "name": "一念生万道",
+      "fullMasteryDaoOriginCost": 1200,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    },
+    {
+      "id": "TECH-36",
+      "daoId": "DAO-09",
+      "tier": "C4",
+      "name": "超脱真经",
+      "fullMasteryDaoOriginCost": 2400,
+      "includedIn36Budget": true,
+      "worldExclusiveSource": null
+    }
+  ]
+}

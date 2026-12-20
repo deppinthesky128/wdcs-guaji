@@ -1,0 +1,78 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "GPT_AUTHORITY_HIERARCHY",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "priorityOrder": [
+    "1. GPT Latest Adjudication (XIII-AUDIT-01 adjudication / D01-D08)",
+    "2. GPT R2 Formal Adjudication (12 revisions)",
+    "3. GPT Approved Design Reports (XIII-WORLDVIEW-01/02, REALM-01, SYSTEM-01, COMBAT-01, ECONOMY-01, DESIGN-REVIEW-01)",
+    "4. R2 Numeric Candidate (e046a366aa201d3ffb0760d7dbc767822e62efbb)",
+    "5. AUDIT-01 Engineering Candidate (fcb91132c43c7f9cde693b961b05309e275b534a)",
+    "6. Historical Drafts (NUMERIC-01 / R1)"
+  ],
+  "sources": [
+    {
+      "id": "SRC-WV01",
+      "name": "XIII-WORLDVIEW-01",
+      "status": "PRESENT_AND_READ",
+      "scope": "8 chapters, 32 official maps, 8 hidden maps, 3 endings"
+    },
+    {
+      "id": "SRC-WV02",
+      "name": "XIII-WORLDVIEW-02",
+      "status": "PRESENT_AND_READ",
+      "scope": "Chapter details, 560 explore nodes, 64 main / 80 side quests, 8 hidden chains"
+    },
+    {
+      "id": "SRC-RM01",
+      "name": "XIII-REALM-01",
+      "status": "PRESENT_AND_READ",
+      "scope": "T00-T12, Q0-Q12, 7 proofs S0-S3, 285->300 dao fruits"
+    },
+    {
+      "id": "SRC-SY01",
+      "name": "XIII-SYSTEM-01",
+      "status": "PRESENT_AND_READ",
+      "scope": "4 world states, 4 anchors, 7 causal branches (84 logic nodes), 9 daos, 36+12 fusions, 7 authorities, 3 domains, 6 true self trials, 13 legacy steles, 6 reconstructed worlds"
+    },
+    {
+      "id": "SRC-CB01",
+      "name": "XIII-COMBAT-01",
+      "status": "PRESENT_AND_READ",
+      "scope": "61 bosses (24+7+9+8+6+1+6), FB01 5 phases, 0.35s floor preservation"
+    },
+    {
+      "id": "SRC-EC01",
+      "name": "XIII-ECONOMY-01",
+      "status": "PRESENT_AND_READ",
+      "scope": "72 equipments (8 rings), 36 techniques, 27 skills, 10 V12 whitelist ascension, 6 worlds W0-W5 & WL1-WL10"
+    },
+    {
+      "id": "SRC-DR01",
+      "name": "XIII-DESIGN-REVIEW-01",
+      "status": "PRESENT_AND_READ",
+      "scope": "Conflict resolution: RB24 optional in XIII-32, hidden ending non-blocking, ST-13 anti-cycle"
+    },
+    {
+      "id": "SRC-R2",
+      "name": "XIII-NUMERIC-01-R2",
+      "status": "PRESENT_AND_VERIFIED_28_OF_28",
+      "commit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+      "scope": "Unique event ledger, 2562 combat matrix, FB01 shared solver, 11/11 negative controls"
+    },
+    {
+      "id": "SRC-AU01",
+      "name": "XIII-AUDIT-01",
+      "status": "PRESENT_AND_SUPERSEDED_ON_D01_D03_D05",
+      "commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+      "scope": "Production src/ inventory, live baseline tests & TS fingerprints (D01 corrects AUDIT-01 30 maps/12 daos errors)"
+    }
+  ]
+}

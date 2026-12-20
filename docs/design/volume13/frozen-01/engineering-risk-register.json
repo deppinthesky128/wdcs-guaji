@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "AUDIT-01 + D04 + D05 + CFG-J",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "risks": [
+    {
+      "id": "RISK-P0-01",
+      "severity": "P0",
+      "ownerPhase": "IMPL-0",
+      "title": "Modifying REALMS.length or CURRENT_SAVE_VERSION breaks V1-V12 & 6-slot saves",
+      "closeCondition": "REALMS.length===30 & CURRENT_SAVE_VERSION===2 & test:save-safety 17/17"
+    },
+    {
+      "id": "RISK-P0-02",
+      "severity": "P0",
+      "ownerPhase": "IMPL-4",
+      "title": "Coupling 72h world warehouse to 24h main offlineSystem.ts",
+      "closeCondition": "Independent 72h world clock passes WS-01..WS-08 & 24h main parity"
+    },
+    {
+      "id": "RISK-P0-03",
+      "severity": "P0",
+      "ownerPhase": "IMPL-0",
+      "title": "Permanent reward double-claim if coupled to bounded 512-entry txReplayLog",
+      "closeCondition": "PermanentClaimsLedger separated from txReplayLog & replay test passes after 600+ txs"
+    },
+    {
+      "id": "RISK-P1-01",
+      "severity": "P1",
+      "ownerPhase": "IMPL-3",
+      "title": "FB01 mid-fight refresh/reload bypass exploit (elevated from P2 to P1 per CFG-J)",
+      "closeCondition": "Reload cleanly terminates attempt with zero temp inheritance & new attemptInstanceId on retry"
+    },
+    {
+      "id": "RISK-P1-02",
+      "severity": "P1",
+      "ownerPhase": "IMPL-0",
+      "title": "Silent V13 progression loss on binary downgrade (D05)",
+      "closeCondition": "Pre-downgrade raw backup + explicit version/field guard or rejection implemented & tested"
+    },
+    {
+      "id": "RISK-P1-03",
+      "severity": "P1",
+      "ownerPhase": "IMPL-3",
+      "title": "8 V13 ring catalog IDs vs 6 ring slots special affix stacking (D07)",
+      "closeCondition": "Max-2 active V13 ring affixes + uniqueEffectId dedup verified in runtime stats"
+    },
+    {
+      "id": "RISK-P1-04",
+      "severity": "P1",
+      "ownerPhase": "IMPL-1",
+      "title": "720h exp scale accidentally implemented as real-time countdown (D06)",
+      "closeCondition": "Zero wall-clock breakthrough gate + legal pre-T12 Dao-Exp pool verified"
+    },
+    {
+      "id": "RISK-P1-05",
+      "severity": "P1",
+      "ownerPhase": "IMPL-0",
+      "title": "Historical 147 TS errors in tsconfig masking new V13 TS errors",
+      "closeCondition": "Dedicated V13 typecheck gate enforces 0 TS errors across all V13 files"
+    },
+    {
+      "id": "RISK-P2-01",
+      "severity": "P2",
+      "ownerPhase": "IMPL-5",
+      "title": "Copying volume12System.ts monolith pattern bloats initial bundle",
+      "closeCondition": "Modular src/game/volume13/ + React.lazy Volume13View keeps initial delta <= 30KB"
+    },
+    {
+      "id": "RISK-P3-01",
+      "severity": "P3",
+      "ownerPhase": "IMPL-0",
+      "title": "37 pre-existing npm test failures masking new regressions",
+      "closeCondition": "Dedicated npm run test:v13-gates (100% pass) + exact fingerprint diff guard"
+    }
+  ]
+}

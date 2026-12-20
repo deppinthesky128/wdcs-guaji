@@ -1,0 +1,135 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "authoritySource": "INDEPENDENT_VALIDATOR_validate_frozen_01.ts",
+  "evidenceTier": "PROTOTYPE_VERIFIED",
+  "freezeStatus": "VALIDATED_PASS_WITH_ANCHORS",
+  "verdict": "PASS_WITH_ANCHORS",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "checksPassed": 20,
+  "checksTotal": 20,
+  "errorCodes": [],
+  "checks": [
+    {
+      "id": "V01",
+      "code": "ERR_NC_F01_OFFICIAL_MAP_COUNT",
+      "pass": true,
+      "detail": "official=32, hidden=8"
+    },
+    {
+      "id": "V02",
+      "code": "ERR_NC_F02_DAO_COUNT",
+      "pass": true,
+      "detail": "daos=9, basic=36, adv=12"
+    },
+    {
+      "id": "V03",
+      "code": "ERR_NC_F03_MISSING_XIII_31_32",
+      "pass": true,
+      "detail": "has31=true, has32=true"
+    },
+    {
+      "id": "V04",
+      "code": "ERR_NC_F04_EARLY_AUTH_TRANSCEND_MARK",
+      "pass": true,
+      "detail": "policyEarlyTm=0, ledgerEarlyTm=0"
+    },
+    {
+      "id": "V05",
+      "code": "ERR_NC_F05_DUPLICATE_UNIFY_CERT_MARK",
+      "pass": true,
+      "detail": "unifyCount=1, normalTmTotal=34"
+    },
+    {
+      "id": "V06",
+      "code": "ERR_NC_F06_EARLY_Q11_OR_Q12_GRANT",
+      "pass": true,
+      "detail": "Q11/Q12/FB01/RB24 gates checked"
+    },
+    {
+      "id": "V07",
+      "code": "ERR_NC_F07_RING_AFFIX_CAP_EXCEEDED",
+      "pass": true,
+      "detail": "maxAffix=2, rings=8"
+    },
+    {
+      "id": "V08",
+      "code": "ERR_NC_F08_LEGACY_ASCENSION_CAP_EXCEEDED",
+      "pass": true,
+      "detail": "maxActive=5, whitelist=10"
+    },
+    {
+      "id": "V09",
+      "code": "ERR_NC_F09_PERMANENT_REWARD_COUPLED_TO_LOG",
+      "pass": true,
+      "detail": "decoupled=true"
+    },
+    {
+      "id": "V10",
+      "code": "ERR_NC_F10_WORLD_WAREHOUSE_CLAMPED_24H",
+      "pass": true,
+      "detail": "worldCapSec=259200, mainCapSec=86400"
+    },
+    {
+      "id": "V11",
+      "code": "ERR_NC_F11_PRE_T12_WORLD_OUTPUT_LEAK",
+      "pass": true,
+      "detail": "preT12WorldAllowed=false"
+    },
+    {
+      "id": "V12",
+      "code": "ERR_NC_F12_CORE_SYSTEM_UNASSIGNED_IN_DAG",
+      "pass": true,
+      "detail": "missingSystems=[]"
+    },
+    {
+      "id": "V13",
+      "code": "ERR_NC_F13_THEORETICAL_MARKED_RUNTIME_VERIFIED",
+      "pass": true,
+      "detail": "bossTier=THEORETICAL_MODEL, runtimeVerified=false"
+    },
+    {
+      "id": "V14",
+      "code": "ERR_REALMS_LENGTH_INVARIANT",
+      "pass": true,
+      "detail": "REALMS.length=30"
+    },
+    {
+      "id": "V15",
+      "code": "ERR_PREFIX_NEGATIVE_BALANCE",
+      "pass": true,
+      "detail": "prefixRows=131"
+    },
+    {
+      "id": "V16",
+      "code": "ERR_TRANSCEND_MARK_40_34_6",
+      "pass": true,
+      "detail": "in=40, out=34, bal=6"
+    },
+    {
+      "id": "V17",
+      "code": "ERR_BOSS_TECH_SKILL_COUNTS",
+      "pass": true,
+      "detail": "boss=61,tech=36,skill=27,end=3"
+    },
+    {
+      "id": "V18",
+      "code": "ERR_FB01_RELOAD_RISK_P1_AND_D05_DOWNGRADE",
+      "pass": true,
+      "detail": "fb01Risk=P1"
+    },
+    {
+      "id": "V19",
+      "code": "ERR_HISTORICAL_FINGERPRINTS_COMPLETE",
+      "pass": true,
+      "detail": "tsFp=147, cgFp=19"
+    },
+    {
+      "id": "V20",
+      "code": "ERR_GRADUATION_COST_TOTALS",
+      "pass": true,
+      "detail": "26680/38450/76780/272540"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-SY01 + D01",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "branchCount": 7,
+  "nodesPerBranch": 12,
+  "totalLogicNodes": 84,
+  "countedInExploreNodes560": false,
+  "branches": [
+    {
+      "id": "CT-B01",
+      "name": "初心之因",
+      "theme": "玩家自身修炼历程",
+      "chapters": "Ch3",
+      "logicNodeCount": 12,
+      "nodeIds": [
+        "CT-B01-N01",
+        "CT-B01-N02",
+        "CT-B01-N03",
+        "CT-B01-N04",
+        "CT-B01-N05",
+        "CT-B01-N06",
+        "CT-B01-N07",
+        "CT-B01-N08",
+        "CT-B01-N09",
+        "CT-B01-N10",
+        "CT-B01-N11",
+        "CT-B01-N12"
+      ]
+    },
+    {
+      "id": "CT-B02",
+      "name": "岁月之因",
+      "theme": "过去与未来",
+      "chapters": "Ch2-3",
+      "logicNodeCount": 12,
+      "nodeIds": [
+        "CT-B02-N01",
+        "CT-B02-N02",
+        "CT-B02-N03",
+        "CT-B02-N04",
+        "CT-B02-N05",
+        "CT-B02-N06",
+        "CT-B02-N07",
+        "CT-B02-N08",
+        "CT-B02-N09",
+        "CT-B02-N10",
+        "CT-B02-N11",
+        "CT-B02-N12"
+      ]
+    },
+    {
+      "id": "CT-B03",
+      "name": "众生之因",
+      "theme": "文明与生命",
+      "chapters": "Ch3,5",
+      "logicNodeCount": 12,
+      "nodeIds": [
+        "CT-B03-N01",
+        "CT-B03-N02",
+        "CT-B03-N03",
+        "CT-B03-N04",
+        "CT-B03-N05",
+        "CT-B03-N06",
+        "CT-B03-N07",
+        "CT-B03-N08",
+        "CT-B03-N09",
+        "CT-B03-N10",
+        "CT-B03-N11",
+        "CT-B03-N12"
+      ]
+    },
+    {
+      "id": "CT-B04",
+      "name": "大道之因",
+      "theme": "修炼道路与传承",
+      "chapters": "Ch4",
+      "logicNodeCount": 12,
+      "nodeIds": [
+        "CT-B04-N01",
+        "CT-B04-N02",
+        "CT-B04-N03",
+        "CT-B04-N04",
+        "CT-B04-N05",
+        "CT-B04-N06",
+        "CT-B04-N07",
+        "CT-B04-N08",
+        "CT-B04-N09",
+        "CT-B04-N10",
+        "CT-B04-N11",
+        "CT-B04-N12"
+      ]
+    },
+    {
+      "id": "CT-B05",
+      "name": "命运之因",
+      "theme": "世界分支与选择",
+      "chapters": "Ch3,5",
+      "logicNodeCount": 12,
+      "nodeIds": [
+        "CT-B05-N01",
+        "CT-B05-N02",
+        "CT-B05-N03",
+        "CT-B05-N04",
+        "CT-B05-N05",
+        "CT-B05-N06",
+        "CT-B05-N07",
+        "CT-B05-N08",
+        "CT-B05-N09",
+        "CT-B05-N10",
+        "CT-B05-N11",
+        "CT-B05-N12"
+      ]
+    },
+    {
+      "id": "CT-B06",
+      "name": "真我之因",
+      "theme": "不同可能性的自身",
+      "chapters": "Ch6",
+      "logicNodeCount": 12,
+      "nodeIds": [
+        "CT-B06-N01",
+        "CT-B06-N02",
+        "CT-B06-N03",
+        "CT-B06-N04",
+        "CT-B06-N05",
+        "CT-B06-N06",
+        "CT-B06-N07",
+        "CT-B06-N08",
+        "CT-B06-N09",
+        "CT-B06-N10",
+        "CT-B06-N11",
+        "CT-B06-N12"
+      ]
+    },
+    {
+      "id": "CT-B07",
+      "name": "原初之因",
+      "theme": "原初秘密与超脱",
+      "chapters": "Ch7-8",
+      "logicNodeCount": 12,
+      "nodeIds": [
+        "CT-B07-N01",
+        "CT-B07-N02",
+        "CT-B07-N03",
+        "CT-B07-N04",
+        "CT-B07-N05",
+        "CT-B07-N06",
+        "CT-B07-N07",
+        "CT-B07-N08",
+        "CT-B07-N09",
+        "CT-B07-N10",
+        "CT-B07-N11",
+        "CT-B07-N12"
+      ]
+    }
+  ]
+}
