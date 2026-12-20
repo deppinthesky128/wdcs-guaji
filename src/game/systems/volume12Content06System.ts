@@ -7,6 +7,7 @@
 import type {
   ExplorationNodeDefinition,
   GameState,
+  InventoryItem,
   PuzzleDefinition,
   Volume12C06CopperCoffinPrepMultipliers,
   Volume12C06CopperCoffinPrepSnapshot,
@@ -14,12 +15,15 @@ import type {
   Volume12C06MapCode,
   Volume12C06MapId,
   Volume12C06ModuleKey,
+  Volume12C06PendingCopperCoffinDrop,
   Volume12C06PurificationZoneId,
   Volume12C06RefinementTxRecord,
   Volume12C06RegionBossId,
   Volume12C06State,
+  Volume12C06TerminalEquipmentId,
   Volume12C06ThreeEraProofs,
   Volume12C06ThreeEraStoryEvidence,
+  Volume12C06TxReplayGuardState,
 } from '../types';
 import {
   V12_C06_CANONICAL_COPPER_COFFIN_MAP_ID,
@@ -50,6 +54,14 @@ import {
   V12_C06_RESIDUAL_REWARD_MAP,
   V12_C06_REWARD_ROW_MAP,
   V12_C06_SIDE_QUEST_MAP,
+  V12_C06_TERMINAL_EQUIPMENT_DROP_RATES_BY_TIER,
+  V12_C06_TERMINAL_EQUIPMENT_EXCHANGE_COSTS,
+  V12_C06_TERMINAL_EQUIPMENT_IDS,
+  V12_C06_TERMINAL_EQUIPMENT_RESONANCE_TIERS,
+  V12_C06_TERMINAL_EQUIPMENT_SPECS,
+  V12_C06_TERMINAL_EQUIPMENT_STRENGTHENING_COSTS,
+  V12_C06_TERMINAL_EQUIPMENT_STRENGTHENING_MAX_LEVEL,
+  V12_C06_TERMINAL_SET_NAME,
   V12_C06_THREE_ERA_PREP_AUTHORITY,
   VOLUME12_C06_MONSTERS,
   VOLUME12_C06_RUNTIME_NODE_MAP,
@@ -75,6 +87,7 @@ import {
   resolveV12C06ModuleAccess,
 } from './volume12Content06State';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
+import { computeV12C06TerminalSetResonance } from './statsSystem';
 import { creditV12C06UnifiedPrimordialRewardUnits } from './volume12PrimordialAttributeSystem';
 import { checkGlobalSaveWriteAccess, ensureVolume12State, getDeterministicStateNow } from './volume12System';
 
@@ -2098,6 +2111,7 @@ export interface V12C06OriginRefinementExecutionResult {
   reasonCode:
     | 'EXECUTED'
     | 'IDEMPOTENT_REPLAY'
+    | 'STALE_EVICTED_TX'
     | V12C06OriginRefinementPreview['reasonCode']
     | 'ATOMIC_CONSERVATION_ROLLBACK';
   message: string;
@@ -2387,6 +2401,121 @@ export function previewV12C06OriginRefinement(
  * Enforces txId idempotency, full-bag slot-freeing atomicity, rollback on any anomaly,
  * permanent protection of `item_v12_netherworld_broken_seal`, and zero arbitrage.
  */
+export const C06_TX_REPLAY_WINDOW_CAP = 200;
+
+function ensureV12C06TxReplayGuard(c06: Volume12C06State): Volume12C06TxReplayGuardState {
+  if (!c06.txReplayGuard) {
+    c06.txReplayGuard = {
+      nextSeq: 1,
+      evictedCount: 0,
+      evictedHighWaterSeq: 0,
+      evictedHighWaterTs: 0,
+      recentTxIds: [],
+      recentTxMeta: {},
+    };
+  }
+  if (!Array.isArray(c06.txReplayGuard.recentTxIds)) {
+    c06.txReplayGuard.recentTxIds = [];
+  }
+  if (!c06.txReplayGuard.recentTxMeta || typeof c06.txReplayGuard.recentTxMeta !== 'object') {
+    c06.txReplayGuard.recentTxMeta = {};
+  }
+  return c06.txReplayGuard;
+}
+
+export function checkV12C06TxReplay(
+  state: GameState,
+  txId: string,
+  options?: { txSeq?: number; txTs?: number }
+): {
+  status: 'NEW' | 'REPLAY_IN_WINDOW' | 'STALE_EVICTED_TX';
+  reason: string;
+} {
+  const c06 = state.volume12?.c06;
+  const guard = c06?.txReplayGuard;
+  if (guard) {
+    if (guard.recentTxIds.includes(txId)) {
+      return {
+        status: 'REPLAY_IN_WINDOW',
+        reason: `事务 ${txId} 已在有界防重放窗口内执行，幂等拦截。`,
+      };
+    }
+    if (guard.evictedCount > 0) {
+      const explicitSeq =
+        typeof options?.txSeq === 'number' && Number.isFinite(options.txSeq)
+          ? Math.floor(options.txSeq)
+          : undefined;
+      if (explicitSeq !== undefined && explicitSeq <= guard.evictedHighWaterSeq) {
+        return {
+          status: 'STALE_EVICTED_TX',
+          reason: `事务序号 ${explicitSeq} <= 已淘汰高水位 ${guard.evictedHighWaterSeq}，拒绝过期重放（C06-IC-A01 防护）。`,
+        };
+      }
+      const seqMatch = /(?:^|[_:])seq(\d+)(?:$|[_:])/i.exec(txId);
+      if (seqMatch) {
+        const parsedSeq = Number(seqMatch[1]);
+        if (Number.isFinite(parsedSeq) && parsedSeq <= guard.evictedHighWaterSeq) {
+          return {
+            status: 'STALE_EVICTED_TX',
+            reason: `事务 ${txId} 内嵌序号 ${parsedSeq} <= 已淘汰高水位 ${guard.evictedHighWaterSeq}，拒绝过期重放。`,
+          };
+        }
+      }
+      const txTs =
+        typeof options?.txTs === 'number' && Number.isFinite(options.txTs)
+          ? Math.floor(options.txTs)
+          : undefined;
+      if (txTs !== undefined && guard.evictedHighWaterTs > 0 && txTs < guard.evictedHighWaterTs) {
+        return {
+          status: 'STALE_EVICTED_TX',
+          reason: `事务时间戳 ${txTs} 早于已淘汰高水位时间戳 ${guard.evictedHighWaterTs}，拒绝过期重放。`,
+        };
+      }
+    }
+  }
+  if (c06?.refinementTxHistory?.some((rec) => rec.txId === txId)) {
+    return {
+      status: 'REPLAY_IN_WINDOW',
+      reason: `兑换事务 ${txId} 已执行，幂等拦截。`,
+    };
+  }
+  return { status: 'NEW', reason: '新事务可放行。' };
+}
+
+export function recordV12C06TxReplay(
+  state: GameState,
+  txId: string,
+  kind: string,
+  ts: number,
+  explicitSeq?: number
+): number {
+  const c06 = ensureV12C06State(state);
+  const guard = ensureV12C06TxReplayGuard(c06);
+  const safeTs = Number.isFinite(ts) ? Math.floor(ts) : 0;
+  const seq =
+    typeof explicitSeq === 'number' && Number.isFinite(explicitSeq) && explicitSeq >= guard.nextSeq
+      ? Math.floor(explicitSeq)
+      : guard.nextSeq;
+  guard.nextSeq = Math.max(guard.nextSeq + 1, seq + 1);
+  if (!guard.recentTxIds.includes(txId)) {
+    guard.recentTxIds.push(txId);
+  }
+  guard.recentTxMeta![txId] = { seq, ts: safeTs, kind };
+  while (guard.recentTxIds.length > C06_TX_REPLAY_WINDOW_CAP) {
+    const evictedId = guard.recentTxIds.shift()!;
+    const meta = guard.recentTxMeta?.[evictedId];
+    guard.evictedCount += 1;
+    if (meta) {
+      guard.evictedHighWaterSeq = Math.max(guard.evictedHighWaterSeq, meta.seq);
+      guard.evictedHighWaterTs = Math.max(guard.evictedHighWaterTs, meta.ts);
+      delete guard.recentTxMeta![evictedId];
+    } else {
+      guard.evictedHighWaterSeq = Math.max(guard.evictedHighWaterSeq, guard.evictedCount);
+    }
+  }
+  return seq;
+}
+
 export function executeV12C06OriginRefinement(
   state: GameState,
   params: {
@@ -2394,6 +2523,7 @@ export function executeV12C06OriginRefinement(
     mode: V12C06RefinementBatchMode;
     customCount?: number;
     txId?: string;
+    txSeq?: number;
     now?: number;
     source?: 'online' | 'offline';
     inventorySlotCap?: number;
@@ -2404,32 +2534,50 @@ export function executeV12C06OriginRefinement(
   const txId =
     typeof params.txId === 'string' && params.txId.trim().length > 0
       ? params.txId.trim()
-      : `c06_ref_${params.recipeId}_${ts}_${(c06?.refinementTxHistory?.length ?? 0) + 1}`;
+      : `c06_ref_${params.recipeId}_${ts}_${(c06?.txReplayGuard?.nextSeq ?? (c06?.refinementTxHistory?.length ?? 0) + 1)}`;
 
-  // 1. Idempotency check BEFORE any balance check or mutation
-  if (c06?.refinementTxHistory) {
-    const existing = c06.refinementTxHistory.find((rec) => rec.txId === txId);
-    if (existing) {
-      const curIn = getItemCount(state, existing.inputId);
-      const curOut = getItemCount(state, existing.outputId);
-      return {
-        ok: true,
-        idempotentReplay: true,
-        reasonCode: 'IDEMPOTENT_REPLAY',
-        message: `兑换事务 ${txId} 已执行，幂等返回（无重复扣减/发放）。`,
-        txId,
-        recipeId: existing.recipeId,
-        batchCount: existing.batchCount,
-        inputId: existing.inputId,
-        inputConsumed: 0,
-        outputId: existing.outputId,
-        outputProduced: 0,
-        beforeInputQty: curIn,
-        afterInputQty: curIn,
-        beforeOutputQty: curOut,
-        afterOutputQty: curOut,
-      };
-    }
+  // 1. Unified bounded replay & high-water stale-tx guard BEFORE any balance check or mutation
+  const replayCheck = checkV12C06TxReplay(state, txId, { txSeq: params.txSeq, txTs: ts });
+  if (replayCheck.status === 'REPLAY_IN_WINDOW') {
+    const existing = c06?.refinementTxHistory?.find((rec) => rec.txId === txId);
+    const curIn = existing ? getItemCount(state, existing.inputId) : 0;
+    const curOut = existing ? getItemCount(state, existing.outputId) : 0;
+    return {
+      ok: true,
+      idempotentReplay: true,
+      reasonCode: 'IDEMPOTENT_REPLAY',
+      message: `兑换事务 ${txId} 已执行，幂等返回（无重复扣减/发放）。`,
+      txId,
+      recipeId: existing?.recipeId ?? params.recipeId,
+      batchCount: existing?.batchCount ?? 0,
+      inputId: existing?.inputId ?? null,
+      inputConsumed: 0,
+      outputId: existing?.outputId ?? null,
+      outputProduced: 0,
+      beforeInputQty: curIn,
+      afterInputQty: curIn,
+      beforeOutputQty: curOut,
+      afterOutputQty: curOut,
+    };
+  }
+  if (replayCheck.status === 'STALE_EVICTED_TX') {
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'STALE_EVICTED_TX',
+      message: replayCheck.reason,
+      txId: null,
+      recipeId: params.recipeId,
+      batchCount: 0,
+      inputId: null,
+      inputConsumed: 0,
+      outputId: null,
+      outputProduced: 0,
+      beforeInputQty: 0,
+      afterInputQty: 0,
+      beforeOutputQty: 0,
+      afterOutputQty: 0,
+    };
   }
 
   // 2. Full pre-validation via pure preview
@@ -2544,6 +2692,7 @@ export function executeV12C06OriginRefinement(
   if (ensuredC06.refinementTxHistory.length > C06_REFINEMENT_TX_HISTORY_CAP) {
     ensuredC06.refinementTxHistory = ensuredC06.refinementTxHistory.slice(-C06_REFINEMENT_TX_HISTORY_CAP);
   }
+  recordV12C06TxReplay(state, txId, 'origin_refinement', ts, params.txSeq);
 
   return {
     ok: true,
@@ -2946,20 +3095,25 @@ export interface V12C06CopperCoffinVictorySettlementResult {
   marksGranted: number;
   sharedRespawnSec: number;
   sharedRespawnUntil: number | null;
-  equipmentDropped: null;
-  futureEquipmentDropClosed: true;
+  equipmentDropped: Volume12C06TerminalEquipmentId | null;
+  equipmentDroppedUid?: string | null;
+  equipmentPendingInQueue?: boolean;
+  pendingDropTxId?: string | null;
+  futureEquipmentDropClosed: boolean;
   reasonCode: string;
   message: string;
 }
 
 /**
- * WP-D18 ~ WP-D22: Atomic victory settlement for Four-Tier Copper Coffin Trials.
+ * WP-D18 ~ WP-D22 + WP-E08 ~ WP-E09: Atomic victory settlement for Four-Tier Copper Coffin Trials.
  * - First clear grants ONLY firstClearAttrPoints (2000/4000/7000/11000) + marks (1/3/8/20),
  *   strictly EXCLUDING repeat points.
  * - Repeat clear grants repeatAttrPoints (500/1200/2500/6000) + marks (1/3/8/20).
  * - Full-bag / atomic failure rolls back everything (0 marks, 0 attr points, 0 fake first clear, 0 respawn).
  * - Sets single shared cooldown `state.bossRespawns['special_boss_copper_coffin_lord']` (3600/5400/7200/10800s).
- * - Strictly blocks future IMPL-E terminal equipment random drop (`equipmentDropped: null`).
+ * - IMPL-E: When `terminalEquipment` is wired, rolls single random terminal equipment drop (2%/5%/10%/20%,
+ *   equal 1/6 pool weight, max 1/victory). If bag is full after marks land, queues in `pendingCopperCoffinDrops`
+ *   without losing or re-rolling the piece.
  */
 export function settleV12C06CopperCoffinVictory(
   state: GameState,
@@ -2967,12 +3121,14 @@ export function settleV12C06CopperCoffinVictory(
     tier: Volume12C06CopperCoffinTier;
     now?: number;
     inventorySlotCap?: number;
+    rng?: () => number;
   }
 ): V12C06CopperCoffinVictorySettlementResult {
   const ts = params.now ?? getDeterministicStateNow(state);
   const tier = params.tier;
   const rewCfg = V12_C06_COPPER_COFFIN_TIER_REWARDS[tier];
   const statCfg = V12_C06_COPPER_COFFIN_TIER_STATS[tier];
+  const dropClosed = !V12_C06_MODULE_WIRING.terminalEquipment;
 
   if (!rewCfg || !statCfg) {
     return {
@@ -2985,7 +3141,10 @@ export function settleV12C06CopperCoffinVictory(
       sharedRespawnSec: 0,
       sharedRespawnUntil: null,
       equipmentDropped: null,
-      futureEquipmentDropClosed: true,
+      equipmentDroppedUid: null,
+      equipmentPendingInQueue: false,
+      pendingDropTxId: null,
+      futureEquipmentDropClosed: dropClosed,
       reasonCode: 'INVALID_TIER',
       message: '非法铜棺挑战档位，拒绝结算。',
     };
@@ -3003,7 +3162,10 @@ export function settleV12C06CopperCoffinVictory(
       sharedRespawnSec: 0,
       sharedRespawnUntil: null,
       equipmentDropped: null,
-      futureEquipmentDropClosed: true,
+      equipmentDroppedUid: null,
+      equipmentPendingInQueue: false,
+      pendingDropTxId: null,
+      futureEquipmentDropClosed: dropClosed,
       reasonCode: modAccess.denialCode,
       message: modAccess.reason,
     };
@@ -3044,7 +3206,10 @@ export function settleV12C06CopperCoffinVictory(
       sharedRespawnSec: 0,
       sharedRespawnUntil: c06.copperCoffin.sharedRespawnUntil,
       equipmentDropped: null,
-      futureEquipmentDropClosed: true,
+      equipmentDroppedUid: null,
+      equipmentPendingInQueue: false,
+      pendingDropTxId: null,
+      futureEquipmentDropClosed: dropClosed,
       reasonCode: settleRes.reasonCode,
       message: settleRes.message,
     };
@@ -3073,9 +3238,61 @@ export function settleV12C06CopperCoffinVictory(
   if (!state.defeatedBosses.includes(V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID)) {
     state.defeatedBosses.push(V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID);
   }
+
+  // WP-E08 / WP-E09: Terminal equipment random drop (2%/5%/10%/20%, max 1 piece/victory, equal 1/6 weight)
+  let equipmentDropped: Volume12C06TerminalEquipmentId | null = null;
+  let equipmentDroppedUid: string | null = null;
+  let equipmentPendingInQueue = false;
+  let pendingDropTxId: string | null = null;
+
+  if (V12_C06_MODULE_WIRING.terminalEquipment) {
+    const rng = params.rng ?? Math.random;
+    const dropRate = V12_C06_TERMINAL_EQUIPMENT_DROP_RATES_BY_TIER[tier] ?? 0;
+    const roll = rng();
+    if (Number.isFinite(roll) && roll >= 0 && roll < dropRate) {
+      const poolRoll = rng();
+      const clampedPoolRoll = Number.isFinite(poolRoll)
+        ? Math.min(0.999999999, Math.max(0, poolRoll))
+        : 0;
+      const idx = Math.floor(clampedPoolRoll * V12_C06_TERMINAL_EQUIPMENT_IDS.length);
+      const droppedId = V12_C06_TERMINAL_EQUIPMENT_IDS[idx] ?? V12_C06_TERMINAL_EQUIPMENT_IDS[0];
+      equipmentDropped = droppedId;
+
+      const slotCap = params.inventorySlotCap ?? V12_C06_INVENTORY_SLOT_CAP;
+      if (state.inventory.length < slotCap) {
+        const created = addItemToInventory(state, droppedId, 1, {
+          rarityOverride: 'primordial',
+          upgradeChance: 0,
+        });
+        if (created) {
+          created.affixes = [];
+          created.enhanceLevel = 0;
+          equipmentDroppedUid = created.uid;
+        }
+      } else {
+        // Bag full: preserve exact rolled drop in pending queue without losing or re-rolling
+        c06.pendingCopperCoffinDrops = c06.pendingCopperCoffinDrops ?? [];
+        const dropTxId = `c06_drop_${tier}_${ts}_${c06.pendingCopperCoffinDrops.length + 1}`;
+        c06.pendingCopperCoffinDrops.push({
+          dropTxId,
+          tier,
+          itemId: droppedId,
+          rolledAt: ts,
+        });
+        equipmentPendingInQueue = true;
+        pendingDropTxId = dropTxId;
+      }
+    }
+  }
+
   reconcileV12C06SaveNormalization(state, ts);
 
   const label = isFirstClear ? '首胜' : '重复通关';
+  const dropNote = equipmentDropped
+    ? equipmentPendingInQueue
+      ? ` 额外随机掉落【${V12_C06_TERMINAL_EQUIPMENT_SPECS[equipmentDropped].name}】（背包已满，已暂存待领取队列，不重抽不丢失）。`
+      : ` 额外随机掉落【${V12_C06_TERMINAL_EQUIPMENT_SPECS[equipmentDropped].name}】！`
+    : '';
   return {
     ok: true,
     tier,
@@ -3085,10 +3302,13 @@ export function settleV12C06CopperCoffinVictory(
     marksGranted: rewCfg.copperCoffinMarks,
     sharedRespawnSec: rewCfg.sharedRespawnSec,
     sharedRespawnUntil: nextRespawnUntil,
-    equipmentDropped: null,
-    futureEquipmentDropClosed: true,
+    equipmentDropped,
+    equipmentDroppedUid,
+    equipmentPendingInQueue,
+    pendingDropTxId,
+    futureEquipmentDropClosed: dropClosed,
     reasonCode: 'SETTLED',
-    message: `【三世铜棺之主·${statCfg.code}档（${statCfg.name}）】${label}！获得本源属性点 +${settleRes.creditedPoints} 点、铜棺印记 ×${rewCfg.copperCoffinMarks}；进入四档共享冷却（${Math.round(rewCfg.sharedRespawnSec / 60)} 分钟）。`,
+    message: `【三世铜棺之主·${statCfg.code}档（${statCfg.name}）】${label}！获得本源属性点 +${settleRes.creditedPoints} 点、铜棺印记 ×${rewCfg.copperCoffinMarks}；进入四档共享冷却（${Math.round(rewCfg.sharedRespawnSec / 60)} 分钟）。${dropNote}`,
   };
 }
 
@@ -3131,8 +3351,737 @@ export function getV12C06CopperCoffinOverview(state: GameState, now?: number) {
     respawnRemainingSec,
     onlineOnly: true as const,
     terminalEquipmentWired: V12_C06_MODULE_WIRING.terminalEquipment,
+    pendingCopperCoffinDrops: c06?.pendingCopperCoffinDrops ?? [],
     prepSnapshot,
     activeSession: state.combat?.c06CopperCoffin ?? null,
     tiers,
+  };
+}
+
+// ============================================================================
+// Stage XII-CONTENT-06-IMPL-E (Commit 1): Terminal Equipment Exchange,
+// Pending Drop Claim, Strengthening (+0..+20), and Resonance Overview
+// ============================================================================
+
+export interface V12C06TerminalEquipmentExchangeResult {
+  ok: boolean;
+  idempotentReplay: boolean;
+  reasonCode: string;
+  message: string;
+  txId: string | null;
+  txSeq: number | null;
+  itemId: Volume12C06TerminalEquipmentId | null;
+  marksSpent: number;
+  createdItemUid: string | null;
+}
+
+/**
+ * WP-E07: Atomic Copper Coffin Mark -> Terminal Equipment exchange (60/40/50/35/45/45 = 275 marks).
+ */
+export function exchangeV12C06TerminalEquipment(
+  state: GameState,
+  params: {
+    itemId: Volume12C06TerminalEquipmentId;
+    txId?: string;
+    txSeq?: number;
+    now?: number;
+    source?: 'online' | 'offline';
+    inventorySlotCap?: number;
+  }
+): V12C06TerminalEquipmentExchangeResult {
+  const ts = params.now ?? getDeterministicStateNow(state);
+  if (params.source === 'offline') {
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'OFFLINE_FORBIDDEN',
+      message: '终极道装兑换仅支持在线操作，离线自动结算不可触发。',
+      txId: null,
+      txSeq: null,
+      itemId: params.itemId,
+      marksSpent: 0,
+      createdItemUid: null,
+    };
+  }
+  const modAccess = resolveV12C06ModuleAccess(state, 'terminalEquipment');
+  if (!modAccess.operationAllowed) {
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: modAccess.denialCode,
+      message: modAccess.reason,
+      txId: null,
+      txSeq: null,
+      itemId: params.itemId,
+      marksSpent: 0,
+      createdItemUid: null,
+    };
+  }
+  const spec = V12_C06_TERMINAL_EQUIPMENT_SPECS[params.itemId];
+  const markCost = V12_C06_TERMINAL_EQUIPMENT_EXCHANGE_COSTS[params.itemId];
+  if (!spec || typeof markCost !== 'number' || !ITEMS[params.itemId]) {
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'INVALID_TERMINAL_EQUIPMENT',
+      message: `无效的终极道装 ID：${String(params.itemId)}。`,
+      txId: null,
+      txSeq: null,
+      itemId: null,
+      marksSpent: 0,
+      createdItemUid: null,
+    };
+  }
+
+  const c06 = state.volume12?.c06;
+  const txId =
+    typeof params.txId === 'string' && params.txId.trim().length > 0
+      ? params.txId.trim()
+      : `c06_eq_ex_${params.itemId}_${ts}_${c06?.txReplayGuard?.nextSeq ?? 1}`;
+
+  const replayCheck = checkV12C06TxReplay(state, txId, { txSeq: params.txSeq, txTs: ts });
+  if (replayCheck.status === 'REPLAY_IN_WINDOW') {
+    return {
+      ok: true,
+      idempotentReplay: true,
+      reasonCode: 'IDEMPOTENT_REPLAY',
+      message: `终极道装兑换事务 ${txId} 已执行，幂等返回。`,
+      txId,
+      txSeq: c06?.txReplayGuard?.recentTxMeta?.[txId]?.seq ?? null,
+      itemId: params.itemId,
+      marksSpent: 0,
+      createdItemUid: null,
+    };
+  }
+  if (replayCheck.status === 'STALE_EVICTED_TX') {
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'STALE_EVICTED_TX',
+      message: replayCheck.reason,
+      txId: null,
+      txSeq: null,
+      itemId: params.itemId,
+      marksSpent: 0,
+      createdItemUid: null,
+    };
+  }
+
+  const beforeMarks = getItemCount(state, 'mat_v12_c06_copper_coffin_mark');
+  if (beforeMarks < markCost) {
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'INSUFFICIENT_MARKS',
+      message: `铜棺印记不足：兑换【${spec.name}】需 ${markCost} 枚，当前仅有 ${beforeMarks} 枚。`,
+      txId: null,
+      txSeq: null,
+      itemId: params.itemId,
+      marksSpent: 0,
+      createdItemUid: null,
+    };
+  }
+
+  const slotCap = params.inventorySlotCap ?? V12_C06_INVENTORY_SLOT_CAP;
+  const freesMarkSlot = beforeMarks === markCost ? 1 : 0;
+  if (state.inventory.length - freesMarkSlot + 1 > slotCap) {
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'INVENTORY_FULL',
+      message: `背包已满（上限 ${slotCap} 格），请清理空间后再兑换【${spec.name}】。`,
+      txId: null,
+      txSeq: null,
+      itemId: params.itemId,
+      marksSpent: 0,
+      createdItemUid: null,
+    };
+  }
+
+  const invSnapshot = state.inventory.map((it) => ({ ...it }));
+  const protectedBefore = Object.fromEntries(
+    V12_C06_PERMANENTLY_PROTECTED_ITEM_IDS.map((pid) => [pid, getItemCount(state, pid)])
+  );
+
+  const removed = removeItemFromInventory(state, 'mat_v12_c06_copper_coffin_mark', markCost);
+  if (!removed) {
+    state.inventory = invSnapshot;
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'ATOMIC_ROLLBACK',
+      message: '扣除铜棺印记失败，已完整回滚。',
+      txId: null,
+      txSeq: null,
+      itemId: params.itemId,
+      marksSpent: 0,
+      createdItemUid: null,
+    };
+  }
+
+  const created = addItemToInventory(state, params.itemId, 1, {
+    rarityOverride: 'primordial',
+    upgradeChance: 0,
+  });
+  if (created) {
+    created.affixes = [];
+    created.enhanceLevel = 0;
+  }
+
+  const afterMarks = getItemCount(state, 'mat_v12_c06_copper_coffin_mark');
+  const protectedIntact = V12_C06_PERMANENTLY_PROTECTED_ITEM_IDS.every(
+    (pid) => getItemCount(state, pid) === protectedBefore[pid]
+  );
+
+  if (!created || beforeMarks - afterMarks !== markCost || state.inventory.length > slotCap || !protectedIntact) {
+    state.inventory = invSnapshot;
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'ATOMIC_ROLLBACK',
+      message: '终极道装兑换原子校验失败，已完整回滚背包。',
+      txId: null,
+      txSeq: null,
+      itemId: params.itemId,
+      marksSpent: 0,
+      createdItemUid: null,
+    };
+  }
+
+  const txSeq = recordV12C06TxReplay(state, txId, 'terminal_equipment_exchange', ts, params.txSeq);
+  return {
+    ok: true,
+    idempotentReplay: false,
+    reasonCode: 'EXCHANGED',
+    message: `消耗铜棺印记 ×${markCost}，成功兑换【${spec.name}】！`,
+    txId,
+    txSeq,
+    itemId: params.itemId,
+    marksSpent: markCost,
+    createdItemUid: created.uid,
+  };
+}
+
+/**
+ * WP-E09: Claim queued full-bag Copper Coffin random terminal equipment drops (FIFO, zero re-roll).
+ */
+export function claimV12C06PendingCopperCoffinDrops(
+  state: GameState,
+  params?: { inventorySlotCap?: number; now?: number }
+): {
+  ok: boolean;
+  claimed: { dropTxId: string; itemId: Volume12C06TerminalEquipmentId; uid: string }[];
+  remainingPendingCount: number;
+  reasonCode: string;
+  message: string;
+} {
+  const modAccess = resolveV12C06ModuleAccess(state, 'terminalEquipment');
+  if (!modAccess.operationAllowed) {
+    return {
+      ok: false,
+      claimed: [],
+      remainingPendingCount: state.volume12?.c06?.pendingCopperCoffinDrops?.length ?? 0,
+      reasonCode: modAccess.denialCode,
+      message: modAccess.reason,
+    };
+  }
+  const c06 = ensureV12C06State(state);
+  const queue = c06.pendingCopperCoffinDrops ?? [];
+  if (queue.length === 0) {
+    return {
+      ok: true,
+      claimed: [],
+      remainingPendingCount: 0,
+      reasonCode: 'NO_PENDING_DROPS',
+      message: '当前无待领取的铜棺随机终极道装。',
+    };
+  }
+
+  const slotCap = params?.inventorySlotCap ?? V12_C06_INVENTORY_SLOT_CAP;
+  const claimed: { dropTxId: string; itemId: Volume12C06TerminalEquipmentId; uid: string }[] = [];
+  const remaining: Volume12C06PendingCopperCoffinDrop[] = [];
+
+  for (const entry of queue) {
+    if (state.inventory.length < slotCap) {
+      const created = addItemToInventory(state, entry.itemId, 1, {
+        rarityOverride: 'primordial',
+        upgradeChance: 0,
+      });
+      if (created) {
+        created.affixes = [];
+        created.enhanceLevel = 0;
+        claimed.push({ dropTxId: entry.dropTxId, itemId: entry.itemId, uid: created.uid });
+        continue;
+      }
+    }
+    remaining.push(entry);
+  }
+
+  c06.pendingCopperCoffinDrops = remaining;
+  if (claimed.length === 0) {
+    return {
+      ok: false,
+      claimed: [],
+      remainingPendingCount: remaining.length,
+      reasonCode: 'INVENTORY_FULL',
+      message: `背包仍满（上限 ${slotCap} 格），暂无法领取待领终极道装（剩余 ${remaining.length} 件）。`,
+    };
+  }
+
+  return {
+    ok: true,
+    claimed,
+    remainingPendingCount: remaining.length,
+    reasonCode: 'CLAIMED',
+    message: `已领取 ${claimed.length} 件待领终极道装${remaining.length > 0 ? `（仍有 ${remaining.length} 件待清理背包后领取）` : ''}。`,
+  };
+}
+
+function locateV12C06TerminalEquipmentInstance(
+  state: GameState,
+  uid: string
+): { item: InventoryItem; location: 'equipped' | 'inventory'; slot?: string } | null {
+  for (const [slot, eq] of Object.entries(state.equipment ?? {})) {
+    if (eq && eq.uid === uid) {
+      return { item: eq, location: 'equipped', slot };
+    }
+  }
+  const invItem = state.inventory.find((it) => it.uid === uid);
+  if (invItem) {
+    return { item: invItem, location: 'inventory' };
+  }
+  return null;
+}
+
+export interface V12C06TerminalStrengthenPreview {
+  ok: boolean;
+  reasonCode: string;
+  message: string;
+  uid: string;
+  itemId: Volume12C06TerminalEquipmentId | null;
+  currentLevel: number;
+  targetLevel: number;
+  maxLevel: number;
+  cost: { essence: number; shard: number; law: number; wandao: number };
+  available: { essence: number; shard: number; law: number; wandao: number };
+  successRate: 1;
+}
+
+/**
+ * WP-E12: Pure preview of Terminal Equipment strengthening (+0..+20, 100% success, exact 4-material table).
+ */
+export function previewV12C06TerminalEquipmentStrengthen(
+  state: GameState,
+  params: { uid: string; targetLevel?: number; source?: 'online' | 'offline' }
+): V12C06TerminalStrengthenPreview {
+  const available = {
+    essence: getItemCount(state, 'mat_v12_c06_dark_origin_essence'),
+    shard: getItemCount(state, 'mat_v12_c06_era_origin_shard'),
+    law: getItemCount(state, 'mat_v12_c06_myriad_dao_law_fragment'),
+    wandao: getItemCount(state, 'mat_v12_c06_wandao_source_crystal'),
+  };
+  const emptyCost = { essence: 0, shard: 0, law: 0, wandao: 0 };
+  const maxLevel = V12_C06_TERMINAL_EQUIPMENT_STRENGTHENING_MAX_LEVEL;
+
+  if (params.source === 'offline') {
+    return {
+      ok: false,
+      reasonCode: 'OFFLINE_FORBIDDEN',
+      message: '终极道装强化仅支持在线操作。',
+      uid: params.uid,
+      itemId: null,
+      currentLevel: 0,
+      targetLevel: 0,
+      maxLevel,
+      cost: emptyCost,
+      available,
+      successRate: 1,
+    };
+  }
+  const modAccess = resolveV12C06ModuleAccess(state, 'terminalEquipment');
+  if (!modAccess.operationAllowed) {
+    return {
+      ok: false,
+      reasonCode: modAccess.denialCode,
+      message: modAccess.reason,
+      uid: params.uid,
+      itemId: null,
+      currentLevel: 0,
+      targetLevel: 0,
+      maxLevel,
+      cost: emptyCost,
+      available,
+      successRate: 1,
+    };
+  }
+  const located = locateV12C06TerminalEquipmentInstance(state, params.uid);
+  if (!located) {
+    return {
+      ok: false,
+      reasonCode: 'ITEM_NOT_FOUND',
+      message: '未找到指定装备实例。',
+      uid: params.uid,
+      itemId: null,
+      currentLevel: 0,
+      targetLevel: 0,
+      maxLevel,
+      cost: emptyCost,
+      available,
+      successRate: 1,
+    };
+  }
+  const itemId = located.item.itemId as Volume12C06TerminalEquipmentId;
+  if (!V12_C06_TERMINAL_EQUIPMENT_SPECS[itemId]) {
+    return {
+      ok: false,
+      reasonCode: 'NOT_TERMINAL_EQUIPMENT',
+      message: '仅限 6 件【三世归一·超脱道装】使用终局强化体系。',
+      uid: params.uid,
+      itemId: null,
+      currentLevel: located.item.enhanceLevel ?? 0,
+      targetLevel: located.item.enhanceLevel ?? 0,
+      maxLevel,
+      cost: emptyCost,
+      available,
+      successRate: 1,
+    };
+  }
+
+  const currentLevel = Math.max(0, Math.floor(located.item.enhanceLevel ?? 0));
+  if (currentLevel >= maxLevel) {
+    return {
+      ok: false,
+      reasonCode: 'ALREADY_MAX_LEVEL',
+      message: `【${V12_C06_TERMINAL_EQUIPMENT_SPECS[itemId].name}】已达最高强化等级 +${maxLevel}。`,
+      uid: params.uid,
+      itemId,
+      currentLevel,
+      targetLevel: currentLevel,
+      maxLevel,
+      cost: emptyCost,
+      available,
+      successRate: 1,
+    };
+  }
+
+  const targetLevel =
+    params.targetLevel !== undefined ? Math.floor(params.targetLevel) : currentLevel + 1;
+  if (!Number.isFinite(targetLevel) || targetLevel <= currentLevel || targetLevel > maxLevel) {
+    return {
+      ok: false,
+      reasonCode: 'INVALID_TARGET_LEVEL',
+      message: `非法目标强化等级（当前 +${currentLevel}，允许 +${currentLevel + 1} ~ +${maxLevel}）。`,
+      uid: params.uid,
+      itemId,
+      currentLevel,
+      targetLevel,
+      maxLevel,
+      cost: emptyCost,
+      available,
+      successRate: 1,
+    };
+  }
+
+  const cost = { essence: 0, shard: 0, law: 0, wandao: 0 };
+  for (let lv = currentLevel + 1; lv <= targetLevel; lv++) {
+    const row = V12_C06_TERMINAL_EQUIPMENT_STRENGTHENING_COSTS[lv - 1];
+    if (!row || row.level !== lv) {
+      return {
+        ok: false,
+        reasonCode: 'MISSING_COST_ROW',
+        message: `缺少强化等级 +${lv} 冻结消耗配置。`,
+        uid: params.uid,
+        itemId,
+        currentLevel,
+        targetLevel,
+        maxLevel,
+        cost: emptyCost,
+        available,
+        successRate: 1,
+      };
+    }
+    cost.essence += row.essence;
+    cost.shard += row.shard;
+    cost.law += row.law;
+    cost.wandao += row.wandao;
+  }
+
+  if (
+    available.essence < cost.essence ||
+    available.shard < cost.shard ||
+    available.law < cost.law ||
+    available.wandao < cost.wandao
+  ) {
+    return {
+      ok: false,
+      reasonCode: 'INSUFFICIENT_MATERIALS',
+      message: `强化材料不足（需 精华 ${cost.essence} / 碎片 ${cost.shard} / 法则 ${cost.law} / 源晶 ${cost.wandao}）。`,
+      uid: params.uid,
+      itemId,
+      currentLevel,
+      targetLevel,
+      maxLevel,
+      cost,
+      available,
+      successRate: 1,
+    };
+  }
+
+  return {
+    ok: true,
+    reasonCode: 'READY',
+    message: `可将【${V12_C06_TERMINAL_EQUIPMENT_SPECS[itemId].name}】由 +${currentLevel} 强化至 +${targetLevel}（100% 成功）。`,
+    uid: params.uid,
+    itemId,
+    currentLevel,
+    targetLevel,
+    maxLevel,
+    cost,
+    available,
+    successRate: 1,
+  };
+}
+
+export interface V12C06TerminalStrengthenResult {
+  ok: boolean;
+  idempotentReplay: boolean;
+  reasonCode: string;
+  message: string;
+  txId: string | null;
+  txSeq: number | null;
+  uid: string;
+  itemId: Volume12C06TerminalEquipmentId | null;
+  beforeLevel: number;
+  afterLevel: number;
+  costSpent: { essence: number; shard: number; law: number; wandao: number };
+}
+
+/**
+ * WP-E12 / WP-E13: Atomic 100%-success Terminal Equipment strengthening (+0..+20).
+ */
+export function strengthenV12C06TerminalEquipment(
+  state: GameState,
+  params: {
+    uid: string;
+    targetLevel?: number;
+    txId?: string;
+    txSeq?: number;
+    now?: number;
+    source?: 'online' | 'offline';
+  }
+): V12C06TerminalStrengthenResult {
+  const ts = params.now ?? getDeterministicStateNow(state);
+  const c06 = state.volume12?.c06;
+  const txId =
+    typeof params.txId === 'string' && params.txId.trim().length > 0
+      ? params.txId.trim()
+      : `c06_eq_str_${params.uid}_${ts}_${c06?.txReplayGuard?.nextSeq ?? 1}`;
+
+  const replayCheck = checkV12C06TxReplay(state, txId, { txSeq: params.txSeq, txTs: ts });
+  if (replayCheck.status === 'REPLAY_IN_WINDOW') {
+    const loc = locateV12C06TerminalEquipmentInstance(state, params.uid);
+    const curLv = loc?.item.enhanceLevel ?? 0;
+    return {
+      ok: true,
+      idempotentReplay: true,
+      reasonCode: 'IDEMPOTENT_REPLAY',
+      message: `终极道装强化事务 ${txId} 已执行，幂等返回。`,
+      txId,
+      txSeq: c06?.txReplayGuard?.recentTxMeta?.[txId]?.seq ?? null,
+      uid: params.uid,
+      itemId: (loc?.item.itemId as Volume12C06TerminalEquipmentId) ?? null,
+      beforeLevel: curLv,
+      afterLevel: curLv,
+      costSpent: { essence: 0, shard: 0, law: 0, wandao: 0 },
+    };
+  }
+  if (replayCheck.status === 'STALE_EVICTED_TX') {
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'STALE_EVICTED_TX',
+      message: replayCheck.reason,
+      txId: null,
+      txSeq: null,
+      uid: params.uid,
+      itemId: null,
+      beforeLevel: 0,
+      afterLevel: 0,
+      costSpent: { essence: 0, shard: 0, law: 0, wandao: 0 },
+    };
+  }
+
+  const preview = previewV12C06TerminalEquipmentStrengthen(state, {
+    uid: params.uid,
+    targetLevel: params.targetLevel,
+    source: params.source,
+  });
+  if (!preview.ok || !preview.itemId) {
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: preview.reasonCode,
+      message: preview.message,
+      txId: null,
+      txSeq: null,
+      uid: params.uid,
+      itemId: preview.itemId,
+      beforeLevel: preview.currentLevel,
+      afterLevel: preview.currentLevel,
+      costSpent: { essence: 0, shard: 0, law: 0, wandao: 0 },
+    };
+  }
+
+  const located = locateV12C06TerminalEquipmentInstance(state, params.uid);
+  if (!located) {
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'ITEM_NOT_FOUND',
+      message: '装备实例不存在。',
+      txId: null,
+      txSeq: null,
+      uid: params.uid,
+      itemId: null,
+      beforeLevel: 0,
+      afterLevel: 0,
+      costSpent: { essence: 0, shard: 0, law: 0, wandao: 0 },
+    };
+  }
+
+  const invSnapshot = state.inventory.map((it) => ({ ...it }));
+  const beforeLevel = located.item.enhanceLevel ?? 0;
+  const protectedBefore = Object.fromEntries(
+    V12_C06_PERMANENTLY_PROTECTED_ITEM_IDS.map((pid) => [pid, getItemCount(state, pid)])
+  );
+
+  const deductions: [string, number][] = [
+    ['mat_v12_c06_dark_origin_essence', preview.cost.essence],
+    ['mat_v12_c06_era_origin_shard', preview.cost.shard],
+    ['mat_v12_c06_myriad_dao_law_fragment', preview.cost.law],
+    ['mat_v12_c06_wandao_source_crystal', preview.cost.wandao],
+  ];
+  for (const [matId, qty] of deductions) {
+    if (qty > 0 && !removeItemFromInventory(state, matId, qty)) {
+      state.inventory = invSnapshot;
+      located.item.enhanceLevel = beforeLevel;
+      return {
+        ok: false,
+        idempotentReplay: false,
+        reasonCode: 'ATOMIC_ROLLBACK',
+        message: '强化材料原子扣除失败，已完整回滚。',
+        txId: null,
+        txSeq: null,
+        uid: params.uid,
+        itemId: preview.itemId,
+        beforeLevel,
+        afterLevel: beforeLevel,
+        costSpent: { essence: 0, shard: 0, law: 0, wandao: 0 },
+      };
+    }
+  }
+
+  const protectedIntact = V12_C06_PERMANENTLY_PROTECTED_ITEM_IDS.every(
+    (pid) => getItemCount(state, pid) === protectedBefore[pid]
+  );
+  if (!protectedIntact) {
+    state.inventory = invSnapshot;
+    located.item.enhanceLevel = beforeLevel;
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'ATOMIC_ROLLBACK',
+      message: '受保护物品校验异常，已完整回滚强化。',
+      txId: null,
+      txSeq: null,
+      uid: params.uid,
+      itemId: preview.itemId,
+      beforeLevel,
+      afterLevel: beforeLevel,
+      costSpent: { essence: 0, shard: 0, law: 0, wandao: 0 },
+    };
+  }
+
+  // Re-locate in case inventory array was mutated (equipped reference stays identical)
+  const targetObj = locateV12C06TerminalEquipmentInstance(state, params.uid);
+  if (!targetObj) {
+    state.inventory = invSnapshot;
+    return {
+      ok: false,
+      idempotentReplay: false,
+      reasonCode: 'ATOMIC_ROLLBACK',
+      message: '强化目标定位异常，已完整回滚。',
+      txId: null,
+      txSeq: null,
+      uid: params.uid,
+      itemId: preview.itemId,
+      beforeLevel,
+      afterLevel: beforeLevel,
+      costSpent: { essence: 0, shard: 0, law: 0, wandao: 0 },
+    };
+  }
+  targetObj.item.enhanceLevel = preview.targetLevel;
+
+  const txSeq = recordV12C06TxReplay(state, txId, 'terminal_equipment_strengthen', ts, params.txSeq);
+  return {
+    ok: true,
+    idempotentReplay: false,
+    reasonCode: 'STRENGTHENED',
+    message: `【${V12_C06_TERMINAL_EQUIPMENT_SPECS[preview.itemId].name}】强化成功：+${beforeLevel} → +${preview.targetLevel}（100% 成功）。`,
+    txId,
+    txSeq,
+    uid: params.uid,
+    itemId: preview.itemId,
+    beforeLevel,
+    afterLevel: preview.targetLevel,
+    costSpent: preview.cost,
+  };
+}
+
+/**
+ * Structured overview for Terminal Equipment (6 pieces, resonance, exchange, strengthen, pending drops).
+ */
+export function getV12C06TerminalEquipmentOverview(state: GameState) {
+  const resonance = computeV12C06TerminalSetResonance(state);
+  const marksCount = getItemCount(state, 'mat_v12_c06_copper_coffin_mark');
+  const materials = {
+    essence: getItemCount(state, 'mat_v12_c06_dark_origin_essence'),
+    shard: getItemCount(state, 'mat_v12_c06_era_origin_shard'),
+    law: getItemCount(state, 'mat_v12_c06_myriad_dao_law_fragment'),
+    wandao: getItemCount(state, 'mat_v12_c06_wandao_source_crystal'),
+  };
+
+  const pieces = V12_C06_TERMINAL_EQUIPMENT_IDS.map((itemId) => {
+    const spec = V12_C06_TERMINAL_EQUIPMENT_SPECS[itemId];
+    const equippedEntry = Object.values(state.equipment ?? {}).find((eq) => eq?.itemId === itemId) ?? null;
+    const invEntries = state.inventory.filter((it) => it.itemId === itemId);
+    const primaryInstance = equippedEntry ?? invEntries[0] ?? null;
+    const currentLevel = primaryInstance?.enhanceLevel ?? 0;
+    const nextStrengthenCost =
+      primaryInstance && currentLevel < V12_C06_TERMINAL_EQUIPMENT_STRENGTHENING_MAX_LEVEL
+        ? V12_C06_TERMINAL_EQUIPMENT_STRENGTHENING_COSTS[currentLevel] ?? null
+        : null;
+    return {
+      itemId,
+      name: spec.name,
+      slot: spec.slot,
+      markCost: V12_C06_TERMINAL_EQUIPMENT_EXCHANGE_COSTS[itemId],
+      equipped: equippedEntry !== null,
+      ownedCount: (equippedEntry ? 1 : 0) + invEntries.length,
+      primaryUid: primaryInstance?.uid ?? null,
+      enhanceLevel: currentLevel,
+      maxEnhanceLevel: V12_C06_TERMINAL_EQUIPMENT_STRENGTHENING_MAX_LEVEL,
+      nextStrengthenCost,
+    };
+  });
+
+  return {
+    setName: V12_C06_TERMINAL_SET_NAME,
+    marksCount,
+    materials,
+    resonance,
+    resonanceTiers: V12_C06_TERMINAL_EQUIPMENT_RESONANCE_TIERS,
+    pendingDrops: state.volume12?.c06?.pendingCopperCoffinDrops ?? [],
+    pieces,
   };
 }

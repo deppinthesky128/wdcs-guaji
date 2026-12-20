@@ -27,6 +27,9 @@ import frozen25CoffinMechs from '../../../docs/design/volume12/content06/frozen/
 import frozen26ThreeEra from '../../../docs/design/volume12/content06/frozen/26-three-era-preparation-config.json';
 import frozen27CoffinRespawn from '../../../docs/design/volume12/content06/frozen/27-copper-coffin-reward-and-respawn-config.json';
 import frozen28Gear from '../../../docs/design/volume12/content06/frozen/28-terminal-equipment-stat-config.json';
+import frozen29GearDropExchange from '../../../docs/design/volume12/content06/frozen/29-terminal-equipment-drop-and-exchange-config.json';
+import frozen30GearResonance from '../../../docs/design/volume12/content06/frozen/30-terminal-equipment-resonance-config.json';
+import frozen31GearStrengthen from '../../../docs/design/volume12/content06/frozen/31-terminal-equipment-strengthening-config.json';
 import frozen32Migration from '../../../docs/design/volume12/content06/frozen/32-legacy-equipment-and-pill-migration.json';
 import frozen33Achievements from '../../../docs/design/volume12/content06/frozen/33-achievement-and-memorial-config.json';
 import frozen35SaveAuth from '../../../docs/design/volume12/content06/frozen/35-save-and-settlement-authority-config.json';
@@ -48,6 +51,7 @@ import type {
   Volume12C06MapId,
   Volume12C06PurificationZoneId,
   Volume12C06RegionBossId,
+  Volume12C06TerminalEquipmentId,
 } from '../types';
 
 export const V12_C06_FROZEN_CONFIG_VERSION: Volume12C06ConfigVersion = 'v12.c06.frozen.1.0.0';
@@ -1566,3 +1570,307 @@ export function buildV12C06CopperCoffinRuntimeMonster(
     isV12C06Entity: true,
   };
 }
+
+// =========================================================================
+// Stage XII-CONTENT-06-IMPL-E: Terminal Equipment, Resonance, Strengthening,
+// Beyond Pill Brackets, C06 12 Achievements, 4 Legacy V12 Backfill, Memorial
+// =========================================================================
+
+export const V12_C06_TERMINAL_SET_NAME = '三世归一·超脱道装' as const;
+
+export const V12_C06_TERMINAL_EQUIPMENT_IDS: readonly Volume12C06TerminalEquipmentId[] = Object.freeze([
+  'eq_mod_three_era_copper_coffin',
+  'eq_v12_c06_past_dao_crown',
+  'eq_v12_c06_present_dao_robe',
+  'eq_v12_c06_future_dao_boots',
+  'eq_v12_c06_wan_dao_origin_ring',
+  'eq_v12_c06_three_era_origin_pendant',
+]);
+
+export const V12_C06_TERMINAL_EQUIPMENT_ID_SET: ReadonlySet<string> = new Set(
+  V12_C06_TERMINAL_EQUIPMENT_IDS
+);
+
+export function isV12C06TerminalEquipmentId(
+  itemId: string | null | undefined
+): itemId is Volume12C06TerminalEquipmentId {
+  return typeof itemId === 'string' && V12_C06_TERMINAL_EQUIPMENT_ID_SET.has(itemId);
+}
+
+export interface V12C06TerminalEquipmentFrozenSpec {
+  readonly id: Volume12C06TerminalEquipmentId;
+  readonly name: string;
+  readonly slot: 'weapon' | 'helmet' | 'top' | 'shoes' | 'ring1' | 'necklace';
+  readonly exchangeMarks: number;
+  readonly v12GearResonanceTier: 3;
+  readonly baseStats: Readonly<Record<string, number>>;
+}
+
+const CANONICAL_TERMINAL_NAMES: Record<Volume12C06TerminalEquipmentId, string> = {
+  eq_mod_three_era_copper_coffin: '三世铜棺',
+  eq_v12_c06_past_dao_crown: '过去道冠',
+  eq_v12_c06_present_dao_robe: '现在道衣',
+  eq_v12_c06_future_dao_boots: '未来道靴',
+  eq_v12_c06_wan_dao_origin_ring: '万道归源戒',
+  eq_v12_c06_three_era_origin_pendant: '三世同源坠',
+};
+
+export const V12_C06_TERMINAL_EQUIPMENT_SPECS: Readonly<
+  Record<Volume12C06TerminalEquipmentId, V12C06TerminalEquipmentFrozenSpec>
+> = Object.freeze(
+  Object.fromEntries(
+    frozen28Gear.pieces.map((p) => {
+      const id = p.id as Volume12C06TerminalEquipmentId;
+      return [
+        id,
+        Object.freeze({
+          id,
+          name: CANONICAL_TERMINAL_NAMES[id] ?? p.name,
+          slot: p.slot as V12C06TerminalEquipmentFrozenSpec['slot'],
+          exchangeMarks: p.exchangeMarks,
+          v12GearResonanceTier: 3 as const,
+          baseStats: Object.freeze({ ...p.baseStats }),
+        }),
+      ];
+    })
+  ) as unknown as Record<Volume12C06TerminalEquipmentId, V12C06TerminalEquipmentFrozenSpec>
+);
+
+export const V12_C06_TERMINAL_EQUIPMENT_EXCHANGE_COSTS: Readonly<
+  Record<Volume12C06TerminalEquipmentId, number>
+> = Object.freeze(
+  Object.fromEntries(
+    frozen29GearDropExchange.exchangeCosts.map((c) => [c.itemId, c.markCost])
+  ) as Record<Volume12C06TerminalEquipmentId, number>
+);
+
+export const V12_C06_TERMINAL_EQUIPMENT_TOTAL_EXCHANGE_MARKS =
+  frozen29GearDropExchange.totalExchangeMarks;
+
+export const V12_C06_TERMINAL_EQUIPMENT_DROP_RATES_BY_TIER: Readonly<
+  Record<Volume12C06CopperCoffinTier, number>
+> = Object.freeze({
+  1: frozen29GearDropExchange.randomDropRatesByTier.I,
+  2: frozen29GearDropExchange.randomDropRatesByTier.II,
+  3: frozen29GearDropExchange.randomDropRatesByTier.III,
+  4: frozen29GearDropExchange.randomDropRatesByTier.IV,
+});
+
+export const V12_C06_TERMINAL_EQUIPMENT_DUPLICATE_SALVAGE_MARKS =
+  frozen29GearDropExchange.duplicateSalvageMarks;
+
+export const V12_C06_TERMINAL_EQUIPMENT_RESONANCE_TIERS = Object.freeze(
+  frozen30GearResonance.resonanceTiers.map((t) =>
+    Object.freeze({
+      pieces: t.pieces,
+      additivePct: t.additivePct,
+      cumulativePct: t.cumulativePct,
+    })
+  )
+);
+
+export const V12_C06_TERMINAL_EQUIPMENT_STRENGTHENING_MAX_LEVEL = frozen31GearStrengthen.maxLevel;
+
+export interface V12C06TerminalStrengthenLevelCost {
+  readonly level: number;
+  readonly essence: number;
+  readonly shard: number;
+  readonly law: number;
+  readonly wandao: number;
+}
+
+export const V12_C06_TERMINAL_EQUIPMENT_STRENGTHENING_COSTS: readonly V12C06TerminalStrengthenLevelCost[] =
+  Object.freeze(
+    frozen31GearStrengthen.perLevelCostsPerPiece.map((row) =>
+      Object.freeze({
+        level: row.level,
+        essence: row.essence,
+        shard: row.shard,
+        law: row.law,
+        wandao: row.wandao,
+      })
+    )
+  );
+
+export const V12_C06_TERMINAL_STRENGTHENING_SINGLE_TOTAL = Object.freeze({
+  ...frozen31GearStrengthen.singlePieceTotalToPlus20,
+});
+
+export const V12_C06_TERMINAL_STRENGTHENING_SIX_PIECES_TOTAL = Object.freeze({
+  ...frozen31GearStrengthen.sixPiecesTotalToPlus20,
+});
+
+export interface V12C06BeyondPillBracket {
+  readonly fromInclusive: number;
+  readonly toInclusive: number;
+  readonly shard: number;
+  readonly law: number;
+  readonly wandao: number;
+}
+
+export const V12_C06_BEYOND_PILL_BRACKETS: readonly V12C06BeyondPillBracket[] = Object.freeze(
+  frozen22Pills.brackets.map((b) =>
+    Object.freeze({
+      fromInclusive: b.fromInclusive,
+      toInclusive: b.toInclusive,
+      shard: b.shard,
+      law: b.law,
+      wandao: b.wandao,
+    })
+  )
+);
+
+export const V12_C06_BEYOND_PILL_FULL_510_COST = Object.freeze({
+  ...frozen22Pills.full510TotalCost,
+});
+
+export const V12_C06_MEMORIAL_ITEM_ID = frozen33Achievements.zeroStatMemorialItem.itemId;
+export const V12_C06_ZERO_STAT_TITLES: readonly string[] = Object.freeze([
+  ...frozen33Achievements.zeroStatTitles,
+]);
+
+export interface V12C06AchievementDef {
+  readonly id: string;
+  readonly title: string;
+  readonly condition: string;
+  readonly rewardSourceId: string;
+  readonly rewardPoints: number;
+  readonly rewardUnits: number;
+}
+
+export const V12_C06_ACHIEVEMENTS: readonly V12C06AchievementDef[] = Object.freeze(
+  frozen33Achievements.newAchievements.map((a) => {
+    const row = V12_C06_REWARD_ROW_MAP[a.rewardSourceId];
+    const pts = row ? row.oneTimePoints : 0;
+    const units = row ? Math.round(row.oneTimePoints * 10) : 0;
+    return Object.freeze({
+      id: a.id,
+      title: a.title,
+      condition: a.condition,
+      rewardSourceId: a.rewardSourceId,
+      rewardPoints: pts,
+      rewardUnits: units,
+    });
+  })
+);
+
+export const V12_C06_ACHIEVEMENT_MAP: Readonly<Record<string, V12C06AchievementDef>> = Object.freeze(
+  Object.fromEntries(V12_C06_ACHIEVEMENTS.map((a) => [a.id, a]))
+);
+
+export interface V12C06LegacyBaseAchievementBackfillDef {
+  readonly achievementId: string;
+  readonly title: string;
+  readonly rewardCopper: number;
+  readonly rewardNormalAttrPoints: number;
+}
+
+export const V12_C06_LEGACY_BASE_ACHIEVEMENT_BACKFILL: readonly V12C06LegacyBaseAchievementBackfillDef[] =
+  Object.freeze(
+    frozen33Achievements.legacyV12BaseAchievementBackfill.details.historicalAchievements.map((h) =>
+      Object.freeze({
+        achievementId: h.achievementId,
+        title: h.title,
+        rewardCopper: h.rewardCopper,
+        rewardNormalAttrPoints: h.rewardNormalAttrPoints,
+      })
+    )
+  );
+
+export const V12_C06_LEGACY_BASE_ACHIEVEMENT_BACKFILL_TOTAL_COPPER =
+  frozen33Achievements.legacyV12BaseAchievementBackfill.totalCopper;
+export const V12_C06_LEGACY_BASE_ACHIEVEMENT_BACKFILL_TOTAL_ATTR_POINTS =
+  frozen33Achievements.legacyV12BaseAchievementBackfill.totalNormalAttrPoints;
+
+/**
+ * WP-E04 / WP-E22: 5 new terminal equipment pieces (excluding legacy `eq_mod_three_era_copper_coffin`,
+ * which is updated in place in `endgameBossData.ts` to avoid duplicate ID registration) + 1 zero-stat memorial item.
+ */
+export const V12_C06_TERMINAL_EQUIPMENT_ITEMS: Record<string, ItemDefinition> = {
+  eq_v12_c06_past_dao_crown: {
+    id: 'eq_v12_c06_past_dao_crown',
+    name: '过去道冠',
+    category: 'equipment',
+    rarity: 'primordial',
+    slot: 'helmet',
+    reqRealmIndex: 29,
+    v12GearResonanceTier: 3,
+    description: '【三世归一·超脱道装】头部。铭刻过去纪元古史之冠，与其余五件共鸣可触发三世归一套装加成。',
+    sellPrice: 500000000,
+    stackable: false,
+    baseStats: { ...V12_C06_TERMINAL_EQUIPMENT_SPECS.eq_v12_c06_past_dao_crown.baseStats },
+    sourceHint: '三世铜棺四档试炼随机掉落或 40 枚铜棺印记兑换（三世归一·超脱道装）',
+    modId: 'perfect_zhetian',
+  },
+  eq_v12_c06_present_dao_robe: {
+    id: 'eq_v12_c06_present_dao_robe',
+    name: '现在道衣',
+    category: 'equipment',
+    rarity: 'primordial',
+    slot: 'top',
+    reqRealmIndex: 29,
+    v12GearResonanceTier: 3,
+    description: '【三世归一·超脱道装】上衣。镇压当世万界静默的纪元道衣。',
+    sellPrice: 600000000,
+    stackable: false,
+    baseStats: { ...V12_C06_TERMINAL_EQUIPMENT_SPECS.eq_v12_c06_present_dao_robe.baseStats },
+    sourceHint: '三世铜棺四档试炼随机掉落或 50 枚铜棺印记兑换（三世归一·超脱道装）',
+    modId: 'perfect_zhetian',
+  },
+  eq_v12_c06_future_dao_boots: {
+    id: 'eq_v12_c06_future_dao_boots',
+    name: '未来道靴',
+    category: 'equipment',
+    rarity: 'primordial',
+    slot: 'shoes',
+    reqRealmIndex: 29,
+    v12GearResonanceTier: 3,
+    description: '【三世归一·超脱道装】鞋子。踏足未来无源之岸的超脱道履。',
+    sellPrice: 450000000,
+    stackable: false,
+    baseStats: { ...V12_C06_TERMINAL_EQUIPMENT_SPECS.eq_v12_c06_future_dao_boots.baseStats },
+    sourceHint: '三世铜棺四档试炼随机掉落或 35 枚铜棺印记兑换（三世归一·超脱道装）',
+    modId: 'perfect_zhetian',
+  },
+  eq_v12_c06_wan_dao_origin_ring: {
+    id: 'eq_v12_c06_wan_dao_origin_ring',
+    name: '万道归源戒',
+    category: 'equipment',
+    rarity: 'primordial',
+    slot: 'ring1',
+    reqRealmIndex: 29,
+    v12GearResonanceTier: 3,
+    description: '【三世归一·超脱道装】戒指。收敛万道法则归流一戒。',
+    sellPrice: 550000000,
+    stackable: false,
+    baseStats: { ...V12_C06_TERMINAL_EQUIPMENT_SPECS.eq_v12_c06_wan_dao_origin_ring.baseStats },
+    sourceHint: '三世铜棺四档试炼随机掉落或 45 枚铜棺印记兑换（三世归一·超脱道装）',
+    modId: 'perfect_zhetian',
+  },
+  eq_v12_c06_three_era_origin_pendant: {
+    id: 'eq_v12_c06_three_era_origin_pendant',
+    name: '三世同源坠',
+    category: 'equipment',
+    rarity: 'primordial',
+    slot: 'necklace',
+    reqRealmIndex: 29,
+    v12GearResonanceTier: 3,
+    description: '【三世归一·超脱道装】吊坠。映照过去、现在、未来三世同源之坠。',
+    sellPrice: 550000000,
+    stackable: false,
+    baseStats: { ...V12_C06_TERMINAL_EQUIPMENT_SPECS.eq_v12_c06_three_era_origin_pendant.baseStats },
+    sourceHint: '三世铜棺四档试炼随机掉落或 45 枚铜棺印记兑换（三世归一·超脱道装）',
+    modId: 'perfect_zhetian',
+  },
+  item_v12_c06_eternal_sacrifice_token: {
+    id: 'item_v12_c06_eternal_sacrifice_token',
+    name: '万古终祭·寂灭之证',
+    category: 'material',
+    rarity: 'primordial',
+    description: '通过三世铜棺 IV 档终极试炼所获零属性纪念信物：不可出售、不可堆叠、不可作为成长材料消耗，不提供任何战斗属性。',
+    sellPrice: 0,
+    stackable: false,
+    sourceHint: '三世铜棺 IV 档终极试炼通关纪念（零属性）',
+    modId: 'perfect_zhetian',
+  },
+};

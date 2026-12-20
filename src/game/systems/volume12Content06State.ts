@@ -14,6 +14,7 @@ import type {
   Volume12C06CopperCoffinTier,
   Volume12C06MapId,
   Volume12C06ModuleKey,
+  Volume12C06PendingCopperCoffinDrop,
   Volume12C06PermissionResult,
   Volume12C06PurificationIdleState,
   Volume12C06PurificationZoneId,
@@ -22,12 +23,16 @@ import type {
   Volume12C06RegionBossId,
   Volume12C06RegionBossVictoryRecord,
   Volume12C06State,
+  Volume12C06TerminalEquipmentId,
   Volume12C06ThreeEraProofs,
   Volume12C06ThreeEraStoryEvidence,
+  Volume12C06TxReplayGuardState,
   Volume12C06ZoneAuthEntry,
   Volume12C06ZoneAuthMap,
 } from '../types';
 import {
+  isV12C06TerminalEquipmentId,
+  V12_C06_ACHIEVEMENTS,
   V12_C06_BEYOND_PILL_IDS,
   V12_C06_FROZEN_CONFIG_VERSION,
   V12_C06_CANONICAL_COPPER_COFFIN_MAP_ID,
@@ -72,7 +77,7 @@ export const V12_C06_MODULE_WIRING: Readonly<Record<Volume12C06ModuleKey, boolea
   materialExchange: true,
   threeEraInvestigation: true,
   copperCoffinChallenge: true,
-  terminalEquipment: false,
+  terminalEquipment: true,
   beyondPillCap: false,
   achievementBackfill: false,
   ui: false,
@@ -895,6 +900,72 @@ export function sanitizeV12C06State(
     }
   }
 
+  // 10. pendingCopperCoffinDrops (IMPL-E / WP-E09): sanitize deterministic full-bag pending drops
+  const pendingCopperCoffinDrops: Volume12C06PendingCopperCoffinDrop[] = [];
+  if (hasTrueEnd && V12_C06_MODULE_WIRING.terminalEquipment && src && Array.isArray(src.pendingCopperCoffinDrops)) {
+    const seenDropTx = new Set<string>();
+    for (const rawDrop of src.pendingCopperCoffinDrops) {
+      if (!isRecord(rawDrop)) continue;
+      const dropTxId = typeof rawDrop.dropTxId === 'string' ? rawDrop.dropTxId.trim() : '';
+      if (!dropTxId || dropTxId.length > 160 || seenDropTx.has(dropTxId)) continue;
+      const tier = rawDrop.tier;
+      if (tier !== 1 && tier !== 2 && tier !== 3 && tier !== 4) continue;
+      const itemId = rawDrop.itemId;
+      if (typeof itemId !== 'string' || !isV12C06TerminalEquipmentId(itemId)) continue;
+      const rolledAt = safeTimestampMs(rawDrop.rolledAt, nowCeil) ?? (nowCeil ?? 0);
+      seenDropTx.add(dropTxId);
+      pendingCopperCoffinDrops.push({
+        dropTxId,
+        tier,
+        itemId: itemId as Volume12C06TerminalEquipmentId,
+        rolledAt,
+      });
+      if (pendingCopperCoffinDrops.length >= 50) break;
+    }
+  }
+
+  // 11. txReplayGuard (IMPL-E / WP-E24 / closes C06-IC-A01): bounded replay window + monotonic eviction watermark
+  const rawGuard = src && isRecord(src.txReplayGuard) ? src.txReplayGuard : null;
+  const recentTxIds: string[] = [];
+  const recentTxMeta: Record<string, { seq: number; ts: number; kind: string }> = {};
+  if (rawGuard && Array.isArray(rawGuard.recentTxIds)) {
+    const seenGuard = new Set<string>();
+    const rawMeta = isRecord(rawGuard.recentTxMeta) ? rawGuard.recentTxMeta : null;
+    for (const rawId of rawGuard.recentTxIds) {
+      if (typeof rawId !== 'string') continue;
+      const trimmed = rawId.trim();
+      if (!trimmed || trimmed.length > 160 || seenGuard.has(trimmed)) continue;
+      seenGuard.add(trimmed);
+      recentTxIds.push(trimmed);
+      const m = rawMeta && isRecord(rawMeta[trimmed]) ? rawMeta[trimmed] : null;
+      if (m) {
+        const seq = safeNonNegInt(m.seq, 0);
+        const ts = safeTimestampMs(m.ts, nowCeil) ?? 0;
+        const kind = typeof m.kind === 'string' && m.kind.length <= 40 ? m.kind : 'tx';
+        if (seq > 0) recentTxMeta[trimmed] = { seq, ts, kind };
+      }
+      if (recentTxIds.length >= 200) break;
+    }
+  }
+  const txReplayGuard: Volume12C06TxReplayGuardState = {
+    nextSeq: Math.max(1, rawGuard ? safeNonNegInt(rawGuard.nextSeq, 1) : 1),
+    evictedCount: rawGuard ? safeNonNegInt(rawGuard.evictedCount, 0) : 0,
+    evictedHighWaterSeq: rawGuard ? safeNonNegInt(rawGuard.evictedHighWaterSeq, 0) : 0,
+    evictedHighWaterTs: (rawGuard ? safeTimestampMs(rawGuard.evictedHighWaterTs, nowCeil) : null) ?? 0,
+    recentTxIds,
+    recentTxMeta,
+  };
+
+  // 12. unlockedC06AchievementIds (IMPL-E / WP-E19): derived strictly from verified unified ledger proof
+  const unlockedC06AchievementIds: string[] = [];
+  if (hasTrueEnd && V12_C06_MODULE_WIRING.achievementBackfill) {
+    for (const ach of V12_C06_ACHIEVEMENTS) {
+      if (unifiedOnceSourceSet.has(ach.rewardSourceId)) {
+        unlockedC06AchievementIds.push(ach.id);
+      }
+    }
+  }
+
   return {
     configVersion: defaults.configVersion,
     unlockedMaps,
@@ -918,6 +989,9 @@ export function sanitizeV12C06State(
     activeExploreRun,
     regionBossVictories,
     refinementTxHistory,
+    pendingCopperCoffinDrops,
+    txReplayGuard,
+    unlockedC06AchievementIds,
   };
 }
 
@@ -1265,8 +1339,45 @@ export function reconcileV12C06SaveNormalization(
       }
     }
   }
+  sanitizeLegacyCopperCoffinEquipmentInstances(state);
   sanitizeLegacyCopperCoffinActivity(state);
   if (!options?.preserveInFlightCopperCoffin) {
     abortCopperCoffinInFlightSession(state);
+  }
+}
+
+/**
+ * WP-E06: Legacy `eq_mod_three_era_copper_coffin` (and C06 terminal gear) instance migration.
+ * - Preserves uid, rarity, enhanceLevel (clamped integer 0..20), affixes, equipped slot, ownership.
+ * - Strips any stale legacy `baseStats` snapshot field so `statsSystem` always reads the authoritative template.
+ * - NEVER clones, deletes, rerolls affixes, resets enhanceLevel, or treats legacy ownership as Tier 1 clear.
+ */
+export function sanitizeLegacyCopperCoffinEquipmentInstances(state: GameState): void {
+  const cleanInstance = (inst: unknown) => {
+    if (!inst || typeof inst !== 'object') return;
+    const rec = inst as Record<string, unknown>;
+    if (typeof rec.itemId !== 'string' || !isV12C06TerminalEquipmentId(rec.itemId)) return;
+    if ('baseStats' in rec) {
+      delete rec.baseStats;
+    }
+    if (typeof rec.enhanceLevel === 'number') {
+      if (!Number.isFinite(rec.enhanceLevel) || rec.enhanceLevel < 0) {
+        rec.enhanceLevel = 0;
+      } else {
+        rec.enhanceLevel = Math.min(20, Math.floor(rec.enhanceLevel));
+      }
+    } else if (rec.enhanceLevel !== undefined) {
+      rec.enhanceLevel = 0;
+    }
+  };
+  if (Array.isArray(state.inventory)) {
+    for (const item of state.inventory) {
+      cleanInstance(item);
+    }
+  }
+  if (state.equipment && typeof state.equipment === 'object') {
+    for (const eq of Object.values(state.equipment)) {
+      cleanInstance(eq);
+    }
   }
 }

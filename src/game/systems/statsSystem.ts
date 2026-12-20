@@ -19,7 +19,53 @@ import { evaluateAboveHeavensBonuses } from './aboveHeavensSystem';
 import { computeTitleStatBonuses } from './titlesSystem';
 import { DAO_KS, evaluateDaoTreeBonuses } from './daoTreeSystem';
 import { evaluateV12PanelMultipliers } from './v12ScalingMath';
+import {
+  isV12C06TerminalEquipmentId,
+  V12_C06_TERMINAL_EQUIPMENT_RESONANCE_TIERS,
+} from '../data/volume12Content06FrozenData';
 import { getV12C05PrimordialStatBonusesFromGrowth } from './volume12Content05State';
+
+export interface V12C06TerminalSetResonanceSummary {
+  equippedUniquePieces: number;
+  equippedItemIds: string[];
+  activeTierPieces: 0 | 2 | 4 | 6;
+  cumulativePct: number;
+}
+
+/**
+ * WP-E11: Compute 【三世归一·超脱道装】 2/4/6-piece resonance (+5% / +13% / +25% cumulative additive).
+ * - Counts ONLY distinct equipped valid C06 terminal set piece IDs (duplicates/inventory excluded).
+ * - Requires Mod `perfect_zhetian` enabled.
+ * - Strictly applied pre-M_panel inside `computeDerivedStatsCore` (never amplifies C05/C06 primordial bonus).
+ */
+export function computeV12C06TerminalSetResonance(state: GameState): V12C06TerminalSetResonanceSummary {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.equipment) {
+    return { equippedUniquePieces: 0, equippedItemIds: [], activeTierPieces: 0, cumulativePct: 0 };
+  }
+  const uniqueIds = new Set<string>();
+  for (const eq of Object.values(state.equipment)) {
+    if (!eq) continue;
+    if (!isV12C06TerminalEquipmentId(eq.itemId)) continue;
+    const def = ITEMS[eq.itemId];
+    if (!def || def.category !== 'equipment') continue;
+    uniqueIds.add(eq.itemId);
+  }
+  const count = uniqueIds.size;
+  let activeTierPieces: 0 | 2 | 4 | 6 = 0;
+  let cumulativePct = 0;
+  for (const tier of V12_C06_TERMINAL_EQUIPMENT_RESONANCE_TIERS) {
+    if (count >= tier.pieces) {
+      activeTierPieces = tier.pieces as 2 | 4 | 6;
+      cumulativePct = tier.cumulativePct;
+    }
+  }
+  return {
+    equippedUniquePieces: count,
+    equippedItemIds: Array.from(uniqueIds),
+    activeTierPieces,
+    cumulativePct,
+  };
+}
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
@@ -861,6 +907,17 @@ function computeDerivedStatsCore(
   }
   if (titleBonuses.cultivationRatePct > 0) {
     cultivationRate = Number((cultivationRate * (1 + titleBonuses.cultivationRatePct)).toFixed(2));
+  }
+
+  // 11c. Stage XII-CONTENT-06-IMPL-E (WP-E11): 三世归一·超脱道装 2/4/6 件共鸣 (+5% / +13% / +25% 累计加算)
+  //      严格仅统计真实穿戴且不重复的正式套装 ID，仅在 M_panel 之前生效，绝不二次乘算 C05/C06 本源属性。
+  const c06Resonance = computeV12C06TerminalSetResonance(state);
+  if (c06Resonance.cumulativePct > 0) {
+    const resMult = 1 + c06Resonance.cumulativePct;
+    atk = Math.round(atk * resMult);
+    def = Math.round(def * resMult);
+    maxHp = Math.round(maxHp * resMult);
+    maxQi = Math.round(maxQi * resMult);
   }
 
   // 12. Stage 7: 7种【祭道之上】境界丹药 — 无视规则与上限永久 +1% / 颗

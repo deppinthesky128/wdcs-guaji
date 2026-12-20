@@ -4641,6 +4641,30 @@ export interface Volume12C06CopperCoffinPrepSnapshot {
   readonly signature: string;
 }
 
+export type Volume12C06TerminalEquipmentId =
+  | 'eq_mod_three_era_copper_coffin'
+  | 'eq_v12_c06_past_dao_crown'
+  | 'eq_v12_c06_present_dao_robe'
+  | 'eq_v12_c06_future_dao_boots'
+  | 'eq_v12_c06_wan_dao_origin_ring'
+  | 'eq_v12_c06_three_era_origin_pendant';
+
+export interface Volume12C06PendingCopperCoffinDrop {
+  dropTxId: string;
+  tier: Volume12C06CopperCoffinTier;
+  itemId: Volume12C06TerminalEquipmentId;
+  rolledAt: number;
+}
+
+export interface Volume12C06TxReplayGuardState {
+  nextSeq: number;
+  evictedCount: number;
+  evictedHighWaterSeq: number;
+  evictedHighWaterTs: number;
+  recentTxIds: string[];
+  recentTxMeta?: Record<string, { seq: number; ts: number; kind: string }>;
+}
+
 export interface Volume12C06State {
   configVersion: Volume12C06ConfigVersion;
   unlockedMaps: Volume12C06MapId[];
@@ -4670,6 +4694,12 @@ export interface Volume12C06State {
   regionBossVictories?: Partial<Record<Volume12C06RegionBossId, Volume12C06RegionBossVictoryRecord>>;
   /** IMPL-C: 万道归源原子兑换事务幂等记录（上限 200 条） */
   refinementTxHistory?: Volume12C06RefinementTxRecord[];
+  /** IMPL-E: 铜棺随机终极装备满包待领取队列（不重抽、不丢失） */
+  pendingCopperCoffinDrops?: Volume12C06PendingCopperCoffinDrop[];
+  /** IMPL-E: 统一有界事务防重放高水位守卫（覆盖材料兑换/装备兑换/装备强化/丹药兑换，关闭 C06-IC-A01） */
+  txReplayGuard?: Volume12C06TxReplayGuardState;
+  /** IMPL-E: 已实证解锁的 12 项 C06 新增成就 ID 投影 */
+  unlockedC06AchievementIds?: string[];
 }
 
 export interface Volume12C06PermissionResult {
