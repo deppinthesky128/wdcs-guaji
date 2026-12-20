@@ -1,0 +1,372 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "totalAssets": 34,
+  "coveredAssets": 34,
+  "coveragePct": 100,
+  "byOwnerPhase": {
+    "XIII-FINAL": 1,
+    "IMPL-4": 3,
+    "IMPL-0": 10,
+    "IMPL-3": 1,
+    "CONTENT-03": 1,
+    "CONTENT-01": 1,
+    "IMPL-2": 3,
+    "IMPL-1": 5,
+    "CONTENT-08": 2,
+    "CONTENT-06": 3,
+    "IMPL-5": 2,
+    "CONTENT-05": 1,
+    "CONTENT-04": 1
+  },
+  "assets": [
+    {
+      "file": "acceptance-matrix.json",
+      "sha256": "48d9467fad874e46085ed07243f100c5f93d0f60daaa8cc1fc6ea3f53dc5679a",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "XIII-FINAL",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkAcceptanceMatrix",
+      "actualEntryCount": 9,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "authority-registry.json",
+      "sha256": "01d06d894eee7120e3f95b0b816e22cdaae53698e152fd8b58a69a1840efb8ff",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-4",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkAuthorities",
+      "actualEntryCount": 7,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "authority-source-registry.json",
+      "sha256": "e9617cc97f26f633f22dba4a2de3902bbb6199e843a580f6f1c5842c4b320aba",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkAuthoritySources",
+      "actualEntryCount": 9,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "boss-registry.json",
+      "sha256": "a4e6e3174502057b35168a21b28f145a14c8e0f0903a0eef842be061025f77fd",
+      "classification": "UNVERIFIED_RUNTIME",
+      "ownerPhase": "IMPL-3",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkBossRegistry",
+      "actualEntryCount": 61,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "canon-rules.json",
+      "sha256": "455b6a291eebfad9d7a7f0d058352e6c4ca11598517e2364d60bda93622c3653",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkCanonRules",
+      "actualEntryCount": 11,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "causal-tree.json",
+      "sha256": "324e2077fb4efe3c1c5b703fc3680b00f32a40d0914aa8cb665ad8c840c768c9",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "CONTENT-03",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkCausalTree",
+      "actualEntryCount": 7,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "content-registry.json",
+      "sha256": "b846829d171977377f2d4221da1ea1bb292ebe424cdb8d7b185c0c31528ec8d7",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "CONTENT-01",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkContentRegistry",
+      "actualEntryCount": 40,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "dao-registry.json",
+      "sha256": "cfe8e44d046c480d7a5739960d50724102a76d46e37cde348c398c84ec04af1b",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-2",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkDaoRegistry",
+      "actualEntryCount": 9,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "design-decision-overlay.json",
+      "sha256": "18c35cb21dfe3d0a5835963aecb83883f54887a93b8c7af8509e8c1ce66887cd",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkDesignDecisions",
+      "actualEntryCount": 8,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "domain-registry.json",
+      "sha256": "51a13ec6420cf1755762e5a2f724dacb8d64ba8ce5beb19386b0446de5ec949d",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-4",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkDomainRegistry",
+      "actualEntryCount": 3,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "economic-events-ledger.csv",
+      "sha256": "38f8aa720247e22132bda9e4272146cc3815441e8e6d767e1f1de2779852aaa5",
+      "classification": "FROZEN_NUMERIC_CANDIDATE",
+      "ownerPhase": "IMPL-1",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkIndependentEconomy",
+      "actualEntryCount": 40,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "economy-prefix-ledger.csv",
+      "sha256": "33c6b859f2cf5bde62c18d114c2c10655a346a70849d1b52c9dffa7227fcadad",
+      "classification": "FROZEN_NUMERIC_CANDIDATE",
+      "ownerPhase": "IMPL-1",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkIndependentEconomy",
+      "actualEntryCount": 131,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "ending-registry.json",
+      "sha256": "99fdd04a82fe5d7ac4cc19ac701f726eaa33ccad42438e75ccf2ca1a67ac78ec",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "CONTENT-08",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkEndings",
+      "actualEntryCount": 3,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "engineering-risk-register.json",
+      "sha256": "37057155605e43b7a117cb004dddb9dbe5fe7edda77ccecdee951d103c1bfa2c",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkRiskRegister",
+      "actualEntryCount": 10,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "equipment-registry.json",
+      "sha256": "27663504ae0daed8e0e4f03f1591574e3af9aafaab81e5861210df5b1aabe636",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "CONTENT-06",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkEquipments",
+      "actualEntryCount": 72,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "final-trial-contract.json",
+      "sha256": "e18a15f8f8c8e9b90414bc571fc0b43cb2c61bee9e1a5b29124e8517b242e98f",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "CONTENT-08",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkFinalTrial",
+      "actualEntryCount": 17,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "freeze-manifest.json",
+      "sha256": "dea1cb9f6317cdf7f1f995c05e6bf127b37a7777569e534c050a822315e680dc",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkManifestCoverage",
+      "actualEntryCount": 34,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "freeze-validation-result.json",
+      "sha256": "7a629d712da8483a5086740d34039ab07bcd1cb8a42ad7432dad83b030636884",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkManifestCoverage",
+      "actualEntryCount": 20,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "fusion-registry.json",
+      "sha256": "91dcd1891f571ffc157edc3b113f5ffe61aa65267b52acba5104a936caf80897",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "IMPL-2",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkFusions",
+      "actualEntryCount": 48,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "graduation-cost-ledger.csv",
+      "sha256": "a618f5e2ca0a5ae4c437401fb98dba7d2aa498bd2d70c9462e502c386f4f403b",
+      "classification": "FROZEN_NUMERIC_CANDIDATE",
+      "ownerPhase": "IMPL-1",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkIndependentEconomy",
+      "actualEntryCount": 4,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "historical-regression-baseline.json",
+      "sha256": "fe8319bcc38309ddefe67dfbd4cdcfbd2f4290658f3e72df29626e61a6ddaf50",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkHistoricalFingerprints",
+      "actualEntryCount": 19,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "implementation-dag.json",
+      "sha256": "9408e95c766728c9eaf49e9537d0973b1705a79c773a03eec8803927cdd1ab32",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkImplementationContract",
+      "actualEntryCount": 9,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "legacy-ascension-registry.json",
+      "sha256": "05a3752f6633518e9bec4eba5d6a2072c3529b49a42fe80039a3226a2d1e62f0",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-5",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkLegacyAscension",
+      "actualEntryCount": 10,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "legacy-stele-registry.json",
+      "sha256": "fb89d40a069b90697086dfb5f07430bc5e28bd76cd54ac609a59beb1fa3a786e",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "CONTENT-05",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkSteles",
+      "actualEntryCount": 13,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "permission-matrix.json",
+      "sha256": "47d0da02f18e08e9c3739d6604b43da796d59c0241ec2e0c0ffa8da1fab7a488",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-1",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkPermissionReachability",
+      "actualEntryCount": 13,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "proof-registry.json",
+      "sha256": "b52ee74a810a8aa6a63d6de91adb91cd470e75717dbf47c1e7d497c7436e1e05",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-4",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkProofs",
+      "actualEntryCount": 7,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "realm-progression.json",
+      "sha256": "e6560656ff6224bacc07eb26ae88cfc2258e7ab1069577cd8bcd81889f511876",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-1",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkRealmProgression",
+      "actualEntryCount": 13,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "save-schema-contract.json",
+      "sha256": "62734716534e063a694098423f214c0974aee7bac56f3fdfebf4830135dfa719",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkSaveContractR1",
+      "actualEntryCount": 12,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "skill-registry.json",
+      "sha256": "8e433155a33e54198602df67c9355358909aef1818077fe8c3f122a6666c3ad7",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "CONTENT-06",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkSkills",
+      "actualEntryCount": 27,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "technique-registry.json",
+      "sha256": "62eb0ec214676ed7add17d8deb284aef86644dee483bc7658559d1804e532b74",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "CONTENT-06",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkTechniques",
+      "actualEntryCount": 36,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "transaction-contracts.json",
+      "sha256": "3ab06b95567b9dc6bef8d18afde2695298b716ea8b2ab638bac45ab864e22016",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkTransactionContractsR1",
+      "actualEntryCount": 12,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "true-self-trials.json",
+      "sha256": "0babd79ba0d2c95482340eb0e69511173065266755848813363230638d1adda3",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "CONTENT-04",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkTrueSelfTrials",
+      "actualEntryCount": 6,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "world-exploration.json",
+      "sha256": "bbaf8061efcfb4581733b0cae1e3bc293b022ed7abac8ebea1b46e76ec69ef7f",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-2",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkWorldExploration",
+      "actualEntryCount": 13,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    },
+    {
+      "file": "world-reconstruction.json",
+      "sha256": "432444feb06c32054ab05efed72891862965d7b3c44c38d77cc30bf81f7c75a5",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-5",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkWorldReconstruction",
+      "actualEntryCount": 6,
+      "declaredEntryCount": null,
+      "schemaValid": true
+    }
+  ]
+}

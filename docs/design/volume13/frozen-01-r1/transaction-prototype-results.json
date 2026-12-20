@@ -1,0 +1,84 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "evidenceTier": "PROTOTYPE_VERIFIED",
+  "allPassed": true,
+  "passedCount": 11,
+  "totalScenarios": 11,
+  "scenarios": [
+    {
+      "id": "TXP-01",
+      "name": "normal_commit",
+      "pass": true,
+      "detail": "OK"
+    },
+    {
+      "id": "TXP-02",
+      "name": "duplicate_submit",
+      "pass": true,
+      "detail": "DUPLICATE_TX_REJECTED"
+    },
+    {
+      "id": "TXP-03",
+      "name": "insufficient_resources",
+      "pass": true,
+      "detail": "INSUFFICIENT_TRANSCEND_MARK"
+    },
+    {
+      "id": "TXP-04",
+      "name": "illegal_permission",
+      "pass": true,
+      "detail": "PERMISSION_BLOCKED_ZERO_SETTLEMENT"
+    },
+    {
+      "id": "TXP-05",
+      "name": "partial_deduction_rollback",
+      "pass": true,
+      "detail": "INSUFFICIENT_WORLD_HEART"
+    },
+    {
+      "id": "TXP-06",
+      "name": "abnormal_interrupt_rollback",
+      "pass": true,
+      "detail": "ROLLED_BACK_EXCEPTION:Error: SIMULATED_CRASH_MID_TX"
+    },
+    {
+      "id": "TXP-07",
+      "name": "resubmit_after_512_log_eviction",
+      "pass": true,
+      "detail": "PERMANENT_FIRST_CLEAR_ALREADY_CLAIMED"
+    },
+    {
+      "id": "TXP-08",
+      "name": "permanent_reward_duplicate_claim",
+      "pass": true,
+      "detail": "PERMANENT_REWARD_DUP_BLOCKED"
+    },
+    {
+      "id": "TXP-09",
+      "name": "unify_cert_duplicate_confirm",
+      "pass": true,
+      "detail": "UNIFY_CERT_ALREADY_DONE_ZERO_COST"
+    },
+    {
+      "id": "TXP-10",
+      "name": "t12_breakthrough_duplicate_confirm",
+      "pass": true,
+      "detail": "T12_BT_DUP_BLOCKED_ZERO_COST"
+    },
+    {
+      "id": "TXP-11",
+      "name": "fb01_abnormal_reload_terminate",
+      "pass": true,
+      "detail": "RELOAD_TERMINATED_ZERO_INHERIT"
+    }
+  ]
+}

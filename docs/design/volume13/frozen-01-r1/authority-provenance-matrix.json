@@ -1,0 +1,873 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "totalFrozen01AssetsOnDisk": 34,
+  "totalCatalogedAssets": 34,
+  "uncatalogedFiles": [],
+  "missingCatalogFiles": [],
+  "classificationSummary": {
+    "FROZEN_CONTRACT": 23,
+    "FROZEN_NUMERIC_CANDIDATE": 3,
+    "BUDGET_PLACEHOLDER_PENDING_CONTENT": 7,
+    "UNVERIFIED_RUNTIME": 1
+  },
+  "assets": [
+    {
+      "file": "acceptance-matrix.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "XIII-FINAL",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkAcceptanceMatrix",
+      "requiredFields": [
+        "gates",
+        "fourLayerClosedLoopPassed",
+        "v13RuntimeVerified"
+      ],
+      "dependencies": [
+        "freeze-manifest.json",
+        "historical-regression-baseline.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md (XIII-DESIGN-REVIEW-01)",
+        "commit fcb91132c43c7f9cde693b961b05309e275b534a (AUDIT-01)"
+      ],
+      "exists": true,
+      "sha256": "48d9467fad874e46085ed07243f100c5f93d0f60daaa8cc1fc6ea3f53dc5679a",
+      "bytes": 2705,
+      "actualEntryCount": 9,
+      "declaredEntryCount": null,
+      "countField": "gates",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "authority-registry.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-4",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkAuthorities",
+      "requiredFields": [
+        "levels",
+        "authorities"
+      ],
+      "dependencies": [
+        "design-decision-overlay.json",
+        "economic-events-ledger.csv"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L4408-L4462 (七大超脱权柄 A0-A5)",
+        "commit e046a366aa201d3ffb0760d7dbc767822e62efbb (R2 D01/C_AUTH_UNIFY_CERT)"
+      ],
+      "exists": true,
+      "sha256": "01d06d894eee7120e3f95b0b816e22cdaae53698e152fd8b58a69a1840efb8ff",
+      "bytes": 2914,
+      "actualEntryCount": 7,
+      "declaredEntryCount": null,
+      "countField": "authorities",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "authority-source-registry.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkAuthoritySources",
+      "requiredFields": [
+        "priorityOrder",
+        "sources"
+      ],
+      "dependencies": [
+        "design-decision-overlay.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md (全七篇设计权威)",
+        "commit fa6a2d354f2d542f8866f44c137d1aca802332a9 (FROZEN-01)"
+      ],
+      "exists": true,
+      "sha256": "e9617cc97f26f633f22dba4a2de3902bbb6199e843a580f6f1c5842c4b320aba",
+      "bytes": 3042,
+      "actualEntryCount": 9,
+      "declaredEntryCount": null,
+      "countField": "sources",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "boss-registry.json",
+      "classification": "UNVERIFIED_RUNTIME",
+      "ownerPhase": "IMPL-3",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkBossRegistry",
+      "requiredFields": [
+        "bosses"
+      ],
+      "dependencies": [
+        "content-registry.json",
+        "realm-progression.json",
+        "final-trial-contract.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md (XIII-COMBAT-01 61 Boss 矩阵)",
+        "commit e046a366aa201d3ffb0760d7dbc767822e62efbb (R2 61 Boss 理论前向求解)"
+      ],
+      "exists": true,
+      "sha256": "a4e6e3174502057b35168a21b28f145a14c8e0f0903a0eef842be061025f77fd",
+      "bytes": 131441,
+      "actualEntryCount": 61,
+      "declaredEntryCount": null,
+      "countField": "bosses",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "canon-rules.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkCanonRules",
+      "requiredFields": [
+        "freezeStatus",
+        "fourLayerClosedLoopPassed",
+        "v13RuntimeVerified"
+      ],
+      "dependencies": [
+        "authority-source-registry.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md (REALMS.length===30 / R00-R29 兼容红线)",
+        "commit cdd3e45d1823ddfdbcb846e757aca241f2489aa6 (v12.0.0 生产基线)"
+      ],
+      "exists": true,
+      "sha256": "455b6a291eebfad9d7a7f0d058352e6c4ca11598517e2364d60bda93622c3653",
+      "bytes": 1215,
+      "actualEntryCount": 11,
+      "declaredEntryCount": null,
+      "countField": "topLevelKeys",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "causal-tree.json",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "CONTENT-03",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkCausalTree",
+      "requiredFields": [
+        "branches"
+      ],
+      "dependencies": [
+        "content-registry.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L3821-L3835 (7大因果分支 × 12 逻辑节点 = 84 节点)"
+      ],
+      "exists": true,
+      "sha256": "324e2077fb4efe3c1c5b703fc3680b00f32a40d0914aa8cb665ad8c840c768c9",
+      "bytes": 3714,
+      "actualEntryCount": 7,
+      "declaredEntryCount": null,
+      "countField": "branches",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "content-registry.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "CONTENT-01",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkContentRegistry",
+      "requiredFields": [
+        "chapters",
+        "officialMaps",
+        "hiddenMaps"
+      ],
+      "dependencies": [
+        "realm-progression.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L159-L295 (XIII-01..32 正式地图)",
+        "规划第十三卷世界观和开发.md:L311-L318 (XIII-H01..08 隐藏地图)"
+      ],
+      "exists": true,
+      "sha256": "b846829d171977377f2d4221da1ea1bb292ebe424cdb8d7b185c0c31528ec8d7",
+      "bytes": 9955,
+      "actualEntryCount": 40,
+      "declaredEntryCount": null,
+      "countField": "officialMaps+hiddenMaps",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "dao-registry.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-2",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkDaoRegistry",
+      "requiredFields": [
+        "levels",
+        "recommendedPresets",
+        "daos"
+      ],
+      "dependencies": [
+        "design-decision-overlay.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L3945-L4190 (9条原初大道 D0-D10)",
+        "规划第十三卷世界观和开发.md:L4375-L4377 (6套推荐预设)"
+      ],
+      "exists": true,
+      "sha256": "cfe8e44d046c480d7a5739960d50724102a76d46e37cde348c398c84ec04af1b",
+      "bytes": 3702,
+      "actualEntryCount": 9,
+      "declaredEntryCount": null,
+      "countField": "daos",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "design-decision-overlay.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkDesignDecisions",
+      "requiredFields": [
+        "decisions"
+      ],
+      "dependencies": [
+        "authority-source-registry.json"
+      ],
+      "sourceCitations": [
+        "commit fcb91132c43c7f9cde693b961b05309e275b534a (AUDIT-01 D01-D08 工程裁决)",
+        "commit fa6a2d354f2d542f8866f44c137d1aca802332a9 (FROZEN-01 D01-D08 冻结)"
+      ],
+      "exists": true,
+      "sha256": "18c35cb21dfe3d0a5835963aecb83883f54887a93b8c7af8509e8c1ce66887cd",
+      "bytes": 3801,
+      "actualEntryCount": 8,
+      "declaredEntryCount": null,
+      "countField": "decisions",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "domain-registry.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-4",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkDomainRegistry",
+      "requiredFields": [
+        "levels",
+        "domains"
+      ],
+      "dependencies": [
+        "realm-progression.json",
+        "implementation-dag.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L4512-L4557 (3大道域 DOM-01..03 L0-L4)"
+      ],
+      "exists": true,
+      "sha256": "51a13ec6420cf1755762e5a2f724dacb8d64ba8ce5beb19386b0446de5ec949d",
+      "bytes": 1015,
+      "actualEntryCount": 3,
+      "declaredEntryCount": null,
+      "countField": "domains",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "economic-events-ledger.csv",
+      "classification": "FROZEN_NUMERIC_CANDIDATE",
+      "ownerPhase": "IMPL-1",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkIndependentEconomy",
+      "requiredFields": [
+        "tx_id",
+        "category",
+        "stage",
+        "scope"
+      ],
+      "dependencies": [
+        "realm-progression.json",
+        "authority-registry.json"
+      ],
+      "sourceCitations": [
+        "commit e046a366aa201d3ffb0760d7dbc767822e62efbb (R2 40条原始经济支出事件账本)"
+      ],
+      "exists": true,
+      "sha256": "38f8aa720247e22132bda9e4272146cc3815441e8e6d767e1f1de2779852aaa5",
+      "bytes": 4180,
+      "actualEntryCount": 40,
+      "declaredEntryCount": null,
+      "countField": "csvRows",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "economy-prefix-ledger.csv",
+      "classification": "FROZEN_NUMERIC_CANDIDATE",
+      "ownerPhase": "IMPL-1",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkIndependentEconomy",
+      "requiredFields": [
+        "stage",
+        "resource",
+        "stage_income",
+        "stage_required_cost",
+        "cum_balance",
+        "prefix_ok"
+      ],
+      "dependencies": [
+        "economic-events-ledger.csv"
+      ],
+      "sourceCitations": [
+        "commit e046a366aa201d3ffb0760d7dbc767822e62efbb (R2 前缀平衡账本, R1 由原始事件独立重算复验)"
+      ],
+      "exists": true,
+      "sha256": "33c6b859f2cf5bde62c18d114c2c10655a346a70849d1b52c9dffa7227fcadad",
+      "bytes": 4134,
+      "actualEntryCount": 131,
+      "declaredEntryCount": null,
+      "countField": "csvRows",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "ending-registry.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "CONTENT-08",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkEndings",
+      "requiredFields": [
+        "endings"
+      ],
+      "dependencies": [
+        "final-trial-contract.json",
+        "legacy-stele-registry.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L604-L618, L1895-L1931, L10611-L10648 (三大终局 END-01..03)"
+      ],
+      "exists": true,
+      "sha256": "99fdd04a82fe5d7ac4cc19ac701f726eaa33ccad42438e75ccf2ca1a67ac78ec",
+      "bytes": 1418,
+      "actualEntryCount": 3,
+      "declaredEntryCount": null,
+      "countField": "endings",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "engineering-risk-register.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkRiskRegister",
+      "requiredFields": [
+        "risks"
+      ],
+      "dependencies": [
+        "save-schema-contract.json",
+        "transaction-contracts.json"
+      ],
+      "sourceCitations": [
+        "commit fcb91132c43c7f9cde693b961b05309e275b534a (AUDIT-01 工程风险登记)"
+      ],
+      "exists": true,
+      "sha256": "37057155605e43b7a117cb004dddb9dbe5fe7edda77ccecdee951d103c1bfa2c",
+      "bytes": 3302,
+      "actualEntryCount": 10,
+      "declaredEntryCount": null,
+      "countField": "risks",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "equipment-registry.json",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "CONTENT-06",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkEquipments",
+      "requiredFields": [
+        "hostRingSlots",
+        "v13RingCatalogIds",
+        "equipments"
+      ],
+      "dependencies": [
+        "design-decision-overlay.json",
+        "legacy-ascension-registry.json"
+      ],
+      "sourceCitations": [
+        "commit e046a366aa201d3ffb0760d7dbc767822e62efbb (R2 72件装备含8戒预算)",
+        "commit fcb91132c43c7f9cde693b961b05309e275b534a (D03 宿主6戒槽 + V13至多2主特效戒)"
+      ],
+      "exists": true,
+      "sha256": "27663504ae0daed8e0e4f03f1591574e3af9aafaab81e5861210df5b1aabe636",
+      "bytes": 23446,
+      "actualEntryCount": 72,
+      "declaredEntryCount": null,
+      "countField": "equipments",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "final-trial-contract.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "CONTENT-08",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkFinalTrial",
+      "requiredFields": [
+        "freezeStatus",
+        "fourLayerClosedLoopPassed",
+        "v13RuntimeVerified"
+      ],
+      "dependencies": [
+        "boss-registry.json",
+        "permission-matrix.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L10211 (FB01 最终试炼 + RB24 可选挑战)"
+      ],
+      "exists": true,
+      "sha256": "e18a15f8f8c8e9b90414bc571fc0b43cb2c61bee9e1a5b29124e8517b242e98f",
+      "bytes": 1694,
+      "actualEntryCount": 17,
+      "declaredEntryCount": null,
+      "countField": "topLevelKeys",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "freeze-manifest.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkManifestCoverage",
+      "requiredFields": [
+        "deliverables"
+      ],
+      "dependencies": [],
+      "sourceCitations": [
+        "commit fa6a2d354f2d542f8866f44c137d1aca802332a9 (FROZEN-01 清单)"
+      ],
+      "exists": true,
+      "sha256": "dea1cb9f6317cdf7f1f995c05e6bf127b37a7777569e534c050a822315e680dc",
+      "bytes": 2052,
+      "actualEntryCount": 34,
+      "declaredEntryCount": null,
+      "countField": "deliverables",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "freeze-validation-result.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkManifestCoverage",
+      "requiredFields": [
+        "verdict",
+        "checks",
+        "fourLayerClosedLoopPassed",
+        "v13RuntimeVerified"
+      ],
+      "dependencies": [
+        "freeze-manifest.json"
+      ],
+      "sourceCitations": [
+        "commit fa6a2d354f2d542f8866f44c137d1aca802332a9 (FROZEN-01 历史校验记录, R1 独立复验取代)"
+      ],
+      "exists": true,
+      "sha256": "7a629d712da8483a5086740d34039ab07bcd1cb8a42ad7432dad83b030636884",
+      "bytes": 3319,
+      "actualEntryCount": 20,
+      "declaredEntryCount": null,
+      "countField": "checks",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "fusion-registry.json",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "IMPL-2",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkFusions",
+      "requiredFields": [
+        "basicFusions",
+        "advancedFusions"
+      ],
+      "dependencies": [
+        "dao-registry.json",
+        "content-registry.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L4254 (36基础融合 C(9,2) + 12高阶融合)"
+      ],
+      "exists": true,
+      "sha256": "91dcd1891f571ffc157edc3b113f5ffe61aa65267b52acba5104a936caf80897",
+      "bytes": 7602,
+      "actualEntryCount": 48,
+      "declaredEntryCount": null,
+      "countField": "basicFusions+advancedFusions",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "graduation-cost-ledger.csv",
+      "classification": "FROZEN_NUMERIC_CANDIDATE",
+      "ownerPhase": "IMPL-1",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkIndependentEconomy",
+      "requiredFields": [
+        "tier",
+        "dao_origin"
+      ],
+      "dependencies": [
+        "economic-events-ledger.csv"
+      ],
+      "sourceCitations": [
+        "commit e046a366aa201d3ffb0760d7dbc767822e62efbb (R2 四档毕业成本 26680/38450/76780/272540)"
+      ],
+      "exists": true,
+      "sha256": "a618f5e2ca0a5ae4c437401fb98dba7d2aa498bd2d70c9462e502c386f4f403b",
+      "bytes": 580,
+      "actualEntryCount": 4,
+      "declaredEntryCount": null,
+      "countField": "csvRows",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "historical-regression-baseline.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkHistoricalFingerprints",
+      "requiredFields": [
+        "typeScriptBaseline",
+        "currentGatesBaseline",
+        "fullTestBaseline"
+      ],
+      "dependencies": [],
+      "sourceCitations": [
+        "commit cdd3e45d1823ddfdbcb846e757aca241f2489aa6 (v12.0.0 生产基线实测: 147 TS / 19 gates / 37+1 test)"
+      ],
+      "exists": true,
+      "sha256": "fe8319bcc38309ddefe67dfbd4cdcfbd2f4290658f3e72df29626e61a6ddaf50",
+      "bytes": 36165,
+      "actualEntryCount": 19,
+      "declaredEntryCount": null,
+      "countField": "topLevelKeys",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "implementation-dag.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkImplementationContract",
+      "requiredFields": [
+        "requiredCoreSystems",
+        "phases"
+      ],
+      "dependencies": [
+        "design-decision-overlay.json"
+      ],
+      "sourceCitations": [
+        "commit fcb91132c43c7f9cde693b961b05309e275b534a (AUDIT-01 实施路线, R1 细化 IMPL-3/4 接口解耦)"
+      ],
+      "exists": true,
+      "sha256": "9408e95c766728c9eaf49e9537d0973b1705a79c773a03eec8803927cdd1ab32",
+      "bytes": 4184,
+      "actualEntryCount": 9,
+      "declaredEntryCount": null,
+      "countField": "phases",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "legacy-ascension-registry.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-5",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkLegacyAscension",
+      "requiredFields": [
+        "ascensionTiers",
+        "whitelistItems"
+      ],
+      "dependencies": [
+        "equipment-registry.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L8601-L8644 (V12 传承升华 H1-H4 与 10件白名单)",
+        "commit cdd3e45d1823ddfdbcb846e757aca241f2489aa6 (src/data 生产装备ID核验)"
+      ],
+      "exists": true,
+      "sha256": "05a3752f6633518e9bec4eba5d6a2072c3529b49a42fe80039a3226a2d1e62f0",
+      "bytes": 2969,
+      "actualEntryCount": 10,
+      "declaredEntryCount": null,
+      "countField": "whitelistItems",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "legacy-stele-registry.json",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "CONTENT-05",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkSteles",
+      "requiredFields": [
+        "steles"
+      ],
+      "dependencies": [
+        "ending-registry.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L4713-L4744 (13座长生碑 ST-01..13, 52共鸣)"
+      ],
+      "exists": true,
+      "sha256": "fb89d40a069b90697086dfb5f07430bc5e28bd76cd54ac609a59beb1fa3a786e",
+      "bytes": 2306,
+      "actualEntryCount": 13,
+      "declaredEntryCount": null,
+      "countField": "steles",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "permission-matrix.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-1",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkPermissionReachability",
+      "requiredFields": [
+        "qLevels"
+      ],
+      "dependencies": [
+        "realm-progression.json",
+        "proof-registry.json",
+        "authority-registry.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md (XIII-REALM-01 Q0-Q12 权限矩阵)",
+        "commit e046a366aa201d3ffb0760d7dbc767822e62efbb (R2 零死锁自然路线)"
+      ],
+      "exists": true,
+      "sha256": "47d0da02f18e08e9c3739d6604b43da796d59c0241ec2e0c0ffa8da1fab7a488",
+      "bytes": 3440,
+      "actualEntryCount": 13,
+      "declaredEntryCount": null,
+      "countField": "qLevels",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "proof-registry.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-4",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkProofs",
+      "requiredFields": [
+        "states",
+        "proofs"
+      ],
+      "dependencies": [
+        "content-registry.json",
+        "permission-matrix.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L2712-L2729, L3034-L3041 (7大超脱证明 P01..07)"
+      ],
+      "exists": true,
+      "sha256": "b52ee74a810a8aa6a63d6de91adb91cd470e75717dbf47c1e7d497c7436e1e05",
+      "bytes": 1635,
+      "actualEntryCount": 7,
+      "declaredEntryCount": null,
+      "countField": "proofs",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "realm-progression.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-1",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkRealmProgression",
+      "requiredFields": [
+        "entryFixturesPreserved",
+        "stages"
+      ],
+      "dependencies": [
+        "canon-rules.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md (XIII-REALM-01 T00-T12 13段超脱进度)"
+      ],
+      "exists": true,
+      "sha256": "e6560656ff6224bacc07eb26ae88cfc2258e7ab1069577cd8bcd81889f511876",
+      "bytes": 8491,
+      "actualEntryCount": 13,
+      "declaredEntryCount": null,
+      "countField": "stages",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "save-schema-contract.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkSaveContractR1",
+      "requiredFields": [
+        "hostSaveVersion",
+        "v13InternalSchemaVersion",
+        "fields"
+      ],
+      "dependencies": [
+        "design-decision-overlay.json"
+      ],
+      "sourceCitations": [
+        "commit cdd3e45d1823ddfdbcb846e757aca241f2489aa6 (src/game/save.ts 宿主 v11/5槽位)",
+        "commit fcb91132c43c7f9cde693b961b05309e275b534a (D05 降级安全与 19 域扩展)"
+      ],
+      "exists": true,
+      "sha256": "62734716534e063a694098423f214c0974aee7bac56f3fdfebf4830135dfa719",
+      "bytes": 3632,
+      "actualEntryCount": 12,
+      "declaredEntryCount": null,
+      "countField": "fields",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "skill-registry.json",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "CONTENT-06",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkSkills",
+      "requiredFields": [
+        "skills"
+      ],
+      "dependencies": [
+        "dao-registry.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L8548-L8591 (27本技能 SK-01..27)"
+      ],
+      "exists": true,
+      "sha256": "8e433155a33e54198602df67c9355358909aef1818077fe8c3f122a6666c3ad7",
+      "bytes": 5678,
+      "actualEntryCount": 27,
+      "declaredEntryCount": null,
+      "countField": "skills",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "technique-registry.json",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "CONTENT-06",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkTechniques",
+      "requiredFields": [
+        "techniques"
+      ],
+      "dependencies": [
+        "dao-registry.json",
+        "world-reconstruction.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L8491-L8532 (36本功法 TECH-01..36, 含6本世界专属功法)"
+      ],
+      "exists": true,
+      "sha256": "62eb0ec214676ed7add17d8deb284aef86644dee483bc7658559d1804e532b74",
+      "bytes": 8562,
+      "actualEntryCount": 36,
+      "declaredEntryCount": null,
+      "countField": "techniques",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "transaction-contracts.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-0",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkTransactionContractsR1",
+      "requiredFields": [
+        "hostPrimitive",
+        "contracts"
+      ],
+      "dependencies": [
+        "save-schema-contract.json"
+      ],
+      "sourceCitations": [
+        "commit fcb91132c43c7f9cde693b961b05309e275b534a (TX-01..12 原子事务与永久账本分离)"
+      ],
+      "exists": true,
+      "sha256": "3ab06b95567b9dc6bef8d18afde2695298b716ea8b2ab638bac45ab864e22016",
+      "bytes": 2847,
+      "actualEntryCount": 12,
+      "declaredEntryCount": null,
+      "countField": "contracts",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "true-self-trials.json",
+      "classification": "BUDGET_PLACEHOLDER_PENDING_CONTENT",
+      "ownerPhase": "CONTENT-04",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkTrueSelfTrials",
+      "requiredFields": [
+        "difficulties",
+        "trials"
+      ],
+      "dependencies": [
+        "boss-registry.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L4589-L4697 (6大真我试炼 TS-01..06)"
+      ],
+      "exists": true,
+      "sha256": "0babd79ba0d2c95482340eb0e69511173065266755848813363230638d1adda3",
+      "bytes": 1463,
+      "actualEntryCount": 6,
+      "declaredEntryCount": null,
+      "countField": "trials",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "world-exploration.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-2",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkWorldExploration",
+      "requiredFields": [
+        "worldStates",
+        "anchors",
+        "autoExploreStrategies"
+      ],
+      "dependencies": [
+        "content-registry.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L3641-L3777 (4界态 / 4锚点 / 560探索节点)"
+      ],
+      "exists": true,
+      "sha256": "bbaf8061efcfb4581733b0cae1e3bc293b022ed7abac8ebea1b46e76ec69ef7f",
+      "bytes": 2160,
+      "actualEntryCount": 13,
+      "declaredEntryCount": null,
+      "countField": "worldStates+anchors+autoExploreStrategies",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    },
+    {
+      "file": "world-reconstruction.json",
+      "classification": "FROZEN_CONTRACT",
+      "ownerPhase": "IMPL-5",
+      "validatorEntry": "validate_frozen_01_r1.ts#checkWorldReconstruction",
+      "requiredFields": [
+        "completionStages",
+        "evolutionLevels",
+        "fiveDimMetrics",
+        "worlds"
+      ],
+      "dependencies": [
+        "technique-registry.json",
+        "realm-progression.json"
+      ],
+      "sourceCitations": [
+        "规划第十三卷世界观和开发.md:L8661-L8785 (6个重构世界 RW01..06 W0-W5 五维演化)"
+      ],
+      "exists": true,
+      "sha256": "432444feb06c32054ab05efed72891862965d7b3c44c38d77cc30bf81f7c75a5",
+      "bytes": 8297,
+      "actualEntryCount": 6,
+      "declaredEntryCount": null,
+      "countField": "worlds",
+      "missingRequiredFields": [],
+      "schemaValid": true
+    }
+  ]
+}

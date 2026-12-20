@@ -1,0 +1,113 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "evidenceTier": "PROTOTYPE_VERIFIED",
+  "hostPrimitive": "atomicMutationWithPermanentLedgerSeparation",
+  "permanentClaimsDecoupledFromTxReplayLog": true,
+  "txReplayLogMaxEntries": 512,
+  "contractsCount": 12,
+  "contracts": [
+    {
+      "id": "TX-01",
+      "txKind": "v13_enter_volume",
+      "permanentKey": "volume13.unlocked",
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-02",
+      "txKind": "v13_realm_breakthrough",
+      "permanentKey": "volume13.permanentClaims.breakthroughStages[stage]",
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-03",
+      "txKind": "v13_authority_early_upgrade_a1_a4",
+      "transcendMarkCost": 0,
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-04",
+      "txKind": "v13_authority_unification_cert",
+      "txId": "C_AUTH_UNIFY_CERT",
+      "transcendMarkCost": 14,
+      "mustPrecedeQ11": true,
+      "permanentKey": "volume13.permanentClaims.unificationCertCompleted",
+      "zeroCostOnFailCancelDup": true,
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-05",
+      "txKind": "v13_authority_deep_upgrade_a5",
+      "unlockStage": "T12+",
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-06",
+      "txKind": "v13_equipment_craft",
+      "excludesE072": true,
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-07",
+      "txKind": "v13_legacy_ascension_transfer",
+      "permanentKey": "volume13.permanentClaims.transferredRightsTokens[itemId]",
+      "maxActive": 5,
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-08",
+      "txKind": "v13_ring_policy_update",
+      "maxActiveV13SpecialAffixes": 2,
+      "dedupUniqueEffectId": true,
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-09",
+      "txKind": "v13_boss_first_clear_grant",
+      "permanentKey": "volume13.permanentClaims.firstClearBossIds[bossId]",
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-10",
+      "txKind": "v13_legacy_stele_claim",
+      "permanentKey": "volume13.permanentClaims.legacySteleClaimedIds[steleId]",
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-11",
+      "txKind": "v13_world_reconstruct_upgrade_or_seat_switch",
+      "settleOldSnapshotFirst": true,
+      "maxActive": 1,
+      "maxPassive": 3,
+      "atomicRollback": true
+    },
+    {
+      "id": "TX-12",
+      "txKind": "v13_world_warehouse_claim",
+      "capSec": 259200,
+      "clockRollbackSafe": true,
+      "atomicRollback": true
+    }
+  ],
+  "verifiedPrototypeScenarioIds": [
+    "TXP-01",
+    "TXP-02",
+    "TXP-03",
+    "TXP-04",
+    "TXP-05",
+    "TXP-06",
+    "TXP-07",
+    "TXP-08",
+    "TXP-09",
+    "TXP-10",
+    "TXP-11"
+  ]
+}

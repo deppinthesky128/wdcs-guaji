@@ -1,0 +1,65 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "allPassed": true,
+  "passedCount": 8,
+  "totalChecks": 8,
+  "checks": [
+    {
+      "id": "XREF-01",
+      "name": "36 Basic Fusions exact C(9,2) unordered pairs against 9 Daos",
+      "passed": true,
+      "details": []
+    },
+    {
+      "id": "XREF-02",
+      "name": "12 Advanced Fusions reference real Basic Fusions and Official Maps",
+      "passed": true,
+      "details": []
+    },
+    {
+      "id": "XREF-03",
+      "name": "7 Proofs obtainMap & unifyMap reference real Official Maps",
+      "passed": true,
+      "details": []
+    },
+    {
+      "id": "XREF-04",
+      "name": "36 Techniques reference real Daos and 6 world-exclusive reference RW01..06",
+      "passed": true,
+      "details": []
+    },
+    {
+      "id": "XREF-05",
+      "name": "27 Skills reference real Daos",
+      "passed": true,
+      "details": []
+    },
+    {
+      "id": "XREF-06",
+      "name": "8 V13 Rings in 72 Equipments match v13RingCatalogIds & 6 host ring slots",
+      "passed": true,
+      "details": []
+    },
+    {
+      "id": "XREF-07",
+      "name": "8 Hidden Maps all have requiredForNormalMainline=false",
+      "passed": true,
+      "details": []
+    },
+    {
+      "id": "XREF-08",
+      "name": "84 Causal Tree logic nodes unique across 7 branches x 12",
+      "passed": true,
+      "details": []
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "verificationMethod": "ACTUAL_ARRAY_ENTRY_TRAVERSAL_ZERO_TRUST",
+  "counts": {
+    "officialMaps": {
+      "actual": 32,
+      "unique": 32,
+      "expected": 32,
+      "ok": true
+    },
+    "hiddenMaps": {
+      "actual": 8,
+      "unique": 8,
+      "expected": 8,
+      "mainlineViolations": [],
+      "ok": true
+    },
+    "daos": {
+      "actual": 9,
+      "unique": 9,
+      "expected": 9,
+      "ok": true
+    },
+    "basicFusions": {
+      "actual": 36,
+      "uniqueUnorderedPairs": 36,
+      "expected": 36,
+      "errors": [],
+      "ok": true
+    },
+    "advancedFusions": {
+      "actual": 12,
+      "expected": 12,
+      "refErrors": [],
+      "ok": true
+    },
+    "authorities": {
+      "actual": 7,
+      "expected": 7,
+      "earlyA1A4NonZero": [],
+      "totalUnifyCertMarks": 14,
+      "ok": true
+    },
+    "proofs": {
+      "actual": 7,
+      "expected": 7,
+      "refErrors": [],
+      "ok": true
+    },
+    "domains": {
+      "actual": 3,
+      "expected": 3,
+      "ok": true
+    },
+    "trueSelfTrials": {
+      "actual": 6,
+      "expected": 6,
+      "ok": true
+    },
+    "legacySteles": {
+      "actual": 13,
+      "expected": 13,
+      "totalResonances": 52,
+      "expectedResonances": 52,
+      "ok": true
+    },
+    "causalTree": {
+      "branches": 7,
+      "actualNodes": 84,
+      "uniqueNodes": 84,
+      "expectedNodes": 84,
+      "errors": [],
+      "ok": true
+    },
+    "bosses": {
+      "actual": 61,
+      "unique": 61,
+      "duplicates": 0,
+      "expected": 61,
+      "categories": {
+        "regional_boss": 24,
+        "chapter_boss": 7,
+        "dao_trial_boss": 9,
+        "hidden_challenge_boss": 8,
+        "true_self_trial_boss": 6,
+        "final_trial_boss": 1,
+        "reconstructed_world_boss": 6
+      },
+      "expectedCategories": {
+        "regional_boss": 24,
+        "chapter_boss": 7,
+        "dao_trial_boss": 9,
+        "hidden_challenge_boss": 8,
+        "true_self_trial_boss": 6,
+        "final_trial_boss": 1,
+        "reconstructed_world_boss": 6
+      },
+      "ok": true
+    },
+    "equipments": {
+      "actual": 72,
+      "expected": 72,
+      "v13RingCount": 8,
+      "expectedRings": 8,
+      "hostRingSlots": 6,
+      "ringCatalogMismatch": false,
+      "ok": true
+    },
+    "techniques": {
+      "actual": 36,
+      "expected": 36,
+      "worldExclusiveCount": 6,
+      "expectedWorldExclusive": 6,
+      "errors": [],
+      "ok": true
+    },
+    "skills": {
+      "actual": 27,
+      "expected": 27,
+      "errors": [],
+      "ok": true
+    },
+    "reconstructedWorlds": {
+      "actual": 6,
+      "unique": 6,
+      "expected": 6,
+      "ok": true
+    },
+    "endings": {
+      "actual": 3,
+      "expected": 3,
+      "ok": true
+    },
+    "legacyWhitelist": {
+      "actual": 10,
+      "unique": 10,
+      "expected": 10,
+      "ok": true
+    }
+  },
+  "missingOfficialMaps": [],
+  "extraOfficialMaps": []
+}

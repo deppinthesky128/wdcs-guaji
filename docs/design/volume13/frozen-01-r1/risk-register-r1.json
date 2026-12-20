@@ -1,0 +1,49 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "risks": [
+    {
+      "id": "RISK-R1-01",
+      "severity": "HIGH",
+      "status": "OPEN_BY_DESIGN",
+      "title": "V13 Runtime Not Yet Implemented",
+      "mitigation": "fourLayerClosedLoopPassed=false and v13RuntimeVerified=false strictly enforced until XIII-FINAL."
+    },
+    {
+      "id": "RISK-R1-02",
+      "severity": "HIGH",
+      "status": "MITIGATED_BY_CONTRACT",
+      "title": "Unmodified v12.0.0 Binary Downgrade Boundary",
+      "mitigation": "Honest disclosure + automatic pre-V13 backup + export header guard + import validation guard."
+    },
+    {
+      "id": "RISK-R1-03",
+      "severity": "MEDIUM",
+      "status": "MITIGATED_BY_CONTRACT",
+      "title": "B33-PERF CPU Timing Sensitivity in Full npm test",
+      "mitigation": "Separated cleanly from 37 deterministic historical failures in historical-fingerprint-validation.json."
+    },
+    {
+      "id": "RISK-R1-04",
+      "severity": "MEDIUM",
+      "status": "RESOLVED_IN_R1",
+      "title": "IMPL-3 vs IMPL-4 Domain Combat Hook Dependency",
+      "mitigation": "Decoupled via generic DomainCombatHook interface in IMPL-3 and concrete implementations in IMPL-4 (0 cycle)."
+    },
+    {
+      "id": "RISK-R1-05",
+      "severity": "MEDIUM",
+      "status": "OPEN_PENDING_IMPL3",
+      "title": "61 Boss TTK Currently Theoretical Forward Solver Only",
+      "mitigation": "Explicitly classified as UNVERIFIED_RUNTIME; runtime combat verification mandated in IMPL-3 & XIII-FINAL."
+    }
+  ]
+}

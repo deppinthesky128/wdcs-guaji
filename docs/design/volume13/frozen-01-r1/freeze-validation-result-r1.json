@@ -1,0 +1,142 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "verdict": "PASS",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "passedCount": 18,
+  "totalChecks": 18,
+  "errorCodes": [],
+  "checks": [
+    {
+      "id": "CHK-R1-01",
+      "name": "32 Official Maps exact set XIII-01..32",
+      "passed": true,
+      "errorCode": null,
+      "detail": "actual=32, unique=32, missing=0"
+    },
+    {
+      "id": "CHK-R1-02",
+      "name": "36 Basic Fusions exact C(9,2) unordered pairs",
+      "passed": true,
+      "errorCode": null,
+      "detail": "actual=36, uniquePairs=36, errors=0"
+    },
+    {
+      "id": "CHK-R1-03",
+      "name": "12 Advanced Fusions reference valid Basic Fusions & Official Maps",
+      "passed": true,
+      "errorCode": null,
+      "detail": "actual=12, refErrors=0"
+    },
+    {
+      "id": "CHK-R1-04",
+      "name": "7 Proofs reference valid Official Maps",
+      "passed": true,
+      "errorCode": null,
+      "detail": "actual=7, refErrors=0"
+    },
+    {
+      "id": "CHK-R1-05",
+      "name": "7 Causal Branches x 12 = 84 unique logic nodes",
+      "passed": true,
+      "errorCode": null,
+      "detail": "branches=7, uniqueNodes=84, errors=0"
+    },
+    {
+      "id": "CHK-R1-06",
+      "name": "61 Bosses exact category breakdown (24+7+9+8+6+1+6)",
+      "passed": true,
+      "errorCode": null,
+      "detail": "actual=61, dups=0, cats={\"regional_boss\":24,\"chapter_boss\":7,\"dao_trial_boss\":9,\"hidden_challenge_boss\":8,\"true_self_trial_boss\":6,\"final_trial_boss\":1,\"reconstructed_world_boss\":6}"
+    },
+    {
+      "id": "CHK-R1-07",
+      "name": "72 Equipments with exact 8 V13 rings & 6 host ring slots",
+      "passed": true,
+      "errorCode": null,
+      "detail": "actual=72, rings=8, mismatch=false"
+    },
+    {
+      "id": "CHK-R1-08",
+      "name": "36 Techniques (6 world-exclusive inside 36) reference valid Daos & RW01..06",
+      "passed": true,
+      "errorCode": null,
+      "detail": "actual=36, worldExcl=6, errors=0"
+    },
+    {
+      "id": "CHK-R1-09",
+      "name": "27 Skills reference valid Daos",
+      "passed": true,
+      "errorCode": null,
+      "detail": "actual=27, errors=0"
+    },
+    {
+      "id": "CHK-R1-10",
+      "name": "8 Hidden Maps all non-mainline + 3 Domains + 6 Trials + 13 Steles(52) + 3 Endings + 10 Whitelist",
+      "passed": true,
+      "errorCode": null,
+      "detail": "hiddenViolations=0, stelesRes=52, whitelist=10"
+    },
+    {
+      "id": "CHK-R1-11",
+      "name": "Independent Economy Prefix & Invariant Solver (zero-trust from raw ledger)",
+      "passed": true,
+      "errorCode": null,
+      "detail": "negPrefix=0, dupTx=0, orderErr=0, t05Void=true, markSurplus=6, fruit=285->300"
+    },
+    {
+      "id": "CHK-R1-12",
+      "name": "Independent 4-Tier Graduation Cost Recomputation (26680/38450/76780/272540)",
+      "passed": true,
+      "errorCode": null,
+      "detail": "normal_graduation=26680/26680, hidden_ending=38450/38450, deep_graduation=76780/76780, full_collection=272540/272540"
+    },
+    {
+      "id": "CHK-R1-13",
+      "name": "7 Authorities early A1-A4 mark=0 & C_AUTH_UNIFY_CERT=14 once",
+      "passed": true,
+      "errorCode": null,
+      "detail": "earlyNonZero=0, totalUnifyMarks=14, ledgerEarly=0, unifyCount=1"
+    },
+    {
+      "id": "CHK-R1-14",
+      "name": "Independent Event Dependency Graph & Forward-Fixpoint Reachability",
+      "passed": true,
+      "errorCode": null,
+      "detail": "hasCycle=false, unreachable=0, invariants={\"zeroHiddenMaps\":true,\"zeroPostT12WorldOutput\":true,\"zeroXIII31Or32PreT12\":true,\"zeroA5ForFb01\":true}"
+    },
+    {
+      "id": "CHK-R1-15",
+      "name": "Save Schema 19-Domain Classification, Corruption Isolation & Honest Downgrade Boundary",
+      "passed": true,
+      "errorCode": null,
+      "detail": "domains=19, oldBinaryNative=false"
+    },
+    {
+      "id": "CHK-R1-16",
+      "name": "Implementation Contract R1 DAG Acyclic, IMPL-3/4 Decoupled & IMPL-0 Strictly Bounded",
+      "passed": true,
+      "errorCode": null,
+      "detail": "phases=15, hasCycle=false, impl0Clean=true"
+    },
+    {
+      "id": "CHK-R1-17",
+      "name": "Historical Regression Fingerprints Reconciled (147 TS / 19 Gates / 37+1 Test)",
+      "passed": true,
+      "errorCode": null,
+      "detail": "ts=147, gatesFail=19, testDet=37, perf=1"
+    },
+    {
+      "id": "CHK-R1-18",
+      "name": "Mandatory Honesty Flags, 34/34 Provenance Coverage, 11/11 TX Prototypes & Legal Growth Sim",
+      "passed": true,
+      "errorCode": null,
+      "detail": "fourLayer=false, runtime=false, assets=34/34, txProto=11/11, growth=true"
+    }
+  ]
+}

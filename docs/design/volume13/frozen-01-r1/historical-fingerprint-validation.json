@@ -1,0 +1,42 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "baselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "typeScript": {
+    "totalErrors": 147,
+    "prodRuntimeSrcErrors": 0,
+    "srcHistoricalTestErrors": 11,
+    "docsAuditHistoricalErrors": 136,
+    "sumCheckOk": true,
+    "r1NewScriptTsErrorsExpected": 0
+  },
+  "currentGates": {
+    "total": 300,
+    "pass": 281,
+    "fail": 19,
+    "capturedFingerprints": 19,
+    "exactMatchOk": true
+  },
+  "fullNpmTest": {
+    "total": 405,
+    "pass": 368,
+    "reportedDeterministicFailCount": 37,
+    "capturedLinesCount": 38,
+    "deterministicFailFingerprintsCount": 37,
+    "timingSensitivePerfLinesCount": 1,
+    "timingSensitivePerfLines": [
+      "✖ B33-PERF: O(1) performance benchmarks (10,000x single pet, 3 pets, Lv.41.7M & MAX_SAFE_INTEGER)"
+    ],
+    "suiteSummaryLinesCount": 0,
+    "reconciliationExplanation": "37 deterministic historical test failures + 1 CPU-timing-sensitive benchmark (B33-PERF: O(1) performance benchmarks) = 38 captured lines; 0 suite summary lines.",
+    "reconciledOk": true
+  }
+}

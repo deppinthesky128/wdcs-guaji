@@ -1,0 +1,119 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "method": "DUAL_FRESH_EMPTY_DIR_SHA256_COMPARISON",
+  "generatedFileCount": 17,
+  "allIdentical": true,
+  "files": [
+    {
+      "file": "asset-validation-coverage.json",
+      "sha256RunA": "021c9117ffb5d9ce17826862bff04a054069622d5e7fb9eba7797bd74f4eaa32",
+      "sha256RunB": "021c9117ffb5d9ce17826862bff04a054069622d5e7fb9eba7797bd74f4eaa32",
+      "identical": true
+    },
+    {
+      "file": "authority-provenance-matrix.json",
+      "sha256RunA": "7d72cb72ff888dbf81a78ac92c650deb3a3e5fa837d303326d888d5a4a889605",
+      "sha256RunB": "7d72cb72ff888dbf81a78ac92c650deb3a3e5fa837d303326d888d5a4a889605",
+      "identical": true
+    },
+    {
+      "file": "cross-reference-report.json",
+      "sha256RunA": "d061baf18125e3b78c9cc007f168d0050349f6d6bfe5b027ed44cd1487f494f5",
+      "sha256RunB": "d061baf18125e3b78c9cc007f168d0050349f6d6bfe5b027ed44cd1487f494f5",
+      "identical": true
+    },
+    {
+      "file": "event-dependency-graph.json",
+      "sha256RunA": "0cbf78fd16b36b2834a8e930ba4bb52e2d4ea89f5d252312dcf8fb6c263ce167",
+      "sha256RunB": "0cbf78fd16b36b2834a8e930ba4bb52e2d4ea89f5d252312dcf8fb6c263ce167",
+      "identical": true
+    },
+    {
+      "file": "freeze-r1-manifest.json",
+      "sha256RunA": "6e61d6271f83aa5d5a12153b7142abb5003105e1c69d1eeafa461e9efa0cb2e0",
+      "sha256RunB": "6e61d6271f83aa5d5a12153b7142abb5003105e1c69d1eeafa461e9efa0cb2e0",
+      "identical": true
+    },
+    {
+      "file": "historical-fingerprint-validation.json",
+      "sha256RunA": "4d2453c1108b6f10c7d81d000f22bcab9d70590f6b7c351db2f0e1d9d72e1b7a",
+      "sha256RunB": "4d2453c1108b6f10c7d81d000f22bcab9d70590f6b7c351db2f0e1d9d72e1b7a",
+      "identical": true
+    },
+    {
+      "file": "implementation-contract-r1.json",
+      "sha256RunA": "22caecaf896f51470ad05ffb455083e568d8b8d3bbec33027b6afe391da936f1",
+      "sha256RunB": "22caecaf896f51470ad05ffb455083e568d8b8d3bbec33027b6afe391da936f1",
+      "identical": true
+    },
+    {
+      "file": "independently-recomputed-graduation-cost.csv",
+      "sha256RunA": "df3144b21ba628cb3445c03d69518bf74478991077871bf4cb87e347b4856009",
+      "sha256RunB": "df3144b21ba628cb3445c03d69518bf74478991077871bf4cb87e347b4856009",
+      "identical": true
+    },
+    {
+      "file": "independently-recomputed-prefix.csv",
+      "sha256RunA": "acf3529da8455950ff8df23d65afa897c91f2577f59bbad2764eb0ea771f564a",
+      "sha256RunB": "acf3529da8455950ff8df23d65afa897c91f2577f59bbad2764eb0ea771f564a",
+      "identical": true
+    },
+    {
+      "file": "natural-route-reachability.json",
+      "sha256RunA": "b3789164df7481f1537b26d6f72920b73db8e27f7d828e3432af57f0d85411da",
+      "sha256RunB": "b3789164df7481f1537b26d6f72920b73db8e27f7d828e3432af57f0d85411da",
+      "identical": true
+    },
+    {
+      "file": "progression-simulation-r1.csv",
+      "sha256RunA": "3daf0e318ebf9ab59382bdb7d5e45a990ada85d0357d5a1c03d59ce6c6ddc9d5",
+      "sha256RunB": "3daf0e318ebf9ab59382bdb7d5e45a990ada85d0357d5a1c03d59ce6c6ddc9d5",
+      "identical": true
+    },
+    {
+      "file": "registry-integrity-report.json",
+      "sha256RunA": "b32038ebe4dfc5ab7a72e6676a88c978188a754721334422414fcb6c5d799f0f",
+      "sha256RunB": "b32038ebe4dfc5ab7a72e6676a88c978188a754721334422414fcb6c5d799f0f",
+      "identical": true
+    },
+    {
+      "file": "risk-register-r1.json",
+      "sha256RunA": "186f0f43d60eb32390533e3117d87725175e3b196f5a355d88368f9d0bf2831e",
+      "sha256RunB": "186f0f43d60eb32390533e3117d87725175e3b196f5a355d88368f9d0bf2831e",
+      "identical": true
+    },
+    {
+      "file": "save-field-classification.json",
+      "sha256RunA": "3df7e49022755b304cfe088c3a8e3c6cec52ca1e8e0c7cc88f4fa0334cf92025",
+      "sha256RunB": "3df7e49022755b304cfe088c3a8e3c6cec52ca1e8e0c7cc88f4fa0334cf92025",
+      "identical": true
+    },
+    {
+      "file": "save-schema-contract-r1.json",
+      "sha256RunA": "60b1e71c831aba29362326fc9998a376d5393e08c6f83f3b8288ff2b52de551c",
+      "sha256RunB": "60b1e71c831aba29362326fc9998a376d5393e08c6f83f3b8288ff2b52de551c",
+      "identical": true
+    },
+    {
+      "file": "transaction-contract-r1.json",
+      "sha256RunA": "a3874da7d1ce61d76a6ae08bb505a8ac4d16a9830be3f9ecc46a99ff399d4772",
+      "sha256RunB": "a3874da7d1ce61d76a6ae08bb505a8ac4d16a9830be3f9ecc46a99ff399d4772",
+      "identical": true
+    },
+    {
+      "file": "transaction-prototype-results.json",
+      "sha256RunA": "8bfd506490de19cfaa77ede2e38b4238cbc5f14b414dd818a7d1ff9164ec2772",
+      "sha256RunB": "8bfd506490de19cfaa77ede2e38b4238cbc5f14b414dd818a7d1ff9164ec2772",
+      "identical": true
+    }
+  ]
+}

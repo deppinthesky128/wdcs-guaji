@@ -1,0 +1,293 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "dagAcyclic": true,
+  "impl3Impl4Resolution": {
+    "previousRisk": "Potential circular dependency if IMPL-3 combat engine imports concrete 3 domains from IMPL-4 while IMPL-4 relies on IMPL-3 combat loop.",
+    "frozenResolution": "IMPL-3 defines pure generic DomainCombatHook interface (onCombatTick, onSkillCast, modifyMultiplier) with zero concrete domain imports; IMPL-4 implements DOM-01..03 adapters against DomainCombatHook and runs cross-stage combat regression.",
+    "cycleCount": 0
+  },
+  "impl0StrictBoundary": {
+    "allowedScope": [
+      "V13 TypeScript types",
+      "Frozen registry loaders & schema validators",
+      "Save schema v13 extension & backup/downgrade guards",
+      "Atomic transaction engine & permanentClaims ledger",
+      "Historical regression fingerprint test gates"
+    ],
+    "forbiddenInImpl0": [
+      "Any playable V13 gameplay loop",
+      "Combat/Boss runtime execution",
+      "Maps/Content/Endings authoring",
+      "Any modification to V1-V12 gameplay balance"
+    ]
+  },
+  "phases": [
+    {
+      "id": "IMPL-0",
+      "dependsOn": [
+        "XIII-FROZEN-01-R1"
+      ],
+      "inputs": [
+        "frozen-01-r1/*"
+      ],
+      "outputs": [
+        "src/v13/types.ts",
+        "src/v13/registry.ts",
+        "src/v13/save.ts",
+        "src/v13/tx.ts"
+      ],
+      "requiredTests": [
+        "save-roundtrip",
+        "tx-11-scenarios",
+        "historical-fingerprint-guard"
+      ]
+    },
+    {
+      "id": "IMPL-1",
+      "dependsOn": [
+        "IMPL-0"
+      ],
+      "inputs": [
+        "realm-progression.json",
+        "permission-matrix.json",
+        "economic-events-ledger.csv"
+      ],
+      "outputs": [
+        "T00..T12 progression",
+        "Q0..Q12 permission engine",
+        "8-currency ledger"
+      ],
+      "requiredTests": [
+        "t00-t12-prefix-test",
+        "q0-q12-reachability-test"
+      ]
+    },
+    {
+      "id": "IMPL-2",
+      "dependsOn": [
+        "IMPL-1"
+      ],
+      "inputs": [
+        "dao-registry.json",
+        "fusion-registry.json",
+        "world-exploration.json"
+      ],
+      "outputs": [
+        "9 Daos + 36/12 Fusions",
+        "4 world states + 4 anchors + exploration engine"
+      ],
+      "requiredTests": [
+        "dao-single-authority-test",
+        "fusion-c92-test"
+      ]
+    },
+    {
+      "id": "IMPL-3",
+      "dependsOn": [
+        "IMPL-2"
+      ],
+      "inputs": [
+        "boss-registry.json",
+        "final-trial-contract.json"
+      ],
+      "outputs": [
+        "V13 combat engine",
+        "DomainCombatHook generic interface (0 concrete domain imports)",
+        "61 Boss combat hooks"
+      ],
+      "requiredTests": [
+        "domain-hook-contract-test",
+        "boss-ttk-smoke-test"
+      ]
+    },
+    {
+      "id": "IMPL-4",
+      "dependsOn": [
+        "IMPL-3"
+      ],
+      "inputs": [
+        "authority-registry.json",
+        "proof-registry.json",
+        "domain-registry.json"
+      ],
+      "outputs": [
+        "7 Authorities + C_AUTH_UNIFY_CERT",
+        "7 Proofs",
+        "DOM-01..03 DomainCombatHook implementations"
+      ],
+      "requiredTests": [
+        "auth-unify-cert-test",
+        "cross-stage-domain-combat-regression"
+      ]
+    },
+    {
+      "id": "IMPL-5",
+      "dependsOn": [
+        "IMPL-4"
+      ],
+      "inputs": [
+        "world-reconstruction.json",
+        "legacy-ascension-registry.json",
+        "equipment-registry.json"
+      ],
+      "outputs": [
+        "6 Reconstructed Worlds",
+        "10-item Legacy Ascension (<=5 active)",
+        "2-primary V13 ring policy on 6 host slots"
+      ],
+      "requiredTests": [
+        "world-slot-cap-test",
+        "ring-policy-test",
+        "legacy-whitelist-test"
+      ]
+    },
+    {
+      "id": "CONTENT-01",
+      "dependsOn": [
+        "IMPL-5"
+      ],
+      "inputs": [
+        "content-registry.json"
+      ],
+      "outputs": [
+        "Ch1-Ch2 official maps XIII-01..08 & encounters"
+      ],
+      "requiredTests": [
+        "ch1-ch2-progression-test"
+      ]
+    },
+    {
+      "id": "CONTENT-02",
+      "dependsOn": [
+        "CONTENT-01"
+      ],
+      "inputs": [
+        "content-registry.json"
+      ],
+      "outputs": [
+        "Ch3-Ch4 official maps XIII-09..16 & P01..03"
+      ],
+      "requiredTests": [
+        "ch3-ch4-progression-test"
+      ]
+    },
+    {
+      "id": "CONTENT-03",
+      "dependsOn": [
+        "CONTENT-02"
+      ],
+      "inputs": [
+        "causal-tree.json"
+      ],
+      "outputs": [
+        "7 Causal Branches x 12 = 84 logic nodes"
+      ],
+      "requiredTests": [
+        "causal-tree-84-test"
+      ]
+    },
+    {
+      "id": "CONTENT-04",
+      "dependsOn": [
+        "CONTENT-03"
+      ],
+      "inputs": [
+        "true-self-trials.json"
+      ],
+      "outputs": [
+        "6 True-Self Trials TS-01..06"
+      ],
+      "requiredTests": [
+        "true-self-6-test"
+      ]
+    },
+    {
+      "id": "CONTENT-05",
+      "dependsOn": [
+        "CONTENT-04"
+      ],
+      "inputs": [
+        "legacy-stele-registry.json"
+      ],
+      "outputs": [
+        "13 Legacy Steles & 52 resonances"
+      ],
+      "requiredTests": [
+        "stele-52-test"
+      ]
+    },
+    {
+      "id": "CONTENT-06",
+      "dependsOn": [
+        "CONTENT-05"
+      ],
+      "inputs": [
+        "equipment-registry.json",
+        "technique-registry.json",
+        "skill-registry.json"
+      ],
+      "outputs": [
+        "72 Equipments (8 rings), 36 Techniques (6 world-excl), 27 Skills"
+      ],
+      "requiredTests": [
+        "gear-tech-skill-budget-test"
+      ]
+    },
+    {
+      "id": "CONTENT-07",
+      "dependsOn": [
+        "CONTENT-06"
+      ],
+      "inputs": [
+        "content-registry.json"
+      ],
+      "outputs": [
+        "Ch5-Ch8 maps XIII-17..32 & 8 hidden maps XIII-H01..08"
+      ],
+      "requiredTests": [
+        "ch5-ch8-and-hidden-optional-test"
+      ]
+    },
+    {
+      "id": "CONTENT-08",
+      "dependsOn": [
+        "CONTENT-07"
+      ],
+      "inputs": [
+        "final-trial-contract.json",
+        "ending-registry.json"
+      ],
+      "outputs": [
+        "FB01 Final Trial, RB24 optional, 3 Endings END-01..03"
+      ],
+      "requiredTests": [
+        "endings-3-and-fb01-test"
+      ]
+    },
+    {
+      "id": "XIII-FINAL",
+      "dependsOn": [
+        "CONTENT-08"
+      ],
+      "inputs": [
+        "acceptance-matrix.json"
+      ],
+      "outputs": [
+        "Four-layer closed-loop runtime verification & V13 release gate"
+      ],
+      "requiredTests": [
+        "full-four-layer-closed-loop",
+        "v12-zero-regression"
+      ]
+    }
+  ]
+}

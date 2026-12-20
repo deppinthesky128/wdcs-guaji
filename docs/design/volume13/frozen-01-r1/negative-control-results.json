@@ -1,0 +1,226 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "summary": {
+    "r1DataMutationControls": {
+      "passed": 18,
+      "total": 18
+    },
+    "frozen01ControlsRerun": {
+      "passed": 13,
+      "total": 13,
+      "exitCode": 0
+    },
+    "r2NumericControlsRerun": {
+      "passed": 11,
+      "total": 11,
+      "exitCode": 0
+    },
+    "r2Validator28Rerun": {
+      "passed": true,
+      "exitCode": 0,
+      "r2RestoredZeroDiff": true
+    },
+    "totalNegativeControlsPassed": 42,
+    "totalNegativeControlsExpected": 42
+  },
+  "allPassed": true,
+  "r1Cases": [
+    {
+      "id": "NC-R1-01",
+      "name": "Duplicate official map ID (XIII-32 overwritten with XIII-31)",
+      "expectedErrorCode": "ERR_NC_R1_01_MISSING_OR_DUP_OFFICIAL_MAP",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_01_MISSING_OR_DUP_OFFICIAL_MAP"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-02",
+      "name": "Basic fusion self-pair mutation (daoB = daoA)",
+      "expectedErrorCode": "ERR_NC_R1_02_BASIC_FUSION_PAIR_INVALID",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_02_BASIC_FUSION_PAIR_INVALID",
+        "ERR_NC_R1_10_HIDDEN_MAP_MAINLINE_LEAK"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-03",
+      "name": "Advanced fusion dangling basicFusionId reference",
+      "expectedErrorCode": "ERR_NC_R1_03_ADV_FUSION_REF_BROKEN",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_03_ADV_FUSION_REF_BROKEN",
+        "ERR_NC_R1_10_HIDDEN_MAP_MAINLINE_LEAK"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-04",
+      "name": "Proof obtainMap points to nonexistent map XIII-99",
+      "expectedErrorCode": "ERR_NC_R1_04_PROOF_MAP_REF_BROKEN",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_04_PROOF_MAP_REF_BROKEN",
+        "ERR_NC_R1_10_HIDDEN_MAP_MAINLINE_LEAK"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-05",
+      "name": "Causal tree branch drops 1 logic node (83 != 84)",
+      "expectedErrorCode": "ERR_NC_R1_05_CAUSAL_NODE_COUNT_OR_DUP",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_05_CAUSAL_NODE_COUNT_OR_DUP",
+        "ERR_NC_R1_10_HIDDEN_MAP_MAINLINE_LEAK"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-06",
+      "name": "Boss category re-labeled (breaks 24+7+9+8+6+1+6 breakdown)",
+      "expectedErrorCode": "ERR_NC_R1_06_BOSS_CATEGORY_OR_COUNT_MISMATCH",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_06_BOSS_CATEGORY_OR_COUNT_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-07",
+      "name": "V13 ring catalog loses one ring entry",
+      "expectedErrorCode": "ERR_NC_R1_07_RING_CATALOG_OR_COUNT_MISMATCH",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_07_RING_CATALOG_OR_COUNT_MISMATCH",
+        "ERR_NC_R1_10_HIDDEN_MAP_MAINLINE_LEAK"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-08",
+      "name": "Technique worldExclusiveSource points to nonexistent RW99",
+      "expectedErrorCode": "ERR_NC_R1_08_TECHNIQUE_DAO_OR_WORLD_REF_BROKEN",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_08_TECHNIQUE_DAO_OR_WORLD_REF_BROKEN",
+        "ERR_NC_R1_10_HIDDEN_MAP_MAINLINE_LEAK"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-09",
+      "name": "Skill references nonexistent DAO-99",
+      "expectedErrorCode": "ERR_NC_R1_09_SKILL_DAO_REF_BROKEN",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_09_SKILL_DAO_REF_BROKEN",
+        "ERR_NC_R1_10_HIDDEN_MAP_MAINLINE_LEAK"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-10",
+      "name": "Hidden map XIII-H01 marked requiredForNormalMainline=true",
+      "expectedErrorCode": "ERR_NC_R1_10_HIDDEN_MAP_MAINLINE_LEAK",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_10_HIDDEN_MAP_MAINLINE_LEAK"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-11",
+      "name": "Raw economic-events-ledger.csv T05 void_essence spike causing negative prefix",
+      "expectedErrorCode": "ERR_NC_R1_11_ECON_NEGATIVE_PREFIX_OR_LEDGER_TAMPER",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_11_ECON_NEGATIVE_PREFIX_OR_LEDGER_TAMPER",
+        "ERR_NC_R1_12_GRADUATION_COST_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-12",
+      "name": "Raw economic-events-ledger.csv dao_origin altered breaking 26680/38450/76780/272540",
+      "expectedErrorCode": "ERR_NC_R1_12_GRADUATION_COST_MISMATCH",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_12_GRADUATION_COST_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-13",
+      "name": "Authority AUTH-01 charges earlyA1ToA4TranscendMarkCost=1 (violates early=0)",
+      "expectedErrorCode": "ERR_NC_R1_13_AUTH_UNIFY_MARK_BUDGET_BROKEN",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_13_AUTH_UNIFY_MARK_BUDGET_BROKEN"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-14",
+      "name": "Event dependency graph introduces cycle (T02 depends on T03)",
+      "expectedErrorCode": "ERR_NC_R1_14_PERM_GRAPH_CYCLE_OR_UNREACHABLE",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_14_PERM_GRAPH_CYCLE_OR_UNREACHABLE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-15",
+      "name": "Save field classification drops 1 of 19 domains",
+      "expectedErrorCode": "ERR_NC_R1_15_SAVE_DOMAIN_CLASSIFICATION_INCOMPLETE",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_15_SAVE_DOMAIN_CLASSIFICATION_INCOMPLETE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-16",
+      "name": "Implementation DAG introduces IMPL-3 <-> IMPL-4 cycle",
+      "expectedErrorCode": "ERR_NC_R1_16_IMPL_DAG_CYCLE_OR_IMPL0_SCOPE_LEAK",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_16_IMPL_DAG_CYCLE_OR_IMPL0_SCOPE_LEAK"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-17",
+      "name": "Historical fingerprint alters deterministic npm test fails from 37 to 38",
+      "expectedErrorCode": "ERR_NC_R1_17_HISTORICAL_FINGERPRINT_MISMATCH",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_17_HISTORICAL_FINGERPRINT_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-18",
+      "name": "Manifest falsely sets v13RuntimeVerified=true",
+      "expectedErrorCode": "ERR_NC_R1_18_HONESTY_FLAG_VIOLATION",
+      "exitCode": 1,
+      "observedErrorCodes": [
+        "ERR_NC_R1_18_HONESTY_FLAG_VIOLATION"
+      ],
+      "passed": true
+    }
+  ]
+}

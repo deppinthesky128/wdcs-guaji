@@ -1,0 +1,173 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "totalDomains": 19,
+  "categoryCounts": {
+    "PERMANENT_AUTHORITATIVE": 16,
+    "REBUILDABLE_DERIVED": 1,
+    "COMBAT_TRANSIENT": 1,
+    "UI_PREFERENCE": 1
+  },
+  "domains": [
+    {
+      "domain": "schemaVersion",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "number (1)",
+      "defaultValue": "1",
+      "corruptionPolicy": "Reject >1 on load; normalize missing to 1; never strip unknown future V13 keys silently",
+      "downgradeImpact": "Old binary ignores unknown root key volume13 or strips it on re-save; guarded by export/backup contract"
+    },
+    {
+      "domain": "unlocked",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "boolean",
+      "defaultValue": "false",
+      "corruptionPolicy": "Cross-check host realmIndex===29 & V12 C06 ended; never zero out if permanentClaims proves V13 entry",
+      "downgradeImpact": "Old binary cannot read V13 unlock state"
+    },
+    {
+      "domain": "realmStage",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "T00..T12",
+      "defaultValue": "T00",
+      "corruptionPolicy": "Quarantine invalid enum; recover from highest verified breakthrough in permanentClaims, never silently reset to T00",
+      "downgradeImpact": "Opaque to old binary"
+    },
+    {
+      "domain": "authorityTier",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "Q0..Q12",
+      "defaultValue": "Q0",
+      "corruptionPolicy": "Enforce invariant: Q11 requires C_AUTH_UNIFY_CERT, Q12 requires FB01 firstClear; quarantine mismatch",
+      "downgradeImpact": "Opaque to old binary"
+    },
+    {
+      "domain": "daoExp",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "BigInt decimal string",
+      "defaultValue": "\"0\"",
+      "corruptionPolicy": "Strict /^d+$/ parse; reject malformed negative/NaN and restore from backup snapshot",
+      "downgradeImpact": "Opaque to old binary"
+    },
+    {
+      "domain": "currencies",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "Record<8 V13 currencies, number>",
+      "defaultValue": "all 0",
+      "corruptionPolicy": "Reject NaN/Infinity/negative; isolate corrupted key and trigger backup recovery instead of silent zeroing",
+      "downgradeImpact": "Opaque to old binary"
+    },
+    {
+      "domain": "permanentClaims",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "PermanentClaimsLedger (unbounded sets)",
+      "defaultValue": "empty sets",
+      "corruptionPolicy": "NEVER truncate or prune; decoupled from ring-buffered txReplayLog; authoritative source for idempotency",
+      "downgradeImpact": "Opaque to old binary"
+    },
+    {
+      "domain": "txReplayLog",
+      "storageCategory": "REBUILDABLE_DERIVED",
+      "type": "Bounded ring buffer (<=512 recent txIds)",
+      "defaultValue": "[]",
+      "corruptionPolicy": "Safe to rebuild/trim tail >512 because permanent uniqueness lives in permanentClaims",
+      "downgradeImpact": "Safe to drop"
+    },
+    {
+      "domain": "daosAndFusions",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "9 Daos (D0..D10) + 36 basic + 12 advanced unlocks",
+      "defaultValue": "D0 / empty",
+      "corruptionPolicy": "Validate IDs against frozen registry; quarantine unknown IDs without deleting valid Dao progress",
+      "downgradeImpact": "Opaque to old binary"
+    },
+    {
+      "domain": "authoritiesAndProofs",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "7 Authorities (A0..A5) + 7 Proofs (S0..S3) + unifyCert",
+      "defaultValue": "A0 / S0 / false",
+      "corruptionPolicy": "Cross-verify with permanentClaims; never silently downgrade A4->A0 or clear unifyCert",
+      "downgradeImpact": "Opaque to old binary"
+    },
+    {
+      "domain": "domainsState",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "3 Domains (DOM-01..03 L0..L4) + activeDomainId",
+      "defaultValue": "L0 / null",
+      "corruptionPolicy": "Validate activeDomainId in unlocked domains; fall back activeDomainId to null if invalid without deleting level",
+      "downgradeImpact": "Opaque to old binary"
+    },
+    {
+      "domain": "worldExploration",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "4 worldStates + 4 anchors + 560 node flags + 32+8 map clears",
+      "defaultValue": "present / empty",
+      "corruptionPolicy": "Preserve cleared map/node bitsets; clamp invalid currentMapId to last valid official map",
+      "downgradeImpact": "Opaque to old binary"
+    },
+    {
+      "domain": "causalTree",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "7 branches x 12 logic nodes unlock bitmap",
+      "defaultValue": "empty",
+      "corruptionPolicy": "Validate nodeIds against 84-node registry; quarantine unknown IDs",
+      "downgradeImpact": "Opaque to old binary"
+    },
+    {
+      "domain": "trueSelfAndSteles",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "6 true-self trial clears + 13 steles x 4 resonances",
+      "defaultValue": "empty",
+      "corruptionPolicy": "Preserve all cleared trials & resonances; cross-check ST-13 base resonance with END-01",
+      "downgradeImpact": "Opaque to old binary"
+    },
+    {
+      "domain": "reconstructedWorlds",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "6 worlds (RW01..06 W0..W5, 5-dim metrics, <=1 active, <=2 passive)",
+      "defaultValue": "unreconstructed",
+      "corruptionPolicy": "Enforce active<=1 & passive<=2 by demoting excess active to inactive without deleting world level/metrics",
+      "downgradeImpact": "Opaque to old binary"
+    },
+    {
+      "domain": "ringPolicyAndLegacyAscension",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "activeV13PrimaryRingSlots (<=2 of ring1..6) + legacyAscension (10 whitelist, active<=5)",
+      "defaultValue": "empty",
+      "corruptionPolicy": "Enforce <=2 primary V13 rings and <=5 active ascended legacy items by unequipping excess without deleting owned items",
+      "downgradeImpact": "Host 6 ring slots preserved; V13 primary tag opaque to old binary"
+    },
+    {
+      "domain": "endingsAndAchievements",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "3 Endings (END-01..03) + V13 achievements",
+      "defaultValue": "empty",
+      "corruptionPolicy": "Monotonic union; never revoke unlocked endings",
+      "downgradeImpact": "Opaque to old binary"
+    },
+    {
+      "domain": "combatTransient",
+      "storageCategory": "COMBAT_TRANSIENT",
+      "type": "Active boss phase, cooldowns, active domain aura ticks, temporary buffs",
+      "defaultValue": "null / reset on reload",
+      "corruptionPolicy": "Always reset cleanly on save load / crash recovery; never persisted as permanent authority",
+      "downgradeImpact": "None (not persisted across sessions)"
+    },
+    {
+      "domain": "uiPreferences",
+      "storageCategory": "UI_PREFERENCE",
+      "type": "Selected auto-explore strategy, panel tabs, preset filter, collapsed sections",
+      "defaultValue": "default UI preset",
+      "corruptionPolicy": "Safe to reset to default on parse error without affecting any player progression",
+      "downgradeImpact": "None (safe default reset)"
+    }
+  ]
+}

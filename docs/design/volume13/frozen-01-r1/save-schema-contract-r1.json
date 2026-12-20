@@ -1,0 +1,151 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "hostSaveVersion": 11,
+  "hostMaxSlots": 5,
+  "v13InternalSchemaVersion": 1,
+  "totalDomains": 19,
+  "corruptionIsolationPolicy": {
+    "neverSilentlyZeroPermanentAuthoritative": true,
+    "neverTruncatePermanentClaims": true,
+    "quarantineInvalidSubfieldsAndRecoverFromBackup": true,
+    "transientAndUiSafeResetOnly": [
+      "COMBAT_TRANSIENT",
+      "UI_PREFERENCE"
+    ]
+  },
+  "honestDowngradeBoundary": {
+    "unmodifiedOldBinaryCanNativelyRecognizeV13": false,
+    "exactLimitation": "An unmodified v12.0.0 binary (host save v11) has no knowledge of the volume13 root key and may ignore or strip it if the player saves again on the old build.",
+    "mandatoryMitigations": [
+      "Pre-V13 automatic snapshot backup before first V13 activation (v12_pre_v13_backup)",
+      "Explicit V13 export header guard & version warning banner before exporting saves",
+      "New binary import guard that validates volume13 schemaVersion and refuses destructive silent stripping",
+      "Host fields (realmIndex=29, ring1..ring6, inventory) remain 100% schema-compatible with v12.0.0"
+    ]
+  },
+  "domains": [
+    {
+      "domain": "schemaVersion",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "number (1)",
+      "defaultValue": "1"
+    },
+    {
+      "domain": "unlocked",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "boolean",
+      "defaultValue": "false"
+    },
+    {
+      "domain": "realmStage",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "T00..T12",
+      "defaultValue": "T00"
+    },
+    {
+      "domain": "authorityTier",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "Q0..Q12",
+      "defaultValue": "Q0"
+    },
+    {
+      "domain": "daoExp",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "BigInt decimal string",
+      "defaultValue": "\"0\""
+    },
+    {
+      "domain": "currencies",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "Record<8 V13 currencies, number>",
+      "defaultValue": "all 0"
+    },
+    {
+      "domain": "permanentClaims",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "PermanentClaimsLedger (unbounded sets)",
+      "defaultValue": "empty sets"
+    },
+    {
+      "domain": "txReplayLog",
+      "storageCategory": "REBUILDABLE_DERIVED",
+      "type": "Bounded ring buffer (<=512 recent txIds)",
+      "defaultValue": "[]"
+    },
+    {
+      "domain": "daosAndFusions",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "9 Daos (D0..D10) + 36 basic + 12 advanced unlocks",
+      "defaultValue": "D0 / empty"
+    },
+    {
+      "domain": "authoritiesAndProofs",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "7 Authorities (A0..A5) + 7 Proofs (S0..S3) + unifyCert",
+      "defaultValue": "A0 / S0 / false"
+    },
+    {
+      "domain": "domainsState",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "3 Domains (DOM-01..03 L0..L4) + activeDomainId",
+      "defaultValue": "L0 / null"
+    },
+    {
+      "domain": "worldExploration",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "4 worldStates + 4 anchors + 560 node flags + 32+8 map clears",
+      "defaultValue": "present / empty"
+    },
+    {
+      "domain": "causalTree",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "7 branches x 12 logic nodes unlock bitmap",
+      "defaultValue": "empty"
+    },
+    {
+      "domain": "trueSelfAndSteles",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "6 true-self trial clears + 13 steles x 4 resonances",
+      "defaultValue": "empty"
+    },
+    {
+      "domain": "reconstructedWorlds",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "6 worlds (RW01..06 W0..W5, 5-dim metrics, <=1 active, <=2 passive)",
+      "defaultValue": "unreconstructed"
+    },
+    {
+      "domain": "ringPolicyAndLegacyAscension",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "activeV13PrimaryRingSlots (<=2 of ring1..6) + legacyAscension (10 whitelist, active<=5)",
+      "defaultValue": "empty"
+    },
+    {
+      "domain": "endingsAndAchievements",
+      "storageCategory": "PERMANENT_AUTHORITATIVE",
+      "type": "3 Endings (END-01..03) + V13 achievements",
+      "defaultValue": "empty"
+    },
+    {
+      "domain": "combatTransient",
+      "storageCategory": "COMBAT_TRANSIENT",
+      "type": "Active boss phase, cooldowns, active domain aura ticks, temporary buffs",
+      "defaultValue": "null / reset on reload"
+    },
+    {
+      "domain": "uiPreferences",
+      "storageCategory": "UI_PREFERENCE",
+      "type": "Selected auto-explore strategy, panel tabs, preset filter, collapsed sections",
+      "defaultValue": "default UI preset"
+    }
+  ]
+}

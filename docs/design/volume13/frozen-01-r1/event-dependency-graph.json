@@ -1,0 +1,692 @@
+{
+  "version": "13.0.0-frozen-01-r1",
+  "stage": "XIII-FROZEN-01-R1",
+  "frozenParentCommit": "fa6a2d354f2d542f8866f44c137d1aca802332a9",
+  "frozenParentTree": "46be5e939c42c5054759d67be487314283e33614",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "audit01Commit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "freezeStatus": "FROZEN_CONTRACT_R1_VERIFIED_RUNTIME_UNVERIFIED",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "phases": [
+    "PRE_STAGE",
+    "BREAKTHROUGH_TX",
+    "POST_STAGE",
+    "REWARD_SETTLE",
+    "PERMISSION_GRANT"
+  ],
+  "nodeCount": 55,
+  "nodes": [
+    {
+      "id": "V12_C06_TRUE_ENDING",
+      "phase": "PRE_STAGE",
+      "requires": [],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "V13_ENTER_T00",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "V12_C06_TRUE_ENDING"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "GRANT_Q0",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "V13_ENTER_T00"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PRE_T01",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "GRANT_Q0"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T01",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "PRE_T01"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "GRANT_Q1",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T01"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PRE_T02",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "GRANT_Q1"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T02",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "PRE_T02"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "GRANT_Q2",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T02"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PRE_T03",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "GRANT_Q2"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T03",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "PRE_T03"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "GRANT_Q3",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T03"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PRE_T04",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "GRANT_Q3"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T04",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "PRE_T04"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "GRANT_Q4",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T04"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PRE_T05",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "GRANT_Q4"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T05",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "PRE_T05"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "GRANT_Q5",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T05"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PRE_T06",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "GRANT_Q5"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T06",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "PRE_T06"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "GRANT_Q6",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T06"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PRE_T07",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "GRANT_Q6"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T07",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "PRE_T07"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "GRANT_Q7",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T07"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PRE_T08",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "GRANT_Q7"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T08",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "PRE_T08"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "GRANT_Q8",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T08"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PRE_T09",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "GRANT_Q8"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T09",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "PRE_T09"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "GRANT_Q9",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T09"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PRE_T10",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "GRANT_Q9"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T10",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "PRE_T10"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "GRANT_Q10",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T10"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PROOF_P03_TIME",
+      "phase": "REWARD_SETTLE",
+      "requires": [
+        "GRANT_Q2"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PROOF_P02_KARMA",
+      "phase": "REWARD_SETTLE",
+      "requires": [
+        "GRANT_Q4"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PROOF_P01_DAO",
+      "phase": "REWARD_SETTLE",
+      "requires": [
+        "GRANT_Q5"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PROOF_P04_FATE",
+      "phase": "REWARD_SETTLE",
+      "requires": [
+        "GRANT_Q7"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PROOF_P06_TRUESELF",
+      "phase": "REWARD_SETTLE",
+      "requires": [
+        "GRANT_Q8"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PROOF_P07_PRIMAL",
+      "phase": "REWARD_SETTLE",
+      "requires": [
+        "GRANT_Q10"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PRE_T11",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "GRANT_Q10"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T11",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "PRE_T11"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PROOF_P05_LIFEDEATH",
+      "phase": "REWARD_SETTLE",
+      "requires": [
+        "BT_T11"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "AUTH_7XA4_EARLY",
+      "phase": "POST_STAGE",
+      "requires": [
+        "BT_T11"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "PROOFS_7_UNIFY_S3",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "PROOF_P01_DAO",
+        "PROOF_P02_KARMA",
+        "PROOF_P03_TIME",
+        "PROOF_P04_FATE",
+        "PROOF_P05_LIFEDEATH",
+        "PROOF_P06_TRUESELF",
+        "PROOF_P07_PRIMAL"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "C_AUTH_UNIFY_CERT",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "AUTH_7XA4_EARLY",
+        "PROOFS_7_UNIFY_S3"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "BT_T12",
+      "phase": "BREAKTHROUGH_TX",
+      "requires": [
+        "C_AUTH_UNIFY_CERT"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "GRANT_Q11",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "BT_T12",
+        "C_AUTH_UNIFY_CERT"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "FB01_ENTRY",
+      "phase": "PRE_STAGE",
+      "requires": [
+        "BT_T12",
+        "GRANT_Q11"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "FB01_FIRST_CLEAR",
+      "phase": "REWARD_SETTLE",
+      "requires": [
+        "FB01_ENTRY"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "GRANT_Q12",
+      "phase": "PERMISSION_GRANT",
+      "requires": [
+        "FB01_FIRST_CLEAR"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "RB24_ENTRY",
+      "phase": "POST_STAGE",
+      "requires": [
+        "BT_T12",
+        "GRANT_Q12"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": false
+    },
+    {
+      "id": "ENDING_01_WATCH",
+      "phase": "POST_STAGE",
+      "requires": [
+        "FB01_FIRST_CLEAR"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": false,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": true
+    },
+    {
+      "id": "ENDING_02_TRANSCEND",
+      "phase": "POST_STAGE",
+      "requires": [
+        "FB01_FIRST_CLEAR",
+        "GRANT_Q12"
+      ],
+      "usesHiddenMap": false,
+      "usesPostT12World": true,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": false
+    },
+    {
+      "id": "HIDDEN_8_MAPS_AND_6_TRIALS",
+      "phase": "POST_STAGE",
+      "requires": [
+        "ENDING_01_WATCH"
+      ],
+      "usesHiddenMap": true,
+      "usesPostT12World": true,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": false
+    },
+    {
+      "id": "ENDING_03_ETERNAL_TRUE",
+      "phase": "POST_STAGE",
+      "requires": [
+        "ENDING_01_WATCH",
+        "HIDDEN_8_MAPS_AND_6_TRIALS"
+      ],
+      "usesHiddenMap": true,
+      "usesPostT12World": true,
+      "usesXIII31Or32PreT12": false,
+      "usesA5ForFb01": false,
+      "requiredForNormalMainline": false
+    }
+  ]
+}
