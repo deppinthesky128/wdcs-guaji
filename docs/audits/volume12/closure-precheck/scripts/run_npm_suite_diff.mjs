@@ -1,3 +1,8 @@
+// Manual audit helper only (renamed from run_npm_test_diff.mjs to prevent Node test auto-discovery).
+// Requires explicit --run flag.
+if (!process.argv.includes('--run')) {
+  process.exit(0);
+}
 ﻿import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';

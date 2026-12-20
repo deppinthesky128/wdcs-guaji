@@ -335,14 +335,6 @@ function roundtripWDCS1(s: GameState, now: number): GameState {
   for (const it of s.inventory) {
     if (it.itemId !== V12_C06_MEMORIAL_ITEM_ID) it.locked = true;
   }
-  // Isolate pre-existing D3 fixture items by locking them so negative controls measure ONLY the unlocked memorial token
-  for (const it of s.inventory) {
-    if (it.itemId !== V12_C06_MEMORIAL_ITEM_ID) it.locked = true;
-  }
-  // Isolate pre-existing D3 fixture items by locking them so negative controls measure ONLY the unlocked memorial token
-  for (const it of s.inventory) {
-    if (it.itemId !== V12_C06_MEMORIAL_ITEM_ID) it.locked = true;
-  }
   // Force unlock -> ALL disposal/consumption paths MUST still reject!
   tok.locked = false;
   const copperBefore = s.copper;
@@ -385,60 +377,6 @@ function roundtripWDCS1(s: GameState, now: number): GameState {
   addItemToInventory(s, MAT.essence, 5);
   checkEq(removeItemFromInventory(s, MAT.essence, 2), true, 'Normal zero-price item still removable');
   checkEq(getItemCount(s, MAT.essence), 3, 'Normal zero-price item count decremented cleanly');
-
-  // Positive controls (WP-CLOSURE-04): identical real signatures MUST succeed on normal unlocked gear while skipping unlocked memorial token
-  addItemToInventory(s, 'eq_v11_seal_origin_sword', 1, { rarityOverride: 'common', upgradeChance: 0 });
-  const posEq1 = s.inventory.find((i) => i.itemId === 'eq_v11_seal_origin_sword' && !i.locked);
-  check(Boolean(posEq1), 'POSITIVE setup: normal unlocked gear added for sell control');
-  if (posEq1) {
-    check(countMatchingUnlockedEquipment(s, 'all') >= 1, 'POSITIVE: countMatchingUnlockedEquipment(s, all) counts normal unlocked gear');
-    const pcSell = sellInventoryItem(s, posEq1.uid, 1);
-    checkEq(pcSell.ok, true, 'POSITIVE: sellInventoryItem succeeds on normal unlocked gear');
-    checkEq(getItemCount(s, V12_C06_MEMORIAL_ITEM_ID), 1, 'NEGATIVE: memorial token survives positive sellInventoryItem');
-  }
-  addItemToInventory(s, 'eq_v11_seal_origin_sword', 1, { rarityOverride: 'common', upgradeChance: 0 });
-  const posEq2 = s.inventory.find((i) => i.itemId === 'eq_v11_seal_origin_sword' && !i.locked);
-  check(Boolean(posEq2), 'POSITIVE setup: normal unlocked gear added for dismantle control');
-  if (posEq2) {
-    const pcDism = dismantleEquipmentItem(s, posEq2.uid);
-    checkEq(pcDism.ok, true, 'POSITIVE: dismantleEquipmentItem succeeds on normal unlocked gear');
-    checkEq(getItemCount(s, V12_C06_MEMORIAL_ITEM_ID), 1, 'NEGATIVE: memorial token survives positive dismantleEquipmentItem');
-  }
-  addItemToInventory(s, 'eq_v11_seal_origin_sword', 1, { rarityOverride: 'common', upgradeChance: 0 });
-  const pcBatchSell = batchSellUnlockedEquipment(s, 'all');
-  check(pcBatchSell.soldCount >= 1, 'POSITIVE: batchSellUnlockedEquipment(s, all) sells normal unlocked gear');
-  checkEq(getItemCount(s, V12_C06_MEMORIAL_ITEM_ID), 1, 'NEGATIVE: memorial token survives positive batchSellUnlockedEquipment');
-  addItemToInventory(s, 'eq_v11_seal_origin_sword', 1, { rarityOverride: 'common', upgradeChance: 0 });
-  const pcBatchDism = batchDismantleUnlockedEquipment(s, 'all');
-  check(pcBatchDism.dismantledCount >= 1, 'POSITIVE: batchDismantleUnlockedEquipment(s, all) dismantles normal unlocked gear');
-  checkEq(getItemCount(s, V12_C06_MEMORIAL_ITEM_ID), 1, 'NEGATIVE: memorial token survives positive batchDismantleUnlockedEquipment');
-
-  // Positive controls (WP-CLOSURE-04): identical real signatures MUST succeed on normal unlocked gear while skipping unlocked memorial token
-  addItemToInventory(s, 'eq_v11_seal_origin_sword', 1, { rarityOverride: 'common', upgradeChance: 0 });
-  const posEq1 = s.inventory.find((i) => i.itemId === 'eq_v11_seal_origin_sword' && !i.locked);
-  check(Boolean(posEq1), 'POSITIVE setup: normal unlocked gear added for sell control');
-  if (posEq1) {
-    check(countMatchingUnlockedEquipment(s, 'all') >= 1, 'POSITIVE: countMatchingUnlockedEquipment(s, all) counts normal unlocked gear');
-    const pcSell = sellInventoryItem(s, posEq1.uid, 1);
-    checkEq(pcSell.ok, true, 'POSITIVE: sellInventoryItem succeeds on normal unlocked gear');
-    checkEq(getItemCount(s, V12_C06_MEMORIAL_ITEM_ID), 1, 'NEGATIVE: memorial token survives positive sellInventoryItem');
-  }
-  addItemToInventory(s, 'eq_v11_seal_origin_sword', 1, { rarityOverride: 'common', upgradeChance: 0 });
-  const posEq2 = s.inventory.find((i) => i.itemId === 'eq_v11_seal_origin_sword' && !i.locked);
-  check(Boolean(posEq2), 'POSITIVE setup: normal unlocked gear added for dismantle control');
-  if (posEq2) {
-    const pcDism = dismantleEquipmentItem(s, posEq2.uid);
-    checkEq(pcDism.ok, true, 'POSITIVE: dismantleEquipmentItem succeeds on normal unlocked gear');
-    checkEq(getItemCount(s, V12_C06_MEMORIAL_ITEM_ID), 1, 'NEGATIVE: memorial token survives positive dismantleEquipmentItem');
-  }
-  addItemToInventory(s, 'eq_v11_seal_origin_sword', 1, { rarityOverride: 'common', upgradeChance: 0 });
-  const pcBatchSell = batchSellUnlockedEquipment(s, 'all');
-  check(pcBatchSell.soldCount >= 1, 'POSITIVE: batchSellUnlockedEquipment(s, all) sells normal unlocked gear');
-  checkEq(getItemCount(s, V12_C06_MEMORIAL_ITEM_ID), 1, 'NEGATIVE: memorial token survives positive batchSellUnlockedEquipment');
-  addItemToInventory(s, 'eq_v11_seal_origin_sword', 1, { rarityOverride: 'common', upgradeChance: 0 });
-  const pcBatchDism = batchDismantleUnlockedEquipment(s, 'all');
-  check(pcBatchDism.dismantledCount >= 1, 'POSITIVE: batchDismantleUnlockedEquipment(s, all) dismantles normal unlocked gear');
-  checkEq(getItemCount(s, V12_C06_MEMORIAL_ITEM_ID), 1, 'NEGATIVE: memorial token survives positive batchDismantleUnlockedEquipment');
 
   // Positive controls (WP-CLOSURE-04): identical real signatures MUST succeed on normal unlocked gear while skipping unlocked memorial token
   addItemToInventory(s, 'eq_v11_seal_origin_sword', 1, { rarityOverride: 'common', upgradeChance: 0 });

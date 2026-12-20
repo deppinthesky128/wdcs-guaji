@@ -23,7 +23,6 @@ import {
   MAX_SAVE_SLOTS,
 } from './systems/saveSystem';
 import { CURRENT_MOD_SCHEMA_VERSION } from './systems/modSaveMigration';
-import { CURRENT_MOD_SCHEMA_VERSION } from './systems/modSaveMigration';
 import {
   V12_C06_MODULE_WIRING,
   reconcileV12C06SaveNormalization,
