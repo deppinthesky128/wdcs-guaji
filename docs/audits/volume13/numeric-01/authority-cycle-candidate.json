@@ -1,0 +1,266 @@
+{
+  "workPackage": "NUM-D",
+  "totalAuthorities": 7,
+  "totalA4OriginCost": 4900,
+  "totalSevenRuleSpiritCost": 135,
+  "spiritCap": 100,
+  "passiveRegenPerSec": 1,
+  "ruleClearRefund": 10,
+  "a5RequiredForFirstFinalTrial": false,
+  "authorities": [
+    {
+      "id": "AUTH-01",
+      "name": "斩道",
+      "a1": "XIII-08",
+      "a2": "XIII-15",
+      "a4": "XIII-16",
+      "a5": "T12",
+      "cost": 20,
+      "cdSec": 24,
+      "a4OriginCost": 700,
+      "counters": "RULE-01 大道压制"
+    },
+    {
+      "id": "AUTH-02",
+      "name": "断因",
+      "a1": "XIII-09",
+      "a2": "XIII-12",
+      "a4": "XIII-20",
+      "a5": "T12",
+      "cost": 15,
+      "cdSec": 20,
+      "a4OriginCost": 700,
+      "counters": "RULE-02 因果反噬"
+    },
+    {
+      "id": "AUTH-03",
+      "name": "逆岁",
+      "a1": "XIII-05",
+      "a2": "XIII-08后续",
+      "a4": "XIII-12后续",
+      "a5": "T12",
+      "cost": 20,
+      "cdSec": 28,
+      "a4OriginCost": 700,
+      "counters": "RULE-03 岁月回溯"
+    },
+    {
+      "id": "AUTH-04",
+      "name": "破命",
+      "a1": "XIII-10",
+      "a2": "XIII-20",
+      "a4": "XIII-28",
+      "a5": "T12",
+      "cost": 20,
+      "cdSec": 24,
+      "a4OriginCost": 700,
+      "counters": "RULE-04 命运锁定"
+    },
+    {
+      "id": "AUTH-05",
+      "name": "离世",
+      "a1": "XIII-17",
+      "a2": "XIII-18",
+      "a4": "XIII-20",
+      "a5": "T12",
+      "cost": 15,
+      "cdSec": 20,
+      "a4OriginCost": 700,
+      "counters": "RULE-07 虚无领域"
+    },
+    {
+      "id": "AUTH-06",
+      "name": "寂灭",
+      "a1": "XIII-21",
+      "a2": "XIII-29",
+      "a4": "XIII-29",
+      "a5": "T12",
+      "cost": 25,
+      "cdSec": 32,
+      "a4OriginCost": 700,
+      "counters": "RULE-06 寂灭复苏"
+    },
+    {
+      "id": "AUTH-07",
+      "name": "归真",
+      "a1": "XIII-21",
+      "a2": "XIII-24",
+      "a4": "XIII-30前置试炼",
+      "a5": "T12",
+      "cost": 20,
+      "cdSec": 24,
+      "a4OriginCost": 700,
+      "counters": "RULE-05/08 存在消散/真我分裂"
+    }
+  ],
+  "simulations": {
+    "p4ToP5WorstCaseWithoutSafeguard": {
+      "initSpirit": 10,
+      "carryoverCdMax": 24,
+      "autoAiReserve": false,
+      "windowIntervalSec": 18,
+      "minSpiritObserved": 0,
+      "failedWindows": 5,
+      "passed": false,
+      "events": [
+        {
+          "t": 14,
+          "window": 1,
+          "authority": "斩道",
+          "status": "BLOCKED",
+          "spirit": 24,
+          "cdRemaining": 10
+        },
+        {
+          "t": 15,
+          "action": "AUTO_AI_NON_MANDATORY_SPEND",
+          "cost": 20,
+          "spiritAfter": 5
+        },
+        {
+          "t": 30,
+          "action": "AUTO_AI_NON_MANDATORY_SPEND",
+          "cost": 20,
+          "spiritAfter": 0
+        },
+        {
+          "t": 32,
+          "window": 2,
+          "authority": "断因",
+          "status": "BLOCKED",
+          "spirit": 2,
+          "cdRemaining": 0
+        },
+        {
+          "t": 50,
+          "window": 3,
+          "authority": "逆岁",
+          "status": "CLEARED",
+          "spiritAfter": 10
+        },
+        {
+          "t": 60,
+          "action": "AUTO_AI_NON_MANDATORY_SPEND",
+          "cost": 20,
+          "spiritAfter": 0
+        },
+        {
+          "t": 68,
+          "window": 4,
+          "authority": "破命",
+          "status": "BLOCKED",
+          "spirit": 8,
+          "cdRemaining": 0
+        },
+        {
+          "t": 86,
+          "window": 5,
+          "authority": "离世",
+          "status": "CLEARED",
+          "spiritAfter": 21
+        },
+        {
+          "t": 90,
+          "action": "AUTO_AI_NON_MANDATORY_SPEND",
+          "cost": 20,
+          "spiritAfter": 5
+        },
+        {
+          "t": 104,
+          "window": 6,
+          "authority": "寂灭",
+          "status": "BLOCKED",
+          "spirit": 19,
+          "cdRemaining": 0
+        },
+        {
+          "t": 105,
+          "action": "AUTO_AI_NON_MANDATORY_SPEND",
+          "cost": 20,
+          "spiritAfter": 0
+        },
+        {
+          "t": 122,
+          "window": 7,
+          "authority": "归真",
+          "status": "BLOCKED",
+          "spirit": 17,
+          "cdRemaining": 0
+        },
+        {
+          "t": 135,
+          "action": "AUTO_AI_NON_MANDATORY_SPEND",
+          "cost": 20,
+          "spiritAfter": 10
+        },
+        {
+          "t": 150,
+          "action": "AUTO_AI_NON_MANDATORY_SPEND",
+          "cost": 20,
+          "spiritAfter": 5
+        }
+      ]
+    },
+    "p4ToP5WithProposedSafeguard": {
+      "initSpirit": 50,
+      "carryoverCdMax": 8,
+      "autoAiReserve": true,
+      "windowIntervalSec": 18,
+      "minSpiritObserved": 44,
+      "failedWindows": 0,
+      "passed": true,
+      "events": [
+        {
+          "t": 14,
+          "window": 1,
+          "authority": "斩道",
+          "status": "CLEARED",
+          "spiritAfter": 54
+        },
+        {
+          "t": 32,
+          "window": 2,
+          "authority": "断因",
+          "status": "CLEARED",
+          "spiritAfter": 67
+        },
+        {
+          "t": 50,
+          "window": 3,
+          "authority": "逆岁",
+          "status": "CLEARED",
+          "spiritAfter": 75
+        },
+        {
+          "t": 68,
+          "window": 4,
+          "authority": "破命",
+          "status": "CLEARED",
+          "spiritAfter": 83
+        },
+        {
+          "t": 86,
+          "window": 5,
+          "authority": "离世",
+          "status": "CLEARED",
+          "spiritAfter": 95
+        },
+        {
+          "t": 104,
+          "window": 6,
+          "authority": "寂灭",
+          "status": "CLEARED",
+          "spiritAfter": 85
+        },
+        {
+          "t": 122,
+          "window": 7,
+          "authority": "归真",
+          "status": "CLEARED",
+          "spiritAfter": 90
+        }
+      ]
+    }
+  },
+  "recommendation": "XIII-NUM-P1-01: P5开场强制将超脱势下限补齐至50、未就绪权能CD压缩至<=8秒、自动策略在机制窗口前10秒强制预留>=25超脱势。"
+}

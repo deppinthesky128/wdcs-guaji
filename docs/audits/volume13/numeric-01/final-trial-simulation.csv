@@ -1,0 +1,16 @@
+scenario,phase,phase_name,start_sec,end_sec,phase_duration_sec,boss_hp_pct_end,spirit_start,spirit_min,spirit_end,mandatory_rules_cleared,mandatory_rules_failed,status
+G6_standard_with_p5_safeguard,P1,万道寂灭,0,96.1,96.1,84,60,60,95,2,0,PASS
+G6_standard_with_p5_safeguard,P2,古今皆空,96.1,210.3,114.2,66,95,80,90,2,0,PASS
+G6_standard_with_p5_safeguard,P3,诸因皆断,210.3,339.3,129,46,90,80,90,2,0,PASS
+G6_standard_with_p5_safeguard,P4,真我不存,339.3,483.8,144.5,24,90,75,85,2,0,PASS
+G6_standard_with_p5_safeguard,P5,超脱之证,483.8,648.2,164.4,0,85,75,90,7,0,PASS
+G6_p4_carryover_without_safeguard,P1,万道寂灭,0,96.1,96.1,84,60,60,95,2,0,PASS
+G6_p4_carryover_without_safeguard,P2,古今皆空,96.1,210.3,114.2,66,95,80,90,2,0,PASS
+G6_p4_carryover_without_safeguard,P3,诸因皆断,210.3,339.3,129,46,90,80,90,2,0,PASS
+G6_p4_carryover_without_safeguard,P4,真我不存,339.3,483.8,144.5,24,90,75,10,2,0,PASS
+G6_p4_carryover_without_safeguard,P5,超脱之证,483.8,648.2,164.4,0,10,10,90,6,1,DEADLOCK_P1
+G5_undergeared_with_p5_safeguard,P1,万道寂灭,0,118.2,118.2,84,60,60,95,2,0,PASS
+G5_undergeared_with_p5_safeguard,P2,古今皆空,118.2,258.4,140.2,66,95,80,90,2,0,PASS
+G5_undergeared_with_p5_safeguard,P3,诸因皆断,258.4,417,158.6,46,90,80,90,2,0,PASS
+G5_undergeared_with_p5_safeguard,P4,真我不存,417,594.9,177.9,24,90,75,85,2,0,PASS
+G5_undergeared_with_p5_safeguard,P5,超脱之证,594.9,797.2,202.3,0,85,75,90,7,0,PASS

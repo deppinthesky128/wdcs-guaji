@@ -1,0 +1,237 @@
+{
+  "workPackage": "NUM-M",
+  "totalWorlds": 6,
+  "maxConcurrentPassiveYieldWorlds": 3,
+  "warehouseCapHours": 72,
+  "productionOfflineCapSeconds": 86400,
+  "offlineDecouplingRiskId": "XIII-NUM-P2-03",
+  "totalFirstReconstructionCost": {
+    "daoOrigin": 7600,
+    "primalSource": 300,
+    "worldHeart": 7,
+    "transcendMark": 8
+  },
+  "wlCurve": [
+    {
+      "level": "WL1",
+      "yieldMultiplier": 1
+    },
+    {
+      "level": "WL2",
+      "yieldMultiplier": 1.1
+    },
+    {
+      "level": "WL3",
+      "yieldMultiplier": 1.2
+    },
+    {
+      "level": "WL4",
+      "yieldMultiplier": 1.3
+    },
+    {
+      "level": "WL5",
+      "yieldMultiplier": 1.4
+    },
+    {
+      "level": "WL6",
+      "yieldMultiplier": 1.5
+    },
+    {
+      "level": "WL7",
+      "yieldMultiplier": 1.6
+    },
+    {
+      "level": "WL8",
+      "yieldMultiplier": 1.7
+    },
+    {
+      "level": "WL9",
+      "yieldMultiplier": 1.85
+    },
+    {
+      "level": "WL10",
+      "yieldMultiplier": 2
+    }
+  ],
+  "top3ConcurrentPortfoliosAtWL1": [
+    {
+      "name": "终局核心组合(RW01+RW05+RW06)",
+      "worlds": [
+        "RW01",
+        "RW05",
+        "RW06"
+      ],
+      "dailyYield": {
+        "daoOrigin": 180,
+        "primalSource": 8,
+        "worldHeart": 1,
+        "transcendMark": 1
+      },
+      "equivDailyOrigin": 870
+    },
+    {
+      "name": "本源速刷组合(RW01+RW04+RW06)",
+      "worlds": [
+        "RW01",
+        "RW04",
+        "RW06"
+      ],
+      "dailyYield": {
+        "daoOrigin": 280,
+        "trueSelfMark": 2,
+        "worldHeart": 1,
+        "transcendMark": 1
+      },
+      "equivDailyOrigin": 850
+    },
+    {
+      "name": "专项补齐组合(RW02+RW03+RW05)",
+      "worlds": [
+        "RW02",
+        "RW03",
+        "RW05"
+      ],
+      "dailyYield": {
+        "voidEssence": 30,
+        "timeCrystal": 20,
+        "karmaShard": 20,
+        "primalSource": 8
+      },
+      "equivDailyOrigin": 550
+    }
+  ],
+  "worlds": [
+    {
+      "id": "RW01",
+      "name": "末法残界",
+      "costOrigin": 600,
+      "costPrimal": 20,
+      "costHeart": 0,
+      "costTranscend": 0,
+      "specialCost": "无",
+      "wl1Daily": {
+        "daoOrigin": 180,
+        "primalSource": 0,
+        "timeCrystal": 0,
+        "karmaShard": 0,
+        "voidEssence": 0,
+        "trueSelfMark": 0,
+        "worldHeart": 0,
+        "transcendMark": 0
+      },
+      "equivDailyOrigin": 180,
+      "paybackDaysAtWL1": 3.3,
+      "paybackDaysAtWL10": 1.7
+    },
+    {
+      "id": "RW02",
+      "name": "永夜诸天",
+      "costOrigin": 800,
+      "costPrimal": 30,
+      "costHeart": 0,
+      "costTranscend": 0,
+      "specialCost": "虚无精粹x100",
+      "wl1Daily": {
+        "daoOrigin": 0,
+        "primalSource": 0,
+        "timeCrystal": 0,
+        "karmaShard": 0,
+        "voidEssence": 30,
+        "trueSelfMark": 0,
+        "worldHeart": 0,
+        "transcendMark": 0
+      },
+      "equivDailyOrigin": 150,
+      "paybackDaysAtWL1": 5.3,
+      "paybackDaysAtWL10": 2.7
+    },
+    {
+      "id": "RW03",
+      "name": "百世轮回界",
+      "costOrigin": 1000,
+      "costPrimal": 40,
+      "costHeart": 0,
+      "costTranscend": 0,
+      "specialCost": "因果x120,岁月x80",
+      "wl1Daily": {
+        "daoOrigin": 0,
+        "primalSource": 0,
+        "timeCrystal": 20,
+        "karmaShard": 20,
+        "voidEssence": 0,
+        "trueSelfMark": 0,
+        "worldHeart": 0,
+        "transcendMark": 0
+      },
+      "equivDailyOrigin": 160,
+      "paybackDaysAtWL1": 6.3,
+      "paybackDaysAtWL10": 3.1
+    },
+    {
+      "id": "RW04",
+      "name": "万灵寂灭界",
+      "costOrigin": 1200,
+      "costPrimal": 50,
+      "costHeart": 1,
+      "costTranscend": 0,
+      "specialCost": "真我印记x15",
+      "wl1Daily": {
+        "daoOrigin": 100,
+        "primalSource": 0,
+        "timeCrystal": 0,
+        "karmaShard": 0,
+        "voidEssence": 0,
+        "trueSelfMark": 2,
+        "worldHeart": 0,
+        "transcendMark": 0
+      },
+      "equivDailyOrigin": 220,
+      "paybackDaysAtWL1": 5.5,
+      "paybackDaysAtWL10": 2.7
+    },
+    {
+      "id": "RW05",
+      "name": "无道遗世",
+      "costOrigin": 1500,
+      "costPrimal": 60,
+      "costHeart": 2,
+      "costTranscend": 0,
+      "specialCost": "虚无精粹x150",
+      "wl1Daily": {
+        "daoOrigin": 0,
+        "primalSource": 8,
+        "timeCrystal": 0,
+        "karmaShard": 0,
+        "voidEssence": 0,
+        "trueSelfMark": 0,
+        "worldHeart": 0,
+        "transcendMark": 0
+      },
+      "equivDailyOrigin": 240,
+      "paybackDaysAtWL1": 6.3,
+      "paybackDaysAtWL10": 3.1
+    },
+    {
+      "id": "RW06",
+      "name": "原初新界",
+      "costOrigin": 2500,
+      "costPrimal": 100,
+      "costHeart": 4,
+      "costTranscend": 8,
+      "specialCost": "真我印记x25",
+      "wl1Daily": {
+        "daoOrigin": 0,
+        "primalSource": 0,
+        "timeCrystal": 0,
+        "karmaShard": 0,
+        "voidEssence": 0,
+        "trueSelfMark": 0,
+        "worldHeart": 1,
+        "transcendMark": 1
+      },
+      "equivDailyOrigin": 450,
+      "paybackDaysAtWL1": 5.6,
+      "paybackDaysAtWL10": 2.8
+    }
+  ]
+}

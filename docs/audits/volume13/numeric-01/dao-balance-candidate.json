@@ -1,0 +1,185 @@
+{
+  "workPackage": "NUM-C",
+  "totalDaos": 9,
+  "costPerDaoToD10": 3550,
+  "all9DaosD10Cost": 31950,
+  "costCurve": [
+    {
+      "level": "D1",
+      "stepCost": 50,
+      "cumCost": 50
+    },
+    {
+      "level": "D2",
+      "stepCost": 80,
+      "cumCost": 130
+    },
+    {
+      "level": "D3",
+      "stepCost": 120,
+      "cumCost": 250
+    },
+    {
+      "level": "D4",
+      "stepCost": 150,
+      "cumCost": 400
+    },
+    {
+      "level": "D5",
+      "stepCost": 150,
+      "cumCost": 550
+    },
+    {
+      "level": "D6",
+      "stepCost": 200,
+      "cumCost": 750
+    },
+    {
+      "level": "D7",
+      "stepCost": 350,
+      "cumCost": 1100
+    },
+    {
+      "level": "D8",
+      "stepCost": 500,
+      "cumCost": 1600
+    },
+    {
+      "level": "D9",
+      "stepCost": 750,
+      "cumCost": 2350
+    },
+    {
+      "level": "D10",
+      "stepCost": 1200,
+      "cumCost": 3550
+    }
+  ],
+  "balanceCheck": {
+    "maxBurstRatio": 1.409,
+    "maxCompositeRatio": 1.084,
+    "flaggedIssues": [
+      "XIII-NUM-P2-01 (生之大道额外865本源惩罚)",
+      "XIII-NUM-P2-02 (死之大道<15%斩杀均值偏低)"
+    ]
+  },
+  "daos": [
+    {
+      "id": "DAO-01",
+      "name": "力之大道",
+      "role": "爆发破盾",
+      "d10OriginCost": 3550,
+      "extraOriginPenalty": 0,
+      "burstScore": 1.24,
+      "sustainScore": 0.94,
+      "ruleControlScore": 0.92,
+      "afkScore": 1.08,
+      "specialMechanic": "护盾破坏+35%，短周期爆发",
+      "compositeIndex": 1.045
+    },
+    {
+      "id": "DAO-02",
+      "name": "生之大道",
+      "role": "生存稳挂",
+      "d10OriginCost": 3550,
+      "extraOriginPenalty": 865,
+      "burstScore": 0.88,
+      "sustainScore": 1.3,
+      "ruleControlScore": 0.98,
+      "afkScore": 1.22,
+      "specialMechanic": "持续恢复+容错护盾(D6-D10额外消耗865大道本源，存在P2惩罚)",
+      "compositeIndex": 1.095
+    },
+    {
+      "id": "DAO-03",
+      "name": "死之大道",
+      "role": "压复苏终结",
+      "d10OriginCost": 3550,
+      "extraOriginPenalty": 0,
+      "burstScore": 1.06,
+      "sustainScore": 0.95,
+      "ruleControlScore": 1.18,
+      "afkScore": 0.98,
+      "specialMechanic": "禁疗/压制寂灭复苏；<15%斩杀对无回血Boss仅+3.75%均伤(P2建议扩至<25%)",
+      "compositeIndex": 1.043
+    },
+    {
+      "id": "DAO-04",
+      "name": "岁月大道",
+      "role": "循环持续",
+      "d10OriginCost": 3550,
+      "extraOriginPenalty": 0,
+      "burstScore": 1.05,
+      "sustainScore": 1.08,
+      "ruleControlScore": 1.14,
+      "afkScore": 1.12,
+      "specialMechanic": "技能冷却缩减(不依赖已饱和的0.35s普攻上限)+抗岁月回溯",
+      "compositeIndex": 1.098
+    },
+    {
+      "id": "DAO-05",
+      "name": "空间大道",
+      "role": "穿透闪避",
+      "d10OriginCost": 3550,
+      "extraOriginPenalty": 0,
+      "burstScore": 1.14,
+      "sustainScore": 1.02,
+      "ruleControlScore": 1.05,
+      "afkScore": 1.14,
+      "specialMechanic": "无视防御穿透+探索位移效率",
+      "compositeIndex": 1.088
+    },
+    {
+      "id": "DAO-06",
+      "name": "因果大道",
+      "role": "标记反制",
+      "d10OriginCost": 3550,
+      "extraOriginPenalty": 0,
+      "burstScore": 1.08,
+      "sustainScore": 1.04,
+      "ruleControlScore": 1.25,
+      "afkScore": 1.02,
+      "specialMechanic": "因果标记联动+反制因果反噬",
+      "compositeIndex": 1.098
+    },
+    {
+      "id": "DAO-07",
+      "name": "轮回大道",
+      "role": "长线叠层",
+      "d10OriginCost": 3550,
+      "extraOriginPenalty": 0,
+      "burstScore": 0.96,
+      "sustainScore": 1.22,
+      "ruleControlScore": 1.1,
+      "afkScore": 1.1,
+      "specialMechanic": "长战叠层增伤，最终证道420-660s优势明显",
+      "compositeIndex": 1.095
+    },
+    {
+      "id": "DAO-08",
+      "name": "虚无大道",
+      "role": "消盾破防",
+      "d10OriginCost": 3550,
+      "extraOriginPenalty": 0,
+      "burstScore": 1.15,
+      "sustainScore": 0.96,
+      "ruleControlScore": 1.22,
+      "afkScore": 1.04,
+      "specialMechanic": "规则护盾消解+削弱虚无领域",
+      "compositeIndex": 1.093
+    },
+    {
+      "id": "DAO-09",
+      "name": "原初大道",
+      "role": "综合协同",
+      "d10OriginCost": 3550,
+      "extraOriginPenalty": 0,
+      "burstScore": 1.12,
+      "sustainScore": 1.12,
+      "ruleControlScore": 1.16,
+      "afkScore": 1.12,
+      "specialMechanic": "多大道协同增幅+终局全场景适应",
+      "compositeIndex": 1.13
+    }
+  ]
+}

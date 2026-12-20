@@ -1,0 +1,152 @@
+{
+  "workPackage": "NUM-N",
+  "verdict": "PASS_WITH_ANCHORS",
+  "fourLayerClosedLoopPassed": false,
+  "fourLayerNote": "当前仅完成Layer 1(策划一致性)与Layer 2(独立数值与经济模拟审查)；Layer 3(V13战斗运行时)与Layer 4(V13工程落盘)尚未进入开发，故不得宣称四层闭环通过。",
+  "circularDependencyCheck": "PASS (DESIGN-REVIEW-01已拆分XIII-30归真A4前置试炼与RB23永恒无相，无结构闭环死锁；仅存在NUM-P0-01材料前缀缺口)",
+  "overflowCheck": "PASS (G1 5.66e28 -> G7 ~2.03e32，距float64上限1.797e308有275+数量级安全裕度)",
+  "counts": {
+    "P0": 1,
+    "P1": 5,
+    "P2": 3,
+    "P3": 1,
+    "total": 10
+  },
+  "risks": [
+    {
+      "id": "XIII-NUM-P0-01",
+      "severity": "P0",
+      "category": "prefix_resource_deadlock",
+      "workPackages": [
+        "NUM-A",
+        "NUM-H"
+      ],
+      "title": "T05突破需要50虚无精粹，但主产区XIII-18在T05后开放，存在前缀负余额阻断",
+      "evidence": "economy-prefix-ledger.csv显示T05突破消耗50虚无精粹，在未配置XIII-15~17确定性投放时累计余额为-50(DEFICIT_P0)。",
+      "impact": "玩家无法合法完成T05突破，导致主线在第五篇入口卡死。",
+      "reproduction": "按ECONOMY-01突破表累计T00-T05虚无精粹收支：收入0 - 消耗50 = -50。",
+      "recommendedFix": "在XIII-15~17探索节点与CB04大道终焉首胜奖励中合计配置>=65份确定性虚无精粹(结算位于T05突破前)，使T05前缀余额>=+15。"
+    },
+    {
+      "id": "XIII-NUM-P1-01",
+      "severity": "P1",
+      "category": "combat_resource_deadlock",
+      "workPackages": [
+        "NUM-D",
+        "NUM-L"
+      ],
+      "title": "最终证道P4->P5跨阶段遗留冷却与低超脱势可触发七权归一死锁",
+      "evidence": "authority-cycle-candidate.json与final-trial-simulation.csv显示：无P5保底时，若P4结束仅剩10超脱势且权能CD遗留24s，P5首轮必杀窗口即失败(DEADLOCK_P1)。",
+      "impact": "合格G6玩家在正常走完P1-P4后，仍可能因跨阶段状态衔接导致P5无法合法通关。",
+      "reproduction": "运行run_xiii_numeric_01.ts中p4ToP5WorstCaseWithoutSafeguard与G6_p4_carryover_without_safeguard。",
+      "recommendedFix": "进入P5时强制将超脱势下限补齐至50、未就绪权能CD压缩至<=8s；自动战斗AI在必杀机制窗口前10s强制预留>=25超脱势。"
+    },
+    {
+      "id": "XIII-NUM-P1-02",
+      "severity": "P1",
+      "category": "production_slot_mismatch",
+      "workPackages": [
+        "NUM-E"
+      ],
+      "title": "生产源码为19装备槽(含6戒指槽)，V13仅定义8概念槽位与8枚戒指，存在多戒叠伤失衡",
+      "evidence": "src/game/types.ts:18定义19槽位(含ring1..ring6)，ECONOMY-01定义8概念槽位含8枚V13戒指。",
+      "impact": "若直接映射，玩家可同时佩戴6枚V13戒指，打破G5/G6属性乘区预算。",
+      "reproduction": "核验src/game/types.ts:18装备槽位枚举与ECONOMY-01装备表。",
+      "recommendedFix": "为V13装备建立明确19槽位映射，并对V13戒指增加同源上限(最多同时激活2枚V13戒指主词条)或递减规则。"
+    },
+    {
+      "id": "XIII-NUM-P1-03",
+      "severity": "P1",
+      "category": "zero_buffer_supply",
+      "workPackages": [
+        "NUM-H",
+        "NUM-I"
+      ],
+      "title": "T12标准毕业需12份诸世之心(8突破+4xE4)，与T12前12份确定性供给零余量；15-20天高效玩家原初道源偏紧",
+      "evidence": "DESIGN-REVIEW-01第21.1节T12前确定性诸世之心合计12份，恰等于T11(3)+T12(5)+4件E4(4)=12，余量0。",
+      "impact": "玩家若提前锻造任意非毕业E4装备或触发一次额外消耗，将卡住T12突破。",
+      "reproduction": "核对economy-prefix-ledger.csv中T11-T12诸世之心余额与progression-simulation.csv高效玩家原初道源曲线。",
+      "recommendedFix": "将T12前确定性诸世之心供给从12提至16(留出4份容错)，并允许XIII-25~30重复任务稳定补充原初道源。"
+    },
+    {
+      "id": "XIII-NUM-P1-04",
+      "severity": "P1",
+      "category": "production_stat_cap_saturation",
+      "workPackages": [
+        "NUM-B",
+        "NUM-G"
+      ],
+      "title": "生产战斗引擎攻速上限0.35s/hit在G1(attackSpeed=3.2)已完全饱和，V13攻速词条收益为0%",
+      "evidence": "src/game/systems/combatSystem.ts:1391硬编码Math.max(0.35, 1/Math.max(0.3, stats.attackSpeed))；G1实测attackSpeed=3.2(1/3.2=0.3125<0.35)。",
+      "impact": "所有第十三卷装备、功法、岁月大道中提供普攻攻速加成的词条在生产中实际无效。",
+      "reproduction": "读取src/game/systems/combatSystem.ts:1391并与G1实测attackSpeed=3.2对比。",
+      "recommendedFix": "不修改前十二卷全局0.35s上限；将第十三卷所有“攻速加成”设计改为“技能冷却缩减”或“额外连击伤害系数”。"
+    },
+    {
+      "id": "XIII-NUM-P1-05",
+      "severity": "P1",
+      "category": "legacy_equipment_omission",
+      "workPackages": [
+        "NUM-E"
+      ],
+      "title": "ECO-H历史升华名单遗漏第十二卷C06终局五件最强装备",
+      "evidence": "ECO-H仅收录5件T2/T3历史装备，未包含src/game/data/volume12Equipments.ts中的5件eq_v12_c06_*终局装备。",
+      "impact": "第十二卷真结局毕业玩家实际穿戴的C06终局装反而无法升华，造成继承断层。",
+      "reproduction": "比对ECO-H升华清单与volume12Equipments.ts中的C06装备ID。",
+      "recommendedFix": "保持5件升华预算上限不变或扩展为“任选5件V12终局装升华”，将5件eq_v12_c06_*纳入合法升华白名单。"
+    },
+    {
+      "id": "XIII-NUM-P2-01",
+      "severity": "P2",
+      "category": "dao_cost_asymmetry",
+      "workPackages": [
+        "NUM-C"
+      ],
+      "title": "生之大道D6-D10存在额外865份大道本源消耗(+24.4%成本惩罚)",
+      "evidence": "dao-balance-candidate.json核验生之大道总成本较其余8大道高865份大道本源。",
+      "impact": "降低防御/续航流派性价比，导致玩家倾向放弃生之大道主修。",
+      "reproduction": "对比九大道D1-D10累计消耗。",
+      "recommendedFix": "统一九大道基础大道本源消耗为3550，差异化仅体现在专项探索材料而非额外本源税。"
+    },
+    {
+      "id": "XIII-NUM-P2-02",
+      "severity": "P2",
+      "category": "dao_dps_underperformance",
+      "workPackages": [
+        "NUM-C"
+      ],
+      "title": "死之大道<15%血量斩杀对无回血Boss仅提供+3.75%平均DPS增益",
+      "evidence": "0.15 * 0.25 = 0.0375，显著低于力/空间/虚无大道的常规有效增伤区间(+12%~+18%)。",
+      "impact": "死之大道在非回血Boss战中出场率偏低。",
+      "reproduction": "计算非回血Boss全程斩杀段期望增伤。",
+      "recommendedFix": "将斩杀阈值放宽至<25%血量或附加对护盾/残血目标的规则易伤(+8%)。"
+    },
+    {
+      "id": "XIII-NUM-P2-03",
+      "severity": "P2",
+      "category": "offline_cap_coupling",
+      "workPackages": [
+        "NUM-M"
+      ],
+      "title": "重构世界72小时收益仓库与生产24小时MAX_OFFLINE_SECONDS存在耦合风险",
+      "evidence": "src/game/systems/offlineSystem.ts:132定义MAX_OFFLINE_SECONDS=86400(24h)，而世界被动仓库目标为72h。",
+      "impact": "若复用主离线结算函数，世界仓库将被静默截断在24h。",
+      "reproduction": "检查offlineSystem.ts:132常量。",
+      "recommendedFix": "保持主挂机24h上限不变，为重构世界仓库使用独立lastClaimedAt时间戳按72h上限单独结算。"
+    },
+    {
+      "id": "XIII-NUM-P3-01",
+      "severity": "P3",
+      "category": "number_precision_boundary",
+      "workPackages": [
+        "NUM-A",
+        "NUM-B"
+      ],
+      "title": "G1(5.66e28)至G7(~2.0e32)远超MAX_SAFE_INTEGER(9e15)，虽在float64安全区内但需严禁整数化运算",
+      "evidence": "G1实测atk=5.6556e28，G7推演atk~2.03e32 << 1.797e308(float64上限)。",
+      "impact": "不会发生Infinity溢出，但若对战斗属性使用BigInt/位运算或将材料计数混入浮点乘区会引发精度误差。",
+      "reproduction": "检查player-benchmark-candidate.json中G1-G7量级。",
+      "recommendedFix": "战斗属性统一走float64与科学计数法展示；8种核心材料、道果、证明、权限严格保持安全小整数(<=1e6)。"
+    }
+  ]
+}

@@ -1,0 +1,612 @@
+{
+  "workPackage": "NUM-C",
+  "basicFusionCount": 36,
+  "basicFusionTotalOriginCost": 19440,
+  "advancedFusionCount": 12,
+  "advancedFusionTotalOriginCost": 6000,
+  "noDominantOutlierCheck": true,
+  "basicFusions": [
+    {
+      "id": "FUS-01",
+      "pair": [
+        "DAO-01",
+        "DAO-02"
+      ],
+      "name": "力之·生之融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.146,
+      "powerIndex": 1.031
+    },
+    {
+      "id": "FUS-02",
+      "pair": [
+        "DAO-01",
+        "DAO-03"
+      ],
+      "name": "力之·死之融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.151,
+      "powerIndex": 1.059
+    },
+    {
+      "id": "FUS-03",
+      "pair": [
+        "DAO-01",
+        "DAO-04"
+      ],
+      "name": "力之·岁月融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.152,
+      "powerIndex": 1.065
+    },
+    {
+      "id": "FUS-04",
+      "pair": [
+        "DAO-01",
+        "DAO-05"
+      ],
+      "name": "力之·空间融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.15,
+      "powerIndex": 1.056
+    },
+    {
+      "id": "FUS-05",
+      "pair": [
+        "DAO-01",
+        "DAO-06"
+      ],
+      "name": "力之·因果融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.156,
+      "powerIndex": 1.088
+    },
+    {
+      "id": "FUS-06",
+      "pair": [
+        "DAO-01",
+        "DAO-07"
+      ],
+      "name": "力之·轮回融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.151,
+      "powerIndex": 1.059
+    },
+    {
+      "id": "FUS-07",
+      "pair": [
+        "DAO-01",
+        "DAO-08"
+      ],
+      "name": "力之·虚无融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.155,
+      "powerIndex": 1.084
+    },
+    {
+      "id": "FUS-08",
+      "pair": [
+        "DAO-01",
+        "DAO-09"
+      ],
+      "name": "力之·原初融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.156,
+      "powerIndex": 1.087
+    },
+    {
+      "id": "FUS-09",
+      "pair": [
+        "DAO-02",
+        "DAO-03"
+      ],
+      "name": "生之·死之融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.15,
+      "powerIndex": 1.053
+    },
+    {
+      "id": "FUS-10",
+      "pair": [
+        "DAO-02",
+        "DAO-04"
+      ],
+      "name": "生之·岁月融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.151,
+      "powerIndex": 1.059
+    },
+    {
+      "id": "FUS-11",
+      "pair": [
+        "DAO-02",
+        "DAO-05"
+      ],
+      "name": "生之·空间融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.149,
+      "powerIndex": 1.05
+    },
+    {
+      "id": "FUS-12",
+      "pair": [
+        "DAO-02",
+        "DAO-06"
+      ],
+      "name": "生之·因果融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.155,
+      "powerIndex": 1.082
+    },
+    {
+      "id": "FUS-13",
+      "pair": [
+        "DAO-02",
+        "DAO-07"
+      ],
+      "name": "生之·轮回融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.15,
+      "powerIndex": 1.053
+    },
+    {
+      "id": "FUS-14",
+      "pair": [
+        "DAO-02",
+        "DAO-08"
+      ],
+      "name": "生之·虚无融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.154,
+      "powerIndex": 1.078
+    },
+    {
+      "id": "FUS-15",
+      "pair": [
+        "DAO-02",
+        "DAO-09"
+      ],
+      "name": "生之·原初融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.154,
+      "powerIndex": 1.08
+    },
+    {
+      "id": "FUS-16",
+      "pair": [
+        "DAO-03",
+        "DAO-04"
+      ],
+      "name": "死之·岁月融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.156,
+      "powerIndex": 1.087
+    },
+    {
+      "id": "FUS-17",
+      "pair": [
+        "DAO-03",
+        "DAO-05"
+      ],
+      "name": "死之·空间融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.154,
+      "powerIndex": 1.077
+    },
+    {
+      "id": "FUS-18",
+      "pair": [
+        "DAO-03",
+        "DAO-06"
+      ],
+      "name": "死之·因果融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.16,
+      "powerIndex": 1.109
+    },
+    {
+      "id": "FUS-19",
+      "pair": [
+        "DAO-03",
+        "DAO-07"
+      ],
+      "name": "死之·轮回融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.155,
+      "powerIndex": 1.081
+    },
+    {
+      "id": "FUS-20",
+      "pair": [
+        "DAO-03",
+        "DAO-08"
+      ],
+      "name": "死之·虚无融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.159,
+      "powerIndex": 1.106
+    },
+    {
+      "id": "FUS-21",
+      "pair": [
+        "DAO-03",
+        "DAO-09"
+      ],
+      "name": "死之·原初融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.159,
+      "powerIndex": 1.108
+    },
+    {
+      "id": "FUS-22",
+      "pair": [
+        "DAO-04",
+        "DAO-05"
+      ],
+      "name": "岁月·空间融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.155,
+      "powerIndex": 1.084
+    },
+    {
+      "id": "FUS-23",
+      "pair": [
+        "DAO-04",
+        "DAO-06"
+      ],
+      "name": "岁月·因果融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.161,
+      "powerIndex": 1.116
+    },
+    {
+      "id": "FUS-24",
+      "pair": [
+        "DAO-04",
+        "DAO-07"
+      ],
+      "name": "岁月·轮回融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.156,
+      "powerIndex": 1.087
+    },
+    {
+      "id": "FUS-25",
+      "pair": [
+        "DAO-04",
+        "DAO-08"
+      ],
+      "name": "岁月·虚无融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.16,
+      "powerIndex": 1.112
+    },
+    {
+      "id": "FUS-26",
+      "pair": [
+        "DAO-04",
+        "DAO-09"
+      ],
+      "name": "岁月·原初融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.161,
+      "powerIndex": 1.115
+    },
+    {
+      "id": "FUS-27",
+      "pair": [
+        "DAO-05",
+        "DAO-06"
+      ],
+      "name": "空间·因果融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.159,
+      "powerIndex": 1.106
+    },
+    {
+      "id": "FUS-28",
+      "pair": [
+        "DAO-05",
+        "DAO-07"
+      ],
+      "name": "空间·轮回融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.154,
+      "powerIndex": 1.078
+    },
+    {
+      "id": "FUS-29",
+      "pair": [
+        "DAO-05",
+        "DAO-08"
+      ],
+      "name": "空间·虚无融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.158,
+      "powerIndex": 1.102
+    },
+    {
+      "id": "FUS-30",
+      "pair": [
+        "DAO-05",
+        "DAO-09"
+      ],
+      "name": "空间·原初融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.159,
+      "powerIndex": 1.105
+    },
+    {
+      "id": "FUS-31",
+      "pair": [
+        "DAO-06",
+        "DAO-07"
+      ],
+      "name": "因果·轮回融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.16,
+      "powerIndex": 1.11
+    },
+    {
+      "id": "FUS-32",
+      "pair": [
+        "DAO-06",
+        "DAO-08"
+      ],
+      "name": "因果·虚无融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.164,
+      "powerIndex": 1.134
+    },
+    {
+      "id": "FUS-33",
+      "pair": [
+        "DAO-06",
+        "DAO-09"
+      ],
+      "name": "因果·原初融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.165,
+      "powerIndex": 1.137
+    },
+    {
+      "id": "FUS-34",
+      "pair": [
+        "DAO-07",
+        "DAO-08"
+      ],
+      "name": "轮回·虚无融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.159,
+      "powerIndex": 1.106
+    },
+    {
+      "id": "FUS-35",
+      "pair": [
+        "DAO-07",
+        "DAO-09"
+      ],
+      "name": "轮回·原初融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.159,
+      "powerIndex": 1.108
+    },
+    {
+      "id": "FUS-36",
+      "pair": [
+        "DAO-08",
+        "DAO-09"
+      ],
+      "name": "虚无·原初融合",
+      "prereq": "双大道D8(圆满)",
+      "originCost": 540,
+      "multiplierBucket": "cond_mult",
+      "maxDamageAmp": 0.164,
+      "powerIndex": 1.133
+    }
+  ],
+  "advancedFusions": [
+    {
+      "id": "AFUS-01",
+      "name": "力破虚无",
+      "pair": [
+        "DAO-01",
+        "DAO-08"
+      ],
+      "originCost": 500,
+      "bonusAmp": 0.22,
+      "focus": "极致破盾"
+    },
+    {
+      "id": "AFUS-02",
+      "name": "生死轮转",
+      "pair": [
+        "DAO-02",
+        "DAO-03"
+      ],
+      "originCost": 500,
+      "bonusAmp": 0.2,
+      "focus": "续航终结"
+    },
+    {
+      "id": "AFUS-03",
+      "name": "岁月无痕",
+      "pair": [
+        "DAO-04",
+        "DAO-05"
+      ],
+      "originCost": 500,
+      "bonusAmp": 0.21,
+      "focus": "高频穿透"
+    },
+    {
+      "id": "AFUS-04",
+      "name": "因果轮回",
+      "pair": [
+        "DAO-06",
+        "DAO-07"
+      ],
+      "originCost": 500,
+      "bonusAmp": 0.21,
+      "focus": "长战反制"
+    },
+    {
+      "id": "AFUS-05",
+      "name": "原初创世",
+      "pair": [
+        "DAO-02",
+        "DAO-09"
+      ],
+      "originCost": 500,
+      "bonusAmp": 0.2,
+      "focus": "终局稳态"
+    },
+    {
+      "id": "AFUS-06",
+      "name": "原初寂灭",
+      "pair": [
+        "DAO-03",
+        "DAO-09"
+      ],
+      "originCost": 500,
+      "bonusAmp": 0.22,
+      "focus": "规则裁决"
+    },
+    {
+      "id": "AFUS-07",
+      "name": "时空断因",
+      "pair": [
+        "DAO-04",
+        "DAO-06"
+      ],
+      "originCost": 500,
+      "bonusAmp": 0.21,
+      "focus": "机制反制"
+    },
+    {
+      "id": "AFUS-08",
+      "name": "虚空归元",
+      "pair": [
+        "DAO-05",
+        "DAO-08"
+      ],
+      "originCost": 500,
+      "bonusAmp": 0.21,
+      "focus": "防穿破界"
+    },
+    {
+      "id": "AFUS-09",
+      "name": "力镇万古",
+      "pair": [
+        "DAO-01",
+        "DAO-04"
+      ],
+      "originCost": 500,
+      "bonusAmp": 0.22,
+      "focus": "爆发循环"
+    },
+    {
+      "id": "AFUS-10",
+      "name": "百世常青",
+      "pair": [
+        "DAO-02",
+        "DAO-07"
+      ],
+      "originCost": 500,
+      "bonusAmp": 0.19,
+      "focus": "耐久挂机"
+    },
+    {
+      "id": "AFUS-11",
+      "name": "虚无因果",
+      "pair": [
+        "DAO-06",
+        "DAO-08"
+      ],
+      "originCost": 500,
+      "bonusAmp": 0.22,
+      "focus": "双规则压制"
+    },
+    {
+      "id": "AFUS-12",
+      "name": "万道归一",
+      "pair": [
+        "DAO-01",
+        "DAO-09"
+      ],
+      "originCost": 500,
+      "bonusAmp": 0.23,
+      "focus": "综合终极"
+    }
+  ]
+}
