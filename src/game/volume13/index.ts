@@ -68,3 +68,6 @@ export * from './domain/worldReconstruction/worldSettlementService';
 export * from './domain/worldReconstruction/worldService';
 export * from './domain/endings/endingRegistry';
 export * from './domain/endings/endingService';
+
+// Stage XIII-IMPL-5: Host Integration Bridge, Automation, Dual-Track Offline, Save Coordinator & Content Contract
+export * from './host';
