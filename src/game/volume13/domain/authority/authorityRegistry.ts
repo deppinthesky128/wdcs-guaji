@@ -1,0 +1,142 @@
+/**
+ * WP-07: Seven Transcendence Authorities Registry (AUTH-01..AUTH-07, A0..A5).
+ * Strict D03 payment contract:
+ * - A1..A4 consume ZERO transcend_mark.
+ * - C_AUTH_UNIFY_CERT consumes 14 transcend_mark ONCE ONLY after all 7 reach A4.
+ * - A5 is post-T12 only (2 transcend_mark per authority = 14 total post-T12).
+ */
+
+import type { V13AuthorityLevel, V13Currencies, V13PermissionLevel } from '../../types';
+
+export interface V13AuthorityContract {
+  readonly authorityId: 'AUTH-01' | 'AUTH-02' | 'AUTH-03' | 'AUTH-04' | 'AUTH-05' | 'AUTH-06' | 'AUTH-07';
+  readonly name: string;
+  readonly activeSkill: string;
+  readonly counterTarget: string;
+  readonly unlockMapId: string;
+  readonly requiredPermission: V13PermissionLevel;
+  readonly spiritCost: number;
+  readonly cdSec: number;
+  readonly earlyA1ToA4TranscendMarkCost: 0;
+  readonly unificationCertShareTranscendMark: 2;
+  readonly a5DerivationDesc: string;
+  readonly upgradeCostsByTargetLevel: Readonly<Record<Exclude<V13AuthorityLevel, 0>, Partial<V13Currencies>>>;
+}
+
+export const V13_UNIFICATION_CERT_TX_EVENT_ID = 'C_AUTH_UNIFY_CERT' as const;
+export const V13_UNIFICATION_CERT_TRANSCEND_MARK_COST = 14 as const;
+
+function buildAuthUpgradeCosts(secKey: keyof V13Currencies): Readonly<Record<Exclude<V13AuthorityLevel, 0>, Partial<V13Currencies>>> {
+  return Object.freeze({
+    1: Object.freeze({ dao_origin: 180, primal_source: 4 }),
+    2: Object.freeze({ dao_origin: 300, primal_source: 6, [secKey]: 4 }),
+    3: Object.freeze({ dao_origin: 450, primal_source: 10, [secKey]: 6 }),
+    4: Object.freeze({ dao_origin: 650, primal_source: 14, [secKey]: 10 }), // ZERO transcend_mark!
+    5: Object.freeze({ dao_origin: 1200, primal_source: 24, transcend_mark: 2 }), // Post-T12 only
+  });
+}
+
+export const V13_SEVEN_AUTHORITIES: readonly V13AuthorityContract[] = Object.freeze([
+  {
+    authorityId: 'AUTH-01',
+    name: '斩道',
+    activeSkill: '万道皆断',
+    counterTarget: '大道封锁',
+    unlockMapId: 'XIII-16',
+    requiredPermission: 'Q7',
+    spiritCost: 25,
+    cdSec: 30,
+    earlyA1ToA4TranscendMarkCost: 0,
+    unificationCertShareTranscendMark: 2,
+    a5DerivationDesc: '斩道·超脱：破除规则封锁后附加真实破甲窗口',
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('void_essence'),
+  },
+  {
+    authorityId: 'AUTH-02',
+    name: '断因',
+    activeSkill: '因果不沾',
+    counterTarget: '因果负担',
+    unlockMapId: 'XIII-12',
+    requiredPermission: 'Q5',
+    spiritCost: 20,
+    cdSec: 25,
+    earlyA1ToA4TranscendMarkCost: 0,
+    unificationCertShareTranscendMark: 2,
+    a5DerivationDesc: '断因·超脱：清除因果反噬并反弹一次规则标记',
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('karma_shard'),
+  },
+  {
+    authorityId: 'AUTH-03',
+    name: '逆岁',
+    activeSkill: '古今定锚',
+    counterTarget: '岁月回溯',
+    unlockMapId: 'XIII-08',
+    requiredPermission: 'Q3',
+    spiritCost: 25,
+    cdSec: 35,
+    earlyA1ToA4TranscendMarkCost: 0,
+    unificationCertShareTranscendMark: 2,
+    a5DerivationDesc: '逆岁·超脱：稳定时间锚点并缩短下一次权能冷却',
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('time_crystal'),
+  },
+  {
+    authorityId: 'AUTH-04',
+    name: '破命',
+    activeSkill: '命由己定',
+    counterTarget: '命运锁定',
+    unlockMapId: 'XIII-20',
+    requiredPermission: 'Q8',
+    spiritCost: 25,
+    cdSec: 30,
+    earlyA1ToA4TranscendMarkCost: 0,
+    unificationCertShareTranscendMark: 2,
+    a5DerivationDesc: '破命·超脱：瓦解必中命运锁定并获得一次免死护持',
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('karma_shard'),
+  },
+  {
+    authorityId: 'AUTH-05',
+    name: '离世',
+    activeSkill: '诸世无界',
+    counterTarget: '世界压制',
+    unlockMapId: 'XIII-17',
+    requiredPermission: 'Q8',
+    spiritCost: 20,
+    cdSec: 25,
+    earlyA1ToA4TranscendMarkCost: 0,
+    unificationCertShareTranscendMark: 2,
+    a5DerivationDesc: '离世·超脱：豁免世界法则压制并回复微量超脱势',
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('void_essence'),
+  },
+  {
+    authorityId: 'AUTH-06',
+    name: '寂灭',
+    activeSkill: '万物归寂',
+    counterTarget: '复苏机制',
+    unlockMapId: 'XIII-29',
+    requiredPermission: 'Q10',
+    spiritCost: 30,
+    cdSec: 40,
+    earlyA1ToA4TranscendMarkCost: 0,
+    unificationCertShareTranscendMark: 2,
+    a5DerivationDesc: '寂灭·超脱：彻底截断 Boss 复苏窗口（不跳过正常阶段）',
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('void_essence'),
+  },
+  {
+    authorityId: 'AUTH-07',
+    name: '归真',
+    activeSkill: '真我永恒',
+    counterTarget: '存在消散',
+    unlockMapId: 'XIII-24',
+    requiredPermission: 'Q9',
+    spiritCost: 25,
+    cdSec: 30,
+    earlyA1ToA4TranscendMarkCost: 0,
+    unificationCertShareTranscendMark: 2,
+    a5DerivationDesc: '归真·超脱：锁定真我存在不被抹除并稳固七权共鸣',
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('true_self_mark'),
+  },
+]);
+
+export const V13_AUTHORITY_MAP: Readonly<Record<string, V13AuthorityContract>> = Object.freeze(
+  Object.fromEntries(V13_SEVEN_AUTHORITIES.map((a) => [a.authorityId, a]))
+);
