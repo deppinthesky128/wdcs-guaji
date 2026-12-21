@@ -159,9 +159,9 @@ export function buildV13UiViewModel(
     hostCtx.designatedPrimaryRingIds ?? []
   );
   const activeLegacyCount = (state.ringPolicyAndLegacyAscension?.activeLegacyAscensionIds ?? []).length;
-  const gElig = evaluateEndingEligibility(state, 'eternal_guardian');
-  const tElig = evaluateEndingEligibility(state, 'transcend_all_worlds');
-  const hElig = evaluateEndingEligibility(state, 'eternal_longevity');
+  const gElig = evaluateEndingEligibility(state, 'eternal_guardian', { playerConfirmedSelection: true });
+  const tElig = evaluateEndingEligibility(state, 'transcend_all_worlds', { playerConfirmedSelection: true });
+  const hElig = evaluateEndingEligibility(state, 'eternal_longevity', { playerConfirmedSelection: true });
   const hubPerm = evaluateHubXiii32Permissions(state);
 
   return {
@@ -262,7 +262,7 @@ export function dispatchV13HostIntent(
       const unlockedState: Volume13State = {
         ...state,
         unlocked: true,
-        authorityTier: state.authorityTier || 'Q1',
+        authorityTier: state.authorityTier === 'Q0' ? 'Q1' : state.authorityTier,
         stateRevision: state.stateRevision + 1,
       };
       return {

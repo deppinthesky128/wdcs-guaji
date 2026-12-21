@@ -458,10 +458,15 @@ export function validateVolume13State(raw: unknown): V13ValidationReport {
     fatal('ERR_V13_INVALID_OBJECT', 'endingsAndAchievements', 'endingsAndAchievements must be a plain object');
   } else {
     const ea = s.endingsAndAchievements;
-    const hist = validateStringArray(ea.endingHistory, 'endingsAndAchievements.endingHistory', fatal, { unique: true, idCheck: V13Registry.hasEnding });
+    const isKnownEndingId = (id: string) =>
+      V13Registry.hasEnding(id) ||
+      id === 'eternal_guardian' ||
+      id === 'transcend_all_worlds' ||
+      id === 'eternal_longevity';
+    const hist = validateStringArray(ea.endingHistory, 'endingsAndAchievements.endingHistory', fatal, { unique: true, idCheck: isKnownEndingId });
     validateStringArray(ea.unlockedAchievements, 'endingsAndAchievements.unlockedAchievements', fatal, { unique: true });
     if (ea.highestEnding !== null) {
-      if (typeof ea.highestEnding !== 'string' || !V13Registry.hasEnding(ea.highestEnding)) {
+      if (typeof ea.highestEnding !== 'string' || !isKnownEndingId(ea.highestEnding)) {
         fatal('ERR_V13_UNKNOWN_REGISTRY_ID', 'endingsAndAchievements.highestEnding', `Unknown highestEnding: ${String(ea.highestEnding)}`);
       } else if (hist) {
         if (!hist.includes(ea.highestEnding)) {
