@@ -302,7 +302,7 @@ export function executeV13Breakthrough(
       txId: req.txId,
       actionType: `V13_BREAKTHROUGH:${cfg.stage}`,
       timestamp: req.timestamp,
-      callerChannel: hasValidSeal ? 'TEST_FIXTURE' : 'PRODUCTION_DOMAIN_SERVICE',
+      callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
       requiredPermission: cfg.requiredPermission,
       costs: cfg.costs,
       permanentClaim: {

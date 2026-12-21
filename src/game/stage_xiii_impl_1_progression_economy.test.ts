@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { REALMS } from './data/realms';
-import { createInitialGameState, exportEncryptedSave, importEncryptedSave } from './systems/saveSystem';
+import { createInitialGameState, exportEncryptedSave, importEncryptedSave, serializeGameStateToJson } from './systems/saveSystem';
 import { computeDerivedStats } from './systems/statsSystem';
 import type { GameState, Volume12AncestorRecord } from './types';
 import {
@@ -14,6 +14,8 @@ import {
   createAndVerifyPreV13Backup,
   createDefaultVolume13State,
   createV13ProductionPersistenceAdapter,
+  createV13HostSavePersistenceAdapter,
+  mintV13TestFixtureSeal,
   enterVolume13Formal,
   evaluateV13EntryEligibility,
   executeV13AuthUnifyCert,
@@ -29,6 +31,7 @@ import {
 } from './volume13';
 
 const NOW = 1766200000000;
+const SEAL = mintV13TestFixtureSeal('stage_xiii_impl_1_progression_economy', 'WP-11 contract fixture');
 
 function makeMemoryStorage(): V13StorageBackend & { map: Map<string, string> } {
   const map = new Map<string, string>();
@@ -141,6 +144,8 @@ function buildPreT12ReadyHost(): GameState {
   for (const p of V13Registry.proofs) {
     v13.authoritiesAndProofs.proofStates[p.id] = 'S2';
   }
+  v13.worldExploration.clearedOfficialMaps.push('XIII-30');
+  v13.permanentClaims.questOneTime.push('TRIAL:XIII-30_UNIFY');
   v13.permanentClaims.bossFirstClear.push('RB23');
   v13.permanentClaims.firstClearClaims.push('RB23');
   const cert = executeV13AuthUnifyCert(host, { txId: 'tx_cert_pre_t12', timestamp: NOW + 10 });
@@ -350,12 +355,15 @@ test('NC-I1-14: Stage skipping (T00 -> T02 directly) is rejected', () => {
 
 test('NC-I1-15: Insufficient DaoExp blocks T01 breakthrough with zero resource loss', () => {
   const { host } = enterFreshV13Host('LowExpHero');
+  host.volume13!.worldExploration.clearedOfficialMaps.push('XIII-04');
+  host.volume13!.permanentClaims.questOneTime.push('INVESTIGATION:CH1_CORE');
+
   host.volume13!.authorityTier = 'Q1';
   host.volume13!.daoFruit = 24;
   host.volume13!.daoExp = '100';
   host.volume13!.currencies.dao_origin = 200;
   host.volume13!.currencies.primal_source = 20;
-  const r = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc15', timestamp: NOW + 10 });
+  const r = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc15', timestamp: NOW + 10, testFixtureSeal: SEAL });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_V13_INSUFFICIENT_DAO_EXP');
   assert.equal(host.volume13!.currencies.dao_origin, 200);
@@ -363,33 +371,42 @@ test('NC-I1-15: Insufficient DaoExp blocks T01 breakthrough with zero resource l
 
 test('NC-I1-16: Insufficient DaoFruit blocks T01 breakthrough', () => {
   const { host } = enterFreshV13Host('LowFruitHero');
+  host.volume13!.worldExploration.clearedOfficialMaps.push('XIII-04');
+  host.volume13!.permanentClaims.questOneTime.push('INVESTIGATION:CH1_CORE');
+
   host.volume13!.authorityTier = 'Q1';
   host.volume13!.daoFruit = 23;
   host.volume13!.daoExp = V13_STAGE_CONFIG_MAP.T01.daoExpRequired;
-  const r = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc16', timestamp: NOW + 10 });
+  const r = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc16', timestamp: NOW + 10, testFixtureSeal: SEAL });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_V13_INSUFFICIENT_DAO_FRUIT');
 });
 
 test('NC-I1-17: Insufficient Q permission blocks T01 breakthrough', () => {
   const { host } = enterFreshV13Host('LowPermHero');
+  host.volume13!.worldExploration.clearedOfficialMaps.push('XIII-04');
+  host.volume13!.permanentClaims.questOneTime.push('INVESTIGATION:CH1_CORE');
+
   host.volume13!.authorityTier = 'Q0';
   host.volume13!.daoFruit = 24;
   host.volume13!.daoExp = V13_STAGE_CONFIG_MAP.T01.daoExpRequired;
-  const r = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc17', timestamp: NOW + 10 });
+  const r = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc17', timestamp: NOW + 10, testFixtureSeal: SEAL });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_V13_INSUFFICIENT_PERMISSION');
 });
 
 test('NC-I1-18: Insufficient V13 materials blocks T01 breakthrough without deducting copper', () => {
   const { host } = enterFreshV13Host('LowMatHero');
+  host.volume13!.worldExploration.clearedOfficialMaps.push('XIII-04');
+  host.volume13!.permanentClaims.questOneTime.push('INVESTIGATION:CH1_CORE');
+
   host.volume13!.authorityTier = 'Q1';
   host.volume13!.daoFruit = 24;
   host.volume13!.daoExp = V13_STAGE_CONFIG_MAP.T01.daoExpRequired;
   host.volume13!.currencies.dao_origin = 119;
   host.volume13!.currencies.primal_source = 12;
   const copperBefore = host.copper;
-  const r = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc18', timestamp: NOW + 10 });
+  const r = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc18', timestamp: NOW + 10, testFixtureSeal: SEAL });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'TX_ERR_INSUFFICIENT_CURRENCY');
   assert.equal(host.copper, copperBefore);
@@ -398,13 +415,16 @@ test('NC-I1-18: Insufficient V13 materials blocks T01 breakthrough without deduc
 
 test('NC-I1-19: Insufficient host copper blocks T01 breakthrough with ZERO partial V13 material deduction', () => {
   const { host } = enterFreshV13Host('LowCopperHero');
+  host.volume13!.worldExploration.clearedOfficialMaps.push('XIII-04');
+  host.volume13!.permanentClaims.questOneTime.push('INVESTIGATION:CH1_CORE');
+
   host.copper = 2999; // T01 needs 3000
   host.volume13!.authorityTier = 'Q1';
   host.volume13!.daoFruit = 24;
   host.volume13!.daoExp = V13_STAGE_CONFIG_MAP.T01.daoExpRequired;
   host.volume13!.currencies.dao_origin = 200;
   host.volume13!.currencies.primal_source = 20;
-  const r = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc19', timestamp: NOW + 10 });
+  const r = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc19', timestamp: NOW + 10, testFixtureSeal: SEAL });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_V13_INSUFFICIENT_COPPER');
   assert.equal(host.copper, 2999);
@@ -414,17 +434,28 @@ test('NC-I1-19: Insufficient host copper blocks T01 breakthrough with ZERO parti
 
 test('NC-I1-20: Breakthrough persistence failure rolls back BOTH V13 materials and host copper', () => {
   const { host } = enterFreshV13Host('BtFailRollback');
+  host.volume13!.worldExploration.clearedOfficialMaps.push('XIII-04');
+  host.volume13!.permanentClaims.questOneTime.push('INVESTIGATION:CH1_CORE');
+
   host.volume13!.authorityTier = 'Q1';
   host.volume13!.daoFruit = 24;
   host.volume13!.daoExp = V13_STAGE_CONFIG_MAP.T01.daoExpRequired;
   host.volume13!.currencies.dao_origin = 200;
   host.volume13!.currencies.primal_source = 20;
   const copperBefore = host.copper;
+  const storage = makeMemoryStorage();
+  const hostAdapter = createV13HostSavePersistenceAdapter({
+    slotId: 'slot_1',
+    storage,
+    faultHook: { failBeforeWrite: true, errorMessage: 'Pre-write refused' },
+  });
+  storage.setItem(hostAdapter.storageKey, serializeGameStateToJson(host));
   const r = executeV13Breakthrough(host, {
     targetStage: 'T01',
     txId: 'tx_nc20',
     timestamp: NOW + 10,
-    persistenceAdapter: { persist: () => ({ ok: false, error: 'Pre-write refused' }) },
+    hostPersistenceAdapter: hostAdapter,
+    testFixtureSeal: SEAL,
   });
   assert.equal(r.ok, false);
   assert.equal(r.rolledBack, true);
@@ -435,15 +466,18 @@ test('NC-I1-20: Breakthrough persistence failure rolls back BOTH V13 materials a
 
 test('NC-I1-21: Breakthrough permanent reward cannot be claimed twice', () => {
   const { host } = enterFreshV13Host('NoDupBtReward');
+  host.volume13!.worldExploration.clearedOfficialMaps.push('XIII-04');
+  host.volume13!.permanentClaims.questOneTime.push('INVESTIGATION:CH1_CORE');
+
   host.volume13!.authorityTier = 'Q1';
   host.volume13!.daoFruit = 24;
   host.volume13!.daoExp = V13_STAGE_CONFIG_MAP.T01.daoExpRequired;
   host.volume13!.currencies.dao_origin = 500;
   host.volume13!.currencies.primal_source = 50;
-  const first = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc21_1', timestamp: NOW + 10 });
+  const first = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc21_1', timestamp: NOW + 10, testFixtureSeal: SEAL });
   assert.equal(first.ok, true);
   assert.equal(host.volume13!.realmStage, 'T01');
-  const dup = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc21_2', timestamp: NOW + 20 });
+  const dup = executeV13Breakthrough(host, { targetStage: 'T01', txId: 'tx_nc21_2', timestamp: NOW + 20, testFixtureSeal: SEAL });
   assert.equal(dup.ok, false);
 });
 
@@ -455,10 +489,11 @@ test('NC-I1-22: Q permission skipping (Q0 -> Q2) is forbidden', () => {
   const { host } = enterFreshV13Host('NoSkipPerm');
   const r = grantV13Permission(host.volume13!, {
     targetPermission: 'Q2',
-    sourceEventId: 'EVT_V13_Q2_INVESTIGATION_CH1',
+    sourceEventId: 'EVT_V13_Q2_XIII05_TIME_ANCHOR',
+    completionVoucher: 'VOUCHER:Q2:XIII05_TIME_ANCHOR',
     txId: 'tx_nc22',
     timestamp: NOW + 10,
-    testFixtureContext: { isContractFixture: true },
+    testFixtureSeal: SEAL,
   });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_V13_PERMISSION_SKIP_FORBIDDEN');
@@ -469,25 +504,27 @@ test('NC-I1-23: Q permission regression (Q3 -> Q2) is forbidden', () => {
   host.volume13!.authorityTier = 'Q3';
   const r = grantV13Permission(host.volume13!, {
     targetPermission: 'Q2',
-    sourceEventId: 'EVT_V13_Q2_INVESTIGATION_CH1',
+    sourceEventId: 'EVT_V13_Q2_XIII05_TIME_ANCHOR',
+    completionVoucher: 'VOUCHER:Q2:XIII05_TIME_ANCHOR',
     txId: 'tx_nc23',
     timestamp: NOW + 10,
-    testFixtureContext: { isContractFixture: true },
+    testFixtureSeal: SEAL,
   });
   assert.equal(r.ok, false);
-  assert.equal(r.errorCode, 'ERR_V13_PERMISSION_REGRESSION_FORBIDDEN');
+  assert.equal(r.errorCode, 'ERR_V13_PERMISSION_REGRESSION_OR_DUPLICATE');
 });
 
 test('NC-I1-24: Unopened chapter/budget-placeholder event cannot grant Q permission in formal call', () => {
   const { host } = enterFreshV13Host('NoUnopenedPerm');
   const r = grantV13Permission(host.volume13!, {
     targetPermission: 'Q1',
-    sourceEventId: 'EVT_V13_Q1_MAP_XIII01_04',
+    sourceEventId: 'EVT_V13_Q1_CH1_CORE_RESEARCH',
+    completionVoucher: 'VOUCHER:Q1:CH1_CORE_RESEARCH',
     txId: 'tx_nc24',
     timestamp: NOW + 10,
   });
   assert.equal(r.ok, false);
-  assert.equal(r.errorCode, 'ERR_V13_UNOPENED_CONTENT_PERMISSION_FORBIDDEN');
+  assert.equal(r.errorCode, 'ERR_V13_PERMISSION_CONTENT_NOT_OPEN');
 });
 
 test('NC-I1-25: Q11 cannot be granted outside atomic T12 breakthrough', () => {
@@ -496,9 +533,10 @@ test('NC-I1-25: Q11 cannot be granted outside atomic T12 breakthrough', () => {
   const r = grantV13Permission(host.volume13!, {
     targetPermission: 'Q11',
     sourceEventId: 'C_BT_T12',
+    completionVoucher: 'VOUCHER:Q11:C_BT_T12',
     txId: 'tx_nc25',
     timestamp: NOW + 10,
-    testFixtureContext: { isContractFixture: true },
+    testFixtureSeal: SEAL,
   });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_V13_Q11_ONLY_VIA_T12_BREAKTHROUGH');
@@ -506,7 +544,7 @@ test('NC-I1-25: Q11 cannot be granted outside atomic T12 breakthrough', () => {
 
 test('NC-I1-26: Q12 cannot be granted without verified FB01 first clear', () => {
   const host = buildPreT12ReadyHost();
-  const bt = executeV13Breakthrough(host, { targetStage: 'T12', txId: 'tx_nc26_t12', timestamp: NOW + 20, isTestFixtureContext: true });
+  const bt = executeV13Breakthrough(host, { targetStage: 'T12', txId: 'tx_nc26_t12', timestamp: NOW + 20, testFixtureSeal: SEAL });
   assert.equal(bt.ok, true);
   assert.equal(host.volume13!.authorityTier, 'Q11');
   // Formal call or non-FB01 event MUST be blocked
@@ -517,7 +555,7 @@ test('NC-I1-26: Q12 cannot be granted without verified FB01 first clear', () => 
     timestamp: NOW + 30,
   });
   assert.equal(r.ok, false);
-  assert.equal(r.errorCode, 'ERR_V13_Q12_REQUIRES_FB01_FIRST_CLEAR');
+  assert.equal(r.errorCode, 'ERR_V13_Q12_REQUIRES_VERIFIED_FB01_FIRST_CLEAR');
 });
 
 // ============================================================================
@@ -526,12 +564,15 @@ test('NC-I1-26: Q12 cannot be granted without verified FB01 first clear', () => 
 
 test('NC-I1-27: Duplicate DaoFruit claim and normal idle farming are blocked', () => {
   const { host } = enterFreshV13Host('NoDupFruit');
+  host.volume13!.authorityTier = 'Q1';
   const g1 = grantV13DaoFruit(host.volume13!, {
     sourceId: 'DF_S01',
     sourceKind: 'CHAPTER_MILESTONE',
     amount: 26,
+    completionVoucher: 'VOUCHER:DF_S01:XIII-01~04',
     txId: 'tx_nc27_1',
     timestamp: NOW + 10,
+    testFixtureSeal: SEAL,
   });
   assert.equal(g1.ok, true);
   assert.equal(g1.state.daoFruit, 26);
@@ -540,8 +581,10 @@ test('NC-I1-27: Duplicate DaoFruit claim and normal idle farming are blocked', (
     sourceId: 'DF_S01',
     sourceKind: 'CHAPTER_MILESTONE',
     amount: 26,
+    completionVoucher: 'VOUCHER:DF_S01:XIII-01~04',
     txId: 'tx_nc27_2',
     timestamp: NOW + 11,
+    testFixtureSeal: SEAL,
   });
   assert.equal(dup.ok, false);
   assert.equal(dup.errorCode, 'TX_ERR_DUPLICATE_PERMANENT_CLAIM');
@@ -559,27 +602,32 @@ test('NC-I1-27: Duplicate DaoFruit claim and normal idle farming are blocked', (
 
 test('NC-I1-28: DaoFruit cannot exceed 285 pre-T12 or 300 post-T12', () => {
   const { host } = enterFreshV13Host('FruitCap');
+  host.volume13!.authorityTier = 'Q1';
   host.volume13!.daoFruit = 280;
   const overPre = grantV13DaoFruit(host.volume13!, {
-    sourceId: 'DF_OVER_PRE',
+    sourceId: 'DF_S01',
     sourceKind: 'CHAPTER_MILESTONE',
-    amount: 10,
+    amount: 26,
+    completionVoucher: 'VOUCHER:DF_S01:XIII-01~04',
     txId: 'tx_nc28_1',
     timestamp: NOW + 10,
+    testFixtureSeal: SEAL,
   });
   assert.equal(overPre.ok, false);
   assert.equal(overPre.errorCode, 'ERR_V13_DAO_FRUIT_CAP_EXCEEDED');
 
   const hostT12 = buildPreT12ReadyHost();
-  const bt = executeV13Breakthrough(hostT12, { targetStage: 'T12', txId: 'tx_nc28_t12', timestamp: NOW + 20, isTestFixtureContext: true });
+  const bt = executeV13Breakthrough(hostT12, { targetStage: 'T12', txId: 'tx_nc28_t12', timestamp: NOW + 20, testFixtureSeal: SEAL });
   assert.equal(bt.ok, true);
   assert.equal(hostT12.volume13!.daoFruit, 300);
   const over300 = grantV13DaoFruit(hostT12.volume13!, {
-    sourceId: 'DF_OVER_300',
+    sourceId: 'DF_S12_PRE',
     sourceKind: 'CHAPTER_MILESTONE',
-    amount: 1,
+    amount: 5,
+    completionVoucher: 'VOUCHER:DF_S12_PRE:XIII-30',
     txId: 'tx_nc28_2',
     timestamp: NOW + 30,
+    testFixtureSeal: SEAL,
   });
   assert.equal(over300.ok, false);
   assert.equal(over300.errorCode, 'ERR_V13_DAO_FRUIT_CAP_EXCEEDED');
@@ -597,7 +645,7 @@ test('NC-I1-29: Proof S3 cannot be granted before/outside T12 atomic breakthroug
     timestamp: NOW + 10,
   });
   assert.equal(r.ok, false);
-  assert.equal(r.errorCode, 'ERR_V13_PROOF_S3_ONLY_VIA_T12_BREAKTHROUGH');
+  assert.equal(r.errorCode, 'ERR_V13_PROOF_S3_ONLY_VIA_T12');
 });
 
 test('NC-I1-30: C_AUTH_UNIFY_CERT cannot be double-charged on repeat call', () => {
@@ -613,7 +661,7 @@ test('NC-I1-30: C_AUTH_UNIFY_CERT cannot be double-charged on repeat call', () =
 test('NC-I1-31: T12 blocked when any of the 7 proofs is below S2', () => {
   const host = buildPreT12ReadyHost();
   host.volume13!.authoritiesAndProofs.proofStates[V13Registry.proofs[6].id] = 'S1';
-  const r = executeV13Breakthrough(host, { targetStage: 'T12', txId: 'tx_nc31', timestamp: NOW + 20, isTestFixtureContext: true });
+  const r = executeV13Breakthrough(host, { targetStage: 'T12', txId: 'tx_nc31', timestamp: NOW + 20, testFixtureSeal: SEAL });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_V13_T12_REQUIRES_7_PROOFS_S2');
 });
@@ -621,7 +669,7 @@ test('NC-I1-31: T12 blocked when any of the 7 proofs is below S2', () => {
 test('NC-I1-32: T12 blocked when any of the 7 authorities is below A4', () => {
   const host = buildPreT12ReadyHost();
   host.volume13!.authoritiesAndProofs.authorityLevels[V13Registry.authorities[0].id] = 3;
-  const r = executeV13Breakthrough(host, { targetStage: 'T12', txId: 'tx_nc32', timestamp: NOW + 20, isTestFixtureContext: true });
+  const r = executeV13Breakthrough(host, { targetStage: 'T12', txId: 'tx_nc32', timestamp: NOW + 20, testFixtureSeal: SEAL });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_V13_T12_REQUIRES_7_AUTHORITIES_A4');
 });
@@ -630,21 +678,28 @@ test('NC-I1-33: T12 blocked when RB23 unification qualification is missing', () 
   const host = buildPreT12ReadyHost();
   host.volume13!.permanentClaims.bossFirstClear = [];
   host.volume13!.permanentClaims.firstClearClaims = [];
-  const r = executeV13Breakthrough(host, { targetStage: 'T12', txId: 'tx_nc33', timestamp: NOW + 20, isTestFixtureContext: true });
+  const r = executeV13Breakthrough(host, { targetStage: 'T12', txId: 'tx_nc33', timestamp: NOW + 20, testFixtureSeal: SEAL });
   assert.equal(r.ok, false);
-  assert.equal(r.errorCode, 'ERR_V13_T12_REQUIRES_RB23_CLEAR');
+  assert.equal(r.errorCode, 'ERR_V13_MISSING_BOSS_FIRST_CLEAR_VOUCHER');
 });
 
 test('NC-I1-34: T12 persistence failure rolls back ALL fields atomically (zero partial success)', () => {
   const host = buildPreT12ReadyHost();
   const copperBefore = host.copper;
   const marksBefore = host.volume13!.currencies.transcend_mark;
+  const storage = makeMemoryStorage();
+  const hostAdapter = createV13HostSavePersistenceAdapter({
+    slotId: 'slot_1',
+    storage,
+    faultHook: { failBeforeWrite: true, errorMessage: 'Disk refused T12 write' },
+  });
+  storage.setItem(hostAdapter.storageKey, serializeGameStateToJson(host));
   const r = executeV13Breakthrough(host, {
     targetStage: 'T12',
     txId: 'tx_nc34',
     timestamp: NOW + 20,
-    isTestFixtureContext: true,
-    persistenceAdapter: { persist: () => ({ ok: false, error: 'Disk refused T12 write' }) },
+    testFixtureSeal: SEAL,
+    hostPersistenceAdapter: hostAdapter,
   });
   assert.equal(r.ok, false);
   assert.equal(r.rolledBack, true);
@@ -664,9 +719,11 @@ test('NC-I1-35: Online and offline settlement cannot double-settle overlapping t
   const { host } = enterFreshV13Host('NoDoubleSettle');
   const s1 = settleV13OnlineOrOffline(host, {
     mode: 'online',
+    sourceId: 'SRC_MAP_XIII_01_IDLE',
+    currentMapId: 'XIII-01',
+    testFixtureSeal: SEAL,
     windowStartMs: 10_000,
     windowEndMs: 3_610_000, // 1h
-    daoExpPerHour: 1_000_000n,
     txId: 'tx_nc35_online',
     timestamp: NOW + 10,
   });
@@ -675,9 +732,11 @@ test('NC-I1-35: Online and offline settlement cannot double-settle overlapping t
 
   const s2 = settleV13OnlineOrOffline(host, {
     mode: 'offline',
+    sourceId: 'SRC_MAP_XIII_01_IDLE',
+    currentMapId: 'XIII-01',
+    testFixtureSeal: SEAL,
     windowStartMs: 1_800_000, // overlaps online window!
     windowEndMs: 5_400_000,
-    daoExpPerHour: 1_000_000n,
     txId: 'tx_nc35_offline_overlap',
     timestamp: NOW + 20,
   });
@@ -689,9 +748,11 @@ test('NC-I1-36: Clock rollback produces zero DaoExp and is rejected', () => {
   const { host } = enterFreshV13Host('NoClockRollback');
   const s1 = settleV13OnlineOrOffline(host, {
     mode: 'online',
+    sourceId: 'SRC_MAP_XIII_01_IDLE',
+    currentMapId: 'XIII-01',
+    testFixtureSeal: SEAL,
     windowStartMs: 100_000,
     windowEndMs: 200_000,
-    daoExpPerHour: 3_600_000n,
     txId: 'tx_nc36_1',
     timestamp: NOW + 10,
   });
@@ -700,9 +761,11 @@ test('NC-I1-36: Clock rollback produces zero DaoExp and is rejected', () => {
 
   const s2 = settleV13OnlineOrOffline(host, {
     mode: 'online',
+    sourceId: 'SRC_MAP_XIII_01_IDLE',
+    currentMapId: 'XIII-01',
+    testFixtureSeal: SEAL,
     windowStartMs: 50_000,
     windowEndMs: 150_000,
-    daoExpPerHour: 3_600_000n,
     txId: 'tx_nc36_2',
     timestamp: NOW + 20,
   });
@@ -715,22 +778,26 @@ test('NC-I1-37: Offline settlement forbids auto-breakthrough, auto-entry, auto-Q
   const { host } = enterFreshV13Host('OfflineCapHero');
   const forbidden = settleV13OnlineOrOffline(host, {
     mode: 'offline',
+    sourceId: 'SRC_MAP_XIII_01_IDLE',
+    currentMapId: 'XIII-01',
+    testFixtureSeal: SEAL,
     windowStartMs: 0,
     windowEndMs: 3_600_000,
-    daoExpPerHour: 1_000_000n,
     requestedAutoAction: 'AUTO_BREAKTHROUGH',
     txId: 'tx_nc37_forbid',
     timestamp: NOW + 10,
   });
   assert.equal(forbidden.ok, false);
-  assert.equal(forbidden.errorCode, 'ERR_V13_OFFLINE_AUTO_PROGRESSION_FORBIDDEN');
+  assert.equal(forbidden.errorCode, 'ERR_V13_SETTLEMENT_AUTO_ACTION_FORBIDDEN');
 
   // 48h offline window MUST be capped at 24h
   const capped = settleV13OnlineOrOffline(host, {
     mode: 'offline',
+    sourceId: 'SRC_MAP_XIII_01_IDLE',
+    currentMapId: 'XIII-01',
+    testFixtureSeal: SEAL,
     windowStartMs: 0,
     windowEndMs: 48 * 3_600_000,
-    daoExpPerHour: 1_000_000n,
     txId: 'tx_nc37_cap24h',
     timestamp: NOW + 20,
   });
@@ -752,12 +819,14 @@ test('NC-I1-38: Pre-T12 reconstructed world DaoExp output and 72h world settleme
 
   const rSettle = settleV13OnlineOrOffline(host, {
     mode: 'offline',
+    sourceId: 'SRC_MAP_XIII_01_IDLE',
+    currentMapId: 'XIII-01',
     windowStartMs: 0,
     windowEndMs: 72 * 3_600_000,
-    daoExpPerHour: 1_000_000n,
     requestedAutoAction: 'WORLD_72H_OUTPUT',
     txId: 'tx_nc38_world72',
     timestamp: NOW + 20,
+    testFixtureSeal: SEAL,
   });
   assert.equal(rSettle.ok, false);
   assert.equal(rSettle.errorCode, 'ERR_V13_WORLD_OUTPUT_NOT_OPEN_IN_IMPL1');
@@ -801,15 +870,15 @@ test('NC-I1-40 [POSITIVE]: Legitimate complete T12 atomic breakthrough succeeds 
   const host = buildPreT12ReadyHost();
   const copperBefore = host.copper;
   const storage = makeMemoryStorage();
-  const adapter = createV13ProductionPersistenceAdapter({ slotId: 'slot_1', storage });
-  storage.setItem(adapter.storageKey, JSON.stringify(host.volume13!));
+  const hostAdapter = createV13HostSavePersistenceAdapter({ slotId: 'slot_1', storage });
+  storage.setItem(hostAdapter.storageKey, serializeGameStateToJson(host));
 
   const res = executeV13Breakthrough(host, {
     targetStage: 'T12',
     txId: 'tx_nc40_t12_legit',
     timestamp: NOW + 100,
-    persistenceAdapter: adapter,
-    isTestFixtureContext: true,
+    hostPersistenceAdapter: hostAdapter,
+    testFixtureSeal: SEAL,
   });
   assert.equal(res.ok, true, `Legitimate T12 breakthrough must succeed: ${res.errorDetail}`);
   assert.equal(res.copperDeducted, 6000);

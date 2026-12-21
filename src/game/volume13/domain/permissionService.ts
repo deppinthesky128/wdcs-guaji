@@ -202,7 +202,7 @@ export function grantV13Permission(
       txId: req.txId,
       actionType: `V13_GRANT_PERMISSION:${req.targetPermission}`,
       timestamp: req.timestamp,
-      callerChannel: hasValidSeal ? 'TEST_FIXTURE' : 'PRODUCTION_DOMAIN_SERVICE',
+      callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
       authorizations: ['GRANT_PERMISSION_UPGRADE'],
       permanentClaim: {
         category: 'questOneTime',

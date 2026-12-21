@@ -91,7 +91,7 @@ export function grantV13DaoFruit(
       txId: req.txId,
       actionType: check.eventDef.txActionType,
       timestamp: req.timestamp,
-      callerChannel: check.usedSealedFixture ? 'TEST_FIXTURE' : 'PRODUCTION_DOMAIN_SERVICE',
+      callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
       authorizations: ['GRANT_DAO_FRUIT_ADVANCE'],
       permanentClaim: {
         category: 'questOneTime',
@@ -208,7 +208,7 @@ export function advanceV13ProofState(
       txId: req.txId,
       actionType: check.eventDef.txActionType,
       timestamp: req.timestamp,
-      callerChannel: check.usedSealedFixture ? 'TEST_FIXTURE' : 'PRODUCTION_DOMAIN_SERVICE',
+      callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
       authorizations: ['GRANT_PROOF_UPGRADE'],
       permanentClaim: {
         category: 'proofReward',

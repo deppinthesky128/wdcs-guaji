@@ -231,7 +231,7 @@ export function validateV13BreakthroughPrerequisites(
   }
 
   // Verify core investigation / chapter trial clear voucher
-  if (!v13.trueSelfAndSteles.clearedTrialIds.includes(spec.requiredTrialOrInvestigationId)) {
+  if (!v13.permanentClaims.questOneTime.includes(spec.requiredTrialOrInvestigationId)) {
     return {
       ok: false,
       errorCode: 'ERR_V13_MISSING_TRIAL_CLEAR_VOUCHER',

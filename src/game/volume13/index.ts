@@ -17,3 +17,4 @@ export * from './domain/proofAndFruitService';
 export * from './domain/economyService';
 export * from './domain/settlementService';
 export * from './domain/growthEventAuthority';
+export { mintV13TestFixtureSeal, isValidV13TestFixtureSeal, type V13TestFixtureSeal } from './domain/authorityToken';

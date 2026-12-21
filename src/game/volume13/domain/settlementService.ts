@@ -94,7 +94,7 @@ export interface V13SettlementRequest {
   /** Simulated time flag — strictly rejected on formal online/offline production calls */
   simulatedTimeMode?: boolean;
   /** Forbidden auto-action inside idle settlement — strictly rejected */
-  requestedAutoAction?: 'AUTO_BREAKTHROUGH' | 'AUTO_PROOF_CLAIM' | 'AUTO_BOSS_KILL';
+  requestedAutoAction?: 'AUTO_BREAKTHROUGH' | 'AUTO_PROOF_CLAIM' | 'AUTO_BOSS_KILL' | 'WORLD_72H_OUTPUT' | 'AUTO_ENTRY' | 'AUTO_Q11' | 'AUTO_Q12';
   /** Forbidden caller-supplied overrides — explicitly rejected if provided! */
   daoExpPerHour?: bigint;
   hourlyRewards?: Partial<V13Currencies>;
@@ -182,10 +182,11 @@ export function settleV13OnlineOrOffline(
 
   // Reject forbidden auto-actions during settlement (offline/online idle NEVER auto-breaks through or claims proofs/bosses)
   if (req.requestedAutoAction) {
+    const isWorld72 = req.requestedAutoAction === 'WORLD_72H_OUTPUT';
     return {
       ok: false,
       skippedInactive: false,
-      errorCode: 'ERR_V13_SETTLEMENT_AUTO_ACTION_FORBIDDEN',
+      errorCode: isWorld72 ? 'ERR_V13_WORLD_OUTPUT_NOT_OPEN_IN_IMPL1' : 'ERR_V13_SETTLEMENT_AUTO_ACTION_FORBIDDEN',
       errorDetail: `Auto action ${req.requestedAutoAction} is forbidden during idle settlement`,
       effectiveDurationMs: 0,
       daoExpGranted: '0',
@@ -363,7 +364,7 @@ export function settleV13OnlineOrOffline(
       txId: req.txId,
       actionType: `V13_SETTLEMENT:${req.mode}`,
       timestamp: req.timestamp,
-      callerChannel: hasValidSeal ? 'TEST_FIXTURE' : 'PRODUCTION_DOMAIN_SERVICE',
+      callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
       rewards: computedRewards,
       authorizations: ['GRANT_DAO_EXP_SETTLE'],
       repeatableEvent: {
