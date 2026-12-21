@@ -54,3 +54,17 @@ export * from './combat/equipmentService';
 export * from './combat/techniqueSkillService';
 export * from './combat/legacyAscensionContract';
 export * from './combat/rewardService';
+
+// Stage XIII-IMPL-4: True Self Trials, 13 Legacy Steles, 3 Transcend Domains, 10 Legacy Ascension, 6 Reconstructed Worlds, 3 Endings & XIII-32 Hub
+export * from './domain/trueSelf/trueSelfRegistry';
+export * from './domain/trueSelf/trueSelfService';
+export * from './domain/legacy/steleRegistry';
+export * from './domain/legacy/steleService';
+export * from './domain/legacy/legacyAscensionService';
+export * from './domain/transcendDomain/domainRegistry';
+export * from './domain/transcendDomain/domainService';
+export * from './domain/worldReconstruction/worldRegistry';
+export * from './domain/worldReconstruction/worldSettlementService';
+export * from './domain/worldReconstruction/worldService';
+export * from './domain/endings/endingRegistry';
+export * from './domain/endings/endingService';
