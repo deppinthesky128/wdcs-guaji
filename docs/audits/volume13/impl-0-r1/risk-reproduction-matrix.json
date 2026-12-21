@@ -1,0 +1,75 @@
+{
+  "version": "13.0.0-impl-0-r1",
+  "stage": "XIII-IMPL-0-R1",
+  "parentCommit": "f44ac34e8d954aeada7278a898ccf993afbd415b",
+  "totalRisksTested": 6,
+  "reproducedCount": 6,
+  "risks": [
+    {
+      "riskId": "P0-01",
+      "severity": "P0",
+      "sourceLocation": "src/game/volume13/validation/validator.ts:66-195",
+      "calledApi": "validateVolume13State(mutatedState)",
+      "inputStateSummary": "worldExploration=\"corrupted_string_not_object\", breakthroughHistory=deleted, daoLevels[\"DAO-01\"]=deleted",
+      "expectedBehavior": "Reject with FATAL_QUARANTINE for non-object worldExploration, missing breakthroughHistory, and incomplete 9-dao key set",
+      "actualBehavior": "ok=true, fatalCount=0, diagnostics=[]",
+      "reproduced": true,
+      "targetBehaviorAfterFix": "Strict runtime structural validation rejects all 3 corruptions with explicit FATAL_QUARANTINE codes without ?? {} / ?? [] silent fallback"
+    },
+    {
+      "riskId": "P0-02",
+      "severity": "P0",
+      "sourceLocation": "src/game/volume13/transactions/txEngine.ts:119-128",
+      "calledApi": "executeV13Transaction(state, { applyStateMutation })",
+      "inputStateSummary": "Valid state with bossFirstClear=[\"RB01\"], daoFruit=100, dao_origin=500; callback clears bossFirstClear, regresses daoFruit->0, inflates dao_origin->999999",
+      "expectedBehavior": "Reject transition violation and roll back completely",
+      "actualBehavior": "ok=true, newBossFirstClear=[], newDaoFruit=0, newDaoOrigin=999999",
+      "reproduced": true,
+      "targetBehaviorAfterFix": "Separate pre/post state-transition validator blocks permanent claim deletion, daoFruit regression, direct currency tampering, and unauthorized stage/permission grants"
+    },
+    {
+      "riskId": "P1-01",
+      "severity": "P1",
+      "sourceLocation": "src/game/volume13/transactions/txEngine.ts:147-156",
+      "calledApi": "executeV13Transaction(state, req, { persist: () => { throw ... } })",
+      "inputStateSummary": "Persistence adapter throws synchronous error during persist()",
+      "expectedBehavior": "Catch exception cleanly, classify COMMIT_UNKNOWN / ROLLED_BACK, block blind retry, and detect stale snapshot revision conflicts",
+      "actualBehavior": "threwUncaught=true, errMsg=Simulated post-write crash",
+      "reproduced": true,
+      "targetBehaviorAfterFix": "Structured outcome classification (COMMITTED/REJECTED/ROLLED_BACK/COMMIT_UNKNOWN), stateRevision conflict detection, and explicit confirmation/recovery interface"
+    },
+    {
+      "riskId": "P1-02",
+      "severity": "P1",
+      "sourceLocation": "src/game/volume13/adapters/backupAndImport.ts:28-66 & src/game/volume13/migration/migrator.ts:29",
+      "calledApi": "createAndVerifyPreV13Backup() & migrateVolume13Namespace(null)",
+      "inputStateSummary": "Second call with different payload on slot_1; empty payload on invalid_slot; explicit null volume13",
+      "expectedBehavior": "Reject overwrite of first valid backup, reject invalid slot/empty payload, quarantine explicit null volume13",
+      "actualBehavior": "firstOk=true, secondOverwriteOk=true, storedAfterOverwrite=DIFFERENT_PAYLOAD_OVERWRITE, emptyInvalidSlotOk=true, nullMigStatus=ABSENT_LEGACY_SAFE",
+      "reproduced": true,
+      "targetBehaviorAfterFix": "Immutable first recovery point (idempotent on identical payload, blocked on different payload), valid slot & host payload validation, explicit null quarantined"
+    },
+    {
+      "riskId": "P1-03",
+      "severity": "P1",
+      "sourceLocation": "src/game/volume13/transactions/txEngine.ts:62-66",
+      "calledApi": "executeV13Transaction() with repeatableEvent after 520 evictions",
+      "inputStateSummary": "Same repeatableEvent (daily_patrol/cycle_2026_12_20) re-submitted with new txId after 520 filler txs",
+      "expectedBehavior": "Block duplicate repeatable event long-term independent of 512-entry txReplayLog",
+      "actualBehavior": "replayOk=true, dao_origin=100 (double-paid 50+50=100)",
+      "reproduced": true,
+      "targetBehaviorAfterFix": "Compact long-term repeatableReplayGuard (monotonic sequence, unique cycle, settled time watermark, task instance ledger) blocks replay after 512/4096 evictions and clock rollback"
+    },
+    {
+      "riskId": "P2-01",
+      "severity": "P2",
+      "sourceLocation": "src/game/volume13/registry/index.ts:112-135 & src/game/volume13/transactions/txEngine.ts",
+      "calledApi": "validateV13RegistryConsistency() & executeV13Transaction() with budget placeholder RB01",
+      "inputStateSummary": "Generic transaction directly claiming budget-placeholder bossFirstClear RB01 without fixture flag",
+      "expectedBehavior": "Deep registry entry/cross-ref validation + txEngine itself blocks budget-placeholder claims in production mode",
+      "actualBehavior": "regOk=true (count-only on equipments/fusions/bosses), placeholderTxOk=true",
+      "reproduced": true,
+      "targetBehaviorAfterFix": "Deep entry/uniqueness/cross-ref validation in validateV13RegistryConsistency() + txEngine rejects budget-placeholder claims unless explicitly isolated test fixture"
+    }
+  ]
+}
