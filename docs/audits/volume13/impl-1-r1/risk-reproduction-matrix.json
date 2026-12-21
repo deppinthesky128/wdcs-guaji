@@ -1,0 +1,268 @@
+{
+  "stage": "XIII-IMPL-1-R1",
+  "workPackage": "WP-00",
+  "parentCommit": "ef78a281317f79e35aa8658b87172cda5375b1b2",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "reproducedAt": "2026-12-21T04:55:36.849Z",
+  "reproductions": [
+    {
+      "riskId": "P0-01",
+      "severity": "P0",
+      "title": "Unverified event source grants DaoFruit (arbitrary amount) or advances Proof; plain boolean testFixtureContext bypass",
+      "reproduced": false,
+      "sourceLocations": [
+        "src/game/volume13/domain/proofAndFruitService.ts",
+        "src/game/volume13/domain/permissionService.ts",
+        "src/game/volume13/domain/authorityToken.ts"
+      ],
+      "inputs": {
+        "daoFruit": {
+          "sourceId": "FAKE_UNKNOWN_EVENT_999",
+          "sourceKind": "CHAPTER_MILESTONE",
+          "amount": 99
+        },
+        "proof": {
+          "proofId": "P01",
+          "targetState": "S1_IN_PROGRESS",
+          "sourceEventId": "FAKE_UNVERIFIED_PROOF_EVENT"
+        },
+        "permission": {
+          "targetPermission": "Q1",
+          "sourceEventId": "EVT_V13_Q1_MAP_XIII01_04",
+          "testFixtureContext": {
+            "isContractFixture": true
+          }
+        }
+      },
+      "expectedSecureOutcome": "All three calls must be rejected (ok=false)",
+      "actualImpl1Outcome": {
+        "daoFruitOk": true,
+        "daoFruitAfter": 99,
+        "proofOk": false,
+        "permissionFixtureBypassOk": true,
+        "authorityTierAfter": "Q1"
+      },
+      "fixTarget": "WP-01: Unified formal growth event authority contract, frozen reward lookup, completion voucher verification, and Symbol-sealed test fixture isolation."
+    },
+    {
+      "riskId": "P0-02",
+      "severity": "P0",
+      "title": "Cross-namespace persistence atomicity gap between V13 breakthrough state and host copper",
+      "reproduced": true,
+      "sourceLocations": [
+        "src/game/volume13/domain/realmService.ts",
+        "src/game/volume13/adapters/productionPersistence.ts",
+        "src/game/volume13/transactions/txEngine.ts"
+      ],
+      "inputs": {
+        "initialHostCopper": 10000,
+        "targetStage": "T01",
+        "copperFee": 3000
+      },
+      "expectedSecureOutcome": "Single atomic host-state persistence containing both updated host.copper=7000 and host.volume13.realmStage=T01",
+      "actualImpl1Outcome": {
+        "btOk": true,
+        "inMemoryHostCopperAfter": 7000,
+        "persistedV13StageAfter": "T01",
+        "persistedHostCopperAfter": 10000,
+        "splitBrainDetected": true
+      },
+      "fixTarget": "WP-02: Full-host candidate GameState atomic transaction & host persistence adapter with revision check, COMMIT_UNKNOWN recovery, and fault injection verification."
+    },
+    {
+      "riskId": "P1-01",
+      "severity": "P1",
+      "title": "Breakthrough succeeds without map completion, core investigation, or chapter trial vouchers",
+      "reproduced": true,
+      "sourceLocations": [
+        "src/game/volume13/domain/realmService.ts",
+        "src/game/volume13/domain/realmConfig.ts"
+      ],
+      "inputs": {
+        "targetStage": "T01",
+        "totalPermanentVouchersBefore": 0
+      },
+      "expectedSecureOutcome": "Rejected when required map/investigation/trial completion voucher is absent or unopened",
+      "actualImpl1Outcome": {
+        "btOk": true,
+        "totalPermanentVouchersBefore": 0,
+        "resultingStage": "T01"
+      },
+      "fixTarget": "WP-03: Full T01..T12 breakthrough prerequisite validator checking map completion, core investigation, trial clear, first-clear voucher, T04 post-XIII-12 condition, and T12 unify qualification."
+    },
+    {
+      "riskId": "P1-02",
+      "severity": "P1",
+      "title": "Ordinary caller supplies arbitrary daoExpPerHour & hourlyRewards; segmented 30m settlement loses 100% hourly materials",
+      "reproduced": true,
+      "sourceLocations": [
+        "src/game/volume13/domain/settlementService.ts",
+        "src/game/volume13/domain/daoExpService.ts",
+        "src/game/volume13/domain/economyService.ts"
+      ],
+      "inputs": {
+        "arbitraryRate": {
+          "daoExpPerHour": "999999999",
+          "hourlyRewards": {
+            "dao_origin": 50000
+          }
+        },
+        "segmented30mPlus30m": {
+          "hourlyRewards": {
+            "dao_origin": 10
+          },
+          "durationEachMs": 1800000
+        }
+      },
+      "expectedSecureOutcome": "Reject caller-supplied rates; derive rates strictly from authorized registered source; conserve fractional material remainders across segments; enforce 24h (86400s) offline cap.",
+      "actualImpl1Outcome": {
+        "arbitraryCallOk": true,
+        "arbitraryDaoExpGranted": "999999999",
+        "arbitraryDaoOriginGranted": 50000,
+        "segmented30mPlus30mDaoOrigin": 0,
+        "expectedFor60m": 10,
+        "liveCodeOfflineCapMs": 86400000
+      },
+      "fixTarget": "WP-04: Authorized settlement source registry + context verification + exact remainder accumulator + strict 86400s (86400000ms) offline cap."
+    },
+    {
+      "riskId": "P1-03",
+      "severity": "P1",
+      "title": "Q permission event mapping diverges from official chapter design (Q2/Q4/Q6/Q7/Q8/Q9/Q10)",
+      "reproduced": true,
+      "sourceLocations": [
+        "src/game/volume13/domain/permissionService.ts"
+      ],
+      "inputs": {
+        "inspectedRegistry": "V13_PERMISSION_EVENT_REGISTRY"
+      },
+      "expectedSecureOutcome": "Q0=入卷, Q1=第一篇核心研究, Q2=XIII-05岁月锚点, Q3=XIII-08岁月试炼, Q4=XIII-09因果树, Q5=XIII-12因果收束, Q6=XIII-13大道构筑, Q7=XIII-16大道试炼, Q8=XIII-17诸世边界试炼, Q9=XIII-24唯一真我收束, Q10=XIII-28原初证明, Q11=T12原子突破, Q12=FB01首胜",
+      "actualImpl1Outcome": {
+        "qRegistryBefore": [
+          {
+            "permission": "Q0",
+            "eventId": "V13_FORMAL_ENTRY",
+            "sourceKind": "quest",
+            "description": "第十三卷正式入卷"
+          },
+          {
+            "permission": "Q1",
+            "eventId": "EVT_V13_Q1_MAP_XIII01_04",
+            "sourceKind": "map",
+            "description": "第一篇探索与调查事件"
+          },
+          {
+            "permission": "Q2",
+            "eventId": "EVT_V13_Q2_INVESTIGATION_CH1",
+            "sourceKind": "investigation",
+            "description": "第一篇深层线索调查"
+          },
+          {
+            "permission": "Q3",
+            "eventId": "EVT_V13_Q3_MAP_XIII05_08",
+            "sourceKind": "map",
+            "description": "第二篇因果星域调查"
+          },
+          {
+            "permission": "Q4",
+            "eventId": "EVT_V13_Q4_TRIAL_CH2",
+            "sourceKind": "trial",
+            "description": "第二篇因果试炼"
+          },
+          {
+            "permission": "Q5",
+            "eventId": "EVT_V13_Q5_MAP_XIII09_12",
+            "sourceKind": "map",
+            "description": "第三篇岁月长河调查"
+          },
+          {
+            "permission": "Q6",
+            "eventId": "EVT_V13_Q6_QUEST_CH3",
+            "sourceKind": "quest",
+            "description": "第三篇逆岁主线任务"
+          },
+          {
+            "permission": "Q7",
+            "eventId": "EVT_V13_Q7_MAP_XIII13_17",
+            "sourceKind": "map",
+            "description": "第四篇虚无离世探索"
+          },
+          {
+            "permission": "Q8",
+            "eventId": "EVT_V13_Q8_MAP_XIII18_21",
+            "sourceKind": "map",
+            "description": "第五篇破命寂灭试炼"
+          },
+          {
+            "permission": "Q9",
+            "eventId": "EVT_V13_Q9_MAP_XIII22_27",
+            "sourceKind": "map",
+            "description": "第六篇归真无相调查"
+          },
+          {
+            "permission": "Q10",
+            "eventId": "EVT_V13_Q10_MAP_XIII28_30",
+            "sourceKind": "map",
+            "description": "第七篇唯一半步终局前哨"
+          },
+          {
+            "permission": "Q11",
+            "eventId": "C_BT_T12",
+            "sourceKind": "t12_breakthrough",
+            "description": "仅限 T12 原子突破事务授予"
+          },
+          {
+            "permission": "Q12",
+            "eventId": "EVT_V13_FB01_FIRST_CLEAR",
+            "sourceKind": "fb01_first_clear",
+            "description": "仅限未来 FB01 合法首胜事务授予"
+          }
+        ]
+      },
+      "fixTarget": "WP-05: Realign Q0..Q12 event/map/quest/trial/voucher mapping strictly to official chapter design with 0 cycles, 0 premature grants, and 0 hidden dependencies."
+    },
+    {
+      "riskId": "P2",
+      "severity": "P2",
+      "title": "IMPL-1 audit JSONs contradict live production registry & frozen contracts",
+      "reproduced": true,
+      "sourceLocations": [
+        "docs/audits/volume13/impl-1/proof-and-fruit-results.json",
+        "docs/audits/volume13/impl-1/online-offline-settlement-results.json",
+        "docs/audits/volume13/impl-1/performance-comparison.json"
+      ],
+      "inputs": {
+        "comparedAgainst": "live state + settlementService.ts + frozen-01/proof-registry.json"
+      },
+      "expectedSecureOutcome": "7 proofs (P01..P07, S0..S3), DaoFruit 0..300 (pre-T12 285, post-T12 300), normal offline cap 24h (86400s), candidate default save delta target 20KB",
+      "actualImpl1Outcome": {
+        "auditProofIds": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "actualStateProofIds": [],
+        "auditProofStateMachine": "LOCKED -> UNLOCKED -> OBTAINED -> VERIFIED",
+        "auditDaoFruits": [
+          "F01",
+          "F02",
+          "F03",
+          "F04",
+          "F05",
+          "F06",
+          "F07",
+          "F08",
+          "F09"
+        ],
+        "auditOfflineCapHours": 72,
+        "actualCodeOfflineCapMs": 86400000,
+        "auditSaveSizeBudgetBytes": 65536
+      },
+      "fixTarget": "WP-06: Independent R1 audit overlay auto-extracted from live production config, real tests, and frozen ledgers without overwriting IMPL-1 files."
+    }
+  ]
+}
