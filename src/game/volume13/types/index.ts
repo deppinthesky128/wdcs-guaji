@@ -294,7 +294,9 @@ export type V13TxAuthorizationGrant =
   | 'GRANT_DAO_FRUIT_ADVANCE'
   | 'GRANT_PROOF_UPGRADE'
   | 'GRANT_ENDING_RECORD'
-  | 'GRANT_AUTH_UNIFY_CERT';
+  | 'GRANT_AUTH_UNIFY_CERT'
+  | 'GRANT_V13_FORMAL_ENTRY'
+  | 'GRANT_DAO_EXP_SETTLE';
 
 export interface V13TransactionRequest {
   txId: string;
@@ -311,6 +313,8 @@ export interface V13TransactionRequest {
   repeatableEvent?: V13RepeatableEventIdentity;
   /** Explicit authorization grants required for privileged permanent transitions */
   authorizations?: V13TxAuthorizationGrant[];
+  /** Caller channel classification for WP-00 F01 boundary enforcement */
+  callerChannel?: 'PRODUCTION_DOMAIN_SERVICE' | 'UI' | 'IMPORT' | 'PLAYER' | 'TEST_FIXTURE';
   /** Explicit test-fixture isolation flag; production callers MUST NOT set this */
   allowBudgetPlaceholderFixture?: boolean;
   /** Expected stateRevision for optimistic concurrency / stale-snapshot detection */
@@ -339,7 +343,8 @@ export type V13TxErrorCode =
   | 'TX_ERR_TRANSITION_INVARIANT_VIOLATION'
   | 'TX_ERR_PERSISTENCE_FAILED'
   | 'TX_ERR_PERSISTENCE_OUTCOME_UNKNOWN'
-  | 'TX_ERR_BUDGET_PLACEHOLDER_FORBIDDEN';
+  | 'TX_ERR_BUDGET_PLACEHOLDER_FORBIDDEN'
+  | 'TX_ERR_UNAUTHORIZED_CALLER_CHANNEL';
 
 export interface V13TransactionResult {
   ok: boolean;

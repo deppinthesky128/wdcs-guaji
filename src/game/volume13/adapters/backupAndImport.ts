@@ -1,9 +1,9 @@
 import { V13_SCHEMA_VERSION, type Volume13State } from '../types';
 import { migrateVolume13Namespace } from '../migration/migrator';
+import { decryptSavePayload, SAVE_CIPHER_PREFIX } from '../../systems/saveCrypto';
 
 export const V13_PRE_ACTIVATION_BACKUP_PREFIX = 'wdcs_v13_pre_activation_backup_';
 const VALID_SLOT_ID_PATTERN = /^slot_[1-6]$/;
-const HOST_SAVE_CIPHER_PREFIX = 'WDCS1.';
 
 export interface V13StorageBackend {
   getItem: (key: string) => string | null;
@@ -16,7 +16,8 @@ export type V13BackupErrorCode =
   | 'BACKUP_IMMUTABLE_EXISTS'
   | 'BACKUP_WRITE_FAILED'
   | 'BACKUP_VERIFY_FAILED'
-  | 'BACKUP_QUOTA_EXCEEDED';
+  | 'BACKUP_QUOTA_EXCEEDED'
+  | 'BACKUP_NOT_FOUND';
 
 export interface V13PreActivationBackupResult {
   ok: boolean;
@@ -32,61 +33,92 @@ export const V13_HONEST_DOWNGRADE_NOTICE =
   'v12.0.0 旧版程序无法原生识别 volume13 数据；导出前请保留自动备份，切勿使用旧版覆盖保存。' as const;
 
 /**
- * Validates that a candidate pre-V13 save payload is non-empty, structurally valid
- * (either WDCS1. encrypted cipher string or valid JSON host save object), and NOT
- * already unlocked in Volume 13.
+ * WP-00 (F02): Real host save validation for pre-V13 backups.
+ * - If payload starts with `WDCS1.`, performs REAL host decryption via `decryptSavePayload`
+ *   (rejecting forged/corrupt tokens such as `WDCS1.abcd` or `WDCS1.mockpayload`!).
+ * - Parses the decrypted or plain JSON payload and verifies real host save structure.
+ * - Rejects any save where `volume13.unlocked === true` so an already-activated V13 save
+ *   can NEVER become the first pre-V13 recovery point.
+ * - Zero circular dependency (`saveCrypto.ts` does not import `volume13`).
  */
-function validatePreV13SavePayload(rawPayload: unknown): { ok: boolean; reason?: string } {
+export function validateRealPreV13HostSavePayload(
+  rawPayload: unknown
+): { ok: boolean; reason?: string; parsedHostSave?: Record<string, unknown> } {
   if (typeof rawPayload !== 'string' || rawPayload.trim().length === 0) {
     return { ok: false, reason: 'Pre-V13 save payload must be a non-empty string' };
   }
 
   const trimmed = rawPayload.trim();
-  if (trimmed.startsWith(HOST_SAVE_CIPHER_PREFIX)) {
-    const body = trimmed.slice(HOST_SAVE_CIPHER_PREFIX.length);
-    if (body.length < 4) {
-      return { ok: false, reason: 'Encrypted WDCS1 payload body is too short or corrupted' };
+  let jsonText = trimmed;
+
+  if (trimmed.startsWith(SAVE_CIPHER_PREFIX)) {
+    const dec = decryptSavePayload(trimmed);
+    if (!dec.ok) {
+      return {
+        ok: false,
+        reason: `WDCS1 host save decryption failed: ${dec.reason}`,
+      };
     }
-    return { ok: true };
+    jsonText = dec.plainJson;
   }
 
   let parsed: unknown;
   try {
-    parsed = JSON.parse(trimmed);
+    parsed = JSON.parse(jsonText);
   } catch {
-    return { ok: false, reason: 'Pre-V13 save payload is neither valid WDCS1 cipher nor valid JSON' };
+    return { ok: false, reason: 'Pre-V13 save payload is not valid JSON after decryption' };
   }
 
   if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
-    return { ok: false, reason: 'Pre-V13 JSON save payload must be a non-null plain object' };
+    return { ok: false, reason: 'Pre-V13 host save payload must decode to a plain object' };
   }
 
   const obj = parsed as Record<string, unknown>;
-  const hasHostAnchor =
-    typeof obj.saveVersion === 'number' ||
-    typeof obj.playerName === 'string' ||
-    typeof obj.realmIndex === 'number' ||
-    (typeof obj.player === 'object' && obj.player !== null);
+  // Handle export envelope { state: GameState } OR direct GameState object
+  const candidateState =
+    typeof obj.state === 'object' && obj.state !== null && !Array.isArray(obj.state)
+      ? (obj.state as Record<string, unknown>)
+      : obj;
 
-  if (!hasHostAnchor) {
-    return { ok: false, reason: 'Pre-V13 JSON payload lacks recognizable host save fields' };
+  const hostVer =
+    typeof candidateState.version === 'number'
+      ? candidateState.version
+      : typeof candidateState.saveVersion === 'number'
+        ? candidateState.saveVersion
+        : null;
+  const hasValidHostShape =
+    hostVer !== null &&
+    hostVer >= 1 &&
+    hostVer <= 2 &&
+    (typeof candidateState.playerName === 'string' ||
+      typeof candidateState.realmIndex === 'number' ||
+      (typeof candidateState.player === 'object' && candidateState.player !== null));
+
+  if (!hasValidHostShape) {
+    return {
+      ok: false,
+      reason: 'Decoded payload lacks required host save structural fields (saveVersion, playerName/realmIndex)',
+    };
   }
 
   if (
-    typeof obj.volume13 === 'object' &&
-    obj.volume13 !== null &&
-    (obj.volume13 as Record<string, unknown>).unlocked === true
+    typeof candidateState.volume13 === 'object' &&
+    candidateState.volume13 !== null &&
+    (candidateState.volume13 as Record<string, unknown>).unlocked === true
   ) {
-    return { ok: false, reason: 'Payload already has volume13.unlocked=true; cannot use as pre-V13 backup' };
+    return {
+      ok: false,
+      reason: 'Save already has volume13.unlocked=true and cannot be used as first pre-V13 backup',
+    };
   }
 
-  return { ok: true };
+  return { ok: true, parsedHostSave: candidateState };
 }
 
 /**
- * WP-04 (P1-02): Hardened pre-V13 activation backup gate.
+ * WP-00 (F02) + IMPL-0-R1 WP-04: Hardened pre-V13 activation backup gate.
  * - Enforces valid 6-slot isolation (`slot_1` .. `slot_6`).
- * - Validates host save payload before touching storage.
+ * - Validates REAL host save decryption & structure before touching storage.
  * - Protects the first valid pre-V13 recovery point from being overwritten by a different payload
  *   (immutable first recovery point), while allowing idempotent retry of the exact identical payload.
  * - Never corrupts an existing valid backup on any failure.
@@ -108,7 +140,7 @@ export function createAndVerifyPreV13Backup(
     };
   }
 
-  const payloadCheck = validatePreV13SavePayload(rawPreV13SavePayload);
+  const payloadCheck = validateRealPreV13HostSavePayload(rawPreV13SavePayload);
   if (!payloadCheck.ok) {
     return {
       ok: false,
@@ -133,7 +165,7 @@ export function createAndVerifyPreV13Backup(
     };
   }
 
-  if (existing !== null && validatePreV13SavePayload(existing).ok) {
+  if (existing !== null && validateRealPreV13HostSavePayload(existing).ok) {
     if (existing === rawPreV13SavePayload) {
       return {
         ok: true,
@@ -201,6 +233,65 @@ export function createAndVerifyPreV13Backup(
   }
 }
 
+export const createPreV13ActivationBackup = createAndVerifyPreV13Backup;
+
+/**
+ * WP-00 (F02): Reads and validates a stored pre-V13 recovery point for restoration.
+ */
+export function restorePreV13ActivationBackup(
+  slotId: string,
+  storage: V13StorageBackend
+): {
+  ok: boolean;
+  backupKey: string;
+  rawPayload: string | null;
+  parsedHostSave: Record<string, unknown> | null;
+  errorCode: V13BackupErrorCode | null;
+  errorDetail: string | null;
+} {
+  const backupKey = `${V13_PRE_ACTIVATION_BACKUP_PREFIX}${slotId}`;
+  if (typeof slotId !== 'string' || !VALID_SLOT_ID_PATTERN.test(slotId)) {
+    return {
+      ok: false,
+      backupKey,
+      rawPayload: null,
+      parsedHostSave: null,
+      errorCode: 'BACKUP_INVALID_SLOT',
+      errorDetail: `Invalid save slotId "${String(slotId)}"`,
+    };
+  }
+  const raw = storage.getItem(backupKey);
+  if (raw === null) {
+    return {
+      ok: false,
+      backupKey,
+      rawPayload: null,
+      parsedHostSave: null,
+      errorCode: 'BACKUP_NOT_FOUND',
+      errorDetail: `No pre-V13 backup found for ${slotId}`,
+    };
+  }
+  const check = validateRealPreV13HostSavePayload(raw);
+  if (!check.ok || !check.parsedHostSave) {
+    return {
+      ok: false,
+      backupKey,
+      rawPayload: null,
+      parsedHostSave: null,
+      errorCode: 'BACKUP_INVALID_PAYLOAD',
+      errorDetail: check.reason ?? 'Stored backup payload failed host validation',
+    };
+  }
+  return {
+    ok: true,
+    backupKey,
+    rawPayload: raw,
+    parsedHostSave: check.parsedHostSave,
+    errorCode: null,
+    errorDetail: null,
+  };
+}
+
 export interface V13ImportInspectionResult {
   hasVolume13: boolean;
   supported: boolean;
@@ -211,10 +302,7 @@ export interface V13ImportInspectionResult {
 }
 
 /**
- * WP-04 (P1-02): Inspects imported save payload for Volume 13 version & boundary safety.
- * - Legacy saves without `volume13` (`undefined`) pass cleanly with `hasVolume13=false, supported=true`.
- * - Explicit `volume13: null` is NOT treated as legacy absent; it is blocked as `ERR_V13_EXPLICIT_NULL_NAMESPACE`.
- * - Future unknown `schemaVersion > 1` or corrupted permanent V13 fields are blocked from destructive overwrite.
+ * Inspects imported save payload for Volume 13 version & boundary safety.
  */
 export function inspectV13ImportPayload(rawVolume13: unknown): V13ImportInspectionResult {
   if (rawVolume13 === undefined) {
@@ -279,5 +367,3 @@ export function inspectV13ImportPayload(rawVolume13: unknown): V13ImportInspecti
     migratedState: mig.state,
   };
 }
-
-export const createPreV13ActivationBackup = createAndVerifyPreV13Backup;

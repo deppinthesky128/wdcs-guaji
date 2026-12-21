@@ -225,7 +225,8 @@ test('IMPL0-G05 [WP-05/NC-I0-13]: Pre-V13 backup gate, quota failure blocks acti
     getItem: (k) => mem.get(k) ?? null,
     setItem: (k, v) => { mem.set(k, v); },
   };
-  const okBk = createAndVerifyPreV13Backup('slot_1', 'WDCS1.mockpayload', goodStorage);
+  const realPreV13Token = exportEncryptedSave(createInitialGameState('PreV13BackupFixture', { now: 1766200000000 }), 1766200000000);
+  const okBk = createAndVerifyPreV13Backup('slot_1', realPreV13Token, goodStorage);
   assert.equal(okBk.ok, true);
   assert.equal(okBk.verified, true);
 
@@ -234,7 +235,7 @@ test('IMPL0-G05 [WP-05/NC-I0-13]: Pre-V13 backup gate, quota failure blocks acti
     getItem: () => null,
     setItem: () => { throw new Error('QuotaExceededError: storage full'); },
   };
-  const failQuota = createAndVerifyPreV13Backup('slot_1', 'WDCS1.mockpayload', quotaStorage);
+  const failQuota = createAndVerifyPreV13Backup('slot_1', realPreV13Token, quotaStorage);
   assert.equal(failQuota.ok, false);
   assert.equal(failQuota.errorCode, 'BACKUP_QUOTA_EXCEEDED');
 
@@ -242,7 +243,7 @@ test('IMPL0-G05 [WP-05/NC-I0-13]: Pre-V13 backup gate, quota failure blocks acti
     getItem: () => 'TRUNCATED',
     setItem: () => {},
   };
-  const failVerify = createAndVerifyPreV13Backup('slot_1', 'WDCS1.mockpayload', corruptReadbackStorage);
+  const failVerify = createAndVerifyPreV13Backup('slot_1', realPreV13Token, corruptReadbackStorage);
   assert.equal(failVerify.ok, false);
   assert.equal(failVerify.errorCode, 'BACKUP_VERIFY_FAILED');
 

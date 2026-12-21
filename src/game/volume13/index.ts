@@ -6,3 +6,4 @@ export * from './migration/migrator';
 export * from './transactions/claimLedger';
 export * from './transactions/txEngine';
 export * from './adapters/backupAndImport';
+export * from './adapters/productionPersistence';

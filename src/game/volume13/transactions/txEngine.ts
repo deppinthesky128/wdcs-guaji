@@ -14,6 +14,7 @@ import {
   type Volume13State,
 } from '../types';
 import { isBudgetPlaceholderClaimId } from '../registry';
+import { isValidV13DomainAuthSeal } from '../domain/authorityToken';
 import { validateVolume13State } from '../validation/validator';
 import {
   appendTxReplayLog,
@@ -199,6 +200,20 @@ export function validateV13StateTransition(
     }
   }
 
+  // 7b. WP-00 (F04): Entry activation & DaoExp migration protection
+  if (before.unlocked && !after.unlocked) {
+    violations.push('unlocked cannot regress from true to false');
+  } else if (!before.unlocked && after.unlocked && !hasAuth(req, 'GRANT_V13_FORMAL_ENTRY')) {
+    violations.push('Unauthorized unlocked=true activation without GRANT_V13_FORMAL_ENTRY');
+  }
+  if (
+    (after.daoExp !== before.daoExp || after.daoExpReserve !== before.daoExpReserve) &&
+    !hasAuth(req, 'GRANT_DAO_EXP_SETTLE') &&
+    !hasAuth(req, 'GRANT_STAGE_BREAKTHROUGH')
+  ) {
+    violations.push('Unauthorized daoExp/daoExpReserve mutation without GRANT_DAO_EXP_SETTLE or GRANT_STAGE_BREAKTHROUGH');
+  }
+
   // 8. Quarantine tampering forbidden
   if (Boolean(after.quarantine?.quarantined) !== Boolean(before.quarantine?.quarantined)) {
     violations.push('Transaction mutation cannot toggle quarantine state');
@@ -261,8 +276,47 @@ function rollbackResult(
 export function executeV13Transaction(
   originalState: Volume13State,
   req: V13TransactionRequest,
-  persistenceAdapter?: V13PersistenceAdapter
+  persistenceAdapter?: V13PersistenceAdapter,
+  domainSeal?: unknown
 ): V13TransactionResult {
+  // WP-00 (F01): Enforce formal transaction authorization boundary.
+  // UI, IMPORT, and ordinary PLAYER callers are strictly forbidden from self-declaring
+  // privileged authorizations or enabling test-only budget placeholder fixtures.
+  const isExternalUntrustedChannel =
+    req.callerChannel === 'UI' ||
+    req.callerChannel === 'IMPORT' ||
+    req.callerChannel === 'PLAYER';
+  const hasValidSeal = isValidV13DomainAuthSeal(domainSeal);
+
+  if (isExternalUntrustedChannel) {
+    if ((req.authorizations && req.authorizations.length > 0) || req.allowBudgetPlaceholderFixture) {
+      return rejectResult(
+        originalState,
+        req.txId,
+        'TX_ERR_UNAUTHORIZED_CALLER_CHANNEL',
+        `Caller channel ${req.callerChannel} cannot self-declare privileged authorizations or test fixture flags`,
+        persistenceAdapter
+      );
+    }
+  }
+  if (req.callerChannel === 'PRODUCTION_DOMAIN_SERVICE' && !hasValidSeal) {
+    return rejectResult(
+      originalState,
+      req.txId,
+      'TX_ERR_UNAUTHORIZED_CALLER_CHANNEL',
+      'PRODUCTION_DOMAIN_SERVICE channel requires a valid internal domain authorization seal',
+      persistenceAdapter
+    );
+  }
+  if (hasValidSeal && !domainSeal.isTestFixtureContext && req.allowBudgetPlaceholderFixture) {
+    return rejectResult(
+      originalState,
+      req.txId,
+      'TX_ERR_UNAUTHORIZED_CALLER_CHANNEL',
+      'Production domain service call chain cannot set allowBudgetPlaceholderFixture=true',
+      persistenceAdapter
+    );
+  }
   // Step 1: Quarantine & original state integrity check
   if (originalState.quarantine?.quarantined) {
     return rejectResult(
@@ -616,13 +670,16 @@ export function executeV13Transaction(
       );
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      const errObj = err as { outcomeUnknown?: boolean; writeAttempted?: boolean } | null;
-      const isAmbiguous =
-        Boolean(errObj?.outcomeUnknown) ||
-        Boolean(errObj?.writeAttempted) ||
-        /timeout|unknown|ambiguous|post[_-]?write/i.test(msg);
+      const errObj = err as { preWrite?: boolean; outcomeUnknown?: boolean; writeAttempted?: boolean; name?: string } | null;
+      // WP-00 (F03): Only definitive pre-write failure (explicit preWrite=true or QuotaExceededError)
+      // may roll back. ANY ordinary/unclassified exception thrown during persist() cannot prove
+      // the write did not land and MUST conservatively enter COMMIT_UNKNOWN with pendingCommitGuard.
+      const isDefinitivePreWriteFailure =
+        errObj?.preWrite === true ||
+        errObj?.name === 'QuotaExceededError' ||
+        /QuotaExceededError/i.test(msg);
 
-      if (isAmbiguous) {
+      if (!isDefinitivePreWriteFailure) {
         const guarded = deepClone(originalState);
         guarded.pendingCommitGuard = {
           txId: req.txId,
