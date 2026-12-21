@@ -1,0 +1,26 @@
+{
+  "stage": "XIII-IMPL-5",
+  "branch": "test/xiii-impl-5",
+  "parentCommit": "d23e92e5b41217d42636105799377160c38c3711",
+  "parentTree": "16e79968c388d3e83f57d07d46085ed04819d88c",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "workPackage": "WP-26",
+  "controlsVerified": [
+    "FB01 D14 issuance failure rollback",
+    "FB01 bossFirstClear write failure rollback",
+    "FB01 reward write failure rollback",
+    "FB01 mid-persist failure rollback",
+    "FB01 COMMIT_UNKNOWN guard",
+    "FB01 duplicate tx & replay blocked",
+    "FB01 offline/fixture blocked",
+    "FB01 post-reload stale attempt blocked",
+    "4th passive world slot rejected",
+    "Clock rollback aborts both 24h & 72h offline tracks",
+    "Unconfirmed manual entry & ending selection rejected",
+    "7 forbidden automation actions blocked",
+    "PENDING_CONTENT maps blocked with 0 rewards across combat/automation/offline",
+    "Explicit volume13: null quarantined (not silently wiped)",
+    ">256KB save payload blocked before host persistence"
+  ],
+  "allNegativeControlsPassed": true
+}

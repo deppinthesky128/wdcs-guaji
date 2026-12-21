@@ -1,0 +1,20 @@
+{
+  "stage": "XIII-IMPL-5",
+  "branch": "test/xiii-impl-5",
+  "parentCommit": "d23e92e5b41217d42636105799377160c38c3711",
+  "parentTree": "16e79968c388d3e83f57d07d46085ed04819d88c",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "workPackage": "WP-00-C",
+  "validatorBugFoundAndFixed": "validator.ts now accepts canonical ending IDs (eternal_guardian, transcend_all_worlds, eternal_longevity) alongside END-01..03 so post-Guardian transactions commit cleanly",
+  "fullChainVerified": [
+    "T11/Q10 -> eternal_guardian",
+    "legal growth -> T12/Q11",
+    "FB01 -> Q12/D14",
+    "transcend_all_worlds",
+    "10 conditions E01..E10 -> eternal_longevity"
+  ],
+  "directPathWithoutGuardianVerified": true,
+  "autoSelectionBlocked": true,
+  "highestEndingMonotonic": true,
+  "status": "PASS"
+}

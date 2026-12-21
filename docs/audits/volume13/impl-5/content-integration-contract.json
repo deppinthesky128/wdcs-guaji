@@ -1,0 +1,181 @@
+{
+  "stage": "XIII-IMPL-5",
+  "branch": "test/xiii-impl-5",
+  "parentCommit": "d23e92e5b41217d42636105799377160c38c3711",
+  "parentTree": "16e79968c388d3e83f57d07d46085ed04819d88c",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "workPackage": "WP-23",
+  "stagesCount": 8,
+  "allMapsCovered": 40,
+  "allPendingContent": true,
+  "contracts": [
+    {
+      "stageId": "CONTENT-01",
+      "title": "入卷序章与初涉诸世（XIII-01～XIII-05）",
+      "mapIds": [
+        "XIII-01",
+        "XIII-02",
+        "XIII-03",
+        "XIII-04",
+        "XIII-05"
+      ],
+      "targetSystems": [
+        "entry_ritual",
+        "worlds_atlas",
+        "dao_exp_curve"
+      ],
+      "status": "PENDING_CONTENT",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": false,
+      "rewardMintingAllowed": false
+    },
+    {
+      "stageId": "CONTENT-02",
+      "title": "因果初现与小千世界线（XIII-06～XIII-10）",
+      "mapIds": [
+        "XIII-06",
+        "XIII-07",
+        "XIII-08",
+        "XIII-09",
+        "XIII-10"
+      ],
+      "targetSystems": [
+        "causal_tree",
+        "world_state_branch"
+      ],
+      "status": "PENDING_CONTENT",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": false,
+      "rewardMintingAllowed": false
+    },
+    {
+      "stageId": "CONTENT-03",
+      "title": "九大道果与演化神殿（XIII-11～XIII-15）",
+      "mapIds": [
+        "XIII-11",
+        "XIII-12",
+        "XIII-13",
+        "XIII-14",
+        "XIII-15"
+      ],
+      "targetSystems": [
+        "dao_hall",
+        "fusion_research",
+        "build_presets"
+      ],
+      "status": "PENDING_CONTENT",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": false,
+      "rewardMintingAllowed": false
+    },
+    {
+      "stageId": "CONTENT-04",
+      "title": "超脱权能与法则试炼（XIII-16～XIII-20）",
+      "mapIds": [
+        "XIII-16",
+        "XIII-17",
+        "XIII-18",
+        "XIII-19",
+        "XIII-20"
+      ],
+      "targetSystems": [
+        "authority_hall",
+        "authority_combat",
+        "auto_authority"
+      ],
+      "status": "PENDING_CONTENT",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": false,
+      "rewardMintingAllowed": false
+    },
+    {
+      "stageId": "CONTENT-05",
+      "title": "三世铜棺与终极证道（XIII-21～XIII-24 / FB01）",
+      "mapIds": [
+        "XIII-21",
+        "XIII-22",
+        "XIII-23",
+        "XIII-24"
+      ],
+      "targetSystems": [
+        "fb01_hud",
+        "q12_atomic_commit",
+        "e072_zero_cost"
+      ],
+      "status": "PENDING_CONTENT",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": false,
+      "rewardMintingAllowed": false
+    },
+    {
+      "stageId": "CONTENT-06",
+      "title": "真我试炼与长生石碑（XIII-25～XIII-28）",
+      "mapIds": [
+        "XIII-25",
+        "XIII-26",
+        "XIII-27",
+        "XIII-28"
+      ],
+      "targetSystems": [
+        "true_self_hall",
+        "legacy_steles",
+        "legacy_ascension"
+      ],
+      "status": "PENDING_CONTENT",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": false,
+      "rewardMintingAllowed": false
+    },
+    {
+      "stageId": "CONTENT-07",
+      "title": "六界重构与独立离线（XIII-29～XIII-31 / RW01..RW06）",
+      "mapIds": [
+        "XIII-29",
+        "XIII-30",
+        "XIII-31"
+      ],
+      "targetSystems": [
+        "world_hub",
+        "world_offline_72h",
+        "transcend_domains"
+      ],
+      "status": "PENDING_CONTENT",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": false,
+      "rewardMintingAllowed": false
+    },
+    {
+      "stageId": "CONTENT-08",
+      "title": "诸世中枢与三大终局（XIII-32～XIII-40）",
+      "mapIds": [
+        "XIII-32",
+        "XIII-33",
+        "XIII-34",
+        "XIII-35",
+        "XIII-36",
+        "XIII-37",
+        "XIII-38",
+        "XIII-39",
+        "XIII-40"
+      ],
+      "targetSystems": [
+        "endings_panel",
+        "hub_xiii_32",
+        "full_playthrough_closure"
+      ],
+      "status": "PENDING_CONTENT",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": false,
+      "rewardMintingAllowed": false
+    }
+  ],
+  "status": "PASS"
+}

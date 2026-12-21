@@ -1,0 +1,20 @@
+{
+  "stage": "XIII-IMPL-5",
+  "branch": "test/xiii-impl-5",
+  "parentCommit": "d23e92e5b41217d42636105799377160c38c3711",
+  "parentTree": "16e79968c388d3e83f57d07d46085ed04819d88c",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "workPackage": "WP-22 / WP-25",
+  "status": "BLOCKED_NO_BROWSER_BINARY_ON_RUNNER",
+  "v13BrowserSmokeVerified": false,
+  "targetViewports": [
+    "390x844",
+    "768x1024",
+    "1280x720",
+    "1440x900",
+    "1920x1080"
+  ],
+  "cssResponsiveMediaQueriesImplemented": true,
+  "cssFile": "src/components/volume13/v13Theme.css",
+  "reason": "Neither Chromium/Chrome, Microsoft Edge, Firefox, nor Playwright browser binaries are installed on this runner environment; headless browser execution is honestly marked BLOCKED rather than fabricated."
+}

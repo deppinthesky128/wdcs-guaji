@@ -1,0 +1,35 @@
+{
+  "stage": "XIII-IMPL-5",
+  "branch": "test/xiii-impl-5",
+  "parentCommit": "d23e92e5b41217d42636105799377160c38c3711",
+  "parentTree": "16e79968c388d3e83f57d07d46085ed04819d88c",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "workPackage": "WP-00-A",
+  "parentReproduction": {
+    "parentAudit": "docs/audits/volume13/impl-4/fb01-first-clear-d14-atomic-results.json",
+    "parentBossFirstClearRecorded": false
+  },
+  "verifiedCommitResult": {
+    "ok": true,
+    "status": "COMMITTED",
+    "d14Issued": true,
+    "bossFirstClearRecorded": true,
+    "firstClearRewardClaimRecorded": true,
+    "q12Granted": true,
+    "e072Granted": true,
+    "e072ActualPaidDaoOrigin": 0,
+    "endingAutoSelected": false,
+    "validatorPassed": true
+  },
+  "negativeControlsVerified": [
+    "d14IssuanceFailure",
+    "bossFirstClearWriteFailure",
+    "rewardWriteFailure",
+    "midPersistFailure",
+    "commitUnknownPendingGuard",
+    "duplicateTxAndRepeatClearBlocked",
+    "offlineFixtureBlocked",
+    "postReloadStaleAttemptBlocked"
+  ],
+  "status": "PASS"
+}

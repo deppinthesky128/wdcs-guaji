@@ -1,0 +1,28 @@
+{
+  "stage": "XIII-IMPL-5",
+  "branch": "test/xiii-impl-5",
+  "parentCommit": "d23e92e5b41217d42636105799377160c38c3711",
+  "parentTree": "16e79968c388d3e83f57d07d46085ed04819d88c",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "workPackage": "WP-27",
+  "risks": [
+    {
+      "id": "R-IMPL5-01",
+      "severity": "MEDIUM",
+      "title": "Headless browser smoke & screenshot verification blocked on current runner",
+      "mitigation": "Honestly recorded as BLOCKED_NO_BROWSER_BINARY_ON_RUNNER with v13BrowserSmokeVerified=false; Vite production build & lazy chunk verified; run browser smoke in Chromium/Playwright-equipped runner."
+    },
+    {
+      "id": "R-IMPL5-02",
+      "severity": "LOW",
+      "title": "CONTENT-01..08 chapters not yet implemented",
+      "mitigation": "All 8 stages and 40 maps strictly gated as PENDING_CONTENT with 0 rewards; fourLayerClosedLoopPassed=false and v13RuntimeVerified=false preserved."
+    },
+    {
+      "id": "R-IMPL5-03",
+      "severity": "LOW",
+      "title": "147 historical V1-V12 TypeScript lint errors",
+      "mitigation": "Zero new TS errors introduced; all 89 V13 modules and IMPL-5 tests compile with 0 TS errors."
+    }
+  ]
+}

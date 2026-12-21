@@ -1,0 +1,69 @@
+{
+  "stage": "XIII-IMPL-5",
+  "branch": "test/xiii-impl-5",
+  "parentCommit": "d23e92e5b41217d42636105799377160c38c3711",
+  "parentTree": "16e79968c388d3e83f57d07d46085ed04819d88c",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "workPackage": "WP-01",
+  "lazyLoadedEntry": "src/components/volume13/Volume13Root.tsx",
+  "topLevelHostEntry": {
+    "id": "volume13",
+    "label": "超脱诸世",
+    "shortLabel": "超脱"
+  },
+  "officialPageCount": 7,
+  "officialPages": [
+    {
+      "id": "overview",
+      "label": "超脱总览",
+      "requiredPermission": "Q1"
+    },
+    {
+      "id": "worlds_atlas",
+      "label": "诸世图鉴",
+      "requiredPermission": "Q1"
+    },
+    {
+      "id": "causal_tree",
+      "label": "因果树",
+      "requiredPermission": "Q3"
+    },
+    {
+      "id": "dao_hall",
+      "label": "大道殿",
+      "requiredPermission": "Q2"
+    },
+    {
+      "id": "authority_hall",
+      "label": "权能殿",
+      "requiredPermission": "Q4"
+    },
+    {
+      "id": "true_self_hall",
+      "label": "真我殿",
+      "requiredPermission": "Q6"
+    },
+    {
+      "id": "world_hub",
+      "label": "诸世中枢",
+      "requiredPermission": "Q7"
+    }
+  ],
+  "uiFiles": [
+    "src/components/volume13/Volume13Root.tsx",
+    "src/components/volume13/hooks/useVolume13Controller.ts",
+    "src/components/volume13/pages/V13AuthorityHallPage.tsx",
+    "src/components/volume13/pages/V13CausalTreePage.tsx",
+    "src/components/volume13/pages/V13DaoHallPage.tsx",
+    "src/components/volume13/pages/V13OverviewPage.tsx",
+    "src/components/volume13/pages/V13TrueSelfHallPage.tsx",
+    "src/components/volume13/pages/V13WorldHubPage.tsx",
+    "src/components/volume13/pages/V13WorldsAtlasPage.tsx",
+    "src/components/volume13/shared/V13CombatHudPanel.tsx",
+    "src/components/volume13/shared/V13EntryConfirmModal.tsx",
+    "src/components/volume13/shared/V13Fb01Modal.tsx",
+    "src/components/volume13/shared/V13FeedbackBanner.tsx"
+  ],
+  "directStateMutationByUiForbidden": true,
+  "status": "PASS"
+}

@@ -1,0 +1,66 @@
+{
+  "stage": "XIII-IMPL-5",
+  "branch": "test/xiii-impl-5",
+  "parentCommit": "d23e92e5b41217d42636105799377160c38c3711",
+  "parentTree": "16e79968c388d3e83f57d07d46085ed04819d88c",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "workPackage": "WP-26",
+  "commands": [
+    {
+      "name": "npm run build",
+      "exitCode": 0,
+      "durationSec": 3.57,
+      "delta": "PASS (Volume13Root lazy chunk isolated)"
+    },
+    {
+      "name": "npm run lint",
+      "exitCode": 1,
+      "tsErrors": 147,
+      "newTsErrors": 0,
+      "delta": "UNCHANGED (147 historical)"
+    },
+    {
+      "name": "npm run test:save-safety",
+      "exitCode": 0,
+      "pass": 17,
+      "total": 17,
+      "delta": "UNCHANGED"
+    },
+    {
+      "name": "npm run test:historical-baselines",
+      "exitCode": 0,
+      "pass": 1,
+      "total": 1,
+      "delta": "UNCHANGED"
+    },
+    {
+      "name": "V12 full closure",
+      "exitCode": 0,
+      "pass": 7,
+      "total": 7,
+      "delta": "UNCHANGED"
+    },
+    {
+      "name": "npm run test:current-gates",
+      "exitCode": 1,
+      "pass": 281,
+      "total": 300,
+      "delta": "UNCHANGED (19 historical)"
+    },
+    {
+      "name": "npm run test:v13-gates",
+      "exitCode": 0,
+      "pass": 557,
+      "total": 557,
+      "delta": "+106 new IMPL-5 tests PASS (451 retained)"
+    },
+    {
+      "name": "npm test",
+      "exitCode": 1,
+      "pass": 368,
+      "total": 405,
+      "delta": "0 V13 regressions (37 deterministic historical V1-V12 fails)"
+    }
+  ],
+  "zeroNewRegressions": true
+}

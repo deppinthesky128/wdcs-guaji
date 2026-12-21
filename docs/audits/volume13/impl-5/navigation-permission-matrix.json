@@ -1,0 +1,56 @@
+{
+  "stage": "XIII-IMPL-5",
+  "branch": "test/xiii-impl-5",
+  "parentCommit": "d23e92e5b41217d42636105799377160c38c3711",
+  "parentTree": "16e79968c388d3e83f57d07d46085ed04819d88c",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "workPackage": "WP-02",
+  "preV12EntryVisible": false,
+  "v12CompletedRequiresManualConfirm": true,
+  "autoEntryForbidden": true,
+  "pages": [
+    {
+      "id": "overview",
+      "label": "超脱总览",
+      "requiredPermission": "Q1"
+    },
+    {
+      "id": "worlds_atlas",
+      "label": "诸世图鉴",
+      "requiredPermission": "Q1"
+    },
+    {
+      "id": "causal_tree",
+      "label": "因果树",
+      "requiredPermission": "Q3"
+    },
+    {
+      "id": "dao_hall",
+      "label": "大道殿",
+      "requiredPermission": "Q2"
+    },
+    {
+      "id": "authority_hall",
+      "label": "权能殿",
+      "requiredPermission": "Q4"
+    },
+    {
+      "id": "true_self_hall",
+      "label": "真我殿",
+      "requiredPermission": "Q6"
+    },
+    {
+      "id": "world_hub",
+      "label": "诸世中枢",
+      "requiredPermission": "Q7"
+    }
+  ],
+  "tierUnlockProgressionVerified": {
+    "Q0": 0,
+    "Q1": 2,
+    "Q4": 5,
+    "Q7": 7,
+    "Q12": 7
+  },
+  "status": "PASS"
+}

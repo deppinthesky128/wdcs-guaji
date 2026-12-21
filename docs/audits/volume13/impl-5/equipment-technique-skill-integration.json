@@ -1,0 +1,43 @@
+{
+  "stage": "XIII-IMPL-5",
+  "branch": "test/xiii-impl-5",
+  "parentCommit": "d23e92e5b41217d42636105799377160c38c3711",
+  "parentTree": "16e79968c388d3e83f57d07d46085ed04819d88c",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "workPackage": "WP-10",
+  "hostEquipmentSlotCount": 19,
+  "hostEquipmentSlotIds": [
+    "helmet",
+    "necklace",
+    "earring",
+    "eyewear",
+    "medal",
+    "belt",
+    "ring1",
+    "ring2",
+    "ring3",
+    "ring4",
+    "ring5",
+    "ring6",
+    "top",
+    "bottom",
+    "shoes",
+    "gloves",
+    "cloak",
+    "shoulder",
+    "weapon"
+  ],
+  "hostRingSlotIds": [
+    "ring1",
+    "ring2",
+    "ring3",
+    "ring4",
+    "ring5",
+    "ring6"
+  ],
+  "maxActivePrimaryV13Rings": 2,
+  "allSixRingsCountFullBaseStats": true,
+  "maxActiveLegacyAscensions": 5,
+  "e072ActualPaidDaoOrigin": 0,
+  "status": "PASS"
+}
