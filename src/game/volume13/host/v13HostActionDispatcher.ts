@@ -13,8 +13,25 @@ import type {
   V13WorldStateMode,
   V13TrueSelfDifficulty,
   V13ActiveDaoBuild,
+  V13AutoExploreStrategyId,
   V13PersistenceAdapter,
 } from '../types';
+import {
+  switchCh1Map,
+  exploreCh1Node,
+  completeCh1MainQuest,
+  completeCh1SideQuest,
+  triggerCh1HiddenEvent,
+  runCh1RepeatableEvent,
+  purchaseCh1OptionalSink,
+  fightCh1Target,
+  deriveCh1CombatPanelFromHost,
+  submitCh1CoreResearchAndGrantQ1,
+  claimCh1DaoFruitDfS01,
+  executeCh1T01Breakthrough,
+  completeCh1ChapterClosure,
+  settleCh1OfflineAndAutoExplore,
+} from '../content/ch1/ch1Engine';
 import { createDefaultVolume13State } from '../state/defaultState';
 import type { V13StorageBackend } from '../adapters/backupAndImport';
 import {
@@ -361,7 +378,20 @@ export type V13HostDomainAction =
   | { readonly type: 'TOGGLE_OR_TICK_AUTOMATION'; readonly config: V13AutomationConfig; readonly ctx: V13AutomationTickContext }
   | { readonly type: 'COMBAT_COUNTER_OR_FB01'; readonly mode: 'enter_map_combat'; readonly mapId: string }
   | { readonly type: 'COMBAT_COUNTER_OR_FB01'; readonly mode: 'run_fb01'; readonly profile: V13CombatPlayerProfile; readonly isOnlineRealRun: boolean; readonly txId: string; readonly timestamp: number }
-  | { readonly type: 'RECONCILE_SAVE_RECOVERY'; readonly resolution: 'CONFIRMED_ON_STORAGE' | 'CONFIRMED_ROLLED_BACK' };
+  | { readonly type: 'RECONCILE_SAVE_RECOVERY'; readonly resolution: 'CONFIRMED_ON_STORAGE' | 'CONFIRMED_ROLLED_BACK' }
+  | { readonly type: 'CH1_SWITCH_MAP'; readonly mapId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH1_EXPLORE_NODE'; readonly nodeId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH1_COMPLETE_MAIN_QUEST'; readonly questId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH1_COMPLETE_SIDE_QUEST'; readonly questId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH1_TRIGGER_HIDDEN_EVENT'; readonly eventId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH1_RUN_REPEATABLE_EVENT'; readonly eventId: string; readonly cycleKey: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH1_PURCHASE_OPTIONAL_SINK'; readonly sinkId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH1_FIGHT_TARGET'; readonly targetId: string; readonly isBoss: boolean; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH1_SUBMIT_CORE_RESEARCH_Q1'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH1_CLAIM_DAO_FRUIT_DF_S01'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH1_EXECUTE_T01_BREAKTHROUGH'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH1_COMPLETE_CLOSURE'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH1_SETTLE_OFFLINE_AUTO'; readonly nowMs: number; readonly strategy: V13AutoExploreStrategyId; readonly txId: string };
 
 export interface V13HostDomainActionResult {
   readonly ok: boolean;
@@ -1310,6 +1340,126 @@ export function dispatchV13HostDomainAction(
         res.feedback,
         opts.hostPersistenceAdapter
       );
+    }
+
+    case 'CH1_SWITCH_MAP': {
+      const r = switchCh1Map(v13, { mapId: action.mapId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch1Engine.switchCh1Map', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH1_SWITCH_MAP', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch1Engine.switchCh1Map', buildV13UserFeedback('OK', r.summary ?? `已切换至 ${action.mapId}`), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH1_EXPLORE_NODE': {
+      const r = exploreCh1Node(v13, { nodeId: action.nodeId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch1Engine.exploreCh1Node', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH1_EXPLORE_NODE', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch1Engine.exploreCh1Node', buildV13UserFeedback('OK', r.summary ?? '探索节点成功'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH1_COMPLETE_MAIN_QUEST': {
+      const r = completeCh1MainQuest(v13, { questId: action.questId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch1Engine.completeCh1MainQuest', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH1_MAIN_QUEST', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch1Engine.completeCh1MainQuest', buildV13UserFeedback('OK', r.summary ?? '主线任务已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH1_COMPLETE_SIDE_QUEST': {
+      const r = completeCh1SideQuest(v13, { questId: action.questId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch1Engine.completeCh1SideQuest', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH1_SIDE_QUEST', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch1Engine.completeCh1SideQuest', buildV13UserFeedback('OK', r.summary ?? '支线任务已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH1_TRIGGER_HIDDEN_EVENT': {
+      const r = triggerCh1HiddenEvent(v13, { eventId: action.eventId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch1Engine.triggerCh1HiddenEvent', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH1_HIDDEN_EVENT', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch1Engine.triggerCh1HiddenEvent', buildV13UserFeedback('OK', r.summary ?? '隐藏事件已触发'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH1_RUN_REPEATABLE_EVENT': {
+      const r = runCh1RepeatableEvent(v13, { eventId: action.eventId, cycleKey: action.cycleKey, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch1Engine.runCh1RepeatableEvent', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH1_REPEATABLE_EVENT', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch1Engine.runCh1RepeatableEvent', buildV13UserFeedback('OK', r.summary ?? '可重复事件已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH1_PURCHASE_OPTIONAL_SINK': {
+      const r = purchaseCh1OptionalSink(v13, { sinkId: action.sinkId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch1Engine.purchaseCh1OptionalSink', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH1_OPTIONAL_SINK', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch1Engine.purchaseCh1OptionalSink', buildV13UserFeedback('OK', r.summary ?? '可选研习已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH1_FIGHT_TARGET': {
+      const panel = deriveCh1CombatPanelFromHost(hostState);
+      const r = fightCh1Target(v13, { targetId: action.targetId, isBoss: action.isBoss, panel, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch1Engine.fightCh1Target', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH1_COMBAT', r.errorDetail ?? undefined), detail: { combat: r.combat } };
+      }
+      const fin = finalizeHostMutation(hostState, r.state, action.type, 'ch1Engine.fightCh1Target', buildV13UserFeedback('OK', `${r.summary ?? '战斗胜利'}（阶段：${r.combat.phasesTriggered.join('→')}，用时 ${r.combat.durationSec}s）`), opts.hostPersistenceAdapter);
+      return { ...fin, detail: { combat: r.combat } };
+    }
+
+    case 'CH1_SUBMIT_CORE_RESEARCH_Q1': {
+      const r = submitCh1CoreResearchAndGrantQ1(v13, { txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch1Engine.submitCh1CoreResearchAndGrantQ1', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH1_Q1', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch1Engine.submitCh1CoreResearchAndGrantQ1', buildV13UserFeedback('OK', r.summary ?? '已获得 Q1 权限'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH1_CLAIM_DAO_FRUIT_DF_S01': {
+      const r = claimCh1DaoFruitDfS01(v13, { txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch1Engine.claimCh1DaoFruitDfS01', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH1_DF_S01', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch1Engine.claimCh1DaoFruitDfS01', buildV13UserFeedback('OK', r.summary ?? '已领取 DF_S01 道果'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH1_EXECUTE_T01_BREAKTHROUGH': {
+      const r = executeCh1T01Breakthrough(hostState, {
+        txId: action.txId,
+        timestamp: action.timestamp,
+        hostPersistenceAdapter: opts.hostPersistenceAdapter,
+      });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch1Engine.executeCh1T01Breakthrough', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH1_T01', r.errorDetail ?? undefined) };
+      }
+      const nextHost: GameState = { ...hostState, volume13: r.state };
+      return {
+        ok: true,
+        actionType: action.type,
+        domainService: 'ch1Engine.executeCh1T01Breakthrough',
+        persisted: Boolean(opts.hostPersistenceAdapter),
+        hostState: nextHost,
+        state: r.state,
+        feedback: buildV13UserFeedback('OK', r.summary ?? '成功突破至 T01 祭道圆满'),
+        detail: { copperDeducted: r.copperDeducted ?? 0 },
+      };
+    }
+
+    case 'CH1_COMPLETE_CLOSURE': {
+      const r = completeCh1ChapterClosure(v13, { txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch1Engine.completeCh1ChapterClosure', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH1_CLOSURE', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch1Engine.completeCh1ChapterClosure', buildV13UserFeedback('OK', r.summary ?? '第一篇「高原余烬」已正式闭环'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH1_SETTLE_OFFLINE_AUTO': {
+      const r = settleCh1OfflineAndAutoExplore(v13, { nowMs: action.nowMs, strategy: action.strategy, txId: action.txId });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch1Engine.settleCh1OfflineAndAutoExplore', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH1_OFFLINE', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch1Engine.settleCh1OfflineAndAutoExplore', buildV13UserFeedback('OK', r.summary ?? '离线结算已完成'), opts.hostPersistenceAdapter);
     }
   }
 }

@@ -1,0 +1,14 @@
+{
+  "stage": "Stage XIII-CONTENT-01",
+  "authorizedScope": "CONTENT-01_ONLY",
+  "parentBranch": "origin/test/xiii-impl-5-r1",
+  "parentCommit": "379e0e162eea1a4b995564f4e1356ba5974a133d",
+  "parentTree": "3f871804817911163f8012f7e9ff18e8b4d0f215",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "branch": "test/xiii-content-01",
+  "v13Content01RuntimeVerified": true,
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "content02To08Status": "PENDING_CONTENT",
+  "hiddenMapsStatus": "PENDING_CONTENT"
+}

@@ -263,6 +263,25 @@ export interface V13CorruptionDiagnostic {
   message: string;
 }
 
+export interface V13Ch1ContentState {
+  unlockedMapIds: ('XIII-01' | 'XIII-02' | 'XIII-03' | 'XIII-04')[];
+  activeMapId: 'XIII-01' | 'XIII-02' | 'XIII-03' | 'XIII-04';
+  completedNodeIds: string[];
+  completedMainQuestIds: string[];
+  completedSideQuestIds: string[];
+  triggeredHiddenEventIds: string[];
+  repeatableEventCounts: Record<string, number>;
+  defeatedMonsterCounts: Record<string, number>;
+  defeatedBossCounts: Record<string, number>;
+  optionalSinkPurchases: Record<string, number>;
+  coreResearchCompleted: boolean;
+  dfS01SubItemsCompleted: string[];
+  chapterClosed: boolean;
+  lastOfflineSettledAt: number;
+  lastAutoExploreStrategy: V13AutoExploreStrategyId;
+  recentLogs: string[];
+}
+
 export interface V13QuarantineRecord {
   quarantined: boolean;
   reason: string | null;
@@ -367,6 +386,7 @@ export interface Volume13State {
   };
   combatTransient: V13CombatTransientState;
   uiPreferences: V13UiPreferencesState;
+  ch1Content?: V13Ch1ContentState;
   quarantine?: V13QuarantineRecord;
 }
 

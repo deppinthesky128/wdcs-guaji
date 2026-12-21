@@ -10,9 +10,11 @@ import type { GameState } from '../../types';
 import {
   Volume13State,
   V13PermissionLevel,
+  V13Ch1ContentState,
   V13_HOST_EQUIPMENT_SLOT_IDS,
   V13HostEquipmentSlotId,
 } from '../types';
+import { getCh1ContentState } from '../content/ch1/ch1Engine';
 import { V13_STAGE_CONFIG_MAP } from '../domain/realmConfig';
 import {
   evaluateV13EntryEligibility,
@@ -163,6 +165,8 @@ export interface V13UiViewModel {
   readonly daoExp: string;
   readonly daoFruit: number;
   readonly currencies: Volume13State['currencies'];
+  readonly bossFirstClear: readonly string[];
+  readonly ch1Content: V13Ch1ContentState;
   readonly pages: readonly V13PageAccessState[];
   readonly contentContracts: readonly V13ContentStageContract[];
   readonly hiddenMaps: readonly V13HiddenMapEntry[];
@@ -268,6 +272,8 @@ export function buildV13UiViewModel(
     daoExp: state.daoExp,
     daoFruit: state.daoFruit,
     currencies: { ...state.currencies },
+    bossFirstClear: [...(state.permanentClaims?.bossFirstClear ?? [])],
+    ch1Content: getCh1ContentState(state),
     pages: evaluateV13NavigationMatrix(state),
     contentContracts: V13_CONTENT_INTEGRATION_CONTRACTS,
     hiddenMaps: V13_HIDDEN_MAP_ENTRIES,

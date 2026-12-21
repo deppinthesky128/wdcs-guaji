@@ -1,0 +1,52 @@
+{
+  "target": "dist/ (production build)",
+  "chromiumEngine": "Playwright Chromium",
+  "consoleErrorsCount": 0,
+  "pageErrorsCount": 0,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "clickedEnterGame": true,
+  "clickedV13Tab": true,
+  "clickedAtlasSubpage": true,
+  "clickedExploreNodeAction": false,
+  "viewports": [
+    {
+      "viewport": "390x844",
+      "screenshot": "viewport-390x844.png",
+      "bodyTextLength": 2949,
+      "horizontalOverflow": false,
+      "placeholderMatches": []
+    },
+    {
+      "viewport": "768x1024",
+      "screenshot": "viewport-768x1024.png",
+      "bodyTextLength": 2949,
+      "horizontalOverflow": false,
+      "placeholderMatches": []
+    },
+    {
+      "viewport": "1024x768",
+      "screenshot": "viewport-1024x768.png",
+      "bodyTextLength": 3670,
+      "horizontalOverflow": false,
+      "placeholderMatches": []
+    },
+    {
+      "viewport": "1280x800",
+      "screenshot": "viewport-1280x800.png",
+      "bodyTextLength": 3670,
+      "horizontalOverflow": false,
+      "placeholderMatches": []
+    },
+    {
+      "viewport": "1440x900",
+      "screenshot": "viewport-1440x900.png",
+      "bodyTextLength": 3670,
+      "horizontalOverflow": false,
+      "placeholderMatches": []
+    }
+  ],
+  "overviewSample": "武道长生录\n存档 1\n凡人武侠界 · 战力 51.22京\n角色总览\n+5\n世界地图\n潜龙榜\n古迹探索\n虚神界\n三千道州\n九天帝关\n异域王族\n边荒战局\n仙域葬土\n终极古地\n诡异高原\n超脱诸世\n挂机战斗\n境界修炼\n天赋神通\n仙途道树\n古史人物\n6\n生活采集\n工坊制作\n角色装备\n行囊仓库\n武学功法\n江湖任务\n宗门势力\n灵兽图鉴\n系统设置\n音效：开\n暂停 (Esc)\n【超脱诸世】 · 第十三卷\n宿主权威与 8 章 32 正式地图 / 8 隐藏地图 / 6 独立重构世界契约已就绪 · 章节剧情待 CONTENT-01～08 实装\nT00 · Q0\n超脱总览\n诸世图鉴\n大道殿 (Q2·预览)\n因果树 (Q4·预览)\n权能殿 (Q4·预览)\n真我殿 (Q6·预览)\n诸世中枢 (Q7·预览)\n超脱境界与权限总览\n当前境界：T00 · 祭道稳固\n当前权限：Q0\n超脱道验：0\n道果数量：0\n最高结局：尚未抉择\n手动突破至 T01\n自动探索：已关闭\n第一篇「高原余烬」进度总览（OPEN）\n当前所在地图：XIII-01（已解锁 1 / 4 张正式地图）\n探索节点：0 / 48 · 核心采样：0 / 4\n主线任务：0 / 8 · 支线：0 / 9 · 隐藏事件：0 / 4\n首领首胜：0 / 4（RB01～RB03、CB01） · 章节状态：进行中\n呈交核心研究（晋升 Q1）\n结算道果 DF_S01 (+26)\n收束第一篇闭环\n第十三卷资源与存档健康\n大道本源：0 · 虚无精华：0\n因果碎片：0 · 岁月晶核：0\n太初本源：0 · 界心：0\n超脱印记：0 · 真我印记：0\n存档体积：4206 B / 目标",
+  "atlasSample": "武道长生录\n存档 1\n凡人武侠界 · 战力 51.22京\n角色总览\n+5\n世界地图\n潜龙榜\n古迹探索\n虚神界\n三千道州\n九天帝关\n异域王族\n边荒战局\n仙域葬土\n终极古地\n诡异高原\n超脱诸世\n挂机战斗\n境界修炼\n天赋神通\n仙途道树\n古史人物\n6\n生活采集\n工坊制作\n角色装备\n行囊仓库\n武学功法\n江湖任务\n宗门势力\n灵兽图鉴\n系统设置\n音效：开\n暂停 (Esc)\n【超脱诸世】 · 第十三卷\n宿主权威与 8 章 32 正式地图 / 8 隐藏地图 / 6 独立重构世界契约已就绪 · 章节剧情待 CONTENT-01～08 实装\nT00 · Q0\n超脱总览\n诸世图鉴\n大道殿 (Q2·预览)\n因果树 (Q4·预览)\n权能殿 (Q4·预览)\n真我殿 (Q6·预览)\n诸世中枢 (Q7·预览)\n第一篇「高原余烬」实战探索工作台（CONTENT-01 · OPEN）\n全卷契约：8 篇（正式地图 32 张 / 464 正式节点 + 独立隐藏地图 8 张 / 96 节点 = 560 节点） · 当前仅开放第一篇「高原余烬」（XIII-01～XIII-04）\n进度：探索节点 0/48 · 主线 0/8 · 支线 0/9 · 隐藏事件 0/4 · 权限 Q0 · 境界 T00 · 道果 0\nXIII-01 高原寂灭之墟 (0/10)\nXIII-02 黑暗祭坛残界 (0/12) [未解锁]\nXIII-03 万古无声之地 (0/12) [未解锁]\nXIII-04 铜棺遗迹 (0/14) [未解锁]\nXIII-01 · 高原寂灭之墟（厄土崩碎后的寂灭灰原）：第十二卷「斩碎源头」之后，十大始祖彻底寂灭，高原不再扩",
+  "passed": true
+}

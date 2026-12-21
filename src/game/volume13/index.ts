@@ -71,3 +71,7 @@ export * from './domain/endings/endingService';
 
 // Stage XIII-IMPL-5: Host Integration Bridge, Automation, Dual-Track Offline, Save Coordinator & Content Contract
 export * from './host';
+
+// Stage XIII-CONTENT-01: Acyclic Dependency Graph & Chapter 1「高原余烬」Full Content
+export * from './domain/v13ProgressionDependencyGraph';
+export * from './content/ch1';

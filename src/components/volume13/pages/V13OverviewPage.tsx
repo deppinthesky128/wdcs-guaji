@@ -41,6 +41,10 @@ export const V13OverviewPage: React.FC<Props> = ({
   onToggleAutomation,
 }) => {
   const nextStage = NEXT_STAGE_MAP[vm.realmStage];
+  const ch1 = vm.ch1Content;
+  const ch1BossClearedCount = ['RB01', 'RB02', 'RB03', 'CB01'].filter((id) =>
+    vm.bossFirstClear.includes(id)
+  ).length;
 
   return (
     <div className="v13-grid" data-testid="v13-page-overview">
@@ -60,12 +64,18 @@ export const V13OverviewPage: React.FC<Props> = ({
               className="v13-btn"
               data-testid="v13-btn-realm-breakthrough"
               onClick={() =>
-                onDispatchAction({
-                  type: 'REALM_BREAKTHROUGH',
-                  targetStage: nextStage,
-                  txId: `tx_ui_bt_${nextStage}_${Date.now()}`,
-                  timestamp: Date.now(),
-                })
+                vm.realmStage === 'T00'
+                  ? onDispatchAction({
+                      type: 'CH1_EXECUTE_T01_BREAKTHROUGH',
+                      txId: `tx_ui_ch1_bt_T01_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  : onDispatchAction({
+                      type: 'REALM_BREAKTHROUGH',
+                      targetStage: nextStage,
+                      txId: `tx_ui_bt_${nextStage}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
               }
             >
               手动突破至 {nextStage}
@@ -80,6 +90,60 @@ export const V13OverviewPage: React.FC<Props> = ({
             }
           >
             自动探索：{automationConfig.enabled ? '已开启' : '已关闭'}
+          </button>
+        </div>
+      </div>
+
+      <div className="v13-card" data-testid="v13-ch1-overview-card">
+        <h3>第一篇「高原余烬」进度总览（OPEN）</h3>
+        <div style={{ fontSize: '0.85rem', lineHeight: 1.7 }}>
+          <div>当前所在地图：{ch1.activeMapId}（已解锁 {ch1.unlockedMapIds.length} / 4 张正式地图）</div>
+          <div>探索节点：{ch1.completedNodeIds.length} / 48 · 核心采样：{ch1.dfS01SubItemsCompleted.length} / 4</div>
+          <div>主线任务：{ch1.completedMainQuestIds.length} / 8 · 支线：{ch1.completedSideQuestIds.length} / 9 · 隐藏事件：{ch1.triggeredHiddenEventIds.length} / 4</div>
+          <div>首领首胜：{ch1BossClearedCount} / 4（RB01～RB03、CB01） · 章节状态：{ch1.chapterClosed ? '已闭环' : '进行中'}</div>
+        </div>
+        <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+          <button
+            type="button"
+            className="v13-btn"
+            data-testid="v13-overview-btn-q1"
+            onClick={() =>
+              onDispatchAction({
+                type: 'CH1_SUBMIT_CORE_RESEARCH_Q1',
+                txId: `tx_ov_q1_${Date.now()}`,
+                timestamp: Date.now(),
+              })
+            }
+          >
+            呈交核心研究（晋升 Q1）
+          </button>
+          <button
+            type="button"
+            className="v13-btn"
+            data-testid="v13-overview-btn-dfs01"
+            onClick={() =>
+              onDispatchAction({
+                type: 'CH1_CLAIM_DAO_FRUIT_DF_S01',
+                txId: `tx_ov_df_${Date.now()}`,
+                timestamp: Date.now(),
+              })
+            }
+          >
+            结算道果 DF_S01 (+26)
+          </button>
+          <button
+            type="button"
+            className="v13-btn"
+            data-testid="v13-overview-btn-closure"
+            onClick={() =>
+              onDispatchAction({
+                type: 'CH1_COMPLETE_CLOSURE',
+                txId: `tx_ov_close_${Date.now()}`,
+                timestamp: Date.now(),
+              })
+            }
+          >
+            收束第一篇闭环
           </button>
         </div>
       </div>

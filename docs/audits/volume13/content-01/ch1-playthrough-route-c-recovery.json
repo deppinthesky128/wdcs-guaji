@@ -1,0 +1,850 @@
+{
+  "routeName": "C",
+  "stepsCount": 71,
+  "validSchema": true,
+  "finalState": {
+    "realmStage": "T01",
+    "authorityTier": "Q1",
+    "daoFruit": 26,
+    "daoExp": "7550000",
+    "currencies": {
+      "dao_origin": 262,
+      "primal_source": 2,
+      "time_crystal": 0,
+      "karma_shard": 0,
+      "void_essence": 0,
+      "true_self_mark": 0,
+      "world_heart": 0,
+      "transcend_mark": 0
+    },
+    "ch1": {
+      "unlockedMapIds": [
+        "XIII-01",
+        "XIII-02",
+        "XIII-03",
+        "XIII-04"
+      ],
+      "activeMapId": "XIII-04",
+      "completedNodeIds": [
+        "CH1_N01",
+        "CH1_N02",
+        "CH1_N03",
+        "CH1_N04",
+        "CH1_N05",
+        "CH1_N06",
+        "CH1_N07",
+        "CH1_N08",
+        "CH1_N09",
+        "CH1_N10",
+        "CH1_N11",
+        "CH1_N12",
+        "CH1_N13",
+        "CH1_N14",
+        "CH1_N15",
+        "CH1_N16",
+        "CH1_N17",
+        "CH1_N18",
+        "CH1_N19",
+        "CH1_N20",
+        "CH1_N21",
+        "CH1_N22",
+        "CH1_N23",
+        "CH1_N24",
+        "CH1_N25",
+        "CH1_N26",
+        "CH1_N27",
+        "CH1_N28",
+        "CH1_N29",
+        "CH1_N30",
+        "CH1_N31",
+        "CH1_N32",
+        "CH1_N33",
+        "CH1_N34",
+        "CH1_N35",
+        "CH1_N36",
+        "CH1_N37",
+        "CH1_N38",
+        "CH1_N39",
+        "CH1_N40",
+        "CH1_N41",
+        "CH1_N42",
+        "CH1_N43",
+        "CH1_N44",
+        "CH1_N45",
+        "CH1_N46",
+        "CH1_N47",
+        "CH1_N48"
+      ],
+      "completedMainQuestIds": [
+        "MQ_CH1_01",
+        "MQ_CH1_02",
+        "MQ_CH1_03",
+        "MQ_CH1_04",
+        "MQ_CH1_05",
+        "MQ_CH1_06",
+        "MQ_CH1_07",
+        "MQ_CH1_08"
+      ],
+      "completedSideQuestIds": [],
+      "triggeredHiddenEventIds": [],
+      "repeatableEventCounts": {
+        "RE_CH1_04": 1
+      },
+      "defeatedMonsterCounts": {},
+      "defeatedBossCounts": {
+        "RB01": 1,
+        "RB02": 1,
+        "RB03": 1,
+        "CB01": 1
+      },
+      "optionalSinkPurchases": {
+        "CH1_SINK_EMBER_TEMPER": 1,
+        "CH1_SINK_BRONZE_RESONANCE": 1
+      },
+      "coreResearchCompleted": true,
+      "dfS01SubItemsCompleted": [
+        "DF_S01_SUB_XIII01",
+        "DF_S01_SUB_XIII02",
+        "DF_S01_SUB_XIII03",
+        "DF_S01_SUB_XIII04"
+      ],
+      "chapterClosed": true,
+      "lastOfflineSettledAt": 1760021616800,
+      "lastAutoExploreStrategy": "resource_first",
+      "recentLogs": [
+        "第一篇「高原余烬」完整收束！第二篇「万古岁月」处于 PENDING_CONTENT，待后续章节开放。",
+        "离线/自动探索结算（策略:resource_first，封顶 1.0h，+6道源/+0原初本源）。",
+        "完成可重复事件「铜锈微尘采集」(+26道源,+2原初本源)。",
+        "完成可选淬炼「青铜残纹拓印研习」(-120道源,-6原初本源)。",
+        "完成可选淬炼「余烬淬道炉」(-80道源,-4原初本源)。",
+        "主线完成「原初问心·击败章节首领 CB01」。",
+        "击败首领「原初残念」(P1→P2→P3，用时 86s，首胜+60道源/+4原初本源)。",
+        "第一篇核心研究通过验证，正式晋升至 Q1 权限！",
+        "主线完成「青铜外迹·完成第一篇核心研究」。",
+        "探索节点「铜棺遗迹核心采样点」(+5道源,+1原初本源)。",
+        "探索节点「原初残念封域」(+5道源)。",
+        "探索节点「铜棺印记祭坛」(+5道源)。",
+        "探索节点「问心青铜阶」(+5道源)。",
+        "探索节点「原初法则星盘」(+5道源)。",
+        "探索节点「青铜卫影回廊」(+5道源)。",
+        "探索节点「诸世微光缝隙」(+5道源)。",
+        "探索节点「无名枯药圃」(+5道源)。",
+        "探索节点「祭道试剑石」(+5道源)。",
+        "探索节点「古纹共振柱」(+5道源)。",
+        "探索节点「原初折痕峡谷」(+5道源)。"
+      ]
+    }
+  },
+  "trace": [
+    {
+      "step": "explore_CH1_N01",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 5,
+      "primalSource": 0,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N02",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 10,
+      "primalSource": 0,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N03",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 15,
+      "primalSource": 0,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N04",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 20,
+      "primalSource": 0,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N05",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 25,
+      "primalSource": 0,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N06",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 30,
+      "primalSource": 0,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N07",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 35,
+      "primalSource": 0,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N08",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 40,
+      "primalSource": 0,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N09",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 45,
+      "primalSource": 0,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N10",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 50,
+      "primalSource": 1,
+      "daoFruit": 0
+    },
+    {
+      "step": "MQ_CH1_01",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 70,
+      "primalSource": 2,
+      "daoFruit": 0
+    },
+    {
+      "step": "RB01",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 100,
+      "primalSource": 4,
+      "daoFruit": 0
+    },
+    {
+      "step": "MQ_CH1_02",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 120,
+      "primalSource": 5,
+      "daoFruit": 0
+    },
+    {
+      "step": "switch_XIII-02",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 120,
+      "primalSource": 5,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N11",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 125,
+      "primalSource": 5,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N12",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 130,
+      "primalSource": 5,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N13",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 135,
+      "primalSource": 5,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N14",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 140,
+      "primalSource": 5,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N15",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 145,
+      "primalSource": 5,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N16",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 150,
+      "primalSource": 5,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N17",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 155,
+      "primalSource": 5,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N18",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 160,
+      "primalSource": 5,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N19",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 165,
+      "primalSource": 5,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N20",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 170,
+      "primalSource": 5,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N21",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 175,
+      "primalSource": 5,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N22",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 180,
+      "primalSource": 6,
+      "daoFruit": 0
+    },
+    {
+      "step": "MQ_CH1_03",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 200,
+      "primalSource": 7,
+      "daoFruit": 0
+    },
+    {
+      "step": "RB02",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 230,
+      "primalSource": 9,
+      "daoFruit": 0
+    },
+    {
+      "step": "MQ_CH1_04",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 250,
+      "primalSource": 10,
+      "daoFruit": 0
+    },
+    {
+      "step": "switch_XIII-03",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 250,
+      "primalSource": 10,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N23",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 255,
+      "primalSource": 10,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N24",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 260,
+      "primalSource": 10,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N25",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 265,
+      "primalSource": 10,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N26",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 270,
+      "primalSource": 10,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N27",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 275,
+      "primalSource": 10,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N28",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 280,
+      "primalSource": 10,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N29",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 285,
+      "primalSource": 10,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N30",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 290,
+      "primalSource": 10,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N31",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 295,
+      "primalSource": 10,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N32",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 300,
+      "primalSource": 10,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N33",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 305,
+      "primalSource": 10,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N34",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 310,
+      "primalSource": 11,
+      "daoFruit": 0
+    },
+    {
+      "step": "MQ_CH1_05",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 330,
+      "primalSource": 12,
+      "daoFruit": 0
+    },
+    {
+      "step": "RB03",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 360,
+      "primalSource": 14,
+      "daoFruit": 0
+    },
+    {
+      "step": "MQ_CH1_06",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 380,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "switch_XIII-04",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 380,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N35",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 385,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N36",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 390,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N37",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 395,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N38",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 400,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N39",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 405,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N40",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 410,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N41",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 415,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N42",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 420,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N43",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 425,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N44",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 430,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N45",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 435,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N46",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 440,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N47",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 445,
+      "primalSource": 15,
+      "daoFruit": 0
+    },
+    {
+      "step": "explore_CH1_N48",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 450,
+      "primalSource": 16,
+      "daoFruit": 0
+    },
+    {
+      "step": "MQ_CH1_07",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q0",
+      "daoOrigin": 470,
+      "primalSource": 17,
+      "daoFruit": 0
+    },
+    {
+      "step": "SUBMIT_Q1",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q1",
+      "daoOrigin": 470,
+      "primalSource": 17,
+      "daoFruit": 0
+    },
+    {
+      "step": "CLAIM_DF_S01",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q1",
+      "daoOrigin": 470,
+      "primalSource": 17,
+      "daoFruit": 26
+    },
+    {
+      "step": "CB01",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q1",
+      "daoOrigin": 530,
+      "primalSource": 21,
+      "daoFruit": 26
+    },
+    {
+      "step": "MQ_CH1_08",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q1",
+      "daoOrigin": 550,
+      "primalSource": 22,
+      "daoFruit": 26
+    },
+    {
+      "step": "SINK_1",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q1",
+      "daoOrigin": 470,
+      "primalSource": 18,
+      "daoFruit": 26
+    },
+    {
+      "step": "SINK_2",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q1",
+      "daoOrigin": 350,
+      "primalSource": 12,
+      "daoFruit": 26
+    },
+    {
+      "step": "REPEAT_RE04",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q1",
+      "daoOrigin": 376,
+      "primalSource": 14,
+      "daoFruit": 26
+    },
+    {
+      "step": "OFFLINE_6H",
+      "ok": true,
+      "code": "OK",
+      "stage": "T00",
+      "perm": "Q1",
+      "daoOrigin": 382,
+      "primalSource": 14,
+      "daoFruit": 26
+    },
+    {
+      "step": "BREAKTHROUGH_T01",
+      "ok": true,
+      "code": "OK",
+      "stage": "T01",
+      "perm": "Q1",
+      "daoOrigin": 262,
+      "primalSource": 2,
+      "daoFruit": 26
+    },
+    {
+      "step": "CHAPTER_CLOSURE",
+      "ok": true,
+      "code": "OK",
+      "stage": "T01",
+      "perm": "Q1",
+      "daoOrigin": 262,
+      "primalSource": 2,
+      "daoFruit": 26
+    }
+  ]
+}

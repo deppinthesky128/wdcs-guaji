@@ -1,0 +1,51 @@
+{
+  "stage": "Stage XIII-CONTENT-01",
+  "checkedPages": [
+    "V13OverviewPage",
+    "V13WorldsAtlasPage"
+  ],
+  "clickedV13Tab": true,
+  "clickedAtlasSubpage": true,
+  "clickedExploreNodeAction": false,
+  "overviewContainsPlateauEmbers": true,
+  "atlasContainsCh1Maps": true,
+  "totalPlaceholderMatches": 0,
+  "zeroPlaceholdersVerified": true,
+  "viewports": [
+    {
+      "viewport": "390x844",
+      "screenshot": "viewport-390x844.png",
+      "bodyTextLength": 2949,
+      "horizontalOverflow": false,
+      "placeholderMatches": []
+    },
+    {
+      "viewport": "768x1024",
+      "screenshot": "viewport-768x1024.png",
+      "bodyTextLength": 2949,
+      "horizontalOverflow": false,
+      "placeholderMatches": []
+    },
+    {
+      "viewport": "1024x768",
+      "screenshot": "viewport-1024x768.png",
+      "bodyTextLength": 3670,
+      "horizontalOverflow": false,
+      "placeholderMatches": []
+    },
+    {
+      "viewport": "1280x800",
+      "screenshot": "viewport-1280x800.png",
+      "bodyTextLength": 3670,
+      "horizontalOverflow": false,
+      "placeholderMatches": []
+    },
+    {
+      "viewport": "1440x900",
+      "screenshot": "viewport-1440x900.png",
+      "bodyTextLength": 3670,
+      "horizontalOverflow": false,
+      "placeholderMatches": []
+    }
+  ]
+}

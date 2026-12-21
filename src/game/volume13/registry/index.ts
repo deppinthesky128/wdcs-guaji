@@ -126,9 +126,20 @@ export const V13Registry = {
     return false;
   },
   isBudgetPlaceholderClaimId: (category: string, claimId: string): boolean => {
-    if (category === 'bossFirstClear') return V13Registry.classifyContentId('boss', claimId) === 'FROZEN_UNOPENED_PLACEHOLDER';
+    if (category === 'bossFirstClear') {
+      // D36: CONTENT-01 Chapter 1 formal bosses are officially open and claimable in production
+      if (claimId === 'RB01' || claimId === 'RB02' || claimId === 'RB03' || claimId === 'CB01') {
+        return false;
+      }
+      return V13Registry.classifyContentId('boss', claimId) === 'FROZEN_UNOPENED_PLACEHOLDER';
+    }
     if (category === 'steleReward') return V13Registry.classifyContentId('stele', claimId) === 'FROZEN_UNOPENED_PLACEHOLDER';
-    if (category === 'uniqueExplore') return V13Registry.classifyContentId('map', claimId) === 'FROZEN_UNOPENED_PLACEHOLDER';
+    if (category === 'uniqueExplore') {
+      if (claimId === 'XIII-01' || claimId === 'XIII-02' || claimId === 'XIII-03' || claimId === 'XIII-04') {
+        return false;
+      }
+      return V13Registry.classifyContentId('map', claimId) === 'FROZEN_UNOPENED_PLACEHOLDER';
+    }
     if (equipSet.has(claimId)) return V13Registry.classifyContentId('equipment', claimId) === 'FROZEN_UNOPENED_PLACEHOLDER';
     if (trialSet.has(claimId)) return V13Registry.classifyContentId('trial', claimId) === 'FROZEN_UNOPENED_PLACEHOLDER';
     return false;

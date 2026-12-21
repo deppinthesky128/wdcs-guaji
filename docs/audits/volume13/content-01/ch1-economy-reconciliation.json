@@ -1,0 +1,25 @@
+{
+  "frozenT01DaoOriginIncome": 550,
+  "frozenT01DaoOriginCost": 120,
+  "frozenT01DaoOriginBalance": 430,
+  "frozenT01PrimalSourceIncome": 22,
+  "frozenT01PrimalSourceCost": 12,
+  "frozenT01PrimalSourceBalance": 10,
+  "actualFormalMainlineDaoOriginIncome": 550,
+  "actualFormalMainlinePrimalSourceIncome": 22,
+  "actualFormalMainlineDaoExpIncome": "21000000",
+  "breakdown": {
+    "explorationNodesDaoOrigin": 240,
+    "explorationNodesPrimalSource": 4,
+    "mainQuestsDaoOrigin": 160,
+    "mainQuestsPrimalSource": 8,
+    "bossFirstClearDaoOrigin": 150,
+    "bossFirstClearPrimalSource": 10,
+    "optionalSideQuestsDaoOrigin": 134,
+    "optionalHiddenEventsDaoOrigin": 68,
+    "repeatableSingleCycleDaoOrigin": 110,
+    "repeatableSingleCyclePrimalSource": 6
+  },
+  "exactMatchToFrozenR2Prefix": true,
+  "zeroNegativePrefix": true
+}

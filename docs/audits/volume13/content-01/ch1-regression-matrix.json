@@ -1,0 +1,65 @@
+{
+  "build": {
+    "command": "npm run build",
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "lint": {
+    "command": "npm run lint",
+    "exitCode": 1,
+    "tsErrors": 147,
+    "baselineTsErrors": 147,
+    "newTsErrors": 0,
+    "status": "PASS_NO_NEW_ERRORS"
+  },
+  "saveSafety": {
+    "command": "npm run test:save-safety",
+    "exitCode": 0,
+    "pass": 17,
+    "fail": 0,
+    "total": 17,
+    "status": "PASS"
+  },
+  "historicalBaselines": {
+    "command": "npm run test:historical-baselines",
+    "exitCode": 0,
+    "pass": 1,
+    "fail": 0,
+    "total": 1,
+    "status": "PASS"
+  },
+  "currentGates": {
+    "command": "npm run test:current-gates",
+    "exitCode": 1,
+    "pass": 281,
+    "fail": 19,
+    "total": 300,
+    "baselineFail": 19,
+    "newFail": 0,
+    "status": "PASS_NO_NEW_FAILS"
+  },
+  "v13Gates": {
+    "command": "npm run test:v13-gates",
+    "exitCode": 0,
+    "pass": 666,
+    "fail": 0,
+    "total": 666,
+    "targetMin": 662,
+    "status": "PASS"
+  },
+  "v12Closure": {
+    "command": "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts src/game/stage_xii_content_06_final_fix.test.ts",
+    "exitCode": 0,
+    "pass": 7,
+    "fail": 0,
+    "total": 7,
+    "status": "PASS"
+  },
+  "fullTest": {
+    "command": "npm test",
+    "exitCode": 1,
+    "total": 405,
+    "v13NewFail": 0,
+    "note": "Historical Stage 7/18/B35 legacy baseline only; 0 V13 regressions"
+  }
+}

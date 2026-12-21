@@ -1,0 +1,23 @@
+{
+  "routeAFinalStage": "T01",
+  "routeAFinalPermission": "Q1",
+  "routeAFinalDaoFruit": 26,
+  "content02GateAfterClosure": {
+    "allowed": false,
+    "status": "PENDING_CONTENT",
+    "stageId": "CONTENT-02",
+    "mapKind": "official",
+    "rewardMintingAllowed": false,
+    "errorCode": "ERR_CONTENT_PENDING",
+    "reason": "CONTENT-02 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章节内容或发放章节奖励。"
+  },
+  "xiii05MapGateAfterClosure": {
+    "allowed": false,
+    "status": "PENDING_CONTENT",
+    "stageId": "CONTENT-02",
+    "mapKind": "official",
+    "rewardMintingAllowed": false,
+    "errorCode": "ERR_CONTENT_PENDING",
+    "reason": "CONTENT-02 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章节内容或发放章节奖励。"
+  }
+}

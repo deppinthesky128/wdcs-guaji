@@ -1,0 +1,758 @@
+{
+  "panels": {
+    "V12_STANDARD": {
+      "label": "V12真结局毕业宿主面板",
+      "atk": 1.35e+30,
+      "def": 9.5e+29,
+      "maxHp": 6.5e+31,
+      "critRate": 0.35,
+      "critDamage": 2.2,
+      "attackIntervalSec": 1
+    },
+    "V12_C06_DEEP": {
+      "label": "V12真结局毕业宿主面板",
+      "atk": 1.35e+30,
+      "def": 9.5e+29,
+      "maxHp": 6.5e+31,
+      "critRate": 0.35,
+      "critDamage": 2.2,
+      "attackIntervalSec": 1
+    }
+  },
+  "totalRuns": 38,
+  "allVictories": true,
+  "runs": [
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_01",
+      "isBoss": false,
+      "targetName": "灰原游烬灵",
+      "victory": true,
+      "ticks": 3,
+      "durationSec": 3,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.497130446194226e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 6.2e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_02",
+      "isBoss": false,
+      "targetName": "焦土残甲傀",
+      "victory": true,
+      "ticks": 3,
+      "durationSec": 3,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.496869702970297e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 7e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_03",
+      "isBoss": false,
+      "targetName": "寂灭风蚀鸦",
+      "victory": true,
+      "ticks": 3,
+      "durationSec": 3,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.496360668380464e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 5.8e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_04",
+      "isBoss": false,
+      "targetName": "熔池燃灰兽",
+      "victory": true,
+      "ticks": 5,
+      "durationSec": 5,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.490769020592669e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.15e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_05",
+      "isBoss": false,
+      "targetName": "断坛执念影",
+      "victory": true,
+      "ticks": 4,
+      "durationSec": 4,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.494358093285496e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 7.6e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_06",
+      "isBoss": false,
+      "targetName": "黑曜守坛傀",
+      "victory": true,
+      "ticks": 4,
+      "durationSec": 4,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.4947214234141315e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 8.5e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_07",
+      "isBoss": false,
+      "targetName": "逆纹噬灵体",
+      "victory": true,
+      "ticks": 6,
+      "durationSec": 6,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.486863496780583e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.28e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_08",
+      "isBoss": false,
+      "targetName": "祭坛残阵督卫",
+      "victory": true,
+      "ticks": 9,
+      "durationSec": 9,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.471826991869919e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 2.15e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_09",
+      "isBoss": false,
+      "targetName": "静默灰沙灵",
+      "victory": true,
+      "ticks": 4,
+      "durationSec": 4,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.493730715372908e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 8.8e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_10",
+      "isBoss": false,
+      "targetName": "白霜凝道傀",
+      "victory": true,
+      "ticks": 4,
+      "durationSec": 4,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.493984900662253e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 9.4e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_11",
+      "isBoss": false,
+      "targetName": "寂音断桥影",
+      "victory": true,
+      "ticks": 6,
+      "durationSec": 6,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.485672584600297e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.38e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_12",
+      "isBoss": false,
+      "targetName": "沉钟共鸣体",
+      "victory": true,
+      "ticks": 7,
+      "durationSec": 7,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.481926513895663e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.4600000000000002e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_13",
+      "isBoss": false,
+      "targetName": "青铜卫影·甲",
+      "victory": true,
+      "ticks": 5,
+      "durationSec": 5,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.490138154613466e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.02e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_14",
+      "isBoss": false,
+      "targetName": "铜锈折痕灵",
+      "victory": true,
+      "ticks": 5,
+      "durationSec": 5,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.489490797424466e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.08e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "M_CH1_15",
+      "isBoss": false,
+      "targetName": "原初铜痕巡游者",
+      "victory": true,
+      "ticks": 12,
+      "durationSec": 12,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.45318333333333e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 2.8499999999999994e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "RB01",
+      "isBoss": true,
+      "targetName": "高原余烬之主",
+      "victory": true,
+      "ticks": 27,
+      "durationSec": 27,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1",
+        "P2"
+      ],
+      "hpTruncationsApplied": 1,
+      "followUpsExecuted": 3,
+      "playerRemainingHp": 6.2869928404488775e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 5.878294926465399e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "RB02",
+      "isBoss": true,
+      "targetName": "祭坛残魂聚合体",
+      "victory": true,
+      "ticks": 27,
+      "durationSec": 27,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1",
+        "P2"
+      ],
+      "hpTruncationsApplied": 1,
+      "followUpsExecuted": 3,
+      "playerRemainingHp": 6.283852626488487e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 5.8782949264653995e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "RB03",
+      "isBoss": true,
+      "targetName": "万古沉寂守灵",
+      "victory": true,
+      "ticks": 27,
+      "durationSec": 27,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1",
+        "P2"
+      ],
+      "hpTruncationsApplied": 1,
+      "followUpsExecuted": 3,
+      "playerRemainingHp": 6.277007141856492e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 5.878294926465399e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_STANDARD",
+      "targetId": "CB01",
+      "isBoss": true,
+      "targetName": "原初残念",
+      "victory": true,
+      "ticks": 86,
+      "durationSec": 86,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "hpTruncationsApplied": 2,
+      "followUpsExecuted": 14,
+      "playerRemainingHp": 5.726140134014634e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.9400951456864973e+32,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_01",
+      "isBoss": false,
+      "targetName": "灰原游烬灵",
+      "victory": true,
+      "ticks": 3,
+      "durationSec": 3,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.497130446194226e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 6.2e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_02",
+      "isBoss": false,
+      "targetName": "焦土残甲傀",
+      "victory": true,
+      "ticks": 3,
+      "durationSec": 3,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.496869702970297e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 7e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_03",
+      "isBoss": false,
+      "targetName": "寂灭风蚀鸦",
+      "victory": true,
+      "ticks": 3,
+      "durationSec": 3,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.496360668380464e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 5.8e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_04",
+      "isBoss": false,
+      "targetName": "熔池燃灰兽",
+      "victory": true,
+      "ticks": 5,
+      "durationSec": 5,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.490769020592669e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.15e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_05",
+      "isBoss": false,
+      "targetName": "断坛执念影",
+      "victory": true,
+      "ticks": 4,
+      "durationSec": 4,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.494358093285496e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 7.6e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_06",
+      "isBoss": false,
+      "targetName": "黑曜守坛傀",
+      "victory": true,
+      "ticks": 4,
+      "durationSec": 4,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.4947214234141315e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 8.5e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_07",
+      "isBoss": false,
+      "targetName": "逆纹噬灵体",
+      "victory": true,
+      "ticks": 6,
+      "durationSec": 6,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.486863496780583e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.28e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_08",
+      "isBoss": false,
+      "targetName": "祭坛残阵督卫",
+      "victory": true,
+      "ticks": 9,
+      "durationSec": 9,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.471826991869919e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 2.15e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_09",
+      "isBoss": false,
+      "targetName": "静默灰沙灵",
+      "victory": true,
+      "ticks": 4,
+      "durationSec": 4,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.493730715372908e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 8.8e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_10",
+      "isBoss": false,
+      "targetName": "白霜凝道傀",
+      "victory": true,
+      "ticks": 4,
+      "durationSec": 4,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.493984900662253e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 9.4e+30,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_11",
+      "isBoss": false,
+      "targetName": "寂音断桥影",
+      "victory": true,
+      "ticks": 6,
+      "durationSec": 6,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.485672584600297e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.38e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_12",
+      "isBoss": false,
+      "targetName": "沉钟共鸣体",
+      "victory": true,
+      "ticks": 7,
+      "durationSec": 7,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.481926513895663e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.4600000000000002e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_13",
+      "isBoss": false,
+      "targetName": "青铜卫影·甲",
+      "victory": true,
+      "ticks": 5,
+      "durationSec": 5,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.490138154613466e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.02e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_14",
+      "isBoss": false,
+      "targetName": "铜锈折痕灵",
+      "victory": true,
+      "ticks": 5,
+      "durationSec": 5,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.489490797424466e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.08e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "M_CH1_15",
+      "isBoss": false,
+      "targetName": "原初铜痕巡游者",
+      "victory": true,
+      "ticks": 12,
+      "durationSec": 12,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1"
+      ],
+      "hpTruncationsApplied": 0,
+      "followUpsExecuted": 0,
+      "playerRemainingHp": 6.45318333333333e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 2.8499999999999994e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "RB01",
+      "isBoss": true,
+      "targetName": "高原余烬之主",
+      "victory": true,
+      "ticks": 27,
+      "durationSec": 27,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1",
+        "P2"
+      ],
+      "hpTruncationsApplied": 1,
+      "followUpsExecuted": 3,
+      "playerRemainingHp": 6.2869928404488775e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 5.878294926465399e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "RB02",
+      "isBoss": true,
+      "targetName": "祭坛残魂聚合体",
+      "victory": true,
+      "ticks": 27,
+      "durationSec": 27,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1",
+        "P2"
+      ],
+      "hpTruncationsApplied": 1,
+      "followUpsExecuted": 3,
+      "playerRemainingHp": 6.283852626488487e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 5.8782949264653995e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "RB03",
+      "isBoss": true,
+      "targetName": "万古沉寂守灵",
+      "victory": true,
+      "ticks": 27,
+      "durationSec": 27,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1",
+        "P2"
+      ],
+      "hpTruncationsApplied": 1,
+      "followUpsExecuted": 3,
+      "playerRemainingHp": 6.277007141856492e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 5.878294926465399e+31,
+      "allFinite": true
+    },
+    {
+      "panel": "V12_C06_DEEP",
+      "targetId": "CB01",
+      "isBoss": true,
+      "targetName": "原初残念",
+      "victory": true,
+      "ticks": 86,
+      "durationSec": 86,
+      "effectiveAps": 1,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "hpTruncationsApplied": 2,
+      "followUpsExecuted": 14,
+      "playerRemainingHp": 5.726140134014634e+31,
+      "enemyRemainingHp": 0,
+      "totalDamageDealt": 1.9400951456864973e+32,
+      "allFinite": true
+    }
+  ]
+}

@@ -64,12 +64,12 @@ export const V13_EXPLORE_NODE_BUDGET_TOTAL = 560 as const;
 
 const CHAPTER_TO_PERMISSION: Record<number, V13PermissionLevel> = {
   1: 'Q0',
-  2: 'Q2',
-  3: 'Q4',
-  4: 'Q6',
-  5: 'Q8',
-  6: 'Q9',
-  7: 'Q10',
+  2: 'Q1',
+  3: 'Q3',
+  4: 'Q5',
+  5: 'Q7',
+  6: 'Q8',
+  7: 'Q9',
   8: 'Q10',
 };
 
@@ -80,15 +80,18 @@ const CHAPTER_TO_STAGE: Record<number, V13RealmStage> = {
   4: 'T04',
   5: 'T05',
   6: 'T07',
-  7: 'T09',
-  8: 'T11',
+  7: 'T08',
+  8: 'T10',
 };
+
+const CONTENT_01_OPEN_MAP_IDS = new Set(['XIII-01', 'XIII-02', 'XIII-03', 'XIII-04']);
 
 export const V13_OFFICIAL_MAP_CONTRACTS: readonly V13MapContract[] = Object.freeze(
   V13Registry.officialMaps.map((m) => {
     const isSafeHub = m.id === 'XIII-32';
     const isUltimateTrialEntry = m.id === 'XIII-31';
     const chapter = m.chapter ?? 1;
+    const isCh1Open = CONTENT_01_OPEN_MAP_IDS.has(m.id);
     const reqPerm: V13PermissionLevel = isSafeHub
       ? 'Q0'
       : isUltimateTrialEntry
@@ -118,7 +121,7 @@ export const V13_OFFICIAL_MAP_CONTRACTS: readonly V13MapContract[] = Object.free
       isUltimateTrialEntry,
       requiredStage: reqStage,
       requiredPermission: reqPerm,
-      openStatus: isSafeHub ? ('OPEN' as const) : ('PENDING_CONTENT' as const),
+      openStatus: isSafeHub || isCh1Open ? ('OPEN' as const) : ('PENDING_CONTENT' as const),
       allowedWorldStates: allowedStates,
     });
   })

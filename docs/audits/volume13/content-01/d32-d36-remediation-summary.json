@@ -1,0 +1,205 @@
+{
+  "D32": {
+    "officialExploreNodeBudgetByChapter": [
+      48,
+      56,
+      64,
+      64,
+      56,
+      64,
+      64,
+      48
+    ],
+    "officialExploreNodeTotal": 464,
+    "hiddenMapExploreNodeTotal": 96,
+    "totalExploreNodeBudget": 560,
+    "sideQuestBudgetByChapter": [
+      9,
+      10,
+      12,
+      11,
+      10,
+      10,
+      10,
+      8
+    ],
+    "sideQuestTotal": 80,
+    "hiddenEventBudgetByChapter": [
+      4,
+      5,
+      6,
+      5,
+      5,
+      6,
+      7,
+      4
+    ],
+    "officialHiddenEventTotal": 42,
+    "hiddenMapHiddenEventTotal": 6,
+    "totalHiddenEventBudget": 48
+  },
+  "D33": {
+    "nodeCount": 82,
+    "edgeCount": 160,
+    "acyclic": true,
+    "cycleNodes": [],
+    "topologicalOrder": [
+      "T00",
+      "Q0",
+      "XIII-01",
+      "XIII-02",
+      "XIII-03",
+      "XIII-04",
+      "Q1",
+      "DF_S01",
+      "CB01",
+      "T01",
+      "XIII-05",
+      "Q2",
+      "XIII-06",
+      "XIII-07",
+      "XIII-08",
+      "Q3",
+      "P03",
+      "DF_S02",
+      "T02",
+      "XIII-09",
+      "Q4",
+      "XIII-10",
+      "XIII-11",
+      "XIII-12",
+      "Q5",
+      "P02",
+      "DF_S03",
+      "T03",
+      "DF_S04",
+      "T04",
+      "XIII-13",
+      "Q6",
+      "XIII-14",
+      "XIII-15",
+      "XIII-16",
+      "Q7",
+      "P01",
+      "DF_S05",
+      "T05",
+      "XIII-17",
+      "Q8",
+      "T06",
+      "XIII-18",
+      "XIII-19",
+      "XIII-20",
+      "P04",
+      "DF_S06",
+      "T07",
+      "XIII-21",
+      "DF_S07",
+      "XIII-22",
+      "XIII-23",
+      "XIII-24",
+      "Q9",
+      "P06",
+      "DF_S08",
+      "T08",
+      "XIII-25",
+      "XIII-26",
+      "XIII-27",
+      "DF_S09",
+      "T09",
+      "XIII-28",
+      "Q10",
+      "P07",
+      "DF_S10",
+      "T10",
+      "XIII-29",
+      "P05",
+      "DF_S11",
+      "T11",
+      "XIII-32",
+      "XIII-30",
+      "ENDING_ETERNAL_WATCHER",
+      "RB24",
+      "DF_S12_PRE",
+      "T12",
+      "Q11",
+      "XIII-31",
+      "FB01",
+      "Q12",
+      "ENDING_TRUE_TRANSCENDENCE"
+    ],
+    "ch1MapsReachableAtT00": true,
+    "xiii32SafePassageAtT11WithoutRb24": true,
+    "fixedCircularMapIds": [
+      "XIII-04",
+      "XIII-08",
+      "XIII-12",
+      "XIII-16",
+      "XIII-17",
+      "XIII-24",
+      "XIII-28"
+    ]
+  },
+  "D34": {
+    "officialChapterBossCount": 7,
+    "totalBossCount": 61,
+    "cb08Removed": true
+  },
+  "D35": {
+    "mapId": "XIII-32",
+    "legalSafePassageAtT11WithoutRB24": true
+  },
+  "D36": {
+    "openStages": [
+      "CONTENT-01"
+    ],
+    "pendingStages": [
+      "CONTENT-02",
+      "CONTENT-03",
+      "CONTENT-04",
+      "CONTENT-05",
+      "CONTENT-06",
+      "CONTENT-07",
+      "CONTENT-08"
+    ],
+    "hiddenMapsCount": 8,
+    "content01Readiness": {
+      "stageId": "CONTENT-01",
+      "title": "第一篇·高原余烬",
+      "maps": [
+        {
+          "mapId": "XIII-01",
+          "name": "高原寂灭之墟",
+          "unlockStage": "T00"
+        },
+        {
+          "mapId": "XIII-02",
+          "name": "黑暗祭坛残界",
+          "unlockStage": "T00"
+        },
+        {
+          "mapId": "XIII-03",
+          "name": "万古无声之地",
+          "unlockStage": "T00"
+        },
+        {
+          "mapId": "XIII-04",
+          "name": "铜棺遗迹",
+          "unlockStage": "T00"
+        }
+      ],
+      "realmTransition": "T00->T01",
+      "permissionTransition": "Q0->Q1",
+      "q1GrantEventId": "EVT_V13_Q1_CH1_CORE_RESEARCH",
+      "chapterBossId": "CB01",
+      "chapterBossName": "原初残念",
+      "lawfulDaoFruitSource": "DF_S01",
+      "lawfulDaoFruitAmount": 26,
+      "lawfulResourceSources": [
+        "dao_origin",
+        "primal_source"
+      ],
+      "contentStatus": "OPEN",
+      "rewardMintingAllowed": true
+    }
+  }
+}

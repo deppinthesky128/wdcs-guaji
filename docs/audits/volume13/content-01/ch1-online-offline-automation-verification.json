@@ -1,0 +1,51 @@
+{
+  "cap72hApplied24h": {
+    "ok": true,
+    "daoExpGained": "1100000"
+  },
+  "clockRollbackRejected": {
+    "ok": false,
+    "errorCode": "ERR_CH1_CLOCK_ROLLBACK"
+  },
+  "duplicateTimestampRejected": {
+    "ok": false,
+    "errorCode": "ERR_CH1_OFFLINE_ALREADY_SETTLED"
+  },
+  "strategies": [
+    {
+      "strategy": "mainline_first",
+      "ok": true,
+      "daoExpGained": "1100000",
+      "daoOriginGained": 4,
+      "primalSourceGained": 0
+    },
+    {
+      "strategy": "resource_first",
+      "ok": true,
+      "daoExpGained": "900000",
+      "daoOriginGained": 6,
+      "primalSourceGained": 0
+    },
+    {
+      "strategy": "dao_first",
+      "ok": true,
+      "daoExpGained": "1250000",
+      "daoOriginGained": 3,
+      "primalSourceGained": 0
+    },
+    {
+      "strategy": "deep_explore",
+      "ok": true,
+      "daoExpGained": "1000000",
+      "daoOriginGained": 4,
+      "primalSourceGained": 0
+    },
+    {
+      "strategy": "free_explore",
+      "ok": true,
+      "daoExpGained": "950000",
+      "daoOriginGained": 3,
+      "primalSourceGained": 0
+    }
+  ]
+}
