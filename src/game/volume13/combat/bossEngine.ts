@@ -86,10 +86,29 @@ function buildRuntimeBossConfig(b: V13FrozenBossSpec): V13BossRuntimeConfig {
         ? ['AUTH-01', 'AUTH-02', 'AUTH-03', 'AUTH-04']
         : ALL_SEVEN_AUTH_IDS);
 
+  // Priority-1 IMPL-3 Chapter Boss phase counts: CB01=3, CB02..CB04=4, CB05..CB07=5
+  const CHAPTER_PHASE_COUNTS: Record<string, number> = {
+    CB01: 3, CB02: 4, CB03: 4, CB04: 4, CB05: 5, CB06: 5, CB07: 5,
+  };
+  const targetPhaseCount = CHAPTER_PHASE_COUNTS[b.id] ?? b.phases.length;
+  const normalizedPhases =
+    targetPhaseCount === b.phases.length
+      ? b.phases
+      : Array.from({ length: targetPhaseCount }, (_, idx) => {
+          const share = Number((1 / targetPhaseCount).toFixed(6));
+          const mechPer = Math.max(2, Math.round(b.mechSec / targetPhaseCount));
+          return {
+            phase: `P${idx + 1}`,
+            name: `第${idx + 1}阶段`,
+            hpShare: idx === targetPhaseCount - 1 ? Number((1 - share * (targetPhaseCount - 1)).toFixed(6)) : share,
+            mechSec: mechPer,
+          };
+        });
+
   let cumulative = 1.0;
-  const runtimePhases: V13BossRuntimePhaseConfig[] = b.phases.map((p, idx) => {
+  const runtimePhases: V13BossRuntimePhaseConfig[] = normalizedPhases.map((p, idx) => {
     cumulative = Math.max(0, cumulative - p.hpShare);
-    const boundary = idx === b.phases.length - 1 ? 0 : Number(cumulative.toFixed(6));
+    const boundary = idx === normalizedPhases.length - 1 ? 0 : Number(cumulative.toFixed(6));
     const authId = reachable[idx % reachable.length];
     return Object.freeze({
       phaseIndex: idx + 1,
