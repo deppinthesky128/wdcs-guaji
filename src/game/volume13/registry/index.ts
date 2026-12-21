@@ -127,10 +127,11 @@ export const V13Registry = {
   },
   isBudgetPlaceholderClaimId: (category: string, claimId: string): boolean => {
     if (category === 'bossFirstClear') {
-      // D36 / CONTENT-01 & CONTENT-02: Chapter 1 & Chapter 2 formal bosses are officially open and claimable in production
+      // D36 / CONTENT-01..03: Chapter 1..3 formal bosses are officially open and claimable in production
       if (
         claimId === 'RB01' || claimId === 'RB02' || claimId === 'RB03' || claimId === 'CB01' ||
-        claimId === 'RB04' || claimId === 'RB05' || claimId === 'RB06' || claimId === 'CB02'
+        claimId === 'RB04' || claimId === 'RB05' || claimId === 'RB06' || claimId === 'CB02' ||
+        claimId === 'RB07' || claimId === 'RB08' || claimId === 'RB09' || claimId === 'CB03'
       ) {
         return false;
       }
@@ -140,7 +141,8 @@ export const V13Registry = {
     if (category === 'uniqueExplore') {
       if (
         claimId === 'XIII-01' || claimId === 'XIII-02' || claimId === 'XIII-03' || claimId === 'XIII-04' ||
-        claimId === 'XIII-05' || claimId === 'XIII-06' || claimId === 'XIII-07' || claimId === 'XIII-08'
+        claimId === 'XIII-05' || claimId === 'XIII-06' || claimId === 'XIII-07' || claimId === 'XIII-08' ||
+        claimId === 'XIII-09' || claimId === 'XIII-10' || claimId === 'XIII-11' || claimId === 'XIII-12'
       ) {
         return false;
       }

@@ -1,0 +1,264 @@
+{
+  "verifiedAt": "2026-12-21T19:05:05.534Z",
+  "distServedOverHttp": true,
+  "seededFromGenuineV12TrueEnding": true,
+  "allPassed": true,
+  "desktop1440x900": {
+    "viewport": "desktop_1440x900",
+    "width": 1440,
+    "height": 900,
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh1Done": "T01 · Q1",
+    "badgeCh1Reload": "T01 · Q1",
+    "ch1Passed": true,
+    "badgeCh2Done": "T02 · Q3",
+    "badgeCh2Reload": "T02 · Q3",
+    "ch2Passed": true,
+    "badgeAfterQ4": "T02 · Q4",
+    "badgeAfterT03": "T03 · Q5",
+    "badgeCh3Done": "T04 · Q5",
+    "badgeCh3Reload": "T04 · Q5",
+    "ch3Passed": true,
+    "content04BlockedConfirmed": true,
+    "persistedStorageKeyCount": 5,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "timelineSteps": 23,
+    "timeline": [
+      {
+        "step": "BOOT_GENUINE_V12_SAVE",
+        "ts": "2026-12-21T18:56:24.424Z",
+        "detail": "1440x900"
+      },
+      {
+        "step": "OPEN_V13_TAB",
+        "ts": "2026-12-21T18:56:27.786Z"
+      },
+      {
+        "step": "FORMAL_MANUAL_ENTRY_DONE",
+        "ts": "2026-12-21T18:56:29.073Z",
+        "detail": "T00 · Q0"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-01",
+        "ts": "2026-12-21T18:56:43.025Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-02",
+        "ts": "2026-12-21T18:56:58.037Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-03",
+        "ts": "2026-12-21T18:57:13.181Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-04",
+        "ts": "2026-12-21T18:57:34.115Z"
+      },
+      {
+        "step": "CH1_COMPLETE",
+        "ts": "2026-12-21T18:57:34.118Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CH1_RELOAD_VERIFIED",
+        "ts": "2026-12-21T18:57:39.103Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CH2_MAP_DONE_XIII-05",
+        "ts": "2026-12-21T18:57:54.443Z"
+      },
+      {
+        "step": "CH2_MAP_DONE_XIII-06",
+        "ts": "2026-12-21T18:58:14.562Z"
+      },
+      {
+        "step": "CH2_MAP_DONE_XIII-07",
+        "ts": "2026-12-21T18:58:36.220Z"
+      },
+      {
+        "step": "CH2_MAP_DONE_XIII-08",
+        "ts": "2026-12-21T18:59:04.146Z"
+      },
+      {
+        "step": "CH2_COMPLETE",
+        "ts": "2026-12-21T18:59:04.149Z",
+        "detail": "T02 · Q3"
+      },
+      {
+        "step": "CH2_RELOAD_VERIFIED",
+        "ts": "2026-12-21T18:59:09.424Z",
+        "detail": "T02 · Q3"
+      },
+      {
+        "step": "CH3_XIII09_Q4_DONE",
+        "ts": "2026-12-21T18:59:28.295Z",
+        "detail": "T02 · Q4"
+      },
+      {
+        "step": "CH3_CAUSAL_TREE_CT_B01_AND_PROJECTION_DONE",
+        "ts": "2026-12-21T18:59:36.482Z"
+      },
+      {
+        "step": "CH3_XIII10_DONE",
+        "ts": "2026-12-21T18:59:57.870Z"
+      },
+      {
+        "step": "CH3_XIII11_DONE",
+        "ts": "2026-12-21T19:00:15.485Z"
+      },
+      {
+        "step": "CH3_T03_DONE",
+        "ts": "2026-12-21T19:00:34.261Z",
+        "detail": "T03 · Q5"
+      },
+      {
+        "step": "CH3_COMPLETE",
+        "ts": "2026-12-21T19:00:48.299Z",
+        "detail": "T04 · Q5"
+      },
+      {
+        "step": "PROBE_XIII13_BLOCKED",
+        "ts": "2026-12-21T19:00:48.354Z",
+        "detail": "章节内容待实装（PENDING_CONTENT）\n该区域/副本归属后续 CONTENT-01～08 阶段，当前仅开放结构占位，不会产出任何奖励。（详情：CONTENT-04 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章"
+      },
+      {
+        "step": "CH3_RELOAD_VERIFIED",
+        "ts": "2026-12-21T19:00:53.781Z",
+        "detail": "T04 · Q5"
+      }
+    ]
+  },
+  "mobile390x844": {
+    "viewport": "mobile_390x844",
+    "width": 390,
+    "height": 844,
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh1Done": "T01 · Q1",
+    "badgeCh1Reload": "T01 · Q1",
+    "ch1Passed": true,
+    "badgeCh2Done": "T02 · Q3",
+    "badgeCh2Reload": "T02 · Q3",
+    "ch2Passed": true,
+    "badgeAfterQ4": "T02 · Q4",
+    "badgeAfterT03": "T03 · Q5",
+    "badgeCh3Done": "T04 · Q5",
+    "badgeCh3Reload": "T04 · Q5",
+    "ch3Passed": true,
+    "content04BlockedConfirmed": true,
+    "persistedStorageKeyCount": 5,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "timelineSteps": 23,
+    "timeline": [
+      {
+        "step": "BOOT_GENUINE_V12_SAVE",
+        "ts": "2026-12-21T19:00:54.257Z",
+        "detail": "390x844"
+      },
+      {
+        "step": "OPEN_V13_TAB",
+        "ts": "2026-12-21T19:00:58.776Z"
+      },
+      {
+        "step": "FORMAL_MANUAL_ENTRY_DONE",
+        "ts": "2026-12-21T19:00:59.215Z",
+        "detail": "T00 · Q0"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-01",
+        "ts": "2026-12-21T19:01:04.801Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-02",
+        "ts": "2026-12-21T19:01:11.071Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-03",
+        "ts": "2026-12-21T19:01:18.103Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-04",
+        "ts": "2026-12-21T19:01:25.288Z"
+      },
+      {
+        "step": "CH1_COMPLETE",
+        "ts": "2026-12-21T19:01:25.291Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CH1_RELOAD_VERIFIED",
+        "ts": "2026-12-21T19:01:28.528Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CH2_MAP_DONE_XIII-05",
+        "ts": "2026-12-21T19:01:42.666Z"
+      },
+      {
+        "step": "CH2_MAP_DONE_XIII-06",
+        "ts": "2026-12-21T19:02:01.343Z"
+      },
+      {
+        "step": "CH2_MAP_DONE_XIII-07",
+        "ts": "2026-12-21T19:02:21.416Z"
+      },
+      {
+        "step": "CH2_MAP_DONE_XIII-08",
+        "ts": "2026-12-21T19:02:46.342Z"
+      },
+      {
+        "step": "CH2_COMPLETE",
+        "ts": "2026-12-21T19:02:46.344Z",
+        "detail": "T02 · Q3"
+      },
+      {
+        "step": "CH2_RELOAD_VERIFIED",
+        "ts": "2026-12-21T19:02:50.841Z",
+        "detail": "T02 · Q3"
+      },
+      {
+        "step": "CH3_XIII09_Q4_DONE",
+        "ts": "2026-12-21T19:03:08.264Z",
+        "detail": "T02 · Q4"
+      },
+      {
+        "step": "CH3_CAUSAL_TREE_CT_B01_AND_PROJECTION_DONE",
+        "ts": "2026-12-21T19:03:15.712Z"
+      },
+      {
+        "step": "CH3_XIII10_DONE",
+        "ts": "2026-12-21T19:03:35.377Z"
+      },
+      {
+        "step": "CH3_XIII11_DONE",
+        "ts": "2026-12-21T19:03:54.869Z"
+      },
+      {
+        "step": "CH3_T03_DONE",
+        "ts": "2026-12-21T19:04:13.354Z",
+        "detail": "T03 · Q5"
+      },
+      {
+        "step": "CH3_COMPLETE",
+        "ts": "2026-12-21T19:04:26.590Z",
+        "detail": "T04 · Q5"
+      },
+      {
+        "step": "PROBE_XIII13_BLOCKED",
+        "ts": "2026-12-21T19:04:26.633Z",
+        "detail": "章节内容待实装（PENDING_CONTENT）\n该区域/副本归属后续 CONTENT-01～08 阶段，当前仅开放结构占位，不会产出任何奖励。（详情：CONTENT-04 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章"
+      },
+      {
+        "step": "CH3_RELOAD_VERIFIED",
+        "ts": "2026-12-21T19:04:31.678Z",
+        "detail": "T04 · Q5"
+      }
+    ]
+  }
+}

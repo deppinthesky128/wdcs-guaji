@@ -8,6 +8,7 @@
  */
 
 import type { V13ExploreNodeCategory, V13WorldStateMode } from '../../types';
+import { getCanonicalV13MapName } from '../../domain/exploration/mapRegistry';
 
 export type V13Ch2MapId = 'XIII-05' | 'XIII-06' | 'XIII-07' | 'XIII-08';
 
@@ -63,7 +64,7 @@ export interface V13Ch2NodeDefinition {
 export const CH2_MAP_DEFINITIONS: readonly V13Ch2MapDefinition[] = Object.freeze([
   {
     mapId: 'XIII-05',
-    name: '岁月长河彼岸',
+    name: getCanonicalV13MapName('XIII-05'),
     subtitle: '万古长河初岸与岁月锚点基座',
     unlockOrder: 1,
     requiredStage: 'T01',
@@ -78,7 +79,7 @@ export const CH2_MAP_DEFINITIONS: readonly V13Ch2MapDefinition[] = Object.freeze
   },
   {
     mapId: 'XIII-06',
-    name: '太古纪元源头',
+    name: getCanonicalV13MapName('XIII-06'),
     subtitle: '纪元残响交汇的太古上游',
     unlockOrder: 2,
     requiredStage: 'T01',
@@ -93,7 +94,7 @@ export const CH2_MAP_DEFINITIONS: readonly V13Ch2MapDefinition[] = Object.freeze
   },
   {
     mapId: 'XIII-07',
-    name: '当世诸天投影',
+    name: getCanonicalV13MapName('XIII-07'),
     subtitle: '三态时序交叠的诸天镜域',
     unlockOrder: 3,
     requiredStage: 'T01',
@@ -108,7 +109,7 @@ export const CH2_MAP_DEFINITIONS: readonly V13Ch2MapDefinition[] = Object.freeze
   },
   {
     mapId: 'XIII-08',
-    name: '未至之世',
+    name: getCanonicalV13MapName('XIII-08'),
     subtitle: '万古尽头的未来观测域与岁月试炼坛',
     unlockOrder: 4,
     requiredStage: 'T01',

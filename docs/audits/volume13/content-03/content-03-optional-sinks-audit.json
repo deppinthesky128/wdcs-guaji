@@ -1,0 +1,34 @@
+{
+  "verifiedAt": "2026-12-21T18:30:21.584Z",
+  "totalSinks": 4,
+  "results": [
+    {
+      "sinkId": "CH3_SINK_CAUSAL_SCROLL",
+      "name": "万界因果注疏抄本",
+      "firstPurchaseOk": true,
+      "duplicateBlocked": true,
+      "dupErrorCode": "ERR_CH3_OPTIONAL_SINK_ALREADY_PURCHASED"
+    },
+    {
+      "sinkId": "CH3_SINK_DESTINY_LANTERN",
+      "name": "命灯稳态温养炉",
+      "firstPurchaseOk": true,
+      "duplicateBlocked": true,
+      "dupErrorCode": "ERR_CH3_OPTIONAL_SINK_ALREADY_PURCHASED"
+    },
+    {
+      "sinkId": "CH3_SINK_SAMSARA_INCENSE",
+      "name": "轮回古录静心香",
+      "firstPurchaseOk": true,
+      "duplicateBlocked": true,
+      "dupErrorCode": "ERR_CH3_OPTIONAL_SINK_ALREADY_PURCHASED"
+    },
+    {
+      "sinkId": "CH3_SINK_REVERSE_HOURGLASS",
+      "name": "逆岁长廊校准沙漏",
+      "firstPurchaseOk": true,
+      "duplicateBlocked": true,
+      "dupErrorCode": "ERR_CH3_OPTIONAL_SINK_ALREADY_PURCHASED"
+    }
+  ]
+}

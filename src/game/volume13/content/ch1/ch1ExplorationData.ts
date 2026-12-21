@@ -16,6 +16,7 @@
  */
 
 import type { V13ExploreNodeCategory } from '../../types';
+import { getCanonicalV13MapName } from '../../domain/exploration/mapRegistry';
 
 export type Ch1OfficialMapId = 'XIII-01' | 'XIII-02' | 'XIII-03' | 'XIII-04';
 
@@ -51,7 +52,7 @@ export interface Ch1MapDetailDef {
 export const CH1_OFFICIAL_MAPS: readonly Ch1MapDetailDef[] = Object.freeze([
   {
     mapId: 'XIII-01',
-    name: '高原寂灭之墟',
+    name: getCanonicalV13MapName('XIII-01'),
     subtitle: '厄土崩碎后的寂灭灰原',
     nodeBudget: 10,
     unlockPrerequisiteMapId: null,
@@ -62,7 +63,7 @@ export const CH1_OFFICIAL_MAPS: readonly Ch1MapDetailDef[] = Object.freeze([
   },
   {
     mapId: 'XIII-02',
-    name: '黑暗祭坛残界',
+    name: getCanonicalV13MapName('XIII-02'),
     subtitle: '崩裂祭坛与无主残纹',
     nodeBudget: 12,
     unlockPrerequisiteMapId: 'XIII-01',
@@ -73,7 +74,7 @@ export const CH1_OFFICIAL_MAPS: readonly Ch1MapDetailDef[] = Object.freeze([
   },
   {
     mapId: 'XIII-03',
-    name: '万古无声之地',
+    name: getCanonicalV13MapName('XIII-03'),
     subtitle: '大道余波沉淀的死寂边界',
     nodeBudget: 12,
     unlockPrerequisiteMapId: 'XIII-02',
@@ -84,7 +85,7 @@ export const CH1_OFFICIAL_MAPS: readonly Ch1MapDetailDef[] = Object.freeze([
   },
   {
     mapId: 'XIII-04',
-    name: '铜棺遗迹',
+    name: getCanonicalV13MapName('XIII-04'),
     subtitle: '原初轨迹与三世铜棺外缘印记',
     nodeBudget: 14,
     unlockPrerequisiteMapId: 'XIII-03',

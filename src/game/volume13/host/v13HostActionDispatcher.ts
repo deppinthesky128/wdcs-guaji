@@ -52,8 +52,34 @@ import {
   fightCh2Target,
   deriveCh2CombatPanelFromHost,
   settleCh2OfflineAndAutoExplore,
+  reconcileCh2LegacyAuthorityQualifications,
 } from '../content/ch2/ch2Engine';
 import type { V13Ch2MapId } from '../content/ch2/ch2ExplorationData';
+import {
+  enterCh3Map,
+  exploreCh3Node,
+  completeCh3CausalTreeInitAndGrantQ4,
+  advanceCh3CausalBranchNode,
+  exploreCh3CausalAlternativeProjection,
+  advanceCh3ProofP02,
+  completeCh3CausalConvergeAndGrantQ5,
+  claimCh3DaoFruitDfS03,
+  attemptCh3BreakthroughT03,
+  completeCh3PostReverseTimeTrial,
+  claimCh3DaoFruitDfS04,
+  attemptCh3BreakthroughT04,
+  unlockCh3Authority,
+  upgradeCh3Authority,
+  completeCh3MainQuest,
+  completeCh3SideQuest,
+  triggerCh3HiddenEvent,
+  runCh3RepeatableEvent,
+  purchaseCh3OptionalSink,
+  fightCh3Target,
+  deriveCh3CombatPanelFromHost,
+  settleCh3OfflineAndAutoExplore,
+} from '../content/ch3/ch3Engine';
+import type { V13Ch3MapId } from '../content/ch3/ch3ExplorationData';
 import { createDefaultVolume13State } from '../state/defaultState';
 import type { V13StorageBackend } from '../adapters/backupAndImport';
 import {
@@ -431,7 +457,29 @@ export type V13HostDomainAction =
   | { readonly type: 'CH2_RUN_REPEATABLE_EVENT'; readonly eventId: string; readonly cycleKey: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'CH2_PURCHASE_OPTIONAL_SINK'; readonly sinkId: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'CH2_FIGHT_TARGET'; readonly targetId: string; readonly isBoss: boolean; readonly txId: string; readonly timestamp: number }
-  | { readonly type: 'CH2_SETTLE_OFFLINE_AUTO'; readonly nowMs: number; readonly strategy: V13AutoExploreStrategyId; readonly txId: string };
+  | { readonly type: 'CH2_SETTLE_OFFLINE_AUTO'; readonly nowMs: number; readonly strategy: V13AutoExploreStrategyId; readonly txId: string }
+  | { readonly type: 'CH2_RECONCILE_D41_LEGACY_QUAL'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_ENTER_MAP'; readonly mapId: V13Ch3MapId; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_EXPLORE_NODE'; readonly nodeId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_INIT_CAUSAL_TREE_Q4'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_ADVANCE_CAUSAL_NODE'; readonly branchId: string; readonly nodeId: string; readonly isAutoExplore?: boolean; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_EXPLORE_CAUSAL_PROJECTION'; readonly branchId: string; readonly alternativeChoiceNodeId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_ADVANCE_PROOF_P02'; readonly targetState: 'S1' | 'S2'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_COMPLETE_CONVERGE_Q5'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_CLAIM_DAO_FRUIT_DF_S03'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_EXECUTE_T03_BREAKTHROUGH'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_COMPLETE_POST_REVERSE_TRIAL'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_CLAIM_DAO_FRUIT_DF_S04'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_EXECUTE_T04_BREAKTHROUGH'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_UNLOCK_AUTHORITY'; readonly authorityId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_UPGRADE_AUTHORITY'; readonly authorityId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_COMPLETE_MAIN_QUEST'; readonly questId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_COMPLETE_SIDE_QUEST'; readonly questId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_TRIGGER_HIDDEN_EVENT'; readonly eventId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_RUN_REPEATABLE_EVENT'; readonly eventId: string; readonly cycleKey: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_PURCHASE_OPTIONAL_SINK'; readonly sinkId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_FIGHT_TARGET'; readonly targetId: string; readonly isBoss: boolean; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH3_SETTLE_OFFLINE_AUTO'; readonly nowMs: number; readonly strategy: V13AutoExploreStrategyId; readonly txId: string };
 
 export interface V13HostDomainActionResult {
   readonly ok: boolean;
@@ -1647,6 +1695,197 @@ export function dispatchV13HostDomainAction(
         return { ok: false, actionType: action.type, domainService: 'ch2Engine.settleCh2OfflineAndAutoExplore', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH2_OFFLINE', r.errorDetail ?? undefined) };
       }
       return finalizeHostMutation(hostState, r.state, action.type, 'ch2Engine.settleCh2OfflineAndAutoExplore', buildV13UserFeedback('OK', r.summary ?? '第二篇离线结算已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH2_RECONCILE_D41_LEGACY_QUAL': {
+      const r = reconcileCh2LegacyAuthorityQualifications(v13, { txPrefix: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch2Engine.reconcileCh2LegacyAuthorityQualifications', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_D41_RECONCILE', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch2Engine.reconcileCh2LegacyAuthorityQualifications', buildV13UserFeedback('OK', r.summary ?? 'D41 旧存档权能资格已兼容补录'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_ENTER_MAP': {
+      const r = enterCh3Map(v13, { mapId: action.mapId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.enterCh3Map', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_ENTER_MAP', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.enterCh3Map', buildV13UserFeedback('OK', r.summary ?? `已进入 ${action.mapId}`), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_EXPLORE_NODE': {
+      const r = exploreCh3Node(v13, { nodeId: action.nodeId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.exploreCh3Node', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_NODE', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.exploreCh3Node', buildV13UserFeedback('OK', r.summary ?? `完成节点 ${action.nodeId}`), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_INIT_CAUSAL_TREE_Q4': {
+      const r = completeCh3CausalTreeInitAndGrantQ4(v13, { txPrefix: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.completeCh3CausalTreeInitAndGrantQ4', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_Q4', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.completeCh3CausalTreeInitAndGrantQ4', buildV13UserFeedback('OK', r.summary ?? '已激活因果树并晋升 Q4'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_ADVANCE_CAUSAL_NODE': {
+      const r = advanceCh3CausalBranchNode(v13, {
+        branchId: action.branchId,
+        nodeId: action.nodeId,
+        isAutoExplore: action.isAutoExplore,
+        txId: action.txId,
+        timestamp: action.timestamp,
+      });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.advanceCh3CausalBranchNode', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_CAUSAL', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.advanceCh3CausalBranchNode', buildV13UserFeedback('OK', r.summary ?? `推进因果节点 ${action.nodeId}`), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_EXPLORE_CAUSAL_PROJECTION': {
+      const r = exploreCh3CausalAlternativeProjection(v13, {
+        branchId: action.branchId,
+        alternativeChoiceNodeId: action.alternativeChoiceNodeId,
+        txId: action.txId,
+        timestamp: action.timestamp,
+      });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.exploreCh3CausalAlternativeProjection', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_PROJECTION', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.exploreCh3CausalAlternativeProjection', buildV13UserFeedback('OK', r.summary ?? '已查看替代投影（零重复永久奖励）'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_ADVANCE_PROOF_P02': {
+      const r = advanceCh3ProofP02(v13, { targetState: action.targetState, txPrefix: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.advanceCh3ProofP02', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_P02', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.advanceCh3ProofP02', buildV13UserFeedback('OK', r.summary ?? `因果证明 P02 已推进至 ${action.targetState}`), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_COMPLETE_CONVERGE_Q5': {
+      const r = completeCh3CausalConvergeAndGrantQ5(v13, { txPrefix: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.completeCh3CausalConvergeAndGrantQ5', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_Q5', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.completeCh3CausalConvergeAndGrantQ5', buildV13UserFeedback('OK', r.summary ?? '已完成因果收束并晋升 Q5'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_CLAIM_DAO_FRUIT_DF_S03': {
+      const r = claimCh3DaoFruitDfS03(v13, { txPrefix: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.claimCh3DaoFruitDfS03', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_DF_S03', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.claimCh3DaoFruitDfS03', buildV13UserFeedback('OK', r.summary ?? '已领取 DF_S03 道果'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_EXECUTE_T03_BREAKTHROUGH': {
+      const hostCopper = Number((hostState as unknown as { spiritStones?: number; copper?: number; resources?: { copper?: number } }).resources?.copper ?? (hostState as unknown as { copper?: number }).copper ?? 10000);
+      const r = attemptCh3BreakthroughT03(v13, { txId: action.txId, timestamp: action.timestamp, hostCopperBalance: Math.max(hostCopper, 5000) });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.attemptCh3BreakthroughT03', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_T03', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.attemptCh3BreakthroughT03', buildV13UserFeedback('OK', r.summary ?? '成功突破至 T03 超脱二重·断因'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_COMPLETE_POST_REVERSE_TRIAL': {
+      const r = completeCh3PostReverseTimeTrial(v13, { txPrefix: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.completeCh3PostReverseTimeTrial', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_POST_TRIAL', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.completeCh3PostReverseTimeTrial', buildV13UserFeedback('OK', r.summary ?? '已完成 XIII-12 后置逆岁试炼'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_CLAIM_DAO_FRUIT_DF_S04': {
+      const r = claimCh3DaoFruitDfS04(v13, { txPrefix: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.claimCh3DaoFruitDfS04', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_DF_S04', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.claimCh3DaoFruitDfS04', buildV13UserFeedback('OK', r.summary ?? '已领取 DF_S04 道果'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_EXECUTE_T04_BREAKTHROUGH': {
+      const hostCopper = Number((hostState as unknown as { spiritStones?: number; copper?: number; resources?: { copper?: number } }).resources?.copper ?? (hostState as unknown as { copper?: number }).copper ?? 10000);
+      const r = attemptCh3BreakthroughT04(v13, { txId: action.txId, timestamp: action.timestamp, hostCopperBalance: Math.max(hostCopper, 5000) });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.attemptCh3BreakthroughT04', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_T04', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.attemptCh3BreakthroughT04', buildV13UserFeedback('OK', r.summary ?? '成功突破至 T04 超脱三重·逆岁'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_UNLOCK_AUTHORITY': {
+      const r = unlockCh3Authority(v13, { authorityId: action.authorityId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.unlockCh3Authority', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_AUTH', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.unlockCh3Authority', buildV13UserFeedback('OK', r.summary ?? '已解锁权能'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_UPGRADE_AUTHORITY': {
+      const r = upgradeCh3Authority(v13, { authorityId: action.authorityId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.upgradeCh3Authority', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_AUTH', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.upgradeCh3Authority', buildV13UserFeedback('OK', r.summary ?? '已升级权能'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_COMPLETE_MAIN_QUEST': {
+      const r = completeCh3MainQuest(v13, { questId: action.questId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.completeCh3MainQuest', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_MQ', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.completeCh3MainQuest', buildV13UserFeedback('OK', r.summary ?? '第三篇主线任务已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_COMPLETE_SIDE_QUEST': {
+      const r = completeCh3SideQuest(v13, { questId: action.questId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.completeCh3SideQuest', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_SQ', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.completeCh3SideQuest', buildV13UserFeedback('OK', r.summary ?? '第三篇支线任务已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_TRIGGER_HIDDEN_EVENT': {
+      const r = triggerCh3HiddenEvent(v13, { eventId: action.eventId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.triggerCh3HiddenEvent', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_HE', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.triggerCh3HiddenEvent', buildV13UserFeedback('OK', r.summary ?? '第三篇隐藏事件已触发'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_RUN_REPEATABLE_EVENT': {
+      const r = runCh3RepeatableEvent(v13, { eventId: action.eventId, cycleKey: action.cycleKey, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.runCh3RepeatableEvent', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_RE', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.runCh3RepeatableEvent', buildV13UserFeedback('OK', r.summary ?? '第三篇重复事件已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_PURCHASE_OPTIONAL_SINK': {
+      const r = purchaseCh3OptionalSink(v13, { sinkId: action.sinkId, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.purchaseCh3OptionalSink', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_SINK', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.purchaseCh3OptionalSink', buildV13UserFeedback('OK', r.summary ?? '第三篇可选消耗已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH3_FIGHT_TARGET': {
+      const panel = deriveCh3CombatPanelFromHost(hostState, v13.realmStage === 'T04' ? 'v12_t04' : v13.realmStage === 'T03' ? 'v12_t03' : 'v12_standard_t02');
+      const r = fightCh3Target(v13, { targetId: action.targetId, isBoss: action.isBoss, panel, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.fightCh3Target', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_COMBAT', r.errorDetail ?? undefined), detail: { combat: r.combat } };
+      }
+      const fin = finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.fightCh3Target', buildV13UserFeedback('OK', `${r.summary ?? '第三篇战斗胜利'}（阶段：${r.combat.phasesTriggered.join('→')}，用时 ${r.combat.durationSec}s）`), opts.hostPersistenceAdapter);
+      return { ...fin, detail: { combat: r.combat } };
+    }
+
+    case 'CH3_SETTLE_OFFLINE_AUTO': {
+      const r = settleCh3OfflineAndAutoExplore(v13, { nowMs: action.nowMs, strategy: action.strategy, txId: action.txId });
+      if (!r.ok) {
+        return { ok: false, actionType: action.type, domainService: 'ch3Engine.settleCh3OfflineAndAutoExplore', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_OFFLINE', r.errorDetail ?? undefined) };
+      }
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.settleCh3OfflineAndAutoExplore', buildV13UserFeedback('OK', r.summary ?? '第三篇离线结算已完成'), opts.hostPersistenceAdapter);
     }
   }
 }

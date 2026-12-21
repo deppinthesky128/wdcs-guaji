@@ -41,7 +41,7 @@ const BRANCH_META: Record<
   'CT-B02': { shortName: '岁月', inheritanceId: 'INH-CT-B02', inheritanceName: '古今同辉', reqPerm: 'Q4', reward: { dao_origin: 120, time_crystal: 6 } },
   'CT-B03': { shortName: '众生', inheritanceId: 'INH-CT-B03', inheritanceName: '众生长明', reqPerm: 'Q4', reward: { dao_origin: 120, karma_shard: 8 } },
   'CT-B04': { shortName: '大道', inheritanceId: 'INH-CT-B04', inheritanceName: '万道相生', reqPerm: 'Q6', reward: { dao_origin: 160, primal_source: 8 } },
-  'CT-B05': { shortName: '命运', inheritanceId: 'INH-CT-B05', inheritanceName: '命由己定', reqPerm: 'Q6', reward: { dao_origin: 160, karma_shard: 10 } },
+  'CT-B05': { shortName: '命运', inheritanceId: 'INH-CT-B05', inheritanceName: '命由己定', reqPerm: 'Q4', reward: { dao_origin: 160, karma_shard: 10 } },
   'CT-B06': { shortName: '真我', inheritanceId: 'INH-CT-B06', inheritanceName: '真我不灭', reqPerm: 'Q8', reward: { dao_origin: 200, true_self_mark: 3 } },
   'CT-B07': { shortName: '原初', inheritanceId: 'INH-CT-B07', inheritanceName: '原初归一', reqPerm: 'Q9', reward: { dao_origin: 240, primal_source: 12 } },
 };

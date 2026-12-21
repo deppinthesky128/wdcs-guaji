@@ -1,0 +1,51 @@
+{
+  "verifiedAt": "2026-12-21T19:05:05.538Z",
+  "totalScreenshots": 9,
+  "screenshots": [
+    {
+      "filename": "e2e-ch1-complete.png",
+      "bytes": 467284,
+      "sha256": "b7a196a034835e8f4710c849e3edaf6bcbbe4bf83b2cfa6f8368e1d43a673fc1"
+    },
+    {
+      "filename": "e2e-ch2-complete.png",
+      "bytes": 396576,
+      "sha256": "013c3d8e32a845ca0bd1d54f78a8c4535e0c77ac7231ddce1de7278c2b9a72e0"
+    },
+    {
+      "filename": "e2e-ch3-causal-tree.png",
+      "bytes": 462083,
+      "sha256": "b7507c107bc71c473ff55b2cc89b8e0a0a197d3f9debf2f05dd24e00166abdac"
+    },
+    {
+      "filename": "e2e-ch3-complete.png",
+      "bytes": 452666,
+      "sha256": "c28efb67124b350753d7a11cda5b7ee509e0c9fa923723e6bf54610f3edb6ae8"
+    },
+    {
+      "filename": "viewport-1440x900.png",
+      "bytes": 466845,
+      "sha256": "8f312c31db7574cb29fb63a5a8d2d778cd2e932bb86fc396735965e68679bfc1"
+    },
+    {
+      "filename": "viewport-1280x800.png",
+      "bytes": 339643,
+      "sha256": "32234c030795d3663e14f96adb95e40bbe65bf419b968566c43cb59962bd19e7"
+    },
+    {
+      "filename": "viewport-1024x768.png",
+      "bytes": 255845,
+      "sha256": "63b0ced9af3346982e470e8ccf69f20481a1c409f5f8a7d10ab15fb21ffbb6e4"
+    },
+    {
+      "filename": "viewport-768x1024.png",
+      "bytes": 267949,
+      "sha256": "4a5c891011fac9c1c423c2f6f5551a75047e178e626034ccf1fb982c19886c4c"
+    },
+    {
+      "filename": "viewport-390x844.png",
+      "bytes": 136135,
+      "sha256": "9a565ec619e39115f8f4fb3ce7d05d12e233a7703cf07004ab0d90b8aeab2517"
+    }
+  ]
+}

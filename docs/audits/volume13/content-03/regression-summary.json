@@ -1,0 +1,68 @@
+{
+  "verifiedAt": "2026-12-21T18:30:21.584Z",
+  "suites": [
+    {
+      "name": "build",
+      "command": "npm run build",
+      "status": "PASS",
+      "notes": "vite build succeeded cleanly"
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "status": "HISTORICAL_BASELINE_MATCH",
+      "totalTsErrors": 147,
+      "newTsErrors": 0
+    },
+    {
+      "name": "test:v13-gates",
+      "command": "npm run test:v13-gates",
+      "status": "PASS",
+      "total": 831,
+      "pass": 831,
+      "fail": 0
+    },
+    {
+      "name": "test:save-safety",
+      "command": "npm run test:save-safety",
+      "status": "PASS",
+      "total": 17,
+      "pass": 17,
+      "fail": 0
+    },
+    {
+      "name": "test:historical-baselines",
+      "command": "npm run test:historical-baselines",
+      "status": "PASS",
+      "total": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "name": "v12-closure",
+      "command": "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts src/game/stage_xii_content_06_final_fix.test.ts",
+      "status": "PASS",
+      "total": 7,
+      "pass": 7,
+      "fail": 0
+    },
+    {
+      "name": "test:current-gates",
+      "command": "npm run test:current-gates",
+      "status": "HISTORICAL_BASELINE_MATCH",
+      "total": 300,
+      "pass": 281,
+      "fail": 19,
+      "newFailures": 0
+    },
+    {
+      "name": "npm-test-full",
+      "command": "npm test",
+      "status": "HISTORICAL_BASELINE_MATCH",
+      "total": 405,
+      "pass": 368,
+      "fail": 37,
+      "newFailures": 0
+    }
+  ]
+}

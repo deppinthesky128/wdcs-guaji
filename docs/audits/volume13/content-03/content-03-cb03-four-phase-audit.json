@@ -1,0 +1,53 @@
+{
+  "verifiedAt": "2026-12-21T18:30:21.584Z",
+  "bossId": "CB03",
+  "name": "因果执掌者",
+  "minT02Result": {
+    "targetId": "CB03",
+    "targetName": "因果执掌者",
+    "isBoss": true,
+    "victory": true,
+    "ticks": 49,
+    "durationSec": 19.25,
+    "playerRemainingHp": 84846,
+    "targetRemainingHp": 0,
+    "effectiveAttackIntervalSec": 0.55,
+    "phasesTriggered": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "phaseTruncationsCount": 3,
+    "transientReversalTriggered": true,
+    "transientMutationDetected": false,
+    "maxFollowUpDepthObserved": 1,
+    "anyNaNOrInfinity": false
+  },
+  "stdT02Result": {
+    "targetId": "CB03",
+    "targetName": "因果执掌者",
+    "isBoss": true,
+    "victory": true,
+    "ticks": 40,
+    "durationSec": 15.95,
+    "playerRemainingHp": 114355,
+    "targetRemainingHp": 0,
+    "effectiveAttackIntervalSec": 0.55,
+    "phasesTriggered": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "phaseTruncationsCount": 3,
+    "transientReversalTriggered": true,
+    "transientMutationDetected": false,
+    "maxFollowUpDepthObserved": 1,
+    "anyNaNOrInfinity": false
+  },
+  "strictFourPhasesVerified": true,
+  "p3TransientReversalOnly": true,
+  "apsFloorEnforced": true,
+  "followUpDepthBounded": true
+}

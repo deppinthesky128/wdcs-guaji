@@ -1,0 +1,836 @@
+{
+  "verifiedAt": "2026-12-21T18:30:21.584Z",
+  "totalMatches": 38,
+  "passedMatches": 38,
+  "panels": {
+    "v12_min_t02": {
+      "stage": "T04",
+      "atk": 4600,
+      "def": 2900,
+      "maxHp": 125000,
+      "attackIntervalSec": 0.55,
+      "critRate": 0.36,
+      "critMult": 1.85,
+      "followUpChance": 0.25,
+      "authorityIds": []
+    },
+    "v12_standard_t02": {
+      "stage": "T04",
+      "atk": 5290,
+      "def": 3335,
+      "maxHp": 143750,
+      "attackIntervalSec": 0.55,
+      "critRate": 0.36,
+      "critMult": 1.85,
+      "followUpChance": 0.25,
+      "authorityIds": []
+    },
+    "v12_t03": {
+      "stage": "T04",
+      "atk": 6348,
+      "def": 4002,
+      "maxHp": 172500,
+      "attackIntervalSec": 0.55,
+      "critRate": 0.36,
+      "critMult": 1.85,
+      "followUpChance": 0.25,
+      "authorityIds": []
+    },
+    "v12_t04": {
+      "stage": "T04",
+      "atk": 7590,
+      "def": 4785,
+      "maxHp": 206250,
+      "attackIntervalSec": 0.55,
+      "critRate": 0.36,
+      "critMult": 1.85,
+      "followUpChance": 0.25,
+      "authorityIds": []
+    }
+  },
+  "t03VsT02Cb03Sec": {
+    "t02Std": 15.95,
+    "t03": 13.2,
+    "t04": 11.55
+  },
+  "matches": [
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M01",
+      "targetName": "因果浮灵",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 9,
+      "durationSec": 3.85,
+      "playerRemainingHp": 123348,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M02",
+      "targetName": "断丝傀儡",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 10,
+      "durationSec": 4.4,
+      "playerRemainingHp": 123148,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M03",
+      "targetName": "潮汐因兽",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 10,
+      "durationSec": 4.4,
+      "playerRemainingHp": 122948,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M04",
+      "targetName": "逆潮巡海卫",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 15,
+      "durationSec": 6.05,
+      "playerRemainingHp": 119696,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M05",
+      "targetName": "命丝游影",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 12,
+      "durationSec": 4.95,
+      "playerRemainingHp": 121772,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M06",
+      "targetName": "伪命折影",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 12,
+      "durationSec": 4.95,
+      "playerRemainingHp": 121532,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M07",
+      "targetName": "织梭禁卫",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 15,
+      "durationSec": 6.05,
+      "playerRemainingHp": 119296,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M08",
+      "targetName": "逆命晶蝶",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 18,
+      "durationSec": 7.15,
+      "playerRemainingHp": 117370,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M09",
+      "targetName": "轮回尘卒",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 12,
+      "durationSec": 4.95,
+      "playerRemainingHp": 121322,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M10",
+      "targetName": "渡口执灯灵",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 12,
+      "durationSec": 4.95,
+      "playerRemainingHp": 121112,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M11",
+      "targetName": "六道判官影",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 16,
+      "durationSec": 6.6,
+      "playerRemainingHp": 118776,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M12",
+      "targetName": "忘川守碑灵",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 19,
+      "durationSec": 7.7,
+      "playerRemainingHp": 116870,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M13",
+      "targetName": "终因雾影",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 13,
+      "durationSec": 5.5,
+      "playerRemainingHp": 120872,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M14",
+      "targetName": "逆岁巡廊灵",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 15,
+      "durationSec": 6.05,
+      "playerRemainingHp": 119176,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CH3_M15",
+      "targetName": "收束裁决卫",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 19,
+      "durationSec": 7.7,
+      "playerRemainingHp": 116720,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "RB07",
+      "targetName": "因果潮汐使",
+      "isBoss": true,
+      "victory": true,
+      "ticks": 30,
+      "durationSec": 12.1,
+      "playerRemainingHp": 108013,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "phaseTruncationsCount": 2,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "RB08",
+      "targetName": "命运织主",
+      "isBoss": true,
+      "victory": true,
+      "ticks": 36,
+      "durationSec": 14.3,
+      "playerRemainingHp": 102433,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "phaseTruncationsCount": 2,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "RB09",
+      "targetName": "轮回引渡者",
+      "isBoss": true,
+      "victory": true,
+      "ticks": 39,
+      "durationSec": 15.4,
+      "playerRemainingHp": 98264,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "phaseTruncationsCount": 2,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_min_t02",
+      "targetId": "CB03",
+      "targetName": "因果执掌者",
+      "isBoss": true,
+      "victory": true,
+      "ticks": 49,
+      "durationSec": 19.25,
+      "playerRemainingHp": 84846,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "phaseTruncationsCount": 3,
+      "transientReversalTriggered": true,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M01",
+      "targetName": "因果浮灵",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 8,
+      "durationSec": 3.3,
+      "playerRemainingHp": 142586,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M02",
+      "targetName": "断丝傀儡",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 9,
+      "durationSec": 3.85,
+      "playerRemainingHp": 142386,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M03",
+      "targetName": "潮汐因兽",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 9,
+      "durationSec": 3.85,
+      "playerRemainingHp": 142186,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M04",
+      "targetName": "逆潮巡海卫",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 12,
+      "durationSec": 4.95,
+      "playerRemainingHp": 140504,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M05",
+      "targetName": "命丝游影",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 9,
+      "durationSec": 3.85,
+      "playerRemainingHp": 142086,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M06",
+      "targetName": "伪命折影",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 10,
+      "durationSec": 4.4,
+      "playerRemainingHp": 141926,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M07",
+      "targetName": "织梭禁卫",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 13,
+      "durationSec": 5.5,
+      "playerRemainingHp": 140204,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M08",
+      "targetName": "逆命晶蝶",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 15,
+      "durationSec": 6.05,
+      "playerRemainingHp": 138622,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M09",
+      "targetName": "轮回尘卒",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 10,
+      "durationSec": 4.4,
+      "playerRemainingHp": 141786,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M10",
+      "targetName": "渡口执灯灵",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 12,
+      "durationSec": 4.95,
+      "playerRemainingHp": 140594,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M11",
+      "targetName": "六道判官影",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 15,
+      "durationSec": 6.05,
+      "playerRemainingHp": 138502,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M12",
+      "targetName": "忘川守碑灵",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 16,
+      "durationSec": 6.6,
+      "playerRemainingHp": 138222,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M13",
+      "targetName": "终因雾影",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 12,
+      "durationSec": 4.95,
+      "playerRemainingHp": 140354,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M14",
+      "targetName": "逆岁巡廊灵",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 12,
+      "durationSec": 4.95,
+      "playerRemainingHp": 140114,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CH3_M15",
+      "targetName": "收束裁决卫",
+      "isBoss": false,
+      "victory": true,
+      "ticks": 16,
+      "durationSec": 6.6,
+      "playerRemainingHp": 138102,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "SINGLE"
+      ],
+      "phaseTruncationsCount": 0,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "RB07",
+      "targetName": "因果潮汐使",
+      "isBoss": true,
+      "victory": true,
+      "ticks": 26,
+      "durationSec": 10.45,
+      "playerRemainingHp": 130570,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "phaseTruncationsCount": 2,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "RB08",
+      "targetName": "命运织主",
+      "isBoss": true,
+      "victory": true,
+      "ticks": 30,
+      "durationSec": 12.1,
+      "playerRemainingHp": 127366,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "phaseTruncationsCount": 2,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "RB09",
+      "targetName": "轮回引渡者",
+      "isBoss": true,
+      "victory": true,
+      "ticks": 32,
+      "durationSec": 12.65,
+      "playerRemainingHp": 124054,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "phaseTruncationsCount": 2,
+      "transientReversalTriggered": false,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    },
+    {
+      "panelName": "v12_standard_t02",
+      "targetId": "CB03",
+      "targetName": "因果执掌者",
+      "isBoss": true,
+      "victory": true,
+      "ticks": 40,
+      "durationSec": 15.95,
+      "playerRemainingHp": 114355,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.55,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "phaseTruncationsCount": 3,
+      "transientReversalTriggered": true,
+      "transientMutationDetected": false,
+      "maxFollowUpDepthObserved": 1,
+      "anyNaNOrInfinity": false
+    }
+  ]
+}

@@ -300,6 +300,33 @@ export interface V13Ch2ContentState {
   futureTrialStepsCompleted: ('observe_branches' | 'stabilize_echo' | 'temporal_trial')[];
   dfS02SubItemsCompleted: string[];
   auth03Qualified: boolean;
+  auth01A1Qualified?: boolean;
+  chapterClosed: boolean;
+  lastOfflineSettledAt: number;
+  lastAutoExploreStrategy: V13AutoExploreStrategyId;
+  recentLogs: string[];
+}
+
+export interface V13Ch3ContentState {
+  unlockedMapIds: ('XIII-09' | 'XIII-10' | 'XIII-11' | 'XIII-12')[];
+  activeMapId: 'XIII-09' | 'XIII-10' | 'XIII-11' | 'XIII-12';
+  completedNodeIds: string[];
+  completedMainQuestIds: string[];
+  completedSideQuestIds: string[];
+  triggeredHiddenEventIds: string[];
+  repeatableEventCounts: Record<string, number>;
+  defeatedMonsterCounts: Record<string, number>;
+  defeatedBossCounts: Record<string, number>;
+  optionalSinkPurchases: Record<string, number>;
+  causalTreeUnlockedInCh3: boolean;
+  causalAnchorCalibrated: boolean;
+  destinyIntersectionsResolved: string[];
+  samsaraArchiveReadV12Underworld: boolean;
+  samsaraRecordsResolved: string[];
+  causalConvergeTrialCompleted: boolean;
+  postReverseTimeTrialCompleted: boolean;
+  dfS03SubItemsCompleted: string[];
+  dfS04SubItemsCompleted: string[];
   chapterClosed: boolean;
   lastOfflineSettledAt: number;
   lastAutoExploreStrategy: V13AutoExploreStrategyId;
@@ -348,6 +375,7 @@ export interface Volume13State {
     authorityLevels: Record<string, V13AuthorityLevel>;
     unlockedAuthorities?: string[];
     a4QualifiedAuthorities?: string[];
+    qualifiedAuthorityTiers?: Record<string, 0 | 1 | 2 | 4>;
     proofStates: Record<string, V13ProofState>;
     unificationCertCompleted: boolean;
   };
@@ -412,6 +440,7 @@ export interface Volume13State {
   uiPreferences: V13UiPreferencesState;
   ch1Content?: V13Ch1ContentState;
   ch2Content?: V13Ch2ContentState;
+  ch3Content?: V13Ch3ContentState;
   quarantine?: V13QuarantineRecord;
 }
 

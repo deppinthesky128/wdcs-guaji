@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-21T18:30:21.584Z",
+  "parentBaseline": {
+    "branch": "origin/test/xiii-content-02",
+    "commit": "d886faafc55ca9489ddc703b43164a4baed6bef2",
+    "tree": "962febf25d35f2b83fcf791615f79b23d4dadd6d"
+  },
+  "productionBaseline": {
+    "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "tag": "v12.0.0"
+  },
+  "d40MapNameAuthorityClosed": true,
+  "d41AuthorityQualificationClosed": true,
+  "d42RegressionDiffClosed": true,
+  "d43ManifestClosed": true,
+  "honestyFlags": {
+    "fourLayerClosedLoopPassed": false,
+    "v13RuntimeVerified": false,
+    "v13Content01RuntimeVerified": true,
+    "v13Content02RuntimeVerified": true,
+    "v13Content03RuntimeVerified": true
+  }
+}

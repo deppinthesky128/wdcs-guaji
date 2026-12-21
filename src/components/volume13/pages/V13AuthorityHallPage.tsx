@@ -27,7 +27,16 @@ export const V13AuthorityHallPage: React.FC<Props> = ({
       <h3>超脱权能与道域</h3>
       <div style={{ fontSize: '0.86rem', lineHeight: 1.7 }}>
         <div>已解锁权能：{state.authoritiesAndProofs.unlockedAuthorities?.length ?? 0}</div>
-        <div>岁月证明 P03：{state.authoritiesAndProofs.proofStates?.P03 ?? 'S0'}</div>
+        <div>岁月证明 P03：{state.authoritiesAndProofs.proofStates?.P03 ?? 'S0'} · 因果证明 P02：{state.authoritiesAndProofs.proofStates?.P02 ?? 'S0'}</div>
+        <div>
+          权能资格与等级（D41 严格区分资格/解锁/等级/消费）：
+          {(['AUTH-01', 'AUTH-02', 'AUTH-03', 'AUTH-04'] as const).map((id) => {
+            const qual = state.authoritiesAndProofs.qualifiedAuthorityTiers?.[id] ?? 'NONE';
+            const unlocked = state.authoritiesAndProofs.unlockedAuthorities?.includes(id);
+            const lv = state.authoritiesAndProofs.authorityLevels?.[id] ?? 0;
+            return ` ${id}[资格:${qual}/${unlocked ? `已解锁L${lv}` : '未解锁'}]`;
+          }).join(' ·')}
+        </div>
         <div>逆岁权能(AUTH-03)研究资格：{state.ch2Content?.auth03Qualified ? '已取得（可付费解锁/升级）' : '未取得（需 XIII-08 逆岁研究）'}</div>
         <div>当前激活超脱道域：{state.domainsState.activeDomainId ?? '未开启'}</div>
         <div>权能统一认证：{state.authoritiesAndProofs.unificationCertCompleted ? '已完成' : '未完成'}</div>
@@ -50,6 +59,27 @@ export const V13AuthorityHallPage: React.FC<Props> = ({
         >
           解锁逆岁权能(AUTH-03)
         </button>
+        {(['AUTH-01', 'AUTH-02', 'AUTH-03', 'AUTH-04'] as const).map((authId) => {
+          const unlocked = state.authoritiesAndProofs.unlockedAuthorities?.includes(authId);
+          return (
+            <button
+              key={authId}
+              type="button"
+              className="v13-btn"
+              data-testid={`v13-btn-ch3-auth-${authId}`}
+              onClick={() =>
+                onDispatchAction({
+                  type: unlocked ? 'CH3_UPGRADE_AUTHORITY' : 'CH3_UNLOCK_AUTHORITY',
+                  authorityId: authId,
+                  txId: `tx_ui_ch3_auth_${authId}_${Date.now()}`,
+                  timestamp: Date.now(),
+                })
+              }
+            >
+              {unlocked ? `升级 ${authId}` : `解锁 ${authId}`}
+            </button>
+          );
+        })}
         <button
           type="button"
           className="v13-btn"

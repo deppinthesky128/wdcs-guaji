@@ -76,12 +76,24 @@ export const V13OverviewPage: React.FC<Props> = ({
                         txId: `tx_ui_ch2_bt_T02_${Date.now()}`,
                         timestamp: Date.now(),
                       })
-                    : onDispatchAction({
-                        type: 'REALM_BREAKTHROUGH',
-                        targetStage: nextStage,
-                        txId: `tx_ui_bt_${nextStage}_${Date.now()}`,
-                        timestamp: Date.now(),
-                      })
+                    : vm.realmStage === 'T02'
+                      ? onDispatchAction({
+                          type: 'CH3_EXECUTE_T03_BREAKTHROUGH',
+                          txId: `tx_ui_ch3_bt_T03_${Date.now()}`,
+                          timestamp: Date.now(),
+                        })
+                      : vm.realmStage === 'T03'
+                        ? onDispatchAction({
+                            type: 'CH3_EXECUTE_T04_BREAKTHROUGH',
+                            txId: `tx_ui_ch3_bt_T04_${Date.now()}`,
+                            timestamp: Date.now(),
+                          })
+                        : onDispatchAction({
+                            type: 'REALM_BREAKTHROUGH',
+                            targetStage: nextStage,
+                            txId: `tx_ui_bt_${nextStage}_${Date.now()}`,
+                            timestamp: Date.now(),
+                          })
               }
             >
               手动突破至 {nextStage}
@@ -97,6 +109,16 @@ export const V13OverviewPage: React.FC<Props> = ({
           >
             自动探索：{automationConfig.enabled ? '已开启' : '已关闭'}
           </button>
+        </div>
+      </div>
+
+      <div className="v13-card" data-testid="v13-ch3-overview-card">
+        <h3>第三篇「诸世因果」进度总览（OPEN）</h3>
+        <div style={{ fontSize: '0.85rem', lineHeight: 1.7 }}>
+          <div>当前所在地图：{vm.ch3Content.activeMapId}（已解锁 {vm.ch3Content.unlockedMapIds.length} / 4 张正式地图）</div>
+          <div>因果锚点 ANCHOR-02：L{vm.anchorLevels['ANCHOR-02'] ?? 0} · 因果证明 P02：{vm.proofStates.P02 ?? 'S0'}</div>
+          <div>探索节点：{vm.ch3Content.completedNodeIds.length} / 64 · 主线：{vm.ch3Content.completedMainQuestIds.length} / 8 · 支线：{vm.ch3Content.completedSideQuestIds.length} / 12 · 隐藏事件：{vm.ch3Content.triggeredHiddenEventIds.length} / 6</div>
+          <div>后置逆岁试炼：{vm.ch3Content.postReverseTimeTrialCompleted ? '已完成' : '未完成'} · 第三篇收束：{vm.ch3Content.chapterClosed ? '已收束' : '进行中'}</div>
         </div>
       </div>
 

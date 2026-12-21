@@ -1,0 +1,22 @@
+{
+  "route": "Route A (Standard Continuous V12 -> Ch1 -> Ch2 -> Ch3)",
+  "passed": true,
+  "finalStage": "T04",
+  "finalPermission": "Q5",
+  "finalDaoFruit": 98,
+  "proofP02": "S2",
+  "anchor02Level": 1,
+  "ch3NodesCompleted": 58,
+  "ch3MainQuestsCompleted": 8,
+  "ch3ChapterClosed": true,
+  "finalCurrencies": {
+    "dao_origin": 2312,
+    "primal_source": 50,
+    "time_crystal": 38,
+    "karma_shard": 132,
+    "void_essence": 0,
+    "true_self_mark": 0,
+    "world_heart": 0,
+    "transcend_mark": 0
+  }
+}

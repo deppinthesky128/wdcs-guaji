@@ -20,6 +20,7 @@ import {
 } from '../authorityToken';
 import {
   V13_AUTHORITY_MAP,
+  V13_AUTHORITY_QUALIFICATION_SCHEDULE,
   V13_SEVEN_AUTHORITIES,
   V13_UNIFICATION_CERT_TRANSCEND_MARK_COST,
   V13_UNIFICATION_CERT_TX_EVENT_ID,
@@ -48,11 +49,14 @@ export function unlockV13Authority(
   if (!def) {
     return { ok: false, errorCode: 'ERR_V13_UNKNOWN_AUTHORITY', errorDetail: `Unknown authority ${req.authorityId}`, state };
   }
-  if (V13_PERMISSION_LEVELS.indexOf(state.authorityTier) < V13_PERMISSION_LEVELS.indexOf(def.requiredPermission)) {
+  const qualTier = state.authoritiesAndProofs.qualifiedAuthorityTiers?.[req.authorityId] ?? 0;
+  const sched = V13_AUTHORITY_QUALIFICATION_SCHEDULE[def.authorityId];
+  const effectiveReqPerm = qualTier >= 1 && sched ? sched.a1Permission : def.requiredPermission;
+  if (V13_PERMISSION_LEVELS.indexOf(state.authorityTier) < V13_PERMISSION_LEVELS.indexOf(effectiveReqPerm)) {
     return {
       ok: false,
       errorCode: 'ERR_V13_AUTHORITY_PERMISSION_NOT_MET',
-      errorDetail: `Authority ${req.authorityId} requires permission >= ${def.requiredPermission}, current=${state.authorityTier}`,
+      errorDetail: `Authority ${req.authorityId} requires permission >= ${effectiveReqPerm}, current=${state.authorityTier}`,
       state,
     };
   }
@@ -128,6 +132,82 @@ export function grantV13AuthorityA4Qualification(
         if (!draft.authoritiesAndProofs.a4QualifiedAuthorities.includes(req.authorityId)) {
           draft.authoritiesAndProofs.a4QualifiedAuthorities.push(req.authorityId);
         }
+        if (!draft.authoritiesAndProofs.qualifiedAuthorityTiers) {
+          draft.authoritiesAndProofs.qualifiedAuthorityTiers = {};
+        }
+        draft.authoritiesAndProofs.qualifiedAuthorityTiers[req.authorityId] = 4;
+      },
+    },
+    req.persistenceAdapter,
+    authSeal
+  );
+  return { ok: txRes.ok, errorCode: txRes.errorCode, errorDetail: txRes.errorDetail, state: txRes.state };
+}
+
+/**
+ * D41: Grants formal chapter-verified authority qualification tier (A1 / A2 / A4).
+ * Strictly NEVER modifies authorityLevels or grants free upgrades; player must still unlock & pay research costs.
+ */
+export function grantV13AuthorityQualificationTier(
+  state: Volume13State,
+  req: {
+    authorityId: string;
+    tier: 1 | 2 | 4;
+    sourceEventId: string;
+    txId: string;
+    timestamp: number;
+    persistenceAdapter?: V13PersistenceAdapter;
+  }
+): V13AuthorityOpResult {
+  if (!state.unlocked) {
+    return { ok: false, errorCode: 'ERR_V13_NOT_UNLOCKED', errorDetail: 'Volume 13 is not unlocked', state };
+  }
+  const def = V13_AUTHORITY_MAP[req.authorityId];
+  if (!def) {
+    return { ok: false, errorCode: 'ERR_V13_UNKNOWN_AUTHORITY', errorDetail: `Unknown authority ${req.authorityId}`, state };
+  }
+  const sched = V13_AUTHORITY_QUALIFICATION_SCHEDULE[def.authorityId];
+  const reqPerm = req.tier === 1 ? sched.a1Permission : req.tier === 2 ? sched.a2Permission : sched.a4Permission;
+  if (V13_PERMISSION_LEVELS.indexOf(state.authorityTier) < V13_PERMISSION_LEVELS.indexOf(reqPerm)) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_AUTHORITY_QUALIFICATION_PERMISSION_NOT_MET',
+      errorDetail: `Authority ${req.authorityId} A${req.tier} qualification requires permission >= ${reqPerm}, current=${state.authorityTier}`,
+      state,
+    };
+  }
+  const curTier = state.authoritiesAndProofs.qualifiedAuthorityTiers?.[req.authorityId] ?? 0;
+  if (curTier >= req.tier) {
+    return {
+      ok: true,
+      errorCode: null,
+      errorDetail: null,
+      state,
+    };
+  }
+  const authSeal = mintV13DomainAuthSeal('authorityService', `V13_AUTH_QUAL_A${req.tier}:${req.authorityId}`, false);
+  const txRes = executeV13Transaction(
+    state,
+    {
+      txId: req.txId,
+      actionType: `V13_AUTH_QUAL_A${req.tier}:${req.authorityId}`,
+      timestamp: req.timestamp,
+      callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
+      authorizations: ['GRANT_AUTHORITY_ADVANCE'],
+      permanentClaim: { category: 'questOneTime', claimId: `AUTH_QUAL:${req.authorityId}:A${req.tier}` },
+      applyStateMutation: (draft) => {
+        if (!draft.authoritiesAndProofs.qualifiedAuthorityTiers) {
+          draft.authoritiesAndProofs.qualifiedAuthorityTiers = {};
+        }
+        draft.authoritiesAndProofs.qualifiedAuthorityTiers[req.authorityId] = req.tier;
+        if (req.tier === 4) {
+          if (!draft.authoritiesAndProofs.a4QualifiedAuthorities) {
+            draft.authoritiesAndProofs.a4QualifiedAuthorities = [];
+          }
+          if (!draft.authoritiesAndProofs.a4QualifiedAuthorities.includes(req.authorityId)) {
+            draft.authoritiesAndProofs.a4QualifiedAuthorities.push(req.authorityId);
+          }
+        }
       },
     },
     req.persistenceAdapter,
@@ -165,6 +245,20 @@ export function upgradeV13AuthorityLevel(
     return { ok: false, errorCode: 'ERR_V13_AUTHORITY_MAX_LEVEL', errorDetail: `Authority ${req.authorityId} already at A5`, state };
   }
   const nextLevel = (curLevel + 1) as Exclude<V13AuthorityLevel, 0>;
+
+  // D41: If chapter qualification tier is tracked for this authority, enforce max reachable tier (A1 -> max 1, A2 -> max 3, A4 -> max 4)
+  const trackedQualTier = state.authoritiesAndProofs.qualifiedAuthorityTiers?.[req.authorityId];
+  if (trackedQualTier !== undefined && nextLevel <= 4) {
+    const maxAllowedByQual = trackedQualTier === 1 ? 1 : trackedQualTier === 2 ? 3 : trackedQualTier === 4 ? 4 : 0;
+    if (nextLevel > maxAllowedByQual) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_AUTHORITY_QUALIFICATION_TIER_NOT_MET',
+        errorDetail: `Authority ${req.authorityId} current qualification tier A${trackedQualTier} allows up to A${maxAllowedByQual}; cannot research A${nextLevel}`,
+        state,
+      };
+    }
+  }
 
   if (nextLevel === 4) {
     const qualified = state.authoritiesAndProofs.a4QualifiedAuthorities ?? [];

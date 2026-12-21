@@ -1,0 +1,55 @@
+{
+  "verifiedAt": "2026-12-21T18:30:21.584Z",
+  "allThreePassed": true,
+  "routeA": {
+    "route": "Route A (Standard Continuous V12 -> Ch1 -> Ch2 -> Ch3)",
+    "passed": true,
+    "finalStage": "T04",
+    "finalPermission": "Q5",
+    "finalDaoFruit": 98,
+    "proofP02": "S2",
+    "anchor02Level": 1,
+    "ch3NodesCompleted": 58,
+    "ch3MainQuestsCompleted": 8,
+    "ch3ChapterClosed": true,
+    "finalCurrencies": {
+      "dao_origin": 2312,
+      "primal_source": 50,
+      "time_crystal": 38,
+      "karma_shard": 132,
+      "void_essence": 0,
+      "true_self_mark": 0,
+      "world_heart": 0,
+      "transcend_mark": 0
+    }
+  },
+  "routeB": {
+    "route": "Route B (Deep 100% Ch3 Exploration + Causal Tree 4 Branches + Authorities)",
+    "passed": true,
+    "ch3NodesCompleted": 64,
+    "sideQuestsCompleted": 12,
+    "hiddenEventsTriggered": 6,
+    "repeatableEventsRun": 5,
+    "causalFormalChoicesCount": 4,
+    "alternativeProjectionVerified": true,
+    "authorityLevels": {
+      "AUTH-01": 1,
+      "AUTH-02": 1,
+      "AUTH-03": 1,
+      "AUTH-04": 0,
+      "AUTH-05": 0,
+      "AUTH-06": 0,
+      "AUTH-07": 0
+    },
+    "auth01A2BlockedByD41Cap": true
+  },
+  "routeC": {
+    "route": "Route C (Recovery, Optional Sinks, 24h Offline Cap, Clock Rollback & D41 Legacy Backfill)",
+    "passed": true,
+    "optionalSinksPurchased": 4,
+    "offline72hCappedMs": 86400000,
+    "clockRollbackRejected": true,
+    "d41LegacyBackfillOk": true,
+    "reloadRecoveryIntact": true
+  }
+}

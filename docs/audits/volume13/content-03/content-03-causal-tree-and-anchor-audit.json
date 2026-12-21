@@ -1,0 +1,31 @@
+{
+  "verifiedAt": "2026-12-21T18:30:21.584Z",
+  "totalBranches": 7,
+  "totalCausalNodes": 84,
+  "openInCh3Branches": [
+    "CT-B01",
+    "CT-B02",
+    "CT-B03",
+    "CT-B05"
+  ],
+  "lockedFutureBranches": [
+    "CT-B04",
+    "CT-B06",
+    "CT-B07"
+  ],
+  "anchor02LevelRouteA": 1,
+  "routeBFormalChoices": {
+    "CT-B01": "CT-B01-N05",
+    "CT-B02": "CT-B02-N05",
+    "CT-B03": "CT-B03-N05",
+    "CT-B05": "CT-B05-N05"
+  },
+  "routeBProjectionExplored": {
+    "CT-B01": [
+      "CT-B01-N06"
+    ]
+  },
+  "projectionZeroDuplicateRewardVerified": true,
+  "autoExploreFormalChoiceForbidden": true,
+  "canonHistoryMutationForbidden": true
+}

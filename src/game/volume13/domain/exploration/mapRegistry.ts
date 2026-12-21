@@ -86,6 +86,27 @@ const CHAPTER_TO_STAGE: Record<number, V13RealmStage> = {
 
 const CONTENT_01_OPEN_MAP_IDS = new Set(['XIII-01', 'XIII-02', 'XIII-03', 'XIII-04']);
 const CONTENT_02_OPEN_MAP_IDS = new Set(['XIII-05', 'XIII-06', 'XIII-07', 'XIII-08']);
+const CONTENT_03_OPEN_MAP_IDS = new Set(['XIII-09', 'XIII-10', 'XIII-11', 'XIII-12']);
+
+/**
+ * D40: Single canonical map name authority across all 40 Volume 13 maps (32 official + 8 hidden).
+ * Derived exclusively from compiled frozen V13Registry; production contracts, chapters, UI & quests
+ * MUST reference this authority rather than maintaining independent conflicting map titles.
+ */
+export const V13_CANONICAL_MAP_NAMES: Readonly<Record<string, string>> = Object.freeze(
+  Object.fromEntries([
+    ...V13Registry.officialMaps.map((m) => [m.id, m.name] as const),
+    ...V13Registry.hiddenMaps.map((m) => [m.id, m.name] as const),
+  ])
+);
+
+export function getCanonicalV13MapName(mapId: string): string {
+  const canonical = V13_CANONICAL_MAP_NAMES[mapId];
+  if (!canonical) {
+    throw new Error(`ERR_V13_UNKNOWN_CANONICAL_MAP_ID: ${mapId}`);
+  }
+  return canonical;
+}
 
 export const V13_OFFICIAL_MAP_CONTRACTS: readonly V13MapContract[] = Object.freeze(
   V13Registry.officialMaps.map((m) => {
@@ -94,6 +115,7 @@ export const V13_OFFICIAL_MAP_CONTRACTS: readonly V13MapContract[] = Object.free
     const chapter = m.chapter ?? 1;
     const isCh1Open = CONTENT_01_OPEN_MAP_IDS.has(m.id);
     const isCh2Open = CONTENT_02_OPEN_MAP_IDS.has(m.id);
+    const isCh3Open = CONTENT_03_OPEN_MAP_IDS.has(m.id);
     const reqPerm: V13PermissionLevel = isSafeHub
       ? 'Q0'
       : isUltimateTrialEntry
@@ -123,7 +145,7 @@ export const V13_OFFICIAL_MAP_CONTRACTS: readonly V13MapContract[] = Object.free
       isUltimateTrialEntry,
       requiredStage: reqStage,
       requiredPermission: reqPerm,
-      openStatus: isSafeHub || isCh1Open || isCh2Open ? ('OPEN' as const) : ('PENDING_CONTENT' as const),
+      openStatus: isSafeHub || isCh1Open || isCh2Open || isCh3Open ? ('OPEN' as const) : ('PENDING_CONTENT' as const),
       allowedWorldStates: allowedStates,
     });
   })

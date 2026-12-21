@@ -1,0 +1,29 @@
+{
+  "verifiedAt": "2026-12-21T18:30:21.584Z",
+  "openChapters": [
+    "CONTENT-01",
+    "CONTENT-02",
+    "CONTENT-03"
+  ],
+  "pendingChapters": [
+    "CONTENT-04",
+    "CONTENT-05",
+    "CONTENT-06",
+    "CONTENT-07",
+    "CONTENT-08"
+  ],
+  "hiddenMapsAllPending": true,
+  "reconstructedWorldsUnactivated": true,
+  "xiii13Probe": {
+    "ok": false,
+    "code": "ERR_CONTENT_PENDING"
+  },
+  "growthEventStatuses": {
+    "Q4": "OPEN_IN_CONTENT_03",
+    "Q5": "OPEN_IN_CONTENT_03",
+    "Q6": "PENDING_CONTENT",
+    "DF_S03": "OPEN_IN_CONTENT_03",
+    "DF_S04": "OPEN_IN_CONTENT_03",
+    "DF_S05": "PENDING_CONTENT"
+  }
+}

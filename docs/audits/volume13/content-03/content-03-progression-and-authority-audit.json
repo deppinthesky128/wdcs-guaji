@@ -1,0 +1,33 @@
+{
+  "verifiedAt": "2026-12-21T18:30:21.584Z",
+  "realmProgression": [
+    "T00",
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "permissionProgression": [
+    "Q0",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5"
+  ],
+  "daoFruitMilestones": {
+    "DF_S01": 26,
+    "DF_S02": 52,
+    "DF_S03": 78,
+    "DF_S04": 98
+  },
+  "proofP02State": "S2",
+  "postReverseTimeTrialRecorded": true,
+  "postGrowthT04Recorded": true,
+  "authorityQualifications": {
+    "AUTH-03": 4,
+    "AUTH-01": 1,
+    "AUTH-02": 4,
+    "AUTH-04": 1
+  }
+}

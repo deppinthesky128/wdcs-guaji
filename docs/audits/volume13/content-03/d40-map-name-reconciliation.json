@@ -1,0 +1,52 @@
+{
+  "verifiedAt": "2026-12-21T18:30:21.584Z",
+  "totalCanonicalMaps": 40,
+  "officialMapsCount": 32,
+  "hiddenMapsCount": 8,
+  "chapter2CanonicalNames": [
+    {
+      "mapId": "XIII-05",
+      "name": "岁月长河彼岸",
+      "canonical": "岁月长河彼岸"
+    },
+    {
+      "mapId": "XIII-06",
+      "name": "太古纪元源头",
+      "canonical": "太古纪元源头"
+    },
+    {
+      "mapId": "XIII-07",
+      "name": "当世诸天投影",
+      "canonical": "当世诸天投影"
+    },
+    {
+      "mapId": "XIII-08",
+      "name": "未至之世",
+      "canonical": "未至之世"
+    }
+  ],
+  "chapter3CanonicalNames": [
+    {
+      "mapId": "XIII-09",
+      "name": "万界因果海",
+      "canonical": "万界因果海"
+    },
+    {
+      "mapId": "XIII-10",
+      "name": "命运交汇之地",
+      "canonical": "命运交汇之地"
+    },
+    {
+      "mapId": "XIII-11",
+      "name": "无尽轮回天",
+      "canonical": "无尽轮回天"
+    },
+    {
+      "mapId": "XIII-12",
+      "name": "因果尽头",
+      "canonical": "因果尽头"
+    }
+  ],
+  "all40MatchCanonicalAuthority": true,
+  "zeroXiii33To40Drift": true
+}

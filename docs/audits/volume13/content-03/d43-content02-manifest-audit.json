@@ -1,0 +1,8 @@
+{
+  "verifiedAt": "2026-12-21T18:30:21.584Z",
+  "content02ManifestPath": "docs/audits/volume13/content-02/artifact-manifest.json",
+  "totalNonManifestFiles": 38,
+  "totalFilesIncludingManifest": 39,
+  "filesArrayLength": 38,
+  "consistent": true
+}

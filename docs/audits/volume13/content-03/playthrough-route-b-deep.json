@@ -1,0 +1,20 @@
+{
+  "route": "Route B (Deep 100% Ch3 Exploration + Causal Tree 4 Branches + Authorities)",
+  "passed": true,
+  "ch3NodesCompleted": 64,
+  "sideQuestsCompleted": 12,
+  "hiddenEventsTriggered": 6,
+  "repeatableEventsRun": 5,
+  "causalFormalChoicesCount": 4,
+  "alternativeProjectionVerified": true,
+  "authorityLevels": {
+    "AUTH-01": 1,
+    "AUTH-02": 1,
+    "AUTH-03": 1,
+    "AUTH-04": 0,
+    "AUTH-05": 0,
+    "AUTH-06": 0,
+    "AUTH-07": 0
+  },
+  "auth01A2BlockedByD41Cap": true
+}

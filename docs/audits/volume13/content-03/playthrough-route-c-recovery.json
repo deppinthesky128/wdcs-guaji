@@ -1,0 +1,9 @@
+{
+  "route": "Route C (Recovery, Optional Sinks, 24h Offline Cap, Clock Rollback & D41 Legacy Backfill)",
+  "passed": true,
+  "optionalSinksPurchased": 4,
+  "offline72hCappedMs": 86400000,
+  "clockRollbackRejected": true,
+  "d41LegacyBackfillOk": true,
+  "reloadRecoveryIntact": true
+}

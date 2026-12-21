@@ -1,0 +1,72 @@
+{
+  "verifiedAt": "2026-12-21T19:05:05.536Z",
+  "viewportsChecked": 5,
+  "allPassed": true,
+  "results": [
+    {
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "screenshot": "viewport-1440x900.png",
+      "badge": "T04 · Q5",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "horizontalOverflowPx": 0,
+      "noHorizontalOverflow": true,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "viewport": "1280x800",
+      "width": 1280,
+      "height": 800,
+      "screenshot": "viewport-1280x800.png",
+      "badge": "T04 · Q5",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "horizontalOverflowPx": 0,
+      "noHorizontalOverflow": true,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "viewport": "1024x768",
+      "width": 1024,
+      "height": 768,
+      "screenshot": "viewport-1024x768.png",
+      "badge": "T04 · Q5",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "horizontalOverflowPx": 0,
+      "noHorizontalOverflow": true,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "viewport": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "screenshot": "viewport-768x1024.png",
+      "badge": "T04 · Q5",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "horizontalOverflowPx": 0,
+      "noHorizontalOverflow": true,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "viewport": "390x844",
+      "width": 390,
+      "height": 844,
+      "screenshot": "viewport-390x844.png",
+      "badge": "T04 · Q5",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "horizontalOverflowPx": 0,
+      "noHorizontalOverflow": true,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    }
+  ]
+}

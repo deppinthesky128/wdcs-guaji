@@ -78,3 +78,6 @@ export * from './content/ch1';
 
 // Stage XIII-CONTENT-02: Chapter 2「万古岁月」Full Content
 export * from './content/ch2';
+
+// Stage XIII-CONTENT-03: Chapter 3「诸世因果」Full Content
+export * from './content/ch3';

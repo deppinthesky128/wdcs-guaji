@@ -1,0 +1,33 @@
+{
+  "verifiedAt": "2026-12-21T18:30:21.584Z",
+  "parentBaseline": {
+    "branch": "origin/test/xiii-content-02",
+    "commit": "d886faafc55ca9489ddc703b43164a4baed6bef2"
+  },
+  "d42ExtraFailureInvestigation": {
+    "testName": "B34-PERF: Performance benchmark",
+    "testFile": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+    "classification": "TRANSIENT_TIMING_JITTER_NOT_DETERMINISTIC",
+    "parentPassOnRerun": true,
+    "childPassOnFullRun": true
+  },
+  "currentFullSuiteResults": {
+    "total": 405,
+    "pass": 368,
+    "fail": 37,
+    "expectedDeterministicHistoricalFail": 37,
+    "newDeterministicRegressions": 0
+  },
+  "currentGatesResults": {
+    "total": 300,
+    "pass": 281,
+    "fail": 19,
+    "expectedHistoricalFail": 19,
+    "newRegressions": 0
+  },
+  "tsErrors": {
+    "total": 147,
+    "expectedHistorical": 147,
+    "newInV13": 0
+  }
+}

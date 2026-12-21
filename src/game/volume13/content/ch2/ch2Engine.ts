@@ -41,6 +41,7 @@ import {
   upgradeV13Anchor,
 } from '../../domain/worldState/worldStateService';
 import {
+  grantV13AuthorityQualificationTier,
   unlockV13Authority,
   upgradeV13AuthorityLevel,
 } from '../../domain/authority/authorityService';
@@ -100,6 +101,7 @@ export function createDefaultCh2ContentState(): V13Ch2ContentState {
     futureTrialStepsCompleted: [],
     dfS02SubItemsCompleted: [],
     auth03Qualified: false,
+    auth01A1Qualified: false,
     chapterClosed: false,
     lastOfflineSettledAt: 0,
     lastAutoExploreStrategy: 'mainline_first',
@@ -793,12 +795,25 @@ export function completeCh2TimeAnchorAndGrantQ2(
     cur = anchorRes.state;
   }
 
+  // D41: XIII-05 anchor completion legally grants AUTH-03 (逆岁) A1 qualification (zero free level)
+  const qAuth03A1 = grantV13AuthorityQualificationTier(cur, {
+    authorityId: 'AUTH-03',
+    tier: 1,
+    sourceEventId: 'EVT_V13_Q2_XIII05_TIME_ANCHOR',
+    txId: `${req.txPrefix}_AUTH03_A1_QUAL`,
+    timestamp: req.timestamp + 4,
+    persistenceAdapter: req.persistenceAdapter,
+  });
+  if (qAuth03A1.ok) {
+    cur = qAuth03A1.state;
+  }
+
   return {
     ok: true,
     errorCode: null,
     errorDetail: null,
     state: cur,
-    summary: '岁月锚点(ANCHOR-01)达到 L1 并正式取得 Q2 权限',
+    summary: '岁月锚点(ANCHOR-01)达到 L1 并正式取得 Q2 权限与逆岁 A1 资格',
   };
 }
 
@@ -956,16 +971,52 @@ export function completeCh2TimeTrialAndGrantQ3(
       callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
       authorizations: ['GRANT_EXPLORATION_PROGRESS'],
       permanentClaim: { category: 'questOneTime', claimId: 'TRIAL:XIII-08_TIME' },
+      applyStateMutation: (draft) => {
+        const c = ensureCh2Draft(draft);
+        c.auth01A1Qualified = true;
+        c.auth03Qualified = true;
+      },
     },
     req.persistenceAdapter,
     seal
   );
+  if (!trialTx.ok) {
+    return {
+      ok: false,
+      errorCode: trialTx.errorCode,
+      errorDetail: trialTx.errorDetail,
+      state: trialTx.state,
+    };
+  }
+
+  // D41: XIII-08 trial legally grants AUTH-01 (斩道) A1 qualification + AUTH-03 (逆岁) A2 qualification (zero free levels)
+  let nextState = trialTx.state;
+  const qAuth01 = grantV13AuthorityQualificationTier(nextState, {
+    authorityId: 'AUTH-01',
+    tier: 1,
+    sourceEventId: 'EVT_V13_Q3_XIII08_TIME_TRIAL',
+    txId: `${req.txPrefix}_AUTH01_A1_QUAL`,
+    timestamp: req.timestamp + 3,
+    persistenceAdapter: req.persistenceAdapter,
+  });
+  if (qAuth01.ok) nextState = qAuth01.state;
+
+  const qAuth03A2 = grantV13AuthorityQualificationTier(nextState, {
+    authorityId: 'AUTH-03',
+    tier: 2,
+    sourceEventId: 'EVT_V13_Q3_XIII08_TIME_TRIAL',
+    txId: `${req.txPrefix}_AUTH03_A2_QUAL`,
+    timestamp: req.timestamp + 4,
+    persistenceAdapter: req.persistenceAdapter,
+  });
+  if (qAuth03A2.ok) nextState = qAuth03A2.state;
+
   return {
-    ok: trialTx.ok,
-    errorCode: trialTx.errorCode,
-    errorDetail: trialTx.errorDetail,
-    state: trialTx.state,
-    summary: '完成 XIII-08 岁月试炼并正式取得 Q3 权限',
+    ok: true,
+    errorCode: null,
+    errorDetail: null,
+    state: nextState,
+    summary: '完成 XIII-08 岁月试炼并正式取得 Q3 权限、斩道 A1 资格与逆岁 A2 资格',
   };
 }
 
@@ -1065,7 +1116,76 @@ export function attemptCh2BreakthroughT02(
 }
 
 /**
- * WP-09: Distinguish AUTH-03 qualification from real paid unlock / upgrade, and block unopened future authorities.
+ * D41: Legacy Chapter 2 save compatibility reconciliation.
+ * Backfills missing AUTH-01 A1 (XIII-08) and AUTH-03 A1/A2 qualifications for saves that already
+ * legally obtained Q2/Q3 before CONTENT-03, WITHOUT modifying authorityLevels or duplicating any rewards.
+ */
+export function reconcileCh2LegacyAuthorityQualifications(
+  state: Volume13State,
+  req: {
+    txPrefix: string;
+    timestamp: number;
+    persistenceAdapter?: V13PersistenceAdapter;
+  }
+): Ch2ActionResult {
+  if (!state.unlocked) {
+    return { ok: false, errorCode: 'ERR_V13_NOT_UNLOCKED', errorDetail: '第十三卷尚未解锁', state };
+  }
+  let cur = state;
+  const permIdx = V13_PERMISSION_LEVELS.indexOf(cur.authorityTier);
+  const hasQ2 = permIdx >= V13_PERMISSION_LEVELS.indexOf('Q2');
+  const hasQ3 = permIdx >= V13_PERMISSION_LEVELS.indexOf('Q3');
+  const clearedXiii08 =
+    cur.worldExploration.clearedOfficialMaps.includes('XIII-08') ||
+    cur.permanentClaims.questOneTime.includes('TRIAL:XIII-08_TIME');
+
+  if (hasQ2 && (cur.authoritiesAndProofs.qualifiedAuthorityTiers?.['AUTH-03'] ?? 0) < 1) {
+    const r = grantV13AuthorityQualificationTier(cur, {
+      authorityId: 'AUTH-03',
+      tier: 1,
+      sourceEventId: 'D41_LEGACY_CH2_RECONCILE_AUTH03_A1',
+      txId: `${req.txPrefix}_LEG_A03_A1`,
+      timestamp: req.timestamp,
+      persistenceAdapter: req.persistenceAdapter,
+    });
+    if (r.ok) cur = r.state;
+  }
+  if (hasQ3 && clearedXiii08) {
+    if ((cur.authoritiesAndProofs.qualifiedAuthorityTiers?.['AUTH-03'] ?? 0) < 2) {
+      const r = grantV13AuthorityQualificationTier(cur, {
+        authorityId: 'AUTH-03',
+        tier: 2,
+        sourceEventId: 'D41_LEGACY_CH2_RECONCILE_AUTH03_A2',
+        txId: `${req.txPrefix}_LEG_A03_A2`,
+        timestamp: req.timestamp + 1,
+        persistenceAdapter: req.persistenceAdapter,
+      });
+      if (r.ok) cur = r.state;
+    }
+    if ((cur.authoritiesAndProofs.qualifiedAuthorityTiers?.['AUTH-01'] ?? 0) < 1) {
+      const r = grantV13AuthorityQualificationTier(cur, {
+        authorityId: 'AUTH-01',
+        tier: 1,
+        sourceEventId: 'D41_LEGACY_CH2_RECONCILE_AUTH01_A1',
+        txId: `${req.txPrefix}_LEG_A01_A1`,
+        timestamp: req.timestamp + 2,
+        persistenceAdapter: req.persistenceAdapter,
+      });
+      if (r.ok) cur = r.state;
+    }
+  }
+  return {
+    ok: true,
+    errorCode: null,
+    errorDetail: null,
+    state: cur,
+    summary: '已完成 D41 第二篇旧存档权能资格兼容对账（不免费赠送等级、不重复发放奖励）',
+  };
+}
+
+/**
+ * WP-09 + D41: Distinguish AUTH-01 (A1) & AUTH-03 (A1/A2) qualification from real paid unlock / upgrade,
+ * and block unopened future authorities.
  */
 export function unlockCh2Authority(
   state: Volume13State,
@@ -1076,20 +1196,29 @@ export function unlockCh2Authority(
     persistenceAdapter?: V13PersistenceAdapter;
   }
 ): Ch2ActionResult {
-  if (req.authorityId !== 'AUTH-03') {
+  if (req.authorityId !== 'AUTH-03' && req.authorityId !== 'AUTH-01') {
     return {
       ok: false,
       errorCode: 'ERR_CH2_AUTHORITY_NOT_OPEN_IN_CONTENT_02',
-      errorDetail: `第二篇仅开放 AUTH-03「逆岁」权能资格，${req.authorityId} 属于未开放后续章节`,
+      errorDetail: `第二篇仅开放 AUTH-03「逆岁」与 AUTH-01「斩道」(A1)权能资格，${req.authorityId} 属于未开放后续章节`,
       state,
     };
   }
   const ch2 = getCh2ContentState(state);
-  if (!ch2.auth03Qualified) {
+  const qualTier = state.authoritiesAndProofs.qualifiedAuthorityTiers?.[req.authorityId] ?? 0;
+  if (req.authorityId === 'AUTH-03' && !ch2.auth03Qualified && qualTier < 1) {
     return {
       ok: false,
       errorCode: 'ERR_CH2_AUTH03_QUALIFICATION_NOT_MET',
-      errorDetail: '解锁 AUTH-03「逆岁」前须先在 XIII-08 获得逆岁权能研究资格',
+      errorDetail: '解锁 AUTH-03「逆岁」前须先在 XIII-05/08 获得逆岁权能研究资格',
+      state,
+    };
+  }
+  if (req.authorityId === 'AUTH-01' && !ch2.auth01A1Qualified && qualTier < 1) {
+    return {
+      ok: false,
+      errorCode: 'ERR_CH2_AUTH01_QUALIFICATION_NOT_MET',
+      errorDetail: '解锁 AUTH-01「斩道」前须先在 XIII-08 获得斩道 A1 研究资格',
       state,
     };
   }
@@ -1099,7 +1228,7 @@ export function unlockCh2Authority(
     errorCode: res.errorCode,
     errorDetail: res.errorDetail,
     state: res.state,
-    summary: res.ok ? '正式解锁权能 AUTH-03「逆岁」' : undefined,
+    summary: res.ok ? `正式解锁权能 ${req.authorityId}` : undefined,
   };
 }
 
@@ -1112,11 +1241,11 @@ export function upgradeCh2Authority(
     persistenceAdapter?: V13PersistenceAdapter;
   }
 ): Ch2ActionResult {
-  if (req.authorityId !== 'AUTH-03') {
+  if (req.authorityId !== 'AUTH-03' && req.authorityId !== 'AUTH-01') {
     return {
       ok: false,
       errorCode: 'ERR_CH2_AUTHORITY_NOT_OPEN_IN_CONTENT_02',
-      errorDetail: `第二篇仅开放 AUTH-03「逆岁」权能升级，${req.authorityId} 属于未开放后续章节`,
+      errorDetail: `第二篇仅开放 AUTH-03「逆岁」与 AUTH-01「斩道」(A1)权能研究，${req.authorityId} 属于未开放后续章节`,
       state,
     };
   }
@@ -1126,7 +1255,7 @@ export function upgradeCh2Authority(
     errorCode: res.errorCode,
     errorDetail: res.errorDetail,
     state: res.state,
-    summary: res.ok ? '成功升级权能 AUTH-03「逆岁」' : undefined,
+    summary: res.ok ? `成功研究升级权能 ${req.authorityId}` : undefined,
   };
 }
 

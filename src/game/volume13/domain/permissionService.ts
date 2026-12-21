@@ -19,7 +19,7 @@ export interface V13PermissionGrantEventDef {
   readonly taskOrTrialId: string;
   readonly requiredCompletionVoucher: string;
   readonly sourceKind: 'entry' | 'research' | 'anchor' | 'trial' | 'causal_tree' | 'converge' | 'dao_construct' | 'proof' | 't12_breakthrough' | 'fb01_first_clear';
-  readonly openStatus: 'OPEN_IN_IMPL1' | 'OPEN_IN_CONTENT_01' | 'OPEN_IN_CONTENT_02' | 'PENDING_CONTENT';
+  readonly openStatus: 'OPEN_IN_IMPL1' | 'OPEN_IN_CONTENT_01' | 'OPEN_IN_CONTENT_02' | 'OPEN_IN_CONTENT_03' | 'PENDING_CONTENT';
   readonly openInImpl1: boolean;
   readonly requiresHiddenContent: false;
   readonly description: string;
@@ -47,8 +47,8 @@ export const V13_PERMISSION_EVENT_REGISTRY: readonly V13PermissionGrantEventDef[
   { permission: 'Q1', eventId: 'EVT_V13_Q1_CH1_CORE_RESEARCH', mapId: 'XIII-01~04', taskOrTrialId: 'RESEARCH_CH1_CORE', requiredCompletionVoucher: 'VOUCHER:Q1:CH1_CORE_RESEARCH', sourceKind: 'research', openStatus: 'OPEN_IN_CONTENT_01', openInImpl1: false, requiresHiddenContent: false, description: '第一篇核心研究' },
   { permission: 'Q2', eventId: 'EVT_V13_Q2_XIII05_TIME_ANCHOR', mapId: 'XIII-05', taskOrTrialId: 'ANCHOR_XIII05_TIME', requiredCompletionVoucher: 'VOUCHER:Q2:XIII05_TIME_ANCHOR', sourceKind: 'anchor', openStatus: 'OPEN_IN_CONTENT_02', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-05岁月锚点' },
   { permission: 'Q3', eventId: 'EVT_V13_Q3_XIII08_TIME_TRIAL', mapId: 'XIII-08', taskOrTrialId: 'TRIAL_XIII08_TIME', requiredCompletionVoucher: 'VOUCHER:Q3:XIII08_TIME_TRIAL', sourceKind: 'trial', openStatus: 'OPEN_IN_CONTENT_02', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-08岁月试炼' },
-  { permission: 'Q4', eventId: 'EVT_V13_Q4_XIII09_CAUSAL_TREE', mapId: 'XIII-09', taskOrTrialId: 'SYSTEM_XIII09_CAUSAL_TREE', requiredCompletionVoucher: 'VOUCHER:Q4:XIII09_CAUSAL_TREE', sourceKind: 'causal_tree', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-09因果树' },
-  { permission: 'Q5', eventId: 'EVT_V13_Q5_XIII12_CAUSAL_CONVERGE', mapId: 'XIII-12', taskOrTrialId: 'TRIAL_XIII12_CAUSAL_CONVERGE', requiredCompletionVoucher: 'VOUCHER:Q5:XIII12_CAUSAL_CONVERGE', sourceKind: 'converge', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-12因果收束' },
+  { permission: 'Q4', eventId: 'EVT_V13_Q4_XIII09_CAUSAL_TREE', mapId: 'XIII-09', taskOrTrialId: 'SYSTEM_XIII09_CAUSAL_TREE', requiredCompletionVoucher: 'VOUCHER:Q4:XIII09_CAUSAL_TREE', sourceKind: 'causal_tree', openStatus: 'OPEN_IN_CONTENT_03', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-09因果树' },
+  { permission: 'Q5', eventId: 'EVT_V13_Q5_XIII12_CAUSAL_CONVERGE', mapId: 'XIII-12', taskOrTrialId: 'TRIAL_XIII12_CAUSAL_CONVERGE', requiredCompletionVoucher: 'VOUCHER:Q5:XIII12_CAUSAL_CONVERGE', sourceKind: 'converge', openStatus: 'OPEN_IN_CONTENT_03', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-12因果收束' },
   { permission: 'Q6', eventId: 'EVT_V13_Q6_XIII13_DAO_CONSTRUCT', mapId: 'XIII-13', taskOrTrialId: 'SYSTEM_XIII13_DAO_CONSTRUCT', requiredCompletionVoucher: 'VOUCHER:Q6:XIII13_DAO_CONSTRUCT', sourceKind: 'dao_construct', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-13大道构筑' },
   { permission: 'Q7', eventId: 'EVT_V13_Q7_XIII16_DAO_TRIAL', mapId: 'XIII-16', taskOrTrialId: 'TRIAL_XIII16_DAO', requiredCompletionVoucher: 'VOUCHER:Q7:XIII16_DAO_TRIAL', sourceKind: 'trial', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-16大道试炼' },
   { permission: 'Q8', eventId: 'EVT_V13_Q8_XIII17_REALM_BORDER_TRIAL', mapId: 'XIII-17', taskOrTrialId: 'TRIAL_XIII17_REALM_BORDER', requiredCompletionVoucher: 'VOUCHER:Q8:XIII17_REALM_BORDER_TRIAL', sourceKind: 'trial', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-17诸世边界试炼' },
@@ -182,7 +182,8 @@ export function grantV13Permission(
   const isOpenFormalPermission =
     eventDef.openStatus === 'OPEN_IN_IMPL1' ||
     eventDef.openStatus === 'OPEN_IN_CONTENT_01' ||
-    eventDef.openStatus === 'OPEN_IN_CONTENT_02';
+    eventDef.openStatus === 'OPEN_IN_CONTENT_02' ||
+    eventDef.openStatus === 'OPEN_IN_CONTENT_03';
   if (!isOpenFormalPermission && !hasValidSeal) {
     return {
       ok: false,

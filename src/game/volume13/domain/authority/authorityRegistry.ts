@@ -143,3 +143,30 @@ export const V13_AUTHORITY_MAP: Readonly<Record<string, V13AuthorityContract>> =
 
 export const V13_A5_SINGLE_AUTHORITY_TRANSCEND_MARK_COST = 3 as const;
 export const V13_A5_ALL_SEVEN_TRANSCEND_MARK_TOTAL_COST = 21 as const;
+
+/**
+ * D41: Authoritative qualification tier schedule for all 7 Transcendence Authorities.
+ * Strictly distinguishes qualification eligibility (A1/A2/A4) from actual unlock & paid research level.
+ */
+export interface V13AuthorityQualificationScheduleEntry {
+  readonly authorityId: V13AuthorityContract['authorityId'];
+  readonly name: string;
+  readonly a1MapId: string;
+  readonly a1Permission: V13PermissionLevel;
+  readonly a2MapId: string;
+  readonly a2Permission: V13PermissionLevel;
+  readonly a4MapId: string;
+  readonly a4Permission: V13PermissionLevel;
+}
+
+export const V13_AUTHORITY_QUALIFICATION_SCHEDULE: Readonly<
+  Record<V13AuthorityContract['authorityId'], V13AuthorityQualificationScheduleEntry>
+> = Object.freeze({
+  'AUTH-01': Object.freeze({ authorityId: 'AUTH-01', name: '斩道', a1MapId: 'XIII-08', a1Permission: 'Q3', a2MapId: 'XIII-15', a2Permission: 'Q7', a4MapId: 'XIII-16', a4Permission: 'Q7' }),
+  'AUTH-02': Object.freeze({ authorityId: 'AUTH-02', name: '断因', a1MapId: 'XIII-09', a1Permission: 'Q4', a2MapId: 'XIII-12', a2Permission: 'Q5', a4MapId: 'XIII-12', a4Permission: 'Q5' }),
+  'AUTH-03': Object.freeze({ authorityId: 'AUTH-03', name: '逆岁', a1MapId: 'XIII-05', a1Permission: 'Q2', a2MapId: 'XIII-08', a2Permission: 'Q3', a4MapId: 'XIII-12', a4Permission: 'Q5' }),
+  'AUTH-04': Object.freeze({ authorityId: 'AUTH-04', name: '破命', a1MapId: 'XIII-10', a1Permission: 'Q4', a2MapId: 'XIII-18', a2Permission: 'Q8', a4MapId: 'XIII-20', a4Permission: 'Q8' }),
+  'AUTH-05': Object.freeze({ authorityId: 'AUTH-05', name: '离世', a1MapId: 'XIII-17', a1Permission: 'Q8', a2MapId: 'XIII-19', a2Permission: 'Q8', a4MapId: 'XIII-20', a4Permission: 'Q8' }),
+  'AUTH-06': Object.freeze({ authorityId: 'AUTH-06', name: '寂灭', a1MapId: 'XIII-21', a1Permission: 'Q8', a2MapId: 'XIII-26', a2Permission: 'Q9', a4MapId: 'XIII-29', a4Permission: 'Q10' }),
+  'AUTH-07': Object.freeze({ authorityId: 'AUTH-07', name: '归真', a1MapId: 'XIII-24', a1Permission: 'Q9', a2MapId: 'XIII-27', a2Permission: 'Q9', a4MapId: 'XIII-28', a4Permission: 'Q10' }),
+});

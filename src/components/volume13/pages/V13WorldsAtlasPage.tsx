@@ -22,6 +22,16 @@ import {
   CH2_BOSSES,
   CH2_OPTIONAL_SINKS,
   type V13Ch2MapId,
+  CH3_MAP_DEFINITIONS,
+  CH3_EXPLORATION_NODES,
+  CH3_MAIN_QUESTS,
+  CH3_SIDE_QUESTS,
+  CH3_HIDDEN_EVENTS,
+  CH3_REPEATABLE_EVENTS,
+  CH3_MONSTERS,
+  CH3_BOSSES,
+  CH3_OPTIONAL_SINKS,
+  type V13Ch3MapId,
 } from '../../../game/volume13';
 
 interface Props {
@@ -40,11 +50,13 @@ const AUTO_STRATEGIES: readonly { id: V13AutoExploreStrategyId; label: string }[
 export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) => {
   const ch1 = vm.ch1Content;
   const ch2 = vm.ch2Content;
-  const [activeChapterTab, setActiveChapterTab] = useState<'ch1' | 'ch2'>(
-    vm.realmStage !== 'T00' && ch1.chapterClosed ? 'ch2' : 'ch1'
+  const ch3 = vm.ch3Content;
+  const [activeChapterTab, setActiveChapterTab] = useState<'ch1' | 'ch2' | 'ch3'>(
+    ch2.chapterClosed ? 'ch3' : vm.realmStage !== 'T00' && ch1.chapterClosed ? 'ch2' : 'ch1'
   );
   const activeMapId = ch1.activeMapId;
   const ch2ActiveMapId = ch2.activeMapId;
+  const ch3ActiveMapId = ch3.activeMapId;
   const [selectedStrategy, setSelectedStrategy] = useState<V13AutoExploreStrategyId>(
     ch1.lastAutoExploreStrategy || 'mainline_first'
   );
@@ -67,6 +79,15 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
   const ch2MapRepeatEvents = CH2_REPEATABLE_EVENTS.filter((e) => e.mapId === ch2ActiveMapId);
   const ch2MapMonsters = CH2_MONSTERS.filter((m) => m.mapId === ch2ActiveMapId);
   const ch2MapBosses = CH2_BOSSES.filter((b) => b.mapId === ch2ActiveMapId);
+
+  const ch3ActiveMap = CH3_MAP_DEFINITIONS.find((m) => m.mapId === ch3ActiveMapId) ?? CH3_MAP_DEFINITIONS[0];
+  const ch3MapNodes = CH3_EXPLORATION_NODES.filter((n) => n.mapId === ch3ActiveMapId);
+  const ch3MapMainQuests = CH3_MAIN_QUESTS.filter((q) => q.mapId === ch3ActiveMapId);
+  const ch3MapSideQuests = CH3_SIDE_QUESTS.filter((q) => q.mapId === ch3ActiveMapId);
+  const ch3MapHiddenEvents = CH3_HIDDEN_EVENTS.filter((e) => e.mapId === ch3ActiveMapId);
+  const ch3MapRepeatEvents = CH3_REPEATABLE_EVENTS.filter((e) => e.mapId === ch3ActiveMapId);
+  const ch3MapMonsters = CH3_MONSTERS.filter((m) => m.mapId === ch3ActiveMapId);
+  const ch3MapBosses = CH3_BOSSES.filter((b) => b.mapId === ch3ActiveMapId);
 
   return (
     <div className="v13-grid" data-testid="v13-page-worlds-atlas">
@@ -91,12 +112,470 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
             >
               第二篇「万古岁月」(XIII-05～08 · OPEN)
             </button>
+            <button
+              type="button"
+              className="v13-btn"
+              data-testid="v13-atlas-chapter-tab-3"
+              style={{ fontWeight: activeChapterTab === 'ch3' ? 700 : 400 }}
+              onClick={() => setActiveChapterTab('ch3')}
+            >
+              第三篇「诸世因果」(XIII-09～12 · OPEN)
+            </button>
           </div>
           <div style={{ fontSize: '0.8rem', opacity: 0.85 }}>
-            全卷 8 篇 · 32 正式地图 / 464 正式节点 + 8 隐藏地图 / 96 节点 = 560 节点 · CONTENT-03～08 与隐藏图仍为 PENDING_CONTENT
+            全卷 8 篇 · 32 正式地图 / 464 正式节点 + 8 隐藏地图 / 96 节点 = 560 节点 · CONTENT-04～08 与隐藏图仍为 PENDING_CONTENT
           </div>
         </div>
       </div>
+
+      {activeChapterTab === 'ch3' && (
+        <>
+          <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-ch3-authority-summary">
+            <h3>第三篇「诸世因果」实战探索工作台（CONTENT-03 · OPEN）</h3>
+            <div style={{ fontSize: '0.84rem', lineHeight: 1.65 }}>
+              <div>
+                进度：探索节点 {ch3.completedNodeIds.length}/64 · 主线 {ch3.completedMainQuestIds.length}/8 · 支线 {ch3.completedSideQuestIds.length}/12 · 隐藏事件 {ch3.triggeredHiddenEventIds.length}/6 · 权限 {vm.authorityTier} · 境界 {vm.realmStage} · 道果 {vm.daoFruit}
+              </div>
+              <div>
+                因果锚点 ANCHOR-02：L{vm.anchorLevels['ANCHOR-02'] ?? 0} · 因果证明 P02：{vm.proofStates.P02 ?? 'S0'} · DF_S03 印记：{ch3.dfS03SubItemsCompleted.length}/4 · DF_S04 印记：{ch3.dfS04SubItemsCompleted.length}/2 · 后置试炼：{ch3.postReverseTimeTrialCompleted ? '已完成' : '未完成'}
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+              {CH3_MAP_DEFINITIONS.map((m) => {
+                const unlocked = ch3.unlockedMapIds.includes(m.mapId);
+                const doneCount = ch3.completedNodeIds.filter((id) =>
+                  CH3_EXPLORATION_NODES.some((n) => n.nodeId === id && n.mapId === m.mapId)
+                ).length;
+                const isActive = ch3ActiveMapId === m.mapId;
+                return (
+                  <button
+                    key={m.mapId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch3-map-${m.mapId}`}
+                    style={{ fontWeight: isActive ? 700 : 400 }}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH3_ENTER_MAP',
+                        mapId: m.mapId as V13Ch3MapId,
+                        txId: `tx_ch3_map_${m.mapId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {m.mapId} {m.name} ({doneCount}/{m.nodeCount}) {unlocked ? (isActive ? '●当前' : '✓可入') : '🔒'}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-probe-xiii-13"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'ENTER_MAP',
+                    mapId: 'XIII-13',
+                    txId: `tx_probe_xiii13_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                探测 XIII-13 (CONTENT-04 锁)
+              </button>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }} data-testid="v13-ch3-world-state-controls">
+              {(['present', 'past', 'future'] as const).map((ws) => (
+                <button
+                  key={ws}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch3-ws-${ws}`}
+                  style={{ fontWeight: vm.currentWorldState === ws ? 700 : 400 }}
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH2_SWITCH_WORLD_STATE',
+                      targetWorldState: ws,
+                      txId: `tx_ch3_ws_${ws}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  世界状态：{ws === 'present' ? '现世' : ws === 'past' ? '古界(过去)' : '未来投影'}
+                  {vm.currentWorldState === ws ? ' ●' : ''}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch3-nodes-panel">
+            <h3>{ch3ActiveMap.mapId} {ch3ActiveMap.name} · 探索节点 ({ch3MapNodes.length})</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 320, overflowY: 'auto' }}>
+              {ch3MapNodes.map((n) => {
+                const done = ch3.completedNodeIds.includes(n.nodeId);
+                return (
+                  <div
+                    key={n.nodeId}
+                    style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, fontSize: '0.8rem' }}
+                  >
+                    <div>
+                      <div>
+                        <strong>{n.name}</strong> [{n.category}]{n.onlineOnly ? ' ★在线' : ''}{n.mapId === 'XIII-12' && n.indexInMap >= 13 ? ' ★后置' : ''}
+                      </div>
+                      <div style={{ opacity: 0.8 }}>{n.summary}</div>
+                    </div>
+                    <button
+                      type="button"
+                      className="v13-btn"
+                      data-testid={`v13-btn-ch3-explore-${n.nodeId}`}
+                      disabled={done}
+                      onClick={() =>
+                        onDispatchAction({
+                          type: 'CH3_EXPLORE_NODE',
+                          nodeId: n.nodeId,
+                          txId: `tx_ch3_node_${n.nodeId}_${Date.now()}`,
+                          timestamp: Date.now(),
+                        })
+                      }
+                    >
+                      {done ? '已探索' : '探索'}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch3-quests-panel">
+            <h3>第三篇主线 / 支线 / 隐藏 / 重复事件</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 320, overflowY: 'auto' }}>
+              {ch3MapMainQuests.map((q) => {
+                const done = ch3.completedMainQuestIds.includes(q.questId);
+                return (
+                  <div key={q.questId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                    <span style={{ fontSize: '0.8rem' }}>[主线] {q.title}</span>
+                    <button
+                      type="button"
+                      className="v13-btn"
+                      data-testid={`v13-btn-ch3-mq-${q.questId}`}
+                      disabled={done}
+                      onClick={() =>
+                        onDispatchAction({
+                          type: 'CH3_COMPLETE_MAIN_QUEST',
+                          questId: q.questId,
+                          txId: `tx_ch3_mq_${q.questId}_${Date.now()}`,
+                          timestamp: Date.now(),
+                        })
+                      }
+                    >
+                      {done ? '已完成' : '提交主线'}
+                    </button>
+                  </div>
+                );
+              })}
+              {ch3MapSideQuests.map((q) => {
+                const done = ch3.completedSideQuestIds.includes(q.questId);
+                return (
+                  <div key={q.questId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                    <span style={{ fontSize: '0.8rem' }}>[支线] {q.title}</span>
+                    <button
+                      type="button"
+                      className="v13-btn"
+                      data-testid={`v13-btn-ch3-sq-${q.questId}`}
+                      disabled={done}
+                      onClick={() =>
+                        onDispatchAction({
+                          type: 'CH3_COMPLETE_SIDE_QUEST',
+                          questId: q.questId,
+                          txId: `tx_ch3_sq_${q.questId}_${Date.now()}`,
+                          timestamp: Date.now(),
+                        })
+                      }
+                    >
+                      {done ? '已完成' : '完成支线'}
+                    </button>
+                  </div>
+                );
+              })}
+              {ch3MapHiddenEvents.map((e) => {
+                const done = ch3.triggeredHiddenEventIds.includes(e.eventId);
+                return (
+                  <div key={e.eventId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                    <span style={{ fontSize: '0.8rem' }}>[隐藏] {e.title}</span>
+                    <button
+                      type="button"
+                      className="v13-btn"
+                      data-testid={`v13-btn-ch3-he-${e.eventId}`}
+                      disabled={done}
+                      onClick={() =>
+                        onDispatchAction({
+                          type: 'CH3_TRIGGER_HIDDEN_EVENT',
+                          eventId: e.eventId,
+                          txId: `tx_ch3_he_${e.eventId}_${Date.now()}`,
+                          timestamp: Date.now(),
+                        })
+                      }
+                    >
+                      {done ? '已触发' : '触发隐藏'}
+                    </button>
+                  </div>
+                );
+              })}
+              {ch3MapRepeatEvents.map((e) => (
+                <div key={e.eventId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                  <span style={{ fontSize: '0.8rem' }}>[重复] {e.title}</span>
+                  <button
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch3-re-${e.eventId}`}
+                    onClick={() => {
+                      const nextCycle = repeatCycle + 1;
+                      setRepeatCycle(nextCycle);
+                      onDispatchAction({
+                        type: 'CH3_RUN_REPEATABLE_EVENT',
+                        eventId: e.eventId,
+                        cycleKey: `cycle_ch3_${nextCycle}`,
+                        txId: `tx_ch3_re_${e.eventId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      });
+                    }}
+                  >
+                    执行循环
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch3-combat-panel">
+            <h3>第三篇战斗（普通怪 / RB07～09 / 四阶段 CB03）</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 320, overflowY: 'auto' }}>
+              {ch3MapMonsters.map((m) => (
+                <div key={m.monsterId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                  <span style={{ fontSize: '0.8rem' }}>
+                    [{m.tier}] {m.name} (HP {m.hp})
+                  </span>
+                  <button
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch3-fight-${m.monsterId}`}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH3_FIGHT_TARGET',
+                        targetId: m.monsterId,
+                        isBoss: false,
+                        txId: `tx_ch3_mon_${m.monsterId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    讨伐
+                  </button>
+                </div>
+              ))}
+              {ch3MapBosses.map((b) => {
+                const cleared = vm.bossFirstClear.includes(b.bossId);
+                return (
+                  <div key={b.bossId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>
+                      [首领 {b.bossId}] {b.name} ({b.phases.length}阶段 · {cleared ? '已首胜' : '未首胜'})
+                    </span>
+                    <button
+                      type="button"
+                      className="v13-btn"
+                      data-testid={`v13-btn-ch3-fight-${b.bossId}`}
+                      onClick={() =>
+                        onDispatchAction({
+                          type: 'CH3_FIGHT_TARGET',
+                          targetId: b.bossId,
+                          isBoss: true,
+                          txId: `tx_ch3_boss_${b.bossId}_${Date.now()}`,
+                          timestamp: Date.now(),
+                        })
+                      }
+                    >
+                      挑战 {b.bossId}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-ch3-milestones-panel">
+            <h3>第三篇核心里程碑（Q4 / P02 / Q5 / DF_S03 / T03 / 后置逆岁试炼 / DF_S04 / T04）与可选消耗</h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch3-q4"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH3_INIT_CAUSAL_TREE_Q4',
+                    txId: `tx_ch3_q4_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                激活因果树并晋升 Q4
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch3-p02-s1"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH3_ADVANCE_PROOF_P02',
+                    targetState: 'S1',
+                    txId: `tx_ch3_p02_s1_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                凝聚因果证明 P02→S1
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch3-p02-s2"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH3_ADVANCE_PROOF_P02',
+                    targetState: 'S2',
+                    txId: `tx_ch3_p02_s2_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                补完因果证明 P02→S2
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch3-q5"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH3_COMPLETE_CONVERGE_Q5',
+                    txId: `tx_ch3_q5_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                因果收束并晋升 Q5
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch3-df-s03"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH3_CLAIM_DAO_FRUIT_DF_S03',
+                    txId: `tx_ch3_dfs03_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                领取道果 DF_S03 (+26→78)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch3-bt-t03"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH3_EXECUTE_T03_BREAKTHROUGH',
+                    txId: `tx_ch3_t03_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                突破 T03「超脱二重·断因」
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch3-post-trial"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH3_COMPLETE_POST_REVERSE_TRIAL',
+                    txId: `tx_ch3_post_trial_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                完成 XIII-12 后置逆岁试炼
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch3-df-s04"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH3_CLAIM_DAO_FRUIT_DF_S04',
+                    txId: `tx_ch3_dfs04_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                领取道果 DF_S04 (+20→98)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch3-bt-t04"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH3_EXECUTE_T04_BREAKTHROUGH',
+                    txId: `tx_ch3_t04_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                突破 T04「超脱三重·逆岁」
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch3-offline"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH3_SETTLE_OFFLINE_AUTO',
+                    nowMs: Date.now() + 8 * 3600 * 1000,
+                    strategy: selectedStrategy,
+                    txId: `tx_ch3_off_${Date.now()}`,
+                  })
+                }
+              >
+                结算第三篇离线探索 (8h)
+              </button>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+              {CH3_OPTIONAL_SINKS.map((s) => {
+                const done = (ch3.optionalSinkPurchases[s.sinkId] ?? 0) >= 1;
+                return (
+                  <button
+                    key={s.sinkId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch3-sink-${s.sinkId}`}
+                    disabled={done}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH3_PURCHASE_OPTIONAL_SINK',
+                        sinkId: s.sinkId,
+                        txId: `tx_ch3_sink_${s.sinkId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {done ? `已购 ${s.name}` : `${s.name} (${s.costDaoOrigin}道源)`}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </>
+      )}
 
       {activeChapterTab === 'ch2' && (
         <>

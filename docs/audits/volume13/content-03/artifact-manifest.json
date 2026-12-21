@@ -1,0 +1,248 @@
+{
+  "stage": "XIII-CONTENT-03",
+  "generatedAt": "2026-12-21T19:05:05.587Z",
+  "totalNonManifestFiles": 40,
+  "totalFilesIncludingManifest": 41,
+  "files": [
+    {
+      "filename": "acceptance-result.json",
+      "relativePath": "docs/audits/volume13/content-03/acceptance-result.json",
+      "bytes": 990,
+      "sha256": "37d7755a9e6fc6879b5b56b4ad08234b2cf4902c4778d90f4965d37d857d6886"
+    },
+    {
+      "filename": "browser-playthrough-results.json",
+      "relativePath": "docs/audits/volume13/content-03/browser-playthrough-results.json",
+      "bytes": 7134,
+      "sha256": "3dab48b90ed3050c52eb7c62c450dff8c27a81e080cdfec580df4c4f28a44a88"
+    },
+    {
+      "filename": "browser-responsive-5-viewports.json",
+      "relativePath": "docs/audits/volume13/content-03/browser-responsive-5-viewports.json",
+      "bytes": 1790,
+      "sha256": "327247d95b7caf220121ae35bd752d1f43f306461e2858633acf65c38c2e8be8"
+    },
+    {
+      "filename": "browser-screenshots-manifest.json",
+      "relativePath": "docs/audits/volume13/content-03/browser-screenshots-manifest.json",
+      "bytes": 1551,
+      "sha256": "c6679fa1084b361f3340c38daa5028b7a656223c65ec6c65b1be4670805c5aef"
+    },
+    {
+      "filename": "content-03-causal-tree-and-anchor-audit.json",
+      "relativePath": "docs/audits/volume13/content-03/content-03-causal-tree-and-anchor-audit.json",
+      "bytes": 637,
+      "sha256": "770c32bcfbe8bc99b31c793c2c067f39bfef91068238792ac05d7a274b3e2f74"
+    },
+    {
+      "filename": "content-03-cb03-four-phase-audit.json",
+      "relativePath": "docs/audits/volume13/content-03/content-03-cb03-four-phase-audit.json",
+      "bytes": 1280,
+      "sha256": "b6a5cf3339895c4a31a5322513e0fec809432b337c1c3210b154fb66fa7c3d36"
+    },
+    {
+      "filename": "content-03-combat-matrix.csv",
+      "relativePath": "docs/audits/volume13/content-03/content-03-combat-matrix.csv",
+      "bytes": 3007,
+      "sha256": "cff4948c6769c43b86ce06016750053adb93d5552b1d6fa66229f557c8c744e8"
+    },
+    {
+      "filename": "content-03-combat-matrix.json",
+      "relativePath": "docs/audits/volume13/content-03/content-03-combat-matrix.json",
+      "bytes": 22493,
+      "sha256": "8cbcb52efd84a06a213ef36d9d200d3f5d23a036184a97d058845c8157dcdcc2"
+    },
+    {
+      "filename": "content-03-economy-r2-ledger.csv",
+      "relativePath": "docs/audits/volume13/content-03/content-03-economy-r2-ledger.csv",
+      "bytes": 222,
+      "sha256": "dcc0842482d46b9ff1b764fe01c211c050c8fe87e87ea4190ad60e0d3776a388"
+    },
+    {
+      "filename": "content-03-economy-r2-ledger.json",
+      "relativePath": "docs/audits/volume13/content-03/content-03-economy-r2-ledger.json",
+      "bytes": 1881,
+      "sha256": "df1171f376d0b692439f376ebb3300b78af48bcc0f8332b6f2e5ea0746353397"
+    },
+    {
+      "filename": "content-03-map-node-inventory.csv",
+      "relativePath": "docs/audits/volume13/content-03/content-03-map-node-inventory.csv",
+      "bytes": 4921,
+      "sha256": "e2ce4847152ecb74fa03d479fa0a27933d31519ac81b1439fe7b546d210fcc9c"
+    },
+    {
+      "filename": "content-03-map-node-inventory.json",
+      "relativePath": "docs/audits/volume13/content-03/content-03-map-node-inventory.json",
+      "bytes": 47897,
+      "sha256": "3811fe4d5551c7aa5a72d6e1b755ed228c48ea48ec5eec77b63a12e7b815acee"
+    },
+    {
+      "filename": "content-03-monsters-and-bosses-inventory.json",
+      "relativePath": "docs/audits/volume13/content-03/content-03-monsters-and-bosses-inventory.json",
+      "bytes": 10255,
+      "sha256": "c8f5dd8685fb69ae4f507dffe0a6854097f9744707fe253303dfb1f374befdd7"
+    },
+    {
+      "filename": "content-03-optional-sinks-audit.json",
+      "relativePath": "docs/audits/volume13/content-03/content-03-optional-sinks-audit.json",
+      "bytes": 983,
+      "sha256": "b9795cc0db28dc648a41ff84d5bf68c027fff5cb9bb7d4e5932ec4f4065521fc"
+    },
+    {
+      "filename": "content-03-progression-and-authority-audit.json",
+      "relativePath": "docs/audits/volume13/content-03/content-03-progression-and-authority-audit.json",
+      "bytes": 530,
+      "sha256": "42c05065f58937d5ec3db50c16bad6f99add96a539bc50cb1be2f3a7c6f054ae"
+    },
+    {
+      "filename": "content-03-quests-events-inventory.csv",
+      "relativePath": "docs/audits/volume13/content-03/content-03-quests-events-inventory.csv",
+      "bytes": 2043,
+      "sha256": "93d323868118b6d357bc10ce9ab7269b202399c1bcdf302f2a69728a9a674654"
+    },
+    {
+      "filename": "content-03-quests-events-inventory.json",
+      "relativePath": "docs/audits/volume13/content-03/content-03-quests-events-inventory.json",
+      "bytes": 14050,
+      "sha256": "301968b06f4d8b6b9203da0736f7aa3e51003cf9e768bb12acb5b57fa1e694ce"
+    },
+    {
+      "filename": "content-03-scope-and-gate-audit.json",
+      "relativePath": "docs/audits/volume13/content-03/content-03-scope-and-gate-audit.json",
+      "bytes": 620,
+      "sha256": "ce5b3cc24f096a23713e5de195bf896b19b2cdbfbf1078fa511f585a5f40d69b"
+    },
+    {
+      "filename": "d40-map-name-reconciliation.json",
+      "relativePath": "docs/audits/volume13/content-03/d40-map-name-reconciliation.json",
+      "bytes": 1149,
+      "sha256": "b4d2263b32c9336482c413b2209f5452f4442e963f0e98f05fb57fb1cd874bf7"
+    },
+    {
+      "filename": "d41-authority-qualification-audit.json",
+      "relativePath": "docs/audits/volume13/content-03/d41-authority-qualification-audit.json",
+      "bytes": 2278,
+      "sha256": "52429b54171a682cae0dd3f01ff78edf7fa92a2bf07e4ed1162e3e04ee4cbb43"
+    },
+    {
+      "filename": "d42-historical-regression-diff.json",
+      "relativePath": "docs/audits/volume13/content-03/d42-historical-regression-diff.json",
+      "bytes": 867,
+      "sha256": "a19161aae605702ebb2dbb761383b20e71d2149547af22f7aa4cb712318f866d"
+    },
+    {
+      "filename": "d43-content02-manifest-audit.json",
+      "relativePath": "docs/audits/volume13/content-03/d43-content02-manifest-audit.json",
+      "bytes": 248,
+      "sha256": "5a600ab62db4ac64bb451b9dbce0c098343cb90e20f96eda9ec031928edfedf3"
+    },
+    {
+      "filename": "e2e-ch1-complete.png",
+      "relativePath": "docs/audits/volume13/content-03/e2e-ch1-complete.png",
+      "bytes": 467284,
+      "sha256": "b7a196a034835e8f4710c849e3edaf6bcbbe4bf83b2cfa6f8368e1d43a673fc1"
+    },
+    {
+      "filename": "e2e-ch2-complete.png",
+      "relativePath": "docs/audits/volume13/content-03/e2e-ch2-complete.png",
+      "bytes": 396576,
+      "sha256": "013c3d8e32a845ca0bd1d54f78a8c4535e0c77ac7231ddce1de7278c2b9a72e0"
+    },
+    {
+      "filename": "e2e-ch3-causal-tree.png",
+      "relativePath": "docs/audits/volume13/content-03/e2e-ch3-causal-tree.png",
+      "bytes": 462083,
+      "sha256": "b7507c107bc71c473ff55b2cc89b8e0a0a197d3f9debf2f05dd24e00166abdac"
+    },
+    {
+      "filename": "e2e-ch3-complete.png",
+      "relativePath": "docs/audits/volume13/content-03/e2e-ch3-complete.png",
+      "bytes": 452666,
+      "sha256": "c28efb67124b350753d7a11cda5b7ee509e0c9fa923723e6bf54610f3edb6ae8"
+    },
+    {
+      "filename": "frozen-authority-reconciliation.json",
+      "relativePath": "docs/audits/volume13/content-03/frozen-authority-reconciliation.json",
+      "bytes": 706,
+      "sha256": "63e5d82a83351be20bbef99f4c9dd7b60941dd75f66500fd2c23ed86e81b617a"
+    },
+    {
+      "filename": "host-dispatcher-and-ui-audit.json",
+      "relativePath": "docs/audits/volume13/content-03/host-dispatcher-and-ui-audit.json",
+      "bytes": 228,
+      "sha256": "88207fdbd5dcbe06eb4b926f3f928249c70d5ce6ad9fc0fda8b3d804c00f510c"
+    },
+    {
+      "filename": "offline-automation-matrix.json",
+      "relativePath": "docs/audits/volume13/content-03/offline-automation-matrix.json",
+      "bytes": 250,
+      "sha256": "b25aabdeaab592d8cd8573686f9007cdbb1bdf074b1d32a63d52b0200c8e8c37"
+    },
+    {
+      "filename": "playthrough-route-a-standard.json",
+      "relativePath": "docs/audits/volume13/content-03/playthrough-route-a-standard.json",
+      "bytes": 510,
+      "sha256": "39a80affddf7e4399323179e11e43de17c3f869d69207df285222b7ec782e141"
+    },
+    {
+      "filename": "playthrough-route-b-deep.json",
+      "relativePath": "docs/audits/volume13/content-03/playthrough-route-b-deep.json",
+      "bytes": 486,
+      "sha256": "6ef9fbc081f0e49b143ce87e20802aa2fda20c3042ec0c55508625cf048d30ae"
+    },
+    {
+      "filename": "playthrough-route-c-recovery.json",
+      "relativePath": "docs/audits/volume13/content-03/playthrough-route-c-recovery.json",
+      "bytes": 286,
+      "sha256": "8b1154184342962d1cf168adb05e163dd0361258aa4c2dbcacf2d279950e567f"
+    },
+    {
+      "filename": "regression-summary.json",
+      "relativePath": "docs/audits/volume13/content-03/regression-summary.json",
+      "bytes": 1563,
+      "sha256": "42b4d777f2ee26b7697ee927e96a7e48ddb847dfed65cdcaa82eb34eedbb7763"
+    },
+    {
+      "filename": "save-persistence-and-reload-audit.json",
+      "relativePath": "docs/audits/volume13/content-03/save-persistence-and-reload-audit.json",
+      "bytes": 244,
+      "sha256": "2b2e94d746ee14bff205ed9627de9e957cb87e2cea499f8a1bdd0855672e82b0"
+    },
+    {
+      "filename": "three-playthrough-results.json",
+      "relativePath": "docs/audits/volume13/content-03/three-playthrough-results.json",
+      "bytes": 1490,
+      "sha256": "2e12a4857ed414b76e3378a7302fe131769c893be44bdccb1bc2a9a7950e8992"
+    },
+    {
+      "filename": "viewport-1024x768.png",
+      "relativePath": "docs/audits/volume13/content-03/viewport-1024x768.png",
+      "bytes": 255845,
+      "sha256": "63b0ced9af3346982e470e8ccf69f20481a1c409f5f8a7d10ab15fb21ffbb6e4"
+    },
+    {
+      "filename": "viewport-1280x800.png",
+      "relativePath": "docs/audits/volume13/content-03/viewport-1280x800.png",
+      "bytes": 339643,
+      "sha256": "32234c030795d3663e14f96adb95e40bbe65bf419b968566c43cb59962bd19e7"
+    },
+    {
+      "filename": "viewport-1440x900.png",
+      "relativePath": "docs/audits/volume13/content-03/viewport-1440x900.png",
+      "bytes": 466845,
+      "sha256": "8f312c31db7574cb29fb63a5a8d2d778cd2e932bb86fc396735965e68679bfc1"
+    },
+    {
+      "filename": "viewport-390x844.png",
+      "relativePath": "docs/audits/volume13/content-03/viewport-390x844.png",
+      "bytes": 136135,
+      "sha256": "9a565ec619e39115f8f4fb3ce7d05d12e233a7703cf07004ab0d90b8aeab2517"
+    },
+    {
+      "filename": "viewport-768x1024.png",
+      "relativePath": "docs/audits/volume13/content-03/viewport-768x1024.png",
+      "bytes": 267949,
+      "sha256": "4a5c891011fac9c1c423c2f6f5551a75047e178e626034ccf1fb982c19886c4c"
+    }
+  ]
+}

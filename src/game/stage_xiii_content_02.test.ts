@@ -377,12 +377,13 @@ test('C02-02 [WP-00/D37]: XIII-04 official name is 铜棺遗迹 across registry,
   assert.equal(ch1.name, '铜棺遗迹');
 });
 
-test('C02-03 [WP-00]: CONTENT-01 and CONTENT-02 are OPEN; CONTENT-03..08 remain strictly PENDING_CONTENT', () => {
+test('C02-03 [WP-00]: CONTENT-01..03 are OPEN; CONTENT-04..08 remain strictly PENDING_CONTENT', () => {
   assert.equal(checkV13ContentStageGate('CONTENT-01').allowed, true);
   assert.equal(checkV13ContentStageGate('CONTENT-02').allowed, true);
+  assert.equal(checkV13ContentStageGate('CONTENT-03').allowed, true);
   assert.equal(V13_CONTENT_01_READINESS.contentStatus, 'OPEN');
   assert.equal(V13_CONTENT_02_READINESS.contentStatus, 'OPEN');
-  for (const sid of ['CONTENT-03', 'CONTENT-04', 'CONTENT-05', 'CONTENT-06', 'CONTENT-07', 'CONTENT-08'] as const) {
+  for (const sid of ['CONTENT-04', 'CONTENT-05', 'CONTENT-06', 'CONTENT-07', 'CONTENT-08'] as const) {
     const g = checkV13ContentStageGate(sid);
     assert.equal(g.allowed, false);
     assert.equal(g.status, 'PENDING_CONTENT');
@@ -406,25 +407,29 @@ test('C02-05 [WP-00]: Forbidden map IDs XIII-33..XIII-40 remain rejected', () =>
   }
 });
 
-test('C02-06 [WP-00]: Permission Q2/Q3, Proof P03 S1/S2, DaoFruit DF_S02 are OPEN_IN_CONTENT_02 while future events stay PENDING_CONTENT', () => {
+test('C02-06 [WP-00]: Permission Q2..Q5, Proof P03/P02 S1/S2, DaoFruit DF_S02..S04 are OPEN while future events stay PENDING_CONTENT', () => {
   assert.equal(V13_PERMISSION_EVENT_MAP.Q2.openStatus, 'OPEN_IN_CONTENT_02');
   assert.equal(V13_PERMISSION_EVENT_MAP.Q3.openStatus, 'OPEN_IN_CONTENT_02');
-  assert.equal(V13_PERMISSION_EVENT_MAP.Q4.openStatus, 'PENDING_CONTENT');
+  assert.equal(V13_PERMISSION_EVENT_MAP.Q4.openStatus, 'OPEN_IN_CONTENT_03');
+  assert.equal(V13_PERMISSION_EVENT_MAP.Q5.openStatus, 'OPEN_IN_CONTENT_03');
+  assert.equal(V13_PERMISSION_EVENT_MAP.Q6.openStatus, 'PENDING_CONTENT');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S02.openStatus, 'OPEN_IN_CONTENT_02');
-  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S03.openStatus, 'PENDING_CONTENT');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S03.openStatus, 'OPEN_IN_CONTENT_03');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S04.openStatus, 'OPEN_IN_CONTENT_03');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S05.openStatus, 'PENDING_CONTENT');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P03_S1.openStatus, 'OPEN_IN_CONTENT_02');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P03_S2.openStatus, 'OPEN_IN_CONTENT_02');
-  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P02_S1.openStatus, 'PENDING_CONTENT');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P02_S1.openStatus, 'OPEN_IN_CONTENT_03');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P01_S1.openStatus, 'PENDING_CONTENT');
 });
 
-test('C02-07 [WP-00]: Official map contracts open XIII-05..08 and keep XIII-09..31 PENDING_CONTENT', () => {
+test('C02-07 [WP-00]: Official map contracts open XIII-05..12 and keep XIII-13..31 PENDING_CONTENT', () => {
   for (const id of ['XIII-05', 'XIII-06', 'XIII-07', 'XIII-08']) {
     const c = V13_OFFICIAL_MAP_CONTRACTS.find((m) => m.mapId === id)!;
     assert.equal(c.openStatus, 'OPEN');
     assert.equal(c.requiredStage, 'T01');
   }
-  for (let i = 9; i <= 31; i += 1) {
+  for (let i = 13; i <= 31; i += 1) {
     const id = `XIII-${String(i).padStart(2, '0')}`;
     const c = V13_OFFICIAL_MAP_CONTRACTS.find((m) => m.mapId === id)!;
     assert.equal(c.openStatus, 'PENDING_CONTENT');
@@ -686,16 +691,16 @@ test('C02-38 [WP-09]: AUTH-03 qualification is distinct from paid unlock and upg
   assert.equal((unl.state.authoritiesAndProofs.unlockedAuthorities ?? []).includes('AUTH-03'), true);
 });
 
-test('C02-39 [WP-09]: Unopened future authorities (AUTH-01, AUTH-02, AUTH-04..07) are strictly blocked in Chapter 2', () => {
-  for (const aid of ['AUTH-01', 'AUTH-02', 'AUTH-04', 'AUTH-05', 'AUTH-06', 'AUTH-07']) {
+test('C02-39 [WP-09/D41]: Unopened future authorities (AUTH-02, AUTH-04..07) are strictly blocked in Chapter 2', () => {
+  for (const aid of ['AUTH-02', 'AUTH-04', 'AUTH-05', 'AUTH-06', 'AUTH-07']) {
     const r = unlockCh2Authority(cachedRouteA.v13, { authorityId: aid, txId: `tx_blk_${aid}`, timestamp: cachedRouteA.t + 330 });
     assert.equal(r.ok, false);
     assert.equal(r.errorCode, 'ERR_CH2_AUTHORITY_NOT_OPEN_IN_CONTENT_02');
   }
 });
 
-test('C02-40 [WP-00]: After T02 breakthrough, CONTENT-03 (XIII-09) and XIII-H01 remain strictly PENDING_CONTENT', () => {
-  assert.equal(checkV13MapContentGate('XIII-09').allowed, false);
+test('C02-40 [WP-00]: After T02 breakthrough, CONTENT-04 (XIII-13) and XIII-H01 remain strictly PENDING_CONTENT', () => {
+  assert.equal(checkV13MapContentGate('XIII-13').allowed, false);
   assert.equal(checkV13MapContentGate('XIII-H01').allowed, false);
 });
 
@@ -900,11 +905,11 @@ test('C02-71 [WP-12]: Host dispatcher routes CH2_ENTER_MAP and CH2_EXPLORE_NODE 
   assert.equal(getCh2ContentState(r2.state).completedNodeIds.includes('CH2_N01'), true);
 });
 
-test('C02-72 [WP-12]: Host dispatcher blocks CH2_UNLOCK_AUTHORITY for unopened AUTH-01', () => {
+test('C02-72 [WP-12/D41]: Host dispatcher blocks CH2_UNLOCK_AUTHORITY for unopened AUTH-02', () => {
   const r = dispatchV13HostDomainAction(cachedRouteA.host, {
     type: 'CH2_UNLOCK_AUTHORITY',
-    authorityId: 'AUTH-01',
-    txId: 'tx_disp_auth01',
+    authorityId: 'AUTH-02',
+    txId: 'tx_disp_auth02',
     timestamp: cachedRouteA.t + 500,
   });
   assert.equal(r.ok, false);
