@@ -1,0 +1,199 @@
+{
+  "reproducedAtCommit": "da70f01d98158d52b4c59ea2549d5348fc9e920c",
+  "reproducedBeforeAnySourceEdit": true,
+  "issues": {
+    "P1_01_FB01_G6_G7_Calibration": {
+      "severity": "P1",
+      "g6Runs": [
+        {
+          "presetId": "BP-01",
+          "name": "独断万古",
+          "victory": true,
+          "ttkSec": 485,
+          "counters": 18,
+          "strategy": "EXTREME_OFFENSE"
+        },
+        {
+          "presetId": "BP-02",
+          "name": "万古长生",
+          "victory": true,
+          "ttkSec": 636,
+          "counters": 27,
+          "strategy": "ETERNAL_DEFENSE"
+        },
+        {
+          "presetId": "BP-03",
+          "name": "诸世归墟",
+          "victory": true,
+          "ttkSec": 498,
+          "counters": 19,
+          "strategy": "SMART_BALANCED"
+        },
+        {
+          "presetId": "BP-04",
+          "name": "古今无界",
+          "victory": true,
+          "ttkSec": 425,
+          "counters": 19,
+          "strategy": "TIME_STABILITY"
+        },
+        {
+          "presetId": "BP-05",
+          "name": "真我永恒",
+          "victory": true,
+          "ttkSec": 736,
+          "counters": 25,
+          "strategy": "CAUSAL_COUNTER"
+        },
+        {
+          "presetId": "BP-06",
+          "name": "万道归一",
+          "victory": true,
+          "ttkSec": 490,
+          "counters": 21,
+          "strategy": "SMART_BALANCED"
+        }
+      ],
+      "g6MedianSec": 494,
+      "g6MinSec": 425,
+      "g6MaxSec": 736,
+      "g6SpreadPct": 73.18,
+      "g7Runs": [
+        {
+          "presetId": "BP-01",
+          "name": "独断万古",
+          "victory": true,
+          "ttkSec": 166,
+          "counters": 7
+        },
+        {
+          "presetId": "BP-02",
+          "name": "万古长生",
+          "victory": true,
+          "ttkSec": 211,
+          "counters": 9
+        },
+        {
+          "presetId": "BP-03",
+          "name": "诸世归墟",
+          "victory": true,
+          "ttkSec": 174,
+          "counters": 6
+        },
+        {
+          "presetId": "BP-04",
+          "name": "古今无界",
+          "victory": true,
+          "ttkSec": 151,
+          "counters": 7
+        },
+        {
+          "presetId": "BP-05",
+          "name": "真我永恒",
+          "victory": true,
+          "ttkSec": 236,
+          "counters": 8
+        },
+        {
+          "presetId": "BP-06",
+          "name": "万道归一",
+          "victory": true,
+          "ttkSec": 164,
+          "counters": 8
+        }
+      ],
+      "finding": "BP-05 (736s) exceeds 660s ceiling and G6 spread (73.18%) exceeds 30%; G7 BP-01 (166s) is below 180s floor; G6 median (494s) is below 540..600s target."
+    },
+    "P1_02_Matrix2562MissingFieldsAndClassification": {
+      "severity": "P1",
+      "originalCsvHeader": "bossId,category,targetTier,playerTier,buildId,victory,ttkSec,targetMin,targetMax,phasesTriggered,phaseSkipped,countersExecuted,finiteSafe",
+      "finding": "Original 2562 CSV lacked executionStatus classification (LEGAL_RUNTIME_TESTED / BLOCKED_BY_AUTHORITY / BLOCKED_BY_CONTENT / ISOLATED_FIXTURE_RUNTIME_TESTED), panel stats, equipmentIds, daoLevels, fusionId, authorityLevels, and phase/mech time breakdown."
+    },
+    "P2_01_RB01ToRB04IdenticalResults": {
+      "severity": "P2",
+      "samples": [
+        {
+          "bossId": "RB01",
+          "hp": 5.878294926465397e+31,
+          "atk": 3.596008553597112e+29,
+          "def": 3.667333396226019e+29,
+          "mechSec": 12,
+          "shieldPct": 0.05,
+          "healPct": 0,
+          "ttkSec": 30,
+          "victory": true
+        },
+        {
+          "bossId": "RB02",
+          "hp": 5.878294926465397e+31,
+          "atk": 3.596008553597112e+29,
+          "def": 3.667333396226019e+29,
+          "mechSec": 12,
+          "shieldPct": 0.05,
+          "healPct": 0,
+          "ttkSec": 30,
+          "victory": true
+        },
+        {
+          "bossId": "RB03",
+          "hp": 5.878294926465397e+31,
+          "atk": 3.596008553597112e+29,
+          "def": 3.667333396226019e+29,
+          "mechSec": 12,
+          "shieldPct": 0.05,
+          "healPct": 0,
+          "ttkSec": 30,
+          "victory": true
+        },
+        {
+          "bossId": "RB04",
+          "hp": 5.878294926465397e+31,
+          "atk": 3.596008553597112e+29,
+          "def": 3.667333396226019e+29,
+          "mechSec": 12,
+          "shieldPct": 0.05,
+          "healPct": 0,
+          "ttkSec": 30,
+          "victory": true
+        }
+      ],
+      "rootCause": "Frozen boss-registry.json assigns identical hp/atk/def/mechSec/shieldPct/healPct to RB01..RB04 and bossEngine.ts is strictly deterministic (no random jitter). Per-boss mechanism perturbation tests are needed to prove per-boss configs genuinely execute."
+    },
+    "P2_02_MonsterClassificationMapping": {
+      "severity": "P2",
+      "originalDistribution": {
+        "total": 120,
+        "normal": 72,
+        "elite": 30,
+        "rare": 12,
+        "disaster": 6
+      },
+      "frozenTargetSemantic": {
+        "normal": 72,
+        "trait": 30,
+        "elite": 12,
+        "rare": 6
+      },
+      "finding": "Internal enum used normal/elite/rare/disaster instead of canonical 72普通/30特性/12精英/6稀有 1-to-1 semantic mapping."
+    },
+    "P2_03_FB01FirstClearTransactionAndFaultInjection": {
+      "severity": "P2",
+      "finding": "commitFb01FirstClearAtomic trusted caller-supplied V13Fb01RunResult object without server/module-private trusted live session registry, lacked E072 atomic grant, and lacked persistence pre/mid/COMMIT_UNKNOWN fault injection evidence."
+    },
+    "P2_04_V12ClosureCoverage": {
+      "severity": "P2",
+      "finding": "IMPL-3 ran only stage_xii_content_06_final_fix.test.ts (1 test) instead of the full 7-item V12 closure suite."
+    },
+    "P2_05_HonestyFlagNamingDrift": {
+      "severity": "P2",
+      "impl2AuthoritativeNames": [
+        "v13CausalKernelRuntimeVerified",
+        "v13AuthorityGrowthKernelRuntimeVerified"
+      ],
+      "impl3DriftedNames": [
+        "v13CausalTreeKernelRuntimeVerified",
+        "v13AuthorityKernelRuntimeVerified"
+      ]
+    }
+  }
+}
