@@ -7,6 +7,7 @@ import {
   type Volume13State,
 } from '../types';
 import { isValidV13TestFixtureSeal, type V13TestFixtureSeal } from './authorityToken';
+import { verifyV13EventCompletionForClaim } from './completionAuthority';
 
 export type V13GrowthEventCategory = 'DAO_FRUIT' | 'PROOF_ADVANCE' | 'PERMISSION_GRANT';
 export type V13EventOpenStatus = 'OPEN_IN_IMPL1' | 'PENDING_CONTENT';
@@ -118,6 +119,8 @@ export interface V13VerifyGrowthEventRequest {
   eventId: string;
   expectedCategory: V13GrowthEventCategory;
   completionVoucher?: string;
+  /** WP-00 (D13): Optional explicit completionId to bind against state.completionRecords */
+  completionId?: string;
   requestedDaoFruitAmount?: number;
   requestedProofId?: string;
   requestedProofTargetState?: V13ProofState;
@@ -196,7 +199,7 @@ export function verifyV13FormalGrowthEvent(
     };
   }
 
-  // Verify real player completion voucher
+  // Verify completion voucher format first (knowing voucher string alone is STILL rejected by D13 below)
   const voucherProvided = typeof req.completionVoucher === 'string' && req.completionVoucher === def.requiredCompletionVoucher;
   if (!voucherProvided) {
     return {
@@ -262,6 +265,23 @@ export function verifyV13FormalGrowthEvent(
         usedSealedFixture: hasValidSeal,
       };
     }
+  }
+
+  // WP-00 (D13): Knowing a completionVoucher string alone is NEVER sufficient.
+  // Must verify an authoritative V13CompletionRecord emitted by a real domain system (or sealed fixture for PENDING_CONTENT).
+  const d13Check = verifyV13EventCompletionForClaim(state, {
+    eventId: req.eventId,
+    completionId: req.completionId,
+    testFixtureSeal: req.testFixtureSeal,
+  });
+  if (!d13Check.ok) {
+    return {
+      ok: false,
+      errorCode: d13Check.errorCode ?? 'ERR_D13_COMPLETION_RECORD_MISSING',
+      errorDetail: d13Check.errorDetail ?? `Event ${req.eventId} lacks an authoritative D13 completion record`,
+      eventDef: null,
+      usedSealedFixture: hasValidSeal,
+    };
   }
 
   return {

@@ -66,6 +66,62 @@ export function migrateVolume13Namespace(raw: unknown): V13MigrationResult {
   } else if (normalized.txReplayLog.length > V13_TX_REPLAY_LOG_LIMIT) {
     normalized.txReplayLog = normalized.txReplayLog.slice(-V13_TX_REPLAY_LOG_LIMIT);
   }
+  if (!isPlainObject(normalized.completionRecords)) {
+    normalized.completionRecords = {};
+  }
+  if (!normalized.worldExploration.currentMapId) {
+    normalized.worldExploration.currentMapId = 'XIII-32';
+  }
+  if (!isPlainObject(normalized.worldExploration.anchorLevels)) {
+    normalized.worldExploration.anchorLevels = { 'ANCHOR-01': 0, 'ANCHOR-02': 0, 'ANCHOR-03': 0, 'ANCHOR-04': 0 };
+  }
+  if (!Array.isArray(normalized.worldExploration.discoveredHiddenNodeIds)) {
+    normalized.worldExploration.discoveredHiddenNodeIds = [];
+  }
+  if (!isPlainObject(normalized.worldExploration.repeatableNodeCounts)) {
+    normalized.worldExploration.repeatableNodeCounts = {};
+  }
+  if (!normalized.worldExploration.automationStatus) {
+    normalized.worldExploration.automationStatus = 'IDLE';
+  }
+  if (normalized.worldExploration.pendingOnlineEventId === undefined) {
+    normalized.worldExploration.pendingOnlineEventId = null;
+  }
+  if (!isPlainObject(normalized.causalTree.branchStages)) {
+    normalized.causalTree.branchStages = {
+      'CT-B01': 0, 'CT-B02': 0, 'CT-B03': 0, 'CT-B04': 0, 'CT-B05': 0, 'CT-B06': 0, 'CT-B07': 0,
+    };
+  }
+  if (!isPlainObject(normalized.causalTree.formalChoices)) {
+    normalized.causalTree.formalChoices = {};
+  }
+  if (!isPlainObject(normalized.causalTree.projectionExploredChoices)) {
+    normalized.causalTree.projectionExploredChoices = {};
+  }
+  if (!Array.isArray(normalized.causalTree.claimedInheritances)) {
+    normalized.causalTree.claimedInheritances = [];
+  }
+  if (!isPlainObject(normalized.daosAndFusions.daoExpMap)) {
+    normalized.daosAndFusions.daoExpMap = {};
+  }
+  if (!isPlainObject(normalized.daosAndFusions.daoInsights)) {
+    normalized.daosAndFusions.daoInsights = {};
+  }
+  if (!Array.isArray(normalized.daosAndFusions.clearedDaoTrials)) {
+    normalized.daosAndFusions.clearedDaoTrials = [];
+  }
+  if (!isPlainObject(normalized.daosAndFusions.basicFusionLevels)) {
+    normalized.daosAndFusions.basicFusionLevels = {};
+  }
+  if (!isPlainObject(normalized.daosAndFusions.activeBuild)) {
+    normalized.daosAndFusions.activeBuild = { primaryDaoId: null, secondaryDaoIds: [], fusionId: null };
+  }
+  if (!Array.isArray(normalized.authoritiesAndProofs.unlockedAuthorities)) {
+    normalized.authoritiesAndProofs.unlockedAuthorities = [];
+  }
+  if (!Array.isArray(normalized.authoritiesAndProofs.a4QualifiedAuthorities)) {
+    normalized.authoritiesAndProofs.a4QualifiedAuthorities = [];
+  }
   delete normalized.quarantine;
 
   return {

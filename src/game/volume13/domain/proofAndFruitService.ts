@@ -3,6 +3,7 @@ import { V13Registry } from '../registry';
 import { executeV13Transaction } from '../transactions/txEngine';
 import { mintV13DomainAuthSeal, type V13TestFixtureSeal } from './authorityToken';
 import { verifyV13FormalGrowthEvent } from './growthEventAuthority';
+import { markV13CompletionRecordClaimed } from './completionAuthority';
 import { V13_PRE_T12_MAX_DAO_FRUIT } from './realmConfig';
 
 export interface V13DaoFruitGrantRequest {
@@ -11,6 +12,7 @@ export interface V13DaoFruitGrantRequest {
   /** Optional assertion check only; actual reward ALWAYS comes from frozen event config */
   amount?: number;
   completionVoucher?: string;
+  completionId?: string;
   txId: string;
   timestamp: number;
   persistenceAdapter?: V13PersistenceAdapter;
@@ -60,6 +62,7 @@ export function grantV13DaoFruit(
     eventId: req.sourceId,
     expectedCategory: 'DAO_FRUIT',
     completionVoucher: req.completionVoucher,
+    completionId: req.completionId,
     requestedDaoFruitAmount: req.amount,
     isTestFixtureContext: req.isTestFixtureContext,
     testFixtureSeal: req.testFixtureSeal,
@@ -99,6 +102,7 @@ export function grantV13DaoFruit(
       },
       applyStateMutation: (draft) => {
         draft.daoFruit += frozenAmount;
+        markV13CompletionRecordClaimed(draft, check.eventDef!.eventId, req.txId, req.timestamp);
       },
     },
     req.persistenceAdapter,
@@ -118,6 +122,7 @@ export interface V13ProofAdvanceRequest {
   targetState: V13ProofState;
   sourceEventId: string;
   completionVoucher?: string;
+  completionId?: string;
   txId: string;
   timestamp: number;
   persistenceAdapter?: V13PersistenceAdapter;
@@ -167,6 +172,7 @@ export function advanceV13ProofState(
     eventId: req.sourceEventId,
     expectedCategory: 'PROOF_ADVANCE',
     completionVoucher: req.completionVoucher,
+    completionId: req.completionId,
     requestedProofId: req.proofId,
     requestedProofTargetState: req.targetState,
     isTestFixtureContext: req.isTestFixtureContext,
@@ -216,6 +222,7 @@ export function advanceV13ProofState(
       },
       applyStateMutation: (draft) => {
         draft.authoritiesAndProofs.proofStates[req.proofId] = req.targetState;
+        markV13CompletionRecordClaimed(draft, check.eventDef!.eventId, req.txId, req.timestamp);
       },
     },
     req.persistenceAdapter,

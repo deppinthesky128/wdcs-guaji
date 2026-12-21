@@ -92,6 +92,65 @@ export type V13WorldEvolutionLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 export type V13EndingId = 'END-01' | 'END-02' | 'END-03';
 export type V13HostRingSlot = 'ring1' | 'ring2' | 'ring3' | 'ring4' | 'ring5' | 'ring6';
 
+export type V13AnchorLevel = 0 | 1 | 2 | 3 | 4 | 5;
+export type V13CausalBranchStage = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+export type V13FusionResearchTier = 0 | 1 | 2 | 3; // 0=NONE, 1=初悟(D3), 2=精通(D5), 3=圆满(D8)
+export type V13ExploreNodeCategory =
+  | 'regular'
+  | 'echo'
+  | 'fate'
+  | 'dao'
+  | 'void'
+  | 'mechanism'
+  | 'hidden'
+  | 'repeatable';
+export type V13AutoExploreStrategyId =
+  | 'mainline_first'
+  | 'resource_first'
+  | 'dao_first'
+  | 'deep_explore'
+  | 'free_explore';
+
+export interface V13ActiveDaoBuild {
+  primaryDaoId: string | null;
+  secondaryDaoIds: string[];
+  fusionId: string | null;
+}
+
+export type V13CompletionSourceSystem =
+  | 'ENTRY_SERVICE'
+  | 'EXPLORATION_ENGINE'
+  | 'WORLD_STATE_ENGINE'
+  | 'CAUSAL_TREE_ENGINE'
+  | 'DAO_ENGINE'
+  | 'FUSION_ENGINE'
+  | 'AUTHORITY_ENGINE'
+  | 'REALM_SERVICE'
+  | 'TRIAL_COMBAT_FUTURE'
+  | 'ISOLATED_TEST_FIXTURE';
+
+/**
+ * WP-00 (D13): Authoritative completion record stored in Volume13State.
+ * Merely knowing a completionVoucher string is NEVER sufficient for formal reward/growth claims.
+ */
+export interface V13CompletionRecord {
+  eventId: string;
+  completionId: string;
+  sourceSystem: V13CompletionSourceSystem;
+  sourceContentId: string;
+  completionStatus: 'COMPLETED' | 'VERIFIED';
+  prereqsSatisfied: boolean;
+  txId: string;
+  saveRevision: number;
+  claimStatus: 'UNCLAIMED' | 'CLAIMED';
+  openStatus: 'OPEN' | 'PENDING_CONTENT';
+  recordedAt: number;
+  claimedAt?: number;
+  claimedTxId?: string;
+  fixtureIssued?: boolean;
+}
+
+
 export interface V13BreakthroughRecord {
   stage: V13RealmStage;
   txId: string;
@@ -227,16 +286,25 @@ export interface Volume13State {
   repeatableReplayGuard: V13RepeatableReplayGuard;
   /** WP-04 (P1-02): Exact millisecond-weighted remainder accumulator (denominator 3_600_000) for segmented settlement conservation */
   settlementRemainders?: Record<string, number>;
+  /** WP-00 (D13): Permanent authoritative event completion ledger */
+  completionRecords?: Record<string, V13CompletionRecord>;
   pendingCommitGuard: V13PendingCommitGuard | null;
   txReplayLog: V13TxReplayLogEntry[];
   daosAndFusions: {
     daoLevels: Record<string, V13DaoLevel>;
+    daoExpMap?: Record<string, number>;
+    daoInsights?: Record<string, number>;
+    clearedDaoTrials?: string[];
     unlockedBasicFusions: string[];
+    basicFusionLevels?: Record<string, V13FusionResearchTier>;
     unlockedAdvancedFusions: string[];
+    activeBuild?: V13ActiveDaoBuild;
     buildPresets: V13BuildPreset[];
   };
   authoritiesAndProofs: {
     authorityLevels: Record<string, V13AuthorityLevel>;
+    unlockedAuthorities?: string[];
+    a4QualifiedAuthorities?: string[];
     proofStates: Record<string, V13ProofState>;
     unificationCertCompleted: boolean;
   };
@@ -245,14 +313,24 @@ export interface Volume13State {
     activeDomainId: string | null;
   };
   worldExploration: {
+    currentMapId?: string;
     currentWorldState: V13WorldStateMode;
     unlockedAnchors: string[];
+    anchorLevels?: Record<string, V13AnchorLevel>;
     clearedOfficialMaps: string[];
     clearedHiddenMaps: string[];
     exploredNodeIds: string[];
+    discoveredHiddenNodeIds?: string[];
+    repeatableNodeCounts?: Record<string, number>;
+    automationStatus?: 'IDLE' | 'RUNNING' | 'WAITING_ONLINE_ACTION';
+    pendingOnlineEventId?: string | null;
   };
   causalTree: {
     unlockedNodeIds: string[];
+    branchStages?: Record<string, V13CausalBranchStage>;
+    formalChoices?: Record<string, string>;
+    projectionExploredChoices?: Record<string, string[]>;
+    claimedInheritances?: string[];
   };
   trueSelfAndSteles: {
     clearedTrialIds: string[];
@@ -298,7 +376,15 @@ export type V13TxAuthorizationGrant =
   | 'GRANT_ENDING_RECORD'
   | 'GRANT_AUTH_UNIFY_CERT'
   | 'GRANT_V13_FORMAL_ENTRY'
-  | 'GRANT_DAO_EXP_SETTLE';
+  | 'GRANT_DAO_EXP_SETTLE'
+  | 'GRANT_COMPLETION_RECORD'
+  | 'GRANT_EXPLORATION_PROGRESS'
+  | 'GRANT_WORLD_STATE_CHANGE'
+  | 'GRANT_CAUSAL_ADVANCE'
+  | 'GRANT_DAO_ADVANCE'
+  | 'GRANT_FUSION_RESEARCH'
+  | 'GRANT_AUTHORITY_ADVANCE'
+  | 'GRANT_BUILD_UPDATE';
 
 export interface V13TransactionRequest {
   txId: string;

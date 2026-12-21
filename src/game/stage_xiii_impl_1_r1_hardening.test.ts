@@ -16,6 +16,7 @@ import {
   createV13ProductionPersistenceAdapter,
   executeV13AuthUnifyCert,
   executeV13Breakthrough,
+  recordV13EventCompletion,
   grantV13DaoFruit,
   grantV13Permission,
   mintV13TestFixtureSeal,
@@ -620,6 +621,19 @@ test('NC-I1R1-25: Old wrong Q2 event (Ch1 investigation) is rejected; official X
   assert.equal(bad.ok, false);
   assert.equal(bad.errorCode, 'ERR_V13_PERMISSION_EVENT_MISMATCH');
 
+  const recQ2 = recordV13EventCompletion(g.volume13!, {
+    eventId: 'EVT_V13_Q2_XIII05_TIME_ANCHOR',
+    completionId: 'COMP-R1-25-Q2',
+    sourceSystem: 'ISOLATED_TEST_FIXTURE',
+    sourceContentId: 'Q2',
+    prereqsSatisfied: true,
+    openStatus: 'PENDING_CONTENT',
+    txId: 'r1_25_rec',
+    timestamp: NOW + 40,
+    testFixtureSeal: SEAL,
+  });
+  assert.equal(recQ2.ok, true);
+  g.volume13 = recQ2.state;
   const ok = grantV13Permission(g.volume13!, {
     targetPermission: 'Q2',
     sourceEventId: 'EVT_V13_Q2_XIII05_TIME_ANCHOR',
@@ -646,6 +660,19 @@ test('NC-I1R1-26: Old wrong Q6 event (Ch3 quest) is rejected; official XIII-13 d
   assert.equal(bad.ok, false);
   assert.equal(bad.errorCode, 'ERR_V13_PERMISSION_EVENT_MISMATCH');
 
+  const recQ6 = recordV13EventCompletion(g.volume13!, {
+    eventId: 'EVT_V13_Q6_XIII13_DAO_CONSTRUCT',
+    completionId: 'COMP-R1-26-Q6',
+    sourceSystem: 'ISOLATED_TEST_FIXTURE',
+    sourceContentId: 'Q6',
+    prereqsSatisfied: true,
+    openStatus: 'PENDING_CONTENT',
+    txId: 'r1_26_rec',
+    timestamp: NOW + 40,
+    testFixtureSeal: SEAL,
+  });
+  assert.equal(recQ6.ok, true);
+  g.volume13 = recQ6.state;
   const ok = grantV13Permission(g.volume13!, {
     targetPermission: 'Q6',
     sourceEventId: 'EVT_V13_Q6_XIII13_DAO_CONSTRUCT',
@@ -672,6 +699,19 @@ test('NC-I1R1-27: Old wrong Q10 event (XIII-28~30) is rejected; official XIII-28
   assert.equal(bad.ok, false);
   assert.equal(bad.errorCode, 'ERR_V13_PERMISSION_EVENT_MISMATCH');
 
+  const recQ10 = recordV13EventCompletion(g.volume13!, {
+    eventId: 'EVT_V13_Q10_XIII28_PRIMAL_PROOF',
+    completionId: 'COMP-R1-27-Q10',
+    sourceSystem: 'ISOLATED_TEST_FIXTURE',
+    sourceContentId: 'Q10',
+    prereqsSatisfied: true,
+    openStatus: 'PENDING_CONTENT',
+    txId: 'r1_27_rec',
+    timestamp: NOW + 40,
+    testFixtureSeal: SEAL,
+  });
+  assert.equal(recQ10.ok, true);
+  g.volume13 = recQ10.state;
   const ok = grantV13Permission(g.volume13!, {
     targetPermission: 'Q10',
     sourceEventId: 'EVT_V13_Q10_XIII28_PRIMAL_PROOF',

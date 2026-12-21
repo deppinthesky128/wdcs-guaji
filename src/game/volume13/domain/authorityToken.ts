@@ -19,7 +19,16 @@ export type V13DomainServiceId =
   | 'permissionService'
   | 'proofAndFruitService'
   | 'economyService'
-  | 'settlementService';
+  | 'settlementService'
+  | 'completionAuthority'
+  | 'explorationService'
+  | 'worldStateService'
+  | 'causalService'
+  | 'daoService'
+  | 'fusionService'
+  | 'authorityService'
+  | 'buildService'
+  | 'automationService';
 
 export interface V13DomainAuthSeal {
   readonly [V13_DOMAIN_SEAL_SYMBOL]: true;
@@ -84,5 +93,35 @@ export function isValidV13TestFixtureSeal(seal: unknown): seal is V13TestFixture
     (seal as V13TestFixtureSeal).suiteId.length > 0 &&
     typeof (seal as V13TestFixtureSeal).reason === 'string' &&
     (seal as V13TestFixtureSeal).reason.length > 0
+  );
+}
+
+const V13_COMPLETION_ISSUER_SYMBOL: unique symbol = Symbol('V13_COMPLETION_ISSUER_SEAL');
+
+export interface V13CompletionIssuerSeal {
+  readonly [V13_COMPLETION_ISSUER_SYMBOL]: true;
+  readonly sourceSystem: string;
+  readonly issuedAt: number;
+}
+
+/**
+ * WP-00 (D13): Mints a non-forgeable Symbol-sealed issuer token for genuine domain engines.
+ * Ordinary callers cannot forge this token with plain JSON objects.
+ */
+export function mintV13CompletionIssuerSeal(sourceSystem: string): V13CompletionIssuerSeal {
+  return Object.freeze({
+    [V13_COMPLETION_ISSUER_SYMBOL]: true as const,
+    sourceSystem,
+    issuedAt: Date.now(),
+  });
+}
+
+export function isValidV13CompletionIssuerSeal(
+  seal: unknown
+): seal is V13CompletionIssuerSeal {
+  return (
+    typeof seal === 'object' &&
+    seal !== null &&
+    (seal as Record<symbol, unknown>)[V13_COMPLETION_ISSUER_SYMBOL] === true
   );
 }

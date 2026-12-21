@@ -5,6 +5,7 @@ import {
   type Volume13State,
 } from '../types';
 import { executeV13Transaction } from '../transactions/txEngine';
+import { verifyV13EventCompletionForClaim, markV13CompletionRecordClaimed } from './completionAuthority';
 import {
   isValidV13TestFixtureSeal,
   mintV13DomainAuthSeal,
@@ -68,6 +69,7 @@ export interface V13GrantPermissionRequest {
   targetPermission: V13PermissionLevel;
   sourceEventId: string;
   completionVoucher?: string;
+  completionId?: string;
   txId: string;
   timestamp: number;
   persistenceAdapter?: V13PersistenceAdapter;
@@ -186,7 +188,22 @@ export function grantV13Permission(
     };
   }
 
-  if (req.completionVoucher !== eventDef.requiredCompletionVoucher) {
+  if (req.targetPermission !== 'Q0') {
+    const d13PermCheck = verifyV13EventCompletionForClaim(state, {
+      eventId: eventDef.eventId,
+      completionId: req.completionId,
+      testFixtureSeal: req.testFixtureSeal,
+    });
+    if (!d13PermCheck.ok) {
+      return {
+        ok: false,
+        errorCode: d13PermCheck.errorCode ?? 'ERR_D13_COMPLETION_RECORD_MISSING',
+        errorDetail: d13PermCheck.errorDetail ?? `Permission ${req.targetPermission} requires an authoritative D13 completion record`,
+        state,
+      };
+    }
+  }
+  if (req.completionVoucher !== undefined && req.completionVoucher !== eventDef.requiredCompletionVoucher) {
     return {
       ok: false,
       errorCode: 'ERR_V13_MISSING_COMPLETION_VOUCHER',
@@ -210,6 +227,9 @@ export function grantV13Permission(
       },
       applyStateMutation: (draft) => {
         draft.authorityTier = req.targetPermission;
+        if (req.targetPermission !== 'Q0') {
+          markV13CompletionRecordClaimed(draft, eventDef.eventId, req.txId, req.timestamp);
+        }
       },
     },
     req.persistenceAdapter,

@@ -23,6 +23,7 @@ import {
   executeV13EconomicEvent,
   executeV13Transaction,
   grantV13DaoExpAtomic,
+  recordV13EventCompletion,
   grantV13DaoFruit,
   grantV13Permission,
   restorePreV13ActivationBackup,
@@ -565,6 +566,19 @@ test('NC-I1-26: Q12 cannot be granted without verified FB01 first clear', () => 
 test('NC-I1-27: Duplicate DaoFruit claim and normal idle farming are blocked', () => {
   const { host } = enterFreshV13Host('NoDupFruit');
   host.volume13!.authorityTier = 'Q1';
+  const rec27 = recordV13EventCompletion(host.volume13!, {
+    eventId: 'DF_S01',
+    completionId: 'COMP-NC27-DF-S01',
+    sourceSystem: 'ISOLATED_TEST_FIXTURE',
+    sourceContentId: 'XIII-01~04',
+    prereqsSatisfied: true,
+    openStatus: 'PENDING_CONTENT',
+    txId: 'tx_nc27_rec',
+    timestamp: NOW + 9,
+    testFixtureSeal: SEAL,
+  });
+  assert.equal(rec27.ok, true);
+  host.volume13 = rec27.state;
   const g1 = grantV13DaoFruit(host.volume13!, {
     sourceId: 'DF_S01',
     sourceKind: 'CHAPTER_MILESTONE',
@@ -587,7 +601,7 @@ test('NC-I1-27: Duplicate DaoFruit claim and normal idle farming are blocked', (
     testFixtureSeal: SEAL,
   });
   assert.equal(dup.ok, false);
-  assert.equal(dup.errorCode, 'TX_ERR_DUPLICATE_PERMANENT_CLAIM');
+  assert.ok(dup.errorCode === 'ERR_D13_ALREADY_CLAIMED' || dup.errorCode === 'TX_ERR_DUPLICATE_PERMANENT_CLAIM');
 
   const idle = grantV13DaoFruit(g1.state, {
     sourceId: 'IDLE_FARM',
@@ -604,6 +618,19 @@ test('NC-I1-28: DaoFruit cannot exceed 285 pre-T12 or 300 post-T12', () => {
   const { host } = enterFreshV13Host('FruitCap');
   host.volume13!.authorityTier = 'Q1';
   host.volume13!.daoFruit = 280;
+  const rec28a = recordV13EventCompletion(host.volume13!, {
+    eventId: 'DF_S01',
+    completionId: 'COMP-NC28-DF-S01',
+    sourceSystem: 'ISOLATED_TEST_FIXTURE',
+    sourceContentId: 'XIII-01~04',
+    prereqsSatisfied: true,
+    openStatus: 'PENDING_CONTENT',
+    txId: 'tx_nc28_rec_a',
+    timestamp: NOW + 9,
+    testFixtureSeal: SEAL,
+  });
+  assert.equal(rec28a.ok, true);
+  host.volume13 = rec28a.state;
   const overPre = grantV13DaoFruit(host.volume13!, {
     sourceId: 'DF_S01',
     sourceKind: 'CHAPTER_MILESTONE',
@@ -620,6 +647,19 @@ test('NC-I1-28: DaoFruit cannot exceed 285 pre-T12 or 300 post-T12', () => {
   const bt = executeV13Breakthrough(hostT12, { targetStage: 'T12', txId: 'tx_nc28_t12', timestamp: NOW + 20, testFixtureSeal: SEAL });
   assert.equal(bt.ok, true);
   assert.equal(hostT12.volume13!.daoFruit, 300);
+  const rec28b = recordV13EventCompletion(hostT12.volume13!, {
+    eventId: 'DF_S12_PRE',
+    completionId: 'COMP-NC28-DF-S12',
+    sourceSystem: 'ISOLATED_TEST_FIXTURE',
+    sourceContentId: 'XIII-30_PRE',
+    prereqsSatisfied: true,
+    openStatus: 'PENDING_CONTENT',
+    txId: 'tx_nc28_rec_b',
+    timestamp: NOW + 29,
+    testFixtureSeal: SEAL,
+  });
+  assert.equal(rec28b.ok, true);
+  hostT12.volume13 = rec28b.state;
   const over300 = grantV13DaoFruit(hostT12.volume13!, {
     sourceId: 'DF_S12_PRE',
     sourceKind: 'CHAPTER_MILESTONE',
