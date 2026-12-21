@@ -1207,7 +1207,7 @@ function parsePlainSaveJsonDetailed(
 
     // Stage XIII-IMPL-0: Optional Volume 13 namespace migration & permanent-field protection.
     // Legacy saves lacking `volume13` stay completely untouched (`merged.volume13 === undefined`).
-    if (data.volume13 !== undefined && data.volume13 !== null) {
+    if (Object.prototype.hasOwnProperty.call(data, 'volume13') && data.volume13 !== undefined) {
       const v13Mig = migrateVolume13Namespace(data.volume13);
       if (v13Mig.status === 'QUARANTINED_CORRUPT_OR_UNSUPPORTED') {
         const isUnsupportedVer = v13Mig.diagnostics.some(

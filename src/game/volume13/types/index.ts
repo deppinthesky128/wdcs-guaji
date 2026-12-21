@@ -1,10 +1,5 @@
 /**
- * Volume 13《超脱诸世》— Authoritative Production Types & Contracts (Stage XIII-IMPL-0)
- *
- * Strictly bound to:
- * - FROZEN-01 (fa6a2d354f2d542f8866f44c137d1aca802332a9)
- * - FROZEN-01-R1 (a9292be7493f20d2c33f9c92823fffab305841df)
- * - IMPL-0 Authority Overlay (D09..D12)
+ * Volume 13《超脱诸世》— Authoritative Production Types & Contracts (Stage XIII-IMPL-0-R1)
  */
 
 export const V13_SCHEMA_VERSION = 1 as const;
@@ -25,6 +20,11 @@ export type V13StorageCategory =
   | 'COMBAT_TRANSIENT'
   | 'UI_PREFERENCE';
 
+export type V13ContentAvailabilityStatus =
+  | 'UNKNOWN_ID'
+  | 'FROZEN_UNOPENED_PLACEHOLDER'
+  | 'OPEN_PLAYABLE';
+
 export type V13RealmStage =
   | 'T00' | 'T01' | 'T02' | 'T03' | 'T04' | 'T05' | 'T06'
   | 'T07' | 'T08' | 'T09' | 'T10' | 'T11' | 'T12';
@@ -43,7 +43,6 @@ export const V13_PERMISSION_LEVELS: readonly V13PermissionLevel[] = [
   'Q7', 'Q8', 'Q9', 'Q10', 'Q11', 'Q12',
 ] as const;
 
-/** D12: Required permission level for each T01..T12 breakthrough */
 export const V13_STAGE_REQUIRED_PERMISSION: Readonly<Record<V13RealmStage, V13PermissionLevel>> = {
   T00: 'Q0',
   T01: 'Q1',
@@ -84,12 +83,12 @@ export const V13_CURRENCY_KEYS: readonly V13CurrencyKey[] = [
 export type V13Currencies = Record<V13CurrencyKey, number>;
 
 export type V13ProofState = 'S0' | 'S1' | 'S2' | 'S3';
-export type V13AuthorityLevel = 0 | 1 | 2 | 3 | 4 | 5; // A0..A5
-export type V13DaoLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10; // D0..D10
-export type V13DomainLevel = 0 | 1 | 2 | 3 | 4 | 5; // D11: L0 locked, L1..L5 growth
+export type V13AuthorityLevel = 0 | 1 | 2 | 3 | 4 | 5;
+export type V13DaoLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+export type V13DomainLevel = 0 | 1 | 2 | 3 | 4 | 5;
 export type V13WorldStateMode = 'present' | 'past' | 'future' | 'void';
-export type V13WorldCompletionStage = 'WS0' | 'WS1' | 'WS2' | 'WS3' | 'WS4' | 'WS5'; // D10
-export type V13WorldEvolutionLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10; // D10: WL0..WL10
+export type V13WorldCompletionStage = 'WS0' | 'WS1' | 'WS2' | 'WS3' | 'WS4' | 'WS5';
+export type V13WorldEvolutionLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 export type V13EndingId = 'END-01' | 'END-02' | 'END-03';
 export type V13HostRingSlot = 'ring1' | 'ring2' | 'ring3' | 'ring4' | 'ring5' | 'ring6';
 
@@ -111,7 +110,7 @@ export interface V13BuildPreset {
 export interface V13WorldEntryState {
   worldId: string;
   completionStage: V13WorldCompletionStage;
-  worldEvolutionLevel: V13WorldEvolutionLevel; // D10 & D11
+  worldEvolutionLevel: V13WorldEvolutionLevel;
   role: 'inactive' | 'active' | 'passive';
   fiveDimMetrics: {
     spiritDensity: number;
@@ -123,7 +122,7 @@ export interface V13WorldEntryState {
 }
 
 export interface V13WorldSettlementState {
-  warehouseCapHours: number; // D10: 72
+  warehouseCapHours: number;
   accumulatedHours: number;
   lastSettledAt: number | null;
   pendingRewards: Partial<V13Currencies>;
@@ -150,8 +149,29 @@ export interface V13PermanentClaimsLedger {
   endingReward: string[];
   worldFirstReconstruct: string[];
   authUnifyCert: boolean;
-  /** D11: explicit unified first-clear lookup mirror (authoritatively synced with bossFirstClear) */
   firstClearClaims: string[];
+}
+
+/**
+ * WP-05 (P1-03): Compact long-term repeatable event replay protection,
+ * completely independent of the 512-entry txReplayLog ring buffer.
+ */
+export interface V13RepeatableReplayGuard {
+  monotonicSeqBySource: Record<string, number>;
+  settledCyclesBySource: Record<string, string[]>;
+  settledTimeBoundaryBySource: Record<string, number>;
+  completedTaskInstances: Record<string, string[]>;
+}
+
+/**
+ * WP-03 (P1-01): Tracks an ambiguous COMMIT_UNKNOWN transaction so blind retry is blocked
+ * until explicit read-confirm or recovery resolves it.
+ */
+export interface V13PendingCommitGuard {
+  txId: string;
+  expectedRevision: number;
+  actionType: string;
+  recordedAt: number;
 }
 
 export interface V13TxReplayLogEntry {
@@ -192,49 +212,36 @@ export interface V13QuarantineRecord {
   blockUnsafeWriteback: boolean;
 }
 
-/**
- * Complete Volume 13 Persistent Namespace (attached as optional `volume13?: Volume13State` on GameState).
- * Covers all 19 domains + D09/D10/D11/D12 authoritative fields with zero duplicate authorities.
- */
 export interface Volume13State {
-  // Domain 1: Schema version (PERMANENT_AUTHORITATIVE)
   schemaVersion: number;
-  // Domain 2: Activation flag (PERMANENT_AUTHORITATIVE)
+  stateRevision: number;
   unlocked: boolean;
-  // Domain 3: Realm stage T00..T12 (PERMANENT_AUTHORITATIVE)
   realmStage: V13RealmStage;
-  // Domain 4: Authority/Permission tier Q0..Q12 (PERMANENT_AUTHORITATIVE)
   authorityTier: V13PermissionLevel;
-  // Domain 5: Dao experience & reserve (PERMANENT_AUTHORITATIVE, D11)
-  daoExp: string; // BigInt decimal string
-  daoExpReserve: string; // D11: BigInt decimal string
-  daoFruit: number; // D11: 0..300 (285 pre-T12, 300 on T12 atomic breakthrough)
-  breakthroughHistory: V13BreakthroughRecord[]; // D11
-  // Domain 6: 8 V13 currencies (PERMANENT_AUTHORITATIVE)
+  daoExp: string;
+  daoExpReserve: string;
+  daoFruit: number;
+  breakthroughHistory: V13BreakthroughRecord[];
   currencies: V13Currencies;
-  // Domain 7: Permanent claims ledger (PERMANENT_AUTHORITATIVE, NEVER truncated)
   permanentClaims: V13PermanentClaimsLedger;
-  // Domain 8: Bounded recent tx replay log (REBUILDABLE_DERIVED, max 512)
+  repeatableReplayGuard: V13RepeatableReplayGuard;
+  pendingCommitGuard: V13PendingCommitGuard | null;
   txReplayLog: V13TxReplayLogEntry[];
-  // Domain 9: 9 Daos & 36+12 Fusions & Build Presets (PERMANENT_AUTHORITATIVE, D11)
   daosAndFusions: {
     daoLevels: Record<string, V13DaoLevel>;
     unlockedBasicFusions: string[];
     unlockedAdvancedFusions: string[];
-    buildPresets: V13BuildPreset[]; // D11
+    buildPresets: V13BuildPreset[];
   };
-  // Domain 10: 7 Authorities & 7 Proofs (PERMANENT_AUTHORITATIVE)
   authoritiesAndProofs: {
     authorityLevels: Record<string, V13AuthorityLevel>;
     proofStates: Record<string, V13ProofState>;
     unificationCertCompleted: boolean;
   };
-  // Domain 11: 3 Domains L0..L5 (PERMANENT_AUTHORITATIVE, D11)
   domainsState: {
     domainLevels: Record<string, V13DomainLevel>;
     activeDomainId: string | null;
   };
-  // Domain 12: World exploration (PERMANENT_AUTHORITATIVE)
   worldExploration: {
     currentWorldState: V13WorldStateMode;
     unlockedAnchors: string[];
@@ -242,49 +249,52 @@ export interface Volume13State {
     clearedHiddenMaps: string[];
     exploredNodeIds: string[];
   };
-  // Domain 13: Causal tree 7x12=84 nodes (PERMANENT_AUTHORITATIVE)
   causalTree: {
     unlockedNodeIds: string[];
   };
-  // Domain 14: True-self trials & 13 Legacy Steles (PERMANENT_AUTHORITATIVE)
   trueSelfAndSteles: {
     clearedTrialIds: string[];
     unlockedResonances: Record<string, number>;
   };
-  // Domain 15: 6 Reconstructed Worlds (PERMANENT_AUTHORITATIVE, D10 & D11)
   reconstructedWorlds: {
     worlds: Record<string, V13WorldEntryState>;
-    worldSettlementState: V13WorldSettlementState; // D10 & D11
+    worldSettlementState: V13WorldSettlementState;
   };
-  // Domain 16: Ring Policy & V12 Legacy Ascension (PERMANENT_AUTHORITATIVE)
   ringPolicyAndLegacyAscension: {
     activeV13PrimaryRingSlots: V13HostRingSlot[];
     ascendedLegacyIds: string[];
     activeLegacyAscensionIds: string[];
   };
-  // Domain 17: Endings & Achievements (PERMANENT_AUTHORITATIVE, D11)
   endingsAndAchievements: {
-    endingHistory: V13EndingId[]; // D11
-    highestEnding: V13EndingId | null; // D11
+    endingHistory: V13EndingId[];
+    highestEnding: V13EndingId | null;
     unlockedAchievements: string[];
   };
-  // Domain 18: Combat Transient (COMBAT_TRANSIENT — safe reset on load)
   combatTransient: V13CombatTransientState;
-  // Domain 19: UI Preferences (UI_PREFERENCE — safe default rebuild)
   uiPreferences: V13UiPreferencesState;
-  // Optional quarantine metadata when permanent corruption is isolated (never overwrites raw player data)
   quarantine?: V13QuarantineRecord;
 }
 
-/**
- * Repeatable event identity contract (WP-07):
- * Distinguishes one-time permanent claims from repeatable gameplay cycles (e.g., daily/cycle/instance runs).
- */
+export type V13RepeatableEventMode = 'unique_cycle' | 'monotonic_seq' | 'time_range' | 'task_instance';
+
 export interface V13RepeatableEventIdentity {
   eventType: string;
-  cycleKey: string; // e.g., "run_001", "day_20261220"
+  cycleKey: string;
   repeatable: true;
+  mode?: V13RepeatableEventMode;
+  seq?: number;
+  windowStartMs?: number;
+  windowEndMs?: number;
+  instanceId?: string;
 }
+
+export type V13TxAuthorizationGrant =
+  | 'GRANT_STAGE_BREAKTHROUGH'
+  | 'GRANT_PERMISSION_UPGRADE'
+  | 'GRANT_DAO_FRUIT_ADVANCE'
+  | 'GRANT_PROOF_UPGRADE'
+  | 'GRANT_ENDING_RECORD'
+  | 'GRANT_AUTH_UNIFY_CERT';
 
 export interface V13TransactionRequest {
   txId: string;
@@ -299,25 +309,42 @@ export interface V13TransactionRequest {
     claimId: string;
   };
   repeatableEvent?: V13RepeatableEventIdentity;
-  /** Optional deterministic state mutation applied ONLY after all preconditions pass */
+  /** Explicit authorization grants required for privileged permanent transitions */
+  authorizations?: V13TxAuthorizationGrant[];
+  /** Explicit test-fixture isolation flag; production callers MUST NOT set this */
+  allowBudgetPlaceholderFixture?: boolean;
+  /** Expected stateRevision for optimistic concurrency / stale-snapshot detection */
+  expectedStateRevision?: number;
   applyStateMutation?: (draft: Volume13State) => void;
 }
 
+export type V13TxOutcomeStatus = 'COMMITTED' | 'REJECTED' | 'ROLLED_BACK' | 'COMMIT_UNKNOWN';
+export type V13PersistenceMode = 'IN_MEMORY_ONLY' | 'PERSISTENCE_VERIFIED' | 'COMMIT_UNKNOWN';
+
 export type V13TxErrorCode =
   | 'TX_ERR_QUARANTINED_STATE'
+  | 'TX_ERR_INVALID_ORIGINAL_STATE'
+  | 'TX_ERR_PENDING_COMMIT_UNKNOWN'
+  | 'TX_ERR_STALE_SNAPSHOT_CONFLICT'
   | 'TX_ERR_DUPLICATE_TX_ID'
   | 'TX_ERR_DUPLICATE_PERMANENT_CLAIM'
+  | 'TX_ERR_REPEATABLE_EVENT_REPLAYED'
+  | 'TX_ERR_REPEATABLE_CLOCK_ROLLBACK'
   | 'TX_ERR_INSUFFICIENT_PERMISSION'
   | 'TX_ERR_INSUFFICIENT_STAGE'
   | 'TX_ERR_INSUFFICIENT_CURRENCY'
   | 'TX_ERR_INVALID_COST_OR_REWARD'
   | 'TX_ERR_MUTATION_THREW'
   | 'TX_ERR_CANDIDATE_VALIDATION_FAILED'
+  | 'TX_ERR_TRANSITION_INVARIANT_VIOLATION'
   | 'TX_ERR_PERSISTENCE_FAILED'
+  | 'TX_ERR_PERSISTENCE_OUTCOME_UNKNOWN'
   | 'TX_ERR_BUDGET_PLACEHOLDER_FORBIDDEN';
 
 export interface V13TransactionResult {
   ok: boolean;
+  status: V13TxOutcomeStatus;
+  persistenceMode: V13PersistenceMode;
   txId: string;
   errorCode: V13TxErrorCode | null;
   errorDetail: string | null;
@@ -327,6 +354,20 @@ export interface V13TransactionResult {
   atomicityBoundary: 'IN_MEMORY_ATOMIC_SINGLE_RECORD_PERSIST';
 }
 
+export interface V13PersistResponse {
+  ok: boolean;
+  error?: string;
+  /** True when write may have already reached storage before failing/throwing */
+  writeAttempted?: boolean;
+  /** Optional explicit ambiguous flag */
+  outcomeUnknown?: boolean;
+}
+
 export interface V13PersistenceAdapter {
-  persist: (candidate: Volume13State) => { ok: boolean; error?: string };
+  /** Optional pre-write revision read for stale-snapshot conflict detection */
+  readCurrentRevision?: () => { ok: boolean; revision?: number; error?: string };
+  /** Single-record atomic write */
+  persist: (candidate: Volume13State) => V13PersistResponse;
+  /** Optional post-failure confirmation read for COMMIT_UNKNOWN recovery */
+  confirmCommitted?: (txId: string) => { ok: boolean; committed?: boolean; state?: Volume13State; error?: string };
 }

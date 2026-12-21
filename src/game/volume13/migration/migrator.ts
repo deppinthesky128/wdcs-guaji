@@ -9,7 +9,7 @@ import {
   createDefaultUiPreferences,
   cloneVolume13State,
 } from '../state/defaultState';
-import { validateVolume13State } from '../validation/validator';
+import { validateVolume13State, isPlainObject } from '../validation/validator';
 
 export interface V13MigrationResult {
   status: 'ABSENT_LEGACY_SAFE' | 'VALID_MIGRATED' | 'QUARANTINED_CORRUPT_OR_UNSUPPORTED';
@@ -21,14 +21,14 @@ export interface V13MigrationResult {
 /**
  * Safely migrates/normalizes the optional `volume13` namespace on save load.
  *
- * Strict guarantees:
- * 1. Legacy saves without `volume13` return `state: undefined` — NEVER auto-activating V13.
- * 2. Unknown future `schemaVersion` or corrupted permanent fields are QUARANTINED with raw payload preserved,
- *    blocking unsafe writeback and NEVER silently zeroing, deleting, or truncating permanent rights.
- * 3. `combatTransient` is always cleanly reset on load (aborting stale FB01 attempts); `uiPreferences` safely rebuilt.
+ * Strict guarantees (WP-01 & WP-04):
+ * 1. Truly absent `volume13` (`undefined`) returns `ABSENT_LEGACY_SAFE` — NEVER auto-activates V13.
+ * 2. Explicit `volume13: null` is QUARANTINED (`ERR_V13_EXPLICIT_NULL_NAMESPACE`) and NEVER silently discarded!
+ * 3. Unknown future `schemaVersion` or corrupted permanent fields are QUARANTINED with raw payload preserved.
+ * 4. `combatTransient` is always cleanly reset on load; `uiPreferences` safely rebuilt.
  */
 export function migrateVolume13Namespace(raw: unknown): V13MigrationResult {
-  if (raw === undefined || raw === null) {
+  if (raw === undefined) {
     return {
       status: 'ABSENT_LEGACY_SAFE',
       state: undefined,
@@ -44,7 +44,7 @@ export function migrateVolume13Namespace(raw: unknown): V13MigrationResult {
     quarantinedShell.quarantine = {
       quarantined: true,
       reason: report.diagnostics.filter((d) => d.severity === 'FATAL_QUARANTINE').map((d) => d.code).join(', '),
-      preserveRawPayload: JSON.parse(JSON.stringify(raw)),
+      preserveRawPayload: raw === null ? null : JSON.parse(JSON.stringify(raw)),
       diagnostics: report.diagnostics,
       blockUnsafeWriteback: true,
     };
@@ -57,13 +57,10 @@ export function migrateVolume13Namespace(raw: unknown): V13MigrationResult {
   }
 
   const normalized = cloneVolume13State(raw as Volume13State);
-  // Always reset combat transient cleanly on load / reload (WP-04 & FB01 abnormal reload contract)
   normalized.combatTransient = createFreshCombatTransient();
-  // Safely rebuild UI preferences if missing or malformed
-  if (!normalized.uiPreferences || typeof normalized.uiPreferences !== 'object') {
+  if (!isPlainObject(normalized.uiPreferences)) {
     normalized.uiPreferences = createDefaultUiPreferences();
   }
-  // Cap rebuildable txReplayLog to 512 entries while NEVER touching permanentClaims
   if (!Array.isArray(normalized.txReplayLog)) {
     normalized.txReplayLog = [];
   } else if (normalized.txReplayLog.length > V13_TX_REPLAY_LOG_LIMIT) {

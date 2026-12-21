@@ -85,6 +85,7 @@ export function createDefaultVolume13State(): Volume13State {
 
   return {
     schemaVersion: V13_SCHEMA_VERSION,
+    stateRevision: 0,
     unlocked: false,
     realmStage: 'T00',
     authorityTier: 'Q0',
@@ -105,6 +106,13 @@ export function createDefaultVolume13State(): Volume13State {
       authUnifyCert: false,
       firstClearClaims: [],
     },
+    repeatableReplayGuard: {
+      monotonicSeqBySource: {},
+      settledCyclesBySource: {},
+      settledTimeBoundaryBySource: {},
+      completedTaskInstances: {},
+    },
+    pendingCommitGuard: null,
     txReplayLog: [],
     daosAndFusions: {
       daoLevels,
