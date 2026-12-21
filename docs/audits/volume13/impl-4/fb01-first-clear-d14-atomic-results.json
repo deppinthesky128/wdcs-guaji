@@ -1,0 +1,57 @@
+{
+  "stage": "XIII-IMPL-4",
+  "workPackage": "WP-00-D18",
+  "parentReproduction": {
+    "parentCommit": "e87c236ce8c2de2b2ba57e771486f8ed444e5297",
+    "parentFi12D14Issued": false,
+    "diagnosis": "Dual root cause: (1) IMPL-3-R1 audit script queried authoritiesAndProofs.proofStates[\"D14\"] instead of completionRecords[\"EV_FB01_FIRST_CLEAR\"] (proofStates holds P01..P07, whereas D14 authoritative completions live in state.completionRecords); (2) commitFb01FirstClearAtomic did not expose explicit d14Issued/d14CompletionId or verify completionRecords[\"EV_FB01_FIRST_CLEAR\"] presence before committing Q12/E072.",
+    "productionHardeningApplied": "commitFb01FirstClearAtomic now verifies completionRecords[\"EV_FB01_FIRST_CLEAR\"].completionId === completionId atomically, supports injectable completionIssuer for D14-failure negative controls, and returns real d14Issued and d14CompletionId."
+  },
+  "fi12VerifiedResult": {
+    "ok": true,
+    "status": "COMMITTED",
+    "d14Issued": true,
+    "d14CompletionId": "comp_fb01_fb01_attempt_1797839447380_gmyu90",
+    "d14RecordPresentInState": true,
+    "d14EventId": "EV_FB01_FIRST_CLEAR",
+    "bossFirstClearRecorded": false,
+    "firstClearRewardClaimRecorded": true,
+    "q12Granted": true,
+    "authorityTierAfter": "Q12",
+    "e072Granted": true,
+    "e072ActualPaidDaoOrigin": 0,
+    "endingAutoSelected": false
+  },
+  "negativeControls": {
+    "d14IssuanceFailure": {
+      "ok": false,
+      "status": "ROLLED_BACK",
+      "errorCode": "ERR_D14_INJECTED_ISSUANCE_FAILURE",
+      "d14Issued": false,
+      "q12Granted": false,
+      "e072Granted": false,
+      "authorityTierUnchanged": true,
+      "noD14RecordLeaked": true
+    },
+    "midPersistFailure": {
+      "ok": false,
+      "status": "ROLLED_BACK",
+      "errorCode": "ERR_FB01_MID_PERSIST_FAILED",
+      "d14Issued": false,
+      "q12Granted": false,
+      "e072Granted": false,
+      "authorityTierUnchanged": true
+    },
+    "commitUnknown": {
+      "ok": false,
+      "status": "COMMIT_UNKNOWN",
+      "errorCode": "ERR_FB01_PERSISTENCE_COMMIT_UNKNOWN",
+      "d14Issued": false,
+      "q12Granted": false,
+      "e072Granted": false,
+      "pendingCommitGuardSet": true,
+      "authorityTierUnchanged": true
+    }
+  },
+  "verdict": "PASS"
+}

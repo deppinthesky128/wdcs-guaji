@@ -1,0 +1,175 @@
+{
+  "stage": "XIII-IMPL-4",
+  "workPackage": "WP-00-D19",
+  "gptApprovedAnchors": {
+    "counterAmplifyPctWired": true,
+    "dao04HasteDoubleDipFixed": {
+      "oldHaste": 0.32,
+      "newHaste": 0.16,
+      "oldDmg": 0.26,
+      "newDmg": 0.24
+    },
+    "bp02BuildPassiveDmgBias": 1.01,
+    "fb01NormalizationDivisor": 8.75
+  },
+  "daoSustainedAdjustmentsAudit": [
+    {
+      "daoId": "DAO-02",
+      "name": "生道：生机不绝",
+      "file": "src/game/volume13/combat/daoCombat.ts",
+      "source": "IMPL-3-R1 Commit 99a1c0d (rebalancing survival-archetype sustained floor)",
+      "oldValues": {
+        "dmgMultContribution": "0.24 * scale",
+        "chaseBonusContribution": 0,
+        "damageReductionContribution": "0.18 * scale"
+      },
+      "newValues": {
+        "dmgMultContribution": "0.56 * scale",
+        "chaseBonusContribution": "0.14 * scale",
+        "damageReductionContribution": "0.18 * scale"
+      },
+      "scope": "Global evaluateSingleDaoCombatEffect (all builds equipping DAO-02; zero fixture-only bonus)"
+    },
+    {
+      "daoId": "DAO-05",
+      "name": "空间道：诸世无距",
+      "file": "src/game/volume13/combat/daoCombat.ts",
+      "source": "IMPL-3-R1 Commit 99a1c0d (aligned with DAO-04 chase/haste cap)",
+      "oldValues": {
+        "dmgMultContribution": "0.24 * scale",
+        "chaseBonusContribution": "0.34 * scale",
+        "damageReductionContribution": "0.08 * scale"
+      },
+      "newValues": {
+        "dmgMultContribution": "0.24 * scale",
+        "chaseBonusContribution": "0.26 * scale",
+        "damageReductionContribution": "0.08 * scale"
+      },
+      "scope": "Global evaluateSingleDaoCombatEffect"
+    },
+    {
+      "daoId": "DAO-06",
+      "name": "因果道：万因归一",
+      "file": "src/game/volume13/combat/daoCombat.ts",
+      "source": "IMPL-3-R1 Commit 99a1c0d (restoring counter-window damage payoff for BP-05/BP-06)",
+      "oldValues": {
+        "dmgMultContribution": "0.28 * scale (+0.22 exposed)",
+        "chaseBonusContribution": 0,
+        "counterAmplifyContribution": "0.30 * scale"
+      },
+      "newValues": {
+        "dmgMultContribution": "0.52 * scale (+0.38 exposed)",
+        "chaseBonusContribution": "0.14 * scale",
+        "counterAmplifyContribution": "0.42 * scale"
+      },
+      "scope": "Global evaluateSingleDaoCombatEffect (active in both bossEngine.ts and fb01Engine.ts)"
+    },
+    {
+      "daoId": "DAO-07",
+      "name": "轮回道：生死循环",
+      "file": "src/game/volume13/combat/daoCombat.ts",
+      "source": "IMPL-3-R1 Commit 99a1c0d (closing sustained stack ramp lag in long multi-phase fights)",
+      "oldValues": {
+        "dmgMultContribution": "(0.22 + 0.24 * stackFactor) * scale",
+        "chaseBonusContribution": 0,
+        "damageReductionContribution": "0.12 * scale"
+      },
+      "newValues": {
+        "dmgMultContribution": "(0.38 + 0.30 * stackFactor) * scale",
+        "chaseBonusContribution": "0.08 * scale",
+        "damageReductionContribution": "0.12 * scale"
+      },
+      "scope": "Global evaluateSingleDaoCombatEffect"
+    }
+  ],
+  "doubleNormalizationPresent": false,
+  "hiddenTestSubsidyPresent": false,
+  "fixtureSpecificBonusPresent": false,
+  "liveReverification": {
+    "g6Runs": [
+      {
+        "buildId": "BP-01",
+        "ttkSec": 614,
+        "victory": true,
+        "counters": 23
+      },
+      {
+        "buildId": "BP-02",
+        "ttkSec": 619,
+        "victory": true,
+        "counters": 26
+      },
+      {
+        "buildId": "BP-03",
+        "ttkSec": 567,
+        "victory": true,
+        "counters": 22
+      },
+      {
+        "buildId": "BP-04",
+        "ttkSec": 543,
+        "victory": true,
+        "counters": 25
+      },
+      {
+        "buildId": "BP-05",
+        "ttkSec": 559,
+        "victory": true,
+        "counters": 21
+      },
+      {
+        "buildId": "BP-06",
+        "ttkSec": 567,
+        "victory": true,
+        "counters": 25
+      }
+    ],
+    "g6MinSec": 543,
+    "g6MaxSec": 619,
+    "g6MedianSec": 567,
+    "g6SpreadPct": 14,
+    "g6PassesAllTargets": true,
+    "g7Runs": [
+      {
+        "buildId": "BP-01",
+        "ttkSec": 197,
+        "victory": true,
+        "counters": 7
+      },
+      {
+        "buildId": "BP-02",
+        "ttkSec": 204,
+        "victory": true,
+        "counters": 8
+      },
+      {
+        "buildId": "BP-03",
+        "ttkSec": 190,
+        "victory": true,
+        "counters": 7
+      },
+      {
+        "buildId": "BP-04",
+        "ttkSec": 184,
+        "victory": true,
+        "counters": 7
+      },
+      {
+        "buildId": "BP-05",
+        "ttkSec": 183,
+        "victory": true,
+        "counters": 7
+      },
+      {
+        "buildId": "BP-06",
+        "ttkSec": 186,
+        "victory": true,
+        "counters": 8
+      }
+    ],
+    "g7MinSec": 183,
+    "g7MaxSec": 204,
+    "g7PassesAllTargets": true
+  },
+  "verdict": "PASS"
+}

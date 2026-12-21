@@ -1,0 +1,49 @@
+{
+  "stage": "XIII-IMPL-4",
+  "workPackage": "WP-00-D20",
+  "totalScenarios": 2562,
+  "matches2562": true,
+  "classificationBreakdown": {
+    "FORMAL_PLAYER_ENTRY": 0,
+    "NATURAL_PROGRESSION_LEGAL_FIXTURE": 1470,
+    "ISOLATED_MECHANISM_TEST_FIXTURE": 318,
+    "BLOCKED_BY_AUTHORITY": 282,
+    "BLOCKED_BY_CONTENT": 492
+  },
+  "honestContentOpenDisclosure": "Because formal chapter packs CONTENT-01..08 are not yet open (PENDING_CONTENT), FORMAL_PLAYER_ENTRY = 0; all legally-gated tier-compliant simulations (1,470 rows) are explicitly classified as NATURAL_PROGRESSION_LEGAL_FIXTURE, and FB01/World-Boss isolated runs are never misrepresented as live chapter openings.",
+  "g1NaturalFixtureAudit": {
+    "unownedNineDaosGrantedAtG1": false,
+    "unownedSevenAuthoritiesGrantedAtG1": false,
+    "g1NaturalUnlockedDaos": [],
+    "g1NaturalUnlockedAuthorities": [],
+    "fusionSlotsPerBuildEnforced": 1,
+    "explicit19SlotEquipmentMappingSchema": [
+      "weapon",
+      "helmet",
+      "armor",
+      "belt",
+      "boots",
+      "necklace",
+      "pendant",
+      "bracer",
+      "cloak",
+      "ring_1",
+      "ring_2",
+      "ring_3",
+      "ring_4",
+      "ring_5",
+      "ring_6",
+      "talisman",
+      "seal",
+      "jade",
+      "relic"
+    ],
+    "setTagUsedOnlyAsSummary": true
+  },
+  "timeBreakdownOverlapDisclosure": {
+    "mutuallyExclusivePartition": false,
+    "explanation": "activeDamageTimeSec counts ticks with positive damage applied (including exposed counter windows); mechanismWaitTimeSec counts ticks under active rule-window suppression; phaseTransitionTimeSec counts phase-boundary clamp ticks. Because reduced damage can still occur during rule windows, activeDamageTimeSec and mechanismWaitTimeSec overlap on non-zero-damage rule ticks and are reported honestly without fabricating a forced mutually-exclusive split."
+  },
+  "impl3R1HistoryPreservedUnmodified": true,
+  "verdict": "PASS"
+}

@@ -624,6 +624,7 @@ export interface V13Fb01PersistenceAdapter {
 export interface V13Fb01FirstClearCommitOptions {
   readonly expectedSaveRevision?: number;
   readonly persistenceAdapter?: V13Fb01PersistenceAdapter;
+  readonly completionIssuer?: typeof issueAuthoritativeV13Completion;
 }
 
 export interface V13Fb01FirstClearCommitResult {
@@ -631,6 +632,8 @@ export interface V13Fb01FirstClearCommitResult {
   readonly status: 'COMMITTED' | 'REJECTED' | 'ROLLED_BACK' | 'COMMIT_UNKNOWN';
   readonly errorCode?: string;
   readonly errorDetail?: string;
+  readonly d14Issued: boolean;
+  readonly d14CompletionId: string | null;
   readonly q12Granted: boolean;
   readonly e072Granted: boolean;
   readonly e072ActualPaidDaoOrigin: 0;
@@ -661,6 +664,8 @@ export function commitFb01FirstClearAtomic(
     status,
     errorCode,
     errorDetail,
+    d14Issued: false,
+    d14CompletionId: null,
     q12Granted: state.authorityTier === 'Q12',
     e072Granted: false,
     e072ActualPaidDaoOrigin: 0,
@@ -703,10 +708,12 @@ export function commitFb01FirstClearAtomic(
     return reject('ERR_FB01_ATTEMPT_REPLAY_BLOCKED', `Attempt ${runResult.attemptId} was already consumed.`);
   }
 
-  // 1. Authoritative D14 completion record
-  const compRes = issueAuthoritativeV13Completion(state, {
+  // 1. Authoritative D14 completion record (atomic; if issuance fails, abort without Q12 or rewards)
+  const completionId = `comp_fb01_${runResult.attemptId}`;
+  const issuer = opts.completionIssuer ?? issueAuthoritativeV13Completion;
+  const compRes = issuer(state, {
     eventId: 'EV_FB01_FIRST_CLEAR',
-    completionId: `comp_fb01_${runResult.attemptId}`,
+    completionId,
     sourceSystem: 'TRIAL_COMBAT_FUTURE',
     sourceContentId: V13_FB01_CANONICAL_ID,
     expectedMapId: 'XIII-24',
@@ -717,11 +724,16 @@ export function commitFb01FirstClearAtomic(
     timestamp,
   });
   if (!compRes.ok) {
-    return reject(compRes.errorCode ?? 'ERR_FB01_COMPLETION_FAILED', compRes.errorDetail ?? 'D14 completion verification failed');
+    return reject(compRes.errorCode ?? 'ERR_FB01_COMPLETION_FAILED', compRes.errorDetail ?? 'D14 completion verification failed', 'ROLLED_BACK');
+  }
+  const afterComp = compRes.state;
+  const d14Rec = afterComp.completionRecords?.['EV_FB01_FIRST_CLEAR'];
+  const d14Recorded = Boolean(d14Rec && d14Rec.completionId === completionId);
+  if (!d14Recorded) {
+    return reject('ERR_FB01_D14_NOT_RECORDED', 'D14 authoritative completion record was not persisted in candidate state.', 'ROLLED_BACK');
   }
 
   // 2. Construct atomic candidate state (permanent first-clear + D14 + Q12 + E072(actualPaid=0) + frozen rewards, NO ending auto-select)
-  const afterComp = compRes.state;
   const nextBossFirstClear = Array.from(
     new Set([...(afterComp.permanentClaims.bossFirstClear ?? []), V13_FB01_CANONICAL_ID])
   );
@@ -766,6 +778,8 @@ export function commitFb01FirstClearAtomic(
         status: 'COMMIT_UNKNOWN',
         errorCode: 'ERR_FB01_PERSISTENCE_COMMIT_UNKNOWN',
         errorDetail: pRes.reason,
+        d14Issued: false,
+        d14CompletionId: null,
         q12Granted: false,
         e072Granted: false,
         e072ActualPaidDaoOrigin: 0,
@@ -781,6 +795,8 @@ export function commitFb01FirstClearAtomic(
   return {
     ok: true,
     status: 'COMMITTED',
+    d14Issued: true,
+    d14CompletionId: completionId,
     q12Granted: true,
     e072Granted: true,
     e072ActualPaidDaoOrigin: 0,
