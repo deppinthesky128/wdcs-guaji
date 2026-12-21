@@ -177,6 +177,14 @@ export function upgradeV13AuthorityLevel(
       };
     }
   }
+  if (nextLevel === 5 && !state.authoritiesAndProofs.unificationCertCompleted) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_AUTH_A5_REQUIRES_UNIFICATION_CERT',
+      errorDetail: 'Authority A5 requires C_AUTH_UNIFY_CERT completion',
+      state,
+    };
+  }
   if (nextLevel === 5 && state.realmStage !== 'T12') {
     return {
       ok: false,

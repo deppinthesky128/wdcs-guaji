@@ -82,6 +82,14 @@ export function unlockV13CausalNode(
   }
 
   const unlocked = new Set(state.causalTree.unlockedNodeIds);
+  if (unlocked.has(req.nodeId)) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_CAUSAL_NODE_ALREADY_UNLOCKED',
+      errorDetail: `Causal node ${req.nodeId} is already unlocked`,
+      state,
+    };
+  }
   const formalChoice = state.causalTree.formalChoices?.[req.branchId];
   const originNode = branch.nodes[0];
   const invNodes = branch.nodes.slice(1, 4);
