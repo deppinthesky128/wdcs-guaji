@@ -1159,7 +1159,26 @@ export function computeV11UnamplifiedStatsForExplore(state: GameState): DerivedS
 export function computeDerivedStats(state: GameState): DerivedStats {
   const v12Mults = evaluateV12PanelMultipliers(state);
   if (!v12Mults.active) {
-    return computeDerivedStatsCore(state);
+    const coreStats = computeDerivedStatsCore(state);
+    const v13Early = getV13RealmPanelMultiplier(state.volume13);
+    if (v13Early.active && (v13Early.atkMult !== 1 || v13Early.defMult !== 1 || v13Early.hpMult !== 1)) {
+      const v13Atk = Math.floor(coreStats.atk * v13Early.atkMult);
+      const v13Def = Math.floor(coreStats.def * v13Early.defMult);
+      const v13MaxHp = Math.floor(coreStats.maxHp * v13Early.hpMult);
+      return {
+        ...coreStats,
+        atk: v13Atk,
+        def: v13Def,
+        maxHp: v13MaxHp,
+        combatPower: Math.round(
+          v13Atk * 3.2 +
+          v13Def * 2.4 +
+          v13MaxHp * 0.22 +
+          coreStats.maxQi * 0.3
+        ),
+      };
+    }
+    return coreStats;
   }
 
   // 1. basePanel: Pure non-V11 core anchor on R29
