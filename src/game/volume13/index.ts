@@ -39,3 +39,10 @@ export * from './domain/authority/combatContract';
 export * from './domain/economyScopeLedger';
 
 export * from './combat/domainHook';
+export * from './combat/types';
+export * from './combat/damageEngine';
+export * from './combat/daoCombat';
+export * from './combat/fusionCombat';
+export * from './combat/authorityCombat';
+export * from './combat/buildCombat';
+export * from './combat/hostCombatAdapter';
