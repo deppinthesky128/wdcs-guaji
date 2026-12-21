@@ -1,0 +1,27 @@
+{
+  "stage": "XIII-IMPL-2",
+  "openAnchorsAndRisks": [
+    {
+      "id": "RISK-IMPL2-01",
+      "severity": "INFO_ANCHOR",
+      "title": "560 Exploration Nodes Remain Budget Placeholders (PENDING_CONTENT)",
+      "description": "Formal map/node prose, events, and rewards belong to CONTENT-01..08 and remain closed to formal players.",
+      "mitigation": "All 560 nodes are explicitly tagged budgetPlaceholder=true, openStatus=PENDING_CONTENT; formal entry blocked."
+    },
+    {
+      "id": "RISK-IMPL2-02",
+      "severity": "INFO_ANCHOR",
+      "title": "Authority Combat Contract Is Standalone (Not Hooked into Host Combat Loop)",
+      "description": "61 Bosses, 72 Equipments, 36 Techniques, 27 Skills combat execution belong strictly to IMPL-3.",
+      "mitigation": "combatContract.ts provides pure challenge-instance spirit/CD/rule-window engine with hookedIntoHostCombatLoop=false."
+    },
+    {
+      "id": "RISK-IMPL2-03",
+      "severity": "INFO_ANCHOR",
+      "title": "Historical Baseline Non-Zero Exits (lint=147 TS errors, test:current-gates=19 fails, npm test=37 fails)",
+      "description": "Pre-existing historical debt inherited from v12.0.0 / impl-1-r1.",
+      "mitigation": "Strictly 0 new TS errors and 0 new test failures introduced by IMPL-2; honestly labeled COMMAND_FAIL_WITH_HISTORICAL_ANCHORS."
+    }
+  ],
+  "blockingRisksCount": 0
+}

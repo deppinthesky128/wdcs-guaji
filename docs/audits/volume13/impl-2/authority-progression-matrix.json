@@ -1,0 +1,49 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-07",
+  "authorityCount": 7,
+  "authorities": [
+    {
+      "authorityId": "AUTH-01",
+      "name": "斩道",
+      "requiredPermission": "Q7"
+    },
+    {
+      "authorityId": "AUTH-02",
+      "name": "断因",
+      "requiredPermission": "Q5"
+    },
+    {
+      "authorityId": "AUTH-03",
+      "name": "逆岁",
+      "requiredPermission": "Q3"
+    },
+    {
+      "authorityId": "AUTH-04",
+      "name": "破命",
+      "requiredPermission": "Q8"
+    },
+    {
+      "authorityId": "AUTH-05",
+      "name": "离世",
+      "requiredPermission": "Q8"
+    },
+    {
+      "authorityId": "AUTH-06",
+      "name": "寂灭",
+      "requiredPermission": "Q10"
+    },
+    {
+      "authorityId": "AUTH-07",
+      "name": "归真",
+      "requiredPermission": "Q9"
+    }
+  ],
+  "levelRange": "A0..A5",
+  "a1ToA4TranscendMarkCost": 0,
+  "a4RequiresExplicitQualification": true,
+  "a5RequiresT12AndUnificationCert": true,
+  "a5TranscendMarkCostPerAuthority": 2,
+  "a5TotalTranscendMarkCost": 14,
+  "status": "PASS"
+}

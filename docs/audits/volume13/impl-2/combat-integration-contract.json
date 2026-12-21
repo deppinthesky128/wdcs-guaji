@@ -1,0 +1,22 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-08",
+  "spiritContract": {
+    "name": "超脱势",
+    "max": 100,
+    "initial": 30,
+    "naturalRegenPerSec": 1,
+    "retainedOutsideCombat": false,
+    "fb01P5EnergyGuaranteePreservedForImpl3": true,
+    "hookedIntoHostCombatLoop": false
+  },
+  "hookedIntoHostCombatLoop": false,
+  "impl3BossesOrEquipmentImplemented": false,
+  "autoPoliciesSupported": [
+    "COUNTER_FIRST",
+    "CONSERVE_SPIRIT",
+    "MANUAL_ONLY"
+  ],
+  "ruleWindowCounteringVerified": true,
+  "status": "PASS"
+}

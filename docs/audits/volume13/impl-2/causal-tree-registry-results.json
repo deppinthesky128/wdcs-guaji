@@ -1,0 +1,67 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-03",
+  "branchCount": 7,
+  "nodesPerBranch": 12,
+  "totalNodes": 84,
+  "excludedFrom560ExploreNodes": true,
+  "branches": [
+    {
+      "branchId": "CT-B01",
+      "name": "初心之因",
+      "inheritanceId": "INH-CT-B01",
+      "inheritanceName": "武道初心",
+      "requiredPermission": "Q4",
+      "nodeCount": 12
+    },
+    {
+      "branchId": "CT-B02",
+      "name": "岁月之因",
+      "inheritanceId": "INH-CT-B02",
+      "inheritanceName": "古今同辉",
+      "requiredPermission": "Q4",
+      "nodeCount": 12
+    },
+    {
+      "branchId": "CT-B03",
+      "name": "众生之因",
+      "inheritanceId": "INH-CT-B03",
+      "inheritanceName": "众生长明",
+      "requiredPermission": "Q4",
+      "nodeCount": 12
+    },
+    {
+      "branchId": "CT-B04",
+      "name": "大道之因",
+      "inheritanceId": "INH-CT-B04",
+      "inheritanceName": "万道相生",
+      "requiredPermission": "Q6",
+      "nodeCount": 12
+    },
+    {
+      "branchId": "CT-B05",
+      "name": "命运之因",
+      "inheritanceId": "INH-CT-B05",
+      "inheritanceName": "命由己定",
+      "requiredPermission": "Q6",
+      "nodeCount": 12
+    },
+    {
+      "branchId": "CT-B06",
+      "name": "真我之因",
+      "inheritanceId": "INH-CT-B06",
+      "inheritanceName": "真我不灭",
+      "requiredPermission": "Q8",
+      "nodeCount": 12
+    },
+    {
+      "branchId": "CT-B07",
+      "name": "原初之因",
+      "inheritanceId": "INH-CT-B07",
+      "inheritanceName": "原初归一",
+      "requiredPermission": "Q9",
+      "nodeCount": 12
+    }
+  ],
+  "status": "PASS"
+}

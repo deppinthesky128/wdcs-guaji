@@ -1,0 +1,10 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-07",
+  "certEventId": "C_AUTH_UNIFY_CERT",
+  "transcendMarkCost": 14,
+  "requiresAll7AuthoritiesAtA4": true,
+  "oneTimePermanentClaimProtected": true,
+  "duplicateCertificationBlocked": true,
+  "status": "PASS"
+}

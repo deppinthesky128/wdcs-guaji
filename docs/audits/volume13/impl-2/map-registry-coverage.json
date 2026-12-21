@@ -1,0 +1,22 @@
+{
+  "stage": "XIII-IMPL-2",
+  "officialMapsCount": 32,
+  "hiddenMapsCount": 8,
+  "totalExplorationMaps": 40,
+  "reconstructedWorldsSeparateCount": 6,
+  "reconstructedWorldsExcludedFrom40Maps": true,
+  "hiddenMapsRequiredForNormalMainline": false,
+  "exploreNodeBudgetTotal": 560,
+  "exploreNodeBudgetBreakdown": {
+    "regular": 160,
+    "echo": 80,
+    "fate": 64,
+    "dao": 64,
+    "void": 56,
+    "mechanism": 48,
+    "hidden": 48,
+    "repeatable": 40
+  },
+  "all560NodesMarkedBudgetPlaceholderPendingContent": true,
+  "status": "PASS"
+}

@@ -1,0 +1,42 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-02",
+  "worldStates": [
+    {
+      "id": "present",
+      "displayName": "当世",
+      "frozenName": "现世",
+      "requiredAnchorId": null,
+      "requiredAnchorMinLevel": 0,
+      "addsToMapCount": false
+    },
+    {
+      "id": "past",
+      "displayName": "过去",
+      "frozenName": "昔世",
+      "requiredAnchorId": "ANCHOR-01",
+      "requiredAnchorMinLevel": 1,
+      "addsToMapCount": false
+    },
+    {
+      "id": "future",
+      "displayName": "未来",
+      "frozenName": "未来",
+      "requiredAnchorId": "ANCHOR-01",
+      "requiredAnchorMinLevel": 1,
+      "addsToMapCount": false
+    },
+    {
+      "id": "void",
+      "displayName": "虚无",
+      "frozenName": "虚世",
+      "requiredAnchorId": "ANCHOR-03",
+      "requiredAnchorMinLevel": 1,
+      "addsToMapCount": false
+    }
+  ],
+  "safeHubAlwaysRecoverableToPresent": true,
+  "canonHistoryRewriteBlocked": true,
+  "uniqueAssetDuplicationBlocked": true,
+  "status": "PASS"
+}

@@ -1,0 +1,33 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-02",
+  "anchorCount": 4,
+  "anchors": [
+    {
+      "anchorId": "ANCHOR-01",
+      "name": "岁月锚点",
+      "maxLevel": 5,
+      "requiredPermission": "Q2"
+    },
+    {
+      "anchorId": "ANCHOR-02",
+      "name": "因果锚点",
+      "maxLevel": 5,
+      "requiredPermission": "Q4"
+    },
+    {
+      "anchorId": "ANCHOR-03",
+      "name": "存在锚点",
+      "maxLevel": 5,
+      "requiredPermission": "Q8"
+    },
+    {
+      "anchorId": "ANCHOR-04",
+      "name": "超脱锚点",
+      "maxLevel": 5,
+      "requiredPermission": "Q10"
+    }
+  ],
+  "monotonicL1ToL5Verified": true,
+  "status": "PASS"
+}

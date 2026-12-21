@@ -1,0 +1,75 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-09",
+  "strategiesCount": 5,
+  "strategies": [
+    {
+      "id": "mainline_first",
+      "name": "主线优先",
+      "frozenAlias": "主线优先",
+      "priorityCategories": [
+        "regular",
+        "mechanism",
+        "echo"
+      ]
+    },
+    {
+      "id": "resource_first",
+      "name": "资源优先",
+      "frozenAlias": "资源优先",
+      "priorityCategories": [
+        "repeatable",
+        "regular",
+        "mechanism"
+      ]
+    },
+    {
+      "id": "dao_first",
+      "name": "大道优先",
+      "frozenAlias": "大道优先",
+      "priorityCategories": [
+        "dao",
+        "echo",
+        "regular"
+      ]
+    },
+    {
+      "id": "deep_explore",
+      "name": "深度探索",
+      "frozenAlias": "深度探索",
+      "priorityCategories": [
+        "echo",
+        "mechanism",
+        "dao",
+        "regular"
+      ]
+    },
+    {
+      "id": "free_explore",
+      "name": "自由探索",
+      "frozenAlias": "自由挂机",
+      "priorityCategories": [
+        "repeatable",
+        "regular",
+        "dao",
+        "echo"
+      ]
+    }
+  ],
+  "forbiddenActionsCount": 10,
+  "forbiddenActions": [
+    "FORMAL_CAUSAL_CHOICE",
+    "ONLINE_ONLY_TRIAL",
+    "PROOF_FINAL_CERT",
+    "REALM_BREAKTHROUGH",
+    "T12_UNIFICATION",
+    "ULTIMATE_TRIAL",
+    "UNOPENED_MAP_ENTRY",
+    "UNOPENED_NODE_REWARD",
+    "HIDDEN_ENDING_CONFIRM",
+    "SCARCE_IRREVERSIBLE_CHOICE"
+  ],
+  "onlineOnlyEventsWaitWithoutAutoResolve": true,
+  "scarceIrreversibleSpendBlocked": true,
+  "status": "PASS"
+}

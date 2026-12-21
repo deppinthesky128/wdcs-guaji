@@ -1,0 +1,24 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-13",
+  "controlsVerified": [
+    "Voucher-only proof/daoFruit/permission claim rejected (ERR_D13_COMPLETION_RECORD_MISSING)",
+    "Duplicate D13 completion claim rejected",
+    "Cross-event completionId reuse rejected",
+    "Fixture-marked D13 completion record blocked in formal production claim",
+    "Forged/unsealed issuerSeal rejected",
+    "PENDING_CONTENT map entry blocked without isolated fixture seal",
+    "Hidden node explore before discovery blocked",
+    "Duplicate one-time node explore and first-clear claim blocked",
+    "Temporal canon-history rewrite and unique asset duplication blocked",
+    "Causal prerequisite skip, duplicate unlock, conflicting formal choice, and canon rewrite blocked",
+    "Dao D9 without trial clear and D10 pre-T12 blocked",
+    "3-slot build duplicate Dao, unlearned Dao, unresearched fusion, and in-combat switch blocked",
+    "Same-Dao fusion, premature basic tier, duplicate fusion, and missing XIII-16/Q7 advanced fusion blocked",
+    "Authority A4 without qualification, premature/duplicate C_AUTH_UNIFY_CERT, and A5 pre-T12 or uncertified blocked",
+    "All 10 forbidden automation actions and scarce irreversible spends blocked",
+    "Reconstructed world ID rejected by 40-map exploration engine"
+  ],
+  "allNegativeControlsBlockedAsExpected": true,
+  "status": "PASS"
+}

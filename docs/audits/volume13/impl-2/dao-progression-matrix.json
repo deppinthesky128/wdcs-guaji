@@ -1,0 +1,18 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-04",
+  "daoCount": 9,
+  "levelRange": "D0..D10",
+  "lifeDaoExtraTaxRemoved": true,
+  "deathDaoRuleContract": {
+    "lowHpThresholdPct": 25,
+    "lowHpDamageBonusPct": 25,
+    "healSuppressionCapPct": 30,
+    "canSkipBossPhase": false
+  },
+  "d9RequiresDaoTrialClear": true,
+  "d10RequiresT12": true,
+  "primaryEffectivenessRatio": 1,
+  "secondaryEffectivenessRatio": 0.35,
+  "status": "PASS"
+}

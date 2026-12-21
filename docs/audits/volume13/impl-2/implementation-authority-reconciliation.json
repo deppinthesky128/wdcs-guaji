@@ -1,0 +1,33 @@
+{
+  "stage": "XIII-IMPL-2",
+  "authorityPrecedence": [
+    "1. Latest GPT Stage XIII-IMPL-2 Formal Authorization & Rulings",
+    "2. docs/design/volume13/frozen-01/* (FROZEN-01 / FROZEN-01-R1)",
+    "3. docs/audits/volume13/numeric-01-r2/* (R2 Numeric Ledger)",
+    "4. docs/audits/volume13/impl-0/*, impl-0-r1/*, impl-1/*, impl-1-r1/*"
+  ],
+  "reconciledDiscrepancies": [
+    {
+      "id": "REC-01",
+      "topic": "6 Official Build Presets (BP-01..BP-06)",
+      "frozenSource": "docs/design/volume13/frozen-01/dao-registry.json (力死爆发流, 生轮不灭流, etc.)",
+      "gptAuthoritativeRuling": "Stage XIII-IMPL-2 mandates 独断万古(DAO-01/03/05), 万古长生(DAO-02/07/04), 诸世归墟(DAO-08/03/06), 古今无界(DAO-04/05/06), 真我永恒(DAO-06/02/07), 万道归一(DAO-09/08/07)",
+      "resolution": "Implemented Priority-1 GPT presets while preserving canonical BP-01..BP-06 IDs."
+    },
+    {
+      "id": "REC-02",
+      "topic": "Four World States Display Names",
+      "frozenSource": "docs/design/volume13/frozen-01/world-exploration.json (现世/昔世/未来/虚世)",
+      "gptAuthoritativeRuling": "Stage XIII-IMPL-2 uses 当世/过去/未来/虚无",
+      "resolution": "Canonical IDs present/past/future/void preserved; both displayName and frozenName stored in V13_WORLD_STATES."
+    },
+    {
+      "id": "REC-03",
+      "topic": "5th Auto-Explore Strategy Name",
+      "frozenSource": "docs/design/volume13/frozen-01/world-exploration.json (自由挂机)",
+      "gptAuthoritativeRuling": "Stage XIII-IMPL-2 uses 自由探索",
+      "resolution": "Canonical ID free_explore stores both displayName (自由探索) and frozenAlias (自由挂机)."
+    }
+  ],
+  "status": "RECONCILED_CLEAN"
+}

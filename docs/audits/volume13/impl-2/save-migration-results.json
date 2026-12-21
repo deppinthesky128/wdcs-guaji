@@ -1,0 +1,10 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-11",
+  "legacyImpl0AndImpl1ForwardMigration": "PASS",
+  "jsonRoundTripPreservation": "PASS",
+  "explicitNullNamespaceStillQuarantined": true,
+  "hostSaveSafetyTestsPassed": 17,
+  "hostSaveSafetyTestsTotal": 17,
+  "status": "PASS"
+}

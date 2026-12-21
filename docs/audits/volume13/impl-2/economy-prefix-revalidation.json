@@ -1,0 +1,19 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-10",
+  "unifiedCurrencyCount": 8,
+  "secondIndependentBalanceCreated": false,
+  "daoFruitCap": 300,
+  "daoFruitPreT12Cap": 285,
+  "transcendMarkSupply": 40,
+  "transcendMarkNormalSpend": 34,
+  "transcendMarkSurplus": 6,
+  "postT12WorldOutputUsedPreT12": false,
+  "daoOriginFourTierTargets": {
+    "normalGraduation": 26680,
+    "hiddenEnding": 38450,
+    "deepGraduation": 76780,
+    "fullCollectionActualPaid": 272540
+  },
+  "status": "PASS"
+}

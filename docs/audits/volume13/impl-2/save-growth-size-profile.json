@@ -1,0 +1,36 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-11",
+  "permanentClaimsNeverTruncated": true,
+  "profiles": [
+    {
+      "profile": "initial_unlocked",
+      "bytesUtf8": 4073,
+      "kiloBytes": 3.98,
+      "permanentClaimsTruncated": false,
+      "validationPassed": true
+    },
+    {
+      "profile": "typical_mid_growth",
+      "bytesUtf8": 7588,
+      "kiloBytes": 7.41,
+      "permanentClaimsTruncated": false,
+      "validationPassed": true
+    },
+    {
+      "profile": "deep_pre_t12_growth",
+      "bytesUtf8": 24468,
+      "kiloBytes": 23.89,
+      "permanentClaimsTruncated": false,
+      "validationPassed": true
+    },
+    {
+      "profile": "full_registry_stress_fixture",
+      "bytesUtf8": 73314,
+      "kiloBytes": 71.6,
+      "permanentClaimsTruncated": false,
+      "validationPassed": true
+    }
+  ],
+  "status": "PASS"
+}

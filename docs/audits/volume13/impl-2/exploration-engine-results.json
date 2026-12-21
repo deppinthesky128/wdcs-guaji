@@ -1,0 +1,12 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-01",
+  "safeHubMapId": "XIII-32",
+  "ultimateTrialEntryMapId": "XIII-31",
+  "hiddenNodesRequireDiscovery": true,
+  "repeatableNodesExcludedFrom100PctCompletion": true,
+  "firstClearProtectedByPermanentClaims": true,
+  "pendingContentGuardEnforcedInFormalMode": true,
+  "d13CompletionEmittedOnNodeCompletion": true,
+  "status": "PASS"
+}

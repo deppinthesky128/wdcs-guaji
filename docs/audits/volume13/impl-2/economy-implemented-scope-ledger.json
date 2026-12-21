@@ -1,0 +1,44 @@
+{
+  "stage": "XIII-IMPL-2",
+  "workPackage": "WP-10",
+  "ledger": {
+    "unifiedCurrencyCount": 8,
+    "secondIndependentBalanceCreated": false,
+    "daoFruitCap": 300,
+    "daoFruitPreT12Cap": 285,
+    "transcendMarkLedger": {
+      "totalFormalIncome": 40,
+      "normalBreakthroughSpend": 20,
+      "unificationCertSpend": 14,
+      "normalTotalSpend": 34,
+      "surplus": 6
+    },
+    "frozenFourTierDaoOriginTargets": {
+      "normalGraduation": 26680,
+      "hiddenEnding": 38450,
+      "deepGraduation": 76780,
+      "fullCollectionActualPaid": 272540
+    },
+    "implementedSystemsInImpl1AndImpl2": [
+      "Realm Breakthrough T00..T12 (8490 dao_origin, 65000 copper, 20 transcend_mark)",
+      "Anchors ANCHOR-01..04 L1..L5 (4 anchors)",
+      "Nine Daos DAO-01..09 D1..D10 (9 daos)",
+      "36 Basic Fusions + 12 Advanced Fusions (36+12 fusions)",
+      "7 Authorities A1..A5 + C_AUTH_UNIFY_CERT (7 authorities, 14 transcend_mark cert)"
+    ],
+    "pendingSystemsForFutureStages": [
+      "IMPL-3: 61 Bosses, 72 Equipments, 36 Techniques, 27 Skills combat & forging sinks",
+      "IMPL-4: True Self Trials, Legacy Steles, 9 Domains, 6 Reconstructed Worlds (post-T12 only) & 3 Endings",
+      "CONTENT-01..08: Formal chapter quest & map reward drops"
+    ],
+    "preT12PostT12Isolation": {
+      "postT12WorldOutputUsedForPreT12": false,
+      "t05VoidEssenceLegalRecoveryPaths": [
+        "Ch4/Ch5 mainline & investigation drops (XIII-13..XIII-17)",
+        "Repeatable exploration nodes in authorized pre-T12 maps (bounded 24h cap)",
+        "Authorized online/offline settlement sources (pre-T12 maps only)"
+      ]
+    }
+  },
+  "status": "PASS"
+}
