@@ -29,21 +29,21 @@
 ### D40：全卷 40 张地图名称单一权威机制
 - 建立 `V13_CANONICAL_MAP_NAMES` 与 `getCanonicalV13MapName` 单一权威来源，覆盖 32 张正式地图（`XIII-01..32`）与 8 张隐藏地图（`XIII-H01..H08`），稳定地图 ID 零变更。
 - 纠偏第二篇正式名称：`XIII-05` 岁月长河彼岸、`XIII-06` 太古纪元源头、`XIII-07` 当世诸天投影、`XIII-08` 未至之世；旧实施名称仅保留为内部区域/副标题。
-- 审计证据：`docs/audits/volume13/content-03/d40-map-name-authority-reconciliation.json`。
+- 审计证据：`docs/audits/volume13/content-03/d40-map-name-reconciliation.json`。
 
 ### D41：斩道（`AUTH-01`）与逆岁（`AUTH-03`）权能资格、解锁与等级分账
 - 建立 `V13_AUTHORITY_QUALIFICATION_SCHEDULE`，严格区分**资格授予**、**解锁条件**、**实际等级**与**研究消费**。
 - 核定资格排期：斩道 `AUTH-01`（A1=`XIII-08`、A2=`XIII-15`、A4=`XIII-16`）；逆岁 `AUTH-03`（A1=`XIII-05`、A2=`XIII-08` 后置、A4=`XIII-12` 后置）。
 - 补齐第二篇 `XIII-08` 斩道 A1 正式资格授予事件，提供旧存档幂等兼容路径 `reconcileCh2LegacyAuthorityQualifications`，不直接修改玩家权能等级、不重复发放永久奖励、严禁提前授予 A2/A4 高阶权能。
-- 审计证据：`docs/audits/volume13/content-03/d41-authority-qualification-reconciliation.json`。
+- 审计证据：`docs/audits/volume13/content-03/d41-authority-qualification-audit.json`。
 
 ### D42：历史回归基线逐项比对（37 项 vs 38 项）
 - 逐项核验 `npm test` 全部确定性历史失败与波动项，确认额外 1 项波动来源于 `B34-PERF` 性能窗口敏感用例，非 CONTENT-02/03 回归；当前全量回归稳定回到 **37 项历史确定性基线（0 新增失败）**。
-- 审计证据：`docs/audits/volume13/content-03/d42-regression-diff.json`。
+- 审计证据：`docs/audits/volume13/content-03/d42-historical-regression-diff.json`。
 
 ### D43：CONTENT-02 审计清单与哈希核验
 - 校验 `docs/audits/volume13/content-02/artifact-manifest.json` 全部 38 个非清单文件（含清单共 39 项）实际存在且 SHA-256 哈希全部匹配。
-- 审计证据：`docs/audits/volume13/content-03/d43-content02-manifest-verification.json`。
+- 审计证据：`docs/audits/volume13/content-03/d43-content02-manifest-audit.json`。
 
 ---
 
@@ -98,7 +98,7 @@
 ## 6. 审计资产清单
 
 全部结构化审计资产位于 `docs/audits/volume13/content-03/`，共 **40 个非清单文件 + 1 个 `artifact-manifest.json`（合计 41 个文件）**，均在 `docs/audits/volume13/content-03/artifact-manifest.json` 中记录精确字节数与 SHA-256 校验值，包含：
-- WP-00 审计：`d40-map-name-authority-reconciliation.json`、`d41-authority-qualification-reconciliation.json`、`d42-regression-diff.json`、`d43-content02-manifest-verification.json`
+- WP-00 审计：`d40-map-name-reconciliation.json`、`d41-authority-qualification-audit.json`、`d42-historical-regression-diff.json`、`d43-content02-manifest-audit.json`
 - 核心验收与三路线：`acceptance-result.json`、`three-playthrough-results.json`
 - 第三篇内容/因果树/战斗/经济/离线/宿主契约 CSV & JSON 审计（共 21 项）
 - 真实浏览器实测与 9 张截图：`browser-playthrough-results.json`、`browser-responsive-5-viewports.json`、`browser-screenshots-manifest.json`、`e2e-ch1-complete.png`、`e2e-ch2-complete.png`、`e2e-ch3-causal-tree.png`、`e2e-ch3-complete.png`、`viewport-1440x900.png`、`viewport-1280x800.png`、`viewport-1024x768.png`、`viewport-768x1024.png`、`viewport-390x844.png`
