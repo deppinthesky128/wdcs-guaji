@@ -1,0 +1,76 @@
+{
+  "totalAuthorities": 7,
+  "specs": [
+    {
+      "authorityId": "AUTH-01",
+      "name": "斩道",
+      "activeSkill": "万道皆断",
+      "counterTarget": "大道封锁",
+      "spiritCost": 25,
+      "cdSec": 30,
+      "a5PostT12Only": true,
+      "a5DerivationDesc": "斩道·超脱：破除规则封锁后附加真实破甲窗口"
+    },
+    {
+      "authorityId": "AUTH-02",
+      "name": "断因",
+      "activeSkill": "因果不沾",
+      "counterTarget": "因果负担",
+      "spiritCost": 20,
+      "cdSec": 25,
+      "a5PostT12Only": true,
+      "a5DerivationDesc": "断因·超脱：清除因果反噬并反弹一次规则标记"
+    },
+    {
+      "authorityId": "AUTH-03",
+      "name": "逆岁",
+      "activeSkill": "古今定锚",
+      "counterTarget": "岁月回溯",
+      "spiritCost": 25,
+      "cdSec": 35,
+      "a5PostT12Only": true,
+      "a5DerivationDesc": "逆岁·超脱：稳定时间锚点并缩短下一次权能冷却"
+    },
+    {
+      "authorityId": "AUTH-04",
+      "name": "破命",
+      "activeSkill": "命由己定",
+      "counterTarget": "命运锁定",
+      "spiritCost": 25,
+      "cdSec": 30,
+      "a5PostT12Only": true,
+      "a5DerivationDesc": "破命·超脱：瓦解必中命运锁定并获得一次免死护持"
+    },
+    {
+      "authorityId": "AUTH-05",
+      "name": "离世",
+      "activeSkill": "诸世无界",
+      "counterTarget": "世界压制",
+      "spiritCost": 20,
+      "cdSec": 25,
+      "a5PostT12Only": true,
+      "a5DerivationDesc": "离世·超脱：豁免世界法则压制并回复微量超脱势"
+    },
+    {
+      "authorityId": "AUTH-06",
+      "name": "寂灭",
+      "activeSkill": "万物归寂",
+      "counterTarget": "复苏机制",
+      "spiritCost": 30,
+      "cdSec": 40,
+      "a5PostT12Only": true,
+      "a5DerivationDesc": "寂灭·超脱：彻底截断 Boss 复苏窗口（不跳过正常阶段）"
+    },
+    {
+      "authorityId": "AUTH-07",
+      "name": "归真",
+      "activeSkill": "真我永恒",
+      "counterTarget": "存在消散",
+      "spiritCost": 25,
+      "cdSec": 30,
+      "a5PostT12Only": true,
+      "a5DerivationDesc": "归真·超脱：锁定真我存在不被抹除并稳固七权共鸣"
+    }
+  ],
+  "a5PostT12OnlyVerified": true
+}

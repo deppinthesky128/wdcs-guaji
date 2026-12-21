@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "equippedIds": [
+    "E001",
+    "E002",
+    "E003",
+    "E004",
+    "E005",
+    "E006",
+    "E007",
+    "E008",
+    "E009",
+    "E010",
+    "E012",
+    "E013",
+    "E014",
+    "E011",
+    "E028",
+    "E029",
+    "E046",
+    "E047",
+    "E061"
+  ],
+  "equippedRingIds": [
+    "E011",
+    "E028",
+    "E029",
+    "E046",
+    "E047",
+    "E061"
+  ],
+  "baseStatsCountedRingIds": [
+    "E011",
+    "E028",
+    "E029",
+    "E046",
+    "E047",
+    "E061"
+  ],
+  "activeSpecialResonanceRingIds": [
+    "E011",
+    "E046"
+  ],
+  "suppressedSpecialResonanceRingIds": [
+    "E028",
+    "E029",
+    "E047",
+    "E061"
+  ],
+  "contribution": {
+    "atkMultiplier": 1.98,
+    "hpMultiplier": 1.833,
+    "defMultiplier": 1.735,
+    "critDmgBonus": 0.2825,
+    "dmgBonusPct": 1.13,
+    "dmgReductionPct": 0.0882,
+    "activeRingCount": 6,
+    "activeRingSpecialResonanceCount": 2,
+    "setBonusesActive": [
+      "E1_4PC",
+      "E2_4PC"
+    ]
+  }
+}

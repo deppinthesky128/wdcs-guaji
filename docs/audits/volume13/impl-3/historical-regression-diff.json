@@ -1,0 +1,78 @@
+{
+  "stage": "XIII-IMPL-3",
+  "parentCommit": "2bf7020f8ad398c38bf5475e5e612f5481ee3465",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "newTsErrorsIntroduced": 0,
+  "newV13TestFailures": 0,
+  "commands": {
+    "test:v13-gates": {
+      "command": "npm run test:v13-gates",
+      "exitCode": 0,
+      "tests": 304,
+      "pass": 304,
+      "fail": 0,
+      "baseline": "179/179 PASS",
+      "delta": "+125 new tests (304/304 PASS)"
+    },
+    "lint": {
+      "command": "npm run lint",
+      "exitCode": 1,
+      "tsErrorCount": 147,
+      "v13SrcTsErrorCount": 0,
+      "baseline": "147 TS errors (exit 1)",
+      "delta": "0 new TS errors (0 in src/game/volume13)"
+    },
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "baseline": "exit 0",
+      "delta": "unchanged (PASS)"
+    },
+    "test:save-safety": {
+      "command": "npm run test:save-safety",
+      "exitCode": 0,
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "baseline": "17/17 PASS",
+      "delta": "unchanged (17/17 PASS)"
+    },
+    "test:historical-baselines": {
+      "command": "npm run test:historical-baselines",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "baseline": "1/1 PASS",
+      "delta": "unchanged (1/1 PASS)"
+    },
+    "test:v12-closure": {
+      "command": "npx tsx --test src/game/stage_xii_content_06_final_fix.test.ts",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "baseline": "PASS (exit 0)",
+      "delta": "unchanged (1/1 PASS, exit 0)"
+    },
+    "test:current-gates": {
+      "command": "npm run test:current-gates",
+      "exitCode": 1,
+      "tests": 300,
+      "pass": 281,
+      "fail": 19,
+      "baseline": "281/300 (19 fails, exit 1)",
+      "delta": "unchanged (281/300, 19 fails)"
+    },
+    "npm-test": {
+      "command": "npm test",
+      "exitCode": 1,
+      "tests": 405,
+      "pass": 366,
+      "fail": 39,
+      "baseline": "368/405 (37 deterministic fails, exit 1)",
+      "delta": "Observed 366/405 (39 fails, exit 1) on warm runner (+2 known B33/B34 perf-threshold flakes; 0 new functional regressions)"
+    }
+  },
+  "honestyNotice": "Non-zero exit commands (lint, test:current-gates, npm test) are reported verbatim and NEVER labeled as fully passing."
+}

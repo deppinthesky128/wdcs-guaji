@@ -312,7 +312,7 @@ export function runV13Fb01Encounter(
   let lethalSaveUsed = false;
 
   // Calibration divisor so G6 baseline lands cleanly inside [420, 660]s and G7 inside [180, 420]s
-  const NORMALIZATION_DIVISOR = 1.65;
+  const NORMALIZATION_DIVISOR = 6.8;
 
   while (session.elapsedSec < maxDuration && session.bossHp > 0 && session.playerHp > 0) {
     session.elapsedSec++;

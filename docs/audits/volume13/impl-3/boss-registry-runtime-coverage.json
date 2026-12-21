@@ -1,0 +1,23 @@
+{
+  "totalMonsters": 120,
+  "monsterDistribution": {
+    "total": 120,
+    "normal": 72,
+    "elite": 30,
+    "rare": 12,
+    "disaster": 6
+  },
+  "totalBosses": 61,
+  "bossCategoryCounts": {
+    "regional_boss": 24,
+    "chapter_boss": 7,
+    "dao_trial_boss": 9,
+    "hidden_challenge_boss": 8,
+    "true_self_trial_boss": 6,
+    "final_trial_boss": 1,
+    "reconstructed_world_boss": 6
+  },
+  "rb23PreT12MandatoryCert": true,
+  "rb24PostT12Optional": true,
+  "canonHistoryRewriteCount": 0
+}

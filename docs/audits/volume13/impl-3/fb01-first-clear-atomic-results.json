@@ -1,0 +1,8 @@
+{
+  "firstCommitOk": true,
+  "q12Granted": true,
+  "endingAutoSelected": false,
+  "firstClearRewardMinted": true,
+  "replayBlocked": true,
+  "replayErrorCode": "ERR_FB01_FIRST_CLEAR_ALREADY_CLAIMED"
+}

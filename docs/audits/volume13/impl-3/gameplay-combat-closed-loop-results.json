@@ -1,0 +1,25 @@
+{
+  "closedLoops": [
+    {
+      "id": "LOOP-A",
+      "name": "Early-Mid Chapter (RB01 + CB01 -> Reward -> E001 + TECH-01)",
+      "status": "PASS"
+    },
+    {
+      "id": "LOOP-B",
+      "name": "Dao & Fusion Combat (9 Daos + Fusions -> DT01 -> No Phase Skip)",
+      "status": "PASS"
+    },
+    {
+      "id": "LOOP-C",
+      "name": "Pre-T12 Gate (RB23 + 6-Ring Dual-Resonance + 5 Legacy Rights)",
+      "status": "PASS"
+    },
+    {
+      "id": "LOOP-D",
+      "name": "Ultimate FB01 -> Q12 Atomic First-Clear + Reload Recovery + Replay Block",
+      "status": "PASS"
+    }
+  ],
+  "allFourIsolatedCombatLoopsPassed": true
+}

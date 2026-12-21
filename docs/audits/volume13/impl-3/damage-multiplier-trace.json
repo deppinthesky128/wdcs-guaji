@@ -1,0 +1,33 @@
+{
+  "formula": "D_final = D_legacy * M_dao * M_fusion * M_domain * M_rule * M_phase",
+  "constants": {
+    "MIN_ATTACK_INTERVAL_SEC": 0.35,
+    "BASE_ATTACK_INTERVAL_SEC": 1,
+    "DEATH_DAO_EXECUTE_HP_THRESHOLD": 0.25,
+    "DEATH_DAO_EXECUTE_BONUS_PCT": 0.25,
+    "DEATH_DAO_HEAL_SUPPRESSION_CAP": 0.3,
+    "PRIMARY_DAO_EFFECTIVENESS": 1,
+    "SECONDARY_DAO_EFFECTIVENESS": 0.35,
+    "MAX_CHASE_BONUS_RATIO": 1.25,
+    "MAX_CDR_RATIO": 0.45,
+    "MAX_DAMAGE_REDUCTION_RATIO": 0.75
+  },
+  "sampleTrace": {
+    "dLegacy": 1e+32,
+    "mDao": 1.52,
+    "mFusion": 1.38,
+    "mDomain": 1.08,
+    "mRule": 1.18,
+    "mPhase": 0.96,
+    "dFinal": 2.5662541824000002e+32,
+    "chaseBonusDamage": 9.23851505664e+31,
+    "totalHitDamage": 3.4901056880640004e+32,
+    "effectiveAttackIntervalSec": 0.6896551724137931,
+    "chaseRecursionDepth": 0,
+    "isFiniteSafe": true,
+    "phaseCapApplied": false,
+    "realmMultiplierAppliedOnce": true,
+    "v12BaseAppliedOnce": true
+  },
+  "extremeHasteIntervalFloorTest": 0.35
+}

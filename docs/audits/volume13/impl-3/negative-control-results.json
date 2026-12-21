@@ -1,0 +1,19 @@
+{
+  "negativeControlsVerified": [
+    "NC-D14-01: Locked state completion rejected",
+    "NC-D14-02: PENDING_CONTENT completion rejected",
+    "NC-D14-03: Insufficient permission rejected",
+    "NC-D14-04: Stale saveRevision & duplicate eventId rejected",
+    "NC-D16-01: Non-official domain IDs (DOM-04..DOM-09) rejected",
+    "NC-D17-01: MANUAL_ONLY never auto-casts; mandatory counter overrides EXTREME_OFFENSE/CUSTOM",
+    "NC-COMBAT-01: Legacy combat untouched when V13 inactive; REALMS.length === 30",
+    "NC-COMBAT-02: NaN/Infinity guarded; interval >= 0.35s; chase recursionDepth === 0; zero phase skip",
+    "NC-FB01-01: Offline FB01 rejected (ERR_FB01_ONLINE_ONLY)",
+    "NC-FB01-02: P5 safeguard strictly once-per-attempt",
+    "NC-FB01-03: Fixture run blocked from Q12 & first-clear reward minting",
+    "NC-FB01-04: Reload clears all transient combat state",
+    "NC-EQUIP-01: >19 slots, >6 rings, duplicate uniqueEffectId rejected; >2 primary ring resonances suppressed",
+    "NC-LEGACY-01: >5 active legacy rights, non-whitelist items, duplicate transfer exploits rejected"
+  ],
+  "allNegativeControlsPassed": true
+}

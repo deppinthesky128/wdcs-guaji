@@ -1,0 +1,618 @@
+{
+  "totalBossesTested": 61,
+  "allPlus15Victories": true,
+  "allMonotonic": true,
+  "phaseSkipIncidents": 0,
+  "rows": [
+    {
+      "bossId": "RB01",
+      "targetTier": "G2",
+      "baseTtkSec": 30,
+      "plus15TtkSec": 33,
+      "deltaSec": 3,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB02",
+      "targetTier": "G2",
+      "baseTtkSec": 30,
+      "plus15TtkSec": 33,
+      "deltaSec": 3,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB03",
+      "targetTier": "G2",
+      "baseTtkSec": 30,
+      "plus15TtkSec": 33,
+      "deltaSec": 3,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB04",
+      "targetTier": "G2",
+      "baseTtkSec": 30,
+      "plus15TtkSec": 33,
+      "deltaSec": 3,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB05",
+      "targetTier": "G2",
+      "baseTtkSec": 30,
+      "plus15TtkSec": 33,
+      "deltaSec": 3,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB06",
+      "targetTier": "G3",
+      "baseTtkSec": 22,
+      "plus15TtkSec": 24,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB07",
+      "targetTier": "G3",
+      "baseTtkSec": 22,
+      "plus15TtkSec": 24,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB08",
+      "targetTier": "G3",
+      "baseTtkSec": 22,
+      "plus15TtkSec": 24,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB09",
+      "targetTier": "G3",
+      "baseTtkSec": 22,
+      "plus15TtkSec": 24,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB10",
+      "targetTier": "G3",
+      "baseTtkSec": 22,
+      "plus15TtkSec": 24,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB11",
+      "targetTier": "G3",
+      "baseTtkSec": 22,
+      "plus15TtkSec": 24,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB12",
+      "targetTier": "G4",
+      "baseTtkSec": 20,
+      "plus15TtkSec": 22,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB13",
+      "targetTier": "G4",
+      "baseTtkSec": 20,
+      "plus15TtkSec": 22,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB14",
+      "targetTier": "G4",
+      "baseTtkSec": 20,
+      "plus15TtkSec": 22,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB15",
+      "targetTier": "G4",
+      "baseTtkSec": 20,
+      "plus15TtkSec": 22,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB16",
+      "targetTier": "G4",
+      "baseTtkSec": 20,
+      "plus15TtkSec": 22,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB17",
+      "targetTier": "G4",
+      "baseTtkSec": 20,
+      "plus15TtkSec": 22,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB18",
+      "targetTier": "G5",
+      "baseTtkSec": 18,
+      "plus15TtkSec": 20,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB19",
+      "targetTier": "G5",
+      "baseTtkSec": 18,
+      "plus15TtkSec": 20,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB20",
+      "targetTier": "G5",
+      "baseTtkSec": 18,
+      "plus15TtkSec": 20,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB21",
+      "targetTier": "G5",
+      "baseTtkSec": 18,
+      "plus15TtkSec": 20,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB22",
+      "targetTier": "G5",
+      "baseTtkSec": 18,
+      "plus15TtkSec": 20,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB23",
+      "targetTier": "G6",
+      "baseTtkSec": 18,
+      "plus15TtkSec": 20,
+      "deltaSec": 2,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "RB24",
+      "targetTier": "G7",
+      "baseTtkSec": 18,
+      "plus15TtkSec": 18,
+      "deltaSec": 0,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "CB01",
+      "targetTier": "G2",
+      "baseTtkSec": 104,
+      "plus15TtkSec": 114,
+      "deltaSec": 10,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "CB02",
+      "targetTier": "G2",
+      "baseTtkSec": 106,
+      "plus15TtkSec": 117,
+      "deltaSec": 11,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "CB03",
+      "targetTier": "G3",
+      "baseTtkSec": 74,
+      "plus15TtkSec": 82,
+      "deltaSec": 8,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "CB04",
+      "targetTier": "G3",
+      "baseTtkSec": 75,
+      "plus15TtkSec": 81,
+      "deltaSec": 6,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "CB05",
+      "targetTier": "G4",
+      "baseTtkSec": 70,
+      "plus15TtkSec": 77,
+      "deltaSec": 7,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "CB06",
+      "targetTier": "G4",
+      "baseTtkSec": 70,
+      "plus15TtkSec": 77,
+      "deltaSec": 7,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "CB07",
+      "targetTier": "G5",
+      "baseTtkSec": 64,
+      "plus15TtkSec": 68,
+      "deltaSec": 4,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "DT01",
+      "targetTier": "G3",
+      "baseTtkSec": 52,
+      "plus15TtkSec": 58,
+      "deltaSec": 6,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "DT02",
+      "targetTier": "G3",
+      "baseTtkSec": 52,
+      "plus15TtkSec": 58,
+      "deltaSec": 6,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "DT03",
+      "targetTier": "G3",
+      "baseTtkSec": 52,
+      "plus15TtkSec": 58,
+      "deltaSec": 6,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "DT04",
+      "targetTier": "G3",
+      "baseTtkSec": 52,
+      "plus15TtkSec": 58,
+      "deltaSec": 6,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "DT05",
+      "targetTier": "G4",
+      "baseTtkSec": 48,
+      "plus15TtkSec": 52,
+      "deltaSec": 4,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "DT06",
+      "targetTier": "G4",
+      "baseTtkSec": 48,
+      "plus15TtkSec": 52,
+      "deltaSec": 4,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "DT07",
+      "targetTier": "G4",
+      "baseTtkSec": 48,
+      "plus15TtkSec": 52,
+      "deltaSec": 4,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "DT08",
+      "targetTier": "G4",
+      "baseTtkSec": 48,
+      "plus15TtkSec": 52,
+      "deltaSec": 4,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "DT09",
+      "targetTier": "G4",
+      "baseTtkSec": 48,
+      "plus15TtkSec": 52,
+      "deltaSec": 4,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "HC01",
+      "targetTier": "G3",
+      "baseTtkSec": 70,
+      "plus15TtkSec": 77,
+      "deltaSec": 7,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "HC02",
+      "targetTier": "G3",
+      "baseTtkSec": 70,
+      "plus15TtkSec": 77,
+      "deltaSec": 7,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "HC03",
+      "targetTier": "G3",
+      "baseTtkSec": 70,
+      "plus15TtkSec": 77,
+      "deltaSec": 7,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "HC04",
+      "targetTier": "G4",
+      "baseTtkSec": 67,
+      "plus15TtkSec": 72,
+      "deltaSec": 5,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "HC05",
+      "targetTier": "G4",
+      "baseTtkSec": 67,
+      "plus15TtkSec": 72,
+      "deltaSec": 5,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "HC06",
+      "targetTier": "G4",
+      "baseTtkSec": 67,
+      "plus15TtkSec": 72,
+      "deltaSec": 5,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "HC07",
+      "targetTier": "G5",
+      "baseTtkSec": 57,
+      "plus15TtkSec": 62,
+      "deltaSec": 5,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "HC08",
+      "targetTier": "G5",
+      "baseTtkSec": 57,
+      "plus15TtkSec": 62,
+      "deltaSec": 5,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "TS01",
+      "targetTier": "G4",
+      "baseTtkSec": 67,
+      "plus15TtkSec": 74,
+      "deltaSec": 7,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "TS02",
+      "targetTier": "G4",
+      "baseTtkSec": 67,
+      "plus15TtkSec": 74,
+      "deltaSec": 7,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "TS03",
+      "targetTier": "G5",
+      "baseTtkSec": 58,
+      "plus15TtkSec": 64,
+      "deltaSec": 6,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "TS04",
+      "targetTier": "G5",
+      "baseTtkSec": 58,
+      "plus15TtkSec": 64,
+      "deltaSec": 6,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "TS05",
+      "targetTier": "G5",
+      "baseTtkSec": 58,
+      "plus15TtkSec": 64,
+      "deltaSec": 6,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "TS06",
+      "targetTier": "G5",
+      "baseTtkSec": 58,
+      "plus15TtkSec": 64,
+      "deltaSec": 6,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "FB01",
+      "targetTier": "G6",
+      "baseTtkSec": 156,
+      "plus15TtkSec": 172,
+      "deltaSec": 16,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "WB01",
+      "targetTier": "G6",
+      "baseTtkSec": 75,
+      "plus15TtkSec": 81,
+      "deltaSec": 6,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "WB02",
+      "targetTier": "G6",
+      "baseTtkSec": 75,
+      "plus15TtkSec": 81,
+      "deltaSec": 6,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "WB03",
+      "targetTier": "G6",
+      "baseTtkSec": 75,
+      "plus15TtkSec": 81,
+      "deltaSec": 6,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "WB04",
+      "targetTier": "G7",
+      "baseTtkSec": 72,
+      "plus15TtkSec": 79,
+      "deltaSec": 7,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "WB05",
+      "targetTier": "G7",
+      "baseTtkSec": 72,
+      "plus15TtkSec": 79,
+      "deltaSec": 7,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    },
+    {
+      "bossId": "WB06",
+      "targetTier": "G7",
+      "baseTtkSec": 72,
+      "plus15TtkSec": 79,
+      "deltaSec": 7,
+      "plus15Victory": true,
+      "phaseSkipped": false,
+      "monotonic": true
+    }
+  ]
+}

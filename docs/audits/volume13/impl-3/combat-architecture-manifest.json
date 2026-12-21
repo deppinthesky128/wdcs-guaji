@@ -1,0 +1,24 @@
+{
+  "modularRoot": "src/game/volume13/combat/",
+  "giantVolume13SystemCreated": false,
+  "legacyCombatUntouchedWhenInactive": true,
+  "modules": [
+    "authorityCombat.ts",
+    "bossEngine.ts",
+    "buildCombat.ts",
+    "damageEngine.ts",
+    "daoCombat.ts",
+    "domainHook.ts",
+    "equipmentService.ts",
+    "fb01Engine.ts",
+    "fusionCombat.ts",
+    "hostCombatAdapter.ts",
+    "legacyAscensionContract.ts",
+    "monsterRegistry.ts",
+    "rewardService.ts",
+    "techniqueSkillService.ts",
+    "types.ts"
+  ],
+  "compiledDataModule": "src/game/volume13/combat/data/frozenCombatData.ts",
+  "runtimeDocsImportCount": 0
+}

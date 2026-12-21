@@ -1,0 +1,24 @@
+{
+  "matrixSummary": {
+    "totalScenarios": 2562,
+    "matchedTierTotal": 366,
+    "matchedTierPass": 366,
+    "phaseSkipCount": 0,
+    "nonFiniteCount": 0
+  },
+  "fb01Calibration": {
+    "g6TtkSec": 485,
+    "g6TargetRange": [
+      420,
+      660
+    ],
+    "g7TtkSec": 166,
+    "g7TargetRange": [
+      180,
+      420
+    ]
+  },
+  "candidatesForImpl4Tuning": [
+    "Fine-tune per-boss shield/heal cadence once IMPL-4 3-domain growth and legacy ascension growth tiers are integrated."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "D14": {
+    "status": "CLOSED",
+    "mechanism": "issueAuthoritativeV13Completion independently verifies unlocked state, saveRevision, currentMapId, authorityTier, openStatus, and duplicate ledger before minting Symbol-sealed completion.",
+    "jsSymbolAntiTamperDisclosure": "Explicitly noted: JS Symbols prevent accidental/JSON forgery in-process, not client-side runtime memory tampering."
+  },
+  "D15": {
+    "status": "CLOSED",
+    "a1ToA4TranscendMarkCost": 0,
+    "unificationCertCost": 14,
+    "a5PerAuthorityCost": 3,
+    "a5TotalCost": 21,
+    "recalculatedTotals": {
+      "totalFormalIncome": 40,
+      "normalBreakthroughSpend": 20,
+      "unificationCertSpend": 14,
+      "normalTotalSpend": 34,
+      "surplus": 6,
+      "a5TranscendMarkD15Single": 3,
+      "a5TranscendMarkD15Total": 21,
+      "deepGraduationRecalculatedTranscendMark": 97,
+      "fullCollectionRecalculatedTranscendMark": 159,
+      "r2BaselineA5Delta": 7
+    },
+    "fakeCompensatingSpends": 0
+  },
+  "D16": {
+    "status": "CLOSED",
+    "officialDomainCount": 3,
+    "officialDomains": [
+      {
+        "id": "DOM-01",
+        "name": "万道归墟"
+      },
+      {
+        "id": "DOM-02",
+        "name": "永恒真我"
+      },
+      {
+        "id": "DOM-03",
+        "name": "诸世无界"
+      }
+    ],
+    "legalNoOpVerified": true,
+    "impl4DomainGrowthIncluded": false
+  },
+  "D17": {
+    "status": "CLOSED",
+    "officialAutoStrategyCount": 6,
+    "strategies": [
+      {
+        "strategyId": "SMART_BALANCED",
+        "name": "智能均衡",
+        "internalExecutionMode": "COUNTER_FIRST",
+        "mandatoryCounterPriorityImmutable": true
+      },
+      {
+        "strategyId": "EXTREME_OFFENSE",
+        "name": "极致攻伐",
+        "internalExecutionMode": "COUNTER_FIRST",
+        "mandatoryCounterPriorityImmutable": true
+      },
+      {
+        "strategyId": "ETERNAL_DEFENSE",
+        "name": "永恒守御",
+        "internalExecutionMode": "CONSERVE_SPIRIT",
+        "mandatoryCounterPriorityImmutable": true
+      },
+      {
+        "strategyId": "CAUSAL_COUNTER",
+        "name": "因果反制",
+        "internalExecutionMode": "COUNTER_FIRST",
+        "mandatoryCounterPriorityImmutable": true
+      },
+      {
+        "strategyId": "TIME_STABILITY",
+        "name": "岁月稳定",
+        "internalExecutionMode": "CONSERVE_SPIRIT",
+        "mandatoryCounterPriorityImmutable": true
+      },
+      {
+        "strategyId": "CUSTOM",
+        "name": "自定义",
+        "internalExecutionMode": "COUNTER_FIRST",
+        "mandatoryCounterPriorityImmutable": true
+      }
+    ]
+  }
+}

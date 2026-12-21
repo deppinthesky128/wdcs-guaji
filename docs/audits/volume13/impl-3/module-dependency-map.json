@@ -1,0 +1,344 @@
+{
+  "scannedFileCount": 56,
+  "cycleCount": 0,
+  "cycles": [],
+  "runtimeDocsImportCount": 0,
+  "runtimeDocsImports": [],
+  "edges": {
+    "adapters/backupAndImport.ts": [
+      "types/index.ts",
+      "migration/migrator.ts"
+    ],
+    "adapters/productionPersistence.ts": [
+      "types/index.ts",
+      "adapters/backupAndImport.ts"
+    ],
+    "combat/authorityCombat.ts": [
+      "domain/authority/authorityRegistry.ts",
+      "domain/authority/combatContract.ts",
+      "types/index.ts"
+    ],
+    "combat/bossEngine.ts": [
+      "combat/data/frozenCombatData.ts",
+      "domain/authority/combatContract.ts",
+      "combat/daoCombat.ts",
+      "combat/fusionCombat.ts",
+      "combat/authorityCombat.ts",
+      "combat/damageEngine.ts",
+      "combat/domainHook.ts",
+      "combat/types.ts"
+    ],
+    "combat/buildCombat.ts": [
+      "domain/loadout/buildPresets.ts",
+      "domain/authority/combatContract.ts",
+      "types/index.ts",
+      "combat/daoCombat.ts",
+      "combat/fusionCombat.ts",
+      "combat/damageEngine.ts",
+      "combat/types.ts"
+    ],
+    "combat/damageEngine.ts": [
+      "combat/types.ts"
+    ],
+    "combat/daoCombat.ts": [
+      "domain/dao/daoRegistry.ts",
+      "types/index.ts",
+      "combat/types.ts"
+    ],
+    "combat/data/frozenCombatData.ts": [],
+    "combat/domainHook.ts": [
+      "types/index.ts"
+    ],
+    "combat/equipmentService.ts": [
+      "combat/data/frozenCombatData.ts",
+      "types/index.ts",
+      "combat/types.ts"
+    ],
+    "combat/fb01Engine.ts": [
+      "combat/bossEngine.ts",
+      "domain/authority/combatContract.ts",
+      "combat/daoCombat.ts",
+      "combat/fusionCombat.ts",
+      "combat/authorityCombat.ts",
+      "combat/damageEngine.ts",
+      "combat/domainHook.ts",
+      "domain/completionAuthority.ts",
+      "types/index.ts",
+      "combat/types.ts"
+    ],
+    "combat/fusionCombat.ts": [
+      "domain/fusion/fusionRegistry.ts",
+      "types/index.ts",
+      "combat/types.ts"
+    ],
+    "combat/hostCombatAdapter.ts": [
+      "types/index.ts",
+      "combat/damageEngine.ts",
+      "combat/types.ts"
+    ],
+    "combat/legacyAscensionContract.ts": [
+      "combat/data/frozenCombatData.ts",
+      "combat/types.ts"
+    ],
+    "combat/monsterRegistry.ts": [],
+    "combat/rewardService.ts": [
+      "combat/bossEngine.ts",
+      "types/index.ts"
+    ],
+    "combat/techniqueSkillService.ts": [
+      "combat/data/frozenCombatData.ts",
+      "types/index.ts",
+      "combat/types.ts"
+    ],
+    "combat/types.ts": [
+      "types/index.ts",
+      "domain/authority/combatContract.ts",
+      "combat/domainHook.ts"
+    ],
+    "domain/authority/authorityRegistry.ts": [
+      "types/index.ts"
+    ],
+    "domain/authority/authorityService.ts": [
+      "types/index.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts",
+      "domain/authority/authorityRegistry.ts"
+    ],
+    "domain/authority/combatContract.ts": [
+      "types/index.ts",
+      "domain/authority/authorityRegistry.ts"
+    ],
+    "domain/authorityToken.ts": [],
+    "domain/automation/automationService.ts": [
+      "types/index.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts",
+      "domain/exploration/mapRegistry.ts"
+    ],
+    "domain/causal/causalRegistry.ts": [
+      "registry/index.ts",
+      "types/index.ts"
+    ],
+    "domain/causal/causalService.ts": [
+      "types/index.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts",
+      "domain/completionAuthority.ts",
+      "domain/worldState/worldStateConfig.ts",
+      "domain/causal/causalRegistry.ts"
+    ],
+    "domain/completionAuthority.ts": [
+      "types/index.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts"
+    ],
+    "domain/dao/daoRegistry.ts": [
+      "registry/index.ts",
+      "types/index.ts"
+    ],
+    "domain/dao/daoService.ts": [
+      "types/index.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts",
+      "domain/dao/daoRegistry.ts"
+    ],
+    "domain/daoExpService.ts": [
+      "types/index.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts",
+      "domain/realmConfig.ts"
+    ],
+    "domain/economyScopeLedger.ts": [
+      "domain/realmConfig.ts",
+      "domain/dao/daoRegistry.ts",
+      "domain/fusion/fusionRegistry.ts",
+      "domain/authority/authorityRegistry.ts",
+      "domain/worldState/worldStateConfig.ts"
+    ],
+    "domain/economyService.ts": [
+      "types/index.ts",
+      "registry/index.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts",
+      "domain/realmConfig.ts"
+    ],
+    "domain/entryService.ts": [
+      "types/index.ts",
+      "state/defaultState.ts",
+      "adapters/backupAndImport.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts"
+    ],
+    "domain/exploration/explorationService.ts": [
+      "types/index.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts",
+      "domain/completionAuthority.ts",
+      "domain/exploration/mapRegistry.ts"
+    ],
+    "domain/exploration/mapRegistry.ts": [
+      "registry/index.ts",
+      "types/index.ts"
+    ],
+    "domain/fusion/fusionRegistry.ts": [
+      "registry/index.ts",
+      "domain/dao/daoRegistry.ts",
+      "types/index.ts"
+    ],
+    "domain/fusion/fusionService.ts": [
+      "types/index.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts",
+      "domain/fusion/fusionRegistry.ts"
+    ],
+    "domain/growthEventAuthority.ts": [
+      "types/index.ts",
+      "domain/authorityToken.ts",
+      "domain/completionAuthority.ts"
+    ],
+    "domain/loadout/buildPresets.ts": [],
+    "domain/loadout/buildService.ts": [
+      "types/index.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts",
+      "domain/dao/daoRegistry.ts",
+      "domain/fusion/fusionRegistry.ts",
+      "domain/loadout/buildPresets.ts"
+    ],
+    "domain/panelService.ts": [
+      "types/index.ts",
+      "domain/realmConfig.ts"
+    ],
+    "domain/permissionService.ts": [
+      "types/index.ts",
+      "transactions/txEngine.ts",
+      "domain/completionAuthority.ts",
+      "domain/authorityToken.ts"
+    ],
+    "domain/proofAndFruitService.ts": [
+      "types/index.ts",
+      "registry/index.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts",
+      "domain/growthEventAuthority.ts",
+      "domain/completionAuthority.ts",
+      "domain/realmConfig.ts"
+    ],
+    "domain/realmConfig.ts": [
+      "types/index.ts",
+      "types/index.ts",
+      "domain/authorityToken.ts"
+    ],
+    "domain/realmService.ts": [
+      "types/index.ts",
+      "registry/index.ts",
+      "transactions/txEngine.ts",
+      "validation/validator.ts",
+      "adapters/productionPersistence.ts",
+      "domain/authorityToken.ts",
+      "domain/realmConfig.ts"
+    ],
+    "domain/settlementService.ts": [
+      "types/index.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts",
+      "domain/daoExpService.ts",
+      "domain/realmConfig.ts"
+    ],
+    "domain/worldState/worldStateConfig.ts": [
+      "types/index.ts"
+    ],
+    "domain/worldState/worldStateService.ts": [
+      "types/index.ts",
+      "transactions/txEngine.ts",
+      "domain/authorityToken.ts",
+      "domain/exploration/mapRegistry.ts",
+      "domain/worldState/worldStateConfig.ts"
+    ],
+    "index.ts": [
+      "types/index.ts",
+      "registry/index.ts",
+      "state/defaultState.ts",
+      "validation/validator.ts",
+      "migration/migrator.ts",
+      "transactions/claimLedger.ts",
+      "transactions/txEngine.ts",
+      "adapters/backupAndImport.ts",
+      "adapters/productionPersistence.ts",
+      "domain/realmConfig.ts",
+      "domain/entryService.ts",
+      "domain/panelService.ts",
+      "domain/daoExpService.ts",
+      "domain/realmService.ts",
+      "domain/permissionService.ts",
+      "domain/proofAndFruitService.ts",
+      "domain/economyService.ts",
+      "domain/settlementService.ts",
+      "domain/completionAuthority.ts",
+      "domain/growthEventAuthority.ts",
+      "domain/authorityToken.ts",
+      "domain/exploration/mapRegistry.ts",
+      "domain/exploration/explorationService.ts",
+      "domain/worldState/worldStateConfig.ts",
+      "domain/worldState/worldStateService.ts",
+      "domain/automation/automationService.ts",
+      "domain/causal/causalRegistry.ts",
+      "domain/causal/causalService.ts",
+      "domain/dao/daoRegistry.ts",
+      "domain/dao/daoService.ts",
+      "domain/fusion/fusionRegistry.ts",
+      "domain/fusion/fusionService.ts",
+      "domain/loadout/buildPresets.ts",
+      "domain/loadout/buildService.ts",
+      "domain/authority/authorityRegistry.ts",
+      "domain/authority/authorityService.ts",
+      "domain/authority/combatContract.ts",
+      "domain/economyScopeLedger.ts",
+      "combat/domainHook.ts",
+      "combat/types.ts",
+      "combat/damageEngine.ts",
+      "combat/daoCombat.ts",
+      "combat/fusionCombat.ts",
+      "combat/authorityCombat.ts",
+      "combat/buildCombat.ts",
+      "combat/hostCombatAdapter.ts",
+      "combat/data/frozenCombatData.ts",
+      "combat/monsterRegistry.ts",
+      "combat/bossEngine.ts",
+      "combat/fb01Engine.ts",
+      "combat/equipmentService.ts",
+      "combat/techniqueSkillService.ts",
+      "combat/legacyAscensionContract.ts",
+      "combat/rewardService.ts"
+    ],
+    "migration/migrator.ts": [
+      "types/index.ts",
+      "state/defaultState.ts",
+      "validation/validator.ts"
+    ],
+    "registry/frozenRegistryData.ts": [],
+    "registry/index.ts": [
+      "registry/frozenRegistryData.ts",
+      "types/index.ts"
+    ],
+    "state/defaultState.ts": [
+      "types/index.ts",
+      "registry/index.ts"
+    ],
+    "transactions/claimLedger.ts": [
+      "types/index.ts"
+    ],
+    "transactions/txEngine.ts": [
+      "types/index.ts",
+      "registry/index.ts",
+      "domain/authorityToken.ts",
+      "validation/validator.ts",
+      "transactions/claimLedger.ts"
+    ],
+    "types/index.ts": [],
+    "validation/validator.ts": [
+      "types/index.ts",
+      "registry/index.ts"
+    ]
+  }
+}

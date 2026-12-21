@@ -1,0 +1,28 @@
+{
+  "stage": "XIII-IMPL-3",
+  "authorityPriorityOrder": [
+    "1. GPT Stage XIII-IMPL-3 Priority-1 Directives (D14-D17, CB01..CB07 phases 3/4/4/4/5/5/5, A5=3/21)",
+    "2. Frozen Design Contracts (docs/design/volume13/frozen-01/*)",
+    "3. R2 Numeric Baseline (docs/audits/volume13/numeric-01-r2/*)"
+  ],
+  "reconciliations": [
+    {
+      "id": "REC-D15-A5-COST",
+      "frozenSource": "authority-registry.json (a5PostT12DeepUpgradeTotalCost=14) & full-collection-cost-ledger-r2.csv (deep=90, full=152)",
+      "gptDirective": "D15: A5 = 3 transcend_mark/authority (21 total), distinct from C_AUTH_UNIFY_CERT=14",
+      "resolution": "Implemented A5=3/21, recalculated deep_graduation=97, full_collection=159 (+7 delta), zero fake compensating spends."
+    },
+    {
+      "id": "REC-CB-PHASES",
+      "frozenSource": "boss-registry.json (CB01..CB07 all listed 4 phases)",
+      "gptDirective": "WP-09: CB01..CB07 phase counts strictly 3/4/4/4/5/5/5 with chapter-reachable counter authorities",
+      "resolution": "Normalized CB01..CB07 runtime phases in bossEngine.ts to [3,4,4,4,5,5,5] while preserving total HP=1.0 and mechSec."
+    },
+    {
+      "id": "REC-GITIGNORE-LOADOUT",
+      "frozenSource": ".gitignore rule \"build/\" previously hid src/game/volume13/domain/build/*.ts",
+      "gptDirective": "All production modules must be tracked cleanly in git on fresh worktrees",
+      "resolution": "Relocated buildPresets.ts & buildService.ts to src/game/volume13/domain/loadout/ and updated exports."
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "bossId": "FB01",
+  "canonicalId": "boss_v13_copper_coffin_master",
+  "phases": [
+    {
+      "phaseIndex": 1,
+      "phaseId": "P1",
+      "name": "第一重·铜棺显影",
+      "hpShare": 0.16,
+      "boundaryHpRatio": 0.84,
+      "mechSec": 14,
+      "keyRuleWindowName": "古棺镇压",
+      "requiredCounterAuthorityId": "AUTH-01",
+      "keyWindowPeriodSec": 22
+    },
+    {
+      "phaseIndex": 2,
+      "phaseId": "P2",
+      "name": "第二重·三世交错",
+      "hpShare": 0.18,
+      "boundaryHpRatio": 0.66,
+      "mechSec": 16,
+      "keyRuleWindowName": "岁月逆流",
+      "requiredCounterAuthorityId": "AUTH-03",
+      "keyWindowPeriodSec": 22
+    },
+    {
+      "phaseIndex": 3,
+      "phaseId": "P3",
+      "name": "第三重·万因清算",
+      "hpShare": 0.2,
+      "boundaryHpRatio": 0.46,
+      "mechSec": 18,
+      "keyRuleWindowName": "因果清算",
+      "requiredCounterAuthorityId": "AUTH-02",
+      "keyWindowPeriodSec": 20
+    },
+    {
+      "phaseIndex": 4,
+      "phaseId": "P4",
+      "name": "第四重·诸世归墟",
+      "hpShare": 0.22,
+      "boundaryHpRatio": 0.24,
+      "mechSec": 20,
+      "keyRuleWindowName": "虚无断界",
+      "requiredCounterAuthorityId": "AUTH-05",
+      "keyWindowPeriodSec": 20
+    },
+    {
+      "phaseIndex": 5,
+      "phaseId": "P5",
+      "name": "第五重·超脱终审",
+      "hpShare": 0.24,
+      "boundaryHpRatio": 0,
+      "mechSec": 22,
+      "keyRuleWindowName": "终极道审",
+      "requiredCounterAuthorityId": "AUTH-07",
+      "keyWindowPeriodSec": 18
+    }
+  ],
+  "p5SafeguardContract": {
+    "minSpiritFloor": 50,
+    "maxCooldownCapSec": 8,
+    "naturalRegenPerSec": 1,
+    "counterRewardSpirit": 10,
+    "preKeyWindowReserveSpirit": 25,
+    "preKeyWindowHorizonSec": 10,
+    "oncePerAttempt": true,
+    "offlineAutoClearAllowed": false,
+    "hardFailAt660s": false
+  },
+  "g6Run": {
+    "ok": true,
+    "attemptId": "fb01_attempt_1797835834371",
+    "isOnlineRealRun": true,
+    "isFixtureRun": false,
+    "victory": true,
+    "ttkSec": 485,
+    "phasesTriggered": 5,
+    "phaseSkipped": false,
+    "p5Reached": true,
+    "p5SafeguardTriggered": true,
+    "p5SafeguardTriggerCount": 1,
+    "p5EntrySpiritBefore": 35,
+    "p5EntrySpiritAfter": 50,
+    "p5EntryMaxCdBefore": 8.8,
+    "p5EntryMaxCdAfter": 8,
+    "p5CountersExecuted": 3,
+    "totalCountersExecuted": 18,
+    "hardFailAt660s": false,
+    "playerSurvived": true,
+    "timelineLength": 485
+  },
+  "g7Run": {
+    "ok": true,
+    "attemptId": "fb01_attempt_1797835834385",
+    "isOnlineRealRun": true,
+    "isFixtureRun": false,
+    "victory": true,
+    "ttkSec": 166,
+    "phasesTriggered": 5,
+    "phaseSkipped": false,
+    "p5Reached": true,
+    "p5SafeguardTriggered": true,
+    "p5SafeguardTriggerCount": 1,
+    "p5EntrySpiritBefore": 7,
+    "p5EntrySpiritAfter": 50,
+    "p5EntryMaxCdBefore": 11.8,
+    "p5EntryMaxCdAfter": 8,
+    "p5CountersExecuted": 1,
+    "totalCountersExecuted": 7,
+    "hardFailAt660s": false,
+    "playerSurvived": true
+  },
+  "p5TwelveScenarios": [
+    {
+      "id": "S01",
+      "eOld": 0,
+      "cdOld": 0,
+      "firstTrigger": {
+        "triggered": true,
+        "spiritBefore": 0,
+        "spiritAfter": 50,
+        "maxCdBefore": 0,
+        "maxCdAfter": 0
+      },
+      "secondTriggerBlocked": true,
+      "totalTriggers": 1
+    },
+    {
+      "id": "S02",
+      "eOld": 0,
+      "cdOld": 30,
+      "firstTrigger": {
+        "triggered": true,
+        "spiritBefore": 0,
+        "spiritAfter": 50,
+        "maxCdBefore": 30,
+        "maxCdAfter": 8
+      },
+      "secondTriggerBlocked": true,
+      "totalTriggers": 1
+    },
+    {
+      "id": "S03",
+      "eOld": 10,
+      "cdOld": 15,
+      "firstTrigger": {
+        "triggered": true,
+        "spiritBefore": 10,
+        "spiritAfter": 50,
+        "maxCdBefore": 15,
+        "maxCdAfter": 8
+      },
+      "secondTriggerBlocked": true,
+      "totalTriggers": 1
+    },
+    {
+      "id": "S04",
+      "eOld": 25,
+      "cdOld": 25,
+      "firstTrigger": {
+        "triggered": true,
+        "spiritBefore": 25,
+        "spiritAfter": 50,
+        "maxCdBefore": 25,
+        "maxCdAfter": 8
+      },
+      "secondTriggerBlocked": true,
+      "totalTriggers": 1
+    },
+    {
+      "id": "S05",
+      "eOld": 49,
+      "cdOld": 5,
+      "firstTrigger": {
+        "triggered": true,
+        "spiritBefore": 49,
+        "spiritAfter": 50,
+        "maxCdBefore": 5,
+        "maxCdAfter": 5
+      },
+      "secondTriggerBlocked": true,
+      "totalTriggers": 1
+    },
+    {
+      "id": "S06",
+      "eOld": 50,
+      "cdOld": 8,
+      "firstTrigger": {
+        "triggered": true,
+        "spiritBefore": 50,
+        "spiritAfter": 50,
+        "maxCdBefore": 8,
+        "maxCdAfter": 8
+      },
+      "secondTriggerBlocked": true,
+      "totalTriggers": 1
+    },
+    {
+      "id": "S07",
+      "eOld": 65,
+      "cdOld": 22,
+      "firstTrigger": {
+        "triggered": true,
+        "spiritBefore": 65,
+        "spiritAfter": 65,
+        "maxCdBefore": 22,
+        "maxCdAfter": 8
+      },
+      "secondTriggerBlocked": true,
+      "totalTriggers": 1
+    },
+    {
+      "id": "S08",
+      "eOld": 80,
+      "cdOld": 4,
+      "firstTrigger": {
+        "triggered": true,
+        "spiritBefore": 80,
+        "spiritAfter": 80,
+        "maxCdBefore": 4,
+        "maxCdAfter": 4
+      },
+      "secondTriggerBlocked": true,
+      "totalTriggers": 1
+    },
+    {
+      "id": "S09",
+      "eOld": 100,
+      "cdOld": 35,
+      "firstTrigger": {
+        "triggered": true,
+        "spiritBefore": 100,
+        "spiritAfter": 100,
+        "maxCdBefore": 35,
+        "maxCdAfter": 8
+      },
+      "secondTriggerBlocked": true,
+      "totalTriggers": 1
+    },
+    {
+      "id": "S10",
+      "eOld": 15,
+      "cdOld": 8,
+      "firstTrigger": {
+        "triggered": true,
+        "spiritBefore": 15,
+        "spiritAfter": 50,
+        "maxCdBefore": 8,
+        "maxCdAfter": 8
+      },
+      "secondTriggerBlocked": true,
+      "totalTriggers": 1
+    },
+    {
+      "id": "S11",
+      "eOld": 35,
+      "cdOld": 9,
+      "firstTrigger": {
+        "triggered": true,
+        "spiritBefore": 35,
+        "spiritAfter": 50,
+        "maxCdBefore": 9,
+        "maxCdAfter": 8
+      },
+      "secondTriggerBlocked": true,
+      "totalTriggers": 1
+    },
+    {
+      "id": "S12",
+      "eOld": 1,
+      "cdOld": 1,
+      "firstTrigger": {
+        "triggered": true,
+        "spiritBefore": 1,
+        "spiritAfter": 50,
+        "maxCdBefore": 1,
+        "maxCdAfter": 1
+      },
+      "secondTriggerBlocked": true,
+      "totalTriggers": 1
+    }
+  ]
+}

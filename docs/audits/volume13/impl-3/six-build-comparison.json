@@ -1,0 +1,132 @@
+{
+  "buildCount": 6,
+  "allSixViableOnFb01G6": true,
+  "builds": [
+    {
+      "presetId": "BP-01",
+      "name": "独断万古",
+      "archetype": "极致爆发流",
+      "defaultAutoStrategy": "EXTREME_OFFENSE",
+      "snapshotG6": {
+        "presetId": "BP-01",
+        "archetype": "极致爆发流",
+        "effectiveDps": 4.834472599318745e+34,
+        "mDao": 1.7319,
+        "mFusion": 1.7410999999999999,
+        "effectiveAttackIntervalSec": 1,
+        "chaseBonusRatio": 0.5053,
+        "damageReductionPct": 0.1725,
+        "counterAmplifyPct": 0,
+        "deathExecuteTriggered": true
+      },
+      "fb01G6Victory": true,
+      "fb01G6TtkSec": 485,
+      "fb01G6Counters": 18
+    },
+    {
+      "presetId": "BP-02",
+      "name": "万古长生",
+      "archetype": "永恒续航流",
+      "defaultAutoStrategy": "ETERNAL_DEFENSE",
+      "snapshotG6": {
+        "presetId": "BP-02",
+        "archetype": "永恒续航流",
+        "effectiveDps": 3.1298074133201083e+34,
+        "mDao": 1.41256,
+        "mFusion": 1.6075,
+        "effectiveAttackIntervalSec": 0.9084302325581395,
+        "chaseBonusRatio": 0.3996,
+        "damageReductionPct": 0.4698,
+        "counterAmplifyPct": 0,
+        "deathExecuteTriggered": false
+      },
+      "fb01G6Victory": true,
+      "fb01G6TtkSec": 636,
+      "fb01G6Counters": 27
+    },
+    {
+      "presetId": "BP-03",
+      "name": "诸世归墟",
+      "archetype": "破规则斩杀流",
+      "defaultAutoStrategy": "SMART_BALANCED",
+      "snapshotG6": {
+        "presetId": "BP-03",
+        "archetype": "破规则斩杀流",
+        "effectiveDps": 4.616354998419809e+34,
+        "mDao": 1.6518000000000002,
+        "mFusion": 1.7385,
+        "effectiveAttackIntervalSec": 1,
+        "chaseBonusRatio": 0.2902,
+        "damageReductionPct": 0.2215,
+        "counterAmplifyPct": 0.0945,
+        "deathExecuteTriggered": true
+      },
+      "fb01G6Victory": true,
+      "fb01G6TtkSec": 498,
+      "fb01G6Counters": 19
+    },
+    {
+      "presetId": "BP-04",
+      "name": "古今无界",
+      "archetype": "急速追击流",
+      "defaultAutoStrategy": "TIME_STABILITY",
+      "snapshotG6": {
+        "presetId": "BP-04",
+        "archetype": "急速追击流",
+        "effectiveDps": 5.247589791652769e+34,
+        "mDao": 1.4671,
+        "mFusion": 1.6425999999999998,
+        "effectiveAttackIntervalSec": 0.7763975155279503,
+        "chaseBonusRatio": 0.6335999999999999,
+        "damageReductionPct": 0.1725,
+        "counterAmplifyPct": 0.0945,
+        "deathExecuteTriggered": false
+      },
+      "fb01G6Victory": true,
+      "fb01G6TtkSec": 425,
+      "fb01G6Counters": 19
+    },
+    {
+      "presetId": "BP-05",
+      "name": "真我永恒",
+      "archetype": "因果反制流",
+      "defaultAutoStrategy": "CAUSAL_COUNTER",
+      "snapshotG6": {
+        "presetId": "BP-05",
+        "archetype": "因果反制流",
+        "effectiveDps": 3.674384028383313e+34,
+        "mDao": 1.64026,
+        "mFusion": 1.6386,
+        "effectiveAttackIntervalSec": 1,
+        "chaseBonusRatio": 0.30920000000000003,
+        "damageReductionPct": 0.37529999999999997,
+        "counterAmplifyPct": 0.27,
+        "deathExecuteTriggered": false
+      },
+      "fb01G6Victory": true,
+      "fb01G6TtkSec": 736,
+      "fb01G6Counters": 25
+    },
+    {
+      "presetId": "BP-06",
+      "name": "万道归一",
+      "archetype": "全能均衡流",
+      "defaultAutoStrategy": "SMART_BALANCED",
+      "snapshotG6": {
+        "presetId": "BP-06",
+        "archetype": "全能均衡流",
+        "effectiveDps": 4.966510936294048e+34,
+        "mDao": 1.54576,
+        "mFusion": 1.8073000000000001,
+        "effectiveAttackIntervalSec": 0.9174311926605504,
+        "chaseBonusRatio": 0.47250000000000003,
+        "damageReductionPct": 0.36010000000000003,
+        "counterAmplifyPct": 0,
+        "deathExecuteTriggered": false
+      },
+      "fb01G6Victory": true,
+      "fb01G6TtkSec": 490,
+      "fb01G6Counters": 21
+    }
+  ]
+}

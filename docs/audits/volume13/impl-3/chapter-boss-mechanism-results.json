@@ -1,0 +1,149 @@
+{
+  "expectedPhaseCounts": [
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5
+  ],
+  "actualPhaseCounts": [
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5
+  ],
+  "allChapterAuthoritiesReachable": true,
+  "results": [
+    {
+      "bossId": "CB01",
+      "name": "原初残念",
+      "targetTier": "G2",
+      "phaseCount": 3,
+      "canonLoreNature": "PROJECTION_OR_DAO_INTENT",
+      "rewritesV12CanonHistory": false,
+      "reachableAuthorities": [
+        "AUTH-02"
+      ],
+      "victory": true,
+      "ttkSec": 104,
+      "phasesTriggered": 3,
+      "phaseSkipped": false
+    },
+    {
+      "bossId": "CB02",
+      "name": "岁月守望者",
+      "targetTier": "G2",
+      "phaseCount": 4,
+      "canonLoreNature": "PROJECTION_OR_DAO_INTENT",
+      "rewritesV12CanonHistory": false,
+      "reachableAuthorities": [
+        "AUTH-02",
+        "AUTH-03"
+      ],
+      "victory": true,
+      "ttkSec": 106,
+      "phasesTriggered": 4,
+      "phaseSkipped": false
+    },
+    {
+      "bossId": "CB03",
+      "name": "因果执掌者",
+      "targetTier": "G3",
+      "phaseCount": 4,
+      "canonLoreNature": "PROJECTION_OR_DAO_INTENT",
+      "rewritesV12CanonHistory": false,
+      "reachableAuthorities": [
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04"
+      ],
+      "victory": true,
+      "ttkSec": 74,
+      "phasesTriggered": 4,
+      "phaseSkipped": false
+    },
+    {
+      "bossId": "CB04",
+      "name": "大道终焉",
+      "targetTier": "G3",
+      "phaseCount": 4,
+      "canonLoreNature": "PROJECTION_OR_DAO_INTENT",
+      "rewritesV12CanonHistory": false,
+      "reachableAuthorities": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04"
+      ],
+      "victory": true,
+      "ttkSec": 75,
+      "phasesTriggered": 4,
+      "phaseSkipped": false
+    },
+    {
+      "bossId": "CB05",
+      "name": "存在吞噬者",
+      "targetTier": "G4",
+      "phaseCount": 5,
+      "canonLoreNature": "PROJECTION_OR_DAO_INTENT",
+      "rewritesV12CanonHistory": false,
+      "reachableAuthorities": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05"
+      ],
+      "victory": true,
+      "ttkSec": 70,
+      "phasesTriggered": 5,
+      "phaseSkipped": false
+    },
+    {
+      "bossId": "CB06",
+      "name": "诸世真我",
+      "targetTier": "G4",
+      "phaseCount": 5,
+      "canonLoreNature": "PROJECTION_OR_DAO_INTENT",
+      "rewritesV12CanonHistory": false,
+      "reachableAuthorities": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06"
+      ],
+      "victory": true,
+      "ttkSec": 70,
+      "phasesTriggered": 5,
+      "phaseSkipped": false
+    },
+    {
+      "bossId": "CB07",
+      "name": "原初残响",
+      "targetTier": "G5",
+      "phaseCount": 5,
+      "canonLoreNature": "PROJECTION_OR_DAO_INTENT",
+      "rewritesV12CanonHistory": false,
+      "reachableAuthorities": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06",
+        "AUTH-07"
+      ],
+      "victory": true,
+      "ttkSec": 64,
+      "phasesTriggered": 5,
+      "phaseSkipped": false
+    }
+  ]
+}

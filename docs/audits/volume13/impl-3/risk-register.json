@@ -1,0 +1,22 @@
+{
+  "openRisksAndAnchors": [
+    {
+      "id": "RISK-I3-01",
+      "severity": "INFO",
+      "topic": "Client-side JS Symbol Trust Boundary (D14)",
+      "mitigation": "Documented explicitly that JS Symbols guard against in-process/JSON forgery, not local client memory tampering."
+    },
+    {
+      "id": "RISK-I3-02",
+      "severity": "INFO",
+      "topic": "IMPL-4 Deferred Scope",
+      "mitigation": "3-domain growth, True Self business growth, 13 Steles, 6-world 72h output, 3-ending choice UI, and 8-chapter prose remain strictly deferred to IMPL-4."
+    },
+    {
+      "id": "RISK-I3-03",
+      "severity": "INFO",
+      "topic": "Historical Non-V13 Baseline Debt",
+      "mitigation": "Pre-existing 147 TS errors, 19 test:current-gates fails, and 37 npm test fails remain untouched with 0 new regressions."
+    }
+  ]
+}

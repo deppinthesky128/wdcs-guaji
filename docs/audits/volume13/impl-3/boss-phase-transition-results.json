@@ -1,0 +1,156 @@
+{
+  "totalBossesVerified": 61,
+  "phaseSkipIncidents": 0,
+  "sampleTransitions": [
+    {
+      "bossId": "RB01",
+      "phases": [
+        {
+          "phaseId": "P1",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0.5
+        },
+        {
+          "phaseId": "P2",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0
+        }
+      ]
+    },
+    {
+      "bossId": "RB02",
+      "phases": [
+        {
+          "phaseId": "P1",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0.5
+        },
+        {
+          "phaseId": "P2",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0
+        }
+      ]
+    },
+    {
+      "bossId": "RB03",
+      "phases": [
+        {
+          "phaseId": "P1",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0.5
+        },
+        {
+          "phaseId": "P2",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0
+        }
+      ]
+    },
+    {
+      "bossId": "RB04",
+      "phases": [
+        {
+          "phaseId": "P1",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0.5
+        },
+        {
+          "phaseId": "P2",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0
+        }
+      ]
+    },
+    {
+      "bossId": "RB05",
+      "phases": [
+        {
+          "phaseId": "P1",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0.5
+        },
+        {
+          "phaseId": "P2",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0
+        }
+      ]
+    },
+    {
+      "bossId": "RB06",
+      "phases": [
+        {
+          "phaseId": "P1",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0.5
+        },
+        {
+          "phaseId": "P2",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0
+        }
+      ]
+    },
+    {
+      "bossId": "RB07",
+      "phases": [
+        {
+          "phaseId": "P1",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0.5
+        },
+        {
+          "phaseId": "P2",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0
+        }
+      ]
+    },
+    {
+      "bossId": "RB08",
+      "phases": [
+        {
+          "phaseId": "P1",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0.5
+        },
+        {
+          "phaseId": "P2",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0
+        }
+      ]
+    },
+    {
+      "bossId": "RB09",
+      "phases": [
+        {
+          "phaseId": "P1",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0.5
+        },
+        {
+          "phaseId": "P2",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0
+        }
+      ]
+    },
+    {
+      "bossId": "RB10",
+      "phases": [
+        {
+          "phaseId": "P1",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0.5
+        },
+        {
+          "phaseId": "P2",
+          "hpShare": 0.5,
+          "boundaryHpRatio": 0
+        }
+      ]
+    }
+  ]
+}

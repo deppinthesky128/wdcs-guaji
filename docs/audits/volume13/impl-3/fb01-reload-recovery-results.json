@@ -1,0 +1,18 @@
+{
+  "pausePreservesLiveMemorySession": true,
+  "reloadRecovery": {
+    "recoveredCleanly": true,
+    "inheritedTempSpirit": false,
+    "inheritedCooldowns": false,
+    "inheritedP5Safeguard": false,
+    "activeSessionCleared": true,
+    "postReloadCombatTransient": {
+      "activeBossId": null,
+      "fb01AttemptInstanceId": null,
+      "fb01Phase": null,
+      "fb01Paused": false,
+      "tempClearedAuthorityCount": 0,
+      "activeDomainAuraTicks": 0
+    }
+  }
+}

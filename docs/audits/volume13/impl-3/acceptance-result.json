@@ -1,0 +1,45 @@
+{
+  "stage": "XIII-IMPL-3",
+  "authorizedScope": "IMPL-3_ONLY",
+  "branch": "test/xiii-impl-3",
+  "parentCommit": "2bf7020f8ad398c38bf5475e5e612f5481ee3465",
+  "parentTree": "78383de2cef8e2fb2c7740830dd0a8e8ba53c7aa",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "v13GateTests": {
+    "total": 304,
+    "pass": 304,
+    "fail": 0,
+    "newImpl3Tests": 125
+  },
+  "matrixVerification": {
+    "totalScenarios": 2562,
+    "matchedTierTotal": 366,
+    "matchedTierPass": 366,
+    "phaseSkipIncidents": 0,
+    "nonFiniteIncidents": 0,
+    "moduleCycles": 0,
+    "runtimeDocsImports": 0
+  },
+  "honestyFlags": {
+    "fourLayerClosedLoopPassed": false,
+    "v13RuntimeVerified": false,
+    "v13FoundationRuntimeVerified": true,
+    "v13ProgressionKernelRuntimeVerified": true,
+    "v13EconomyKernelRuntimeVerified": true,
+    "v13ExplorationKernelRuntimeVerified": true,
+    "v13CausalTreeKernelRuntimeVerified": true,
+    "v13DaoKernelRuntimeVerified": true,
+    "v13FusionKernelRuntimeVerified": true,
+    "v13AuthorityKernelRuntimeVerified": true,
+    "v13CombatKernelRuntimeVerified": true,
+    "v13BossKernelRuntimeVerified": true,
+    "v13EquipmentKernelRuntimeVerified": true,
+    "v13TechniqueSkillKernelRuntimeVerified": true,
+    "v13FinalTrialKernelRuntimeVerified": true
+  },
+  "d14ToD17Closed": true,
+  "impl4Started": false,
+  "mainModified": false,
+  "prCreated": false,
+  "forcePushed": false
+}

@@ -1,0 +1,11 @@
+{
+  "matrixScenarioCount": 2562,
+  "matrixAndAuditElapsedMs": 1500.3,
+  "avgScenarioMs": 0.586,
+  "saveSizeProfilesBytes": {
+    "P1_freshEntry": 4074,
+    "P2_midChapter": 4263,
+    "P3_preFb01": 4603,
+    "P4_fullClear61": 4673
+  }
+}

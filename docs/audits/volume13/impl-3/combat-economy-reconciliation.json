@@ -1,0 +1,37 @@
+{
+  "unifiedCurrencyCount": 8,
+  "e072ActualPaidDaoOrigin": 0,
+  "e072ValuationDaoOrigin": 1180,
+  "d15RecalculatedTranscendMark": {
+    "totalFormalIncome": 40,
+    "normalBreakthroughSpend": 20,
+    "unificationCertSpend": 14,
+    "normalTotalSpend": 34,
+    "surplus": 6,
+    "a5TranscendMarkD15Single": 3,
+    "a5TranscendMarkD15Total": 21,
+    "deepGraduationRecalculatedTranscendMark": 97,
+    "fullCollectionRecalculatedTranscendMark": 159,
+    "r2BaselineA5Delta": 7
+  },
+  "multiplierDecomposition": {
+    "g1Atk": 5.655608244170588e+28,
+    "g6Atk": 5.086149122102987e+32,
+    "totalSheetRatio": 8993.1072,
+    "realmT12Mult": 500,
+    "nonRealmPermanentMult": 17.986214,
+    "arithmeticProduct": 8993.107,
+    "permanentBuckets": {
+      "daoPerm": 2.2,
+      "equip19Slot": 3.85,
+      "techPerm": 1.92,
+      "proofAndInitialDomainBase": 1.106
+    },
+    "combatOnlyNotInSheetAtk": {
+      "skillAndChaseCdr": 1.88,
+      "conditionalFusionAndRuleAmp": 1.36,
+      "critExpected": 2.054
+    }
+  },
+  "fixtureRewardLeaks": 0
+}

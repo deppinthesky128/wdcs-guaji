@@ -1,0 +1,102 @@
+{
+  "policyCount": 6,
+  "mandatoryCounterPriorityVerifiedAcrossAllSix": true,
+  "policies": [
+    {
+      "strategyId": "SMART_BALANCED",
+      "name": "智能均衡",
+      "internalExecutionMode": "COUNTER_FIRST",
+      "mandatoryCounterPriorityImmutable": true,
+      "spiritReserveBeforeKeyWindow": 25,
+      "preferredNonCounterOrder": [
+        "AUTH-01",
+        "AUTH-07",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06"
+      ]
+    },
+    {
+      "strategyId": "EXTREME_OFFENSE",
+      "name": "极致攻伐",
+      "internalExecutionMode": "COUNTER_FIRST",
+      "mandatoryCounterPriorityImmutable": true,
+      "spiritReserveBeforeKeyWindow": 25,
+      "preferredNonCounterOrder": [
+        "AUTH-01",
+        "AUTH-06",
+        "AUTH-04",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-05",
+        "AUTH-07"
+      ]
+    },
+    {
+      "strategyId": "ETERNAL_DEFENSE",
+      "name": "永恒守御",
+      "internalExecutionMode": "CONSERVE_SPIRIT",
+      "mandatoryCounterPriorityImmutable": true,
+      "spiritReserveBeforeKeyWindow": 30,
+      "preferredNonCounterOrder": [
+        "AUTH-07",
+        "AUTH-05",
+        "AUTH-03",
+        "AUTH-02",
+        "AUTH-04",
+        "AUTH-01",
+        "AUTH-06"
+      ]
+    },
+    {
+      "strategyId": "CAUSAL_COUNTER",
+      "name": "因果反制",
+      "internalExecutionMode": "COUNTER_FIRST",
+      "mandatoryCounterPriorityImmutable": true,
+      "spiritReserveBeforeKeyWindow": 30,
+      "preferredNonCounterOrder": [
+        "AUTH-02",
+        "AUTH-04",
+        "AUTH-01",
+        "AUTH-07",
+        "AUTH-03",
+        "AUTH-05",
+        "AUTH-06"
+      ]
+    },
+    {
+      "strategyId": "TIME_STABILITY",
+      "name": "岁月稳定",
+      "internalExecutionMode": "CONSERVE_SPIRIT",
+      "mandatoryCounterPriorityImmutable": true,
+      "spiritReserveBeforeKeyWindow": 25,
+      "preferredNonCounterOrder": [
+        "AUTH-03",
+        "AUTH-07",
+        "AUTH-05",
+        "AUTH-02",
+        "AUTH-01",
+        "AUTH-04",
+        "AUTH-06"
+      ]
+    },
+    {
+      "strategyId": "CUSTOM",
+      "name": "自定义",
+      "internalExecutionMode": "COUNTER_FIRST",
+      "mandatoryCounterPriorityImmutable": true,
+      "spiritReserveBeforeKeyWindow": 25,
+      "preferredNonCounterOrder": [
+        "AUTH-01",
+        "AUTH-02",
+        "AUTH-03",
+        "AUTH-04",
+        "AUTH-05",
+        "AUTH-06",
+        "AUTH-07"
+      ]
+    }
+  ]
+}
