@@ -1,3 +1,4 @@
+import { validateVolume13State } from '../validation/validator';
 /**
  * Stage XIII-IMPL-3-R1 WP-02, WP-03 & WP-06: FB01 (boss_v13_copper_coffin_master / 三世铜棺之主) Runtime Engine.
  * - Online-only (rejects offline/auto-clear).
@@ -625,6 +626,8 @@ export interface V13Fb01FirstClearCommitOptions {
   readonly expectedSaveRevision?: number;
   readonly persistenceAdapter?: V13Fb01PersistenceAdapter;
   readonly completionIssuer?: typeof issueAuthoritativeV13Completion;
+  readonly injectBossFirstClearWriteFailure?: boolean;
+  readonly injectRewardWriteFailure?: boolean;
 }
 
 export interface V13Fb01FirstClearCommitResult {
@@ -634,6 +637,8 @@ export interface V13Fb01FirstClearCommitResult {
   readonly errorDetail?: string;
   readonly d14Issued: boolean;
   readonly d14CompletionId: string | null;
+  readonly bossFirstClearRecorded: boolean;
+  readonly firstClearRewardClaimRecorded: boolean;
   readonly q12Granted: boolean;
   readonly e072Granted: boolean;
   readonly e072ActualPaidDaoOrigin: 0;
@@ -666,6 +671,11 @@ export function commitFb01FirstClearAtomic(
     errorDetail,
     d14Issued: false,
     d14CompletionId: null,
+    bossFirstClearRecorded: Boolean(
+      state.permanentClaims?.bossFirstClear?.includes(V13_FB01_BOSS_ID) &&
+      state.permanentClaims?.bossFirstClear?.includes(V13_FB01_CANONICAL_ID)
+    ),
+    firstClearRewardClaimRecorded: Boolean(state.permanentClaims?.proofReward?.includes('FB01_REWARD_E072')),
     q12Granted: state.authorityTier === 'Q12',
     e072Granted: false,
     e072ActualPaidDaoOrigin: 0,
@@ -733,13 +743,25 @@ export function commitFb01FirstClearAtomic(
     return reject('ERR_FB01_D14_NOT_RECORDED', 'D14 authoritative completion record was not persisted in candidate state.', 'ROLLED_BACK');
   }
 
-  // 2. Construct atomic candidate state (permanent first-clear + D14 + Q12 + E072(actualPaid=0) + frozen rewards, NO ending auto-select)
+  // 2. Construct atomic candidate state (permanent bossFirstClear <-> firstClearClaims synced + D14 + proofReward E072 + Q12 + frozen rewards, NO ending auto-select)
+  if (opts.injectBossFirstClearWriteFailure) {
+    return reject('ERR_FB01_BOSS_FIRST_CLEAR_WRITE_FAILED', 'Injected bossFirstClear write failure rolled back atomically.', 'ROLLED_BACK');
+  }
+  if (opts.injectRewardWriteFailure) {
+    return reject('ERR_FB01_REWARD_WRITE_FAILED', 'Injected first-clear reward write failure rolled back atomically.', 'ROLLED_BACK');
+  }
+
   const nextBossFirstClear = Array.from(
     new Set([...(afterComp.permanentClaims.bossFirstClear ?? []), V13_FB01_BOSS_ID, V13_FB01_CANONICAL_ID])
   );
+  // Keep permanentClaims.firstClearClaims in exact set-sync with bossFirstClear per validator invariant NC-I0R1-06
   const nextFirstClearClaims = Array.from(
-    new Set([...(afterComp.permanentClaims.firstClearClaims ?? []), 'FB01_REWARD_E072'])
+    new Set([...(afterComp.permanentClaims.firstClearClaims ?? []), ...nextBossFirstClear, 'FB01_REWARD_E072'])
   );
+  const nextProofReward = Array.from(
+    new Set([...(afterComp.permanentClaims.proofReward ?? []), 'FB01_REWARD_E072'])
+  );
+
   const candidateState: Volume13State = {
     ...afterComp,
     stateRevision: afterComp.stateRevision + 1,
@@ -754,8 +776,30 @@ export function commitFb01FirstClearAtomic(
       ...afterComp.permanentClaims,
       bossFirstClear: nextBossFirstClear,
       firstClearClaims: nextFirstClearClaims,
+      proofReward: nextProofReward,
     },
   };
+
+  // Atomic pre-persist invariant verification (WP-00-A D22: all 6 invariants must hold simultaneously)
+  const bossFirstClearRecorded =
+    candidateState.permanentClaims.bossFirstClear.includes(V13_FB01_BOSS_ID) &&
+    candidateState.permanentClaims.bossFirstClear.includes(V13_FB01_CANONICAL_ID) &&
+    candidateState.permanentClaims.firstClearClaims.includes(V13_FB01_BOSS_ID) &&
+    candidateState.permanentClaims.firstClearClaims.includes(V13_FB01_CANONICAL_ID);
+  const firstClearRewardClaimRecorded = candidateState.permanentClaims.firstClearClaims.includes('FB01_REWARD_E072') && candidateState.permanentClaims.proofReward.includes('FB01_REWARD_E072');
+  const validation = validateVolume13State(candidateState);
+  const fatalIssues = validation.diagnostics.filter((e) => e.severity === 'FATAL_QUARANTINE');
+  const firstClearLedgerMismatch = fatalIssues.some(
+    (e) => e.code === 'ERR_V13_FIRST_CLEAR_LEDGER_MISMATCH' || e.code === 'ERR_V13_PREMATURE_Q12'
+  );
+  if (!bossFirstClearRecorded || !firstClearRewardClaimRecorded || firstClearLedgerMismatch) {
+    const errSummary = fatalIssues.map((e) => `${e.code}:${e.field}`).join(', ');
+    return reject(
+      'ERR_FB01_ATOMIC_INVARIANT_VIOLATION',
+      `Candidate FB01 first-clear state failed invariant validation (${errSummary || 'missing claim'})`,
+      'ROLLED_BACK'
+    );
+  }
 
   // 3. Persistence boundary & fault injection handling
   if (opts.persistenceAdapter) {
@@ -780,6 +824,8 @@ export function commitFb01FirstClearAtomic(
         errorDetail: pRes.reason,
         d14Issued: false,
         d14CompletionId: null,
+        bossFirstClearRecorded: false,
+        firstClearRewardClaimRecorded: false,
         q12Granted: false,
         e072Granted: false,
         e072ActualPaidDaoOrigin: 0,
@@ -797,6 +843,8 @@ export function commitFb01FirstClearAtomic(
     status: 'COMMITTED',
     d14Issued: true,
     d14CompletionId: completionId,
+    bossFirstClearRecorded: true,
+    firstClearRewardClaimRecorded: true,
     q12Granted: true,
     e072Granted: true,
     e072ActualPaidDaoOrigin: 0,

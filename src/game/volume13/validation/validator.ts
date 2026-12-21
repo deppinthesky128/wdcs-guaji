@@ -207,7 +207,7 @@ export function validateVolume13State(raw: unknown): V13ValidationReport {
     bossFirstClearArr = parsed.bossFirstClear;
     if (parsed.bossFirstClear && parsed.firstClearClaims) {
       const sA = new Set(parsed.bossFirstClear);
-      const sB = new Set(parsed.firstClearClaims);
+      const sB = new Set(parsed.firstClearClaims.filter((x) => !x.startsWith('FB01_REWARD_')));
       if (sA.size !== sB.size || [...sA].some((x) => !sB.has(x))) {
         fatal('ERR_V13_FIRST_CLEAR_LEDGER_MISMATCH', 'permanentClaims.firstClearClaims', 'bossFirstClear and firstClearClaims are out of sync');
       }

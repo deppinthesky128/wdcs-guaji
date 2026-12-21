@@ -1,3 +1,4 @@
+import { V13_HOST_EQUIPMENT_SLOT_IDS, V13HostEquipmentSlotId } from '../types';
 /**
  * Stage XIII-IMPL-3 WP-13: 72-Equipment Runtime Service & Dual-Ring Primary Resonance.
  * - 72 equipments: E1(12), E2(18), E3(18), E4(15), E5(9).
@@ -266,4 +267,38 @@ export function craftV13Equipment(
     valuationDaoOrigin: spec.valuationOriginCost,
     state: nextState,
   };
+}
+
+export const V13_HOST_19_SLOT_IDS = V13_HOST_EQUIPMENT_SLOT_IDS;
+
+export const V13_HOST_RING_SLOT_IDS: readonly V13HostEquipmentSlotId[] = Object.freeze([
+  'ring1',
+  'ring2',
+  'ring3',
+  'ring4',
+  'ring5',
+  'ring6',
+]);
+
+/**
+ * Maps a V13 equipment slot category to the exact host 19-slot EquipmentSlot IDs
+ * defined in src/game/types.ts.
+ */
+export function mapV13SlotToHostEquipmentSlots(v13Slot: string): readonly V13HostEquipmentSlotId[] {
+  const s = v13Slot.toLowerCase();
+  if (s === 'ring' || s.startsWith('ring')) return V13_HOST_RING_SLOT_IDS;
+  if (s === 'weapon') return ['weapon'];
+  if (s === 'helmet' || s === 'head') return ['helmet'];
+  if (s === 'necklace' || s === 'amulet') return ['necklace'];
+  if (s === 'earring') return ['earring'];
+  if (s === 'eyewear') return ['eyewear'];
+  if (s === 'medal' || s === 'token' || s === 'artifact' || s === 'charm') return ['medal'];
+  if (s === 'belt' || s === 'waist') return ['belt'];
+  if (s === 'top' || s === 'armor' || s === 'chest' || s === 'robe') return ['top'];
+  if (s === 'bottom' || s === 'legs' || s === 'pants') return ['bottom'];
+  if (s === 'shoes' || s === 'boots' || s === 'feet') return ['shoes'];
+  if (s === 'gloves' || s === 'hands' || s === 'bracer') return ['gloves'];
+  if (s === 'cloak' || s === 'back' || s === 'mantle') return ['cloak'];
+  if (s === 'shoulder' || s === 'pauldron') return ['shoulder'];
+  return ['medal'];
 }

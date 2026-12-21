@@ -514,10 +514,38 @@ export interface V13WorldFiveIndicators {
   lifeEvolution: number;  // 生命演化度 0..100
 }
 
+export const V13_SAVE_CANDIDATE_TARGET_BYTES = 20 * 1024; // 20KB D26 candidate budget target
+export const V13_SAVE_HARD_CEILING_BYTES = 256 * 1024; // 256KB D26 hard technical ceiling
+
+export const V13_HOST_EQUIPMENT_SLOT_IDS = Object.freeze([
+  'helmet',
+  'necklace',
+  'earring',
+  'eyewear',
+  'medal',
+  'belt',
+  'ring1',
+  'ring2',
+  'ring3',
+  'ring4',
+  'ring5',
+  'ring6',
+  'top',
+  'bottom',
+  'shoes',
+  'gloves',
+  'cloak',
+  'shoulder',
+  'weapon',
+] as const);
+
+export type V13HostEquipmentSlotId = (typeof V13_HOST_EQUIPMENT_SLOT_IDS)[number];
+
 export interface V13PerWorldSettlementCursor {
   lastSettledAt: number;
   accumulatedHours: number;
   remainderMs: number;
+  remainderMsByCurrency?: Partial<Record<keyof V13Currencies, number>>;
   warehousePending: Partial<V13Currencies>;
 }
 

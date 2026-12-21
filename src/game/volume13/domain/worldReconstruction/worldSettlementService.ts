@@ -113,29 +113,32 @@ export function settlePassiveReconstructedWorlds(
     const remainingCapHours = Math.max(0, V13_WORLD_OFFLINE_CAP_HOURS - cursor.accumulatedHours);
     const maxDeltaMs = Math.floor(remainingCapHours * MS_PER_HOUR);
     const appliedMs = Math.min(rawDeltaMs, maxDeltaMs);
-    const totalMs = cursor.remainderMs + appliedMs;
-
     const appliedHours = Number((appliedMs / MS_PER_HOUR).toFixed(6));
     elapsedHoursAppliedByWorld[wid] = appliedHours;
 
-    // Exact conservation: compute yield from totalMs using fixed integer unit-ms math
-    // Carry fractional ms in nextRemainderMs so N small settlements === 1 large settlement!
+    // WP-00-B (D23) Exact per-currency conservation:
+    // Each currency tracks its own remainderMsByCurrency[ckey] so multi-currency worlds
+    // (RW03, RW04, RW06) never drop slow-currency fractional time when a fast currency mints.
     const nextPending: Partial<V13Currencies> = { ...cursor.warehousePending };
-    // We use a deterministic 1-minute (60_000ms) quantized bucket or per-currency exact ms conservation:
-    // For exact conservation across all yields, track integer currency units from totalMs * dailyYield * mult / MS_PER_DAY
-    // To prevent multi-currency remainder drift, compute exact floor from cumulative settled hours since activation
-    // Using exact ms accumulator per currency via deterministic ms-scaled fraction:
-    let maxConsumedMs = 0;
+    const prevRemMap: Partial<Record<keyof V13Currencies, number>> = cursor.remainderMsByCurrency ?? {};
+    const nextRemMap: Partial<Record<keyof V13Currencies, number>> = {};
+    let maxRemainderMs = 0;
+
     const entries = Object.entries(def.baseDailyYield) as Array<[keyof V13Currencies, number]>;
     for (const [ckey, dailyAmt] of entries) {
       if (!dailyAmt || dailyAmt <= 0) continue;
-      // Exact scaled numerator: totalMs * dailyAmt * Math.round(mult * 100) / (MS_PER_DAY * 100)
+      const prevCurrencyRem = prevRemMap[ckey] !== undefined ? Number(prevRemMap[ckey]) : cursor.remainderMs;
+      const currencyTotalMs = prevCurrencyRem + appliedMs;
       const scaledRate = Math.round(dailyAmt * Math.round(mult * 100));
       const denom = MS_PER_DAY * 100;
-      const wholeUnits = Math.floor((totalMs * scaledRate) / denom);
+      const wholeUnits = Math.floor((currencyTotalMs * scaledRate) / denom);
+      // Exact rational remainder in ms: (currencyTotalMs * scaledRate - wholeUnits * denom) / scaledRate
+      const remNumerator = currencyTotalMs * scaledRate - wholeUnits * denom;
+      const currencyNextRemMs = remNumerator / scaledRate;
+      nextRemMap[ckey] = currencyNextRemMs;
+      if (currencyNextRemMs > maxRemainderMs) maxRemainderMs = currencyNextRemMs;
+
       if (wholeUnits > 0) {
-        const consumedMs = Math.floor((wholeUnits * denom) / scaledRate);
-        if (consumedMs > maxConsumedMs) maxConsumedMs = consumedMs;
         if (claimToInventory) {
           nextCurrencies[ckey] = (nextCurrencies[ckey] ?? 0) + wholeUnits;
           totalMinted[ckey] = (totalMinted[ckey] ?? 0) + wholeUnits;
@@ -145,8 +148,7 @@ export function settlePassiveReconstructedWorlds(
       }
     }
 
-    // Exact remainder ms conservation when single-currency or unified minimum unit
-    const nextRemainderMs = Math.max(0, totalMs - maxConsumedMs);
+    const nextRemainderMs = Math.max(0, maxRemainderMs);
     const nextAccumHours = claimToInventory
       ? 0
       : Math.min(V13_WORLD_OFFLINE_CAP_HOURS, Number((cursor.accumulatedHours + appliedHours).toFixed(6)));
@@ -155,6 +157,7 @@ export function settlePassiveReconstructedWorlds(
       lastSettledAt: nowMs,
       accumulatedHours: nextAccumHours,
       remainderMs: nextRemainderMs,
+      remainderMsByCurrency: nextRemMap,
       warehousePending: claimToInventory ? {} : nextPending,
     };
 
