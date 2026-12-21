@@ -1,0 +1,76 @@
+{
+  "stage": "XIII-IMPL-1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1",
+  "parentBranch": "origin/test/xiii-impl-0-r1",
+  "parentCommit": "8b36468bfa1919a8328cd1e6ba89b50c558c5f2f",
+  "parentTree": "eae928850ba7e498896be09dd8c1b2db305d288e",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "generatedAt": "2026-12-21T02:51:03.914493+00:00",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-01",
+  "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED",
+  "entryConditions": [
+    {
+      "condition": "realmIndex === 29",
+      "required": true,
+      "verified": true
+    },
+    {
+      "condition": "volume12.r29InternalTier === 10",
+      "required": true,
+      "verified": true
+    },
+    {
+      "condition": "volume12.jidaoSubStage in ['steady', 'deep']",
+      "required": true,
+      "verified": true
+    },
+    {
+      "condition": "volume12.authorityLevel === 'P10'",
+      "required": true,
+      "verified": true
+    },
+    {
+      "condition": "volume12.endingReached === 'shatter_origin' (reject 'seal_darkness')",
+      "required": true,
+      "verified": true
+    },
+    {
+      "condition": "10 ancestors permanentlyTerminated === true",
+      "required": true,
+      "verified": true
+    },
+    {
+      "condition": "altarFinalBattle.ancestorsTerminated === true & 4 nodesRemaining all false",
+      "required": true,
+      "verified": true
+    },
+    {
+      "condition": "copperCoffinLordPrereqUnlocked === true",
+      "required": true,
+      "verified": true
+    },
+    {
+      "condition": "verified pre-V13 encrypted backup persisted prior to activation",
+      "required": true,
+      "verified": true
+    }
+  ],
+  "hostInvariants": {
+    "realmsLength": 30,
+    "realmIndexUnchangedAt29": true,
+    "idempotentReEntryBlocked": true
+  },
+  "tests": [
+    "NC-I1-11",
+    "NC-I1-12",
+    "NC-I1-13",
+    "NC-I1-14"
+  ]
+}

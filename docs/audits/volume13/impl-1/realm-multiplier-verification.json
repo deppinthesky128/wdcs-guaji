@@ -1,0 +1,195 @@
+{
+  "stage": "XIII-IMPL-1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1",
+  "parentBranch": "origin/test/xiii-impl-0-r1",
+  "parentCommit": "8b36468bfa1919a8328cd1e6ba89b50c558c5f2f",
+  "parentTree": "eae928850ba7e498896be09dd8c1b2db305d288e",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "generatedAt": "2026-12-21T02:51:03.914493+00:00",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-03",
+  "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED",
+  "authorityResolution": {
+    "winningAuthority": "Stage XIII-IMPL-1 WP-03 latest GPT ruling (Priority 1 per Section 3)",
+    "supersededHistoricalSource": "docs/design/volume13/frozen-01/realm-progression.json",
+    "conflictDocumented": true,
+    "notes": "WP-03 latest GPT ruling explicitly overrides earlier R2 realm-progression.json multipliers. Both tables are preserved here for full traceability."
+  },
+  "wp03Multipliers": {
+    "atk": [
+      1,
+      1.6,
+      2.5,
+      4,
+      6.5,
+      10.5,
+      17,
+      27,
+      43,
+      68,
+      110,
+      180,
+      500
+    ],
+    "def": [
+      1,
+      1.5,
+      2.2,
+      3.4,
+      5.4,
+      8.5,
+      13.5,
+      21,
+      33,
+      52,
+      82,
+      130,
+      360
+    ],
+    "hp": [
+      1,
+      1.7,
+      2.7,
+      4.3,
+      7,
+      11.5,
+      18.5,
+      30,
+      48,
+      76,
+      120,
+      200,
+      550
+    ]
+  },
+  "liveComputeDerivedStatsAll13ExactMatch": true,
+  "v12InactiveZeroMutationVerified": true,
+  "r2VsWp03Comparison": [
+    {
+      "stage": "T00",
+      "r2AtkMult": null,
+      "r2DefMult": 1,
+      "r2HpMult": 1,
+      "wp03AtkMult": 1,
+      "wp03DefMult": 1,
+      "wp03HpMult": 1
+    },
+    {
+      "stage": "T01",
+      "r2AtkMult": null,
+      "r2DefMult": 1.45,
+      "r2HpMult": 1.55,
+      "wp03AtkMult": 1.6,
+      "wp03DefMult": 1.5,
+      "wp03HpMult": 1.7
+    },
+    {
+      "stage": "T02",
+      "r2AtkMult": null,
+      "r2DefMult": 2.25,
+      "r2HpMult": 2.5,
+      "wp03AtkMult": 2.5,
+      "wp03DefMult": 2.2,
+      "wp03HpMult": 2.7
+    },
+    {
+      "stage": "T03",
+      "r2AtkMult": null,
+      "r2DefMult": 3.6,
+      "r2HpMult": 4.2,
+      "wp03AtkMult": 4,
+      "wp03DefMult": 3.4,
+      "wp03HpMult": 4.3
+    },
+    {
+      "stage": "T04",
+      "r2AtkMult": null,
+      "r2DefMult": 5.9,
+      "r2HpMult": 7.2,
+      "wp03AtkMult": 6.5,
+      "wp03DefMult": 5.4,
+      "wp03HpMult": 7
+    },
+    {
+      "stage": "T05",
+      "r2AtkMult": null,
+      "r2DefMult": 9.8,
+      "r2HpMult": 12.2,
+      "wp03AtkMult": 10.5,
+      "wp03DefMult": 8.5,
+      "wp03HpMult": 11.5
+    },
+    {
+      "stage": "T06",
+      "r2AtkMult": null,
+      "r2DefMult": 16.2,
+      "r2HpMult": 21,
+      "wp03AtkMult": 17,
+      "wp03DefMult": 13.5,
+      "wp03HpMult": 18.5
+    },
+    {
+      "stage": "T07",
+      "r2AtkMult": null,
+      "r2DefMult": 27,
+      "r2HpMult": 36,
+      "wp03AtkMult": 27,
+      "wp03DefMult": 21,
+      "wp03HpMult": 30
+    },
+    {
+      "stage": "T08",
+      "r2AtkMult": null,
+      "r2DefMult": 45,
+      "r2HpMult": 62,
+      "wp03AtkMult": 43,
+      "wp03DefMult": 33,
+      "wp03HpMult": 48
+    },
+    {
+      "stage": "T09",
+      "r2AtkMult": null,
+      "r2DefMult": 75,
+      "r2HpMult": 106,
+      "wp03AtkMult": 68,
+      "wp03DefMult": 52,
+      "wp03HpMult": 76
+    },
+    {
+      "stage": "T10",
+      "r2AtkMult": null,
+      "r2DefMult": 128,
+      "r2HpMult": 185,
+      "wp03AtkMult": 110,
+      "wp03DefMult": 82,
+      "wp03HpMult": 120
+    },
+    {
+      "stage": "T11",
+      "r2AtkMult": null,
+      "r2DefMult": 220,
+      "r2HpMult": 330,
+      "wp03AtkMult": 180,
+      "wp03DefMult": 130,
+      "wp03HpMult": 200
+    },
+    {
+      "stage": "T12",
+      "r2AtkMult": null,
+      "r2DefMult": 380,
+      "r2HpMult": 560,
+      "wp03AtkMult": 500,
+      "wp03DefMult": 360,
+      "wp03HpMult": 550
+    }
+  ],
+  "tests": [
+    "NC-I1-39"
+  ]
+}

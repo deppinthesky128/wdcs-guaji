@@ -1,0 +1,227 @@
+{
+  "stage": "XIII-IMPL-1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1",
+  "parentBranch": "origin/test/xiii-impl-0-r1",
+  "parentCommit": "8b36468bfa1919a8328cd1e6ba89b50c558c5f2f",
+  "parentTree": "eae928850ba7e498896be09dd8c1b2db305d288e",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "generatedAt": "2026-12-21T02:51:03.914493+00:00",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-11",
+  "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED",
+  "suite": "src/game/stage_xiii_impl_1_progression_economy.test.ts",
+  "totalControls": 40,
+  "passed": 40,
+  "failed": 0,
+  "v13GatesCombinedTotal": 78,
+  "v13GatesCombinedPass": 78,
+  "v13GatesCombinedFail": 0,
+  "controls": [
+    {
+      "id": "NC-I1-01",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-02",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-03",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-04",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-05",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-06",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-07",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-08",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-09",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-10",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-11",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-12",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-13",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-14",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-15",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-16",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-17",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-18",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-19",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-20",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-21",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-22",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-23",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-24",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-25",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-26",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-27",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-28",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-29",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-30",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-31",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-32",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-33",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-34",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-35",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-36",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-37",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-38",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-39",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    },
+    {
+      "id": "NC-I1-40",
+      "status": "PASS",
+      "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED"
+    }
+  ]
+}

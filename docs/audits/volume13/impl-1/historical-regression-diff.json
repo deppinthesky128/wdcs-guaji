@@ -1,0 +1,85 @@
+{
+  "stage": "XIII-IMPL-1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1",
+  "parentBranch": "origin/test/xiii-impl-0-r1",
+  "parentCommit": "8b36468bfa1919a8328cd1e6ba89b50c558c5f2f",
+  "parentTree": "eae928850ba7e498896be09dd8c1b2db305d288e",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "generatedAt": "2026-12-21T02:51:03.914493+00:00",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-12",
+  "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED",
+  "baselineReference": "origin/main (cdd3e45d1823ddfdbcb846e757aca241f2489aa6, v12.0.0) & parent origin/test/xiii-impl-0-r1 (8b36468bfa1919a8328cd1e6ba89b50c558c5f2f)",
+  "commands": {
+    "build": {
+      "exitCode": 0,
+      "durationMs": 4258.9,
+      "status": "PASS"
+    },
+    "lint": {
+      "baselineTsErrors": 147,
+      "actualTsErrors": 147,
+      "newTsErrors": 0,
+      "status": "PASS_ZERO_NEW_ERRORS"
+    },
+    "test:save-safety": {
+      "baseline": "17/17 PASS",
+      "actual": "17/17 PASS",
+      "fail": 0,
+      "status": "PASS"
+    },
+    "test:historical-baselines": {
+      "baseline": "1/1 PASS",
+      "actual": "1/1 PASS",
+      "fail": 0,
+      "status": "PASS"
+    },
+    "v12-closure": {
+      "baseline": "7/7 PASS",
+      "actual": "7/7 PASS",
+      "fail": 0,
+      "status": "PASS"
+    },
+    "test:v13-gates": {
+      "actual": "78/78 PASS",
+      "fail": 0,
+      "status": "PASS"
+    },
+    "test:current-gates": {
+      "baselineHistoricalFails": 19,
+      "actualTotalTests": 300,
+      "actualPass": 281,
+      "actualFail": 19,
+      "newRegressions": 0,
+      "status": "PASS_ZERO_NEW_REGRESSIONS"
+    },
+    "npm_test": {
+      "baselineDeterministicHistoricalFails": 37,
+      "actualTotalTests": 405,
+      "actualPass": 366,
+      "actualFail": 39,
+      "b33PerfPassedInFullSuite": true,
+      "parallelLoadTimingSensitiveTestsVerifiedIndividually": [
+        {
+          "name": "B34-PERF",
+          "standaloneExitCode": 0,
+          "standaloneDurationMs": 1699.39
+        },
+        {
+          "name": "Stage 18.3-A P0 Test 2",
+          "standaloneExitCode": 0,
+          "standaloneDurationMs": 807.84
+        }
+      ],
+      "effectiveDeterministicHistoricalFails": 37,
+      "newDeterministicRegressions": 0,
+      "status": "PASS_ZERO_NEW_DETERMINISTIC_REGRESSIONS"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "stage": "XIII-IMPL-1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1",
+  "parentBranch": "origin/test/xiii-impl-0-r1",
+  "parentCommit": "8b36468bfa1919a8328cd1e6ba89b50c558c5f2f",
+  "parentTree": "eae928850ba7e498896be09dd8c1b2db305d288e",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "generatedAt": "2026-12-21T02:51:03.914493+00:00",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-00/F02",
+  "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED",
+  "hostSaveFormat": "WDCS1 encrypted payload decoding to JSON with version === 2",
+  "scenarios": [
+    {
+      "id": "valid_v12_backup_decrypt_and_verify",
+      "result": "PASS",
+      "test": "NC-I1-03"
+    },
+    {
+      "id": "corrupted_or_truncated_payload_rejected",
+      "result": "PASS",
+      "test": "NC-I1-03"
+    },
+    {
+      "id": "non_v12_realm_backup_rejected",
+      "result": "PASS",
+      "test": "NC-I1-04"
+    },
+    {
+      "id": "restore_pre_v13_activation_backup_roundtrip",
+      "result": "PASS",
+      "test": "NC-I1-04"
+    }
+  ]
+}

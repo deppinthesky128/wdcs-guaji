@@ -1,0 +1,47 @@
+{
+  "stage": "XIII-IMPL-1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1",
+  "parentBranch": "origin/test/xiii-impl-0-r1",
+  "parentCommit": "8b36468bfa1919a8328cd1e6ba89b50c558c5f2f",
+  "parentTree": "eae928850ba7e498896be09dd8c1b2db305d288e",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "generatedAt": "2026-12-21T02:51:03.914493+00:00",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-05",
+  "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED",
+  "permissions": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12"
+  ],
+  "states": [
+    "LOCKED",
+    "UNLOCKED",
+    "ACTIVE"
+  ],
+  "q12BlockedInImpl1": true,
+  "q12BlockReason": "Q12 requires FB01 / True Ending combat closure (deferred to IMPL-2/3; strictly forbidden in IMPL-1).",
+  "monotonicNoDowngradeVerified": true,
+  "prerequisiteChainEnforced": true,
+  "tests": [
+    "NC-I1-19",
+    "NC-I1-20",
+    "NC-I1-21",
+    "NC-I1-22"
+  ]
+}

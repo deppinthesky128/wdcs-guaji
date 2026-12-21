@@ -1,0 +1,135 @@
+{
+  "stage": "XIII-IMPL-1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1",
+  "parentBranch": "origin/test/xiii-impl-0-r1",
+  "parentCommit": "8b36468bfa1919a8328cd1e6ba89b50c558c5f2f",
+  "parentTree": "eae928850ba7e498896be09dd8c1b2db305d288e",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "generatedAt": "2026-12-21T02:51:03.914493+00:00",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-00..WP-12",
+  "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED",
+  "codeCommitBeforeAudit": "556c577a720ba42868db9117b6394fe1416a8543",
+  "realmsLengthVerified": 30,
+  "authorizedScope": "IMPL-1_ONLY",
+  "prohibitedScopeUntouched": [
+    "9_daos_36_fusions_combat",
+    "7_authorities_combat_mechanics",
+    "61_boss_combat",
+    "FB01_state_machine",
+    "72_equipment_acquisition",
+    "6_world_72h_output",
+    "8_chapters_gameplay",
+    "R30_R31_realm_expansion"
+  ],
+  "changedFiles": [
+    [
+      "M",
+      "package.json"
+    ],
+    [
+      "M",
+      "src/game/stage_xiii_impl_0_gates.test.ts"
+    ],
+    [
+      "A",
+      "src/game/stage_xiii_impl_1_progression_economy.test.ts"
+    ],
+    [
+      "M",
+      "src/game/systems/statsSystem.ts"
+    ],
+    [
+      "M",
+      "src/game/volume13/adapters/backupAndImport.ts"
+    ],
+    [
+      "A",
+      "src/game/volume13/adapters/productionPersistence.ts"
+    ],
+    [
+      "A",
+      "src/game/volume13/domain/authorityToken.ts"
+    ],
+    [
+      "A",
+      "src/game/volume13/domain/daoExpService.ts"
+    ],
+    [
+      "A",
+      "src/game/volume13/domain/economyService.ts"
+    ],
+    [
+      "A",
+      "src/game/volume13/domain/entryService.ts"
+    ],
+    [
+      "A",
+      "src/game/volume13/domain/panelService.ts"
+    ],
+    [
+      "A",
+      "src/game/volume13/domain/permissionService.ts"
+    ],
+    [
+      "A",
+      "src/game/volume13/domain/proofAndFruitService.ts"
+    ],
+    [
+      "A",
+      "src/game/volume13/domain/realmConfig.ts"
+    ],
+    [
+      "A",
+      "src/game/volume13/domain/realmService.ts"
+    ],
+    [
+      "A",
+      "src/game/volume13/domain/settlementService.ts"
+    ],
+    [
+      "M",
+      "src/game/volume13/index.ts"
+    ],
+    [
+      "M",
+      "src/game/volume13/transactions/txEngine.ts"
+    ],
+    [
+      "M",
+      "src/game/volume13/types/index.ts"
+    ]
+  ],
+  "newProductionModules": [
+    "src/game/volume13/domain/authorityToken.ts",
+    "src/game/volume13/adapters/productionPersistence.ts",
+    "src/game/volume13/domain/realmConfig.ts",
+    "src/game/volume13/domain/entryService.ts",
+    "src/game/volume13/domain/panelService.ts",
+    "src/game/volume13/domain/daoExpService.ts",
+    "src/game/volume13/domain/realmService.ts",
+    "src/game/volume13/domain/permissionService.ts",
+    "src/game/volume13/domain/proofAndFruitService.ts",
+    "src/game/volume13/domain/economyService.ts",
+    "src/game/volume13/domain/settlementService.ts"
+  ],
+  "modifiedProductionModules": [
+    "src/game/volume13/types/index.ts",
+    "src/game/volume13/adapters/backupAndImport.ts",
+    "src/game/volume13/transactions/txEngine.ts",
+    "src/game/volume13/index.ts",
+    "src/game/systems/statsSystem.ts",
+    "package.json"
+  ],
+  "testSuites": [
+    "src/game/stage_xiii_impl_0_gates.test.ts",
+    "src/game/stage_xiii_impl_0_r1_hardening.test.ts",
+    "src/game/stage_xiii_impl_1_progression_economy.test.ts"
+  ]
+}

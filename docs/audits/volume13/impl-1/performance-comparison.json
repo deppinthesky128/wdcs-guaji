@@ -1,0 +1,57 @@
+{
+  "stage": "XIII-IMPL-1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1",
+  "parentBranch": "origin/test/xiii-impl-0-r1",
+  "parentCommit": "8b36468bfa1919a8328cd1e6ba89b50c558c5f2f",
+  "parentTree": "eae928850ba7e498896be09dd8c1b2db305d288e",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "generatedAt": "2026-12-21T02:51:03.914493+00:00",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-12",
+  "evidenceTier": "PRODUCTION_RUNTIME_VERIFIED",
+  "measurements": {
+    "measuredAt": "2026-12-21T02:48:14.874Z",
+    "saveSizeBytes": {
+      "defaultV13StateBytes": 3472,
+      "t12CompleteFixtureBytes": 3647,
+      "saveSizeBudgetBytes": 65536,
+      "withinBudget": true
+    },
+    "panelStatsOverhead": {
+      "iterations": 5000,
+      "v13AbsentTotalMs": 32.275,
+      "v13AbsentPerOpUs": 6.455,
+      "v13LockedTotalMs": 19.523,
+      "v13LockedPerOpUs": 3.905,
+      "v13ActiveT12TotalMs": 23.046,
+      "v13ActiveT12PerOpUs": 4.609,
+      "lockedOverheadDeltaUs": -2.55,
+      "activeT12OverheadDeltaUs": -1.846
+    },
+    "daoExpSettlement": {
+      "iterations": 2000,
+      "totalMs": 15.775,
+      "perOpMs": 0.0079,
+      "opsPerSec": 126785
+    },
+    "atomicTransactionThroughput": {
+      "iterations": 1000,
+      "totalMs": 0.864,
+      "perOpMs": 0.0009,
+      "opsPerSec": 1156872
+    },
+    "onlineOfflineSettlement": {
+      "iterations": 2000,
+      "totalMs": 0.504,
+      "perOpMs": 0.0003,
+      "opsPerSec": 3967467
+    }
+  },
+  "verdict": "PASS_WITHIN_ALL_BUDGETS"
+}
