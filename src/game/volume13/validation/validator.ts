@@ -23,7 +23,7 @@ const VALID_PROOF_STATES = new Set(['S0', 'S1', 'S2', 'S3']);
 const VALID_WORLD_STATES = new Set(['present', 'past', 'future', 'void']);
 const VALID_WORLD_COMPLETION = new Set(['WS0', 'WS1', 'WS2', 'WS3', 'WS4', 'WS5']);
 const VALID_WORLD_ROLES = new Set(['inactive', 'active', 'passive']);
-const ENDING_RANK: Record<V13EndingId, number> = { 'END-01': 1, 'END-02': 2, 'END-03': 3 };
+const ENDING_RANK: Record<V13EndingId, number> = { 'END-01': 1, 'END-02': 2, 'END-03': 3, eternal_guardian: 1, transcend_all_worlds: 2, eternal_longevity: 3 };
 const BIGINT_DEC_RE = /^\d+$/;
 
 export interface V13ValidationReport {

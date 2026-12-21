@@ -89,7 +89,7 @@ export type V13DomainLevel = 0 | 1 | 2 | 3 | 4 | 5;
 export type V13WorldStateMode = 'present' | 'past' | 'future' | 'void';
 export type V13WorldCompletionStage = 'WS0' | 'WS1' | 'WS2' | 'WS3' | 'WS4' | 'WS5';
 export type V13WorldEvolutionLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
-export type V13EndingId = 'END-01' | 'END-02' | 'END-03';
+export type V13EndingId = 'END-01' | 'END-02' | 'END-03' | 'eternal_guardian' | 'transcend_all_worlds' | 'eternal_longevity';
 export type V13HostRingSlot = 'ring1' | 'ring2' | 'ring3' | 'ring4' | 'ring5' | 'ring6';
 
 export type V13AnchorLevel = 0 | 1 | 2 | 3 | 4 | 5;
@@ -335,20 +335,35 @@ export interface Volume13State {
   trueSelfAndSteles: {
     clearedTrialIds: string[];
     unlockedResonances: Record<string, number>;
+    trialProgress?: Record<string, V13TrueSelfTrialProgress>;
+    trueSelfStability?: number;
+    steleLevels?: Record<string, V13SteleLevel>;
+    steleEvidences?: Record<string, V13SteleEvidenceRecord>;
   };
   reconstructedWorlds: {
     worlds: Record<string, V13WorldEntryState>;
     worldSettlementState: V13WorldSettlementState;
+    activeWorldId?: string | null;
+    passiveWorldIds?: string[];
+    worldIndicators?: Record<string, V13WorldFiveIndicators>;
+    worldCursors?: Record<string, V13PerWorldSettlementCursor>;
+    worldBossClearedIds?: string[];
+    claimedWorldTechniqueIds?: string[];
+    permanentActionRewardKeys?: string[];
   };
   ringPolicyAndLegacyAscension: {
     activeV13PrimaryRingSlots: V13HostRingSlot[];
     ascendedLegacyIds: string[];
     activeLegacyAscensionIds: string[];
+    ascensionTiers?: Record<string, 'H1' | 'H2' | 'H3' | 'H4'>;
+    transferredSlotMap?: Record<string, string>;
   };
   endingsAndAchievements: {
     endingHistory: V13EndingId[];
     highestEnding: V13EndingId | null;
     unlockedAchievements: string[];
+    grantedTitles?: string[];
+    horizontalGrowth?: V13HorizontalGrowthMetrics;
   };
   combatTransient: V13CombatTransientState;
   uiPreferences: V13UiPreferencesState;
@@ -463,4 +478,53 @@ export interface V13PersistenceAdapter {
   persist: (candidate: Volume13State) => V13PersistResponse;
   /** Optional post-failure confirmation read for COMMIT_UNKNOWN recovery */
   confirmCommitted?: (txId: string) => { ok: boolean; committed?: boolean; state?: Volume13State; error?: string };
+}
+
+
+export type V13TrueSelfDifficulty = '问道' | '证道' | '超脱';
+
+export interface V13TrueSelfTrialProgress {
+  trialId: string;
+  clearedDifficulties: V13TrueSelfDifficulty[];
+  repeatClears: number;
+  lastClearedAt: number | null;
+  lastCompletionId: string | null;
+}
+
+export type V13SteleLevel = 0 | 1 | 2 | 3 | 4;
+
+export type V13HistoricalEvidenceSource =
+  | 'TRUSTED_HISTORY_RECORD'
+  | 'VERIFIABLE_CURRENT_ACHIEVEMENT'
+  | 'FALLBACK_INVESTIGATION_TRIAL';
+
+export interface V13SteleEvidenceRecord {
+  steleId: string;
+  source: V13HistoricalEvidenceSource;
+  evidenceId: string;
+  verifiedAt: number;
+  isFallback: boolean;
+}
+
+export interface V13WorldFiveIndicators {
+  stability: number;      // 世界稳定度 0..100
+  prosperity: number;     // 文明繁荣度 0..100
+  daoIntegrity: number;   // 大道完整度 0..100
+  causalOrder: number;    // 因果稳定度 0..100
+  lifeEvolution: number;  // 生命演化度 0..100
+}
+
+export interface V13PerWorldSettlementCursor {
+  lastSettledAt: number;
+  accumulatedHours: number;
+  remainderMs: number;
+  warehousePending: Partial<V13Currencies>;
+}
+
+export interface V13HorizontalGrowthMetrics {
+  daoMastery: number;         // 大道造诣
+  authorityMastery: number;   // 权能造诣
+  worldExperience: number;    // 诸世阅历
+  reconstructionMerit: number;// 重构功绩
+  longevityFoundation: number;// 长生底蕴
 }
