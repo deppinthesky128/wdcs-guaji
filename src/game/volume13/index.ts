@@ -16,3 +16,4 @@ export * from './domain/permissionService';
 export * from './domain/proofAndFruitService';
 export * from './domain/economyService';
 export * from './domain/settlementService';
+export * from './domain/growthEventAuthority';

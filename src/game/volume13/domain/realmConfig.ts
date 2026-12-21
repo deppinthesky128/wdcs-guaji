@@ -143,3 +143,141 @@ export const V13_AUTH_UNIFY_CERT_CONTRACT = Object.freeze({
   requiredAuthorityLevel: 4,
   requiredAuthorityCount: 7,
 } as const);
+
+
+import type { Volume13State } from '../types';
+import { isValidV13TestFixtureSeal, type V13TestFixtureSeal } from './authorityToken';
+
+export interface V13BreakthroughPrerequisiteSpec {
+  readonly stage: Exclude<V13RealmStage, 'T00'>;
+  readonly requiredMapId: string;
+  readonly requiredTrialOrInvestigationId: string;
+  readonly requiredQuestOrPostVoucher?: string;
+  readonly requiredBossFirstClearId?: string;
+  readonly requiresAuthUnifyCert?: boolean;
+  readonly openInImpl1: false;
+  readonly description: string;
+}
+
+/**
+ * WP-03 (P1-01): Authoritative T01..T12 breakthrough prerequisite specification.
+ * Verifies real map completion (worldExploration.clearedOfficialMaps), chapter trial /
+ * core investigation vouchers (trueSelfAndSteles.clearedTrialIds), T04 post-XIII-12 growth
+ * voucher, and T12 unification / RB23 first-clear qualification.
+ * Never infers completion from current map ID or Q-permission alone.
+ */
+export const V13_BREAKTHROUGH_PREREQUISITES: Readonly<
+  Record<Exclude<V13RealmStage, 'T00'>, V13BreakthroughPrerequisiteSpec>
+> = Object.freeze({
+  T01: { stage: 'T01', requiredMapId: 'XIII-04', requiredTrialOrInvestigationId: 'INVESTIGATION:CH1_CORE', openInImpl1: false, description: '第一篇XIII-04通关与核心调查完成' },
+  T02: { stage: 'T02', requiredMapId: 'XIII-08', requiredTrialOrInvestigationId: 'TRIAL:XIII-08_TIME', openInImpl1: false, description: '第二篇XIII-08通关与岁月试炼完成' },
+  T03: { stage: 'T03', requiredMapId: 'XIII-12', requiredTrialOrInvestigationId: 'TRIAL:XIII-12_CAUSAL', openInImpl1: false, description: '第三篇XIII-12通关与因果收束完成' },
+  T04: { stage: 'T04', requiredMapId: 'XIII-12', requiredTrialOrInvestigationId: 'TRIAL:XIII-12_POST_REVERSE_TIME', requiredQuestOrPostVoucher: 'POST_GROWTH:T04_XIII12_AFTER', openInImpl1: false, description: 'XIII-12后置逆岁成长条件与试炼完成' },
+  T05: { stage: 'T05', requiredMapId: 'XIII-17', requiredTrialOrInvestigationId: 'TRIAL:XIII-16_DAO', openInImpl1: false, description: '第四篇XIII-17通关与XIII-16大道试炼完成' },
+  T06: { stage: 'T06', requiredMapId: 'XIII-20', requiredTrialOrInvestigationId: 'TRIAL:XIII-20_FATE', openInImpl1: false, description: '第五篇XIII-20通关与破命试炼完成' },
+  T07: { stage: 'T07', requiredMapId: 'XIII-21', requiredTrialOrInvestigationId: 'TRIAL:XIII-21_EXTINCTION', openInImpl1: false, description: '第五篇XIII-21通关与寂灭试炼完成' },
+  T08: { stage: 'T08', requiredMapId: 'XIII-24', requiredTrialOrInvestigationId: 'TRIAL:XIII-24_TRUE_SELF', openInImpl1: false, description: '第六篇XIII-24通关与唯一真我试炼完成' },
+  T09: { stage: 'T09', requiredMapId: 'XIII-27', requiredTrialOrInvestigationId: 'TRIAL:XIII-27_FORMLESS', openInImpl1: false, description: '第六篇XIII-27通关与无相试炼完成' },
+  T10: { stage: 'T10', requiredMapId: 'XIII-28', requiredTrialOrInvestigationId: 'TRIAL:XIII-28_PRIMAL', openInImpl1: false, description: '第七篇XIII-28通关与原初证明试炼完成' },
+  T11: { stage: 'T11', requiredMapId: 'XIII-29', requiredTrialOrInvestigationId: 'TRIAL:XIII-29_LIFE_DEATH', openInImpl1: false, description: '第七篇XIII-29通关与生死超脱试炼完成' },
+  T12: { stage: 'T12', requiredMapId: 'XIII-30', requiredTrialOrInvestigationId: 'TRIAL:XIII-30_UNIFY', requiredBossFirstClearId: 'RB23', requiresAuthUnifyCert: true, openInImpl1: false, description: 'XIII-30通关、七权归一认证与RB23合法首胜' },
+});
+
+export interface V13PrerequisiteCheckResult {
+  ok: boolean;
+  errorCode: string | null;
+  errorDetail: string | null;
+  spec: V13BreakthroughPrerequisiteSpec;
+}
+
+export function validateV13BreakthroughPrerequisites(
+  v13: Volume13State,
+  targetStage: Exclude<V13RealmStage, 'T00'>,
+  options?: {
+    testFixtureSeal?: V13TestFixtureSeal;
+    isTestFixtureContext?: boolean;
+  }
+): V13PrerequisiteCheckResult {
+  const spec = V13_BREAKTHROUGH_PREREQUISITES[targetStage];
+
+  const hasValidSeal = isValidV13TestFixtureSeal(options?.testFixtureSeal);
+  if (options?.isTestFixtureContext === true && !hasValidSeal) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_PLAIN_BOOLEAN_FIXTURE_FORBIDDEN',
+      errorDetail: 'Plain boolean isTestFixtureContext cannot bypass unopened breakthrough chapter prerequisites',
+      spec,
+    };
+  }
+
+  // Unopened chapter content blocks formal player breakthrough by default in IMPL-1-R1
+  if (!spec.openInImpl1 && !hasValidSeal) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_BREAKTHROUGH_CONTENT_NOT_OPEN',
+      errorDetail: `Breakthrough ${targetStage} depends on unopened chapter map/trial (${spec.requiredMapId} / ${spec.requiredTrialOrInvestigationId})`,
+      spec,
+    };
+  }
+
+  // Verify real map completion voucher (NOT current map ID, NOT Q-permission)
+  if (!v13.worldExploration.clearedOfficialMaps.includes(spec.requiredMapId)) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_MISSING_MAP_COMPLETION_VOUCHER',
+      errorDetail: `Breakthrough ${targetStage} requires cleared official map ${spec.requiredMapId}`,
+      spec,
+    };
+  }
+
+  // Verify core investigation / chapter trial clear voucher
+  if (!v13.trueSelfAndSteles.clearedTrialIds.includes(spec.requiredTrialOrInvestigationId)) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_MISSING_TRIAL_CLEAR_VOUCHER',
+      errorDetail: `Breakthrough ${targetStage} requires trial/investigation clear voucher ${spec.requiredTrialOrInvestigationId}`,
+      spec,
+    };
+  }
+
+  // Verify T04 post-XIII-12 growth voucher if required
+  if (
+    spec.requiredQuestOrPostVoucher &&
+    !v13.permanentClaims.questOneTime.includes(spec.requiredQuestOrPostVoucher)
+  ) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_MISSING_POST_STAGE_GROWTH_VOUCHER',
+      errorDetail: `Breakthrough ${targetStage} requires post-stage growth voucher ${spec.requiredQuestOrPostVoucher}`,
+      spec,
+    };
+  }
+
+  // Verify boss first-clear voucher if required (e.g. RB23 for T12)
+  if (
+    spec.requiredBossFirstClearId &&
+    !v13.permanentClaims.bossFirstClear.includes(spec.requiredBossFirstClearId)
+  ) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_MISSING_BOSS_FIRST_CLEAR_VOUCHER',
+      errorDetail: `Breakthrough ${targetStage} requires verified first clear of ${spec.requiredBossFirstClearId}`,
+      spec,
+    };
+  }
+
+  // Verify unification cert if required
+  if (
+    spec.requiresAuthUnifyCert &&
+    (!v13.permanentClaims.authUnifyCert || !v13.authoritiesAndProofs.unificationCertCompleted)
+  ) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_T12_REQUIRES_AUTH_UNIFY_CERT',
+      errorDetail: 'Breakthrough T12 requires completed C_AUTH_UNIFY_CERT',
+      spec,
+    };
+  }
+
+  return { ok: true, errorCode: null, errorDetail: null, spec };
+}

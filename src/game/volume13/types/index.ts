@@ -225,6 +225,8 @@ export interface Volume13State {
   currencies: V13Currencies;
   permanentClaims: V13PermanentClaimsLedger;
   repeatableReplayGuard: V13RepeatableReplayGuard;
+  /** WP-04 (P1-02): Exact millisecond-weighted remainder accumulator (denominator 3_600_000) for segmented settlement conservation */
+  settlementRemainders?: Record<string, number>;
   pendingCommitGuard: V13PendingCommitGuard | null;
   txReplayLog: V13TxReplayLogEntry[];
   daosAndFusions: {
