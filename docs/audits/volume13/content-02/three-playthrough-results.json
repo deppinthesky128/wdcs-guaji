@@ -1,0 +1,105 @@
+{
+  "verifiedAt": "2026-12-21T15:10:18.071Z",
+  "allRoutesReachedT02": true,
+  "routes": {
+    "A": {
+      "mode": "A",
+      "finalRealmStage": "T02",
+      "finalAuthorityTier": "Q3",
+      "finalProofP03": "S2",
+      "finalDaoFruit": 52,
+      "preT02Balance": {
+        "dao_origin": 1330,
+        "primal_source": 40,
+        "time_crystal": 45,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "postT02Balance": {
+        "dao_origin": 1150,
+        "primal_source": 24,
+        "time_crystal": 15,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "completedNodes": 51,
+      "completedMainQuests": 8,
+      "completedSideQuests": 0,
+      "triggeredHiddenEvents": 0,
+      "chapterClosed": true,
+      "stepCount": 6
+    },
+    "B": {
+      "mode": "B",
+      "finalRealmStage": "T02",
+      "finalAuthorityTier": "Q3",
+      "finalProofP03": "S2",
+      "finalDaoFruit": 52,
+      "preT02Balance": {
+        "dao_origin": 1330,
+        "primal_source": 40,
+        "time_crystal": 45,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "postT02Balance": {
+        "dao_origin": 1494,
+        "primal_source": 38,
+        "time_crystal": 35,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "completedNodes": 56,
+      "completedMainQuests": 8,
+      "completedSideQuests": 10,
+      "triggeredHiddenEvents": 5,
+      "chapterClosed": true,
+      "stepCount": 7
+    },
+    "C": {
+      "mode": "C",
+      "finalRealmStage": "T02",
+      "finalAuthorityTier": "Q3",
+      "finalProofP03": "S2",
+      "finalDaoFruit": 52,
+      "preT02Balance": {
+        "dao_origin": 1330,
+        "primal_source": 40,
+        "time_crystal": 45,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "postT02Balance": {
+        "dao_origin": 942,
+        "primal_source": 19,
+        "time_crystal": 12,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "completedNodes": 51,
+      "completedMainQuests": 8,
+      "completedSideQuests": 0,
+      "triggeredHiddenEvents": 0,
+      "chapterClosed": true,
+      "stepCount": 7
+    }
+  }
+}

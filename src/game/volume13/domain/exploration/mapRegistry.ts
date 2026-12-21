@@ -85,6 +85,7 @@ const CHAPTER_TO_STAGE: Record<number, V13RealmStage> = {
 };
 
 const CONTENT_01_OPEN_MAP_IDS = new Set(['XIII-01', 'XIII-02', 'XIII-03', 'XIII-04']);
+const CONTENT_02_OPEN_MAP_IDS = new Set(['XIII-05', 'XIII-06', 'XIII-07', 'XIII-08']);
 
 export const V13_OFFICIAL_MAP_CONTRACTS: readonly V13MapContract[] = Object.freeze(
   V13Registry.officialMaps.map((m) => {
@@ -92,6 +93,7 @@ export const V13_OFFICIAL_MAP_CONTRACTS: readonly V13MapContract[] = Object.free
     const isUltimateTrialEntry = m.id === 'XIII-31';
     const chapter = m.chapter ?? 1;
     const isCh1Open = CONTENT_01_OPEN_MAP_IDS.has(m.id);
+    const isCh2Open = CONTENT_02_OPEN_MAP_IDS.has(m.id);
     const reqPerm: V13PermissionLevel = isSafeHub
       ? 'Q0'
       : isUltimateTrialEntry
@@ -121,7 +123,7 @@ export const V13_OFFICIAL_MAP_CONTRACTS: readonly V13MapContract[] = Object.free
       isUltimateTrialEntry,
       requiredStage: reqStage,
       requiredPermission: reqPerm,
-      openStatus: isSafeHub || isCh1Open ? ('OPEN' as const) : ('PENDING_CONTENT' as const),
+      openStatus: isSafeHub || isCh1Open || isCh2Open ? ('OPEN' as const) : ('PENDING_CONTENT' as const),
       allowedWorldStates: allowedStates,
     });
   })

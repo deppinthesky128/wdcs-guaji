@@ -1,0 +1,252 @@
+{
+  "verifiedAt": "2026-12-21T15:45:32.757Z",
+  "distServedOverHttp": true,
+  "seededFromGenuineV12TrueEnding": true,
+  "desktop1440x900": {
+    "viewport": "desktop_1440x900",
+    "width": 1440,
+    "height": 900,
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh1Done": "T01 · Q1",
+    "badgeCh1Reload": "T01 · Q1",
+    "ch1Passed": true,
+    "badgeCh2Done": "T02 · Q3",
+    "badgeCh2Reload": "T02 · Q3",
+    "ch2Passed": true,
+    "content03BlockedConfirmed": true,
+    "persistedStorageKeyCount": 4,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "timelineSteps": 19,
+    "timeline": [
+      {
+        "step": "BOOT_GENUINE_V12_SAVE",
+        "ts": "2026-12-21T15:42:12.950Z",
+        "detail": "1440x900"
+      },
+      {
+        "step": "CLICK_TITLE_CONTINUE",
+        "ts": "2026-12-21T15:42:16.442Z"
+      },
+      {
+        "step": "OPEN_V13_TAB",
+        "ts": "2026-12-21T15:42:21.643Z"
+      },
+      {
+        "step": "FORMAL_MANUAL_ENTRY_CLICKED",
+        "ts": "2026-12-21T15:42:23.497Z"
+      },
+      {
+        "step": "AFTER_ENTRY_BADGE",
+        "ts": "2026-12-21T15:42:23.499Z",
+        "detail": "T00 · Q0"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-01",
+        "ts": "2026-12-21T15:42:41.228Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-02",
+        "ts": "2026-12-21T15:43:00.490Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-03",
+        "ts": "2026-12-21T15:43:18.147Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-04",
+        "ts": "2026-12-21T15:43:37.846Z"
+      },
+      {
+        "step": "CH1_COMPLETE_T01_Q1",
+        "ts": "2026-12-21T15:43:40.989Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CLICK_TITLE_CONTINUE",
+        "ts": "2026-12-21T15:43:48.009Z"
+      },
+      {
+        "step": "CH1_RELOAD_RECOVERY",
+        "ts": "2026-12-21T15:43:48.168Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CH2_XIII05_Q2_ANCHOR01_DONE",
+        "ts": "2026-12-21T15:44:06.312Z"
+      },
+      {
+        "step": "CH2_XIII06_RB05_DONE",
+        "ts": "2026-12-21T15:44:28.611Z"
+      },
+      {
+        "step": "CH2_XIII07_3STATE_RB06_DONE",
+        "ts": "2026-12-21T15:44:53.282Z"
+      },
+      {
+        "step": "CH2_COMPLETE_T02_Q3",
+        "ts": "2026-12-21T15:45:24.388Z",
+        "detail": "T02 · Q3"
+      },
+      {
+        "step": "CONTENT03_BLOCKED_PROBE",
+        "ts": "2026-12-21T15:45:24.791Z",
+        "detail": "true"
+      },
+      {
+        "step": "CLICK_TITLE_CONTINUE",
+        "ts": "2026-12-21T15:45:30.475Z"
+      },
+      {
+        "step": "CH2_RELOAD_RECOVERY",
+        "ts": "2026-12-21T15:45:30.599Z",
+        "detail": "T02 · Q3"
+      }
+    ],
+    "viewportChecks": [
+      {
+        "viewport": "390x844",
+        "filename": "viewport-390x844.png",
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasOverflow": false
+      },
+      {
+        "viewport": "768x1024",
+        "filename": "viewport-768x1024.png",
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "hasOverflow": false
+      },
+      {
+        "viewport": "1024x768",
+        "filename": "viewport-1024x768.png",
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "hasOverflow": false
+      },
+      {
+        "viewport": "1280x800",
+        "filename": "viewport-1280x800.png",
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "hasOverflow": false
+      },
+      {
+        "viewport": "1440x900",
+        "filename": "viewport-1440x900.png",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasOverflow": false
+      }
+    ]
+  },
+  "mobile390x844": {
+    "viewport": "mobile_390x844",
+    "width": 390,
+    "height": 844,
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh1Done": "T01 · Q1",
+    "badgeCh1Reload": "T01 · Q1",
+    "ch1Passed": true,
+    "badgeCh2Done": "T02 · Q3",
+    "badgeCh2Reload": "T02 · Q3",
+    "ch2Passed": true,
+    "content03BlockedConfirmed": true,
+    "persistedStorageKeyCount": 4,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "timelineSteps": 19,
+    "timeline": [
+      {
+        "step": "BOOT_GENUINE_V12_SAVE",
+        "ts": "2026-12-21T15:42:12.931Z",
+        "detail": "390x844"
+      },
+      {
+        "step": "CLICK_TITLE_CONTINUE",
+        "ts": "2026-12-21T15:42:16.381Z"
+      },
+      {
+        "step": "OPEN_V13_TAB",
+        "ts": "2026-12-21T15:42:21.839Z"
+      },
+      {
+        "step": "FORMAL_MANUAL_ENTRY_CLICKED",
+        "ts": "2026-12-21T15:42:23.652Z"
+      },
+      {
+        "step": "AFTER_ENTRY_BADGE",
+        "ts": "2026-12-21T15:42:23.657Z",
+        "detail": "T00 · Q0"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-01",
+        "ts": "2026-12-21T15:42:41.185Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-02",
+        "ts": "2026-12-21T15:43:00.434Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-03",
+        "ts": "2026-12-21T15:43:17.774Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-04",
+        "ts": "2026-12-21T15:43:37.304Z"
+      },
+      {
+        "step": "CH1_COMPLETE_T01_Q1",
+        "ts": "2026-12-21T15:43:40.599Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CLICK_TITLE_CONTINUE",
+        "ts": "2026-12-21T15:43:47.999Z"
+      },
+      {
+        "step": "CH1_RELOAD_RECOVERY",
+        "ts": "2026-12-21T15:43:48.526Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CH2_XIII05_Q2_ANCHOR01_DONE",
+        "ts": "2026-12-21T15:44:06.732Z"
+      },
+      {
+        "step": "CH2_XIII06_RB05_DONE",
+        "ts": "2026-12-21T15:44:29.312Z"
+      },
+      {
+        "step": "CH2_XIII07_3STATE_RB06_DONE",
+        "ts": "2026-12-21T15:44:53.495Z"
+      },
+      {
+        "step": "CH2_COMPLETE_T02_Q3",
+        "ts": "2026-12-21T15:45:24.107Z",
+        "detail": "T02 · Q3"
+      },
+      {
+        "step": "CONTENT03_BLOCKED_PROBE",
+        "ts": "2026-12-21T15:45:24.327Z",
+        "detail": "true"
+      },
+      {
+        "step": "CLICK_TITLE_CONTINUE",
+        "ts": "2026-12-21T15:45:29.712Z"
+      },
+      {
+        "step": "CH2_RELOAD_RECOVERY",
+        "ts": "2026-12-21T15:45:30.171Z",
+        "detail": "T02 · Q3"
+      }
+    ],
+    "viewportChecks": []
+  },
+  "allPassed": true
+}

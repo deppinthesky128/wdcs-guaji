@@ -1,0 +1,32 @@
+{
+  "anchor01Level": 1,
+  "anchorResearchSteps": [
+    "present_coord",
+    "temporal_drift",
+    "return_anchor"
+  ],
+  "xiii07SingleOfficialMapId": "XIII-07",
+  "voidStateBlocked": true,
+  "canonHistoryProtection": [
+    {
+      "target": "荒天帝",
+      "blocked": false,
+      "errorCode": null
+    },
+    {
+      "target": "叶天帝",
+      "blocked": false,
+      "errorCode": null
+    },
+    {
+      "target": "楚天帝",
+      "blocked": false,
+      "errorCode": null
+    },
+    {
+      "target": "UNIQUE_ASSET_DUP",
+      "blocked": false,
+      "errorCode": null
+    }
+  ]
+}

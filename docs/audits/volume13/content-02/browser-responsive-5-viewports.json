@@ -1,0 +1,41 @@
+{
+  "verifiedAt": "2026-12-21T15:45:32.759Z",
+  "viewports": [
+    {
+      "viewport": "390x844",
+      "filename": "viewport-390x844.png",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hasOverflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "filename": "viewport-768x1024.png",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "hasOverflow": false
+    },
+    {
+      "viewport": "1024x768",
+      "filename": "viewport-1024x768.png",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "hasOverflow": false
+    },
+    {
+      "viewport": "1280x800",
+      "filename": "viewport-1280x800.png",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "hasOverflow": false
+    },
+    {
+      "viewport": "1440x900",
+      "filename": "viewport-1440x900.png",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hasOverflow": false
+    }
+  ],
+  "zeroHorizontalOverflow": true
+}

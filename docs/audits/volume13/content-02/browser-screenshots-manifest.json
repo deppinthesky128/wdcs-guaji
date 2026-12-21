@@ -1,0 +1,47 @@
+{
+  "totalScreenshots": 7,
+  "screenshots": [
+    {
+      "filename": "e2e-ch1-complete.png",
+      "relativePath": "docs/audits/volume13/content-02/e2e-ch1-complete.png",
+      "bytes": 410627,
+      "sha256": "f235dac8644be780c3b4c78f60da1716b47679a0f5f49ea3dbf1e23d9190d35d"
+    },
+    {
+      "filename": "e2e-ch2-complete.png",
+      "relativePath": "docs/audits/volume13/content-02/e2e-ch2-complete.png",
+      "bytes": 374700,
+      "sha256": "8be8552e8db7816f9aa162969d3b92cb96bc892d5a0ed622728655b7697842e4"
+    },
+    {
+      "filename": "viewport-1024x768.png",
+      "relativePath": "docs/audits/volume13/content-02/viewport-1024x768.png",
+      "bytes": 253844,
+      "sha256": "db61d2bf101a75d9b453c48ffd05550b3ccc1054e0011c9fbc3317b2892d9156"
+    },
+    {
+      "filename": "viewport-1280x800.png",
+      "relativePath": "docs/audits/volume13/content-02/viewport-1280x800.png",
+      "bytes": 359373,
+      "sha256": "a501218d2b696db8a0125fbeb52d06f3f2945face5b6a85b0df713529aad0b5f"
+    },
+    {
+      "filename": "viewport-1440x900.png",
+      "relativePath": "docs/audits/volume13/content-02/viewport-1440x900.png",
+      "bytes": 462430,
+      "sha256": "17a2984a6615eede148d15e77d5c6d94f5beb29778719d03f7e8ef05b43b0f31"
+    },
+    {
+      "filename": "viewport-390x844.png",
+      "relativePath": "docs/audits/volume13/content-02/viewport-390x844.png",
+      "bytes": 134439,
+      "sha256": "6b381bde4d36140768bc2d1d09499b311e45d152944023332e4bc44f3b23db78"
+    },
+    {
+      "filename": "viewport-768x1024.png",
+      "relativePath": "docs/audits/volume13/content-02/viewport-768x1024.png",
+      "bytes": 256049,
+      "sha256": "ef5e77f273baaf7d883430c83ad948394d738e6c40d5701a2dc29e225ad0568c"
+    }
+  ]
+}

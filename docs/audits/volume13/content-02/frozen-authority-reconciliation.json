@@ -1,0 +1,46 @@
+{
+  "stage": "XIII-CONTENT-02",
+  "parentCommit": "a5fc0e895d1b0e8f3d10d2d432a923348d2f0c37",
+  "parentTree": "c2d5757871457c6983abe3e079a710daaacd99df",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "authoritiesChecked": [
+    "TASK_XIII_CONTENT_02",
+    "D09..D39",
+    "FROZEN-01-R1",
+    "FROZEN-01",
+    "NUMERIC-01-R2",
+    "ENGINEERING-01"
+  ],
+  "reconciledItems": [
+    {
+      "item": "D37 Map Names",
+      "status": "RECONCILED",
+      "detail": "XIII-01=高原寂灭之墟, XIII-04=铜棺遗迹"
+    },
+    {
+      "item": "Ch2 Official Maps",
+      "status": "RECONCILED",
+      "detail": "XIII-05..08 (4 maps, 56 mutually exclusive nodes: 12+14+14+16)"
+    },
+    {
+      "item": "Ch2 Quests & Events",
+      "status": "RECONCILED",
+      "detail": "8 MQ / 10 non-blocking SQ / 5 non-blocking HE / 5 RE"
+    },
+    {
+      "item": "Ch2 Monsters & Bosses",
+      "status": "RECONCILED",
+      "detail": "15 regular (9/4/1/1 -> cum 18/8/2/2) + RB04..06 + 4-phase CB02"
+    },
+    {
+      "item": "Ch2 Progression & Authority",
+      "status": "RECONCILED",
+      "detail": "T01+Q1 -> Q2(ANCHOR-01 L1) -> P03(S1->S2) -> Q3 -> DF_S02(+26->52) -> T02; AUTH-03 qualification != unlock"
+    },
+    {
+      "item": "Ch2 R2 Economy",
+      "status": "RECONCILED",
+      "detail": "430/10/0 + 900/30/45 - 180/16/30 = 1150/24/15 (0/0/0 gap)"
+    }
+  ]
+}

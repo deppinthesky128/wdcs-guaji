@@ -282,6 +282,30 @@ export interface V13Ch1ContentState {
   recentLogs: string[];
 }
 
+export interface V13Ch2ContentState {
+  unlockedMapIds: ('XIII-05' | 'XIII-06' | 'XIII-07' | 'XIII-08')[];
+  activeMapId: 'XIII-05' | 'XIII-06' | 'XIII-07' | 'XIII-08';
+  completedNodeIds: string[];
+  completedMainQuestIds: string[];
+  completedSideQuestIds: string[];
+  triggeredHiddenEventIds: string[];
+  repeatableEventCounts: Record<string, number>;
+  defeatedMonsterCounts: Record<string, number>;
+  defeatedBossCounts: Record<string, number>;
+  optionalSinkPurchases: Record<string, number>;
+  anchorResearchStepsCompleted: ('present_coord' | 'temporal_drift' | 'return_anchor')[];
+  echoCluesCollected: ('clue_primordial_stele' | 'clue_broken_chronicle' | 'clue_false_mirage' | 'clue_branch_seed')[];
+  echoClassesIdentified: ('real_history' | 'history_projection' | 'independent_branch' | 'false_echo')[];
+  xiii07StatesCalibrated: ('present' | 'past' | 'future')[];
+  futureTrialStepsCompleted: ('observe_branches' | 'stabilize_echo' | 'temporal_trial')[];
+  dfS02SubItemsCompleted: string[];
+  auth03Qualified: boolean;
+  chapterClosed: boolean;
+  lastOfflineSettledAt: number;
+  lastAutoExploreStrategy: V13AutoExploreStrategyId;
+  recentLogs: string[];
+}
+
 export interface V13QuarantineRecord {
   quarantined: boolean;
   reason: string | null;
@@ -387,6 +411,7 @@ export interface Volume13State {
   combatTransient: V13CombatTransientState;
   uiPreferences: V13UiPreferencesState;
   ch1Content?: V13Ch1ContentState;
+  ch2Content?: V13Ch2ContentState;
   quarantine?: V13QuarantineRecord;
 }
 

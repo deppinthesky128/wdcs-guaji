@@ -10,7 +10,7 @@ import { isValidV13TestFixtureSeal, type V13TestFixtureSeal } from './authorityT
 import { verifyV13EventCompletionForClaim } from './completionAuthority';
 
 export type V13GrowthEventCategory = 'DAO_FRUIT' | 'PROOF_ADVANCE' | 'PERMISSION_GRANT';
-export type V13EventOpenStatus = 'OPEN_IN_IMPL1' | 'OPEN_IN_CONTENT_01' | 'PENDING_CONTENT';
+export type V13EventOpenStatus = 'OPEN_IN_IMPL1' | 'OPEN_IN_CONTENT_01' | 'OPEN_IN_CONTENT_02' | 'PENDING_CONTENT';
 export type V13ClaimCategory = 'PERMANENT_ONCE' | 'REPEATABLE_BOUNDED';
 export type V13ExecutionMode = 'ONLINE_ONLY' | 'ONLINE_AND_OFFLINE';
 
@@ -45,7 +45,7 @@ export interface V13FormalGrowthEventDef {
  */
 export const V13_DAO_FRUIT_EVENT_REGISTRY: readonly V13FormalGrowthEventDef[] = [
   { eventId: 'DF_S01', category: 'DAO_FRUIT', registrySource: 'FROZEN_DAO_FRUIT_CONTRACT', openStatus: 'OPEN_IN_CONTENT_01', ownerSystemOrMap: 'XIII-01~04', requiredCompletionVoucher: 'VOUCHER:DF_S01:XIII-01~04', requiredStage: 'T00', requiredPermission: 'Q1', fixedReward: { daoFruitAmount: 26 }, claimCategory: 'PERMANENT_ONCE', txActionType: 'V13_GRANT_DAO_FRUIT', executionMode: 'ONLINE_ONLY', allowedStateTransitions: ['daoFruit:+26'] },
-  { eventId: 'DF_S02', category: 'DAO_FRUIT', registrySource: 'FROZEN_DAO_FRUIT_CONTRACT', openStatus: 'PENDING_CONTENT', ownerSystemOrMap: 'XIII-05~08', requiredCompletionVoucher: 'VOUCHER:DF_S02:XIII-05~08', requiredStage: 'T01', requiredPermission: 'Q3', fixedReward: { daoFruitAmount: 26 }, claimCategory: 'PERMANENT_ONCE', txActionType: 'V13_GRANT_DAO_FRUIT', executionMode: 'ONLINE_ONLY', allowedStateTransitions: ['daoFruit:+26'] },
+  { eventId: 'DF_S02', category: 'DAO_FRUIT', registrySource: 'FROZEN_DAO_FRUIT_CONTRACT', openStatus: 'OPEN_IN_CONTENT_02', ownerSystemOrMap: 'XIII-05~08', requiredCompletionVoucher: 'VOUCHER:DF_S02:XIII-05~08', requiredStage: 'T01', requiredPermission: 'Q3', fixedReward: { daoFruitAmount: 26 }, claimCategory: 'PERMANENT_ONCE', txActionType: 'V13_GRANT_DAO_FRUIT', executionMode: 'ONLINE_ONLY', allowedStateTransitions: ['daoFruit:+26'] },
   { eventId: 'DF_S03', category: 'DAO_FRUIT', registrySource: 'FROZEN_DAO_FRUIT_CONTRACT', openStatus: 'PENDING_CONTENT', ownerSystemOrMap: 'XIII-09~12', requiredCompletionVoucher: 'VOUCHER:DF_S03:XIII-09~12', requiredStage: 'T02', requiredPermission: 'Q5', fixedReward: { daoFruitAmount: 26 }, claimCategory: 'PERMANENT_ONCE', txActionType: 'V13_GRANT_DAO_FRUIT', executionMode: 'ONLINE_ONLY', allowedStateTransitions: ['daoFruit:+26'] },
   { eventId: 'DF_S04', category: 'DAO_FRUIT', registrySource: 'FROZEN_DAO_FRUIT_CONTRACT', openStatus: 'PENDING_CONTENT', ownerSystemOrMap: 'XIII-12_POST', requiredCompletionVoucher: 'VOUCHER:DF_S04:XIII-12_POST', requiredStage: 'T03', requiredPermission: 'Q5', fixedReward: { daoFruitAmount: 20 }, claimCategory: 'PERMANENT_ONCE', txActionType: 'V13_GRANT_DAO_FRUIT', executionMode: 'ONLINE_ONLY', allowedStateTransitions: ['daoFruit:+20'] },
   { eventId: 'DF_S05', category: 'DAO_FRUIT', registrySource: 'FROZEN_DAO_FRUIT_CONTRACT', openStatus: 'PENDING_CONTENT', ownerSystemOrMap: 'XIII-13~17', requiredCompletionVoucher: 'VOUCHER:DF_S05:XIII-13~17', requiredStage: 'T04', requiredPermission: 'Q7', fixedReward: { daoFruitAmount: 28 }, claimCategory: 'PERMANENT_ONCE', txActionType: 'V13_GRANT_DAO_FRUIT', executionMode: 'ONLINE_ONLY', allowedStateTransitions: ['daoFruit:+28'] },
@@ -76,38 +76,41 @@ const PROOF_SPECS: readonly {
 /**
  * Frozen 7-Proof progression events (P01..P07, S0->S1->S2; S2->S3 reserved for T12 atomic breakthrough).
  */
-export const V13_PROOF_EVENT_REGISTRY: readonly V13FormalGrowthEventDef[] = PROOF_SPECS.flatMap((p) => [
-  {
-    eventId: `EVT_PROOF_${p.id}_S1`,
-    category: 'PROOF_ADVANCE' as const,
-    registrySource: 'FROZEN_PROOF_REGISTRY' as const,
-    openStatus: 'PENDING_CONTENT' as const,
-    ownerSystemOrMap: p.obtainMap,
-    requiredCompletionVoucher: `VOUCHER:PROOF:${p.id}:S1:${p.obtainMap}`,
-    requiredStage: p.reqStage,
-    requiredPermission: p.reqPerm,
-    fixedReward: { proofId: p.id, proofFromState: 'S0' as const, proofToState: 'S1' as const },
-    claimCategory: 'PERMANENT_ONCE' as const,
-    txActionType: `V13_PROOF_ADVANCE:${p.id}:S1`,
-    executionMode: 'ONLINE_ONLY' as const,
-    allowedStateTransitions: ['S0->S1'],
-  },
-  {
-    eventId: `EVT_PROOF_${p.id}_S2`,
-    category: 'PROOF_ADVANCE' as const,
-    registrySource: 'FROZEN_PROOF_REGISTRY' as const,
-    openStatus: 'PENDING_CONTENT' as const,
-    ownerSystemOrMap: p.obtainMap,
-    requiredCompletionVoucher: `VOUCHER:PROOF:${p.id}:S2:${p.obtainMap}`,
-    requiredStage: p.reqStage,
-    requiredPermission: p.reqPerm,
-    fixedReward: { proofId: p.id, proofFromState: 'S1' as const, proofToState: 'S2' as const },
-    claimCategory: 'PERMANENT_ONCE' as const,
-    txActionType: `V13_PROOF_ADVANCE:${p.id}:S2`,
-    executionMode: 'ONLINE_ONLY' as const,
-    allowedStateTransitions: ['S1->S2'],
-  },
-]);
+export const V13_PROOF_EVENT_REGISTRY: readonly V13FormalGrowthEventDef[] = PROOF_SPECS.flatMap((p) => {
+  const proofOpenStatus: V13EventOpenStatus = p.id === 'P03' ? 'OPEN_IN_CONTENT_02' : 'PENDING_CONTENT';
+  return [
+    {
+      eventId: `EVT_PROOF_${p.id}_S1`,
+      category: 'PROOF_ADVANCE' as const,
+      registrySource: 'FROZEN_PROOF_REGISTRY' as const,
+      openStatus: proofOpenStatus,
+      ownerSystemOrMap: p.obtainMap,
+      requiredCompletionVoucher: `VOUCHER:PROOF:${p.id}:S1:${p.obtainMap}`,
+      requiredStage: p.reqStage,
+      requiredPermission: p.reqPerm,
+      fixedReward: { proofId: p.id, proofFromState: 'S0' as const, proofToState: 'S1' as const },
+      claimCategory: 'PERMANENT_ONCE' as const,
+      txActionType: `V13_PROOF_ADVANCE:${p.id}:S1`,
+      executionMode: 'ONLINE_ONLY' as const,
+      allowedStateTransitions: ['S0->S1'],
+    },
+    {
+      eventId: `EVT_PROOF_${p.id}_S2`,
+      category: 'PROOF_ADVANCE' as const,
+      registrySource: 'FROZEN_PROOF_REGISTRY' as const,
+      openStatus: proofOpenStatus,
+      ownerSystemOrMap: p.obtainMap,
+      requiredCompletionVoucher: `VOUCHER:PROOF:${p.id}:S2:${p.obtainMap}`,
+      requiredStage: p.reqStage,
+      requiredPermission: p.reqPerm,
+      fixedReward: { proofId: p.id, proofFromState: 'S1' as const, proofToState: 'S2' as const },
+      claimCategory: 'PERMANENT_ONCE' as const,
+      txActionType: `V13_PROOF_ADVANCE:${p.id}:S2`,
+      executionMode: 'ONLINE_ONLY' as const,
+      allowedStateTransitions: ['S1->S2'],
+    },
+  ];
+});
 
 export const V13_FORMAL_GROWTH_EVENT_MAP: Readonly<Record<string, V13FormalGrowthEventDef>> = Object.freeze(
   Object.fromEntries(

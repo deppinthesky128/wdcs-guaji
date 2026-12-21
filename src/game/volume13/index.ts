@@ -75,3 +75,6 @@ export * from './host';
 // Stage XIII-CONTENT-01: Acyclic Dependency Graph & Chapter 1「高原余烬」Full Content
 export * from './domain/v13ProgressionDependencyGraph';
 export * from './content/ch1';
+
+// Stage XIII-CONTENT-02: Chapter 2「万古岁月」Full Content
+export * from './content/ch2';

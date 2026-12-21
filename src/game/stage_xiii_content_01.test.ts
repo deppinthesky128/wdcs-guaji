@@ -340,10 +340,11 @@ test('C01-08 [WP-00/D35]: XIII-32 legal safe passage restored at T11 without req
   assert.equal(m32.unlockStage, 'T11');
 });
 
-test('C01-09 [WP-00/D36]: ONLY CONTENT-01 is OPEN; CONTENT-02..08 remain strictly PENDING_CONTENT', () => {
+test('C01-09 [WP-00/D36]: CONTENT-01..02 are OPEN; CONTENT-03..08 remain strictly PENDING_CONTENT', () => {
   assert.equal(checkV13ContentStageGate('CONTENT-01').allowed, true);
+  assert.equal(checkV13ContentStageGate('CONTENT-02').allowed, true);
   assert.equal(V13_CONTENT_01_READINESS.contentStatus, 'OPEN');
-  for (const sid of ['CONTENT-02', 'CONTENT-03', 'CONTENT-04', 'CONTENT-05', 'CONTENT-06', 'CONTENT-07', 'CONTENT-08'] as const) {
+  for (const sid of ['CONTENT-03', 'CONTENT-04', 'CONTENT-05', 'CONTENT-06', 'CONTENT-07', 'CONTENT-08'] as const) {
     const g = checkV13ContentStageGate(sid);
     assert.equal(g.allowed, false, `${sid} must stay PENDING_CONTENT`);
     assert.equal(g.status, 'PENDING_CONTENT');
@@ -368,11 +369,14 @@ test('C01-11 [WP-00/D36]: Forbidden XIII-33..XIII-40 remain strictly rejected', 
   }
 });
 
-test('C01-12 [WP-00/D36]: Permission Q1 and DaoFruit DF_S01 are OPEN_IN_CONTENT_01 while Q2..Q12 & DF_S02.. stay PENDING_CONTENT', () => {
+test('C01-12 [WP-00/D36]: Permission Q1/Q2/Q3 and DaoFruit DF_S01/DF_S02 are OPEN while Q4..Q12 & DF_S03.. stay PENDING_CONTENT', () => {
   assert.equal(V13_PERMISSION_EVENT_MAP.Q1.openStatus, 'OPEN_IN_CONTENT_01');
-  assert.equal(V13_PERMISSION_EVENT_MAP.Q2.openStatus, 'PENDING_CONTENT');
+  assert.equal(V13_PERMISSION_EVENT_MAP.Q2.openStatus, 'OPEN_IN_CONTENT_02');
+  assert.equal(V13_PERMISSION_EVENT_MAP.Q3.openStatus, 'OPEN_IN_CONTENT_02');
+  assert.equal(V13_PERMISSION_EVENT_MAP.Q4.openStatus, 'PENDING_CONTENT');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S01.openStatus, 'OPEN_IN_CONTENT_01');
-  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S02.openStatus, 'PENDING_CONTENT');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S02.openStatus, 'OPEN_IN_CONTENT_02');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S03.openStatus, 'PENDING_CONTENT');
 });
 
 // ============================================================================
@@ -441,14 +445,14 @@ test('C01-20 [WP-03]: 5 Repeatable Events NEVER grant DaoFruit, permissions, or 
   }
 });
 
-test('C01-21 [WP-02]: MapRegistry marks XIII-01..04 OPEN and XIII-05..31 PENDING_CONTENT', () => {
+test('C01-21 [WP-02]: MapRegistry marks XIII-01..08 OPEN and XIII-09..31 PENDING_CONTENT', () => {
   for (const id of ['XIII-01', 'XIII-02', 'XIII-03', 'XIII-04']) {
     const m = V13_OFFICIAL_MAP_CONTRACTS.find((x) => x.mapId === id)!;
     assert.equal(m.openStatus, 'OPEN');
     assert.equal(m.requiredStage, 'T00');
   }
-  const m05 = V13_OFFICIAL_MAP_CONTRACTS.find((x) => x.mapId === 'XIII-05')!;
-  assert.equal(m05.openStatus, 'PENDING_CONTENT');
+  const m09 = V13_OFFICIAL_MAP_CONTRACTS.find((x) => x.mapId === 'XIII-09')!;
+  assert.equal(m09.openStatus, 'PENDING_CONTENT');
 });
 
 test('C01-22 [WP-02]: Entering locked XIII-02 before MQ_CH1_02 is rejected', () => {
@@ -458,9 +462,9 @@ test('C01-22 [WP-02]: Entering locked XIII-02 before MQ_CH1_02 is rejected', () 
   assert.equal(r.errorCode, 'ERR_CH1_MAP_NOT_UNLOCKED');
 });
 
-test('C01-23 [WP-02]: Entering future CONTENT-02 map XIII-05 is rejected with ERR_CONTENT_PENDING', () => {
+test('C01-23 [WP-02]: Entering future CONTENT-03 map XIII-09 is rejected with ERR_CONTENT_PENDING', () => {
   const { v13 } = enterCh1Formal();
-  const r = switchCh1Map(v13, { mapId: 'XIII-05', txId: 'tx_lock_m5', timestamp: 1760000002100 });
+  const r = switchCh1Map(v13, { mapId: 'XIII-09', txId: 'tx_lock_m9', timestamp: 1760000002100 });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_CONTENT_PENDING');
 });
@@ -734,12 +738,12 @@ test('C01-48 [WP-10 Route C]: Low-resource optional spend + repeatable/offline r
   assert.equal(res.v13.ch1Content!.optionalSinkPurchases['CH1_SINK_BRONZE_RESONANCE'], 1);
 });
 
-test('C01-49 [WP-05]: After Chapter 1 closure, CONTENT-02 (XIII-05) remains strictly PENDING_CONTENT', () => {
+test('C01-49 [WP-05]: After Chapter 1 closure, future CONTENT-03 (XIII-09) remains strictly PENDING_CONTENT', () => {
   const { host } = enterCh1Formal('standard');
   const res = runFullCh1Mainline(host);
-  const enterCh2 = switchCh1Map(res.v13, { mapId: 'XIII-05', txId: 'tx_post_ch1_m5', timestamp: 1760001000000 });
-  assert.equal(enterCh2.ok, false);
-  assert.equal(enterCh2.errorCode, 'ERR_CONTENT_PENDING');
+  const enterCh3 = switchCh1Map(res.v13, { mapId: 'XIII-09', txId: 'tx_post_ch1_m9', timestamp: 1760001000000 });
+  assert.equal(enterCh3.ok, false);
+  assert.equal(enterCh3.errorCode, 'ERR_CONTENT_PENDING');
 });
 
 test('C01-50 [WP-05]: Chapter 1 closure cannot be re-executed twice (permanent claim dedup)', () => {

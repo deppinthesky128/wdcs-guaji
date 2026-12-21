@@ -1,0 +1,20 @@
+{
+  "persistOk": true,
+  "reloadOk": true,
+  "reloadedRealmStage": "T02",
+  "reloadedAuthorityTier": "Q3",
+  "reloadedProofP03": "S2",
+  "reloadedAnchor01": 1,
+  "reloadedCurrencies": {
+    "dao_origin": 1150,
+    "primal_source": 24,
+    "time_crystal": 15,
+    "karma_shard": 0,
+    "void_essence": 0,
+    "true_self_mark": 0,
+    "world_heart": 0,
+    "transcend_mark": 0
+  },
+  "reloadedDaoFruit": 52,
+  "exactConservation": true
+}

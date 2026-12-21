@@ -22,6 +22,7 @@ export type V13DomainServiceId =
   | 'settlementService'
   | 'completionAuthority'
   | 'explorationService'
+  | 'ch2Engine'
   | 'worldStateService'
   | 'causalService'
   | 'daoService'

@@ -1,0 +1,114 @@
+{
+  "ch1EndBalance": {
+    "dao_origin": 430,
+    "primal_source": 10,
+    "time_crystal": 0
+  },
+  "ch2IncomeBreakdown": {
+    "nonHiddenNodes": {
+      "dao": 568,
+      "primal": 13,
+      "time": 32
+    },
+    "mainQuests": {
+      "dao": 230,
+      "primal": 12,
+      "time": 8
+    },
+    "bossFirstClears": {
+      "dao": 102,
+      "primal": 5,
+      "time": 5
+    },
+    "anchorL1Subsidy": {
+      "dao_origin": 60,
+      "time_crystal": 2
+    },
+    "totalCh2Income": {
+      "dao_origin": 960,
+      "primal_source": null,
+      "time_crystal": 47
+    }
+  },
+  "r2Target": {
+    "startFromCh1Standard": {
+      "dao_origin": 430,
+      "primal_source": 10,
+      "time_crystal": 0
+    },
+    "ch2StageIncome": {
+      "dao_origin": 900,
+      "primal_source": 30,
+      "time_crystal": 45
+    },
+    "t02FrozenBreakthroughCost": {
+      "dao_origin": 180,
+      "primal_source": 16,
+      "time_crystal": 30,
+      "copperFee": 4000
+    },
+    "expectedEndStandardBalance": {
+      "dao_origin": 1150,
+      "primal_source": 24,
+      "time_crystal": 15
+    },
+    "computedBreakdown": {
+      "nonHiddenNodes": {
+        "dao_origin": 568,
+        "primal_source": 13,
+        "time_crystal": 32
+      },
+      "mainQuests": {
+        "dao_origin": 230,
+        "primal_source": 12,
+        "time_crystal": 8
+      },
+      "bossFirstClears": {
+        "dao_origin": 102,
+        "primal_source": 5,
+        "time_crystal": 5
+      },
+      "closureAlignment": {
+        "dao_origin": 0,
+        "primal_source": 0,
+        "time_crystal": 0
+      },
+      "totalStandardIncome": {
+        "dao_origin": 900,
+        "primal_source": 30,
+        "time_crystal": 45
+      }
+    }
+  },
+  "routeAPreT02Actual": {
+    "dao_origin": 1330,
+    "primal_source": 40,
+    "time_crystal": 45,
+    "karma_shard": 0,
+    "void_essence": 0,
+    "true_self_mark": 0,
+    "world_heart": 0,
+    "transcend_mark": 0
+  },
+  "t02BreakthroughCost": {
+    "dao_origin": 180,
+    "primal_source": 16,
+    "time_crystal": 30,
+    "copperFee": 4000
+  },
+  "routeAPostT02Actual": {
+    "dao_origin": 1150,
+    "primal_source": 24,
+    "time_crystal": 15,
+    "karma_shard": 0,
+    "void_essence": 0,
+    "true_self_mark": 0,
+    "world_heart": 0,
+    "transcend_mark": 0
+  },
+  "closureGap": {
+    "dao_origin": 0,
+    "primal_source": 0,
+    "time_crystal": 0
+  }
+}

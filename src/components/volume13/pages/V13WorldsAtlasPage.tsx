@@ -12,6 +12,16 @@ import {
   CH1_REGULAR_MONSTERS,
   CH1_BOSSES,
   CH1_OPTIONAL_SPEND_SINKS,
+  CH2_MAP_DEFINITIONS,
+  CH2_EXPLORATION_NODES,
+  CH2_MAIN_QUESTS,
+  CH2_SIDE_QUESTS,
+  CH2_HIDDEN_EVENTS,
+  CH2_REPEATABLE_EVENTS,
+  CH2_MONSTERS,
+  CH2_BOSSES,
+  CH2_OPTIONAL_SINKS,
+  type V13Ch2MapId,
 } from '../../../game/volume13';
 
 interface Props {
@@ -29,7 +39,12 @@ const AUTO_STRATEGIES: readonly { id: V13AutoExploreStrategyId; label: string }[
 
 export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) => {
   const ch1 = vm.ch1Content;
+  const ch2 = vm.ch2Content;
+  const [activeChapterTab, setActiveChapterTab] = useState<'ch1' | 'ch2'>(
+    vm.realmStage !== 'T00' && ch1.chapterClosed ? 'ch2' : 'ch1'
+  );
   const activeMapId = ch1.activeMapId;
+  const ch2ActiveMapId = ch2.activeMapId;
   const [selectedStrategy, setSelectedStrategy] = useState<V13AutoExploreStrategyId>(
     ch1.lastAutoExploreStrategy || 'mainline_first'
   );
@@ -44,8 +59,464 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
   const mapMonsters = CH1_REGULAR_MONSTERS.filter((m) => m.mapId === activeMapId);
   const mapBosses = CH1_BOSSES.filter((b) => b.mapId === activeMapId);
 
+  const ch2ActiveMap = CH2_MAP_DEFINITIONS.find((m) => m.mapId === ch2ActiveMapId) ?? CH2_MAP_DEFINITIONS[0];
+  const ch2MapNodes = CH2_EXPLORATION_NODES.filter((n) => n.mapId === ch2ActiveMapId);
+  const ch2MapMainQuests = CH2_MAIN_QUESTS.filter((q) => q.mapId === ch2ActiveMapId);
+  const ch2MapSideQuests = CH2_SIDE_QUESTS.filter((q) => q.mapId === ch2ActiveMapId);
+  const ch2MapHiddenEvents = CH2_HIDDEN_EVENTS.filter((e) => e.mapId === ch2ActiveMapId);
+  const ch2MapRepeatEvents = CH2_REPEATABLE_EVENTS.filter((e) => e.mapId === ch2ActiveMapId);
+  const ch2MapMonsters = CH2_MONSTERS.filter((m) => m.mapId === ch2ActiveMapId);
+  const ch2MapBosses = CH2_BOSSES.filter((b) => b.mapId === ch2ActiveMapId);
+
   return (
     <div className="v13-grid" data-testid="v13-page-worlds-atlas">
+      <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-atlas-chapter-switcher">
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            <button
+              type="button"
+              className="v13-btn"
+              data-testid="v13-atlas-chapter-tab-1"
+              style={{ fontWeight: activeChapterTab === 'ch1' ? 700 : 400 }}
+              onClick={() => setActiveChapterTab('ch1')}
+            >
+              第一篇「高原余烬」(XIII-01～04 · OPEN)
+            </button>
+            <button
+              type="button"
+              className="v13-btn"
+              data-testid="v13-atlas-chapter-tab-2"
+              style={{ fontWeight: activeChapterTab === 'ch2' ? 700 : 400 }}
+              onClick={() => setActiveChapterTab('ch2')}
+            >
+              第二篇「万古岁月」(XIII-05～08 · OPEN)
+            </button>
+          </div>
+          <div style={{ fontSize: '0.8rem', opacity: 0.85 }}>
+            全卷 8 篇 · 32 正式地图 / 464 正式节点 + 8 隐藏地图 / 96 节点 = 560 节点 · CONTENT-03～08 与隐藏图仍为 PENDING_CONTENT
+          </div>
+        </div>
+      </div>
+
+      {activeChapterTab === 'ch2' && (
+        <>
+          <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-ch2-authority-summary">
+            <h3>第二篇「万古岁月」实战探索工作台（CONTENT-02 · OPEN）</h3>
+            <div style={{ fontSize: '0.84rem', lineHeight: 1.65 }}>
+              <div>
+                进度：探索节点 {ch2.completedNodeIds.length}/56 · 主线 {ch2.completedMainQuestIds.length}/8 · 支线 {ch2.completedSideQuestIds.length}/10 · 隐藏事件 {ch2.triggeredHiddenEventIds.length}/5 · 权限 {vm.authorityTier} · 境界 {vm.realmStage} · 道果 {vm.daoFruit}
+              </div>
+              <div>
+                界态：{vm.currentWorldState} · 岁月锚点 ANCHOR-01：L{vm.anchorLevels['ANCHOR-01'] ?? 0} · 岁月证明 P03：{vm.proofStates.P03 ?? 'S0'} · XIII-07三态校准：{ch2.xiii07StatesCalibrated.length}/3
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+              {CH2_MAP_DEFINITIONS.map((m) => {
+                const unlocked = ch2.unlockedMapIds.includes(m.mapId);
+                const doneCount = ch2.completedNodeIds.filter((id) =>
+                  CH2_EXPLORATION_NODES.some((n) => n.nodeId === id && n.mapId === m.mapId)
+                ).length;
+                const isActive = ch2ActiveMapId === m.mapId;
+                return (
+                  <button
+                    key={m.mapId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-ch2-map-tab-${m.mapId}`}
+                    style={{ fontWeight: isActive ? 700 : 400, opacity: unlocked ? 1 : 0.7 }}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH2_ENTER_MAP',
+                        mapId: m.mapId,
+                        txId: `tx_ch2_map_${m.mapId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {m.mapId} {m.name} ({doneCount}/{m.nodeCount}){unlocked ? '' : ' [点击尝试进入]'}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }} data-testid="v13-ch2-world-state-controls">
+              {(['present', 'past', 'future'] as const).map((ws) => (
+                <button
+                  key={ws}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch2-ws-${ws}`}
+                  style={{ fontWeight: vm.currentWorldState === ws ? 700 : 400 }}
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH2_SWITCH_WORLD_STATE',
+                      targetWorldState: ws,
+                      txId: `tx_ch2_ws_${ws}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  切换界态：{ws === 'present' ? '当世' : ws === 'past' ? '过去' : '未来'}
+                </button>
+              ))}
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch2-ws-recover"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH2_RECOVER_WORLD_STATE',
+                    txId: `tx_ch2_ws_recover_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                异常安全归返当世
+              </button>
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch2-nodes-panel">
+            <h3>第二篇探索节点（{ch2ActiveMap.mapId} · {ch2MapNodes.length} 个）</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 320, overflowY: 'auto' }}>
+              {ch2MapNodes.map((n) => {
+                const done = ch2.completedNodeIds.includes(n.nodeId);
+                return (
+                  <div
+                    key={n.nodeId}
+                    data-testid={`v13-ch2-node-${n.nodeId}`}
+                    style={{
+                      padding: '6px 8px',
+                      border: '1px solid rgba(255,255,255,0.12)',
+                      borderRadius: 6,
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: 8,
+                    }}
+                  >
+                    <div style={{ fontSize: '0.8rem' }}>
+                      <div>
+                        <strong>{n.name}</strong> [{n.category}/{n.requiredWorldState}]{n.onlineOnly ? ' ★在线' : ''}
+                      </div>
+                      <div style={{ opacity: 0.8 }}>{n.summary}</div>
+                    </div>
+                    <button
+                      type="button"
+                      className="v13-btn"
+                      data-testid={`v13-btn-ch2-explore-${n.nodeId}`}
+                      disabled={done}
+                      onClick={() =>
+                        onDispatchAction({
+                          type: 'CH2_EXPLORE_NODE',
+                          nodeId: n.nodeId,
+                          txId: `tx_ch2_node_${n.nodeId}_${Date.now()}`,
+                          timestamp: Date.now(),
+                        })
+                      }
+                    >
+                      {done ? '已探索' : '探索'}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch2-quests-panel">
+            <h3>第二篇主线 / 支线 / 隐藏 / 重复事件</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 320, overflowY: 'auto' }}>
+              {ch2MapMainQuests.map((q) => {
+                const done = ch2.completedMainQuestIds.includes(q.questId);
+                return (
+                  <div key={q.questId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                    <span style={{ fontSize: '0.8rem' }}>[主线] {q.title}</span>
+                    <button
+                      type="button"
+                      className="v13-btn"
+                      data-testid={`v13-btn-ch2-mq-${q.questId}`}
+                      disabled={done}
+                      onClick={() =>
+                        onDispatchAction({
+                          type: 'CH2_COMPLETE_MAIN_QUEST',
+                          questId: q.questId,
+                          txId: `tx_ch2_mq_${q.questId}_${Date.now()}`,
+                          timestamp: Date.now(),
+                        })
+                      }
+                    >
+                      {done ? '已完成' : '提交主线'}
+                    </button>
+                  </div>
+                );
+              })}
+              {ch2MapSideQuests.map((q) => {
+                const done = ch2.completedSideQuestIds.includes(q.questId);
+                return (
+                  <div key={q.questId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                    <span style={{ fontSize: '0.8rem' }}>[支线] {q.title}</span>
+                    <button
+                      type="button"
+                      className="v13-btn"
+                      data-testid={`v13-btn-ch2-sq-${q.questId}`}
+                      disabled={done}
+                      onClick={() =>
+                        onDispatchAction({
+                          type: 'CH2_COMPLETE_SIDE_QUEST',
+                          questId: q.questId,
+                          txId: `tx_ch2_sq_${q.questId}_${Date.now()}`,
+                          timestamp: Date.now(),
+                        })
+                      }
+                    >
+                      {done ? '已完成' : '完成支线'}
+                    </button>
+                  </div>
+                );
+              })}
+              {ch2MapHiddenEvents.map((e) => {
+                const done = ch2.triggeredHiddenEventIds.includes(e.eventId);
+                return (
+                  <div key={e.eventId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                    <span style={{ fontSize: '0.8rem' }}>[隐藏] {e.title}</span>
+                    <button
+                      type="button"
+                      className="v13-btn"
+                      data-testid={`v13-btn-ch2-he-${e.eventId}`}
+                      disabled={done}
+                      onClick={() =>
+                        onDispatchAction({
+                          type: 'CH2_TRIGGER_HIDDEN_EVENT',
+                          eventId: e.eventId,
+                          txId: `tx_ch2_he_${e.eventId}_${Date.now()}`,
+                          timestamp: Date.now(),
+                        })
+                      }
+                    >
+                      {done ? '已触发' : '触发隐藏'}
+                    </button>
+                  </div>
+                );
+              })}
+              {ch2MapRepeatEvents.map((e) => (
+                <div key={e.eventId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                  <span style={{ fontSize: '0.8rem' }}>[重复×{ch2.repeatableEventCounts[e.eventId] ?? 0}] {e.title}</span>
+                  <button
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch2-re-${e.eventId}`}
+                    onClick={() => {
+                      const nextCycle = repeatCycle + 1;
+                      setRepeatCycle(nextCycle);
+                      onDispatchAction({
+                        type: 'CH2_RUN_REPEATABLE_EVENT',
+                        eventId: e.eventId,
+                        cycleKey: `ch2_cycle_${nextCycle}_${Date.now()}`,
+                        txId: `tx_ch2_re_${e.eventId}_${nextCycle}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      });
+                    }}
+                  >
+                    执行采晶
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch2-combat-progression-panel">
+            <h3>第二篇战斗、锚点、岁月证明 P03 与 T02 突破</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {ch2MapBosses.map((b) => {
+                const firstCleared = vm.bossFirstClear.includes(b.bossId);
+                return (
+                  <div
+                    key={b.bossId}
+                    style={{
+                      padding: '6px 8px',
+                      border: '1px solid rgba(255,215,120,0.3)',
+                      borderRadius: 6,
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: 6,
+                    }}
+                  >
+                    <div style={{ fontSize: '0.8rem' }}>
+                      <strong>{b.bossId} · {b.name}</strong>（{b.phases.map((p) => p.name).join(' → ')}）
+                    </div>
+                    <button
+                      type="button"
+                      className="v13-btn"
+                      data-testid={`v13-btn-ch2-boss-${b.bossId}`}
+                      onClick={() =>
+                        onDispatchAction({
+                          type: 'CH2_FIGHT_TARGET',
+                          targetId: b.bossId,
+                          isBoss: true,
+                          txId: `tx_ch2_boss_${b.bossId}_${Date.now()}`,
+                          timestamp: Date.now(),
+                        })
+                      }
+                    >
+                      {firstCleared ? '复战首领' : '挑战首领'}
+                    </button>
+                  </div>
+                );
+              })}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {ch2MapMonsters.map((m) => (
+                  <button
+                    key={m.monsterId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch2-mob-${m.monsterId}`}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH2_FIGHT_TARGET',
+                        targetId: m.monsterId,
+                        isBoss: false,
+                        txId: `tx_ch2_mob_${m.monsterId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    [{m.tierLabel}] {m.name}
+                  </button>
+                ))}
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+                <button
+                  type="button"
+                  className="v13-btn"
+                  data-testid="v13-btn-ch2-anchor-q2"
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH2_COMPLETE_ANCHOR_Q2',
+                      txId: `tx_ch2_q2_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  铸就岁月锚点 L1 晋升 Q2
+                </button>
+                <button
+                  type="button"
+                  className="v13-btn"
+                  data-testid="v13-btn-ch2-p03-s1"
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH2_ADVANCE_PROOF_P03',
+                      targetState: 'S1',
+                      txId: `tx_ch2_p03_s1_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  凝聚岁月证明 P03(S1)
+                </button>
+                <button
+                  type="button"
+                  className="v13-btn"
+                  data-testid="v13-btn-ch2-p03-s2"
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH2_ADVANCE_PROOF_P03',
+                      targetState: 'S2',
+                      txId: `tx_ch2_p03_s2_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  凝实岁月证明 P03(S2)
+                </button>
+                <button
+                  type="button"
+                  className="v13-btn"
+                  data-testid="v13-btn-ch2-trial-q3"
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH2_COMPLETE_TIME_TRIAL_Q3',
+                      txId: `tx_ch2_q3_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  完成岁月试炼晋升 Q3
+                </button>
+                <button
+                  type="button"
+                  className="v13-btn"
+                  data-testid="v13-btn-ch2-claim-dfs02"
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH2_CLAIM_DAO_FRUIT_DF_S02',
+                      txId: `tx_ch2_dfs02_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  领取 DF_S02 (+26道果)
+                </button>
+                <button
+                  type="button"
+                  className="v13-btn"
+                  data-testid="v13-btn-ch2-breakthrough-t02"
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH2_EXECUTE_T02_BREAKTHROUGH',
+                      txId: `tx_ch2_t02_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  突破至 T02 超脱入门·前期
+                </button>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
+                {CH2_OPTIONAL_SINKS.map((sink) => (
+                  <button
+                    key={sink.sinkId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch2-sink-${sink.sinkId}`}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH2_PURCHASE_OPTIONAL_SINK',
+                        sinkId: sink.sinkId,
+                        txId: `tx_ch2_sink_${sink.sinkId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    可选消耗：{sink.name}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className="v13-btn"
+                  data-testid="v13-btn-ch2-offline-settle"
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH2_SETTLE_OFFLINE_AUTO',
+                      nowMs: Date.now() + 6 * 3_600_000,
+                      strategy: selectedStrategy,
+                      txId: `tx_ch2_offline_${Date.now()}`,
+                    })
+                  }
+                >
+                  模拟 6h 离线结算
+                </button>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+
+      {activeChapterTab === 'ch1' && (
+        <>
       <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-atlas-authority-summary">
         <h3>第一篇「高原余烬」实战探索工作台（CONTENT-01 · OPEN）</h3>
         <div style={{ fontSize: '0.84rem', lineHeight: 1.65 }}>
@@ -435,6 +906,8 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
           </div>
         )}
       </div>
+        </>
+      )}
 
       {vm.contentContracts.map((c) => (
         <div key={c.stageId} className="v13-card" data-testid={`v13-chapter-card-${c.stageId}`}>
@@ -460,21 +933,32 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
               type="button"
               className="v13-btn"
               data-testid={`v13-btn-enter-${c.mapIds[0]}`}
-              onClick={() =>
-                c.status === 'OPEN'
-                  ? onDispatchAction({
-                      type: 'CH1_SWITCH_MAP',
-                      mapId: c.mapIds[0],
-                      txId: `tx_ui_enter_${c.mapIds[0]}_${Date.now()}`,
-                      timestamp: Date.now(),
-                    })
-                  : onDispatchAction({
-                      type: 'ENTER_MAP',
-                      mapId: c.mapIds[0],
-                      txId: `tx_ui_enter_${c.mapIds[0]}_${Date.now()}`,
-                      timestamp: Date.now(),
-                    })
-              }
+              onClick={() => {
+                if (c.stageId === 'CONTENT-01') {
+                  setActiveChapterTab('ch1');
+                  onDispatchAction({
+                    type: 'CH1_SWITCH_MAP',
+                    mapId: c.mapIds[0],
+                    txId: `tx_ui_enter_${c.mapIds[0]}_${Date.now()}`,
+                    timestamp: Date.now(),
+                  });
+                } else if (c.stageId === 'CONTENT-02') {
+                  setActiveChapterTab('ch2');
+                  onDispatchAction({
+                    type: 'CH2_ENTER_MAP',
+                    mapId: c.mapIds[0] as V13Ch2MapId,
+                    txId: `tx_ui_enter_${c.mapIds[0]}_${Date.now()}`,
+                    timestamp: Date.now(),
+                  });
+                } else {
+                  onDispatchAction({
+                    type: 'ENTER_MAP',
+                    mapId: c.mapIds[0],
+                    txId: `tx_ui_enter_${c.mapIds[0]}_${Date.now()}`,
+                    timestamp: Date.now(),
+                  });
+                }
+              }}
             >
               {c.status === 'OPEN' ? `前往 ${c.mapIds[0]}` : `校验入口 ${c.mapIds[0]} (未开放)`}
             </button>

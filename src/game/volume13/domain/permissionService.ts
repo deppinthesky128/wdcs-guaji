@@ -19,7 +19,7 @@ export interface V13PermissionGrantEventDef {
   readonly taskOrTrialId: string;
   readonly requiredCompletionVoucher: string;
   readonly sourceKind: 'entry' | 'research' | 'anchor' | 'trial' | 'causal_tree' | 'converge' | 'dao_construct' | 'proof' | 't12_breakthrough' | 'fb01_first_clear';
-  readonly openStatus: 'OPEN_IN_IMPL1' | 'OPEN_IN_CONTENT_01' | 'PENDING_CONTENT';
+  readonly openStatus: 'OPEN_IN_IMPL1' | 'OPEN_IN_CONTENT_01' | 'OPEN_IN_CONTENT_02' | 'PENDING_CONTENT';
   readonly openInImpl1: boolean;
   readonly requiresHiddenContent: false;
   readonly description: string;
@@ -45,8 +45,8 @@ export interface V13PermissionGrantEventDef {
 export const V13_PERMISSION_EVENT_REGISTRY: readonly V13PermissionGrantEventDef[] = [
   { permission: 'Q0', eventId: 'V13_FORMAL_ENTRY', mapId: 'V12_GRADUATION', taskOrTrialId: 'ENTRY_V13_FORMAL', requiredCompletionVoucher: 'VOUCHER:Q0:V13_FORMAL_ENTRY', sourceKind: 'entry', openStatus: 'OPEN_IN_IMPL1', openInImpl1: true, requiresHiddenContent: false, description: '正式入卷' },
   { permission: 'Q1', eventId: 'EVT_V13_Q1_CH1_CORE_RESEARCH', mapId: 'XIII-01~04', taskOrTrialId: 'RESEARCH_CH1_CORE', requiredCompletionVoucher: 'VOUCHER:Q1:CH1_CORE_RESEARCH', sourceKind: 'research', openStatus: 'OPEN_IN_CONTENT_01', openInImpl1: false, requiresHiddenContent: false, description: '第一篇核心研究' },
-  { permission: 'Q2', eventId: 'EVT_V13_Q2_XIII05_TIME_ANCHOR', mapId: 'XIII-05', taskOrTrialId: 'ANCHOR_XIII05_TIME', requiredCompletionVoucher: 'VOUCHER:Q2:XIII05_TIME_ANCHOR', sourceKind: 'anchor', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-05岁月锚点' },
-  { permission: 'Q3', eventId: 'EVT_V13_Q3_XIII08_TIME_TRIAL', mapId: 'XIII-08', taskOrTrialId: 'TRIAL_XIII08_TIME', requiredCompletionVoucher: 'VOUCHER:Q3:XIII08_TIME_TRIAL', sourceKind: 'trial', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-08岁月试炼' },
+  { permission: 'Q2', eventId: 'EVT_V13_Q2_XIII05_TIME_ANCHOR', mapId: 'XIII-05', taskOrTrialId: 'ANCHOR_XIII05_TIME', requiredCompletionVoucher: 'VOUCHER:Q2:XIII05_TIME_ANCHOR', sourceKind: 'anchor', openStatus: 'OPEN_IN_CONTENT_02', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-05岁月锚点' },
+  { permission: 'Q3', eventId: 'EVT_V13_Q3_XIII08_TIME_TRIAL', mapId: 'XIII-08', taskOrTrialId: 'TRIAL_XIII08_TIME', requiredCompletionVoucher: 'VOUCHER:Q3:XIII08_TIME_TRIAL', sourceKind: 'trial', openStatus: 'OPEN_IN_CONTENT_02', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-08岁月试炼' },
   { permission: 'Q4', eventId: 'EVT_V13_Q4_XIII09_CAUSAL_TREE', mapId: 'XIII-09', taskOrTrialId: 'SYSTEM_XIII09_CAUSAL_TREE', requiredCompletionVoucher: 'VOUCHER:Q4:XIII09_CAUSAL_TREE', sourceKind: 'causal_tree', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-09因果树' },
   { permission: 'Q5', eventId: 'EVT_V13_Q5_XIII12_CAUSAL_CONVERGE', mapId: 'XIII-12', taskOrTrialId: 'TRIAL_XIII12_CAUSAL_CONVERGE', requiredCompletionVoucher: 'VOUCHER:Q5:XIII12_CAUSAL_CONVERGE', sourceKind: 'converge', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-12因果收束' },
   { permission: 'Q6', eventId: 'EVT_V13_Q6_XIII13_DAO_CONSTRUCT', mapId: 'XIII-13', taskOrTrialId: 'SYSTEM_XIII13_DAO_CONSTRUCT', requiredCompletionVoucher: 'VOUCHER:Q6:XIII13_DAO_CONSTRUCT', sourceKind: 'dao_construct', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-13大道构筑' },
@@ -179,7 +179,10 @@ export function grantV13Permission(
     };
   }
 
-  const isOpenFormalPermission = eventDef.openStatus === 'OPEN_IN_IMPL1' || eventDef.openStatus === 'OPEN_IN_CONTENT_01';
+  const isOpenFormalPermission =
+    eventDef.openStatus === 'OPEN_IN_IMPL1' ||
+    eventDef.openStatus === 'OPEN_IN_CONTENT_01' ||
+    eventDef.openStatus === 'OPEN_IN_CONTENT_02';
   if (!isOpenFormalPermission && !hasValidSeal) {
     return {
       ok: false,

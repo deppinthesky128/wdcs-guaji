@@ -1,0 +1,23 @@
+{
+  "anchor": "D38",
+  "verifiedAt": "2026-12-21T15:45:32.755Z",
+  "seededFromGenuineV12TrueEnding": true,
+  "preCompletedSaveInjected": false,
+  "desktop1440x900": {
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh1Done": "T01 · Q1",
+    "badgeCh1Reload": "T01 · Q1",
+    "passed": true,
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "mobile390x844": {
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh1Done": "T01 · Q1",
+    "badgeCh1Reload": "T01 · Q1",
+    "passed": true,
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "passed": true
+}

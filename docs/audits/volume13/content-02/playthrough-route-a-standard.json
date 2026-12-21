@@ -1,0 +1,137 @@
+{
+  "mode": "A",
+  "finalRealmStage": "T02",
+  "finalAuthorityTier": "Q3",
+  "finalProofP03": "S2",
+  "finalDaoFruit": 52,
+  "preT02Balance": {
+    "dao_origin": 1330,
+    "primal_source": 40,
+    "time_crystal": 45,
+    "karma_shard": 0,
+    "void_essence": 0,
+    "true_self_mark": 0,
+    "world_heart": 0,
+    "transcend_mark": 0
+  },
+  "postT02Balance": {
+    "dao_origin": 1150,
+    "primal_source": 24,
+    "time_crystal": 15,
+    "karma_shard": 0,
+    "void_essence": 0,
+    "true_self_mark": 0,
+    "world_heart": 0,
+    "transcend_mark": 0
+  },
+  "completedNodes": 51,
+  "completedMainQuests": 8,
+  "completedSideQuests": 0,
+  "triggeredHiddenEvents": 0,
+  "chapterClosed": true,
+  "stepCount": 6,
+  "steps": [
+    {
+      "step": "CH1_END_T01",
+      "mapId": "XIII-05",
+      "realmStage": "T01",
+      "authorityTier": "Q1",
+      "currencies": {
+        "dao_origin": 430,
+        "primal_source": 10,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "daoFruit": 26
+    },
+    {
+      "step": "XIII-05_Q2_ANCHOR01_L1",
+      "mapId": "XIII-05",
+      "realmStage": "T01",
+      "authorityTier": "Q2",
+      "currencies": {
+        "dao_origin": 633,
+        "primal_source": 25,
+        "time_crystal": 14,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "daoFruit": 26
+    },
+    {
+      "step": "XIII-06_RB05_CLEARED",
+      "mapId": "XIII-06",
+      "realmStage": "T01",
+      "authorityTier": "Q2",
+      "currencies": {
+        "dao_origin": 842,
+        "primal_source": 31,
+        "time_crystal": 29,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "daoFruit": 26
+    },
+    {
+      "step": "XIII-07_3STATE_RB06_CLEARED",
+      "mapId": "XIII-07",
+      "realmStage": "T01",
+      "authorityTier": "Q2",
+      "currencies": {
+        "dao_origin": 1064,
+        "primal_source": 35,
+        "time_crystal": 41,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "daoFruit": 26
+    },
+    {
+      "step": "XIII-08_PRE_T02",
+      "mapId": "XIII-08",
+      "realmStage": "T01",
+      "authorityTier": "Q3",
+      "currencies": {
+        "dao_origin": 1330,
+        "primal_source": 40,
+        "time_crystal": 45,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "daoFruit": 52
+    },
+    {
+      "step": "CH2_POST_T02_CLOSED",
+      "mapId": "XIII-08",
+      "realmStage": "T02",
+      "authorityTier": "Q3",
+      "currencies": {
+        "dao_origin": 1150,
+        "primal_source": 24,
+        "time_crystal": 15,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "daoFruit": 52
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "sinks": [
+    {
+      "sinkId": "CH2_SINK_ANCHOR_STABILIZER",
+      "name": "岁月锚点稳态晶匣",
+      "description": "可选消耗：强化锚点波纹过滤阵列（不影响主线必经资源下限）。",
+      "costDaoOrigin": 90,
+      "costPrimalSource": 3,
+      "costTimeCrystal": 4
+    },
+    {
+      "sinkId": "CH2_SINK_ECHO_PRISM",
+      "name": "太古残响折光棱镜",
+      "description": "可选消耗：打磨纪元残响观测棱镜，提升次级演武体验。",
+      "costDaoOrigin": 110,
+      "costPrimalSource": 4,
+      "costTimeCrystal": 5
+    },
+    {
+      "sinkId": "CH2_SINK_FUTURE_COMPASS",
+      "name": "未至星轨罗盘",
+      "description": "可选消耗：铸造未至之世观测罗盘，消耗后可通过重复采晶安全恢复。",
+      "costDaoOrigin": 130,
+      "costPrimalSource": 4,
+      "costTimeCrystal": 6
+    }
+  ],
+  "routeCPostSinksAndRecoveryPostT02": {
+    "dao_origin": 942,
+    "primal_source": 19,
+    "time_crystal": 12,
+    "karma_shard": 0,
+    "void_essence": 0,
+    "true_self_mark": 0,
+    "world_heart": 0,
+    "transcend_mark": 0
+  },
+  "allBalancesNonNegative": true,
+  "routeCReachedT02": true
+}

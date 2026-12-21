@@ -1,0 +1,25 @@
+{
+  "anchor": "D37",
+  "verifiedAt": "2026-12-21T15:10:17.836Z",
+  "maps": [
+    {
+      "mapId": "XIII-01",
+      "expectedOfficialName": "高原寂灭之墟",
+      "registryName": "高原寂灭之墟",
+      "contractName": "高原寂灭之墟",
+      "ch1DataName": "高原寂灭之墟",
+      "stableIdUnchanged": true,
+      "allMatch": true
+    },
+    {
+      "mapId": "XIII-04",
+      "expectedOfficialName": "铜棺遗迹",
+      "registryName": "铜棺遗迹",
+      "contractName": "铜棺遗迹",
+      "ch1DataName": "铜棺遗迹",
+      "stableIdUnchanged": true,
+      "allMatch": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,42 @@
+{
+  "realmStage": "T02",
+  "authorityTier": "Q3",
+  "proofP03": "S2",
+  "daoFruit": 52,
+  "auth03QualifiedBeforeUnlock": true,
+  "auth03UnlockedBeforePaidAction": false,
+  "auth03PaidUnlockOk": true,
+  "auth03PaidUpgradeOk": true,
+  "unopenedAuthoritiesBlocked": [
+    {
+      "authorityId": "AUTH-01",
+      "blocked": true,
+      "errorCode": "ERR_CH2_AUTHORITY_NOT_OPEN_IN_CONTENT_02"
+    },
+    {
+      "authorityId": "AUTH-02",
+      "blocked": true,
+      "errorCode": "ERR_CH2_AUTHORITY_NOT_OPEN_IN_CONTENT_02"
+    },
+    {
+      "authorityId": "AUTH-04",
+      "blocked": true,
+      "errorCode": "ERR_CH2_AUTHORITY_NOT_OPEN_IN_CONTENT_02"
+    },
+    {
+      "authorityId": "AUTH-05",
+      "blocked": true,
+      "errorCode": "ERR_CH2_AUTHORITY_NOT_OPEN_IN_CONTENT_02"
+    },
+    {
+      "authorityId": "AUTH-06",
+      "blocked": true,
+      "errorCode": "ERR_CH2_AUTHORITY_NOT_OPEN_IN_CONTENT_02"
+    },
+    {
+      "authorityId": "AUTH-07",
+      "blocked": true,
+      "errorCode": "ERR_CH2_AUTHORITY_NOT_OPEN_IN_CONTENT_02"
+    }
+  ]
+}

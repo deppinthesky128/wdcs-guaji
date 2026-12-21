@@ -517,11 +517,11 @@ test('NC-I1-23: Q permission regression (Q3 -> Q2) is forbidden', () => {
 
 test('NC-I1-24: Unopened chapter/budget-placeholder event cannot grant Q permission in formal call', () => {
   const { host } = enterFreshV13Host('NoUnopenedPerm');
-  host.volume13!.authorityTier = 'Q1';
+  host.volume13!.authorityTier = 'Q3';
   const r = grantV13Permission(host.volume13!, {
-    targetPermission: 'Q2',
-    sourceEventId: 'EVT_V13_Q2_XIII05_TIME_ANCHOR',
-    completionVoucher: 'VOUCHER:Q2:XIII05_TIME_ANCHOR',
+    targetPermission: 'Q4',
+    sourceEventId: 'EVT_V13_Q4_XIII09_CAUSAL_TREE',
+    completionVoucher: 'VOUCHER:Q4:XIII09_CAUSAL_TREE',
     txId: 'tx_nc24',
     timestamp: NOW + 10,
   });

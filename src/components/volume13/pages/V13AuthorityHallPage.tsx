@@ -27,6 +27,8 @@ export const V13AuthorityHallPage: React.FC<Props> = ({
       <h3>超脱权能与道域</h3>
       <div style={{ fontSize: '0.86rem', lineHeight: 1.7 }}>
         <div>已解锁权能：{state.authoritiesAndProofs.unlockedAuthorities?.length ?? 0}</div>
+        <div>岁月证明 P03：{state.authoritiesAndProofs.proofStates?.P03 ?? 'S0'}</div>
+        <div>逆岁权能(AUTH-03)研究资格：{state.ch2Content?.auth03Qualified ? '已取得（可付费解锁/升级）' : '未取得（需 XIII-08 逆岁研究）'}</div>
         <div>当前激活超脱道域：{state.domainsState.activeDomainId ?? '未开启'}</div>
         <div>权能统一认证：{state.authoritiesAndProofs.unificationCertCompleted ? '已完成' : '未完成'}</div>
         {readOnlyPreview && <div style={{ opacity: 0.78 }}>（只读预览：权能养成与道域切换需对应权限）</div>}
@@ -40,13 +42,13 @@ export const V13AuthorityHallPage: React.FC<Props> = ({
             onDispatchAction({
               type: 'GROW_AUTHORITY',
               mode: 'unlock',
-              authorityId: 'AUTH_TIME',
+              authorityId: 'AUTH-03',
               txId: `tx_ui_auth_${Date.now()}`,
               timestamp: Date.now(),
             })
           }
         >
-          解锁时间权能
+          解锁逆岁权能(AUTH-03)
         </button>
         <button
           type="button"

@@ -70,12 +70,18 @@ export const V13OverviewPage: React.FC<Props> = ({
                       txId: `tx_ui_ch1_bt_T01_${Date.now()}`,
                       timestamp: Date.now(),
                     })
-                  : onDispatchAction({
-                      type: 'REALM_BREAKTHROUGH',
-                      targetStage: nextStage,
-                      txId: `tx_ui_bt_${nextStage}_${Date.now()}`,
-                      timestamp: Date.now(),
-                    })
+                  : vm.realmStage === 'T01'
+                    ? onDispatchAction({
+                        type: 'CH2_EXECUTE_T02_BREAKTHROUGH',
+                        txId: `tx_ui_ch2_bt_T02_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    : onDispatchAction({
+                        type: 'REALM_BREAKTHROUGH',
+                        targetStage: nextStage,
+                        txId: `tx_ui_bt_${nextStage}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
               }
             >
               手动突破至 {nextStage}
@@ -91,6 +97,16 @@ export const V13OverviewPage: React.FC<Props> = ({
           >
             自动探索：{automationConfig.enabled ? '已开启' : '已关闭'}
           </button>
+        </div>
+      </div>
+
+      <div className="v13-card" data-testid="v13-ch2-overview-card">
+        <h3>第二篇「万古岁月」进度总览（OPEN）</h3>
+        <div style={{ fontSize: '0.85rem', lineHeight: 1.7 }}>
+          <div>当前所在地图：{vm.ch2Content.activeMapId}（已解锁 {vm.ch2Content.unlockedMapIds.length} / 4 张正式地图）</div>
+          <div>当前世界状态：{vm.currentWorldState} · 岁月锚点 ANCHOR-01：L{vm.anchorLevels['ANCHOR-01'] ?? 0}</div>
+          <div>探索节点：{vm.ch2Content.completedNodeIds.length} / 56 · 主线：{vm.ch2Content.completedMainQuestIds.length} / 8 · 支线：{vm.ch2Content.completedSideQuestIds.length} / 10</div>
+          <div>岁月证明 P03：{vm.proofStates.P03 ?? 'S0'} · 第二篇闭环：{vm.ch2Content.chapterClosed ? '已收束' : '进行中'}</div>
         </div>
       </div>
 

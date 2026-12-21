@@ -971,7 +971,7 @@ test('IMPL5-063 [WP-12]: runAndCommitHostFb01Challenge produces OK feedback and 
 
 test('IMPL5-064 [WP-14]: startHostV13CombatOnMap blocks PENDING_CONTENT maps with zero rewards', () => {
   const st = makeUnlockedV13State();
-  const out = startHostV13CombatOnMap(st, 'XIII-05');
+  const out = startHostV13CombatOnMap(st, 'XIII-09');
   assert.equal(out.allowed, false);
   assert.equal(out.rewardsMinted, 0);
   assert.equal(out.feedback.code, 'ERR_CONTENT_PENDING');
@@ -1078,11 +1078,11 @@ test('IMPL5-079 [WP-17]: CONSERVATIVE_RESERVE holds below 75% energy and casts a
   );
 });
 
-test('IMPL5-080 [WP-16]: Automation targeting PENDING_CONTENT map XIII-05 is blocked with 0 rewards', () => {
+test('IMPL5-080 [WP-16]: Automation targeting PENDING_CONTENT map XIII-09 is blocked with 0 rewards', () => {
   const st = makeUnlockedV13State({ authorityTier: 'Q12' });
   const r = runV13AutomationTick(
     st,
-    { enabled: true, exploreStrategy: 'BALANCED_FARM', authorityStrategy: 'BURST_WINDOW_SYNC', targetMapId: 'XIII-05' },
+    { enabled: true, exploreStrategy: 'BALANCED_FARM', authorityStrategy: 'BURST_WINDOW_SYNC', targetMapId: 'XIII-09' },
     { nowMs: 1000, isOnline: true, playerHpPct: 100, authorityEnergyPct: 100, bossCounterWindowActive: false, domainActive: false }
   );
   assert.equal(r.ok, false);
@@ -1111,7 +1111,7 @@ test('IMPL5-082 [WP-18]: Ordinary offline on PENDING_CONTENT map yields strictly
   const r = settleV13OrdinaryOfflineTrack(makeUnlockedV13State(), {
     lastActiveAtMs: t0,
     nowMs: t0 + 12 * 3600_000,
-    activeMapId: 'XIII-05',
+    activeMapId: 'XIII-09',
     baseDaoOriginPerHour: 100,
   });
   assert.equal(r.pendingContentBlocked, true);
@@ -1207,7 +1207,7 @@ test('IMPL5-088 [WP-19]: Host pre-V13 backup and WDCS1 import inspection succeed
 // ============================================================================
 for (let c = 0; c < V13_CONTENT_INTEGRATION_CONTRACTS.length; c++) {
   const contract = V13_CONTENT_INTEGRATION_CONTRACTS[c];
-  const expectOpen = contract.stageId === 'CONTENT-01';
+  const expectOpen = contract.stageId === 'CONTENT-01' || contract.stageId === 'CONTENT-02';
   test(`IMPL5-0${89 + c} [WP-23]: ${contract.stageId} contract gate matches D36 (${expectOpen ? 'OPEN' : 'PENDING_CONTENT'})`, () => {
     assert.equal(contract.status, expectOpen ? 'OPEN' : 'PENDING_CONTENT');
     assert.equal(contract.hostWiringReady, true);

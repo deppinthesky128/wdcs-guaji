@@ -1,0 +1,208 @@
+{
+  "bossId": "CB02",
+  "name": "岁月守望者",
+  "phaseCount": 4,
+  "phases": [
+    {
+      "phase": "P1",
+      "name": "古今交错",
+      "hpShare": 0.2,
+      "mechSec": 8,
+      "mechanicDesc": "交错投影过去与当世攻势，每段严格执行阶段血线截断。",
+      "counterRule": "以岁月锚点 L1 稳固当世坐标，于交错间隙稳定输出。",
+      "transientOnly": true,
+      "modifiesPermanentState": false
+    },
+    {
+      "phase": "P2",
+      "name": "岁月逆流",
+      "hpShare": 0.25,
+      "mechSec": 9,
+      "mechanicDesc": "发动瞬态时间回溯波纹：仅小幅回弹 Boss 瞬态护盾与本场瞬态计时，严禁回滚永久存档、资源账本或已提交事务。",
+      "counterRule": "锚点稳态压制逆流振幅（无需未开放的未来章节权能 AUTH-01 斩道即可合法反制）。",
+      "transientOnly": true,
+      "modifiesPermanentState": false
+    },
+    {
+      "phase": "P3",
+      "name": "未定未来",
+      "hpShare": 0.25,
+      "mechSec": 9,
+      "mechanicDesc": "展开三重未来可能性屏障，若未及时稳住节奏将触发有限瞬态回血（<= 2%）。",
+      "counterRule": "凭 P03 岁月证明共鸣与 T01 构筑爆发击破未定屏障。",
+      "transientOnly": true,
+      "modifiesPermanentState": false
+    },
+    {
+      "phase": "P4",
+      "name": "万古归一",
+      "hpShare": 0.3,
+      "mechSec": 10,
+      "mechanicDesc": "汇聚万古时序展开终极守望检验，考验续航与稳定输出循环。",
+      "counterRule": "维持非递归追击与合法攻速下限节奏完成收束，首胜唯一不可重复领取。",
+      "transientOnly": true,
+      "modifiesPermanentState": false
+    }
+  ],
+  "requiresUnopenedAuth01": false,
+  "standardPanelResult": {
+    "targetId": {
+      "bossId": "CB02",
+      "mapId": "XIII-08",
+      "name": "岁月守望者",
+      "category": "chapter_boss",
+      "tier": "G2",
+      "requiredStage": "T01",
+      "requiredPermission": "Q2",
+      "hpFactor": 8.8,
+      "atkFactor": 0.44,
+      "defFactor": 0.39,
+      "shieldPct": 0.08,
+      "healPct": 0.02,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "古今交错",
+          "hpShare": 0.2,
+          "mechSec": 8,
+          "mechanicDesc": "交错投影过去与当世攻势，每段严格执行阶段血线截断。",
+          "counterRule": "以岁月锚点 L1 稳固当世坐标，于交错间隙稳定输出。",
+          "transientOnly": true,
+          "modifiesPermanentState": false
+        },
+        {
+          "phase": "P2",
+          "name": "岁月逆流",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "mechanicDesc": "发动瞬态时间回溯波纹：仅小幅回弹 Boss 瞬态护盾与本场瞬态计时，严禁回滚永久存档、资源账本或已提交事务。",
+          "counterRule": "锚点稳态压制逆流振幅（无需未开放的未来章节权能 AUTH-01 斩道即可合法反制）。",
+          "transientOnly": true,
+          "modifiesPermanentState": false
+        },
+        {
+          "phase": "P3",
+          "name": "未定未来",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "mechanicDesc": "展开三重未来可能性屏障，若未及时稳住节奏将触发有限瞬态回血（<= 2%）。",
+          "counterRule": "凭 P03 岁月证明共鸣与 T01 构筑爆发击破未定屏障。",
+          "transientOnly": true,
+          "modifiesPermanentState": false
+        },
+        {
+          "phase": "P4",
+          "name": "万古归一",
+          "hpShare": 0.3,
+          "mechSec": 10,
+          "mechanicDesc": "汇聚万古时序展开终极守望检验，考验续航与稳定输出循环。",
+          "counterRule": "维持非递归追击与合法攻速下限节奏完成收束，首胜唯一不可重复领取。",
+          "transientOnly": true,
+          "modifiesPermanentState": false
+        }
+      ],
+      "firstClearDaoOrigin": 36,
+      "firstClearPrimalSource": 2,
+      "firstClearTimeCrystal": 2,
+      "firstClearDaoExp": "2000000",
+      "requiresFutureUnopenedAuthority": false,
+      "frozenAuthorityReconciliationNote": "D33/WP-05/WP-08 权威对账：冻结静态表中 CB02 标注 reqStage=T02/reqQ=Q3 且 AUTH-01(斩道)位于 XIII-16；依据 WP-05/WP-08 正式授权，T01+Q2(完成岁月试炼)即可合法挑战 CB02 并取得 T02 突破前所需资格，且不以未解锁权能作为唯一必需反制。"
+    },
+    "targetName": "未知首领",
+    "isBoss": true,
+    "victory": false,
+    "ticks": 0,
+    "durationSec": 0,
+    "effectiveAps": 1.6129032258064517,
+    "phasesTriggered": [],
+    "hpTruncationsApplied": 0,
+    "followUpsExecuted": 0,
+    "temporalRewindTriggered": false,
+    "permanentStateRolledBack": false,
+    "requiresUnopenedFutureAuthority": false,
+    "playerRemainingHp": 1.8e+32,
+    "enemyRemainingHp": 0,
+    "totalDamageDealt": 0,
+    "allFinite": true
+  },
+  "deepPanelResult": {
+    "targetId": {
+      "bossId": "CB02",
+      "mapId": "XIII-08",
+      "name": "岁月守望者",
+      "category": "chapter_boss",
+      "tier": "G2",
+      "requiredStage": "T01",
+      "requiredPermission": "Q2",
+      "hpFactor": 8.8,
+      "atkFactor": 0.44,
+      "defFactor": 0.39,
+      "shieldPct": 0.08,
+      "healPct": 0.02,
+      "phases": [
+        {
+          "phase": "P1",
+          "name": "古今交错",
+          "hpShare": 0.2,
+          "mechSec": 8,
+          "mechanicDesc": "交错投影过去与当世攻势，每段严格执行阶段血线截断。",
+          "counterRule": "以岁月锚点 L1 稳固当世坐标，于交错间隙稳定输出。",
+          "transientOnly": true,
+          "modifiesPermanentState": false
+        },
+        {
+          "phase": "P2",
+          "name": "岁月逆流",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "mechanicDesc": "发动瞬态时间回溯波纹：仅小幅回弹 Boss 瞬态护盾与本场瞬态计时，严禁回滚永久存档、资源账本或已提交事务。",
+          "counterRule": "锚点稳态压制逆流振幅（无需未开放的未来章节权能 AUTH-01 斩道即可合法反制）。",
+          "transientOnly": true,
+          "modifiesPermanentState": false
+        },
+        {
+          "phase": "P3",
+          "name": "未定未来",
+          "hpShare": 0.25,
+          "mechSec": 9,
+          "mechanicDesc": "展开三重未来可能性屏障，若未及时稳住节奏将触发有限瞬态回血（<= 2%）。",
+          "counterRule": "凭 P03 岁月证明共鸣与 T01 构筑爆发击破未定屏障。",
+          "transientOnly": true,
+          "modifiesPermanentState": false
+        },
+        {
+          "phase": "P4",
+          "name": "万古归一",
+          "hpShare": 0.3,
+          "mechSec": 10,
+          "mechanicDesc": "汇聚万古时序展开终极守望检验，考验续航与稳定输出循环。",
+          "counterRule": "维持非递归追击与合法攻速下限节奏完成收束，首胜唯一不可重复领取。",
+          "transientOnly": true,
+          "modifiesPermanentState": false
+        }
+      ],
+      "firstClearDaoOrigin": 36,
+      "firstClearPrimalSource": 2,
+      "firstClearTimeCrystal": 2,
+      "firstClearDaoExp": "2000000",
+      "requiresFutureUnopenedAuthority": false,
+      "frozenAuthorityReconciliationNote": "D33/WP-05/WP-08 权威对账：冻结静态表中 CB02 标注 reqStage=T02/reqQ=Q3 且 AUTH-01(斩道)位于 XIII-16；依据 WP-05/WP-08 正式授权，T01+Q2(完成岁月试炼)即可合法挑战 CB02 并取得 T02 突破前所需资格，且不以未解锁权能作为唯一必需反制。"
+    },
+    "targetName": "未知首领",
+    "isBoss": true,
+    "victory": false,
+    "ticks": 0,
+    "durationSec": 0,
+    "effectiveAps": 1.6129032258064517,
+    "phasesTriggered": [],
+    "hpTruncationsApplied": 0,
+    "followUpsExecuted": 0,
+    "temporalRewindTriggered": false,
+    "permanentStateRolledBack": false,
+    "requiresUnopenedFutureAuthority": false,
+    "playerRemainingHp": 1.8e+32,
+    "enemyRemainingHp": 0,
+    "totalDamageDealt": 0,
+    "allFinite": true
+  }
+}

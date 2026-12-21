@@ -1,0 +1,320 @@
+{
+  "stages": [
+    {
+      "stageId": "CONTENT-01",
+      "gate": {
+        "allowed": true,
+        "status": "OPEN",
+        "stageId": "CONTENT-01",
+        "mapKind": "official",
+        "rewardMintingAllowed": true,
+        "reason": "OPEN"
+      }
+    },
+    {
+      "stageId": "CONTENT-02",
+      "gate": {
+        "allowed": true,
+        "status": "OPEN",
+        "stageId": "CONTENT-02",
+        "mapKind": "official",
+        "rewardMintingAllowed": true,
+        "reason": "OPEN"
+      }
+    },
+    {
+      "stageId": "CONTENT-03",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-03",
+        "mapKind": "official",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "CONTENT-03 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章节内容或发放章节奖励。"
+      }
+    },
+    {
+      "stageId": "CONTENT-04",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-04",
+        "mapKind": "official",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "CONTENT-04 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章节内容或发放章节奖励。"
+      }
+    },
+    {
+      "stageId": "CONTENT-05",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-05",
+        "mapKind": "official",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "CONTENT-05 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章节内容或发放章节奖励。"
+      }
+    },
+    {
+      "stageId": "CONTENT-06",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-06",
+        "mapKind": "official",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "CONTENT-06 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章节内容或发放章节奖励。"
+      }
+    },
+    {
+      "stageId": "CONTENT-07",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-07",
+        "mapKind": "official",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "CONTENT-07 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章节内容或发放章节奖励。"
+      }
+    },
+    {
+      "stageId": "CONTENT-08",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-08",
+        "mapKind": "official",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "CONTENT-08 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章节内容或发放章节奖励。"
+      }
+    }
+  ],
+  "hiddenMaps": [
+    {
+      "mapId": "XIII-H01",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-02",
+        "mapKind": "hidden",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "独立隐藏地图 XIII-H01（荒天帝道场，归属 CONTENT-02）处于 PENDING_CONTENT 状态，严禁提前产奖。"
+      }
+    },
+    {
+      "mapId": "XIII-H02",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-03",
+        "mapKind": "hidden",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "独立隐藏地图 XIII-H02（天帝故土，归属 CONTENT-03）处于 PENDING_CONTENT 状态，严禁提前产奖。"
+      }
+    },
+    {
+      "mapId": "XIII-H03",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-04",
+        "mapKind": "hidden",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "独立隐藏地图 XIII-H03（楚天帝轮回地，归属 CONTENT-04）处于 PENDING_CONTENT 状态，严禁提前产奖。"
+      }
+    },
+    {
+      "mapId": "XIII-H04",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-07",
+        "mapKind": "hidden",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "独立隐藏地图 XIII-H04（三帝论道之地，归属 CONTENT-07）处于 PENDING_CONTENT 状态，严禁提前产奖。"
+      }
+    },
+    {
+      "mapId": "XIII-H05",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-05",
+        "mapKind": "hidden",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "独立隐藏地图 XIII-H05（石罐原初秘境，归属 CONTENT-05）处于 PENDING_CONTENT 状态，严禁提前产奖。"
+      }
+    },
+    {
+      "mapId": "XIII-H06",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-06",
+        "mapKind": "hidden",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "独立隐藏地图 XIII-H06（铜棺三世梦境，归属 CONTENT-06）处于 PENDING_CONTENT 状态，严禁提前产奖。"
+      }
+    },
+    {
+      "mapId": "XIII-H07",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-07",
+        "mapKind": "hidden",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "独立隐藏地图 XIII-H07（无名者的故乡，归属 CONTENT-07）处于 PENDING_CONTENT 状态，严禁提前产奖。"
+      }
+    },
+    {
+      "mapId": "XIII-H08",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-08",
+        "mapKind": "hidden",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "独立隐藏地图 XIII-H08（万古长生殿，归属 CONTENT-08）处于 PENDING_CONTENT 状态，严禁提前产奖。"
+      }
+    }
+  ],
+  "forbiddenIdsSample": [
+    {
+      "mapId": "XIII-33",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": null,
+        "mapKind": "forbidden",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_FORBIDDEN_MAP_ID",
+        "reason": "地图 XIII-33 属于非法禁止编号（XIII-33～XIII-40 已被 D27 废止），严禁接入或产奖。"
+      }
+    },
+    {
+      "mapId": "XIII-36",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": null,
+        "mapKind": "forbidden",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_FORBIDDEN_MAP_ID",
+        "reason": "地图 XIII-36 属于非法禁止编号（XIII-33～XIII-40 已被 D27 废止），严禁接入或产奖。"
+      }
+    },
+    {
+      "mapId": "XIII-40",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": null,
+        "mapKind": "forbidden",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_FORBIDDEN_MAP_ID",
+        "reason": "地图 XIII-40 属于非法禁止编号（XIII-33～XIII-40 已被 D27 废止），严禁接入或产奖。"
+      }
+    }
+  ],
+  "content01Readiness": {
+    "stageId": "CONTENT-01",
+    "title": "第一篇·高原余烬",
+    "maps": [
+      {
+        "mapId": "XIII-01",
+        "name": "高原寂灭之墟",
+        "unlockStage": "T00"
+      },
+      {
+        "mapId": "XIII-02",
+        "name": "黑暗祭坛残界",
+        "unlockStage": "T00"
+      },
+      {
+        "mapId": "XIII-03",
+        "name": "万古无声之地",
+        "unlockStage": "T00"
+      },
+      {
+        "mapId": "XIII-04",
+        "name": "铜棺遗迹",
+        "unlockStage": "T00"
+      }
+    ],
+    "realmTransition": "T00->T01",
+    "permissionTransition": "Q0->Q1",
+    "q1GrantEventId": "EVT_V13_Q1_CH1_CORE_RESEARCH",
+    "chapterBossId": "CB01",
+    "chapterBossName": "原初残念",
+    "lawfulDaoFruitSource": "DF_S01",
+    "lawfulDaoFruitAmount": 26,
+    "lawfulResourceSources": [
+      "dao_origin",
+      "primal_source"
+    ],
+    "contentStatus": "OPEN",
+    "rewardMintingAllowed": true
+  },
+  "content02Readiness": {
+    "stageId": "CONTENT-02",
+    "chapterNumber": 2,
+    "title": "第二篇·万古岁月",
+    "officialMaps": [
+      {
+        "mapId": "XIII-05",
+        "name": "岁月长河彼岸",
+        "unlockStage": "T01"
+      },
+      {
+        "mapId": "XIII-06",
+        "name": "太古纪元源头",
+        "unlockStage": "T01"
+      },
+      {
+        "mapId": "XIII-07",
+        "name": "当世诸天投影",
+        "unlockStage": "T01"
+      },
+      {
+        "mapId": "XIII-08",
+        "name": "未至之世",
+        "unlockStage": "T01"
+      }
+    ],
+    "realmTransition": "T01->T02",
+    "permissionTransition": "Q1->Q2->Q3",
+    "q2GrantEventId": "EVT_V13_Q2_XIII05_TIME_ANCHOR",
+    "q3GrantEventId": "EVT_V13_Q3_XIII08_TIME_TRIAL",
+    "proofId": "P03",
+    "proofEvents": [
+      "EVT_PROOF_P03_S1",
+      "EVT_PROOF_P03_S2"
+    ],
+    "chapterBossId": "CB02",
+    "chapterBossName": "岁月守望者",
+    "lawfulDaoFruitSource": "DF_S02",
+    "lawfulDaoFruitAmount": 26,
+    "lawfulResourceSources": [
+      "dao_origin",
+      "primal_source",
+      "time_crystal"
+    ],
+    "contentStatus": "OPEN",
+    "rewardMintingAllowed": true
+  }
+}

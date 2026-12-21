@@ -868,7 +868,7 @@ test('NC-I0R1-29 [P2-01]: txEngine directly rejects budget-placeholder claims un
     actionType: 'BOSS_FIRST_CLEAR',
     timestamp: 100,
     rewards: { dao_origin: 200 },
-    permanentClaim: { category: 'bossFirstClear', claimId: 'RB04' },
+    permanentClaim: { category: 'bossFirstClear', claimId: 'RB07' },
   });
   assert.equal(blockedBoss.ok, false);
   assert.equal(blockedBoss.errorCode, 'TX_ERR_BUDGET_PLACEHOLDER_FORBIDDEN');

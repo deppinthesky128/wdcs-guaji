@@ -11,10 +11,15 @@ import {
   Volume13State,
   V13PermissionLevel,
   V13Ch1ContentState,
+  V13Ch2ContentState,
+  V13WorldStateMode,
+  V13AnchorLevel,
+  V13ProofState,
   V13_HOST_EQUIPMENT_SLOT_IDS,
   V13HostEquipmentSlotId,
 } from '../types';
 import { getCh1ContentState } from '../content/ch1/ch1Engine';
+import { getCh2ContentState } from '../content/ch2/ch2Engine';
 import { V13_STAGE_CONFIG_MAP } from '../domain/realmConfig';
 import {
   evaluateV13EntryEligibility,
@@ -167,6 +172,11 @@ export interface V13UiViewModel {
   readonly currencies: Volume13State['currencies'];
   readonly bossFirstClear: readonly string[];
   readonly ch1Content: V13Ch1ContentState;
+  readonly ch2Content: V13Ch2ContentState;
+  readonly currentWorldState: V13WorldStateMode;
+  readonly anchorLevels: Readonly<Record<string, V13AnchorLevel>>;
+  readonly proofStates: Readonly<Record<string, V13ProofState>>;
+  readonly unlockedAuthorities: readonly string[];
   readonly pages: readonly V13PageAccessState[];
   readonly contentContracts: readonly V13ContentStageContract[];
   readonly hiddenMaps: readonly V13HiddenMapEntry[];
@@ -274,6 +284,11 @@ export function buildV13UiViewModel(
     currencies: { ...state.currencies },
     bossFirstClear: [...(state.permanentClaims?.bossFirstClear ?? [])],
     ch1Content: getCh1ContentState(state),
+    ch2Content: getCh2ContentState(state),
+    currentWorldState: state.worldExploration.currentWorldState,
+    anchorLevels: { ...(state.worldExploration.anchorLevels ?? {}) },
+    proofStates: { ...(state.authoritiesAndProofs.proofStates ?? {}) },
+    unlockedAuthorities: [...(state.authoritiesAndProofs.unlockedAuthorities ?? [])],
     pages: evaluateV13NavigationMatrix(state),
     contentContracts: V13_CONTENT_INTEGRATION_CONTRACTS,
     hiddenMaps: V13_HIDDEN_MAP_ENTRIES,

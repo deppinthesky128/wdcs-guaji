@@ -1,0 +1,66 @@
+{
+  "capHours": 24,
+  "strategies": [
+    {
+      "strategy": "mainline_first",
+      "ok": true,
+      "cappedMs": 3600000,
+      "cappedHours": 1,
+      "daoExpGained": "1000000",
+      "daoOriginGained": 5,
+      "timeCrystalGained": 0,
+      "realmUnchanged": true,
+      "permissionUnchanged": true,
+      "proofUnchanged": true
+    },
+    {
+      "strategy": "resource_first",
+      "ok": true,
+      "cappedMs": 3600000,
+      "cappedHours": 1,
+      "daoExpGained": "1000000",
+      "daoOriginGained": 8,
+      "timeCrystalGained": 0,
+      "realmUnchanged": true,
+      "permissionUnchanged": true,
+      "proofUnchanged": true
+    },
+    {
+      "strategy": "dao_first",
+      "ok": true,
+      "cappedMs": 3600000,
+      "cappedHours": 1,
+      "daoExpGained": "1200000",
+      "daoOriginGained": 5,
+      "timeCrystalGained": 0,
+      "realmUnchanged": true,
+      "permissionUnchanged": true,
+      "proofUnchanged": true
+    },
+    {
+      "strategy": "deep_explore",
+      "ok": true,
+      "cappedMs": 3600000,
+      "cappedHours": 1,
+      "daoExpGained": "1050000",
+      "daoOriginGained": 5,
+      "timeCrystalGained": 0,
+      "realmUnchanged": true,
+      "permissionUnchanged": true,
+      "proofUnchanged": true
+    },
+    {
+      "strategy": "free_explore",
+      "ok": true,
+      "cappedMs": 3600000,
+      "cappedHours": 1,
+      "daoExpGained": "1000000",
+      "daoOriginGained": 6,
+      "timeCrystalGained": 0,
+      "realmUnchanged": true,
+      "permissionUnchanged": true,
+      "proofUnchanged": true
+    }
+  ],
+  "clockRollbackRejected": true
+}
