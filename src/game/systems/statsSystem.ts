@@ -1,3 +1,4 @@
+import { getV13RealmPanelMultiplier } from '../volume13/domain/panelService';
 import { COMBAT_STYLES } from '../data/combatStylesData';
 import { ITEMS, RARITY_META } from '../data/items';
 import { ELEMENTS, getRealmByIndex } from '../data/realms';
@@ -1285,6 +1286,35 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     c05PrimordialBonus,
     snapshotStatus: hasValidSnapshot ? 'captured' : 'missing_safe_zero',
   };
+
+  const v13Mult = getV13RealmPanelMultiplier(state.volume13);
+  if (v13Mult.active && (v13Mult.atkMult !== 1 || v13Mult.defMult !== 1 || v13Mult.hpMult !== 1)) {
+    const v13Atk = Math.floor(atk * v13Mult.atkMult);
+    const v13Def = Math.floor(def * v13Mult.defMult);
+    const v13MaxHp = Math.floor(maxHp * v13Mult.hpMult);
+    const v13CombatPower = Math.floor(
+      v13Atk * 3.0 +
+      v13Def * 2.2 +
+      v13MaxHp * 0.25 +
+      swordQiDmg * 2.0 +
+      totalElDmg * 1.8 +
+      coreNoV11.critRate * 250 +
+      coreNoV11.dodgeRate * 200 +
+      coreNoV11.attackSpeed * 60 +
+      coreNoV11.spiritSense * 1.5 +
+      styleSynergyPower
+    );
+    return {
+      ...coreNoV11,
+      atk: v13Atk,
+      def: v13Def,
+      maxHp: v13MaxHp,
+      swordQiDmg,
+      elementDmg,
+      combatPower: v13CombatPower,
+      v12Breakdown,
+    };
+  }
 
   return {
     ...coreNoV11,
