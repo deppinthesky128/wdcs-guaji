@@ -1,0 +1,257 @@
+{
+  "stage": "XIII-IMPL-1-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1-r1",
+  "parentBranch": "origin/test/xiii-impl-1",
+  "parentCommit": "ef78a281317f79e35aa8658b87172cda5375b1b2",
+  "parentTree": "efbad877dc2bf163fd2e2a5e5894d68d243ffd2f",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "verifiedCodeCommit": "bbb2a0c9b03cc19f122db9e63f219d4f99571ade",
+  "generatedAt": "2026-12-21T05:21:56.907Z",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-01",
+  "closedRisks": [
+    "P0-01"
+  ],
+  "reusableModule": "src/game/volume13/domain/growthEventAuthority.ts",
+  "sealModule": "src/game/volume13/domain/authorityToken.ts",
+  "sealMechanism": {
+    "productionDomainSeal": "Symbol-sealed V13DomainAuthoritySeal (non-forgeable across plain objects)",
+    "testFixtureSeal": "Symbol-sealed V13TestFixtureSeal via mintV13TestFixtureSeal / isValidV13TestFixtureSeal",
+    "plainBooleanBypassBlocked": true
+  },
+  "daoFruitContract": {
+    "entryCount": 12,
+    "preT12AuthorizedSum": 285,
+    "t12BreakthroughBonus": 15,
+    "totalAuthorizedAmount": 300,
+    "maxPermanentCap": 300,
+    "entries": [
+      {
+        "eventId": "DF_S01",
+        "amount": 26,
+        "ownerSystemOrMap": "XIII-01~04",
+        "requiredStage": "T00",
+        "requiredPermission": "Q1",
+        "openStatus": "PENDING_CONTENT",
+        "requiresFormalEvent": true
+      },
+      {
+        "eventId": "DF_S02",
+        "amount": 26,
+        "ownerSystemOrMap": "XIII-05~08",
+        "requiredStage": "T01",
+        "requiredPermission": "Q3",
+        "openStatus": "PENDING_CONTENT",
+        "requiresFormalEvent": true
+      },
+      {
+        "eventId": "DF_S03",
+        "amount": 26,
+        "ownerSystemOrMap": "XIII-09~12",
+        "requiredStage": "T02",
+        "requiredPermission": "Q5",
+        "openStatus": "PENDING_CONTENT",
+        "requiresFormalEvent": true
+      },
+      {
+        "eventId": "DF_S04",
+        "amount": 20,
+        "ownerSystemOrMap": "XIII-12_POST",
+        "requiredStage": "T03",
+        "requiredPermission": "Q5",
+        "openStatus": "PENDING_CONTENT",
+        "requiresFormalEvent": true
+      },
+      {
+        "eventId": "DF_S05",
+        "amount": 28,
+        "ownerSystemOrMap": "XIII-13~17",
+        "requiredStage": "T04",
+        "requiredPermission": "Q7",
+        "openStatus": "PENDING_CONTENT",
+        "requiresFormalEvent": true
+      },
+      {
+        "eventId": "DF_S06",
+        "amount": 28,
+        "ownerSystemOrMap": "XIII-18~20",
+        "requiredStage": "T05",
+        "requiredPermission": "Q8",
+        "openStatus": "PENDING_CONTENT",
+        "requiresFormalEvent": true
+      },
+      {
+        "eventId": "DF_S07",
+        "amount": 22,
+        "ownerSystemOrMap": "XIII-21",
+        "requiredStage": "T06",
+        "requiredPermission": "Q8",
+        "openStatus": "PENDING_CONTENT",
+        "requiresFormalEvent": true
+      },
+      {
+        "eventId": "DF_S08",
+        "amount": 28,
+        "ownerSystemOrMap": "XIII-22~24",
+        "requiredStage": "T07",
+        "requiredPermission": "Q9",
+        "openStatus": "PENDING_CONTENT",
+        "requiresFormalEvent": true
+      },
+      {
+        "eventId": "DF_S09",
+        "amount": 26,
+        "ownerSystemOrMap": "XIII-25~27",
+        "requiredStage": "T08",
+        "requiredPermission": "Q9",
+        "openStatus": "PENDING_CONTENT",
+        "requiresFormalEvent": true
+      },
+      {
+        "eventId": "DF_S10",
+        "amount": 25,
+        "ownerSystemOrMap": "XIII-28",
+        "requiredStage": "T09",
+        "requiredPermission": "Q10",
+        "openStatus": "PENDING_CONTENT",
+        "requiresFormalEvent": true
+      },
+      {
+        "eventId": "DF_S11",
+        "amount": 25,
+        "ownerSystemOrMap": "XIII-29",
+        "requiredStage": "T10",
+        "requiredPermission": "Q10",
+        "openStatus": "PENDING_CONTENT",
+        "requiresFormalEvent": true
+      },
+      {
+        "eventId": "DF_S12_PRE",
+        "amount": 5,
+        "ownerSystemOrMap": "XIII-30_PRE",
+        "requiredStage": "T11",
+        "requiredPermission": "Q10",
+        "openStatus": "PENDING_CONTENT",
+        "requiresFormalEvent": true
+      }
+    ]
+  },
+  "proofContract": {
+    "entryCount": 14,
+    "uniqueProofIds": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07"
+    ],
+    "entries": [
+      {
+        "eventId": "EVT_PROOF_P01_S1",
+        "proofId": "P01",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-16",
+        "openStatus": "PENDING_CONTENT"
+      },
+      {
+        "eventId": "EVT_PROOF_P01_S2",
+        "proofId": "P01",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-16",
+        "openStatus": "PENDING_CONTENT"
+      },
+      {
+        "eventId": "EVT_PROOF_P02_S1",
+        "proofId": "P02",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-12",
+        "openStatus": "PENDING_CONTENT"
+      },
+      {
+        "eventId": "EVT_PROOF_P02_S2",
+        "proofId": "P02",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-12",
+        "openStatus": "PENDING_CONTENT"
+      },
+      {
+        "eventId": "EVT_PROOF_P03_S1",
+        "proofId": "P03",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-08",
+        "openStatus": "PENDING_CONTENT"
+      },
+      {
+        "eventId": "EVT_PROOF_P03_S2",
+        "proofId": "P03",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-08",
+        "openStatus": "PENDING_CONTENT"
+      },
+      {
+        "eventId": "EVT_PROOF_P04_S1",
+        "proofId": "P04",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-20",
+        "openStatus": "PENDING_CONTENT"
+      },
+      {
+        "eventId": "EVT_PROOF_P04_S2",
+        "proofId": "P04",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-20",
+        "openStatus": "PENDING_CONTENT"
+      },
+      {
+        "eventId": "EVT_PROOF_P05_S1",
+        "proofId": "P05",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-29",
+        "openStatus": "PENDING_CONTENT"
+      },
+      {
+        "eventId": "EVT_PROOF_P05_S2",
+        "proofId": "P05",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-29",
+        "openStatus": "PENDING_CONTENT"
+      },
+      {
+        "eventId": "EVT_PROOF_P06_S1",
+        "proofId": "P06",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-24",
+        "openStatus": "PENDING_CONTENT"
+      },
+      {
+        "eventId": "EVT_PROOF_P06_S2",
+        "proofId": "P06",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-24",
+        "openStatus": "PENDING_CONTENT"
+      },
+      {
+        "eventId": "EVT_PROOF_P07_S1",
+        "proofId": "P07",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-28",
+        "openStatus": "PENDING_CONTENT"
+      },
+      {
+        "eventId": "EVT_PROOF_P07_S2",
+        "proofId": "P07",
+        "targetState": null,
+        "ownerSystemOrMap": "XIII-28",
+        "openStatus": "PENDING_CONTENT"
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "stage": "XIII-IMPL-1-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1-r1",
+  "parentBranch": "origin/test/xiii-impl-1",
+  "parentCommit": "ef78a281317f79e35aa8658b87172cda5375b1b2",
+  "parentTree": "efbad877dc2bf163fd2e2a5e5894d68d243ffd2f",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "verifiedCodeCommit": "bbb2a0c9b03cc19f122db9e63f219d4f99571ade",
+  "generatedAt": "2026-12-21T05:21:56.907Z",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-06",
+  "closedRisks": [
+    "P2-AUDIT-CONSISTENCY"
+  ],
+  "structuralInvariants": {
+    "historicalRealmsLength": 30,
+    "expectedHistoricalRealmsLength": 30,
+    "noR30R31Added": true
+  },
+  "frozenAuthorityAlignment": {
+    "proofCount": {
+      "frozen": 7,
+      "runtime": 7,
+      "match": true
+    },
+    "proofStates": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "daoFruitCap": {
+      "frozen": 300,
+      "preT12Sum": 285,
+      "t12Bonus": 15,
+      "runtimeGrandTotal": 300,
+      "match": true
+    },
+    "daoExpTotalUnits": {
+      "frozen": "720000000",
+      "runtime": "720000000",
+      "match": true
+    },
+    "breakthroughCopperFeeTotal": {
+      "frozen": 65000,
+      "runtime": 65000,
+      "match": true
+    },
+    "normalOfflineCapMs": {
+      "frozen": 86400000,
+      "runtime": 86400000,
+      "match": true
+    },
+    "breakthroughMaterialsRuntimeSum": {
+      "dao_origin": 8490,
+      "primal_source": 572,
+      "time_crystal": 90,
+      "karma_shard": 120,
+      "void_essence": 250,
+      "true_self_mark": 32,
+      "world_heart": 8,
+      "transcend_mark": 20
+    },
+    "unifyCertTranscendMarkCost": 14,
+    "transcendMarkBalance": {
+      "income": 40,
+      "spend": 34,
+      "surplus": 6
+    },
+    "economyTierBudgetsRuntime": {
+      "normalGraduationDaoOrigin": 26680,
+      "hiddenEndingDaoOrigin": 38450,
+      "deepGraduationDaoOrigin": 76780,
+      "fullCollectionActualPaidDaoOrigin": 272540,
+      "preT12DeterministicTranscendMarkSupply": 40,
+      "normalGraduationTranscendMarkDemand": 34,
+      "normalGraduationTranscendMarkBreakthrough": 20,
+      "normalGraduationTranscendMarkUnifyCert": 14,
+      "normalGraduationTranscendMarkSurplus": 6
+    }
+  },
+  "saveDeltaMeasurements": {
+    "candidateTargetBytes": 20480,
+    "candidateTargetLabel": "20KB (NOT 64KB)",
+    "initialV13StateBytes": 3472,
+    "initialWithinTarget": true,
+    "fullGrowthFixtureBytes": 3472,
+    "fullGrowthWithinTarget": true,
+    "permanentClaimsTruncated": false
+  }
+}

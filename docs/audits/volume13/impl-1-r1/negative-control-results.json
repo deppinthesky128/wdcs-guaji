@@ -1,0 +1,70 @@
+{
+  "stage": "XIII-IMPL-1-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1-r1",
+  "parentBranch": "origin/test/xiii-impl-1",
+  "parentCommit": "ef78a281317f79e35aa8658b87172cda5375b1b2",
+  "parentTree": "efbad877dc2bf163fd2e2a5e5894d68d243ffd2f",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "verifiedCodeCommit": "bbb2a0c9b03cc19f122db9e63f219d4f99571ade",
+  "generatedAt": "2026-12-21T05:20:53.016Z",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-07",
+  "testFile": "src/game/stage_xiii_impl_1_r1_hardening.test.ts",
+  "gateSuiteCommand": "npm run test:v13-gates",
+  "totalV13Gates": 108,
+  "passedV13Gates": 108,
+  "failedV13Gates": 0,
+  "commandVerdict": "COMMAND_PASS",
+  "newHardeningGatesCount": 30,
+  "gateIdRange": "NC-I1R1-01..NC-I1R1-30",
+  "coverageByRisk": {
+    "P0-01": [
+      "NC-I1R1-01",
+      "NC-I1R1-02",
+      "NC-I1R1-03",
+      "NC-I1R1-04",
+      "NC-I1R1-05",
+      "NC-I1R1-06",
+      "NC-I1R1-07"
+    ],
+    "P0-02": [
+      "NC-I1R1-08",
+      "NC-I1R1-09",
+      "NC-I1R1-10",
+      "NC-I1R1-11",
+      "NC-I1R1-12",
+      "NC-I1R1-13"
+    ],
+    "P1-01": [
+      "NC-I1R1-14",
+      "NC-I1R1-15",
+      "NC-I1R1-16",
+      "NC-I1R1-17",
+      "NC-I1R1-18"
+    ],
+    "P1-02": [
+      "NC-I1R1-19",
+      "NC-I1R1-20",
+      "NC-I1R1-21",
+      "NC-I1R1-22",
+      "NC-I1R1-23",
+      "NC-I1R1-24"
+    ],
+    "P1-03": [
+      "NC-I1R1-25",
+      "NC-I1R1-26",
+      "NC-I1R1-27",
+      "NC-I1R1-28"
+    ],
+    "P2-AUDIT-CONSISTENCY": [
+      "NC-I1R1-29",
+      "NC-I1R1-30"
+    ]
+  }
+}

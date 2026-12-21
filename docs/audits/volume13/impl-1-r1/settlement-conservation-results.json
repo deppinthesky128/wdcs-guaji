@@ -1,0 +1,38 @@
+{
+  "stage": "XIII-IMPL-1-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1-r1",
+  "parentBranch": "origin/test/xiii-impl-1",
+  "parentCommit": "ef78a281317f79e35aa8658b87172cda5375b1b2",
+  "parentTree": "efbad877dc2bf163fd2e2a5e5894d68d243ffd2f",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "verifiedCodeCommit": "bbb2a0c9b03cc19f122db9e63f219d4f99571ade",
+  "generatedAt": "2026-12-21T05:20:53.016Z",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-04",
+  "closedRisks": [
+    "P1-02"
+  ],
+  "remainderStorageField": "Volume13State.settlementRemainders",
+  "invariantsVerified": [
+    "Caller-supplied daoExpPerHour / hourlyRewards rejected (NC-I1R1-19)",
+    "Unopened PENDING_CONTENT settlement source rejected without sealed test fixture (NC-I1R1-20)",
+    "Segmented 30m + 30m settlement conserves 100% fractional hourly materials equal to single 60m settlement (NC-I1R1-21)",
+    "Normal offline settlement strictly capped at 86400s (24h) even if elapsed > 72h (NC-I1R1-22)",
+    "simulatedTimeMode cannot bypass formal online settlement authority (NC-I1R1-23)",
+    "Backwards / zero / negative clock delta produces zero reward without corruption (NC-I1R1-24)"
+  ],
+  "verifiedGates": [
+    "NC-I1R1-19",
+    "NC-I1R1-20",
+    "NC-I1R1-21",
+    "NC-I1R1-22",
+    "NC-I1R1-23",
+    "NC-I1R1-24"
+  ]
+}

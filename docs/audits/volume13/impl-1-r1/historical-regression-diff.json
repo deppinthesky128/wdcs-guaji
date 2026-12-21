@@ -1,0 +1,121 @@
+{
+  "stage": "XIII-IMPL-1-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1-r1",
+  "parentBranch": "origin/test/xiii-impl-1",
+  "parentCommit": "ef78a281317f79e35aa8658b87172cda5375b1b2",
+  "parentTree": "efbad877dc2bf163fd2e2a5e5894d68d243ffd2f",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "verifiedCodeCommit": "bbb2a0c9b03cc19f122db9e63f219d4f99571ade",
+  "generatedAt": "2026-12-21T05:20:53.016Z",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-08",
+  "machine": {
+    "nodeVersion": "v24.11.1",
+    "os": "Microsoft Windows 11 专业工作站版",
+    "cpu": "12th Gen Intel(R) Core(TM) i3-12100",
+    "logicalProcessors": 8,
+    "cpuLoadPercentAtStart": 39,
+    "freeMemoryMBAtStart": 7154.4,
+    "totalMemoryMB": 16156.7,
+    "timestampUtc": "2026-12-21T05:10:15.6738320Z",
+    "cpuLoadPercentAtEnd": 14,
+    "completedAtUtc": "2026-12-21T05:12:46.6497668Z"
+  },
+  "verdictTaxonomy": [
+    "COMMAND_PASS",
+    "COMMAND_FAIL_WITH_HISTORICAL_ANCHORS",
+    "REGRESSION_DIFF_PASS",
+    "PERFORMANCE_ANCHOR_UNRESOLVED"
+  ],
+  "commands": {
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 3592.72,
+      "commandVerdict": "COMMAND_PASS"
+    },
+    "lint": {
+      "command": "npm run lint",
+      "exitCode": 1,
+      "durationMs": 2998.48,
+      "baselineTsErrors": 147,
+      "actualTsErrors": 147,
+      "newTsErrors": 0,
+      "commandVerdict": "COMMAND_FAIL_WITH_HISTORICAL_ANCHORS",
+      "regressionVerdict": "REGRESSION_DIFF_PASS"
+    },
+    "test:save-safety": {
+      "command": "npm run test:save-safety",
+      "exitCode": 0,
+      "durationMs": 6132.99,
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "commandVerdict": "COMMAND_PASS"
+    },
+    "test:historical-baselines": {
+      "command": "npm run test:historical-baselines",
+      "exitCode": 0,
+      "durationMs": 666.13,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "commandVerdict": "COMMAND_PASS"
+    },
+    "test:v13-gates": {
+      "command": "npm run test:v13-gates",
+      "exitCode": 0,
+      "durationMs": 6899.82,
+      "tests": 108,
+      "pass": 108,
+      "fail": 0,
+      "commandVerdict": "COMMAND_PASS"
+    },
+    "v12-closure": {
+      "commands": [
+        "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts",
+        "node --import tsx --test src/game/stage_xii_content_06_final_fix.test.ts"
+      ],
+      "exitCode": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "commandVerdict": "COMMAND_PASS"
+    },
+    "test:current-gates": {
+      "command": "npm run test:current-gates",
+      "exitCode": 1,
+      "durationMs": 29874.25,
+      "tests": 300,
+      "pass": 281,
+      "fail": 19,
+      "parentTests": 300,
+      "parentPass": 281,
+      "parentFail": 19,
+      "baselineHistoricalFails": 19,
+      "newRegressions": 0,
+      "commandVerdict": "COMMAND_FAIL_WITH_HISTORICAL_ANCHORS",
+      "regressionVerdict": "REGRESSION_DIFF_PASS"
+    },
+    "npm_test": {
+      "command": "npm test",
+      "exitCode": 1,
+      "durationMs": 68917.48,
+      "tests": 405,
+      "pass": 368,
+      "fail": 37,
+      "baselineDeterministicHistoricalFails": 37,
+      "newDeterministicRegressions": 0,
+      "b33PerfPassedInFullSuite": true,
+      "b34PerfPassedInFullSuite": true,
+      "commandVerdict": "COMMAND_FAIL_WITH_HISTORICAL_ANCHORS",
+      "regressionVerdict": "REGRESSION_DIFF_PASS"
+    }
+  }
+}

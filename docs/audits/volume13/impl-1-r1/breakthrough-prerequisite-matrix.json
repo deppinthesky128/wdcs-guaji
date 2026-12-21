@@ -1,0 +1,226 @@
+{
+  "stage": "XIII-IMPL-1-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1-r1",
+  "parentBranch": "origin/test/xiii-impl-1",
+  "parentCommit": "ef78a281317f79e35aa8658b87172cda5375b1b2",
+  "parentTree": "efbad877dc2bf163fd2e2a5e5894d68d243ffd2f",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "verifiedCodeCommit": "bbb2a0c9b03cc19f122db9e63f219d4f99571ade",
+  "generatedAt": "2026-12-21T05:21:56.907Z",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-03",
+  "closedRisks": [
+    "P1-01"
+  ],
+  "configFile": "src/game/volume13/domain/realmConfig.ts",
+  "validatorFunction": "validateV13BreakthroughPrerequisites",
+  "tierCount": 12,
+  "prerequisites": [
+    {
+      "targetRealm": "T01",
+      "requiredMapId": "XIII-04",
+      "requiredTrialOrInvestigationId": "INVESTIGATION:CH1_CORE",
+      "openInImpl1": false,
+      "description": "第一篇XIII-04通关与核心调查完成",
+      "requiredPermission": "Q1",
+      "requiredMinDaoFruit": 24,
+      "requiredDaoExp": "18000000",
+      "copperFee": 3000,
+      "materialCosts": {
+        "dao_origin": 120,
+        "primal_source": 12
+      }
+    },
+    {
+      "targetRealm": "T02",
+      "requiredMapId": "XIII-08",
+      "requiredTrialOrInvestigationId": "TRIAL:XIII-08_TIME",
+      "openInImpl1": false,
+      "description": "第二篇XIII-08通关与岁月试炼完成",
+      "requiredPermission": "Q3",
+      "requiredMinDaoFruit": 48,
+      "requiredDaoExp": "36000000",
+      "copperFee": 4000,
+      "materialCosts": {
+        "dao_origin": 180,
+        "primal_source": 16,
+        "time_crystal": 30
+      }
+    },
+    {
+      "targetRealm": "T03",
+      "requiredMapId": "XIII-12",
+      "requiredTrialOrInvestigationId": "TRIAL:XIII-12_CAUSAL",
+      "openInImpl1": false,
+      "description": "第三篇XIII-12通关与因果收束完成",
+      "requiredPermission": "Q5",
+      "requiredMinDaoFruit": 72,
+      "requiredDaoExp": "48000000",
+      "copperFee": 5000,
+      "materialCosts": {
+        "dao_origin": 240,
+        "primal_source": 20,
+        "karma_shard": 40
+      }
+    },
+    {
+      "targetRealm": "T04",
+      "requiredMapId": "XIII-12",
+      "requiredTrialOrInvestigationId": "TRIAL:XIII-12_POST_REVERSE_TIME",
+      "openInImpl1": false,
+      "description": "XIII-12后置逆岁成长条件与试炼完成",
+      "requiredPermission": "Q5",
+      "requiredMinDaoFruit": 90,
+      "requiredDaoExp": "48000000",
+      "copperFee": 5000,
+      "materialCosts": {
+        "dao_origin": 300,
+        "primal_source": 24,
+        "time_crystal": 60
+      }
+    },
+    {
+      "targetRealm": "T05",
+      "requiredMapId": "XIII-17",
+      "requiredTrialOrInvestigationId": "TRIAL:XIII-16_DAO",
+      "openInImpl1": false,
+      "description": "第四篇XIII-17通关与XIII-16大道试炼完成",
+      "requiredPermission": "Q7",
+      "requiredMinDaoFruit": 120,
+      "requiredDaoExp": "60000000",
+      "copperFee": 6000,
+      "materialCosts": {
+        "dao_origin": 400,
+        "primal_source": 30,
+        "void_essence": 50
+      }
+    },
+    {
+      "targetRealm": "T06",
+      "requiredMapId": "XIII-20",
+      "requiredTrialOrInvestigationId": "TRIAL:XIII-20_FATE",
+      "openInImpl1": false,
+      "description": "第五篇XIII-20通关与破命试炼完成",
+      "requiredPermission": "Q8",
+      "requiredMinDaoFruit": 150,
+      "requiredDaoExp": "66000000",
+      "copperFee": 6000,
+      "materialCosts": {
+        "dao_origin": 500,
+        "primal_source": 36,
+        "karma_shard": 80
+      }
+    },
+    {
+      "targetRealm": "T07",
+      "requiredMapId": "XIII-21",
+      "requiredTrialOrInvestigationId": "TRIAL:XIII-21_EXTINCTION",
+      "openInImpl1": false,
+      "description": "第五篇XIII-21通关与寂灭试炼完成",
+      "requiredPermission": "Q8",
+      "requiredMinDaoFruit": 170,
+      "requiredDaoExp": "60000000",
+      "copperFee": 6000,
+      "materialCosts": {
+        "dao_origin": 600,
+        "primal_source": 42,
+        "void_essence": 80
+      }
+    },
+    {
+      "targetRealm": "T08",
+      "requiredMapId": "XIII-24",
+      "requiredTrialOrInvestigationId": "TRIAL:XIII-24_TRUE_SELF",
+      "openInImpl1": false,
+      "description": "第六篇XIII-24通关与唯一真我试炼完成",
+      "requiredPermission": "Q9",
+      "requiredMinDaoFruit": 200,
+      "requiredDaoExp": "72000000",
+      "copperFee": 6000,
+      "materialCosts": {
+        "dao_origin": 750,
+        "primal_source": 50,
+        "true_self_mark": 12
+      }
+    },
+    {
+      "targetRealm": "T09",
+      "requiredMapId": "XIII-27",
+      "requiredTrialOrInvestigationId": "TRIAL:XIII-27_FORMLESS",
+      "openInImpl1": false,
+      "description": "第六篇XIII-27通关与无相试炼完成",
+      "requiredPermission": "Q9",
+      "requiredMinDaoFruit": 225,
+      "requiredDaoExp": "72000000",
+      "copperFee": 6000,
+      "materialCosts": {
+        "dao_origin": 900,
+        "primal_source": 60,
+        "void_essence": 120
+      }
+    },
+    {
+      "targetRealm": "T10",
+      "requiredMapId": "XIII-28",
+      "requiredTrialOrInvestigationId": "TRIAL:XIII-28_PRIMAL",
+      "openInImpl1": false,
+      "description": "第七篇XIII-28通关与原初证明试炼完成",
+      "requiredPermission": "Q10",
+      "requiredMinDaoFruit": 250,
+      "requiredDaoExp": "78000000",
+      "copperFee": 6000,
+      "materialCosts": {
+        "dao_origin": 1100,
+        "primal_source": 72,
+        "true_self_mark": 20
+      }
+    },
+    {
+      "targetRealm": "T11",
+      "requiredMapId": "XIII-29",
+      "requiredTrialOrInvestigationId": "TRIAL:XIII-29_LIFE_DEATH",
+      "openInImpl1": false,
+      "description": "第七篇XIII-29通关与生死超脱试炼完成",
+      "requiredPermission": "Q10",
+      "requiredMinDaoFruit": 280,
+      "requiredDaoExp": "84000000",
+      "copperFee": 6000,
+      "materialCosts": {
+        "dao_origin": 1400,
+        "primal_source": 90,
+        "world_heart": 3,
+        "transcend_mark": 8
+      }
+    },
+    {
+      "targetRealm": "T12",
+      "requiredMapId": "XIII-30",
+      "requiredTrialOrInvestigationId": "TRIAL:XIII-30_UNIFY",
+      "openInImpl1": false,
+      "description": "XIII-30通关、七权归一认证与RB23合法首胜",
+      "requiredPermission": "Q10",
+      "requiredMinDaoFruit": 285,
+      "requiredDaoExp": "78000000",
+      "copperFee": 6000,
+      "materialCosts": {
+        "dao_origin": 2000,
+        "primal_source": 120,
+        "world_heart": 5,
+        "transcend_mark": 12
+      }
+    }
+  ],
+  "verifiedGates": [
+    "NC-I1R1-14",
+    "NC-I1R1-15",
+    "NC-I1R1-16",
+    "NC-I1R1-17",
+    "NC-I1R1-18"
+  ]
+}

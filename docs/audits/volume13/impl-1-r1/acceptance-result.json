@@ -1,0 +1,50 @@
+{
+  "stage": "XIII-IMPL-1-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1-r1",
+  "parentBranch": "origin/test/xiii-impl-1",
+  "parentCommit": "ef78a281317f79e35aa8658b87172cda5375b1b2",
+  "parentTree": "efbad877dc2bf163fd2e2a5e5894d68d243ffd2f",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "verifiedCodeCommit": "bbb2a0c9b03cc19f122db9e63f219d4f99571ade",
+  "generatedAt": "2026-12-21T05:20:53.016Z",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-06",
+  "proposedVerdictForGPTReview": "READY_FOR_GPT_FINAL_ACCEPTANCE_WITH_HISTORICAL_ANCHORS",
+  "allTargetedRisksClosed": true,
+  "closedRiskIds": [
+    "P0-01",
+    "P0-02",
+    "P1-01",
+    "P1-02",
+    "P1-03",
+    "P2-AUDIT-CONSISTENCY"
+  ],
+  "v13GatesSummary": "108/108 PASS (COMMAND_PASS)",
+  "historicalRegressionSummary": {
+    "build": "COMMAND_PASS",
+    "lint": "COMMAND_FAIL_WITH_HISTORICAL_ANCHORS + REGRESSION_DIFF_PASS (147 TS errors, 0 new)",
+    "saveSafety": "COMMAND_PASS (17/17)",
+    "historicalBaselines": "COMMAND_PASS (1/1)",
+    "v12Closure": "COMMAND_PASS (7/7)",
+    "currentGates": "COMMAND_FAIL_WITH_HISTORICAL_ANCHORS + REGRESSION_DIFF_PASS (281/300, 19 historical fails, 0 new)",
+    "npmTest": "COMMAND_FAIL_WITH_HISTORICAL_ANCHORS + REGRESSION_DIFF_PASS (368/405, 37 historical fails, 0 new)",
+    "abPerfB33": "COMMAND_PASS (3/3 parent & current)",
+    "abPerfB34": "COMMAND_PASS (3/3 parent & current)",
+    "abPerfStage18_3aP0Test2": "PERFORMANCE_ANCHOR_UNRESOLVED (3/3 identical historical assertion failure on both parent & current)"
+  },
+  "redlinesVerified": {
+    "mainUntouched": true,
+    "noPrCreated": true,
+    "noForcePush": true,
+    "historicalReportsAndFrozenAssetsUntouched": true,
+    "impl1OriginalReportsAndAuditsUntouched": true,
+    "impl2NotStarted": true,
+    "realmsLengthEquals30": true
+  }
+}

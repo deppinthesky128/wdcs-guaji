@@ -1,0 +1,42 @@
+{
+  "stage": "XIII-IMPL-1-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1-r1",
+  "parentBranch": "origin/test/xiii-impl-1",
+  "parentCommit": "ef78a281317f79e35aa8658b87172cda5375b1b2",
+  "parentTree": "efbad877dc2bf163fd2e2a5e5894d68d243ffd2f",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "verifiedCodeCommit": "bbb2a0c9b03cc19f122db9e63f219d4f99571ade",
+  "generatedAt": "2026-12-21T05:20:53.016Z",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-02",
+  "closedRisks": [
+    "P0-02"
+  ],
+  "adapterFile": "src/game/volume13/adapters/productionPersistence.ts",
+  "serviceFile": "src/game/volume13/domain/realmService.ts",
+  "protocolSteps": [
+    "1. Validate V13 breakthrough prerequisites (realm, DaoExp, DaoFruit, Proofs, materials, copper, map/trial vouchers)",
+    "2. Reject V13-only persistenceAdapter on copper-bearing breakthroughs; require V13HostPersistenceAdapter",
+    "3. Snapshot full GameState (host copper + V13 namespace)",
+    "4. Stage unified complete-GameState payload via stageFullHostState",
+    "5. Commit unified complete-GameState atomically via commitStagedHostState",
+    "6. On commit failure or crash, roll back in-memory host & V13 state and clear/recover pending commit",
+    "7. On reload/recovery, confirmOrRecoverPendingHostCommit reconciles pending host commit",
+    "8. canAutoSaveOverwriteHostV13State blocks stale auto-save from clobbering newer V13 commit sequence"
+  ],
+  "verifiedGates": [
+    "NC-I1R1-08",
+    "NC-I1R1-09",
+    "NC-I1R1-10",
+    "NC-I1R1-11",
+    "NC-I1R1-12",
+    "NC-I1R1-13"
+  ],
+  "splitBrainPrevented": true
+}

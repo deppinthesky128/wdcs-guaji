@@ -1,0 +1,131 @@
+{
+  "stage": "XIII-IMPL-1-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1-r1",
+  "parentBranch": "origin/test/xiii-impl-1",
+  "parentCommit": "ef78a281317f79e35aa8658b87172cda5375b1b2",
+  "parentTree": "efbad877dc2bf163fd2e2a5e5894d68d243ffd2f",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "verifiedCodeCommit": "bbb2a0c9b03cc19f122db9e63f219d4f99571ade",
+  "generatedAt": "2026-12-21T05:20:53.016Z",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-05",
+  "closedRisks": [
+    "P1-03"
+  ],
+  "serviceFile": "src/game/volume13/domain/permissionService.ts",
+  "reconciledPermissionCount": 13,
+  "permissions": [
+    {
+      "permissionId": "Q0",
+      "requiredEventId": "V13_FORMAL_ENTRY",
+      "chapterAnchor": null,
+      "availability": null,
+      "description": "正式入卷"
+    },
+    {
+      "permissionId": "Q1",
+      "requiredEventId": "EVT_V13_Q1_CH1_CORE_RESEARCH",
+      "chapterAnchor": null,
+      "availability": null,
+      "description": "第一篇核心研究"
+    },
+    {
+      "permissionId": "Q2",
+      "requiredEventId": "EVT_V13_Q2_XIII05_TIME_ANCHOR",
+      "chapterAnchor": null,
+      "availability": null,
+      "description": "XIII-05岁月锚点"
+    },
+    {
+      "permissionId": "Q3",
+      "requiredEventId": "EVT_V13_Q3_XIII08_TIME_TRIAL",
+      "chapterAnchor": null,
+      "availability": null,
+      "description": "XIII-08岁月试炼"
+    },
+    {
+      "permissionId": "Q4",
+      "requiredEventId": "EVT_V13_Q4_XIII09_CAUSAL_TREE",
+      "chapterAnchor": null,
+      "availability": null,
+      "description": "XIII-09因果树"
+    },
+    {
+      "permissionId": "Q5",
+      "requiredEventId": "EVT_V13_Q5_XIII12_CAUSAL_CONVERGE",
+      "chapterAnchor": null,
+      "availability": null,
+      "description": "XIII-12因果收束"
+    },
+    {
+      "permissionId": "Q6",
+      "requiredEventId": "EVT_V13_Q6_XIII13_DAO_CONSTRUCT",
+      "chapterAnchor": null,
+      "availability": null,
+      "description": "XIII-13大道构筑"
+    },
+    {
+      "permissionId": "Q7",
+      "requiredEventId": "EVT_V13_Q7_XIII16_DAO_TRIAL",
+      "chapterAnchor": null,
+      "availability": null,
+      "description": "XIII-16大道试炼"
+    },
+    {
+      "permissionId": "Q8",
+      "requiredEventId": "EVT_V13_Q8_XIII17_REALM_BORDER_TRIAL",
+      "chapterAnchor": null,
+      "availability": null,
+      "description": "XIII-17诸世边界试炼"
+    },
+    {
+      "permissionId": "Q9",
+      "requiredEventId": "EVT_V13_Q9_XIII24_TRUE_SELF_CONVERGE",
+      "chapterAnchor": null,
+      "availability": null,
+      "description": "XIII-24唯一真我收束"
+    },
+    {
+      "permissionId": "Q10",
+      "requiredEventId": "EVT_V13_Q10_XIII28_PRIMAL_PROOF",
+      "chapterAnchor": null,
+      "availability": null,
+      "description": "XIII-28原初证明"
+    },
+    {
+      "permissionId": "Q11",
+      "requiredEventId": "C_BT_T12",
+      "chapterAnchor": null,
+      "availability": null,
+      "description": "T12原子突破"
+    },
+    {
+      "permissionId": "Q12",
+      "requiredEventId": "EVT_V13_FB01_FIRST_CLEAR",
+      "chapterAnchor": null,
+      "availability": null,
+      "description": "FB01合法首胜"
+    }
+  ],
+  "fixedMismatchesFromImpl1": [
+    "Q2",
+    "Q4",
+    "Q6",
+    "Q7",
+    "Q8",
+    "Q9",
+    "Q10"
+  ],
+  "verifiedGates": [
+    "NC-I1R1-25",
+    "NC-I1R1-26",
+    "NC-I1R1-27",
+    "NC-I1R1-28"
+  ]
+}

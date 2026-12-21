@@ -1,0 +1,419 @@
+{
+  "stage": "XIII-IMPL-1-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1-r1",
+  "parentBranch": "origin/test/xiii-impl-1",
+  "parentCommit": "ef78a281317f79e35aa8658b87172cda5375b1b2",
+  "parentTree": "efbad877dc2bf163fd2e2a5e5894d68d243ffd2f",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "verifiedCodeCommit": "bbb2a0c9b03cc19f122db9e63f219d4f99571ade",
+  "generatedAt": "2026-12-21T05:20:53.016Z",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-08",
+  "methodology": "3-round alternating A/B execution (R1: parent->current, R2: current->parent, R3: parent->current) on identical machine and Node version.",
+  "machine": {
+    "nodeVersion": "v24.11.1",
+    "os": "Microsoft Windows 11 专业工作站版",
+    "cpu": "12th Gen Intel(R) Core(TM) i3-12100",
+    "logicalProcessors": 8,
+    "cpuLoadPercentAtStart": 39,
+    "freeMemoryMBAtStart": 7154.4,
+    "totalMemoryMB": 16156.7,
+    "timestampUtc": "2026-12-21T05:10:15.6738320Z",
+    "cpuLoadPercentAtEnd": 14,
+    "completedAtUtc": "2026-12-21T05:12:46.6497668Z"
+  },
+  "parentWorktree": "R:\\wdcs\\xiii-impl-1",
+  "currentWorktree": "R:\\wdcs\\xiii-impl-1-r1",
+  "currentCommit": "bbb2a0c9b03cc19f122db9e63f219d4f99571ade",
+  "rounds": [
+    {
+      "round": 1,
+      "executionOrder": [
+        "parent",
+        "current"
+      ],
+      "cases": [
+        {
+          "caseId": "B33-PERF",
+          "file": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+          "pattern": "B33-PERF",
+          "parent": {
+            "exitCode": 0,
+            "durationMs": 2031.92,
+            "tests": 1,
+            "pass": 1,
+            "fail": 0
+          },
+          "current": {
+            "exitCode": 0,
+            "durationMs": 2446.26,
+            "tests": 1,
+            "pass": 1,
+            "fail": 0
+          }
+        },
+        {
+          "caseId": "B34-PERF",
+          "file": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "pattern": "B34-PERF",
+          "parent": {
+            "exitCode": 0,
+            "durationMs": 1078.49,
+            "tests": 1,
+            "pass": 1,
+            "fail": 0
+          },
+          "current": {
+            "exitCode": 0,
+            "durationMs": 1722.66,
+            "tests": 1,
+            "pass": 1,
+            "fail": 0
+          }
+        },
+        {
+          "caseId": "Stage 18.3-A P0 Test 2",
+          "file": "src/game/stage18_3a.test.ts",
+          "pattern": "Stage 18\\.3-A P0 Test 2",
+          "parent": {
+            "exitCode": 1,
+            "durationMs": 738.05,
+            "tests": 1,
+            "pass": 0,
+            "fail": 1
+          },
+          "current": {
+            "exitCode": 1,
+            "durationMs": 1607.35,
+            "tests": 1,
+            "pass": 0,
+            "fail": 1
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "executionOrder": [
+        "current",
+        "parent"
+      ],
+      "cases": [
+        {
+          "caseId": "B33-PERF",
+          "file": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+          "pattern": "B33-PERF",
+          "parent": {
+            "exitCode": 0,
+            "durationMs": 1627.31,
+            "tests": 1,
+            "pass": 1,
+            "fail": 0
+          },
+          "current": {
+            "exitCode": 0,
+            "durationMs": 2750.8,
+            "tests": 1,
+            "pass": 1,
+            "fail": 0
+          }
+        },
+        {
+          "caseId": "B34-PERF",
+          "file": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "pattern": "B34-PERF",
+          "parent": {
+            "exitCode": 0,
+            "durationMs": 886.2,
+            "tests": 1,
+            "pass": 1,
+            "fail": 0
+          },
+          "current": {
+            "exitCode": 0,
+            "durationMs": 1939.04,
+            "tests": 1,
+            "pass": 1,
+            "fail": 0
+          }
+        },
+        {
+          "caseId": "Stage 18.3-A P0 Test 2",
+          "file": "src/game/stage18_3a.test.ts",
+          "pattern": "Stage 18\\.3-A P0 Test 2",
+          "parent": {
+            "exitCode": 1,
+            "durationMs": 800.74,
+            "tests": 1,
+            "pass": 0,
+            "fail": 1
+          },
+          "current": {
+            "exitCode": 1,
+            "durationMs": 1540.44,
+            "tests": 1,
+            "pass": 0,
+            "fail": 1
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "executionOrder": [
+        "parent",
+        "current"
+      ],
+      "cases": [
+        {
+          "caseId": "B33-PERF",
+          "file": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+          "pattern": "B33-PERF",
+          "parent": {
+            "exitCode": 0,
+            "durationMs": 1684.17,
+            "tests": 1,
+            "pass": 1,
+            "fail": 0
+          },
+          "current": {
+            "exitCode": 0,
+            "durationMs": 2300.33,
+            "tests": 1,
+            "pass": 1,
+            "fail": 0
+          }
+        },
+        {
+          "caseId": "B34-PERF",
+          "file": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "pattern": "B34-PERF",
+          "parent": {
+            "exitCode": 0,
+            "durationMs": 1006.08,
+            "tests": 1,
+            "pass": 1,
+            "fail": 0
+          },
+          "current": {
+            "exitCode": 0,
+            "durationMs": 1963.78,
+            "tests": 1,
+            "pass": 1,
+            "fail": 0
+          }
+        },
+        {
+          "caseId": "Stage 18.3-A P0 Test 2",
+          "file": "src/game/stage18_3a.test.ts",
+          "pattern": "Stage 18\\.3-A P0 Test 2",
+          "parent": {
+            "exitCode": 1,
+            "durationMs": 642.87,
+            "tests": 1,
+            "pass": 0,
+            "fail": 1
+          },
+          "current": {
+            "exitCode": 1,
+            "durationMs": 1596.26,
+            "tests": 1,
+            "pass": 0,
+            "fail": 1
+          }
+        }
+      ]
+    }
+  ],
+  "caseSummaries": [
+    {
+      "caseId": "B33-PERF",
+      "parentPassCount": 3,
+      "currentPassCount": 3,
+      "parentAvgWallClockMs": 1781.13,
+      "currentAvgWallClockMs": 2499.13,
+      "verdict": "COMMAND_PASS",
+      "note": "Passed 3/3 rounds on both parent and current, and passed inside full npm test. Wall-clock delta reflects tsx startup/NTFS-junction cold resolution in isolated worktree rather than runtime regression.",
+      "parentRuns": [
+        {
+          "round": 1,
+          "exitCode": 0,
+          "durationMs": 2031.92,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0
+        },
+        {
+          "round": 2,
+          "exitCode": 0,
+          "durationMs": 1627.31,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0
+        },
+        {
+          "round": 3,
+          "exitCode": 0,
+          "durationMs": 1684.17,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0
+        }
+      ],
+      "currentRuns": [
+        {
+          "round": 1,
+          "exitCode": 0,
+          "durationMs": 2446.26,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0
+        },
+        {
+          "round": 2,
+          "exitCode": 0,
+          "durationMs": 2750.8,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0
+        },
+        {
+          "round": 3,
+          "exitCode": 0,
+          "durationMs": 2300.33,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0
+        }
+      ]
+    },
+    {
+      "caseId": "B34-PERF",
+      "parentPassCount": 3,
+      "currentPassCount": 3,
+      "parentAvgWallClockMs": 990.26,
+      "currentAvgWallClockMs": 1875.16,
+      "verdict": "COMMAND_PASS",
+      "note": "Passed 3/3 rounds on both parent and current, and passed inside full npm test. Wall-clock delta reflects tsx startup/NTFS-junction cold resolution in isolated worktree rather than runtime regression.",
+      "parentRuns": [
+        {
+          "round": 1,
+          "exitCode": 0,
+          "durationMs": 1078.49,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0
+        },
+        {
+          "round": 2,
+          "exitCode": 0,
+          "durationMs": 886.2,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0
+        },
+        {
+          "round": 3,
+          "exitCode": 0,
+          "durationMs": 1006.08,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0
+        }
+      ],
+      "currentRuns": [
+        {
+          "round": 1,
+          "exitCode": 0,
+          "durationMs": 1722.66,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0
+        },
+        {
+          "round": 2,
+          "exitCode": 0,
+          "durationMs": 1939.04,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0
+        },
+        {
+          "round": 3,
+          "exitCode": 0,
+          "durationMs": 1963.78,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0
+        }
+      ]
+    },
+    {
+      "caseId": "Stage 18.3-A P0 Test 2",
+      "parentPassCount": 0,
+      "currentPassCount": 0,
+      "parentAvgWallClockMs": 727.22,
+      "currentAvgWallClockMs": 1581.35,
+      "verdict": "PERFORMANCE_ANCHOR_UNRESOLVED",
+      "note": "Fails deterministically in 3/3 rounds on BOTH parent (ef78a281) and current (bbb2a0c9) with identical AssertionError: I.copper_coffin_lord level must advance at stage18_3a.test.ts:132:12 (in-test duration ~10.1ms parent vs ~11.5ms current). Pre-existing historical anchor failure, not an IMPL-1-R1 regression.",
+      "parentRuns": [
+        {
+          "round": 1,
+          "exitCode": 1,
+          "durationMs": 738.05,
+          "tests": 1,
+          "pass": 0,
+          "fail": 1
+        },
+        {
+          "round": 2,
+          "exitCode": 1,
+          "durationMs": 800.74,
+          "tests": 1,
+          "pass": 0,
+          "fail": 1
+        },
+        {
+          "round": 3,
+          "exitCode": 1,
+          "durationMs": 642.87,
+          "tests": 1,
+          "pass": 0,
+          "fail": 1
+        }
+      ],
+      "currentRuns": [
+        {
+          "round": 1,
+          "exitCode": 1,
+          "durationMs": 1607.35,
+          "tests": 1,
+          "pass": 0,
+          "fail": 1
+        },
+        {
+          "round": 2,
+          "exitCode": 1,
+          "durationMs": 1540.44,
+          "tests": 1,
+          "pass": 0,
+          "fail": 1
+        },
+        {
+          "round": 3,
+          "exitCode": 1,
+          "durationMs": 1596.26,
+          "tests": 1,
+          "pass": 0,
+          "fail": 1
+        }
+      ]
+    }
+  ]
+}

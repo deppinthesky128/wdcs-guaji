@@ -1,9 +1,20 @@
 {
   "stage": "XIII-IMPL-1-R1",
-  "workPackage": "WP-00",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-1-r1",
+  "parentBranch": "origin/test/xiii-impl-1",
   "parentCommit": "ef78a281317f79e35aa8658b87172cda5375b1b2",
+  "parentTree": "efbad877dc2bf163fd2e2a5e5894d68d243ffd2f",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionTag": "v12.0.0",
+  "verifiedCodeCommit": "bbb2a0c9b03cc19f122db9e63f219d4f99571ade",
+  "generatedAt": "2026-12-21T05:20:53.016Z",
   "fourLayerClosedLoopPassed": false,
   "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "v13ProgressionKernelRuntimeVerified": true,
+  "v13EconomyKernelRuntimeVerified": true,
+  "workPackage": "WP-00",
   "reproducedAt": "2026-12-21T04:55:36.849Z",
   "reproductions": [
     {
@@ -264,5 +275,6 @@
       },
       "fixTarget": "WP-06: Independent R1 audit overlay auto-extracted from live production config, real tests, and frozen ledgers without overwriting IMPL-1 files."
     }
-  ]
+  ],
+  "note": "Reproduced against unmodified IMPL-1 parent (ef78a281317f79e35aa8658b87172cda5375b1b2) before hardening edits."
 }
