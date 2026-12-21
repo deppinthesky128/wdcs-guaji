@@ -140,3 +140,134 @@ export function selectV13AutoAuthorityCast(
   }
   return null;
 }
+
+
+// ============================================================================
+// WP-00 (D17): Six Official Auto-Authority Strategies & Mapping
+// Mandatory mechanism counter priority can NEVER be overridden by any strategy.
+// ============================================================================
+
+export type V13OfficialAutoAuthorityStrategyId =
+  | 'SMART_BALANCED'
+  | 'EXTREME_OFFENSE'
+  | 'ETERNAL_DEFENSE'
+  | 'CAUSAL_COUNTER'
+  | 'TIME_STABILITY'
+  | 'CUSTOM';
+
+export interface V13OfficialAutoAuthorityStrategyDef {
+  readonly strategyId: V13OfficialAutoAuthorityStrategyId;
+  readonly name: string;
+  readonly internalExecutionMode: V13AutoAuthorityPolicy;
+  readonly mandatoryCounterPriorityImmutable: true;
+  readonly spiritReserveBeforeKeyWindow: number;
+  readonly preferredNonCounterOrder: readonly string[];
+}
+
+export const V13_OFFICIAL_AUTO_AUTHORITY_STRATEGIES: readonly V13OfficialAutoAuthorityStrategyDef[] = Object.freeze([
+  Object.freeze({
+    strategyId: 'SMART_BALANCED',
+    name: '智能均衡',
+    internalExecutionMode: 'COUNTER_FIRST',
+    mandatoryCounterPriorityImmutable: true,
+    spiritReserveBeforeKeyWindow: 25,
+    preferredNonCounterOrder: ['AUTH-01', 'AUTH-07', 'AUTH-02', 'AUTH-03', 'AUTH-04', 'AUTH-05', 'AUTH-06'],
+  }),
+  Object.freeze({
+    strategyId: 'EXTREME_OFFENSE',
+    name: '极致攻伐',
+    internalExecutionMode: 'COUNTER_FIRST',
+    mandatoryCounterPriorityImmutable: true,
+    spiritReserveBeforeKeyWindow: 25,
+    preferredNonCounterOrder: ['AUTH-01', 'AUTH-06', 'AUTH-04', 'AUTH-02', 'AUTH-03', 'AUTH-05', 'AUTH-07'],
+  }),
+  Object.freeze({
+    strategyId: 'ETERNAL_DEFENSE',
+    name: '永恒守御',
+    internalExecutionMode: 'CONSERVE_SPIRIT',
+    mandatoryCounterPriorityImmutable: true,
+    spiritReserveBeforeKeyWindow: 30,
+    preferredNonCounterOrder: ['AUTH-07', 'AUTH-05', 'AUTH-03', 'AUTH-02', 'AUTH-04', 'AUTH-01', 'AUTH-06'],
+  }),
+  Object.freeze({
+    strategyId: 'CAUSAL_COUNTER',
+    name: '因果反制',
+    internalExecutionMode: 'COUNTER_FIRST',
+    mandatoryCounterPriorityImmutable: true,
+    spiritReserveBeforeKeyWindow: 30,
+    preferredNonCounterOrder: ['AUTH-02', 'AUTH-04', 'AUTH-01', 'AUTH-07', 'AUTH-03', 'AUTH-05', 'AUTH-06'],
+  }),
+  Object.freeze({
+    strategyId: 'TIME_STABILITY',
+    name: '岁月稳定',
+    internalExecutionMode: 'CONSERVE_SPIRIT',
+    mandatoryCounterPriorityImmutable: true,
+    spiritReserveBeforeKeyWindow: 25,
+    preferredNonCounterOrder: ['AUTH-03', 'AUTH-07', 'AUTH-05', 'AUTH-02', 'AUTH-01', 'AUTH-04', 'AUTH-06'],
+  }),
+  Object.freeze({
+    strategyId: 'CUSTOM',
+    name: '自定义',
+    internalExecutionMode: 'COUNTER_FIRST',
+    mandatoryCounterPriorityImmutable: true,
+    spiritReserveBeforeKeyWindow: 25,
+    preferredNonCounterOrder: ['AUTH-01', 'AUTH-02', 'AUTH-03', 'AUTH-04', 'AUTH-05', 'AUTH-06', 'AUTH-07'],
+  }),
+]);
+
+export const V13_OFFICIAL_AUTO_AUTHORITY_STRATEGY_MAP: Readonly<
+  Record<V13OfficialAutoAuthorityStrategyId, V13OfficialAutoAuthorityStrategyDef>
+> = Object.freeze(
+  Object.fromEntries(V13_OFFICIAL_AUTO_AUTHORITY_STRATEGIES.map((s) => [s.strategyId, s])) as Record<
+    V13OfficialAutoAuthorityStrategyId,
+    V13OfficialAutoAuthorityStrategyDef
+  >
+);
+
+/**
+ * Selects authority cast under one of the 6 official D17 strategies.
+ * Mandatory active rule-window counter ALWAYS takes highest priority (even in EXTREME_OFFENSE or CUSTOM).
+ */
+export function selectV13OfficialAutoAuthorityCast(
+  inst: V13AuthorityChallengeInstance,
+  authorityLevels: Readonly<Record<string, V13AuthorityLevel>>,
+  strategyId: V13OfficialAutoAuthorityStrategyId,
+  opts?: { upcomingKeyWindowInSec?: number; customOrder?: readonly string[] }
+): string | null {
+  if (inst.autoPolicy === 'MANUAL_ONLY') return null;
+  const strategy = V13_OFFICIAL_AUTO_AUTHORITY_STRATEGY_MAP[strategyId];
+  if (!strategy) return null;
+
+  // 1. MANDATORY COUNTER PRIORITY (unoverridable by any strategy)
+  const sortedWindows = [...inst.activeRuleWindows].sort((a, b) => b.priority - a.priority);
+  for (const w of sortedWindows) {
+    const authId = w.requiredCounterAuthorityId;
+    const lv = authorityLevels[authId] ?? 0;
+    const def = V13_AUTHORITY_MAP[authId];
+    if (!def || lv < 2) continue;
+    const cost = def.spiritCost;
+    if ((inst.cooldownsSec[authId] ?? 0) <= 0 && inst.spirit >= cost) {
+      return authId;
+    }
+  }
+
+  // 2. Reserve spirit before upcoming key window (no meaningless spend before counter window)
+  const reserveFloor =
+    opts?.upcomingKeyWindowInSec !== undefined && opts.upcomingKeyWindowInSec <= 10
+      ? Math.max(25, strategy.spiritReserveBeforeKeyWindow)
+      : strategy.internalExecutionMode === 'CONSERVE_SPIRIT'
+        ? 45
+        : 25;
+
+  const order = strategyId === 'CUSTOM' && opts?.customOrder?.length ? opts.customOrder : strategy.preferredNonCounterOrder;
+  for (const authId of order) {
+    const lv = authorityLevels[authId] ?? 0;
+    const def = V13_AUTHORITY_MAP[authId];
+    if (!def || lv < 2) continue;
+    const cost = def.spiritCost;
+    if ((inst.cooldownsSec[authId] ?? 0) <= 0 && inst.spirit - cost >= reserveFloor) {
+      return authId;
+    }
+  }
+  return null;
+}

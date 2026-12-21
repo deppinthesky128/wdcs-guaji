@@ -1149,7 +1149,7 @@ test('IMPL-2 [50] WP-07: certifies C_AUTH_UNIFY_CERT once for 14 transcend_mark 
   assert.equal(c2.ok, false);
 });
 
-test('IMPL-2 [51] WP-07: blocks A4 -> A5 pre-T12 and succeeds post-T12 consuming 2 transcend_mark per authority (14 total)', () => {
+test('IMPL-2 [51] WP-07: blocks A4 -> A5 pre-T12 and succeeds post-T12 consuming 3 transcend_mark per authority (21 total, D15)', () => {
   let state = makeUnlockedState();
   state.realmStage = 'T11';
   state.authoritiesAndProofs.unlockedAuthorities = V13_SEVEN_AUTHORITIES.map((a) => a.authorityId);
@@ -1169,7 +1169,7 @@ test('IMPL-2 [51] WP-07: blocks A4 -> A5 pre-T12 and succeeds post-T12 consuming
     assert.equal(up.state.authoritiesAndProofs.authorityLevels[a.authorityId], 5);
     state = up.state;
   }
-  assert.equal(marksBefore - state.currencies.transcend_mark, 14);
+  assert.equal(marksBefore - state.currencies.transcend_mark, 21);
 });
 
 test('IMPL-2 [52] WP-08: combat spirit contract enforces max=100, init=30, regen=1/s, retainedOutsideCombat=false', () => {
@@ -1463,7 +1463,7 @@ test('IMPL-2 [63] WP-13 Closed Loop C (Isolated): 7 Authorities A0..A4 -> C_AUTH
     assert.equal(up.ok, true);
     state = up.state;
   }
-  assert.equal(state.currencies.transcend_mark, 12);
+  assert.equal(state.currencies.transcend_mark, 5);
 
   const chal = createV13AuthorityChallengeInstance('LOOP-C-CHAL', 'COUNTER_FIRST');
   tickV13ChallengeSpiritAndCooldowns(chal, 70);

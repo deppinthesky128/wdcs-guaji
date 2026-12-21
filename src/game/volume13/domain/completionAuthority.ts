@@ -20,6 +20,7 @@ import type {
 import { executeV13Transaction } from '../transactions/txEngine';
 import {
   isValidV13CompletionIssuerSeal,
+  mintV13CompletionIssuerSeal,
   isValidV13TestFixtureSeal,
   mintV13DomainAuthSeal,
   type V13CompletionIssuerSeal,
@@ -333,4 +334,140 @@ export function markV13CompletionRecordClaimed(
     claimedAt: timestamp,
     claimedTxId: claimTxId,
   };
+}
+
+
+// ============================================================================
+// WP-00 (D14): Authoritative Production Completion Verification & Issuance
+// NOTE (Security Honesty): Local JS Symbols are architectural domain-boundary
+// seals to prevent accidental cross-module bypasses, NOT a cryptographic
+// anti-tamper boundary against client-side browser memory/save manipulation.
+// ============================================================================
+
+export interface V13AuthoritativeCompletionProof {
+  readonly eventId: string;
+  readonly completionId: string;
+  readonly expectedMapId: string;
+  readonly requiredPermission: 'Q0' | 'Q1' | 'Q2' | 'Q3' | 'Q4' | 'Q5' | 'Q6' | 'Q7' | 'Q8' | 'Q9' | 'Q10' | 'Q11' | 'Q12';
+  readonly contentOpenStatus: 'OPEN' | 'PENDING_CONTENT';
+  readonly bossId?: string;
+  readonly bossVictoryVerified?: boolean;
+  readonly challengeInstanceId?: string;
+  readonly permanentFirstClearCategory?: 'bossFirstClear' | 'uniqueExplore' | 'questOneTime' | 'proofReward';
+  readonly permanentFirstClearKey?: string;
+  readonly sourceSystem: Exclude<V13CompletionSourceSystem, 'ISOLATED_TEST_FIXTURE'>;
+  readonly sourceContentId: string;
+  readonly expectedSaveRevision: number;
+  readonly txId: string;
+  readonly timestamp: number;
+  readonly persistenceAdapter?: V13PersistenceAdapter;
+}
+
+const PERM_ORDER = ['Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Q11', 'Q12'] as const;
+
+/**
+ * D14 Authoritative Completion Issuer:
+ * Independently verifies ALL production preconditions from trusted Volume13State
+ * and compiled registries—never trusts caller-supplied prereqsSatisfied booleans,
+ * raw strings, or testFixtureSeal in formal production paths.
+ */
+export function issueAuthoritativeV13Completion(
+  state: Volume13State,
+  proof: V13AuthoritativeCompletionProof
+): V13RecordCompletionResult {
+  if (!state.unlocked) {
+    return { ok: false, errorCode: 'ERR_D14_V13_NOT_UNLOCKED', errorDetail: 'Volume 13 is not unlocked', record: null, state };
+  }
+  // 1. Verify content is genuinely open in production
+  if (proof.contentOpenStatus !== 'OPEN') {
+    return {
+      ok: false,
+      errorCode: 'ERR_D14_CONTENT_NOT_OPEN',
+      errorDetail: `Content ${proof.sourceContentId} is ${proof.contentOpenStatus}; formal completion blocked`,
+      record: null,
+      state,
+    };
+  }
+  // 2. Verify save revision matches trusted state
+  if (!Number.isSafeInteger(proof.expectedSaveRevision) || proof.expectedSaveRevision !== state.stateRevision) {
+    return {
+      ok: false,
+      errorCode: 'ERR_D14_SAVE_REVISION_MISMATCH',
+      errorDetail: `Expected revision ${proof.expectedSaveRevision} !== current ${state.stateRevision}`,
+      record: null,
+      state,
+    };
+  }
+  // 3. Verify player is on the legal map
+  const curMap = state.worldExploration.currentMapId ?? 'XIII-32';
+  if (curMap !== proof.expectedMapId) {
+    return {
+      ok: false,
+      errorCode: 'ERR_D14_ILLEGAL_MAP_CONTEXT',
+      errorDetail: `Event ${proof.eventId} requires map ${proof.expectedMapId}, current map is ${curMap}`,
+      record: null,
+      state,
+    };
+  }
+  // 4. Verify player permission >= requiredPermission
+  const curPermIdx = PERM_ORDER.indexOf(state.authorityTier as (typeof PERM_ORDER)[number]);
+  const reqPermIdx = PERM_ORDER.indexOf(proof.requiredPermission);
+  if (curPermIdx < reqPermIdx) {
+    return {
+      ok: false,
+      errorCode: 'ERR_D14_INSUFFICIENT_PERMISSION',
+      errorDetail: `Event ${proof.eventId} requires permission >= ${proof.requiredPermission}, current=${state.authorityTier}`,
+      record: null,
+      state,
+    };
+  }
+  // 5. Verify Boss victory & challengeInstanceId when boss-backed
+  if (proof.bossId) {
+    if (!proof.bossVictoryVerified || !proof.challengeInstanceId || proof.challengeInstanceId.trim().length < 4) {
+      return {
+        ok: false,
+        errorCode: 'ERR_D14_BOSS_VICTORY_UNVERIFIED',
+        errorDetail: `Boss ${proof.bossId} completion requires verified victory and valid challengeInstanceId`,
+        record: null,
+        state,
+      };
+    }
+  }
+  // 6. Verify permanent first-clear ledger has not already claimed this key
+  if (proof.permanentFirstClearCategory && proof.permanentFirstClearKey) {
+    const ledgerList = state.permanentClaims[proof.permanentFirstClearCategory] as string[] | undefined;
+    if (Array.isArray(ledgerList) && ledgerList.includes(proof.permanentFirstClearKey)) {
+      return {
+        ok: false,
+        errorCode: 'ERR_D14_PERMANENT_FIRST_CLEAR_ALREADY_CLAIMED',
+        errorDetail: `Permanent key ${proof.permanentFirstClearCategory}:${proof.permanentFirstClearKey} already claimed`,
+        record: null,
+        state,
+      };
+    }
+  }
+  // 7. Reject duplicate eventId completion record
+  if (state.completionRecords?.[proof.eventId]) {
+    return {
+      ok: false,
+      errorCode: 'ERR_D14_COMPLETION_ALREADY_RECORDED',
+      errorDetail: `Event ${proof.eventId} already has an authoritative completion record`,
+      record: state.completionRecords[proof.eventId],
+      state,
+    };
+  }
+
+  const issuerSeal = mintV13CompletionIssuerSeal(proof.sourceSystem);
+  return recordV13EventCompletion(state, {
+    eventId: proof.eventId,
+    completionId: proof.completionId,
+    sourceSystem: proof.sourceSystem,
+    sourceContentId: proof.sourceContentId,
+    prereqsSatisfied: true,
+    openStatus: 'OPEN',
+    txId: proof.txId,
+    timestamp: proof.timestamp,
+    persistenceAdapter: proof.persistenceAdapter,
+    issuerSeal,
+  });
 }

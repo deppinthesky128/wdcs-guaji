@@ -31,9 +31,11 @@ export * from './domain/dao/daoRegistry';
 export * from './domain/dao/daoService';
 export * from './domain/fusion/fusionRegistry';
 export * from './domain/fusion/fusionService';
-export * from './domain/build/buildPresets';
-export * from './domain/build/buildService';
+export * from './domain/loadout/buildPresets';
+export * from './domain/loadout/buildService';
 export * from './domain/authority/authorityRegistry';
 export * from './domain/authority/authorityService';
 export * from './domain/authority/combatContract';
 export * from './domain/economyScopeLedger';
+
+export * from './combat/domainHook';

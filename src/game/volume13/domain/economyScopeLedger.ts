@@ -21,6 +21,11 @@ export const V13_ECONOMY_SCOPE_LEDGER = Object.freeze({
     unificationCertSpend: V13_UNIFICATION_CERT_TRANSCEND_MARK_COST, // 14
     normalTotalSpend: 34,
     surplus: 6,
+    a5TranscendMarkD15Single: 3,
+    a5TranscendMarkD15Total: 21,
+    deepGraduationRecalculatedTranscendMark: 97,
+    fullCollectionRecalculatedTranscendMark: 159,
+    r2BaselineA5Delta: 7,
   }),
   frozenFourTierDaoOriginTargets: Object.freeze({
     normalGraduation: V13_ECONOMY_TIER_BUDGETS.normalGraduationDaoOrigin, // 26680

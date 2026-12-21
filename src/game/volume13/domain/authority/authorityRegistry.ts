@@ -32,7 +32,7 @@ function buildAuthUpgradeCosts(secKey: keyof V13Currencies): Readonly<Record<Exc
     2: Object.freeze({ dao_origin: 300, primal_source: 6, [secKey]: 4 }),
     3: Object.freeze({ dao_origin: 450, primal_source: 10, [secKey]: 6 }),
     4: Object.freeze({ dao_origin: 650, primal_source: 14, [secKey]: 10 }), // ZERO transcend_mark!
-    5: Object.freeze({ dao_origin: 1200, primal_source: 24, transcend_mark: 2 }), // Post-T12 only
+    5: Object.freeze({ dao_origin: 1200, primal_source: 24, transcend_mark: 3 }), // Post-T12 only
   });
 }
 
@@ -140,3 +140,6 @@ export const V13_SEVEN_AUTHORITIES: readonly V13AuthorityContract[] = Object.fre
 export const V13_AUTHORITY_MAP: Readonly<Record<string, V13AuthorityContract>> = Object.freeze(
   Object.fromEntries(V13_SEVEN_AUTHORITIES.map((a) => [a.authorityId, a]))
 );
+
+export const V13_A5_SINGLE_AUTHORITY_TRANSCEND_MARK_COST = 3 as const;
+export const V13_A5_ALL_SEVEN_TRANSCEND_MARK_TOTAL_COST = 21 as const;
