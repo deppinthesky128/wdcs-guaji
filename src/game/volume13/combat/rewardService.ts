@@ -1,0 +1,118 @@
+/**
+ * Stage XIII-IMPL-3 WP-18: Unified Combat Reward & Economy Settlement Service.
+ * - Boss first-clear rewards are one-time permanent claims (zero duplicate minting).
+ * - Fixture runs are strictly blocked from minting production rewards.
+ * - All currency mutations flow through Volume13State.currencies without out-of-band leaks.
+ */
+
+import { V13_BOSS_RUNTIME_MAP } from './bossEngine';
+import type { Volume13State } from '../types';
+
+export interface V13CombatBossRewardSettlementRequest {
+  readonly bossId: string;
+  readonly victory: boolean;
+  readonly isFixtureRun: boolean;
+  readonly txId: string;
+  readonly timestamp?: number;
+}
+
+export interface V13CombatBossRewardSettlementResult {
+  readonly ok: boolean;
+  readonly errorCode?: string;
+  readonly bossId: string;
+  readonly isFirstClear: boolean;
+  readonly daoOriginGranted: number;
+  readonly transcendMarkGranted: number;
+  readonly state: Volume13State;
+}
+
+export function settleV13BossCombatReward(
+  state: Volume13State,
+  req: V13CombatBossRewardSettlementRequest
+): V13CombatBossRewardSettlementResult {
+  if (!req.victory) {
+    return {
+      ok: false,
+      errorCode: 'ERR_COMBAT_NOT_VICTORY',
+      bossId: req.bossId,
+      isFirstClear: false,
+      daoOriginGranted: 0,
+      transcendMarkGranted: 0,
+      state,
+    };
+  }
+  if (req.isFixtureRun) {
+    return {
+      ok: false,
+      errorCode: 'ERR_COMBAT_FIXTURE_REWARD_BLOCKED',
+      bossId: req.bossId,
+      isFirstClear: false,
+      daoOriginGranted: 0,
+      transcendMarkGranted: 0,
+      state,
+    };
+  }
+  const boss = V13_BOSS_RUNTIME_MAP[req.bossId];
+  if (!boss) {
+    return {
+      ok: false,
+      errorCode: 'ERR_COMBAT_BOSS_NOT_FOUND',
+      bossId: req.bossId,
+      isFirstClear: false,
+      daoOriginGranted: 0,
+      transcendMarkGranted: 0,
+      state,
+    };
+  }
+
+  const alreadyFirstCleared = state.permanentClaims.bossFirstClear.includes(req.bossId);
+  const repeatableOrigin =
+    boss.category === 'final_trial_boss'
+      ? 240
+      : boss.category === 'chapter_boss'
+        ? 140
+        : boss.category === 'dao_trial_boss'
+          ? 120
+          : 80;
+
+  if (alreadyFirstCleared) {
+    return {
+      ok: true,
+      bossId: req.bossId,
+      isFirstClear: false,
+      daoOriginGranted: repeatableOrigin,
+      transcendMarkGranted: 0,
+      state: {
+        ...state,
+        currencies: {
+          ...state.currencies,
+          dao_origin: state.currencies.dao_origin + repeatableOrigin,
+        },
+      },
+    };
+  }
+
+  const firstClearOrigin = repeatableOrigin * 3;
+  const firstClearTranscendMark =
+    boss.category === 'chapter_boss' || boss.category === 'final_trial_boss' ? 2 : 1;
+
+  return {
+    ok: true,
+    bossId: req.bossId,
+    isFirstClear: true,
+    daoOriginGranted: firstClearOrigin,
+    transcendMarkGranted: firstClearTranscendMark,
+    state: {
+      ...state,
+      currencies: {
+        ...state.currencies,
+        dao_origin: state.currencies.dao_origin + firstClearOrigin,
+        transcend_mark: state.currencies.transcend_mark + firstClearTranscendMark,
+      },
+      permanentClaims: {
+        ...state.permanentClaims,
+        bossFirstClear: [...state.permanentClaims.bossFirstClear, req.bossId],
+      },
+    },
+  };
+}

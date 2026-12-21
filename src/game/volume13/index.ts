@@ -50,3 +50,7 @@ export * from './combat/data/frozenCombatData';
 export * from './combat/monsterRegistry';
 export * from './combat/bossEngine';
 export * from './combat/fb01Engine';
+export * from './combat/equipmentService';
+export * from './combat/techniqueSkillService';
+export * from './combat/legacyAscensionContract';
+export * from './combat/rewardService';
