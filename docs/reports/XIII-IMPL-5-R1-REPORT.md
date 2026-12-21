@@ -27,16 +27,16 @@
 - **零控制台错误**：`true`（`0` errors）
 - **零页面未捕获异常**：`true`（`0` pageerrors）
 - **Scenario A（未通关 V12 拦截）**：`true`
-- **Scenario B（V12 通关正式入卷 -> T00/Q0 -> 真实 WDCS1 备份 -> 7 子页遍历）**：`false`
-- **Scenario C（刷新重载恢复 T00/Q0）**：`false`
+- **Scenario B（V12 通关正式入卷 -> T00/Q0 -> 真实 WDCS1 备份 -> 7 子页遍历）**：`true`（`formalEntryClicked = true`，`wdcs_v13_pre_activation_backup_slot_1` 与 `wdcs_save_backup_slot_1` 均落盘，7 个 V13 子页全部可点击渲染且非空）
+- **Scenario C（刷新重载恢复 T00/Q0）**：`true`（`reloadShowsT00 = true`、`reloadShowsQ0 = true`、`reloadHasSubnav = true`）
 
 | 视口 | innerWidth | scrollWidth | 横向溢出 | 截图体积 | 结果 |
 | --- | ---: | ---: | ---: | ---: | --- |
-| 390x844 | 390 | 390 | 0px | 127923 B | PASS |
-| 768x1024 | 768 | 768 | 0px | 160745 B | PASS |
-| 1280x720 | 1280 | 1280 | 0px | 244939 B | PASS |
-| 1440x900 | 1440 | 1440 | 0px | 294694 B | PASS |
-| 1920x1080 | 1920 | 1920 | 0px | 364987 B | PASS |
+| 390x844 | 390 | 390 | 0px | 141030 B | PASS |
+| 768x1024 | 768 | 768 | 0px | 181849 B | PASS |
+| 1280x720 | 1280 | 1280 | 0px | 300068 B | PASS |
+| 1440x900 | 1440 | 1440 | 0px | 327287 B | PASS |
+| 1920x1080 | 1920 | 1920 | 0px | 396820 B | PASS |
 
 ---
 

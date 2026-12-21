@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-21T10:56:39.867Z",
+  "generatedAt": "2026-12-21T11:11:17.845Z",
   "browserEngine": "chromium",
   "browserVersion": "161.0.8219.4",
-  "baseUrl": "http://127.0.0.1:57880/",
+  "baseUrl": "http://127.0.0.1:56657/",
   "scenarioA_incompleteV12": {
     "v13TabVisible": true,
     "lockedOrHiddenProperly": true,
@@ -11,79 +11,81 @@
   "scenarioB_formalV13EntryAndSubpages": {
     "v13TabVisible": true,
     "entryPanelVisible": true,
-    "formalEntryClicked": false,
+    "formalEntryClicked": true,
     "showsT00": true,
     "showsQ0": true,
     "storageAudit": {
-      "keyCount": 4,
+      "keyCount": 6,
       "keys": [
         "wdcs_save_slot_1",
-        "wdcs_pw_seeded",
+        "wdcs_save_backup_slot_1",
+        "wdcs_pw_seeded_b",
         "wdcs_save_slots_index_v1",
-        "wdcs_active_slot_id"
+        "wdcs_active_slot_id",
+        "wdcs_v13_pre_activation_backup_slot_1"
       ],
-      "backupKey": null,
-      "backupLen": 0,
-      "hasPreV13Wdcs1Backup": false
+      "backupKey": "wdcs_save_backup_slot_1",
+      "backupLen": 163724,
+      "hasPreV13Wdcs1Backup": true
     },
     "subpageChecks": [
       {
         "id": "overview",
         "label": "总览",
-        "visible": false,
-        "clicked": false,
-        "contentLen": 0
+        "visible": true,
+        "clicked": true,
+        "contentLen": 683
       },
       {
         "id": "worlds_atlas",
         "label": "诸世图谱",
-        "visible": false,
-        "clicked": false,
-        "contentLen": 0
+        "visible": true,
+        "clicked": true,
+        "contentLen": 1899
       },
       {
         "id": "causal_tree",
         "label": "因果树",
-        "visible": false,
-        "clicked": false,
-        "contentLen": 0
+        "visible": true,
+        "clicked": true,
+        "contentLen": 509
       },
       {
         "id": "dao_hall",
         "label": "大道殿",
-        "visible": false,
-        "clicked": false,
-        "contentLen": 0
+        "visible": true,
+        "clicked": true,
+        "contentLen": 579
       },
       {
         "id": "authority_hall",
         "label": "权能殿",
-        "visible": false,
-        "clicked": false,
-        "contentLen": 0
+        "visible": true,
+        "clicked": true,
+        "contentLen": 669
       },
       {
         "id": "true_self_hall",
         "label": "真我殿",
-        "visible": false,
-        "clicked": false,
-        "contentLen": 0
+        "visible": true,
+        "clicked": true,
+        "contentLen": 535
       },
       {
         "id": "world_hub",
         "label": "诸世枢纽",
-        "visible": false,
-        "clicked": false,
-        "contentLen": 0
+        "visible": true,
+        "clicked": true,
+        "contentLen": 743
       }
     ],
-    "allSevenSubpagesVisited": false
+    "allSevenSubpagesVisited": true
   },
   "scenarioC_reloadPersistence": {
     "reloadShowsT00": true,
     "reloadShowsQ0": true,
-    "reloadHasSubnav": false,
-    "reloadRecoveredT00Q0": false
+    "reloadHasSubnav": true,
+    "reloadRecoveredT00Q0": true
   },
   "responsiveViewports": [
     {
@@ -95,7 +97,7 @@
       "horizontalOverflowPx": 0,
       "passedOverflowCheck": true,
       "screenshotRelativePath": "docs/audits/volume13/impl-5-r1/screenshots/v13_390x844.png",
-      "screenshotBytes": 127923
+      "screenshotBytes": 141030
     },
     {
       "viewport": "768x1024",
@@ -106,7 +108,7 @@
       "horizontalOverflowPx": 0,
       "passedOverflowCheck": true,
       "screenshotRelativePath": "docs/audits/volume13/impl-5-r1/screenshots/v13_768x1024.png",
-      "screenshotBytes": 160745
+      "screenshotBytes": 181849
     },
     {
       "viewport": "1280x720",
@@ -117,7 +119,7 @@
       "horizontalOverflowPx": 0,
       "passedOverflowCheck": true,
       "screenshotRelativePath": "docs/audits/volume13/impl-5-r1/screenshots/v13_1280x720.png",
-      "screenshotBytes": 244939
+      "screenshotBytes": 300068
     },
     {
       "viewport": "1440x900",
@@ -128,7 +130,7 @@
       "horizontalOverflowPx": 0,
       "passedOverflowCheck": true,
       "screenshotRelativePath": "docs/audits/volume13/impl-5-r1/screenshots/v13_1440x900.png",
-      "screenshotBytes": 294694
+      "screenshotBytes": 327287
     },
     {
       "viewport": "1920x1080",
@@ -139,18 +141,16 @@
       "horizontalOverflowPx": 0,
       "passedOverflowCheck": true,
       "screenshotRelativePath": "docs/audits/volume13/impl-5-r1/screenshots/v13_1920x1080.png",
-      "screenshotBytes": 364987
+      "screenshotBytes": 396820
     }
   ],
   "consoleErrors": [],
   "pageErrors": [],
-  "summary": {
-    "zeroConsoleErrors": true,
-    "zeroPageErrors": true,
-    "scenarioAPassed": true,
-    "scenarioBPassed": false,
-    "scenarioCPassed": false,
-    "allFiveViewportsPassed": true
-  },
-  "overallPassed": false
+  "zeroConsoleErrors": true,
+  "zeroPageErrors": true,
+  "scenarioAPassed": true,
+  "scenarioBPassed": true,
+  "scenarioCPassed": true,
+  "allFiveViewportsPassed": true,
+  "overallPassed": true
 }
