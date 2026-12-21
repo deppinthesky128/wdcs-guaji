@@ -253,6 +253,7 @@ test('IMPL0-G05 [WP-05/NC-I0-13]: Pre-V13 backup gate, quota failure blocks acti
   g.volume13.unlocked = true;
   g.volume13.currencies.dao_origin = 2500;
   g.volume13.permanentClaims.bossFirstClear.push('RB01');
+  g.volume13.permanentClaims.firstClearClaims.push('RB01');
   const token = exportEncryptedSave(g, now);
   assert.ok(token.startsWith('WDCS1.'));
   const imp1 = importEncryptedSave(token, now + 1000);
@@ -357,6 +358,7 @@ test('IMPL0-G07 [WP-07/NC-I0-11/NC-I0-12]: PermanentClaimsLedger survives 512/10
     timestamp: 1,
     rewards: { dao_origin: 200 },
     permanentClaim: { category: 'bossFirstClear', claimId: 'RB01' },
+    allowBudgetPlaceholderFixture: true,
   });
   assert.equal(first.ok, true);
   st = first.state;
@@ -368,6 +370,7 @@ test('IMPL0-G07 [WP-07/NC-I0-11/NC-I0-12]: PermanentClaimsLedger survives 512/10
     timestamp: 2,
     rewards: { dao_origin: 200 },
     permanentClaim: { category: 'bossFirstClear', claimId: 'RB01' },
+    allowBudgetPlaceholderFixture: true,
   });
   assert.equal(dupDiffTx.ok, false);
   assert.equal(dupDiffTx.errorCode, 'TX_ERR_DUPLICATE_PERMANENT_CLAIM');
@@ -398,6 +401,7 @@ test('IMPL0-G07 [WP-07/NC-I0-11/NC-I0-12]: PermanentClaimsLedger survives 512/10
     timestamp: 99999,
     rewards: { dao_origin: 200 },
     permanentClaim: { category: 'bossFirstClear', claimId: 'RB01' },
+    allowBudgetPlaceholderFixture: true,
   });
   assert.equal(afterEvict.ok, false);
   assert.equal(afterEvict.errorCode, 'TX_ERR_DUPLICATE_PERMANENT_CLAIM');
@@ -445,6 +449,7 @@ test('IMPL0-G08 [WP-08/NC-I0-20]: Explicitly labeled TEST-ONLY contract fixtures
     requiredStage: 'T11',
     requiredPermission: 'Q10',
     permanentClaim: { category: 'breakthroughReward', claimId: 'T12' },
+    authorizations: ['GRANT_STAGE_BREAKTHROUGH', 'GRANT_PERMISSION_UPGRADE', 'GRANT_DAO_FRUIT_ADVANCE', 'GRANT_PROOF_UPGRADE'],
     applyStateMutation: (draft) => {
       draft.realmStage = 'T12';
       draft.authorityTier = 'Q11';

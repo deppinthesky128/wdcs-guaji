@@ -1,27 +1,251 @@
 import {
   V13_CURRENCY_KEYS,
-  type Volume13State,
+  V13_PERMISSION_LEVELS,
+  V13_REALM_STAGES,
+  type V13EndingId,
+  type V13PermissionLevel,
+  type V13PersistenceAdapter,
+  type V13ProofState,
+  type V13RealmStage,
   type V13TransactionRequest,
   type V13TransactionResult,
+  type V13TxAuthorizationGrant,
   type V13TxErrorCode,
-  type V13PersistenceAdapter,
+  type Volume13State,
 } from '../types';
-import { cloneVolume13State } from '../state/defaultState';
-import { validateVolume13State, permissionIndex, stageIndex } from '../validation/validator';
-import { hasPermanentClaim, recordPermanentClaim, appendTxReplayLog, hasRecentTxId } from './claimLedger';
+import { isBudgetPlaceholderClaimId } from '../registry';
+import { validateVolume13State } from '../validation/validator';
+import {
+  appendTxReplayLog,
+  checkRepeatableEventAllowed,
+  hasPermanentClaim,
+  hasRecentTxId,
+  recordPermanentClaim,
+  recordRepeatableEvent,
+} from './claimLedger';
 
-function failTx(
-  original: Volume13State,
+const ENDING_ORDER: readonly (V13EndingId | null)[] = [null, 'END-01', 'END-02', 'END-03'];
+const PROOF_ORDER: readonly V13ProofState[] = ['S0', 'S1', 'S2', 'S3'];
+
+function permissionIndex(level: V13PermissionLevel): number {
+  return V13_PERMISSION_LEVELS.indexOf(level);
+}
+
+function stageIndex(stage: V13RealmStage): number {
+  return V13_REALM_STAGES.indexOf(stage);
+}
+
+function endingIndex(ending: V13EndingId | null): number {
+  return ENDING_ORDER.indexOf(ending);
+}
+
+function proofIndex(proof: V13ProofState): number {
+  return PROOF_ORDER.indexOf(proof);
+}
+
+function deepClone<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
+function hasAuth(req: V13TransactionRequest, grant: V13TxAuthorizationGrant): boolean {
+  return Array.isArray(req.authorizations) && req.authorizations.includes(grant);
+}
+
+export interface V13StateTransitionValidationResult {
+  ok: boolean;
+  violations: string[];
+}
+
+/**
+ * WP-02 (P0-02): Dedicated pre/post state-transition invariant validator.
+ * Runs AFTER structural validateVolume13State(candidate) and BEFORE persistence.
+ * Guarantees that applyStateMutation callbacks cannot bypass transaction authority,
+ * delete permanent claims, forge currency/boss/stage/permission/proof transitions,
+ * regress permanent progression, or tamper with replay logs / replay guards.
+ */
+export function validateV13StateTransition(
+  before: Volume13State,
+  after: Volume13State,
+  req: V13TransactionRequest,
+  expectedTxReplayLogJson: string,
+  expectedRepeatableGuardJson: string
+): V13StateTransitionValidationResult {
+  const violations: string[] = [];
+
+  // 1. Schema version immutable & stateRevision strictly +1
+  if (after.schemaVersion !== before.schemaVersion) {
+    violations.push(`schemaVersion mutated from ${before.schemaVersion} to ${after.schemaVersion}`);
+  }
+  if (after.stateRevision !== before.stateRevision + 1) {
+    violations.push(`stateRevision must increment by 1 (${before.stateRevision} -> ${after.stateRevision})`);
+  }
+
+  // 2. Currencies MUST match exact before - costs + rewards (callbacks cannot mutate currencies directly)
+  for (const key of V13_CURRENCY_KEYS) {
+    const cost = req.costs?.[key] ?? 0;
+    const reward = req.rewards?.[key] ?? 0;
+    const expected = before.currencies[key] - cost + reward;
+    if (after.currencies[key] !== expected) {
+      violations.push(`Currency ${key} unauthorized mutation: expected=${expected}, actual=${after.currencies[key]}`);
+    }
+  }
+
+  // 3. Permanent claims ledger monotonicity & anti-forgery
+  const arrayClaimCats = [
+    'uniqueExplore',
+    'questOneTime',
+    'proofReward',
+    'breakthroughReward',
+    'bossFirstClear',
+    'steleReward',
+    'endingReward',
+    'worldFirstReconstruct',
+    'firstClearClaims',
+  ] as const;
+
+  for (const cat of arrayClaimCats) {
+    const beforeSet = new Set(before.permanentClaims[cat]);
+    const afterSet = new Set(after.permanentClaims[cat]);
+    for (const prevId of beforeSet) {
+      if (!afterSet.has(prevId)) {
+        violations.push(`Permanent claim deleted from permanentClaims.${cat}: ${prevId}`);
+      }
+    }
+    for (const nextId of afterSet) {
+      if (!beforeSet.has(nextId)) {
+        const isAllowedBossSync =
+          cat === 'firstClearClaims' &&
+          req.permanentClaim?.category === 'bossFirstClear' &&
+          req.permanentClaim.claimId === nextId;
+        const isDeclaredClaim =
+          req.permanentClaim?.category === cat && req.permanentClaim.claimId === nextId;
+        if (!isDeclaredClaim && !isAllowedBossSync) {
+          violations.push(`Unauthorized permanent claim forged in permanentClaims.${cat}: ${nextId}`);
+        }
+      }
+    }
+  }
+
+  if (before.permanentClaims.authUnifyCert && !after.permanentClaims.authUnifyCert) {
+    violations.push('permanentClaims.authUnifyCert regressed from true to false');
+  }
+  if (!before.permanentClaims.authUnifyCert && after.permanentClaims.authUnifyCert) {
+    const allowed =
+      req.permanentClaim?.category === 'authUnifyCert' || hasAuth(req, 'GRANT_AUTH_UNIFY_CERT');
+    if (!allowed) {
+      violations.push('Unauthorized authUnifyCert activation without claim or GRANT_AUTH_UNIFY_CERT');
+    }
+  }
+
+  // 4. txReplayLog & repeatableReplayGuard tamper protection
+  if (JSON.stringify(after.txReplayLog) !== expectedTxReplayLogJson) {
+    violations.push('txReplayLog was tampered with by state mutation callback');
+  }
+  if (JSON.stringify(after.repeatableReplayGuard) !== expectedRepeatableGuardJson) {
+    violations.push('repeatableReplayGuard was tampered with by state mutation callback');
+  }
+
+  // 5. Monotonic progression & explicit authorization for privileged transitions
+  if (after.daoFruit < before.daoFruit) {
+    violations.push(`daoFruit regressed from ${before.daoFruit} to ${after.daoFruit}`);
+  } else if (after.daoFruit > before.daoFruit && !hasAuth(req, 'GRANT_DAO_FRUIT_ADVANCE')) {
+    violations.push(`Unauthorized daoFruit advance (${before.daoFruit} -> ${after.daoFruit}) without GRANT_DAO_FRUIT_ADVANCE`);
+  }
+
+  if (stageIndex(after.realmStage) < stageIndex(before.realmStage)) {
+    violations.push(`realmStage regressed from ${before.realmStage} to ${after.realmStage}`);
+  } else if (stageIndex(after.realmStage) > stageIndex(before.realmStage) && !hasAuth(req, 'GRANT_STAGE_BREAKTHROUGH')) {
+    violations.push(`Unauthorized realmStage advance (${before.realmStage} -> ${after.realmStage}) without GRANT_STAGE_BREAKTHROUGH`);
+  }
+
+  if (permissionIndex(after.authorityTier) < permissionIndex(before.authorityTier)) {
+    violations.push(`authorityTier regressed from ${before.authorityTier} to ${after.authorityTier}`);
+  } else if (permissionIndex(after.authorityTier) > permissionIndex(before.authorityTier) && !hasAuth(req, 'GRANT_PERMISSION_UPGRADE')) {
+    violations.push(`Unauthorized authorityTier upgrade (${before.authorityTier} -> ${after.authorityTier}) without GRANT_PERMISSION_UPGRADE`);
+  }
+
+  if (endingIndex(after.endingsAndAchievements.highestEnding) < endingIndex(before.endingsAndAchievements.highestEnding)) {
+    violations.push(`highestEnding regressed from ${String(before.endingsAndAchievements.highestEnding)} to ${String(after.endingsAndAchievements.highestEnding)}`);
+  } else if (
+    (endingIndex(after.endingsAndAchievements.highestEnding) > endingIndex(before.endingsAndAchievements.highestEnding) ||
+      after.endingsAndAchievements.endingHistory.length > before.endingsAndAchievements.endingHistory.length) &&
+    !hasAuth(req, 'GRANT_ENDING_RECORD')
+  ) {
+    violations.push('Unauthorized ending progression without GRANT_ENDING_RECORD');
+  }
+
+  // 6. breakthroughHistory monotonic prefix (cannot delete or mutate prior records)
+  if (after.breakthroughHistory.length < before.breakthroughHistory.length) {
+    violations.push(
+      `breakthroughHistory shrunk from ${before.breakthroughHistory.length} to ${after.breakthroughHistory.length}`
+    );
+  } else {
+    for (let i = 0; i < before.breakthroughHistory.length; i++) {
+      if (JSON.stringify(after.breakthroughHistory[i]) !== JSON.stringify(before.breakthroughHistory[i])) {
+        violations.push(`breakthroughHistory[${i}] was modified or deleted`);
+        break;
+      }
+    }
+  }
+
+  // 7. proofStates monotonic & authorization-gated (blocks unauthorized S3 grants)
+  for (const proofId of Object.keys(before.authoritiesAndProofs.proofStates)) {
+    const prevP = before.authoritiesAndProofs.proofStates[proofId];
+    const nextP = after.authoritiesAndProofs.proofStates[proofId];
+    if (proofIndex(nextP) < proofIndex(prevP)) {
+      violations.push(`proofStates.${proofId} regressed from ${prevP} to ${nextP}`);
+    } else if (proofIndex(nextP) > proofIndex(prevP) && !hasAuth(req, 'GRANT_PROOF_UPGRADE')) {
+      violations.push(`Unauthorized proofStates.${proofId} upgrade (${prevP} -> ${nextP}) without GRANT_PROOF_UPGRADE`);
+    }
+  }
+
+  // 8. Quarantine tampering forbidden
+  if (Boolean(after.quarantine?.quarantined) !== Boolean(before.quarantine?.quarantined)) {
+    violations.push('Transaction mutation cannot toggle quarantine state');
+  }
+
+  return {
+    ok: violations.length === 0,
+    violations,
+  };
+}
+
+function rejectResult(
+  originalState: Volume13State,
   txId: string,
   errorCode: V13TxErrorCode,
-  errorDetail: string
+  errorDetail: string,
+  persistenceAdapter?: V13PersistenceAdapter
 ): V13TransactionResult {
   return {
     ok: false,
+    status: 'REJECTED',
+    persistenceMode: persistenceAdapter ? 'PERSISTENCE_VERIFIED' : 'IN_MEMORY_ONLY',
     txId,
     errorCode,
     errorDetail,
-    state: original,
+    state: originalState,
+    rolledBack: false,
+    persisted: false,
+    atomicityBoundary: 'IN_MEMORY_ATOMIC_SINGLE_RECORD_PERSIST',
+  };
+}
+
+function rollbackResult(
+  originalState: Volume13State,
+  txId: string,
+  errorCode: V13TxErrorCode,
+  errorDetail: string,
+  persistenceAdapter?: V13PersistenceAdapter
+): V13TransactionResult {
+  return {
+    ok: false,
+    status: 'ROLLED_BACK',
+    persistenceMode: persistenceAdapter ? 'PERSISTENCE_VERIFIED' : 'IN_MEMORY_ONLY',
+    txId,
+    errorCode,
+    errorDetail,
+    state: originalState,
     rolledBack: true,
     persisted: false,
     atomicityBoundary: 'IN_MEMORY_ATOMIC_SINGLE_RECORD_PERSIST',
@@ -29,164 +253,514 @@ function failTx(
 }
 
 /**
- * Atomic Volume 13 Transaction Kernel (WP-06 & WP-07).
- *
- * Execution sequence:
- * 1. Reject quarantined state immediately (blocks unsafe writeback).
- * 2. Validate ALL preconditions BEFORE any deduction or mutation:
- *    - Duplicate txId in txReplayLog
- *    - Duplicate permanentClaim in unbounded PermanentClaimsLedger (even across different txIds & >512 evictions)
- *    - Stage & permission prerequisites
- *    - Cost & reward finiteness / non-negativity + currency balance sufficiency
- * 3. Build isolated candidate state clone & apply atomic deductions + rewards + claim + mutation.
- * 4. Validate candidate state against full V13 invariants (D09..D12).
- * 5. Persist via single-record persistence adapter (if provided); on failure, roll back completely to original state.
+ * WP-02 / WP-03 / WP-05 / WP-06: Hardened atomic transaction engine for Volume 13.
+ * Strict 9-step execution pipeline with pre/post transition invariant validation,
+ * persistence exception & COMMIT_UNKNOWN handling, stale-snapshot conflict detection,
+ * direct budget-placeholder blocking, and long-term repeatable event replay protection.
  */
 export function executeV13Transaction(
-  currentState: Volume13State,
+  originalState: Volume13State,
   req: V13TransactionRequest,
-  persistence?: V13PersistenceAdapter
+  persistenceAdapter?: V13PersistenceAdapter
 ): V13TransactionResult {
-  // 1. Quarantine guard
-  if (currentState.quarantine?.quarantined) {
-    return failTx(currentState, req.txId, 'TX_ERR_QUARANTINED_STATE', 'Cannot execute transactions on quarantined V13 state');
+  // Step 1: Quarantine & original state integrity check
+  if (originalState.quarantine?.quarantined) {
+    return rejectResult(
+      originalState,
+      req.txId,
+      'TX_ERR_QUARANTINED_STATE',
+      'Volume 13 state is quarantined; transactions are blocked',
+      persistenceAdapter
+    );
+  }
+  const origCheck = validateVolume13State(originalState);
+  if (!origCheck.ok) {
+    return rejectResult(
+      originalState,
+      req.txId,
+      'TX_ERR_INVALID_ORIGINAL_STATE',
+      origCheck.diagnostics.map((d) => `${d.code}:${d.field}`).join('; '),
+      persistenceAdapter
+    );
   }
 
-  // 2a. Duplicate txId guard
-  if (!req.txId || hasRecentTxId(currentState.txReplayLog, req.txId)) {
-    return failTx(currentState, req.txId, 'TX_ERR_DUPLICATE_TX_ID', `Duplicate or empty txId: ${req.txId}`);
+  // Step 2: Block blind retries while a previous COMMIT_UNKNOWN is unresolved
+  if (originalState.pendingCommitGuard !== null) {
+    return rejectResult(
+      originalState,
+      req.txId,
+      'TX_ERR_PENDING_COMMIT_UNKNOWN',
+      `Pending COMMIT_UNKNOWN guard active for txId=${originalState.pendingCommitGuard.txId}; call confirmOrRecoverPendingV13Commit first`,
+      persistenceAdapter
+    );
   }
 
-  // 2b. Unbounded permanent claim guard (independent of 512-entry txReplayLog)
+  // Step 3: Optimistic concurrency / stale-snapshot conflict check
+  if (
+    req.expectedStateRevision !== undefined &&
+    req.expectedStateRevision !== originalState.stateRevision
+  ) {
+    return rejectResult(
+      originalState,
+      req.txId,
+      'TX_ERR_STALE_SNAPSHOT_CONFLICT',
+      `Expected stateRevision=${req.expectedStateRevision}, actual=${originalState.stateRevision}`,
+      persistenceAdapter
+    );
+  }
+
+  if (persistenceAdapter?.readCurrentRevision) {
+    try {
+      const liveRev = persistenceAdapter.readCurrentRevision();
+      if (!liveRev.ok) {
+        return rollbackResult(
+          originalState,
+          req.txId,
+          'TX_ERR_PERSISTENCE_FAILED',
+          liveRev.error ?? 'Failed to read current persisted revision',
+          persistenceAdapter
+        );
+      }
+      if (liveRev.revision !== originalState.stateRevision) {
+        return rejectResult(
+          originalState,
+          req.txId,
+          'TX_ERR_STALE_SNAPSHOT_CONFLICT',
+          `Persisted stateRevision=${String(liveRev.revision)} conflicts with snapshot stateRevision=${originalState.stateRevision}`,
+          persistenceAdapter
+        );
+      }
+    } catch (err) {
+      return rollbackResult(
+        originalState,
+        req.txId,
+        'TX_ERR_PERSISTENCE_FAILED',
+        err instanceof Error ? err.message : String(err),
+        persistenceAdapter
+      );
+    }
+  }
+
+  // Step 4: Replay, permanent claim, budget-placeholder, and repeatable event guards
+  if (hasRecentTxId(originalState.txReplayLog, req.txId)) {
+    return rejectResult(
+      originalState,
+      req.txId,
+      'TX_ERR_DUPLICATE_TX_ID',
+      `Transaction ID ${req.txId} already recorded in txReplayLog`,
+      persistenceAdapter
+    );
+  }
+
   if (req.permanentClaim) {
-    if (hasPermanentClaim(currentState.permanentClaims, req.permanentClaim.category, req.permanentClaim.claimId)) {
-      return failTx(
-        currentState,
+    if (isBudgetPlaceholderClaimId(req.permanentClaim.category, req.permanentClaim.claimId) && !req.allowBudgetPlaceholderFixture) {
+      return rejectResult(
+        originalState,
+        req.txId,
+        'TX_ERR_BUDGET_PLACEHOLDER_FORBIDDEN',
+        `Budget placeholder claimId "${req.permanentClaim.claimId}" is forbidden in production transactions`,
+        persistenceAdapter
+      );
+    }
+    if (
+      hasPermanentClaim(
+        originalState.permanentClaims,
+        req.permanentClaim.category,
+        req.permanentClaim.claimId
+      )
+    ) {
+      return rejectResult(
+        originalState,
         req.txId,
         'TX_ERR_DUPLICATE_PERMANENT_CLAIM',
-        `Permanent claim already granted: ${req.permanentClaim.category}:${req.permanentClaim.claimId}`
+        `Permanent claim ${req.permanentClaim.category}:${req.permanentClaim.claimId} already granted`,
+        persistenceAdapter
       );
     }
   }
 
-  // 2c. Permission check BEFORE any deduction
-  if (req.requiredPermission && permissionIndex(currentState.authorityTier) < permissionIndex(req.requiredPermission)) {
-    return failTx(
-      currentState,
-      req.txId,
-      'TX_ERR_INSUFFICIENT_PERMISSION',
-      `Required permission ${req.requiredPermission}, current ${currentState.authorityTier}`
-    );
-  }
-
-  // 2d. Stage check BEFORE any deduction
-  if (req.requiredStage && stageIndex(currentState.realmStage) < stageIndex(req.requiredStage)) {
-    return failTx(
-      currentState,
-      req.txId,
-      'TX_ERR_INSUFFICIENT_STAGE',
-      `Required stage ${req.requiredStage}, current ${currentState.realmStage}`
-    );
-  }
-
-  // 2e. Validate all costs & rewards + check balances BEFORE any mutation
-  if (req.costs) {
-    for (const [k, amount] of Object.entries(req.costs)) {
-      if (!V13_CURRENCY_KEYS.includes(k as (typeof V13_CURRENCY_KEYS)[number])) {
-        return failTx(currentState, req.txId, 'TX_ERR_INVALID_COST_OR_REWARD', `Unknown currency key in costs: ${k}`);
-      }
-      if (typeof amount !== 'number' || !Number.isFinite(amount) || amount < 0) {
-        return failTx(currentState, req.txId, 'TX_ERR_INVALID_COST_OR_REWARD', `Invalid cost amount for ${k}: ${String(amount)}`);
-      }
-      const cur = currentState.currencies[k as keyof Volume13State['currencies']];
-      if (cur < amount) {
-        return failTx(currentState, req.txId, 'TX_ERR_INSUFFICIENT_CURRENCY', `Insufficient ${k}: need ${amount}, have ${cur}`);
-      }
-    }
-  }
-
-  if (req.rewards) {
-    for (const [k, amount] of Object.entries(req.rewards)) {
-      if (!V13_CURRENCY_KEYS.includes(k as (typeof V13_CURRENCY_KEYS)[number])) {
-        return failTx(currentState, req.txId, 'TX_ERR_INVALID_COST_OR_REWARD', `Unknown currency key in rewards: ${k}`);
-      }
-      if (typeof amount !== 'number' || !Number.isFinite(amount) || amount < 0) {
-        return failTx(currentState, req.txId, 'TX_ERR_INVALID_COST_OR_REWARD', `Invalid reward amount for ${k}: ${String(amount)}`);
-      }
-    }
-  }
-
-  // 3. Build isolated candidate state
-  const candidate = cloneVolume13State(currentState);
-  if (req.costs) {
-    for (const [k, amount] of Object.entries(req.costs)) {
-      if (typeof amount === 'number' && amount > 0) {
-        candidate.currencies[k as keyof Volume13State['currencies']] -= amount;
-      }
-    }
-  }
-  if (req.rewards) {
-    for (const [k, amount] of Object.entries(req.rewards)) {
-      if (typeof amount === 'number' && amount > 0) {
-        candidate.currencies[k as keyof Volume13State['currencies']] += amount;
-      }
-    }
-  }
-  if (req.permanentClaim) {
-    recordPermanentClaim(candidate.permanentClaims, req.permanentClaim.category, req.permanentClaim.claimId);
-  }
-  if (req.applyStateMutation) {
-    try {
-      req.applyStateMutation(candidate);
-    } catch (err) {
-      return failTx(
-        currentState,
+  if (req.repeatableEvent) {
+    const repCheck = checkRepeatableEventAllowed(originalState.repeatableReplayGuard, req.repeatableEvent);
+    if (!repCheck.ok && repCheck.errorCode) {
+      return rejectResult(
+        originalState,
         req.txId,
-        'TX_ERR_MUTATION_THREW',
-        err instanceof Error ? err.message : String(err)
+        repCheck.errorCode,
+        repCheck.errorDetail ?? 'Repeatable event replay blocked',
+        persistenceAdapter
       );
     }
   }
 
-  candidate.txReplayLog = appendTxReplayLog(candidate.txReplayLog, {
+  // Step 5: Permission, stage, and currency pre-checks
+  if (req.requiredPermission) {
+    if (permissionIndex(originalState.authorityTier) < permissionIndex(req.requiredPermission)) {
+      return rejectResult(
+        originalState,
+        req.txId,
+        'TX_ERR_INSUFFICIENT_PERMISSION',
+        `Requires ${req.requiredPermission}, current=${originalState.authorityTier}`,
+        persistenceAdapter
+      );
+    }
+  }
+
+  if (req.requiredStage) {
+    if (stageIndex(originalState.realmStage) < stageIndex(req.requiredStage)) {
+      return rejectResult(
+        originalState,
+        req.txId,
+        'TX_ERR_INSUFFICIENT_STAGE',
+        `Requires ${req.requiredStage}, current=${originalState.realmStage}`,
+        persistenceAdapter
+      );
+    }
+  }
+
+  if (req.costs) {
+    for (const [k, rawVal] of Object.entries(req.costs)) {
+      const key = k as keyof typeof originalState.currencies;
+      if (!V13_CURRENCY_KEYS.includes(key)) {
+        return rejectResult(
+          originalState,
+          req.txId,
+          'TX_ERR_INVALID_COST_OR_REWARD',
+          `Unknown currency cost key: ${k}`,
+          persistenceAdapter
+        );
+      }
+      if (typeof rawVal !== 'number' || !Number.isSafeInteger(rawVal) || rawVal < 0) {
+        return rejectResult(
+          originalState,
+          req.txId,
+          'TX_ERR_INVALID_COST_OR_REWARD',
+          `Invalid cost for ${k}: ${String(rawVal)}`,
+          persistenceAdapter
+        );
+      }
+      if (originalState.currencies[key] < rawVal) {
+        return rejectResult(
+          originalState,
+          req.txId,
+          'TX_ERR_INSUFFICIENT_CURRENCY',
+          `Insufficient ${k}: need=${rawVal}, have=${originalState.currencies[key]}`,
+          persistenceAdapter
+        );
+      }
+    }
+  }
+
+  if (req.rewards) {
+    for (const [k, rawVal] of Object.entries(req.rewards)) {
+      const key = k as keyof typeof originalState.currencies;
+      if (!V13_CURRENCY_KEYS.includes(key)) {
+        return rejectResult(
+          originalState,
+          req.txId,
+          'TX_ERR_INVALID_COST_OR_REWARD',
+          `Unknown currency reward key: ${k}`,
+          persistenceAdapter
+        );
+      }
+      if (typeof rawVal !== 'number' || !Number.isSafeInteger(rawVal) || rawVal < 0) {
+        return rejectResult(
+          originalState,
+          req.txId,
+          'TX_ERR_INVALID_COST_OR_REWARD',
+          `Invalid reward for ${k}: ${String(rawVal)}`,
+          persistenceAdapter
+        );
+      }
+    }
+  }
+
+  // Step 6: Clone candidate and apply transactional mutations
+  const candidate = deepClone(originalState);
+
+  if (req.costs) {
+    for (const [k, val] of Object.entries(req.costs)) {
+      const key = k as keyof typeof candidate.currencies;
+      if (typeof val === 'number') {
+        candidate.currencies[key] -= val;
+      }
+    }
+  }
+
+  if (req.rewards) {
+    for (const [k, val] of Object.entries(req.rewards)) {
+      const key = k as keyof typeof candidate.currencies;
+      if (typeof val === 'number') {
+        candidate.currencies[key] += val;
+      }
+    }
+  }
+
+  if (req.permanentClaim) {
+    recordPermanentClaim(
+      candidate.permanentClaims,
+      req.permanentClaim.category,
+      req.permanentClaim.claimId
+    );
+    if (req.permanentClaim.category === 'authUnifyCert') {
+      candidate.authoritiesAndProofs.unificationCertCompleted = true;
+    }
+  }
+
+  if (req.repeatableEvent) {
+    recordRepeatableEvent(candidate.repeatableReplayGuard, req.repeatableEvent);
+  }
+  const expectedRepeatableGuardJson = JSON.stringify(candidate.repeatableReplayGuard);
+
+  const expectedReplayLog = appendTxReplayLog(candidate.txReplayLog, {
     txId: req.txId,
     actionType: req.actionType,
     timestamp: req.timestamp,
     outcome: 'COMMITTED',
   });
+  candidate.txReplayLog = expectedReplayLog;
+  const expectedTxReplayLogJson = JSON.stringify(expectedReplayLog);
 
-  // 4. Validate candidate state invariants
-  const validation = validateVolume13State(candidate);
-  if (!validation.ok) {
-    return failTx(
-      currentState,
+  candidate.stateRevision = originalState.stateRevision + 1;
+
+  if (req.applyStateMutation) {
+    try {
+      req.applyStateMutation(candidate);
+    } catch (err) {
+      return rollbackResult(
+        originalState,
+        req.txId,
+        'TX_ERR_MUTATION_THREW',
+        err instanceof Error ? err.message : String(err),
+        persistenceAdapter
+      );
+    }
+  }
+
+  // Step 7: Full candidate structural validation
+  const candValidation = validateVolume13State(candidate);
+  if (!candValidation.ok) {
+    return rollbackResult(
+      originalState,
       req.txId,
       'TX_ERR_CANDIDATE_VALIDATION_FAILED',
-      validation.diagnostics.filter((d) => d.severity === 'FATAL_QUARANTINE').map((d) => d.code).join(', ')
+      candValidation.diagnostics.map((d) => `${d.code}:${d.field}`).join('; '),
+      persistenceAdapter
     );
   }
 
-  // 5. Persist atomically as single record (if adapter supplied)
-  if (persistence) {
-    const pRes = persistence.persist(candidate);
-    if (!pRes.ok) {
-      return failTx(
-        currentState,
+  // Step 8: Separate pre/post state-transition invariant validation
+  const transitionCheck = validateV13StateTransition(
+    originalState,
+    candidate,
+    req,
+    expectedTxReplayLogJson,
+    expectedRepeatableGuardJson
+  );
+  if (!transitionCheck.ok) {
+    return rollbackResult(
+      originalState,
+      req.txId,
+      'TX_ERR_TRANSITION_INVARIANT_VIOLATION',
+      transitionCheck.violations.join('; '),
+      persistenceAdapter
+    );
+  }
+
+  // Step 9: Persist (if adapter provided) with full exception & COMMIT_UNKNOWN protection
+  if (persistenceAdapter) {
+    try {
+      const persisted = persistenceAdapter.persist(candidate);
+      if (persisted.ok) {
+        return {
+          ok: true,
+          status: 'COMMITTED',
+          persistenceMode: 'PERSISTENCE_VERIFIED',
+          txId: req.txId,
+          errorCode: null,
+          errorDetail: null,
+          state: candidate,
+          rolledBack: false,
+          persisted: true,
+          atomicityBoundary: 'IN_MEMORY_ATOMIC_SINGLE_RECORD_PERSIST',
+        };
+      }
+
+      if (persisted.outcomeUnknown || persisted.writeAttempted) {
+        const guarded = deepClone(originalState);
+        guarded.pendingCommitGuard = {
+          txId: req.txId,
+          expectedRevision: candidate.stateRevision,
+          actionType: req.actionType,
+          recordedAt: req.timestamp,
+        };
+        return {
+          ok: false,
+          status: 'COMMIT_UNKNOWN',
+          persistenceMode: 'COMMIT_UNKNOWN',
+          txId: req.txId,
+          errorCode: 'TX_ERR_PERSISTENCE_OUTCOME_UNKNOWN',
+          errorDetail: persisted.error ?? 'Persistence outcome unknown after write attempt',
+          state: guarded,
+          rolledBack: false,
+          persisted: false,
+          atomicityBoundary: 'IN_MEMORY_ATOMIC_SINGLE_RECORD_PERSIST',
+        };
+      }
+
+      return rollbackResult(
+        originalState,
         req.txId,
         'TX_ERR_PERSISTENCE_FAILED',
-        pRes.error ?? 'Persistence adapter returned ok=false'
+        persisted.error ?? 'Persistence adapter returned ok=false',
+        persistenceAdapter
+      );
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      const errObj = err as { outcomeUnknown?: boolean; writeAttempted?: boolean } | null;
+      const isAmbiguous =
+        Boolean(errObj?.outcomeUnknown) ||
+        Boolean(errObj?.writeAttempted) ||
+        /timeout|unknown|ambiguous|post[_-]?write/i.test(msg);
+
+      if (isAmbiguous) {
+        const guarded = deepClone(originalState);
+        guarded.pendingCommitGuard = {
+          txId: req.txId,
+          expectedRevision: candidate.stateRevision,
+          actionType: req.actionType,
+          recordedAt: req.timestamp,
+        };
+        return {
+          ok: false,
+          status: 'COMMIT_UNKNOWN',
+          persistenceMode: 'COMMIT_UNKNOWN',
+          txId: req.txId,
+          errorCode: 'TX_ERR_PERSISTENCE_OUTCOME_UNKNOWN',
+          errorDetail: msg,
+          state: guarded,
+          rolledBack: false,
+          persisted: false,
+          atomicityBoundary: 'IN_MEMORY_ATOMIC_SINGLE_RECORD_PERSIST',
+        };
+      }
+
+      return rollbackResult(
+        originalState,
+        req.txId,
+        'TX_ERR_PERSISTENCE_FAILED',
+        msg,
+        persistenceAdapter
       );
     }
   }
 
   return {
     ok: true,
+    status: 'COMMITTED',
+    persistenceMode: 'IN_MEMORY_ONLY',
     txId: req.txId,
     errorCode: null,
     errorDetail: null,
     state: candidate,
     rolledBack: false,
-    persisted: Boolean(persistence),
+    persisted: false,
     atomicityBoundary: 'IN_MEMORY_ATOMIC_SINGLE_RECORD_PERSIST',
   };
+}
+
+export interface V13PendingCommitRecoveryResult {
+  ok: boolean;
+  resolution:
+    | 'NO_PENDING_COMMIT'
+    | 'CONFIRMED_COMMITTED'
+    | 'CONFIRMED_NOT_COMMITTED_CLEARED'
+    | 'STILL_UNKNOWN';
+  state: Volume13State;
+  errorDetail: string | null;
+}
+
+/**
+ * WP-03 (P1-01): Explicit read-confirm / recovery API for COMMIT_UNKNOWN states.
+ * Never allows blind retry: queries persistenceAdapter.confirmCommitted(txId)
+ * and either adopts the confirmed persisted state or clears pendingCommitGuard if confirmed absent.
+ */
+export function confirmOrRecoverPendingV13Commit(
+  state: Volume13State,
+  persistenceAdapter: V13PersistenceAdapter
+): V13PendingCommitRecoveryResult {
+  const guard = state.pendingCommitGuard;
+  if (!guard) {
+    return {
+      ok: true,
+      resolution: 'NO_PENDING_COMMIT',
+      state,
+      errorDetail: null,
+    };
+  }
+
+  if (!persistenceAdapter.confirmCommitted) {
+    return {
+      ok: false,
+      resolution: 'STILL_UNKNOWN',
+      state,
+      errorDetail: 'Persistence adapter does not implement confirmCommitted()',
+    };
+  }
+
+  try {
+    const check = persistenceAdapter.confirmCommitted(guard.txId);
+    if (!check.ok) {
+      return {
+        ok: false,
+        resolution: 'STILL_UNKNOWN',
+        state,
+        errorDetail: check.error ?? 'Failed to confirm pending commit status',
+      };
+    }
+
+    if (check.committed === true && check.state) {
+      const recovered = deepClone(check.state);
+      recovered.pendingCommitGuard = null;
+      const valid = validateVolume13State(recovered);
+      if (!valid.ok) {
+        return {
+          ok: false,
+          resolution: 'STILL_UNKNOWN',
+          state,
+          errorDetail: `Confirmed persisted state failed validation: ${valid.diagnostics.map((d) => d.code).join(', ')}`,
+        };
+      }
+      return {
+        ok: true,
+        resolution: 'CONFIRMED_COMMITTED',
+        state: recovered,
+        errorDetail: null,
+      };
+    }
+
+    if (check.committed === false) {
+      const cleared = deepClone(state);
+      cleared.pendingCommitGuard = null;
+      return {
+        ok: true,
+        resolution: 'CONFIRMED_NOT_COMMITTED_CLEARED',
+        state: cleared,
+        errorDetail: null,
+      };
+    }
+
+    return {
+      ok: false,
+      resolution: 'STILL_UNKNOWN',
+      state,
+      errorDetail: 'confirmCommitted returned indeterminate state',
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      resolution: 'STILL_UNKNOWN',
+      state,
+      errorDetail: err instanceof Error ? err.message : String(err),
+    };
+  }
 }
