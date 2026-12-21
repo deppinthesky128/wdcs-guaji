@@ -46,3 +46,7 @@ export * from './combat/fusionCombat';
 export * from './combat/authorityCombat';
 export * from './combat/buildCombat';
 export * from './combat/hostCombatAdapter';
+export * from './combat/data/frozenCombatData';
+export * from './combat/monsterRegistry';
+export * from './combat/bossEngine';
+export * from './combat/fb01Engine';

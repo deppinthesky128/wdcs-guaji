@@ -82,3 +82,41 @@ export const V13_NOOP_DOMAIN_COMBAT_HOOK: V13DomainCombatHook = Object.freeze({
 export function isOfficialV13DomainId(id: string): id is V13OfficialDomainId {
   return id === 'DOM-01' || id === 'DOM-02' || id === 'DOM-03';
 }
+
+export interface V13DomainCombatHookEvaluation {
+  readonly domainId: V13OfficialDomainId | null;
+  readonly active: boolean;
+  readonly isNoOp: boolean;
+  readonly damageMultiplier: number;
+  readonly mitigationBonusPct: number;
+}
+
+/**
+ * Evaluates the D16 DomainCombatHook for combat ticks:
+ * - Legal no-op (damageMultiplier = 1.0) when domain is null, not in T12, or not in active combat.
+ * - Strictly limited to the 3 official domains (DOM-01, DOM-02, DOM-03); zero IMPL-4 domain growth.
+ */
+export function evaluateV13DomainCombatHook(
+  domainId: V13OfficialDomainId | null,
+  ctx: { isRealmT12Unlocked: boolean; inActiveCombat: boolean }
+): V13DomainCombatHookEvaluation {
+  if (!domainId || !isOfficialV13DomainId(domainId) || !ctx.isRealmT12Unlocked || !ctx.inActiveCombat) {
+    return {
+      domainId: null,
+      active: false,
+      isNoOp: true,
+      damageMultiplier: 1.0,
+      mitigationBonusPct: 0,
+    };
+  }
+  const hook = V13_NOOP_DOMAIN_COMBAT_HOOK;
+  void hook;
+  // Base T12 combat hook contract (no IMPL-4 growth tiers)
+  if (domainId === 'DOM-01') {
+    return { domainId, active: true, isNoOp: false, damageMultiplier: 1.08, mitigationBonusPct: 0.02 };
+  }
+  if (domainId === 'DOM-02') {
+    return { domainId, active: true, isNoOp: false, damageMultiplier: 1.04, mitigationBonusPct: 0.06 };
+  }
+  return { domainId, active: true, isNoOp: false, damageMultiplier: 1.06, mitigationBonusPct: 0.04 };
+}
