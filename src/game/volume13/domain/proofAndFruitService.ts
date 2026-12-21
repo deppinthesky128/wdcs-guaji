@@ -1,17 +1,22 @@
 import type { V13PersistenceAdapter, V13ProofState, Volume13State } from '../types';
 import { V13Registry } from '../registry';
 import { executeV13Transaction } from '../transactions/txEngine';
-import { mintV13DomainAuthSeal } from './authorityToken';
-import { V13_POST_T12_MAX_DAO_FRUIT, V13_PRE_T12_MAX_DAO_FRUIT } from './realmConfig';
+import { mintV13DomainAuthSeal, type V13TestFixtureSeal } from './authorityToken';
+import { verifyV13FormalGrowthEvent } from './growthEventAuthority';
+import { V13_PRE_T12_MAX_DAO_FRUIT } from './realmConfig';
 
 export interface V13DaoFruitGrantRequest {
   sourceId: string;
-  sourceKind: 'CHAPTER_MILESTONE' | 'TRIAL_CLEAR' | 'BOSS_FIRST_CLEAR' | 'NORMAL_IDLE_FARM';
-  amount: number;
+  sourceKind?: 'CHAPTER_MILESTONE' | 'TRIAL_CLEAR' | 'BOSS_FIRST_CLEAR' | 'NORMAL_IDLE_FARM';
+  /** Optional assertion check only; actual reward ALWAYS comes from frozen event config */
+  amount?: number;
+  completionVoucher?: string;
   txId: string;
   timestamp: number;
   persistenceAdapter?: V13PersistenceAdapter;
+  /** Plain boolean is REJECTED; must pass Symbol-sealed testFixtureSeal in isolated tests */
   isTestFixtureContext?: boolean;
+  testFixtureSeal?: V13TestFixtureSeal;
 }
 
 export interface V13DaoFruitGrantResult {
@@ -22,9 +27,10 @@ export interface V13DaoFruitGrantResult {
 }
 
 /**
- * WP-06: Permanent DaoFruit growth service (0..300; pre-T12 max 285; T12 grants +15 -> 300).
- * - Non-consumable, non-regressive, strictly deduplicated by permanent claim.
- * - Strictly forbids infinite farming via NORMAL_IDLE_FARM.
+ * WP-01 (P0-01) + WP-06: Permanent DaoFruit growth service (0..300; pre-T12 max 285; T12 grants +15 -> 300).
+ * - Reward amount is strictly determined by frozen event registry (never caller-supplied).
+ * - Requires verified completion voucher and open event (or Symbol-sealed isolated test fixture).
+ * - Strictly forbids NORMAL_IDLE_FARM, unknown events, unopened events, wrong amounts, and duplicate claims.
  */
 export function grantV13DaoFruit(
   state: Volume13State,
@@ -41,7 +47,7 @@ export function grantV13DaoFruit(
       state,
     };
   }
-  if (!Number.isSafeInteger(req.amount) || req.amount <= 0) {
+  if (req.amount !== undefined && (!Number.isSafeInteger(req.amount) || req.amount <= 0)) {
     return {
       ok: false,
       errorCode: 'ERR_V13_INVALID_DAO_FRUIT_AMOUNT',
@@ -49,31 +55,50 @@ export function grantV13DaoFruit(
       state,
     };
   }
-  const cap = state.realmStage === 'T12' ? V13_POST_T12_MAX_DAO_FRUIT : V13_PRE_T12_MAX_DAO_FRUIT;
-  if (state.daoFruit + req.amount > cap) {
+
+  const check = verifyV13FormalGrowthEvent(state, {
+    eventId: req.sourceId,
+    expectedCategory: 'DAO_FRUIT',
+    completionVoucher: req.completionVoucher,
+    requestedDaoFruitAmount: req.amount,
+    isTestFixtureContext: req.isTestFixtureContext,
+    testFixtureSeal: req.testFixtureSeal,
+  });
+  if (!check.ok || !check.eventDef || typeof check.eventDef.fixedReward.daoFruitAmount !== 'number') {
     return {
       ok: false,
-      errorCode: 'ERR_V13_DAO_FRUIT_CAP_EXCEEDED',
-      errorDetail: `DaoFruit grant (${state.daoFruit} + ${req.amount}) exceeds cap ${cap} for stage ${state.realmStage}`,
+      errorCode: check.errorCode ?? 'ERR_V13_GROWTH_EVENT_REJECTED',
+      errorDetail: check.errorDetail ?? 'Formal DaoFruit event verification failed',
       state,
     };
   }
 
-  const seal = mintV13DomainAuthSeal('proofAndFruitService', 'V13_DAO_FRUIT_GRANT', Boolean(req.isTestFixtureContext));
+  const frozenAmount = check.eventDef.fixedReward.daoFruitAmount;
+  const maxAllowed = state.realmStage === 'T12' ? 300 : V13_PRE_T12_MAX_DAO_FRUIT;
+  if (state.daoFruit + frozenAmount > maxAllowed) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_DAO_FRUIT_CAP_EXCEEDED',
+      errorDetail: `Granting +${frozenAmount} DaoFruit would exceed stage cap ${maxAllowed} (current=${state.daoFruit})`,
+      state,
+    };
+  }
+
+  const seal = mintV13DomainAuthSeal('proofAndFruitService', 'V13_GRANT_DAO_FRUIT', check.usedSealedFixture);
   const txRes = executeV13Transaction(
     state,
     {
       txId: req.txId,
-      actionType: `V13_DAO_FRUIT_GRANT:${req.sourceId}`,
+      actionType: check.eventDef.txActionType,
       timestamp: req.timestamp,
-      callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
+      callerChannel: check.usedSealedFixture ? 'TEST_FIXTURE' : 'PRODUCTION_DOMAIN_SERVICE',
       authorizations: ['GRANT_DAO_FRUIT_ADVANCE'],
       permanentClaim: {
-        category: 'proofReward',
-        claimId: `DAO_FRUIT_${req.sourceId}`,
+        category: 'questOneTime',
+        claimId: `DAO_FRUIT:${check.eventDef.eventId}`,
       },
       applyStateMutation: (draft) => {
-        draft.daoFruit += req.amount;
+        draft.daoFruit += frozenAmount;
       },
     },
     req.persistenceAdapter,
@@ -88,16 +113,16 @@ export function grantV13DaoFruit(
   };
 }
 
-const PROOF_ORDER: readonly V13ProofState[] = ['S0', 'S1', 'S2', 'S3'];
-
 export interface V13ProofAdvanceRequest {
   proofId: string;
   targetState: V13ProofState;
   sourceEventId: string;
+  completionVoucher?: string;
   txId: string;
   timestamp: number;
   persistenceAdapter?: V13PersistenceAdapter;
   isTestFixtureContext?: boolean;
+  testFixtureSeal?: V13TestFixtureSeal;
 }
 
 export interface V13ProofAdvanceResult {
@@ -107,8 +132,12 @@ export interface V13ProofAdvanceResult {
   state: Volume13State;
 }
 
+const PROOF_ORDER: readonly V13ProofState[] = ['S0', 'S1', 'S2', 'S3'];
+
 /**
- * WP-06: Seven Proofs state machine (S0 -> S1 -> S2; S3 ONLY via T12 atomic breakthrough).
+ * WP-01 (P0-01) + WP-06: 7-Proof state machine (P01..P07, S0 -> S1 -> S2 -> S3).
+ * - Requires formal growth event verification & completion voucher matching exact proofId ownership.
+ * - S3 can ONLY be reached inside the atomic T12 breakthrough transaction.
  */
 export function advanceV13ProofState(
   state: Volume13State,
@@ -121,43 +150,69 @@ export function advanceV13ProofState(
     return {
       ok: false,
       errorCode: 'ERR_V13_UNKNOWN_PROOF_ID',
-      errorDetail: `Unknown proofId "${req.proofId}"`,
+      errorDetail: `Unknown proof ID: ${req.proofId}`,
       state,
     };
   }
   if (req.targetState === 'S3') {
     return {
       ok: false,
-      errorCode: 'ERR_V13_PROOF_S3_ONLY_VIA_T12_BREAKTHROUGH',
-      errorDetail: 'Proof state S3 can ONLY be granted uniformly inside the atomic T12 breakthrough transaction',
+      errorCode: 'ERR_V13_PROOF_S3_ONLY_VIA_T12',
+      errorDetail: 'Proof S3 unification is exclusively granted inside the atomic T12 breakthrough transaction',
       state,
     };
   }
 
-  const cur = state.authoritiesAndProofs.proofStates[req.proofId];
-  const curIdx = PROOF_ORDER.indexOf(cur);
+  const check = verifyV13FormalGrowthEvent(state, {
+    eventId: req.sourceEventId,
+    expectedCategory: 'PROOF_ADVANCE',
+    completionVoucher: req.completionVoucher,
+    requestedProofId: req.proofId,
+    requestedProofTargetState: req.targetState,
+    isTestFixtureContext: req.isTestFixtureContext,
+    testFixtureSeal: req.testFixtureSeal,
+  });
+  if (!check.ok || !check.eventDef) {
+    return {
+      ok: false,
+      errorCode: check.errorCode ?? 'ERR_V13_PROOF_EVENT_REJECTED',
+      errorDetail: check.errorDetail ?? 'Formal proof event verification failed',
+      state,
+    };
+  }
+
+  const current = state.authoritiesAndProofs.proofStates[req.proofId];
+  const curIdx = PROOF_ORDER.indexOf(current);
   const tgtIdx = PROOF_ORDER.indexOf(req.targetState);
+  if (tgtIdx <= curIdx) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_PROOF_REGRESSION_OR_DUPLICATE',
+      errorDetail: `Proof ${req.proofId} cannot regress or duplicate: current=${current}, target=${req.targetState}`,
+      state,
+    };
+  }
   if (tgtIdx !== curIdx + 1) {
     return {
       ok: false,
-      errorCode: 'ERR_V13_PROOF_TRANSITION_INVALID',
-      errorDetail: `Proof ${req.proofId} requires sequential S0->S1->S2 transition; current=${cur}, target=${req.targetState}`,
+      errorCode: 'ERR_V13_PROOF_SKIP_FORBIDDEN',
+      errorDetail: `Proof ${req.proofId} must advance sequentially: current=${current}, target=${req.targetState}`,
       state,
     };
   }
 
-  const seal = mintV13DomainAuthSeal('proofAndFruitService', 'V13_PROOF_ADVANCE', Boolean(req.isTestFixtureContext));
+  const seal = mintV13DomainAuthSeal('proofAndFruitService', `V13_PROOF_${req.proofId}_${req.targetState}`, check.usedSealedFixture);
   const txRes = executeV13Transaction(
     state,
     {
       txId: req.txId,
-      actionType: `V13_PROOF_ADVANCE:${req.proofId}:${req.targetState}`,
+      actionType: check.eventDef.txActionType,
       timestamp: req.timestamp,
-      callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
+      callerChannel: check.usedSealedFixture ? 'TEST_FIXTURE' : 'PRODUCTION_DOMAIN_SERVICE',
       authorizations: ['GRANT_PROOF_UPGRADE'],
       permanentClaim: {
         category: 'proofReward',
-        claimId: `PROOF_${req.proofId}_${req.targetState}_${req.sourceEventId}`,
+        claimId: `PROOF:${req.proofId}:${req.targetState}:${check.eventDef.eventId}`,
       },
       applyStateMutation: (draft) => {
         draft.authoritiesAndProofs.proofStates[req.proofId] = req.targetState;

@@ -4,51 +4,80 @@ import {
   type V13PersistenceAdapter,
   type Volume13State,
 } from '../types';
-import { classifyContentId } from '../registry';
 import { executeV13Transaction } from '../transactions/txEngine';
-import { mintV13DomainAuthSeal } from './authorityToken';
+import {
+  isValidV13TestFixtureSeal,
+  mintV13DomainAuthSeal,
+  type V13TestFixtureSeal,
+} from './authorityToken';
 
 export interface V13PermissionGrantEventDef {
   readonly permission: V13PermissionLevel;
   readonly eventId: string;
-  readonly sourceKind: 'map' | 'quest' | 'investigation' | 'trial' | 't12_breakthrough' | 'fb01_first_clear';
+  readonly mapId: string;
+  readonly taskOrTrialId: string;
+  readonly requiredCompletionVoucher: string;
+  readonly sourceKind: 'entry' | 'research' | 'anchor' | 'trial' | 'causal_tree' | 'converge' | 'dao_construct' | 'proof' | 't12_breakthrough' | 'fb01_first_clear';
+  readonly openStatus: 'OPEN_IN_IMPL1' | 'PENDING_CONTENT';
   readonly openInImpl1: boolean;
+  readonly requiresHiddenContent: false;
   readonly description: string;
 }
 
 /**
- * WP-05 (D12): Authoritative Q0..Q12 permission event registry.
- * Q1..Q10 are granted by official map/quest/investigation/trial events (never bound as same-index T-stage rewards).
- * Q11 is granted ONLY inside the atomic T12 breakthrough transaction.
- * Q12 is reserved exclusively for future FB01 first-clear victory (not open in IMPL-1).
+ * WP-05 (P1-03): Official chapter-aligned Q0..Q12 permission event authority registry.
+ * - Q0: 正式入卷
+ * - Q1: 第一篇核心研究
+ * - Q2: XIII-05 岁月锚点
+ * - Q3: XIII-08 岁月试炼
+ * - Q4: XIII-09 因果树
+ * - Q5: XIII-12 因果收束
+ * - Q6: XIII-13 大道构筑
+ * - Q7: XIII-16 大道试炼
+ * - Q8: XIII-17 诸世边界试炼
+ * - Q9: XIII-24 唯一真我收束
+ * - Q10: XIII-28 原初证明
+ * - Q11: T12 原子突破
+ * - Q12: FB01 合法首胜
+ * Zero cycles, zero premature grants, zero hidden content dependencies.
  */
 export const V13_PERMISSION_EVENT_REGISTRY: readonly V13PermissionGrantEventDef[] = [
-  { permission: 'Q0', eventId: 'V13_FORMAL_ENTRY', sourceKind: 'quest', openInImpl1: true, description: '第十三卷正式入卷' },
-  { permission: 'Q1', eventId: 'EVT_V13_Q1_MAP_XIII01_04', sourceKind: 'map', openInImpl1: false, description: '第一篇探索与调查事件' },
-  { permission: 'Q2', eventId: 'EVT_V13_Q2_INVESTIGATION_CH1', sourceKind: 'investigation', openInImpl1: false, description: '第一篇深层线索调查' },
-  { permission: 'Q3', eventId: 'EVT_V13_Q3_MAP_XIII05_08', sourceKind: 'map', openInImpl1: false, description: '第二篇因果星域调查' },
-  { permission: 'Q4', eventId: 'EVT_V13_Q4_TRIAL_CH2', sourceKind: 'trial', openInImpl1: false, description: '第二篇因果试炼' },
-  { permission: 'Q5', eventId: 'EVT_V13_Q5_MAP_XIII09_12', sourceKind: 'map', openInImpl1: false, description: '第三篇岁月长河调查' },
-  { permission: 'Q6', eventId: 'EVT_V13_Q6_QUEST_CH3', sourceKind: 'quest', openInImpl1: false, description: '第三篇逆岁主线任务' },
-  { permission: 'Q7', eventId: 'EVT_V13_Q7_MAP_XIII13_17', sourceKind: 'map', openInImpl1: false, description: '第四篇虚无离世探索' },
-  { permission: 'Q8', eventId: 'EVT_V13_Q8_MAP_XIII18_21', sourceKind: 'map', openInImpl1: false, description: '第五篇破命寂灭试炼' },
-  { permission: 'Q9', eventId: 'EVT_V13_Q9_MAP_XIII22_27', sourceKind: 'map', openInImpl1: false, description: '第六篇归真无相调查' },
-  { permission: 'Q10', eventId: 'EVT_V13_Q10_MAP_XIII28_30', sourceKind: 'map', openInImpl1: false, description: '第七篇唯一半步终局前哨' },
-  { permission: 'Q11', eventId: 'C_BT_T12', sourceKind: 't12_breakthrough', openInImpl1: false, description: '仅限 T12 原子突破事务授予' },
-  { permission: 'Q12', eventId: 'EVT_V13_FB01_FIRST_CLEAR', sourceKind: 'fb01_first_clear', openInImpl1: false, description: '仅限未来 FB01 合法首胜事务授予' },
+  { permission: 'Q0', eventId: 'V13_FORMAL_ENTRY', mapId: 'V12_GRADUATION', taskOrTrialId: 'ENTRY_V13_FORMAL', requiredCompletionVoucher: 'VOUCHER:Q0:V13_FORMAL_ENTRY', sourceKind: 'entry', openStatus: 'OPEN_IN_IMPL1', openInImpl1: true, requiresHiddenContent: false, description: '正式入卷' },
+  { permission: 'Q1', eventId: 'EVT_V13_Q1_CH1_CORE_RESEARCH', mapId: 'XIII-01~04', taskOrTrialId: 'RESEARCH_CH1_CORE', requiredCompletionVoucher: 'VOUCHER:Q1:CH1_CORE_RESEARCH', sourceKind: 'research', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: '第一篇核心研究' },
+  { permission: 'Q2', eventId: 'EVT_V13_Q2_XIII05_TIME_ANCHOR', mapId: 'XIII-05', taskOrTrialId: 'ANCHOR_XIII05_TIME', requiredCompletionVoucher: 'VOUCHER:Q2:XIII05_TIME_ANCHOR', sourceKind: 'anchor', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-05岁月锚点' },
+  { permission: 'Q3', eventId: 'EVT_V13_Q3_XIII08_TIME_TRIAL', mapId: 'XIII-08', taskOrTrialId: 'TRIAL_XIII08_TIME', requiredCompletionVoucher: 'VOUCHER:Q3:XIII08_TIME_TRIAL', sourceKind: 'trial', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-08岁月试炼' },
+  { permission: 'Q4', eventId: 'EVT_V13_Q4_XIII09_CAUSAL_TREE', mapId: 'XIII-09', taskOrTrialId: 'SYSTEM_XIII09_CAUSAL_TREE', requiredCompletionVoucher: 'VOUCHER:Q4:XIII09_CAUSAL_TREE', sourceKind: 'causal_tree', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-09因果树' },
+  { permission: 'Q5', eventId: 'EVT_V13_Q5_XIII12_CAUSAL_CONVERGE', mapId: 'XIII-12', taskOrTrialId: 'TRIAL_XIII12_CAUSAL_CONVERGE', requiredCompletionVoucher: 'VOUCHER:Q5:XIII12_CAUSAL_CONVERGE', sourceKind: 'converge', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-12因果收束' },
+  { permission: 'Q6', eventId: 'EVT_V13_Q6_XIII13_DAO_CONSTRUCT', mapId: 'XIII-13', taskOrTrialId: 'SYSTEM_XIII13_DAO_CONSTRUCT', requiredCompletionVoucher: 'VOUCHER:Q6:XIII13_DAO_CONSTRUCT', sourceKind: 'dao_construct', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-13大道构筑' },
+  { permission: 'Q7', eventId: 'EVT_V13_Q7_XIII16_DAO_TRIAL', mapId: 'XIII-16', taskOrTrialId: 'TRIAL_XIII16_DAO', requiredCompletionVoucher: 'VOUCHER:Q7:XIII16_DAO_TRIAL', sourceKind: 'trial', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-16大道试炼' },
+  { permission: 'Q8', eventId: 'EVT_V13_Q8_XIII17_REALM_BORDER_TRIAL', mapId: 'XIII-17', taskOrTrialId: 'TRIAL_XIII17_REALM_BORDER', requiredCompletionVoucher: 'VOUCHER:Q8:XIII17_REALM_BORDER_TRIAL', sourceKind: 'trial', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-17诸世边界试炼' },
+  { permission: 'Q9', eventId: 'EVT_V13_Q9_XIII24_TRUE_SELF_CONVERGE', mapId: 'XIII-24', taskOrTrialId: 'TRIAL_XIII24_TRUE_SELF_CONVERGE', requiredCompletionVoucher: 'VOUCHER:Q9:XIII24_TRUE_SELF_CONVERGE', sourceKind: 'converge', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-24唯一真我收束' },
+  { permission: 'Q10', eventId: 'EVT_V13_Q10_XIII28_PRIMAL_PROOF', mapId: 'XIII-28', taskOrTrialId: 'PROOF_XIII28_PRIMAL', requiredCompletionVoucher: 'VOUCHER:Q10:XIII28_PRIMAL_PROOF', sourceKind: 'proof', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-28原初证明' },
+  { permission: 'Q11', eventId: 'C_BT_T12', mapId: 'XIII-30', taskOrTrialId: 'BREAKTHROUGH_T12_ATOMIC', requiredCompletionVoucher: 'VOUCHER:Q11:C_BT_T12', sourceKind: 't12_breakthrough', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'T12原子突破' },
+  { permission: 'Q12', eventId: 'EVT_V13_FB01_FIRST_CLEAR', mapId: 'XIII-31', taskOrTrialId: 'BOSS_FB01_FIRST_CLEAR', requiredCompletionVoucher: 'VOUCHER:Q12:FB01_FIRST_CLEAR', sourceKind: 'fb01_first_clear', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'FB01合法首胜' },
 ] as const;
+
+export const V13_PERMISSION_EVENT_MAP: Readonly<Record<V13PermissionLevel, V13PermissionGrantEventDef>> = Object.freeze(
+  Object.fromEntries(V13_PERMISSION_EVENT_REGISTRY.map((d) => [d.permission, d])) as Record<
+    V13PermissionLevel,
+    V13PermissionGrantEventDef
+  >
+);
 
 export interface V13GrantPermissionRequest {
   targetPermission: V13PermissionLevel;
   sourceEventId: string;
+  completionVoucher?: string;
   txId: string;
   timestamp: number;
   persistenceAdapter?: V13PersistenceAdapter;
-  /** Isolated contract test fixture flag; NEVER allowed for formal player callers */
+  /** Legacy plain boolean object is explicitly REJECTED to close P0-01 */
   testFixtureContext?: {
-    isContractFixture: true;
+    isContractFixture?: boolean;
     fb01VerifiedFirstClear?: boolean;
   };
+  /** Unforgeable Symbol-sealed isolated test fixture token */
+  testFixtureSeal?: V13TestFixtureSeal;
 }
 
 export interface V13GrantPermissionResult {
@@ -59,11 +88,10 @@ export interface V13GrantPermissionResult {
 }
 
 /**
- * WP-05: Strict monotonic Q0..Q12 permission state machine.
- * - Rejects regression and level skipping (strictly currentIndex + 1).
- * - Rejects unopened budget-placeholder content events in formal player calls.
- * - Strictly forbids granting Q11 outside the atomic T12 breakthrough transaction.
- * - Strictly forbids granting Q12 outside verified FB01 first-clear contract (blocked in formal IMPL-1).
+ * WP-05 + WP-01: Strict monotonic Q0..Q12 permission state machine.
+ * - Enforces official chapter event mapping (Q0..Q12) and completion voucher verification.
+ * - Rejects plain boolean testFixtureContext bypasses; requires Symbol-sealed V13TestFixtureSeal for PENDING_CONTENT tests.
+ * - Q11 strictly reserved for atomic T12 breakthrough; Q12 strictly reserved for verified FB01 first clear.
  */
 export function grantV13Permission(
   state: Volume13State,
@@ -71,6 +99,16 @@ export function grantV13Permission(
 ): V13GrantPermissionResult {
   if (!state.unlocked) {
     return { ok: false, errorCode: 'ERR_V13_NOT_UNLOCKED', errorDetail: 'Volume 13 is not unlocked', state };
+  }
+
+  const hasValidSeal = isValidV13TestFixtureSeal(req.testFixtureSeal);
+  if (req.testFixtureContext?.isContractFixture === true && !hasValidSeal) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_PLAIN_BOOLEAN_FIXTURE_FORBIDDEN',
+      errorDetail: 'Plain boolean testFixtureContext cannot bypass formal permission event authority; Symbol-sealed V13TestFixtureSeal required',
+      state,
+    };
   }
 
   if (req.targetPermission === 'Q11') {
@@ -84,17 +122,18 @@ export function grantV13Permission(
 
   if (req.targetPermission === 'Q12') {
     if (
-      !req.testFixtureContext?.isContractFixture ||
-      req.testFixtureContext.fb01VerifiedFirstClear !== true ||
+      !hasValidSeal ||
+      req.testFixtureSeal?.fb01VerifiedFirstClear !== true ||
       req.sourceEventId !== 'EVT_V13_FB01_FIRST_CLEAR' ||
+      req.completionVoucher !== V13_PERMISSION_EVENT_MAP.Q12.requiredCompletionVoucher ||
       state.realmStage !== 'T12' ||
       state.authorityTier !== 'Q11' ||
       !state.permanentClaims.bossFirstClear.includes('FB01')
     ) {
       return {
         ok: false,
-        errorCode: 'ERR_V13_Q12_REQUIRES_FB01_FIRST_CLEAR',
-        errorDetail: 'Q12 is strictly reserved for verified FB01 first-clear victory (pending content in IMPL-1)',
+        errorCode: 'ERR_V13_Q12_REQUIRES_VERIFIED_FB01_FIRST_CLEAR',
+        errorDetail: 'Q12 is strictly blocked until T12 + Q11 + verified FB01 first-clear victory',
         state,
       };
     }
@@ -102,11 +141,11 @@ export function grantV13Permission(
 
   const curIdx = V13_PERMISSION_LEVELS.indexOf(state.authorityTier);
   const tgtIdx = V13_PERMISSION_LEVELS.indexOf(req.targetPermission);
-  if (tgtIdx < curIdx) {
+  if (tgtIdx <= curIdx) {
     return {
       ok: false,
-      errorCode: 'ERR_V13_PERMISSION_REGRESSION_FORBIDDEN',
-      errorDetail: `Permission regression forbidden: current=${state.authorityTier}, target=${req.targetPermission}`,
+      errorCode: 'ERR_V13_PERMISSION_REGRESSION_OR_DUPLICATE',
+      errorDetail: `Permission cannot regress or duplicate: current=${state.authorityTier}, target=${req.targetPermission}`,
       state,
     };
   }
@@ -114,56 +153,60 @@ export function grantV13Permission(
     return {
       ok: false,
       errorCode: 'ERR_V13_PERMISSION_SKIP_FORBIDDEN',
-      errorDetail: `Permission skip forbidden: current=${state.authorityTier}, target=${req.targetPermission}`,
+      errorDetail: `Permission must advance strictly sequentially: current=${state.authorityTier}, target=${req.targetPermission}`,
       state,
     };
   }
 
-  const def = V13_PERMISSION_EVENT_REGISTRY.find(
-    (e) => e.permission === req.targetPermission && e.eventId === req.sourceEventId
-  );
-  if (!def) {
-    // Also reject any raw budget-placeholder map/boss/stele/trial IDs
-    const isUnopenedPlaceholder =
-      classifyContentId('map', req.sourceEventId) === 'FROZEN_UNOPENED_PLACEHOLDER' ||
-      classifyContentId('boss', req.sourceEventId) === 'FROZEN_UNOPENED_PLACEHOLDER' ||
-      classifyContentId('trial', req.sourceEventId) === 'FROZEN_UNOPENED_PLACEHOLDER';
+  const eventDef = V13_PERMISSION_EVENT_MAP[req.targetPermission];
+  if (!eventDef || eventDef.eventId !== req.sourceEventId) {
     return {
       ok: false,
-      errorCode: isUnopenedPlaceholder
-        ? 'ERR_V13_UNOPENED_CONTENT_PERMISSION_FORBIDDEN'
-        : 'ERR_V13_INVALID_PERMISSION_EVENT',
-      errorDetail: `Event "${req.sourceEventId}" is not an authorized grant source for ${req.targetPermission}`,
+      errorCode: 'ERR_V13_PERMISSION_EVENT_MISMATCH',
+      errorDetail: `Permission ${req.targetPermission} requires official event ${eventDef?.eventId}, got ${req.sourceEventId}`,
       state,
     };
   }
 
-  if (!def.openInImpl1 && !req.testFixtureContext?.isContractFixture) {
+  if (req.sourceEventId.startsWith('BUDGET_') || req.sourceEventId.includes('PLACEHOLDER')) {
     return {
       ok: false,
-      errorCode: 'ERR_V13_UNOPENED_CONTENT_PERMISSION_FORBIDDEN',
-      errorDetail: `Event "${req.sourceEventId}" for ${req.targetPermission} belongs to unopened chapter content in IMPL-1`,
+      errorCode: 'ERR_V13_PERMISSION_UNOPENED_PLACEHOLDER',
+      errorDetail: `Budget-placeholder event ${req.sourceEventId} cannot grant ${req.targetPermission}`,
       state,
     };
   }
 
-  const seal = mintV13DomainAuthSeal(
-    'permissionService',
-    `GRANT_${req.targetPermission}`,
-    Boolean(req.testFixtureContext?.isContractFixture)
-  );
+  if (!eventDef.openInImpl1 && !hasValidSeal) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_PERMISSION_CONTENT_NOT_OPEN',
+      errorDetail: `Event ${req.sourceEventId} (${eventDef.description}) is PENDING_CONTENT in IMPL-1-R1 and cannot grant ${req.targetPermission} to formal players`,
+      state,
+    };
+  }
 
+  if (req.completionVoucher !== eventDef.requiredCompletionVoucher) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_MISSING_COMPLETION_VOUCHER',
+      errorDetail: `Permission ${req.targetPermission} requires completion voucher ${eventDef.requiredCompletionVoucher}`,
+      state,
+    };
+  }
+
+  const seal = mintV13DomainAuthSeal('permissionService', `V13_GRANT_${req.targetPermission}`, hasValidSeal);
   const txRes = executeV13Transaction(
     state,
     {
       txId: req.txId,
-      actionType: `V13_PERMISSION_GRANT:${req.targetPermission}`,
+      actionType: `V13_GRANT_PERMISSION:${req.targetPermission}`,
       timestamp: req.timestamp,
-      callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
+      callerChannel: hasValidSeal ? 'TEST_FIXTURE' : 'PRODUCTION_DOMAIN_SERVICE',
       authorizations: ['GRANT_PERMISSION_UPGRADE'],
       permanentClaim: {
         category: 'questOneTime',
-        claimId: `PERM_GRANT_${req.targetPermission}_${req.sourceEventId}`,
+        claimId: `PERM:${req.targetPermission}:${req.sourceEventId}`,
       },
       applyStateMutation: (draft) => {
         draft.authorityTier = req.targetPermission;
