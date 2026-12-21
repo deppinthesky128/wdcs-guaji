@@ -1,0 +1,67 @@
+{
+  "locked": {
+    "mapId": "XIII-32",
+    "tier": "LOCKED",
+    "isPermanentSafeHub": true,
+    "autoCombatEnabled": false,
+    "rb24EntrySeparatedFromSafeHub": true,
+    "canAccessRb24OptionalChallenge": false,
+    "accessibleWorldIds": [],
+    "canSwitchDomains": false,
+    "canAccessLegacyHall": false,
+    "grantsUncompletedWorldProgress": false
+  },
+  "guardian": {
+    "mapId": "XIII-32",
+    "tier": "LIMITED_GUARDIAN_HUB",
+    "isPermanentSafeHub": true,
+    "autoCombatEnabled": false,
+    "rb24EntrySeparatedFromSafeHub": true,
+    "canAccessRb24OptionalChallenge": false,
+    "accessibleWorldIds": [
+      "RW01",
+      "RW02"
+    ],
+    "canSwitchDomains": false,
+    "canAccessLegacyHall": true,
+    "grantsUncompletedWorldProgress": false
+  },
+  "q12Full": {
+    "mapId": "XIII-32",
+    "tier": "Q12_FULL_HUB",
+    "isPermanentSafeHub": true,
+    "autoCombatEnabled": false,
+    "rb24EntrySeparatedFromSafeHub": true,
+    "canAccessRb24OptionalChallenge": true,
+    "accessibleWorldIds": [
+      "RW01",
+      "RW02",
+      "RW03",
+      "RW04",
+      "RW05",
+      "RW06"
+    ],
+    "canSwitchDomains": true,
+    "canAccessLegacyHall": true,
+    "grantsUncompletedWorldProgress": false
+  },
+  "hiddenLegacy": {
+    "mapId": "XIII-32",
+    "tier": "HIDDEN_ENDING_LEGACY_HUB",
+    "isPermanentSafeHub": true,
+    "autoCombatEnabled": false,
+    "rb24EntrySeparatedFromSafeHub": true,
+    "canAccessRb24OptionalChallenge": true,
+    "accessibleWorldIds": [
+      "RW01",
+      "RW02",
+      "RW03",
+      "RW04",
+      "RW05",
+      "RW06"
+    ],
+    "canSwitchDomains": true,
+    "canAccessLegacyHall": true,
+    "grantsUncompletedWorldProgress": false
+  }
+}

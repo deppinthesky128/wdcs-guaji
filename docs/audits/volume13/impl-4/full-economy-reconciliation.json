@@ -1,0 +1,145 @@
+{
+  "frozenDaoOriginBudgets": {
+    "ordinary": 26680,
+    "hidden": 38450,
+    "deep": 76780,
+    "fullCollection": 272540
+  },
+  "frozenTranscendMarkD15Budgets": {
+    "ordinary": 34,
+    "hidden": 42,
+    "deep": 97,
+    "fullCollection": 159,
+    "sevenAuthorityUnification": 14,
+    "sevenAuthoritiesA5": 21
+  },
+  "impl4SystemCosts": {
+    "legacyAscension4StagePerItem": {
+      "primal_source": 148,
+      "dao_origin": 2200,
+      "void_essence": 140,
+      "world_heart": 4,
+      "transcend_mark": 4
+    },
+    "steleL1ToL4PerStele": [
+      {
+        "targetLevel": 1,
+        "daoOrigin": 40,
+        "timeCrystal": 2,
+        "trueSelfMark": 0
+      },
+      {
+        "targetLevel": 2,
+        "daoOrigin": 80,
+        "timeCrystal": 4,
+        "trueSelfMark": 0
+      },
+      {
+        "targetLevel": 3,
+        "daoOrigin": 160,
+        "timeCrystal": 8,
+        "trueSelfMark": 1
+      },
+      {
+        "targetLevel": 4,
+        "daoOrigin": 320,
+        "timeCrystal": 16,
+        "trueSelfMark": 2
+      }
+    ],
+    "domainL1ToL5PerDomain": [
+      {
+        "targetLevel": 1,
+        "daoOrigin": 400,
+        "voidEssence": 10,
+        "worldHeart": 0,
+        "transcendMark": 1
+      },
+      {
+        "targetLevel": 2,
+        "daoOrigin": 600,
+        "voidEssence": 15,
+        "worldHeart": 0,
+        "transcendMark": 1
+      },
+      {
+        "targetLevel": 3,
+        "daoOrigin": 900,
+        "voidEssence": 20,
+        "worldHeart": 1,
+        "transcendMark": 2
+      },
+      {
+        "targetLevel": 4,
+        "daoOrigin": 1200,
+        "voidEssence": 30,
+        "worldHeart": 1,
+        "transcendMark": 2
+      },
+      {
+        "targetLevel": 5,
+        "daoOrigin": 1600,
+        "voidEssence": 45,
+        "worldHeart": 2,
+        "transcendMark": 3
+      }
+    ],
+    "worldWl2ToWl10PerWorld": [
+      {
+        "targetWl": 2,
+        "daoOrigin": 350,
+        "worldHeart": 0,
+        "transcendMark": 0
+      },
+      {
+        "targetWl": 3,
+        "daoOrigin": 450,
+        "worldHeart": 0,
+        "transcendMark": 0
+      },
+      {
+        "targetWl": 4,
+        "daoOrigin": 600,
+        "worldHeart": 1,
+        "transcendMark": 0
+      },
+      {
+        "targetWl": 5,
+        "daoOrigin": 750,
+        "worldHeart": 1,
+        "transcendMark": 1
+      },
+      {
+        "targetWl": 6,
+        "daoOrigin": 950,
+        "worldHeart": 1,
+        "transcendMark": 1
+      },
+      {
+        "targetWl": 7,
+        "daoOrigin": 1200,
+        "worldHeart": 2,
+        "transcendMark": 1
+      },
+      {
+        "targetWl": 8,
+        "daoOrigin": 1500,
+        "worldHeart": 2,
+        "transcendMark": 2
+      },
+      {
+        "targetWl": 9,
+        "daoOrigin": 1900,
+        "worldHeart": 3,
+        "transcendMark": 2
+      },
+      {
+        "targetWl": 10,
+        "daoOrigin": 2400,
+        "worldHeart": 4,
+        "transcendMark": 3
+      }
+    ]
+  },
+  "withinFrozenBudgetContracts": true
+}

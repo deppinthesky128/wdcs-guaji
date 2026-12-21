@@ -1,0 +1,98 @@
+{
+  "officialDomainCount": 3,
+  "maxActiveSimultaneous": 1,
+  "fourthDomainRejected": true,
+  "inCombatSwitchBlocked": true,
+  "rows": [
+    {
+      "domainId": "DOM-01",
+      "level": 1,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-01"
+    },
+    {
+      "domainId": "DOM-01",
+      "level": 2,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-01"
+    },
+    {
+      "domainId": "DOM-01",
+      "level": 3,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-01"
+    },
+    {
+      "domainId": "DOM-01",
+      "level": 4,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-01"
+    },
+    {
+      "domainId": "DOM-01",
+      "level": 5,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-01"
+    },
+    {
+      "domainId": "DOM-02",
+      "level": 1,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-02"
+    },
+    {
+      "domainId": "DOM-02",
+      "level": 2,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-02"
+    },
+    {
+      "domainId": "DOM-02",
+      "level": 3,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-02"
+    },
+    {
+      "domainId": "DOM-02",
+      "level": 4,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-02"
+    },
+    {
+      "domainId": "DOM-02",
+      "level": 5,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-02"
+    },
+    {
+      "domainId": "DOM-03",
+      "level": 1,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-03"
+    },
+    {
+      "domainId": "DOM-03",
+      "level": 2,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-03"
+    },
+    {
+      "domainId": "DOM-03",
+      "level": 3,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-03"
+    },
+    {
+      "domainId": "DOM-03",
+      "level": 4,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-03"
+    },
+    {
+      "domainId": "DOM-03",
+      "level": 5,
+      "upgradeOk": true,
+      "activeDomainId": "DOM-03"
+    }
+  ]
+}

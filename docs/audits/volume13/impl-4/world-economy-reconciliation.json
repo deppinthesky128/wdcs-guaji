@@ -1,0 +1,51 @@
+{
+  "dailyYieldsAtWl1": [
+    {
+      "worldId": "RW01",
+      "baseDailyYield": {
+        "dao_origin": 180
+      },
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW02",
+      "baseDailyYield": {
+        "void_essence": 30
+      },
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW03",
+      "baseDailyYield": {
+        "karma_shard": 20,
+        "time_crystal": 20
+      },
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW04",
+      "baseDailyYield": {
+        "dao_origin": 100,
+        "true_self_mark": 2
+      },
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW05",
+      "baseDailyYield": {
+        "primal_source": 8
+      },
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW06",
+      "baseDailyYield": {
+        "world_heart": 1,
+        "transcend_mark": 1
+      },
+      "firstReconstructDaoOriginBudget": 2000
+    }
+  ],
+  "wl2ToWl5TotalOriginBudgetPerWorld": 2150,
+  "wl2ToWl10TotalOriginBudgetPerWorld": 10100
+}

@@ -1,0 +1,83 @@
+{
+  "parentCommit": "e87c236ce8c2de2b2ba57e771486f8ed444e5297",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "verificationMatrix": {
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationSec": 5.33,
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "tsErrorCount": null
+    },
+    "lint": {
+      "command": "npm run lint",
+      "exitCode": 1,
+      "durationSec": 4.37,
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "tsErrorCount": 147
+    },
+    "save_safety": {
+      "command": "npm run test:save-safety",
+      "exitCode": 0,
+      "durationSec": 6.31,
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "tsErrorCount": null
+    },
+    "historical_baselines": {
+      "command": "npm run test:historical-baselines",
+      "exitCode": 0,
+      "durationSec": 1.01,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "tsErrorCount": null
+    },
+    "v12_closure": {
+      "command": "npx tsx --test src/game/stage_xii_closure_precheck.test.ts src/game/stage_xii_content_06_final_fix.test.ts",
+      "exitCode": 0,
+      "durationSec": 7.76,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "tsErrorCount": null
+    },
+    "current_gates": {
+      "command": "npm run test:current-gates",
+      "exitCode": 1,
+      "durationSec": 30.85,
+      "tests": 300,
+      "pass": 281,
+      "fail": 19,
+      "tsErrorCount": null
+    },
+    "v13_gates": {
+      "command": "npm run test:v13-gates",
+      "exitCode": 0,
+      "durationSec": 8.62,
+      "tests": 451,
+      "pass": 451,
+      "fail": 0,
+      "tsErrorCount": null
+    },
+    "npm_test": {
+      "command": "npm test",
+      "exitCode": 1,
+      "durationSec": 81.27,
+      "tests": 405,
+      "pass": 366,
+      "fail": 39,
+      "tsErrorCount": null
+    }
+  },
+  "newTypeScriptErrorsIntroduced": 0,
+  "newV13TestCount": 111,
+  "cumulativeV13GatesPass": 451,
+  "cumulativeV13GatesTotal": 451,
+  "zeroNewRegressions": true
+}

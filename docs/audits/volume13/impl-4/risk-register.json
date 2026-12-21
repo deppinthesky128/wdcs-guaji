@@ -1,0 +1,22 @@
+{
+  "stage": "XIII-IMPL-4",
+  "p0Count": 0,
+  "p1Count": 0,
+  "retainedAnchorsForImpl5": [
+    {
+      "id": "ANCHOR-IMPL5-01",
+      "severity": "INFO",
+      "description": "fourLayerClosedLoopPassed and v13RuntimeVerified remain false until IMPL-5 UI & full 4-layer runtime integration."
+    },
+    {
+      "id": "ANCHOR-IMPL5-02",
+      "severity": "INFO",
+      "description": "Unimplemented chapter content (C13_CH6+) remains gated behind CONTENT-01..08 and is never opened by IMPL-4."
+    },
+    {
+      "id": "ANCHOR-IMPL5-03",
+      "severity": "INFO",
+      "description": "Historical 147 TS lint errors and 19/37 pre-existing V1-V12 test failures remain untouched outside IMPL-4 scope."
+    }
+  ]
+}

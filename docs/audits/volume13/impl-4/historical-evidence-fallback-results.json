@@ -1,0 +1,137 @@
+{
+  "stelesChecked": 13,
+  "st13AntiCycleVerified": true,
+  "historicalV1ToV12Unmutated": true,
+  "rows": [
+    {
+      "steleId": "ST-01",
+      "volumeNumber": 1,
+      "strongQualified": true,
+      "strongSource": "TRUSTED_HISTORY_RECORD",
+      "missingRejected": true,
+      "fallbackQualified": true,
+      "fallbackIsFallback": true,
+      "fallbackSource": "FALLBACK_INVESTIGATION_TRIAL"
+    },
+    {
+      "steleId": "ST-02",
+      "volumeNumber": 2,
+      "strongQualified": true,
+      "strongSource": "TRUSTED_HISTORY_RECORD",
+      "missingRejected": true,
+      "fallbackQualified": true,
+      "fallbackIsFallback": true,
+      "fallbackSource": "FALLBACK_INVESTIGATION_TRIAL"
+    },
+    {
+      "steleId": "ST-03",
+      "volumeNumber": 3,
+      "strongQualified": true,
+      "strongSource": "TRUSTED_HISTORY_RECORD",
+      "missingRejected": true,
+      "fallbackQualified": true,
+      "fallbackIsFallback": true,
+      "fallbackSource": "FALLBACK_INVESTIGATION_TRIAL"
+    },
+    {
+      "steleId": "ST-04",
+      "volumeNumber": 4,
+      "strongQualified": true,
+      "strongSource": "TRUSTED_HISTORY_RECORD",
+      "missingRejected": true,
+      "fallbackQualified": true,
+      "fallbackIsFallback": true,
+      "fallbackSource": "FALLBACK_INVESTIGATION_TRIAL"
+    },
+    {
+      "steleId": "ST-05",
+      "volumeNumber": 5,
+      "strongQualified": true,
+      "strongSource": "TRUSTED_HISTORY_RECORD",
+      "missingRejected": true,
+      "fallbackQualified": true,
+      "fallbackIsFallback": true,
+      "fallbackSource": "FALLBACK_INVESTIGATION_TRIAL"
+    },
+    {
+      "steleId": "ST-06",
+      "volumeNumber": 6,
+      "strongQualified": true,
+      "strongSource": "TRUSTED_HISTORY_RECORD",
+      "missingRejected": true,
+      "fallbackQualified": true,
+      "fallbackIsFallback": true,
+      "fallbackSource": "FALLBACK_INVESTIGATION_TRIAL"
+    },
+    {
+      "steleId": "ST-07",
+      "volumeNumber": 7,
+      "strongQualified": true,
+      "strongSource": "TRUSTED_HISTORY_RECORD",
+      "missingRejected": true,
+      "fallbackQualified": true,
+      "fallbackIsFallback": true,
+      "fallbackSource": "FALLBACK_INVESTIGATION_TRIAL"
+    },
+    {
+      "steleId": "ST-08",
+      "volumeNumber": 8,
+      "strongQualified": true,
+      "strongSource": "TRUSTED_HISTORY_RECORD",
+      "missingRejected": true,
+      "fallbackQualified": true,
+      "fallbackIsFallback": true,
+      "fallbackSource": "FALLBACK_INVESTIGATION_TRIAL"
+    },
+    {
+      "steleId": "ST-09",
+      "volumeNumber": 9,
+      "strongQualified": true,
+      "strongSource": "TRUSTED_HISTORY_RECORD",
+      "missingRejected": true,
+      "fallbackQualified": true,
+      "fallbackIsFallback": true,
+      "fallbackSource": "FALLBACK_INVESTIGATION_TRIAL"
+    },
+    {
+      "steleId": "ST-10",
+      "volumeNumber": 10,
+      "strongQualified": true,
+      "strongSource": "TRUSTED_HISTORY_RECORD",
+      "missingRejected": true,
+      "fallbackQualified": true,
+      "fallbackIsFallback": true,
+      "fallbackSource": "FALLBACK_INVESTIGATION_TRIAL"
+    },
+    {
+      "steleId": "ST-11",
+      "volumeNumber": 11,
+      "strongQualified": true,
+      "strongSource": "TRUSTED_HISTORY_RECORD",
+      "missingRejected": true,
+      "fallbackQualified": true,
+      "fallbackIsFallback": true,
+      "fallbackSource": "FALLBACK_INVESTIGATION_TRIAL"
+    },
+    {
+      "steleId": "ST-12",
+      "volumeNumber": 12,
+      "strongQualified": true,
+      "strongSource": "TRUSTED_HISTORY_RECORD",
+      "missingRejected": true,
+      "fallbackQualified": true,
+      "fallbackIsFallback": true,
+      "fallbackSource": "FALLBACK_INVESTIGATION_TRIAL"
+    },
+    {
+      "steleId": "ST-13",
+      "volumeNumber": 13,
+      "strongQualified": true,
+      "strongSource": "TRUSTED_HISTORY_RECORD",
+      "missingRejected": true,
+      "fallbackQualified": true,
+      "fallbackIsFallback": false,
+      "fallbackSource": "TRUSTED_HISTORY_RECORD"
+    }
+  ]
+}

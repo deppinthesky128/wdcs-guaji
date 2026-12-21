@@ -1,0 +1,214 @@
+{
+  "worldCount": 6,
+  "countedIn40Maps": false,
+  "maxActiveReconstructionWorlds": 1,
+  "maxPassiveYieldWorlds": 3,
+  "worldOfflineCapHours": 72,
+  "ordinaryOfflineCapHours": 24,
+  "actions": [
+    {
+      "actionType": "WORLD_INVESTIGATION",
+      "name": "世界调查",
+      "targetIndicator": "stability",
+      "daoOriginCost": 80,
+      "primalSourceCost": 1,
+      "indicatorGain": 20
+    },
+    {
+      "actionType": "CIVILIZATION_SUPPORT",
+      "name": "文明扶持",
+      "targetIndicator": "prosperity",
+      "daoOriginCost": 80,
+      "primalSourceCost": 1,
+      "indicatorGain": 20
+    },
+    {
+      "actionType": "DAO_REPAIR",
+      "name": "大道修复",
+      "targetIndicator": "daoIntegrity",
+      "daoOriginCost": 80,
+      "primalSourceCost": 1,
+      "indicatorGain": 20
+    },
+    {
+      "actionType": "CAUSAL_CONVERGENCE",
+      "name": "因果收束",
+      "targetIndicator": "causalOrder",
+      "daoOriginCost": 80,
+      "primalSourceCost": 1,
+      "indicatorGain": 20
+    },
+    {
+      "actionType": "LIFE_EVOLUTION",
+      "name": "生命演化",
+      "targetIndicator": "lifeEvolution",
+      "daoOriginCost": 80,
+      "primalSourceCost": 1,
+      "indicatorGain": 20
+    }
+  ],
+  "wlMultipliers": {
+    "0": 0,
+    "1": 1,
+    "2": 1.1,
+    "3": 1.2,
+    "4": 1.3,
+    "5": 1.4,
+    "6": 1.5,
+    "7": 1.6,
+    "8": 1.7,
+    "9": 1.85,
+    "10": 2
+  },
+  "wlUpgradeCosts": [
+    {
+      "targetWl": 2,
+      "daoOrigin": 350,
+      "worldHeart": 0,
+      "transcendMark": 0
+    },
+    {
+      "targetWl": 3,
+      "daoOrigin": 450,
+      "worldHeart": 0,
+      "transcendMark": 0
+    },
+    {
+      "targetWl": 4,
+      "daoOrigin": 600,
+      "worldHeart": 1,
+      "transcendMark": 0
+    },
+    {
+      "targetWl": 5,
+      "daoOrigin": 750,
+      "worldHeart": 1,
+      "transcendMark": 1
+    },
+    {
+      "targetWl": 6,
+      "daoOrigin": 950,
+      "worldHeart": 1,
+      "transcendMark": 1
+    },
+    {
+      "targetWl": 7,
+      "daoOrigin": 1200,
+      "worldHeart": 2,
+      "transcendMark": 1
+    },
+    {
+      "targetWl": 8,
+      "daoOrigin": 1500,
+      "worldHeart": 2,
+      "transcendMark": 2
+    },
+    {
+      "targetWl": 9,
+      "daoOrigin": 1900,
+      "worldHeart": 3,
+      "transcendMark": 2
+    },
+    {
+      "targetWl": 10,
+      "daoOrigin": 2400,
+      "worldHeart": 4,
+      "transcendMark": 3
+    }
+  ],
+  "worlds": [
+    {
+      "worldId": "RW01",
+      "name": "末法残界",
+      "theme": "末法重燃·大道本源回流",
+      "bossId": "WB01",
+      "countedInOfficial40MapBudget": false,
+      "guardianLimitedAccessible": true,
+      "baseDailyYield": {
+        "dao_origin": 180
+      },
+      "exclusiveTechniqueId": "TECH-04",
+      "exclusiveTechniqueAlias": "末法长生诀",
+      "includedIn36FormalTechniques": true,
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW02",
+      "name": "永夜诸天",
+      "theme": "破夜长明·虚无精华凝炼",
+      "bossId": "WB02",
+      "countedInOfficial40MapBudget": false,
+      "guardianLimitedAccessible": true,
+      "baseDailyYield": {
+        "void_essence": 30
+      },
+      "exclusiveTechniqueId": "TECH-08",
+      "exclusiveTechniqueAlias": "永夜长明诀",
+      "includedIn36FormalTechniques": true,
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW03",
+      "name": "百世轮回界",
+      "theme": "轮回归一·因果岁月双蕴",
+      "bossId": "WB03",
+      "countedInOfficial40MapBudget": false,
+      "guardianLimitedAccessible": false,
+      "baseDailyYield": {
+        "karma_shard": 20,
+        "time_crystal": 20
+      },
+      "exclusiveTechniqueId": "TECH-12",
+      "exclusiveTechniqueAlias": "百世归一诀",
+      "includedIn36FormalTechniques": true,
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW04",
+      "name": "万灵寂灭界",
+      "theme": "万灵复苏·本源真我共鸣",
+      "bossId": "WB04",
+      "countedInOfficial40MapBudget": false,
+      "guardianLimitedAccessible": false,
+      "baseDailyYield": {
+        "dao_origin": 100,
+        "true_self_mark": 2
+      },
+      "exclusiveTechniqueId": "TECH-16",
+      "exclusiveTechniqueAlias": "万灵复苏诀",
+      "includedIn36FormalTechniques": true,
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW05",
+      "name": "无道遗世",
+      "theme": "无道归元·原初道源涌现",
+      "bossId": "WB05",
+      "countedInOfficial40MapBudget": false,
+      "guardianLimitedAccessible": false,
+      "baseDailyYield": {
+        "primal_source": 8
+      },
+      "exclusiveTechniqueId": "TECH-20",
+      "exclusiveTechniqueAlias": "无道归元诀",
+      "includedIn36FormalTechniques": true,
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW06",
+      "name": "原初新界",
+      "theme": "原初演世·世界之心与超脱印记",
+      "bossId": "WB06",
+      "countedInOfficial40MapBudget": false,
+      "guardianLimitedAccessible": false,
+      "baseDailyYield": {
+        "world_heart": 1,
+        "transcend_mark": 1
+      },
+      "exclusiveTechniqueId": "TECH-24",
+      "exclusiveTechniqueAlias": "原初演世经",
+      "includedIn36FormalTechniques": true,
+      "firstReconstructDaoOriginBudget": 2000
+    }
+  ]
+}

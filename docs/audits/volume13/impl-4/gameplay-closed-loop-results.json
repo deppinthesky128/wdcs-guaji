@@ -1,0 +1,35 @@
+{
+  "note": "All 5 loops are isolated domain-kernel loops verified by real APIs; full 4-layer UI/runtime closed loop remains deferred to IMPL-5 (fourLayerClosedLoopPassed = false).",
+  "loops": [
+    {
+      "loopId": "LOOP-A",
+      "name": "True Self Trial -> D14 -> Difficulty Progression",
+      "status": "PASS",
+      "verifiedBy": "IMPL4-106"
+    },
+    {
+      "loopId": "LOOP-B",
+      "name": "Legacy Stele Evidence/Fallback -> L2 Resonance -> E07",
+      "status": "PASS",
+      "verifiedBy": "IMPL4-107"
+    },
+    {
+      "loopId": "LOOP-C",
+      "name": "Transcend Domain Upgrade -> Real Combat Hook -> In-Combat Switch Block",
+      "status": "PASS",
+      "verifiedBy": "IMPL4-108"
+    },
+    {
+      "loopId": "LOOP-D",
+      "name": "World Development -> Boss WS5/WL1 -> Exclusive Tech -> Passive 72h -> WL2",
+      "status": "PASS",
+      "verifiedBy": "IMPL4-109"
+    },
+    {
+      "loopId": "LOOP-E",
+      "name": "FB01 D14 -> True Ending -> 10-Cond Hidden Ending -> Hub XIII-32",
+      "status": "PASS",
+      "verifiedBy": "IMPL4-110"
+    }
+  ]
+}

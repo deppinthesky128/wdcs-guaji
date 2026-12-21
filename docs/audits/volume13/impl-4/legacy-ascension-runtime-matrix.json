@@ -1,0 +1,133 @@
+{
+  "whitelistCount": 10,
+  "expectedFrozen4StageCost": {
+    "primal_source": 148,
+    "dao_origin": 2200,
+    "void_essence": 140,
+    "world_heart": 4,
+    "transcend_mark": 4
+  },
+  "all10MatchFrozenCost": true,
+  "rows": [
+    {
+      "id": "eq_v12_t2_samsara_purify_belt",
+      "slot": "belt",
+      "finalTier": "H4",
+      "costPaid": {
+        "primal_source": 148,
+        "dao_origin": 2200,
+        "void_essence": 140,
+        "world_heart": 4,
+        "transcend_mark": 4
+      }
+    },
+    {
+      "id": "eq_v12_t2_nether_account_ring",
+      "slot": "ring2",
+      "finalTier": "H4",
+      "costPaid": {
+        "primal_source": 148,
+        "dao_origin": 2200,
+        "void_essence": 140,
+        "world_heart": 4,
+        "transcend_mark": 4
+      }
+    },
+    {
+      "id": "eq_v12_t3_primal_shatter_gauntlets",
+      "slot": "gloves",
+      "finalTier": "H4",
+      "costPaid": {
+        "primal_source": 148,
+        "dao_origin": 2200,
+        "void_essence": 140,
+        "world_heart": 4,
+        "transcend_mark": 4
+      }
+    },
+    {
+      "id": "eq_v12_t3_celestial_origin_pendant",
+      "slot": "necklace",
+      "finalTier": "H4",
+      "costPaid": {
+        "primal_source": 148,
+        "dao_origin": 2200,
+        "void_essence": 140,
+        "world_heart": 4,
+        "transcend_mark": 4
+      }
+    },
+    {
+      "id": "eq_v12_t3_void_step_greaves",
+      "slot": "shoes",
+      "finalTier": "H4",
+      "costPaid": {
+        "primal_source": 148,
+        "dao_origin": 2200,
+        "void_essence": 140,
+        "world_heart": 4,
+        "transcend_mark": 4
+      }
+    },
+    {
+      "id": "eq_v12_c06_past_dao_crown",
+      "slot": "helmet",
+      "finalTier": "H4",
+      "costPaid": {
+        "primal_source": 148,
+        "dao_origin": 2200,
+        "void_essence": 140,
+        "world_heart": 4,
+        "transcend_mark": 4
+      }
+    },
+    {
+      "id": "eq_v12_c06_present_dao_robe",
+      "slot": "top",
+      "finalTier": "H4",
+      "costPaid": {
+        "primal_source": 148,
+        "dao_origin": 2200,
+        "void_essence": 140,
+        "world_heart": 4,
+        "transcend_mark": 4
+      }
+    },
+    {
+      "id": "eq_v12_c06_future_dao_boots",
+      "slot": "shoes",
+      "finalTier": "H4",
+      "costPaid": {
+        "primal_source": 148,
+        "dao_origin": 2200,
+        "void_essence": 140,
+        "world_heart": 4,
+        "transcend_mark": 4
+      }
+    },
+    {
+      "id": "eq_v12_c06_wan_dao_origin_ring",
+      "slot": "ring1",
+      "finalTier": "H4",
+      "costPaid": {
+        "primal_source": 148,
+        "dao_origin": 2200,
+        "void_essence": 140,
+        "world_heart": 4,
+        "transcend_mark": 4
+      }
+    },
+    {
+      "id": "eq_v12_c06_three_era_origin_pendant",
+      "slot": "necklace",
+      "finalTier": "H4",
+      "costPaid": {
+        "primal_source": 148,
+        "dao_origin": 2200,
+        "void_essence": 140,
+        "world_heart": 4,
+        "transcend_mark": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "archetypeCount": 5,
+  "trialCount": 6,
+  "difficultyCount": 3,
+  "instanceCount": 18,
+  "archetypes": [
+    {
+      "id": "PAST",
+      "name": "昔日真我",
+      "description": "溯源前十二卷凡武至祭道旧我之影"
+    },
+    {
+      "id": "PRESENT",
+      "name": "当世真我",
+      "description": "立于当世诸世节点之真实本心"
+    },
+    {
+      "id": "FUTURE",
+      "name": "未来真我",
+      "description": "映照超脱彼岸未竟道途之投影"
+    },
+    {
+      "id": "DAO",
+      "name": "大道真我",
+      "description": "九大道交汇所成之法则真身"
+    },
+    {
+      "id": "UNIQUE",
+      "name": "唯一真我",
+      "description": "超越时间线分歧的唯一不灭本源"
+    }
+  ],
+  "trials": [
+    {
+      "trialId": "TS-01",
+      "name": "武道真我",
+      "bossId": "TS01",
+      "archetypeId": "PAST",
+      "historyLink": "V1-V4",
+      "collectionRewardName": "武道初心传承",
+      "baseHpTemplate": 8.5e+31,
+      "baseAtkTemplate": 4.2e+29,
+      "baseDefTemplate": 4.1e+29,
+      "decoupledFromMainlineP06": true,
+      "grantsMainlineDaoFruit": false
+    },
+    {
+      "trialId": "TS-02",
+      "name": "仙道真我",
+      "bossId": "TS02",
+      "archetypeId": "PAST",
+      "historyLink": "V5-V10",
+      "collectionRewardName": "仙道长生传承",
+      "baseHpTemplate": 1.2e+32,
+      "baseAtkTemplate": 5.5e+29,
+      "baseDefTemplate": 5.4e+29,
+      "decoupledFromMainlineP06": true,
+      "grantsMainlineDaoFruit": false
+    },
+    {
+      "trialId": "TS-03",
+      "name": "帝道真我",
+      "bossId": "TS03",
+      "archetypeId": "PRESENT",
+      "historyLink": "V11",
+      "collectionRewardName": "帝道归一传承",
+      "baseHpTemplate": 2e+32,
+      "baseAtkTemplate": 8e+29,
+      "baseDefTemplate": 7.8e+29,
+      "decoupledFromMainlineP06": true,
+      "grantsMainlineDaoFruit": false
+    },
+    {
+      "trialId": "TS-04",
+      "name": "祭道真我",
+      "bossId": "TS04",
+      "archetypeId": "PRESENT",
+      "historyLink": "V12",
+      "collectionRewardName": "祭道不灭传承",
+      "baseHpTemplate": 3.4e+32,
+      "baseAtkTemplate": 1.3e+30,
+      "baseDefTemplate": 1.2e+30,
+      "decoupledFromMainlineP06": true,
+      "grantsMainlineDaoFruit": false
+    },
+    {
+      "trialId": "TS-05",
+      "name": "大道真我",
+      "bossId": "TS05",
+      "archetypeId": "DAO",
+      "historyLink": "V13 Ch4",
+      "collectionRewardName": "万道真我传承",
+      "baseHpTemplate": 5.6e+32,
+      "baseAtkTemplate": 2.1e+30,
+      "baseDefTemplate": 2e+30,
+      "decoupledFromMainlineP06": true,
+      "grantsMainlineDaoFruit": false
+    },
+    {
+      "trialId": "TS-06",
+      "name": "超脱真我",
+      "bossId": "TS06",
+      "archetypeId": "UNIQUE",
+      "historyLink": "V13 All",
+      "collectionRewardName": "超脱真我传承",
+      "baseHpTemplate": 9.2e+32,
+      "baseAtkTemplate": 3.5e+30,
+      "baseDefTemplate": 3.3e+30,
+      "decoupledFromMainlineP06": true,
+      "grantsMainlineDaoFruit": false
+    }
+  ],
+  "difficulties": [
+    {
+      "difficulty": "问道",
+      "order": 1,
+      "statMultiplier": 1,
+      "requiredStage": "T06",
+      "stabilityGainFirstClear": 8,
+      "daoOriginFirstClearReward": 120,
+      "trueSelfMarkFirstClearReward": 1,
+      "repeatDaoOriginReward": 25,
+      "requiredForHiddenEnding": true,
+      "requiredForT12Mainline": false
+    },
+    {
+      "difficulty": "证道",
+      "order": 2,
+      "statMultiplier": 1.45,
+      "requiredStage": "T10",
+      "stabilityGainFirstClear": 12,
+      "daoOriginFirstClearReward": 200,
+      "trueSelfMarkFirstClearReward": 2,
+      "repeatDaoOriginReward": 40,
+      "requiredForHiddenEnding": false,
+      "requiredForT12Mainline": false
+    },
+    {
+      "difficulty": "超脱",
+      "order": 3,
+      "statMultiplier": 2.1,
+      "requiredStage": "T12",
+      "stabilityGainFirstClear": 18,
+      "daoOriginFirstClearReward": 320,
+      "trueSelfMarkFirstClearReward": 3,
+      "repeatDaoOriginReward": 60,
+      "requiredForHiddenEnding": false,
+      "requiredForT12Mainline": false
+    }
+  ]
+}

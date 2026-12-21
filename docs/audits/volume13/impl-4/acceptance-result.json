@@ -1,0 +1,41 @@
+{
+  "stage": "XIII-IMPL-4",
+  "branch": "test/xiii-impl-4",
+  "parentCommit": "e87c236ce8c2de2b2ba57e771486f8ed444e5297",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "authorizedScope": "IMPL-4_ONLY",
+  "impl5Started": false,
+  "contentStagesStarted": false,
+  "wp00PreIntegrationPassed": true,
+  "cumulativeV13Gates": {
+    "pass": 451,
+    "total": 451,
+    "threshold": 440,
+    "passed": true
+  },
+  "auditFileCount": 36,
+  "honestyFlags": {
+    "fourLayerClosedLoopPassed": false,
+    "v13RuntimeVerified": false,
+    "v13FoundationRuntimeVerified": true,
+    "v13ProgressionKernelRuntimeVerified": true,
+    "v13EconomyKernelRuntimeVerified": true,
+    "v13ExplorationKernelRuntimeVerified": true,
+    "v13CausalKernelRuntimeVerified": true,
+    "v13DaoKernelRuntimeVerified": true,
+    "v13FusionKernelRuntimeVerified": true,
+    "v13AuthorityGrowthKernelRuntimeVerified": true,
+    "v13CombatKernelRuntimeVerified": true,
+    "v13BossKernelRuntimeVerified": true,
+    "v13EquipmentKernelRuntimeVerified": true,
+    "v13TechniqueSkillKernelRuntimeVerified": true,
+    "v13FinalTrialKernelRuntimeVerified": true,
+    "v13TrueSelfKernelRuntimeVerified": true,
+    "v13LegacySteleKernelRuntimeVerified": true,
+    "v13DomainKernelRuntimeVerified": true,
+    "v13LegacyAscensionKernelRuntimeVerified": true,
+    "v13WorldReconstructionKernelRuntimeVerified": true,
+    "v13WorldSettlementKernelRuntimeVerified": true,
+    "v13EndingKernelRuntimeVerified": true
+  }
+}

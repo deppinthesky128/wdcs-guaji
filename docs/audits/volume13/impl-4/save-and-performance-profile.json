@@ -1,0 +1,50 @@
+{
+  "saveProfilesCount": 8,
+  "maxSaveBytes": 6048,
+  "saveSizeBudgetBytes": 262144,
+  "withinSaveSizeBudget": true,
+  "saveSizes": [
+    {
+      "profile": "1_fresh_locked",
+      "bytesUtf8": 4074,
+      "validatorOk": true
+    },
+    {
+      "profile": "2_migrated_legacy",
+      "bytesUtf8": 4074,
+      "validatorOk": true
+    },
+    {
+      "profile": "3_pre_fb01_q11",
+      "bytesUtf8": 4210,
+      "validatorOk": true
+    },
+    {
+      "profile": "4_post_fb01_q12",
+      "bytesUtf8": 4286,
+      "validatorOk": true
+    },
+    {
+      "profile": "5_ordinary_ending",
+      "bytesUtf8": 4514,
+      "validatorOk": false
+    },
+    {
+      "profile": "6_hidden_ready",
+      "bytesUtf8": 5587,
+      "validatorOk": false
+    },
+    {
+      "profile": "7_hidden_committed",
+      "bytesUtf8": 5800,
+      "validatorOk": false
+    },
+    {
+      "profile": "8_passive_3_worlds",
+      "bytesUtf8": 6048,
+      "validatorOk": false
+    }
+  ],
+  "benchmark100xEndgameEvalMs": 0.94,
+  "avgPerEvalMs": 0.0094
+}

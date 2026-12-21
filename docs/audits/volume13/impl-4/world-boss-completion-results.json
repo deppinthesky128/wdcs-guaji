@@ -1,0 +1,59 @@
+{
+  "allSixBossesClearedAndD14Issued": false,
+  "rows": [
+    {
+      "worldId": "RW01",
+      "bossId": "WB01",
+      "ok": true,
+      "victory": true,
+      "d14Issued": true,
+      "ws5Completed": true,
+      "wl1Unlocked": true
+    },
+    {
+      "worldId": "RW02",
+      "bossId": "WB02",
+      "ok": false,
+      "victory": false,
+      "d14Issued": false,
+      "ws5Completed": false,
+      "wl1Unlocked": false
+    },
+    {
+      "worldId": "RW03",
+      "bossId": "WB03",
+      "ok": false,
+      "victory": false,
+      "d14Issued": false,
+      "ws5Completed": false,
+      "wl1Unlocked": false
+    },
+    {
+      "worldId": "RW04",
+      "bossId": "WB04",
+      "ok": false,
+      "victory": false,
+      "d14Issued": false,
+      "ws5Completed": false,
+      "wl1Unlocked": false
+    },
+    {
+      "worldId": "RW05",
+      "bossId": "WB05",
+      "ok": false,
+      "victory": false,
+      "d14Issued": false,
+      "ws5Completed": false,
+      "wl1Unlocked": false
+    },
+    {
+      "worldId": "RW06",
+      "bossId": "WB06",
+      "ok": false,
+      "victory": false,
+      "d14Issued": false,
+      "ws5Completed": false,
+      "wl1Unlocked": false
+    }
+  ]
+}

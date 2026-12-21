@@ -1,0 +1,61 @@
+{
+  "allTenNegativeControlsBlocked": true,
+  "requiresFullCollection": false,
+  "controls": [
+    {
+      "control": "ALL_10_SATISFIED_WITHOUT_FULL_COLLECTION",
+      "eligible": true,
+      "missingCount": 0
+    },
+    {
+      "control": "E01",
+      "blockedAsExpected": true,
+      "checkSatisfied": false
+    },
+    {
+      "control": "E02",
+      "blockedAsExpected": true,
+      "checkSatisfied": false
+    },
+    {
+      "control": "E03",
+      "blockedAsExpected": true,
+      "checkSatisfied": false
+    },
+    {
+      "control": "E04",
+      "blockedAsExpected": true,
+      "checkSatisfied": false
+    },
+    {
+      "control": "E05",
+      "blockedAsExpected": true,
+      "checkSatisfied": false
+    },
+    {
+      "control": "E06",
+      "blockedAsExpected": true,
+      "checkSatisfied": false
+    },
+    {
+      "control": "E07",
+      "blockedAsExpected": true,
+      "checkSatisfied": false
+    },
+    {
+      "control": "E08",
+      "blockedAsExpected": true,
+      "checkSatisfied": false
+    },
+    {
+      "control": "E09",
+      "blockedAsExpected": true,
+      "checkSatisfied": false
+    },
+    {
+      "control": "E10",
+      "blockedAsExpected": true,
+      "checkSatisfied": false
+    }
+  ]
+}

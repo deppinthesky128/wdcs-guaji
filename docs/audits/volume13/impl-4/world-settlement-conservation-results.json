@@ -1,0 +1,11 @@
+{
+  "single72hVsSegmented24x3ExactMatch": true,
+  "totals72h": {
+    "dao_origin": 0,
+    "void_essence": 0,
+    "karma_shard": 0,
+    "time_crystal": 0
+  },
+  "clockRollbackSafe": true,
+  "ordinary24hCapUntouched": true
+}

@@ -1,0 +1,228 @@
+{
+  "steleCount": 13,
+  "tiersPerStele": 4,
+  "totalResonances": 52,
+  "upgradeCosts": [
+    {
+      "targetLevel": 1,
+      "daoOrigin": 40,
+      "timeCrystal": 2,
+      "trueSelfMark": 0
+    },
+    {
+      "targetLevel": 2,
+      "daoOrigin": 80,
+      "timeCrystal": 4,
+      "trueSelfMark": 0
+    },
+    {
+      "targetLevel": 3,
+      "daoOrigin": 160,
+      "timeCrystal": 8,
+      "trueSelfMark": 1
+    },
+    {
+      "targetLevel": 4,
+      "daoOrigin": 320,
+      "timeCrystal": 16,
+      "trueSelfMark": 2
+    }
+  ],
+  "steles": [
+    {
+      "steleId": "ST-01",
+      "volumeNumber": 1,
+      "name": "第1卷长生碑·凡武淬骨",
+      "hallMapId": "XIII-H08",
+      "primaryCategory": "COMBAT_TEMPERING",
+      "resonanceEffectsByLevel": {
+        "0": "未激活",
+        "1": "凡武淬骨·初鸣(COMBAT_TEMPERING)",
+        "2": "凡武淬骨·共鸣(COMBAT_TEMPERING+组合门槛)",
+        "3": "凡武淬骨·长明(COMBAT_TEMPERING深化)",
+        "4": "凡武淬骨·永恒(COMBAT_TEMPERING圆满)"
+      },
+      "longevityPointsPerLevel": 10
+    },
+    {
+      "steleId": "ST-02",
+      "volumeNumber": 2,
+      "name": "第2卷长生碑·宗师立意",
+      "hallMapId": "XIII-H08",
+      "primaryCategory": "DAO_COMPREHENSION",
+      "resonanceEffectsByLevel": {
+        "0": "未激活",
+        "1": "宗师立意·初鸣(DAO_COMPREHENSION)",
+        "2": "宗师立意·共鸣(DAO_COMPREHENSION+组合门槛)",
+        "3": "宗师立意·长明(DAO_COMPREHENSION深化)",
+        "4": "宗师立意·永恒(DAO_COMPREHENSION圆满)"
+      },
+      "longevityPointsPerLevel": 10
+    },
+    {
+      "steleId": "ST-03",
+      "volumeNumber": 3,
+      "name": "第3卷长生碑·大宗师破限",
+      "hallMapId": "XIII-H08",
+      "primaryCategory": "KARMA_INHERITANCE",
+      "resonanceEffectsByLevel": {
+        "0": "未激活",
+        "1": "大宗师破限·初鸣(KARMA_INHERITANCE)",
+        "2": "大宗师破限·共鸣(KARMA_INHERITANCE+组合门槛)",
+        "3": "大宗师破限·长明(KARMA_INHERITANCE深化)",
+        "4": "大宗师破限·永恒(KARMA_INHERITANCE圆满)"
+      },
+      "longevityPointsPerLevel": 10
+    },
+    {
+      "steleId": "ST-04",
+      "volumeNumber": 4,
+      "name": "第4卷长生碑·武圣御极",
+      "hallMapId": "XIII-H08",
+      "primaryCategory": "LONGEVITY_FOUNDATION",
+      "resonanceEffectsByLevel": {
+        "0": "未激活",
+        "1": "武圣御极·初鸣(LONGEVITY_FOUNDATION)",
+        "2": "武圣御极·共鸣(LONGEVITY_FOUNDATION+组合门槛)",
+        "3": "武圣御极·长明(LONGEVITY_FOUNDATION深化)",
+        "4": "武圣御极·永恒(LONGEVITY_FOUNDATION圆满)"
+      },
+      "longevityPointsPerLevel": 10
+    },
+    {
+      "steleId": "ST-05",
+      "volumeNumber": 5,
+      "name": "第5卷长生碑·初涉仙途",
+      "hallMapId": "XIII-H08",
+      "primaryCategory": "COMBAT_TEMPERING",
+      "resonanceEffectsByLevel": {
+        "0": "未激活",
+        "1": "初涉仙途·初鸣(COMBAT_TEMPERING)",
+        "2": "初涉仙途·共鸣(COMBAT_TEMPERING+组合门槛)",
+        "3": "初涉仙途·长明(COMBAT_TEMPERING深化)",
+        "4": "初涉仙途·永恒(COMBAT_TEMPERING圆满)"
+      },
+      "longevityPointsPerLevel": 10
+    },
+    {
+      "steleId": "ST-06",
+      "volumeNumber": 6,
+      "name": "第6卷长生碑·法则初凝",
+      "hallMapId": "XIII-H08",
+      "primaryCategory": "DAO_COMPREHENSION",
+      "resonanceEffectsByLevel": {
+        "0": "未激活",
+        "1": "法则初凝·初鸣(DAO_COMPREHENSION)",
+        "2": "法则初凝·共鸣(DAO_COMPREHENSION+组合门槛)",
+        "3": "法则初凝·长明(DAO_COMPREHENSION深化)",
+        "4": "法则初凝·永恒(DAO_COMPREHENSION圆满)"
+      },
+      "longevityPointsPerLevel": 10
+    },
+    {
+      "steleId": "ST-07",
+      "volumeNumber": 7,
+      "name": "第7卷长生碑·界域纵横",
+      "hallMapId": "XIII-H08",
+      "primaryCategory": "KARMA_INHERITANCE",
+      "resonanceEffectsByLevel": {
+        "0": "未激活",
+        "1": "界域纵横·初鸣(KARMA_INHERITANCE)",
+        "2": "界域纵横·共鸣(KARMA_INHERITANCE+组合门槛)",
+        "3": "界域纵横·长明(KARMA_INHERITANCE深化)",
+        "4": "界域纵横·永恒(KARMA_INHERITANCE圆满)"
+      },
+      "longevityPointsPerLevel": 10
+    },
+    {
+      "steleId": "ST-08",
+      "volumeNumber": 8,
+      "name": "第8卷长生碑·仙王纪元",
+      "hallMapId": "XIII-H08",
+      "primaryCategory": "LONGEVITY_FOUNDATION",
+      "resonanceEffectsByLevel": {
+        "0": "未激活",
+        "1": "仙王纪元·初鸣(LONGEVITY_FOUNDATION)",
+        "2": "仙王纪元·共鸣(LONGEVITY_FOUNDATION+组合门槛)",
+        "3": "仙王纪元·长明(LONGEVITY_FOUNDATION深化)",
+        "4": "仙王纪元·永恒(LONGEVITY_FOUNDATION圆满)"
+      },
+      "longevityPointsPerLevel": 10
+    },
+    {
+      "steleId": "ST-09",
+      "volumeNumber": 9,
+      "name": "第9卷长生碑·准帝问道",
+      "hallMapId": "XIII-H08",
+      "primaryCategory": "COMBAT_TEMPERING",
+      "resonanceEffectsByLevel": {
+        "0": "未激活",
+        "1": "准帝问道·初鸣(COMBAT_TEMPERING)",
+        "2": "准帝问道·共鸣(COMBAT_TEMPERING+组合门槛)",
+        "3": "准帝问道·长明(COMBAT_TEMPERING深化)",
+        "4": "准帝问道·永恒(COMBAT_TEMPERING圆满)"
+      },
+      "longevityPointsPerLevel": 10
+    },
+    {
+      "steleId": "ST-10",
+      "volumeNumber": 10,
+      "name": "第10卷长生碑·极道升华",
+      "hallMapId": "XIII-H08",
+      "primaryCategory": "DAO_COMPREHENSION",
+      "resonanceEffectsByLevel": {
+        "0": "未激活",
+        "1": "极道升华·初鸣(DAO_COMPREHENSION)",
+        "2": "极道升华·共鸣(DAO_COMPREHENSION+组合门槛)",
+        "3": "极道升华·长明(DAO_COMPREHENSION深化)",
+        "4": "极道升华·永恒(DAO_COMPREHENSION圆满)"
+      },
+      "longevityPointsPerLevel": 10
+    },
+    {
+      "steleId": "ST-11",
+      "volumeNumber": 11,
+      "name": "第11卷长生碑·荒古大帝",
+      "hallMapId": "XIII-H08",
+      "primaryCategory": "KARMA_INHERITANCE",
+      "resonanceEffectsByLevel": {
+        "0": "未激活",
+        "1": "荒古大帝·初鸣(KARMA_INHERITANCE)",
+        "2": "荒古大帝·共鸣(KARMA_INHERITANCE+组合门槛)",
+        "3": "荒古大帝·长明(KARMA_INHERITANCE深化)",
+        "4": "荒古大帝·永恒(KARMA_INHERITANCE圆满)"
+      },
+      "longevityPointsPerLevel": 15
+    },
+    {
+      "steleId": "ST-12",
+      "volumeNumber": 12,
+      "name": "第12卷长生碑·祭道之上",
+      "hallMapId": "XIII-H08",
+      "primaryCategory": "LONGEVITY_FOUNDATION",
+      "resonanceEffectsByLevel": {
+        "0": "未激活",
+        "1": "祭道之上·初鸣(LONGEVITY_FOUNDATION)",
+        "2": "祭道之上·共鸣(LONGEVITY_FOUNDATION+组合门槛)",
+        "3": "祭道之上·长明(LONGEVITY_FOUNDATION深化)",
+        "4": "祭道之上·永恒(LONGEVITY_FOUNDATION圆满)"
+      },
+      "longevityPointsPerLevel": 15
+    },
+    {
+      "steleId": "ST-13",
+      "volumeNumber": 13,
+      "name": "第13卷长生碑·超脱诸世",
+      "hallMapId": "XIII-H08",
+      "primaryCategory": "COMBAT_TEMPERING",
+      "resonanceEffectsByLevel": {
+        "0": "未激活",
+        "1": "超脱诸世·初鸣(COMBAT_TEMPERING)",
+        "2": "超脱诸世·共鸣(COMBAT_TEMPERING+组合门槛)",
+        "3": "超脱诸世·长明(COMBAT_TEMPERING深化)",
+        "4": "超脱诸世·永恒(COMBAT_TEMPERING圆满)"
+      },
+      "longevityPointsPerLevel": 15
+    }
+  ]
+}

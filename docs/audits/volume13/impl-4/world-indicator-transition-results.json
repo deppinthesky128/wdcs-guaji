@@ -1,0 +1,35 @@
+{
+  "all100WithoutBossStopsAtWS4": true,
+  "steps": [
+    {
+      "allIndicatorsValue": 0,
+      "stageWithoutBoss": "WS0",
+      "stageWithBoss": "WS0"
+    },
+    {
+      "allIndicatorsValue": 20,
+      "stageWithoutBoss": "WS1",
+      "stageWithBoss": "WS1"
+    },
+    {
+      "allIndicatorsValue": 40,
+      "stageWithoutBoss": "WS2",
+      "stageWithBoss": "WS2"
+    },
+    {
+      "allIndicatorsValue": 60,
+      "stageWithoutBoss": "WS3",
+      "stageWithBoss": "WS3"
+    },
+    {
+      "allIndicatorsValue": 80,
+      "stageWithoutBoss": "WS4",
+      "stageWithBoss": "WS4"
+    },
+    {
+      "allIndicatorsValue": 100,
+      "stageWithoutBoss": "WS4",
+      "stageWithBoss": "WS5"
+    }
+  ]
+}

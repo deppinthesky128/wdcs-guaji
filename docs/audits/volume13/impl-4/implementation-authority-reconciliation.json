@@ -1,0 +1,31 @@
+{
+  "stage": "XIII-IMPL-4",
+  "authorityPriorityOrder": [
+    "1. Stage XIII-IMPL-4 GPT Mandate (WP-00..WP-28, D18..D20)",
+    "2. IMPL-0 D09..D12 Overlay + IMPL-1 D13..D14 + IMPL-2 D15 + IMPL-3 D16..D17",
+    "3. FROZEN-01-R1",
+    "4. FROZEN-01",
+    "5. NUMERIC-01-R2",
+    "6. ENGINEERING-01"
+  ],
+  "reconciliations": [
+    {
+      "topic": "Reconstructed World Daily Yields (RW01..RW06)",
+      "frozen01Source": "docs/design/volume13/frozen-01/world-reconstruction.json",
+      "impl4Priority1Authority": "WP-14 exact daily yields: RW01=dao_origin 180, RW02=void_essence 30, RW03=karma_shard 20 + time_crystal 20, RW04=dao_origin 100 + true_self_mark 2, RW05=primal_source 8, RW06=world_heart 1 + transcend_mark 1",
+      "resolution": "Adopted IMPL-4 WP-14 Priority-1 daily yields in worldRegistry.ts and worldSettlementService.ts while preserving frozen-01 6-world structure and exclusive techniques TECH-04/08/12/16/20/24."
+    },
+    {
+      "topic": "Canonical Ending IDs & Hidden Ending 10 Conditions",
+      "frozen01Source": "docs/design/volume13/frozen-01/ending-registry.json (END-01..END-03)",
+      "impl4Priority1Authority": "WP-18..WP-20 canonical IDs (eternal_guardian, transcend_all_worlds, eternal_longevity) + exact E01..E10 conditions (never requiring full collection)",
+      "resolution": "Canonicalized END-01..03 aliases to eternal_guardian / transcend_all_worlds / eternal_longevity via canonicalizeEndingId; preserved backward compatibility in validator.ts."
+    },
+    {
+      "topic": "Boss Runtime ID Alignment (TS01..TS06, WB01..WB06, FB01)",
+      "frozen01Source": "V13_BOSS_RUNTIME_REGISTRY",
+      "impl4Priority1Authority": "Real combat engine binding for True Self trials, World Bosses, and FB01 Q12 sync",
+      "resolution": "Bound trueSelfRegistry -> TS01..TS06, worldRegistry -> WB01..WB06, and synced FB01 + boss_v13_copper_coffin_master in permanentClaims.bossFirstClear/firstClearClaims."
+    }
+  ]
+}

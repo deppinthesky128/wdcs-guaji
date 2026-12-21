@@ -1,0 +1,68 @@
+{
+  "rw01ReachedWl10": true,
+  "rows": [
+    {
+      "worldId": "RW01",
+      "targetWl": 2,
+      "ok": true,
+      "newWl": 2,
+      "multiplier": 1.1
+    },
+    {
+      "worldId": "RW01",
+      "targetWl": 3,
+      "ok": true,
+      "newWl": 3,
+      "multiplier": 1.2
+    },
+    {
+      "worldId": "RW01",
+      "targetWl": 4,
+      "ok": true,
+      "newWl": 4,
+      "multiplier": 1.3
+    },
+    {
+      "worldId": "RW01",
+      "targetWl": 5,
+      "ok": true,
+      "newWl": 5,
+      "multiplier": 1.4
+    },
+    {
+      "worldId": "RW01",
+      "targetWl": 6,
+      "ok": true,
+      "newWl": 6,
+      "multiplier": 1.5
+    },
+    {
+      "worldId": "RW01",
+      "targetWl": 7,
+      "ok": true,
+      "newWl": 7,
+      "multiplier": 1.6
+    },
+    {
+      "worldId": "RW01",
+      "targetWl": 8,
+      "ok": true,
+      "newWl": 8,
+      "multiplier": 1.7
+    },
+    {
+      "worldId": "RW01",
+      "targetWl": 9,
+      "ok": true,
+      "newWl": 9,
+      "multiplier": 1.85
+    },
+    {
+      "worldId": "RW01",
+      "targetWl": 10,
+      "ok": true,
+      "newWl": 10,
+      "multiplier": 2
+    }
+  ]
+}

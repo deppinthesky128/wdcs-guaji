@@ -1,0 +1,41 @@
+{
+  "allSixExclusiveTechniquesGranted": false,
+  "rows": [
+    {
+      "worldId": "RW01",
+      "exclusiveTechniqueId": "TECH-04",
+      "grantedTechniqueId": "TECH-04",
+      "includedIn36FormalTechniques": true
+    },
+    {
+      "worldId": "RW02",
+      "exclusiveTechniqueId": "TECH-08",
+      "grantedTechniqueId": null,
+      "includedIn36FormalTechniques": true
+    },
+    {
+      "worldId": "RW03",
+      "exclusiveTechniqueId": "TECH-12",
+      "grantedTechniqueId": null,
+      "includedIn36FormalTechniques": true
+    },
+    {
+      "worldId": "RW04",
+      "exclusiveTechniqueId": "TECH-16",
+      "grantedTechniqueId": null,
+      "includedIn36FormalTechniques": true
+    },
+    {
+      "worldId": "RW05",
+      "exclusiveTechniqueId": "TECH-20",
+      "grantedTechniqueId": null,
+      "includedIn36FormalTechniques": true
+    },
+    {
+      "worldId": "RW06",
+      "exclusiveTechniqueId": "TECH-24",
+      "grantedTechniqueId": null,
+      "includedIn36FormalTechniques": true
+    }
+  ]
+}

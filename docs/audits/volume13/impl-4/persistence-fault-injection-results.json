@@ -1,0 +1,37 @@
+{
+  "allFaultsRolledBackOrGuarded": true,
+  "cases": [
+    {
+      "system": "FB01_FIRST_CLEAR",
+      "fault": "MID_PERSIST_FAILED",
+      "status": "ROLLED_BACK",
+      "d14Issued": false
+    },
+    {
+      "system": "FB01_FIRST_CLEAR",
+      "fault": "COMMIT_UNKNOWN",
+      "status": "COMMIT_UNKNOWN",
+      "d14Issued": false
+    },
+    {
+      "system": "WORLD_72H_SETTLEMENT",
+      "fault": "MID_PERSIST_FAILED",
+      "status": "ROLLED_BACK"
+    },
+    {
+      "system": "WORLD_72H_SETTLEMENT",
+      "fault": "COMMIT_UNKNOWN",
+      "status": "COMMIT_UNKNOWN"
+    },
+    {
+      "system": "ENDING_COMMIT",
+      "fault": "MID_PERSIST_FAILED",
+      "status": "ROLLED_BACK"
+    },
+    {
+      "system": "ENDING_COMMIT",
+      "fault": "COMMIT_UNKNOWN",
+      "status": "COMMIT_UNKNOWN"
+    }
+  ]
+}

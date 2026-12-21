@@ -1,0 +1,66 @@
+{
+  "totalControls": 12,
+  "allRejectedAsExpected": true,
+  "controls": [
+    {
+      "id": "NC-01",
+      "check": "4th domain DOM-04 rejected",
+      "passed": true
+    },
+    {
+      "id": "NC-02",
+      "check": "7th world RW07 rejected",
+      "passed": true
+    },
+    {
+      "id": "NC-03",
+      "check": "In-combat domain switch blocked",
+      "passed": true
+    },
+    {
+      "id": "NC-04",
+      "check": "6th simultaneous legacy ascension activation blocked",
+      "passed": true
+    },
+    {
+      "id": "NC-05",
+      "check": "Cross-slot legacy ascension transfer blocked",
+      "passed": true
+    },
+    {
+      "id": "NC-06",
+      "check": "All 5 indicators=100 without World Boss stops at WS4",
+      "passed": true
+    },
+    {
+      "id": "NC-07",
+      "check": "4th simultaneous passive world slot blocked",
+      "passed": true
+    },
+    {
+      "id": "NC-08",
+      "check": "96h world offline clamped to 72h (ordinary 24h untouched)",
+      "passed": true
+    },
+    {
+      "id": "NC-09",
+      "check": "Clock rollback -12h yields 0 safely",
+      "passed": true
+    },
+    {
+      "id": "NC-10",
+      "check": "Auto-selecting ending without playerConfirmedSelection blocked",
+      "passed": true
+    },
+    {
+      "id": "NC-11",
+      "check": "Missing any single E01..E10 blocks eternal_longevity",
+      "passed": true
+    },
+    {
+      "id": "NC-12",
+      "check": "V13-off domain combat hook returns neutral 1.0x",
+      "passed": true
+    }
+  ]
+}

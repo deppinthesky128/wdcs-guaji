@@ -1,0 +1,126 @@
+{
+  "hookVersion": "impl4-production-domain-hook-v1",
+  "v13OffIsolationNeutral": true,
+  "rows": [
+    {
+      "domainId": "DOM-01",
+      "level": 1,
+      "active": true,
+      "damageMultiplier": 1.12,
+      "mitigationMultiplier": 0.98,
+      "ruleAdaptBonus": 0.04
+    },
+    {
+      "domainId": "DOM-01",
+      "level": 2,
+      "active": true,
+      "damageMultiplier": 1.18,
+      "mitigationMultiplier": 0.97,
+      "ruleAdaptBonus": 0.06
+    },
+    {
+      "domainId": "DOM-01",
+      "level": 3,
+      "active": true,
+      "damageMultiplier": 1.25,
+      "mitigationMultiplier": 0.96,
+      "ruleAdaptBonus": 0.09
+    },
+    {
+      "domainId": "DOM-01",
+      "level": 4,
+      "active": true,
+      "damageMultiplier": 1.32,
+      "mitigationMultiplier": 0.95,
+      "ruleAdaptBonus": 0.12
+    },
+    {
+      "domainId": "DOM-01",
+      "level": 5,
+      "active": true,
+      "damageMultiplier": 1.4,
+      "mitigationMultiplier": 0.94,
+      "ruleAdaptBonus": 0.15
+    },
+    {
+      "domainId": "DOM-02",
+      "level": 1,
+      "active": true,
+      "damageMultiplier": 1.05,
+      "mitigationMultiplier": 0.92,
+      "ruleAdaptBonus": 0.03
+    },
+    {
+      "domainId": "DOM-02",
+      "level": 2,
+      "active": true,
+      "damageMultiplier": 1.09,
+      "mitigationMultiplier": 0.89,
+      "ruleAdaptBonus": 0.05
+    },
+    {
+      "domainId": "DOM-02",
+      "level": 3,
+      "active": true,
+      "damageMultiplier": 1.13,
+      "mitigationMultiplier": 0.86,
+      "ruleAdaptBonus": 0.07
+    },
+    {
+      "domainId": "DOM-02",
+      "level": 4,
+      "active": true,
+      "damageMultiplier": 1.17,
+      "mitigationMultiplier": 0.83,
+      "ruleAdaptBonus": 0.09
+    },
+    {
+      "domainId": "DOM-02",
+      "level": 5,
+      "active": true,
+      "damageMultiplier": 1.22,
+      "mitigationMultiplier": 0.8,
+      "ruleAdaptBonus": 0.12
+    },
+    {
+      "domainId": "DOM-03",
+      "level": 1,
+      "active": true,
+      "damageMultiplier": 1.08,
+      "mitigationMultiplier": 0.95,
+      "ruleAdaptBonus": 0.08
+    },
+    {
+      "domainId": "DOM-03",
+      "level": 2,
+      "active": true,
+      "damageMultiplier": 1.13,
+      "mitigationMultiplier": 0.93,
+      "ruleAdaptBonus": 0.12
+    },
+    {
+      "domainId": "DOM-03",
+      "level": 3,
+      "active": true,
+      "damageMultiplier": 1.19,
+      "mitigationMultiplier": 0.91,
+      "ruleAdaptBonus": 0.16
+    },
+    {
+      "domainId": "DOM-03",
+      "level": 4,
+      "active": true,
+      "damageMultiplier": 1.25,
+      "mitigationMultiplier": 0.89,
+      "ruleAdaptBonus": 0.21
+    },
+    {
+      "domainId": "DOM-03",
+      "level": 5,
+      "active": true,
+      "damageMultiplier": 1.32,
+      "mitigationMultiplier": 0.87,
+      "ruleAdaptBonus": 0.26
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "maxActiveRights": 5,
+  "sixthActivationBlocked": true,
+  "sameSlotTransferOk": true,
+  "crossSlotTransferBlocked": true,
+  "activations": [
+    {
+      "step": 1,
+      "itemId": "eq_v12_t2_samsara_purify_belt",
+      "ok": true,
+      "errorCode": null,
+      "activeCount": 1
+    },
+    {
+      "step": 2,
+      "itemId": "eq_v12_t2_nether_account_ring",
+      "ok": true,
+      "errorCode": null,
+      "activeCount": 2
+    },
+    {
+      "step": 3,
+      "itemId": "eq_v12_t3_primal_shatter_gauntlets",
+      "ok": true,
+      "errorCode": null,
+      "activeCount": 3
+    },
+    {
+      "step": 4,
+      "itemId": "eq_v12_t3_celestial_origin_pendant",
+      "ok": true,
+      "errorCode": null,
+      "activeCount": 4
+    },
+    {
+      "step": 5,
+      "itemId": "eq_v12_t3_void_step_greaves",
+      "ok": true,
+      "errorCode": null,
+      "activeCount": 5
+    },
+    {
+      "step": 6,
+      "itemId": "eq_v12_c06_past_dao_crown",
+      "ok": false,
+      "errorCode": "ERR_LEGACY_MAX_5_ACTIVE_EXCEEDED",
+      "activeCount": 5
+    }
+  ]
+}

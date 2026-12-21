@@ -1,0 +1,10 @@
+scenario,elapsed_hours_requested,effective_hours_applied,dao_origin_delta,void_essence_delta,karma_shard_delta,time_crystal_delta,ordinary_offline_cap_hours,world_warehouse_cap_hours
+elapsed_0h,0,0,0,0,0,0,24,72
+elapsed_12h,12,0,0,0,0,0,24,72
+elapsed_24h,24,0,0,0,0,0,24,72
+elapsed_36h,36,0,0,0,0,0,24,72
+elapsed_48h,48,0,0,0,0,0,24,72
+elapsed_60h,60,0,0,0,0,0,24,72
+elapsed_72h,72,0,0,0,0,0,24,72
+clamped_96h,96,0,0,0,0,0,24,72
+clock_rollback,-12,0,0,0,0,0,24,72
