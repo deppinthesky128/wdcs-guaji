@@ -149,11 +149,19 @@ export const V13_BOSS_RUNTIME_MAP: Readonly<Record<string, V13BossRuntimeConfig>
   Object.fromEntries(V13_BOSS_RUNTIME_REGISTRY.map((b) => [b.id, b]))
 );
 
+export interface V13BossMechanismOverride {
+  readonly shieldPct?: number;
+  readonly healPerSec?: number;
+  readonly mechSec?: number;
+  readonly uncounteredRuleMult?: number;
+}
+
 export interface V13BossEncounterOptions {
   readonly hpMultiplier?: number;
   readonly maxDurationSec?: number;
   readonly playerTierOverride?: 'G1' | 'G2' | 'G3' | 'G4' | 'G5' | 'G6' | 'G7';
   readonly disableAuthorities?: boolean;
+  readonly mechanismOverride?: V13BossMechanismOverride;
 }
 
 export interface V13BossEncounterResult {
@@ -176,6 +184,17 @@ export interface V13BossEncounterResult {
   readonly peakEffectiveDps: number;
   readonly minAttackIntervalObserved: number;
   readonly finiteSafe: boolean;
+  readonly activeDamageTimeSec: number;
+  readonly mechanismWaitTimeSec: number;
+  readonly phaseTransitionTimeSec: number;
+  readonly deathReason: string | null;
+  readonly damageMultiplierTraceSample: {
+    readonly mDao: number;
+    readonly mFusion: number;
+    readonly mDomain: number;
+    readonly mRule: number;
+    readonly mPhase: number;
+  };
 }
 
 /**
@@ -213,14 +232,22 @@ export function simulateV13BossEncounter(
     V13_FROZEN_SEVEN_TIER_BENCHMARKS[0];
   const baseLegacyDps = profile.baseLegacyDps > 0 ? profile.baseLegacyDps : bench.rawDps;
 
+  const effectiveShieldPct = opts.mechanismOverride?.shieldPct ?? boss.shieldPct;
+  const effectiveHealPerSec = opts.mechanismOverride?.healPerSec ?? boss.healPerSec;
+  const overrideMechSec = opts.mechanismOverride?.mechSec;
+
   let currentPhaseIdx = 0; // 0-based index into boss.runtimePhases
   let phasesTriggered = 1;
-  let mechLockRemaining = Math.min(2, boss.runtimePhases[0]?.mechSec ?? 0);
+  let mechLockRemaining = Math.min(2, overrideMechSec ?? boss.runtimePhases[0]?.mechSec ?? 0);
   let countersExecuted = 0;
   let counterExposeRemaining = 0;
   let peakEffectiveDps = 0;
   let minAttackIntervalObserved = 1.0;
   let finiteSafe = true;
+  let activeDamageTimeSec = 0;
+  let mechanismWaitTimeSec = 0;
+  let phaseTransitionTimeSec = 0;
+  let lastMultSample = { mDao: 1, mFusion: 1, mDomain: 1, mRule: 1, mPhase: 1 };
   let sec = 0;
 
   // Normalize combat multiplier around neutral ~1.55 so G-tier rawDps aligns with frozen R2 TTK envelope
@@ -307,17 +334,28 @@ export function simulateV13BossEncounter(
     // Mech invulnerability/transition seconds
     if (mechLockRemaining > 0) {
       mechLockRemaining--;
+      mechanismWaitTimeSec++;
+      if (currentPhaseIdx > 0) phaseTransitionTimeSec++;
       if (counterExposeRemaining > 0) counterExposeRemaining--;
       continue;
     }
+    activeDamageTimeSec++;
 
+    const uncounteredMult = opts.mechanismOverride?.uncounteredRuleMult ?? phase.uncounteredRuleMult;
     const mRuleBase = hasActiveRule
-      ? phase.uncounteredRuleMult
+      ? uncounteredMult
       : counterExposeRemaining > 0
-        ? phase.counteredExposeMult
+        ? phase.counteredExposeMult + daoEval.counterAmplifyPct * 0.55
         : 1.0;
     const mRule = mRuleBase + daoEval.ruleShredPct * 0.5 + fusionEval.ruleShredBonus * 0.5 + authRuleBonus * 0.4;
-    const mPhase = 1.0 / (1 + boss.shieldPct * 0.4);
+    const mPhase = 1.0 / (1 + effectiveShieldPct * 0.4);
+    lastMultSample = {
+      mDao: Number(daoEval.mDao.toFixed(4)),
+      mFusion: Number(fusionEval.mFusion.toFixed(4)),
+      mDomain: Number(domainHook.damageMultiplier.toFixed(4)),
+      mRule: Number(mRule.toFixed(4)),
+      mPhase: Number(mPhase.toFixed(4)),
+    };
 
     const equipMult = profile.equipment ? profile.equipment.atkMultiplier * (1 + profile.equipment.dmgBonusPct) : 1.0;
     const techMult = profile.techniqueSkill ? profile.techniqueSkill.passiveMultiplier * profile.techniqueSkill.activeSkillDpsMultiplier : 1.0;
@@ -346,8 +384,8 @@ export function simulateV13BossEncounter(
     bossHp = clamped.remainingHp;
 
     // Boss heal (suppressed by Death Dao up to 30% cap)
-    if (bossHp > boundaryHp && boss.healPerSec > 0) {
-      const effectiveHeal = boss.healPerSec * (1 - daoEval.healSuppressionPct);
+    if (bossHp > boundaryHp && effectiveHealPerSec > 0) {
+      const effectiveHeal = effectiveHealPerSec * (1 - daoEval.healSuppressionPct);
       bossHp = Math.min(maxHp, bossHp + effectiveHeal);
     }
 
@@ -355,7 +393,8 @@ export function simulateV13BossEncounter(
     if (clamped.phaseBoundaryReached && currentPhaseIdx < boss.runtimePhases.length - 1) {
       currentPhaseIdx++;
       phasesTriggered++;
-      mechLockRemaining = Math.min(Math.round(boss.runtimePhases[currentPhaseIdx].mechSec), 12);
+      const nextMech = overrideMechSec ?? boss.runtimePhases[currentPhaseIdx].mechSec;
+      mechLockRemaining = Math.min(Math.round(nextMech), 12);
     }
 
     // Boss incoming damage vs player mitigation + Life Dao regen
@@ -400,5 +439,10 @@ export function simulateV13BossEncounter(
     peakEffectiveDps,
     minAttackIntervalObserved,
     finiteSafe,
+    activeDamageTimeSec,
+    mechanismWaitTimeSec,
+    phaseTransitionTimeSec,
+    deathReason: victory ? null : playerHp <= 0 ? 'PLAYER_HP_DEPLETED' : 'MAX_DURATION_REACHED',
+    damageMultiplierTraceSample: lastMultSample,
   };
 }

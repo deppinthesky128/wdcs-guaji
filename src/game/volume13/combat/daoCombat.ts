@@ -72,8 +72,9 @@ export function evaluateSingleDaoCombatEffect(
       dmgMultContribution = 0.52 * scale;
       ruleShredContribution = 0.08 * scale;
       break;
-    case 'DAO-02': // 生道：生机不绝
-      dmgMultContribution = 0.24 * scale;
+    case 'DAO-02': // 生道：生机不绝 (sustained vitality & vitality-to-force conversion)
+      dmgMultContribution = 0.56 * scale;
+      chaseBonusContribution = 0.14 * scale;
       damageReductionContribution = 0.18 * scale;
       break;
     case 'DAO-03': { // 死道：万物寂灭 (<=25% HP -> +25%, heal suppression <= 30%, no phase skip)
@@ -88,23 +89,25 @@ export function evaluateSingleDaoCombatEffect(
       );
       break;
     }
-    case 'DAO-04': // 岁月道：古今无界
-      dmgMultContribution = 0.26 * scale;
-      hasteContribution = 0.32 * scale;
+    case 'DAO-04': // 岁月道：古今无界 (bounded haste so haste*chase does not double-dip past envelope)
+      dmgMultContribution = 0.24 * scale;
+      hasteContribution = 0.16 * scale;
       cdrContribution = 0.16 * scale;
       break;
     case 'DAO-05': // 空间道：诸世无距
       dmgMultContribution = 0.24 * scale;
-      chaseBonusContribution = 0.34 * scale;
+      chaseBonusContribution = 0.26 * scale;
       damageReductionContribution = 0.08 * scale;
       break;
-    case 'DAO-06': // 因果道：万因归一
-      dmgMultContribution = 0.28 * scale + (ctx.targetCounterExposed ? 0.22 * scale : 0);
-      counterAmplifyContribution = 0.30 * scale;
+    case 'DAO-06': // 因果道：万因归一 (active counter-window amp + karma retribution)
+      dmgMultContribution = 0.52 * scale + (ctx.targetCounterExposed ? 0.38 * scale : 0);
+      chaseBonusContribution = 0.14 * scale;
+      counterAmplifyContribution = 0.42 * scale;
       break;
     case 'DAO-07': { // 轮回道：生死循环
       const stackFactor = Math.min(10, Math.max(0, ctx.combatStacks)) / 10;
-      dmgMultContribution = (0.22 + 0.24 * stackFactor) * scale;
+      dmgMultContribution = (0.38 + 0.30 * stackFactor) * scale;
+      chaseBonusContribution = 0.08 * scale;
       damageReductionContribution = 0.12 * scale;
       break;
     }

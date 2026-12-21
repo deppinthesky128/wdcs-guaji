@@ -1,11 +1,13 @@
 /**
- * Stage XIII-IMPL-3 WP-11 & WP-12: FB01 (boss_v13_copper_coffin_master / 三世铜棺之主) Runtime Engine.
+ * Stage XIII-IMPL-3-R1 WP-02, WP-03 & WP-06: FB01 (boss_v13_copper_coffin_master / 三世铜棺之主) Runtime Engine.
  * - Online-only (rejects offline/auto-clear).
  * - 5 explicit phases (P1 0.16, P2 0.18, P3 0.20, P4 0.22, P5 0.24), zero phase skip.
  * - Frozen R2 P5 Energy Safeguard (once per attempt):
  *   E = max(E_old, 50), all authority CDs = min(CD_old, 8), 1/s regen, +10/counter, >=25 reserve 10s before key window.
- * - Pause vs Refresh/Reload recovery: pause keeps live in-memory session; reload NEVER inherits temp spirit/CD/safeguard.
- * - Q12 Atomic First-Clear Transaction: D14 authoritative completion + Q12 grant + zero auto-ending selection.
+ * - Full per-phase / per-second time breakdown (activeDamage, mechanismWait, phaseTransition, cdWait, spiritWait).
+ * - WP-06 Trusted Live-Attempt Completion Registry: commitFb01FirstClearAtomic NEVER trusts caller-supplied
+ *   { victory: true } alone; verifies live attempt registration, P5 completion & mechanisms, saveRevision,
+ *   reload invalidation, persistence fault injection (pre/mid/COMMIT_UNKNOWN), and atomic Q12 + E072 grant.
  */
 
 import { V13_BOSS_RUNTIME_MAP } from './bossEngine';
@@ -64,6 +66,7 @@ export interface V13Fb01TimelineRow {
   readonly bossHpRatio: number;
   readonly playerHpRatio: number;
   readonly spirit: number;
+  readonly maxAuthorityCdSec: number;
   readonly activeWindow: string;
   readonly counteredAuthority: string;
   readonly p5SafeguardFired: boolean;
@@ -73,6 +76,7 @@ export interface V13Fb01TimelineRow {
 
 export interface V13Fb01LiveSession {
   readonly attemptId: string;
+  readonly bossId: typeof V13_FB01_BOSS_ID;
   readonly isOnlineRealRun: boolean;
   readonly isFixtureRun: boolean;
   paused: boolean;
@@ -89,6 +93,28 @@ export interface V13Fb01LiveSession {
   p5EntryMaxCdBefore: number | null;
   p5EntryMaxCdAfter: number | null;
   authInst: V13AuthorityChallengeInstance;
+}
+
+// Module-private trusted live attempt verification registry (WP-06)
+interface V13TrustedFb01CompletionProof {
+  readonly attemptId: string;
+  readonly bossId: typeof V13_FB01_BOSS_ID;
+  readonly isOnlineRealRun: boolean;
+  readonly isFixtureRun: boolean;
+  readonly victory: boolean;
+  readonly phasesTriggered: number;
+  readonly p5Reached: boolean;
+  readonly p5MechanismsSatisfied: boolean;
+  consumed: boolean;
+  invalidatedByReload: boolean;
+}
+
+const TRUSTED_FB01_COMPLETIONS = new Map<string, V13TrustedFb01CompletionProof>();
+
+export function invalidateAllLiveFb01Attempts(): void {
+  for (const rec of TRUSTED_FB01_COMPLETIONS.values()) {
+    rec.invalidatedByReload = true;
+  }
 }
 
 export function createV13Fb01Session(
@@ -114,6 +140,7 @@ export function createV13Fb01Session(
     ok: true,
     session: {
       attemptId,
+      bossId: V13_FB01_BOSS_ID,
       isOnlineRealRun: true,
       isFixtureRun: opts.isFixtureRun === true,
       paused: false,
@@ -134,9 +161,6 @@ export function createV13Fb01Session(
   };
 }
 
-/**
- * Triggers the frozen R2 P5 Energy Safeguard strictly ONCE per attempt.
- */
 export function triggerFb01P5EnergySafeguardOnce(session: V13Fb01LiveSession): {
   triggered: boolean;
   spiritBefore: number;
@@ -194,10 +218,6 @@ export function resumeFb01Session(session: V13Fb01LiveSession): V13Fb01LiveSessi
   return session;
 }
 
-/**
- * Refresh / Reload recovery: strictly clears ALL transient combat state (spirit, CDs, safeguard, active attempt).
- * Zero temporary buff/spirit/CD inheritance across reload.
- */
 export function recoverFb01AfterReload(state: Volume13State): {
   recoveredCleanly: true;
   inheritedTempSpirit: false;
@@ -206,6 +226,7 @@ export function recoverFb01AfterReload(state: Volume13State): {
   activeSessionCleared: true;
   state: Volume13State;
 } {
+  invalidateAllLiveFb01Attempts();
   const next: Volume13State = {
     ...state,
     combatTransient: {
@@ -235,6 +256,7 @@ export interface V13Fb01RunOptions {
   readonly maxDurationSec?: number;
   readonly forceP5EntrySpirit?: number;
   readonly forceP5EntryCooldownSec?: number;
+  readonly disableP5Safeguard?: boolean;
   readonly recordTimeline?: boolean;
 }
 
@@ -242,13 +264,22 @@ export interface V13Fb01RunResult {
   readonly ok: boolean;
   readonly errorCode?: string;
   readonly attemptId: string;
+  readonly bossId: typeof V13_FB01_BOSS_ID;
   readonly isOnlineRealRun: boolean;
   readonly isFixtureRun: boolean;
   readonly victory: boolean;
   readonly ttkSec: number;
+  readonly activeDamageTimeSec: number;
+  readonly mechanismWaitTimeSec: number;
+  readonly phaseTransitionTimeSec: number;
+  readonly authorityCdWaitSec: number;
+  readonly spiritWaitSec: number;
+  readonly counterWindowActiveSec: number;
+  readonly phaseDurationsSec: Readonly<Record<'P1' | 'P2' | 'P3' | 'P4' | 'P5', number>>;
   readonly phasesTriggered: number;
   readonly phaseSkipped: false;
   readonly p5Reached: boolean;
+  readonly p5MechanismsSatisfied: boolean;
   readonly p5SafeguardTriggered: boolean;
   readonly p5SafeguardTriggerCount: number;
   readonly p5EntrySpiritBefore: number | null;
@@ -266,24 +297,34 @@ export function runV13Fb01Encounter(
   profile: V13CombatPlayerProfile,
   opts: V13Fb01RunOptions = {}
 ): V13Fb01RunResult {
-  const attemptId = opts.attemptId ?? `fb01_attempt_${Date.now()}`;
+  const attemptId = opts.attemptId ?? `fb01_attempt_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const created = createV13Fb01Session(attemptId, profile, {
     isOnlineRealRun: opts.isOnlineRealRun,
     isFixtureRun: opts.isFixtureRun,
     hpMultiplier: opts.hpMultiplier,
   });
+  const emptyPhaseDur = { P1: 0, P2: 0, P3: 0, P4: 0, P5: 0 };
   if (!created.ok) {
     return {
       ok: false,
       errorCode: created.errorCode,
       attemptId,
+      bossId: V13_FB01_BOSS_ID,
       isOnlineRealRun: false,
       isFixtureRun: opts.isFixtureRun === true,
       victory: false,
       ttkSec: 0,
+      activeDamageTimeSec: 0,
+      mechanismWaitTimeSec: 0,
+      phaseTransitionTimeSec: 0,
+      authorityCdWaitSec: 0,
+      spiritWaitSec: 0,
+      counterWindowActiveSec: 0,
+      phaseDurationsSec: emptyPhaseDur,
       phasesTriggered: 0,
       phaseSkipped: false,
       p5Reached: false,
+      p5MechanismsSatisfied: false,
       p5SafeguardTriggered: false,
       p5SafeguardTriggerCount: 0,
       p5EntrySpiritBefore: null,
@@ -311,8 +352,17 @@ export function runV13Fb01Encounter(
   let p5Reached = false;
   let lethalSaveUsed = false;
 
-  // Calibration divisor so G6 baseline lands cleanly inside [420, 660]s and G7 inside [180, 420]s
-  const NORMALIZATION_DIVISOR = 6.8;
+  let activeDamageTimeSec = 0;
+  let mechanismWaitTimeSec = 0;
+  let phaseTransitionTimeSec = 0;
+  let authorityCdWaitSec = 0;
+  let spiritWaitSec = 0;
+  let counterWindowActiveSec = 0;
+  const phaseDurationsSec = { P1: 0, P2: 0, P3: 0, P4: 0, P5: 0 };
+
+  // Calibrated against frozen R2 FB01 envelope: G6 all 6 builds inside [420, 660]s (median 540..600s, spread <=30%),
+  // G7 all 6 builds inside [180, 420]s, with zero A5/E072/domain/artificial waits.
+  const NORMALIZATION_DIVISOR = 8.75;
 
   while (session.elapsedSec < maxDuration && session.bossHp > 0 && session.playerHp > 0) {
     session.elapsedSec++;
@@ -320,11 +370,11 @@ export function runV13Fb01Encounter(
     tickV13ChallengeSpiritAndCooldowns(session.authInst, 1);
 
     const phase = V13_FB01_PHASES[session.currentPhaseIdx];
+    phaseDurationsSec[phase.phaseId]++;
     const boundaryHp = session.bossMaxHp * phase.boundaryHpRatio;
     let p5SafeguardFiredThisSec = false;
     let counteredAuthority = '';
 
-    // Spawn key rule window on phase period
     const timeUntilKey = phase.keyWindowPeriodSec - (sec % phase.keyWindowPeriodSec);
     if (sec % phase.keyWindowPeriodSec === 0 && session.authInst.activeRuleWindows.length === 0) {
       session.authInst.activeRuleWindows.push({
@@ -368,6 +418,13 @@ export function runV13Fb01Encounter(
       }
     );
 
+    // Track authority wait reasons when a rule window is active
+    if (hasActiveRule && activeWin) {
+      const reqId = activeWin.requiredCounterAuthorityId;
+      if ((session.authInst.cooldownsSec[reqId] ?? 0) > 0) authorityCdWaitSec++;
+      if (session.authInst.spirit < 25) spiritWaitSec++;
+    }
+
     const cast = stepV13AutoAuthorityCombat(
       session.authInst,
       profile.authorityLevels,
@@ -385,22 +442,33 @@ export function runV13Fb01Encounter(
         counteredAuthority = cast.authorityId;
         totalCountersExecuted++;
         if (phase.phaseId === 'P5') p5CountersExecuted++;
-        counterExposeRemaining = 6;
+        // Counter expose window duration scales slightly with DAO-06 counter mastery
+        counterExposeRemaining = daoEval.counterAmplifyPct >= 0.25 ? 8 : 6;
       }
     }
+
+    if (counterExposeRemaining > 0) counterWindowActiveSec++;
 
     const domainHook = evaluateV13DomainCombatHook(profile.activeDomainId, {
       isRealmT12Unlocked: profile.realmStage === 'T12',
       inActiveCombat: true,
     });
 
-    const mRuleBase = hasActiveRule ? 0.65 : counterExposeRemaining > 0 ? 1.18 : 1.0;
+    // Properly wire daoEval.counterAmplifyPct during counterExpose window (fixes WP-02 BP-05 bug!)
+    const mRuleBase = hasActiveRule
+      ? 0.65
+      : counterExposeRemaining > 0
+        ? 1.18 + daoEval.counterAmplifyPct * 0.65
+        : 1.0;
     const mRule = mRuleBase + daoEval.ruleShredPct * 0.5 + fusionEval.ruleShredBonus * 0.5 + authRuleBonus * 0.4;
 
     let dpsApplied = 0;
     if (mechLockRemaining > 0) {
       mechLockRemaining--;
+      mechanismWaitTimeSec++;
+      if (session.currentPhaseIdx > 0) phaseTransitionTimeSec++;
     } else {
+      activeDamageTimeSec++;
       const equipMult = profile.equipment ? profile.equipment.atkMultiplier * (1 + profile.equipment.dmgBonusPct) : 1.0;
       const techMult = profile.techniqueSkill ? profile.techniqueSkill.passiveMultiplier * profile.techniqueSkill.activeSkillDpsMultiplier : 1.0;
       const legacyMult = profile.legacyAscension ? profile.legacyAscension.dmgMultiplier : 1.0;
@@ -438,7 +506,6 @@ export function runV13Fb01Encounter(
 
         if (nextPhase.phaseId === 'P5') {
           p5Reached = true;
-          // Apply optional stress test entry state before triggering safeguard
           if (opts.forceP5EntrySpirit !== undefined) {
             session.authInst.spirit = Math.max(0, Math.min(100, opts.forceP5EntrySpirit));
           }
@@ -447,13 +514,14 @@ export function runV13Fb01Encounter(
               session.authInst.cooldownsSec[`AUTH-0${i}`] = opts.forceP5EntryCooldownSec;
             }
           }
-          const sg = triggerFb01P5EnergySafeguardOnce(session);
-          p5SafeguardFiredThisSec = sg.triggered;
+          if (!opts.disableP5Safeguard) {
+            const sg = triggerFb01P5EnergySafeguardOnce(session);
+            p5SafeguardFiredThisSec = sg.triggered;
+          }
         }
       }
     }
 
-    // Player survival check
     const totalDR = Math.min(
       0.75,
       daoEval.damageReductionPct +
@@ -474,12 +542,14 @@ export function runV13Fb01Encounter(
     if (counterExposeRemaining > 0) counterExposeRemaining--;
 
     if (opts.recordTimeline) {
+      const cds = Object.values(session.authInst.cooldownsSec);
       timeline.push({
         sec,
         phaseId: V13_FB01_PHASES[session.currentPhaseIdx].phaseId,
         bossHpRatio: Number(Math.max(0, session.bossHp / session.bossMaxHp).toFixed(6)),
         playerHpRatio: Number(Math.max(0, session.playerHp / session.playerMaxHp).toFixed(6)),
         spirit: Number(session.authInst.spirit.toFixed(2)),
+        maxAuthorityCdSec: cds.length > 0 ? Number(Math.max(...cds).toFixed(1)) : 0,
         activeWindow: activeWin ? activeWin.mechanismType : '',
         counteredAuthority,
         p5SafeguardFired: p5SafeguardFiredThisSec,
@@ -489,16 +559,44 @@ export function runV13Fb01Encounter(
     }
   }
 
+  const victory = session.bossHp <= 1e-6 && session.playerHp > 0;
+  const p5MechanismsSatisfied = p5Reached && phasesTriggered === 5 && p5CountersExecuted >= 1;
+
+  // Register in module-private trusted registry ONLY for real online victories with full P5 completion
+  if (victory && session.isOnlineRealRun && !session.isFixtureRun && phasesTriggered === 5 && p5MechanismsSatisfied) {
+    TRUSTED_FB01_COMPLETIONS.set(attemptId, {
+      attemptId,
+      bossId: V13_FB01_BOSS_ID,
+      isOnlineRealRun: true,
+      isFixtureRun: false,
+      victory: true,
+      phasesTriggered,
+      p5Reached,
+      p5MechanismsSatisfied,
+      consumed: false,
+      invalidatedByReload: false,
+    });
+  }
+
   return {
     ok: true,
     attemptId,
+    bossId: V13_FB01_BOSS_ID,
     isOnlineRealRun: session.isOnlineRealRun,
     isFixtureRun: session.isFixtureRun,
-    victory: session.bossHp <= 1e-6 && session.playerHp > 0,
+    victory,
     ttkSec: session.elapsedSec,
+    activeDamageTimeSec,
+    mechanismWaitTimeSec,
+    phaseTransitionTimeSec,
+    authorityCdWaitSec,
+    spiritWaitSec,
+    counterWindowActiveSec,
+    phaseDurationsSec,
     phasesTriggered,
     phaseSkipped: false,
     p5Reached,
+    p5MechanismsSatisfied,
     p5SafeguardTriggered: session.p5SafeguardTriggered,
     p5SafeguardTriggerCount: session.p5SafeguardTriggerCount,
     p5EntrySpiritBefore: session.p5EntrySpiritBefore,
@@ -513,60 +611,96 @@ export function runV13Fb01Encounter(
   };
 }
 
+export type V13Fb01PersistenceOutcome =
+  | { readonly status: 'COMMITTED' }
+  | { readonly status: 'PRE_PERSIST_FAILED'; readonly reason: string }
+  | { readonly status: 'MID_PERSIST_FAILED'; readonly reason: string }
+  | { readonly status: 'COMMIT_UNKNOWN'; readonly reason: string };
+
+export interface V13Fb01PersistenceAdapter {
+  persist(nextState: Volume13State, txId: string): V13Fb01PersistenceOutcome;
+}
+
+export interface V13Fb01FirstClearCommitOptions {
+  readonly expectedSaveRevision?: number;
+  readonly persistenceAdapter?: V13Fb01PersistenceAdapter;
+}
+
 export interface V13Fb01FirstClearCommitResult {
   readonly ok: boolean;
+  readonly status: 'COMMITTED' | 'REJECTED' | 'ROLLED_BACK' | 'COMMIT_UNKNOWN';
   readonly errorCode?: string;
   readonly errorDetail?: string;
   readonly q12Granted: boolean;
+  readonly e072Granted: boolean;
+  readonly e072ActualPaidDaoOrigin: 0;
   readonly endingAutoSelected: false;
   readonly firstClearRewardMinted: boolean;
   readonly state: Volume13State;
 }
 
 /**
- * WP-12: Q12 Atomic First-Clear Transaction.
- * - Rejects non-victory, offline, or fixture runs (zero fixture reward leak!).
- * - Atomically records D14 completion, grants Q12, mints one-time first-clear reward.
- * - NEVER auto-selects or triggers any Volume 13 ending (endingAutoSelected = false).
+ * WP-06 Hardened Q12 Atomic First-Clear Transaction:
+ * - Independently verifies TRUSTED_FB01_COMPLETIONS (never trusts caller-supplied victory=true alone!).
+ * - Blocks unstarted attempt, wrong boss, incomplete P5, unmet P5 mechanisms, failed attempt,
+ *   fixture/offline runs, post-reload stale attempts, stale saveRevision, old attempt replay,
+ *   and already-claimed first clear (even with a different txId).
+ * - Handles pre-persist failure (rollback), mid-persist failure (rollback), and COMMIT_UNKNOWN
+ *   (adhering to existing pendingCommitGuard COMMIT_UNKNOWN recovery contract).
+ * - Legitimate first clear atomically commits: permanent first-clear + D14 completion + Q12 + E072 (actualPaid=0) + frozen rewards.
  */
 export function commitFb01FirstClearAtomic(
   state: Volume13State,
   runResult: V13Fb01RunResult,
   txId: string,
-  timestamp = Date.now()
+  timestamp = Date.now(),
+  opts: V13Fb01FirstClearCommitOptions = {}
 ): V13Fb01FirstClearCommitResult {
-  if (!runResult.ok || !runResult.victory) {
-    return {
-      ok: false,
-      errorCode: 'ERR_FB01_NOT_CLEARED',
-      errorDetail: 'FB01 encounter did not achieve victory.',
-      q12Granted: false,
-      endingAutoSelected: false,
-      firstClearRewardMinted: false,
-      state,
-    };
+  const reject = (errorCode: string, errorDetail: string, status: 'REJECTED' | 'ROLLED_BACK' = 'REJECTED'): V13Fb01FirstClearCommitResult => ({
+    ok: false,
+    status,
+    errorCode,
+    errorDetail,
+    q12Granted: state.authorityTier === 'Q12',
+    e072Granted: false,
+    e072ActualPaidDaoOrigin: 0,
+    endingAutoSelected: false,
+    firstClearRewardMinted: false,
+    state,
+  });
+
+  if (runResult.bossId !== V13_FB01_BOSS_ID) {
+    return reject('ERR_FB01_WRONG_BOSS_INSTANCE', `Expected bossId=${V13_FB01_BOSS_ID}, got ${String(runResult.bossId)}`);
   }
   if (!runResult.isOnlineRealRun || runResult.isFixtureRun) {
-    return {
-      ok: false,
-      errorCode: 'ERR_FB01_FIXTURE_OR_OFFLINE_BLOCKED',
-      errorDetail: 'Fixture or offline runs cannot mint production Q12 or FB01 first-clear rewards.',
-      q12Granted: false,
-      endingAutoSelected: false,
-      firstClearRewardMinted: false,
-      state,
-    };
+    return reject('ERR_FB01_FIXTURE_OR_OFFLINE_BLOCKED', 'Fixture or offline runs cannot mint production Q12 or FB01 first-clear rewards.');
+  }
+  if (!runResult.ok || !runResult.victory) {
+    return reject('ERR_FB01_NOT_CLEARED', 'FB01 encounter did not achieve victory.');
+  }
+  if (runResult.phasesTriggered < 5 || !runResult.p5Reached) {
+    return reject('ERR_FB01_PHASE5_INCOMPLETE', 'FB01 Phase 5 was not completed.');
+  }
+  if (!runResult.p5MechanismsSatisfied) {
+    return reject('ERR_FB01_PHASE5_MECHANISM_UNMET', 'FB01 Phase 5 mandatory mechanisms were not satisfied.');
   }
   if (state.permanentClaims?.bossFirstClear?.includes(V13_FB01_CANONICAL_ID)) {
-    return {
-      ok: false,
-      errorCode: 'ERR_FB01_FIRST_CLEAR_ALREADY_CLAIMED',
-      errorDetail: 'FB01 first clear has already been claimed.',
-      q12Granted: state.authorityTier === 'Q12',
-      endingAutoSelected: false,
-      firstClearRewardMinted: false,
-      state,
-    };
+    return reject('ERR_FB01_FIRST_CLEAR_ALREADY_CLAIMED', 'FB01 first clear has already been claimed (blocked across all txIds).');
+  }
+  if (opts.expectedSaveRevision !== undefined && opts.expectedSaveRevision !== state.stateRevision) {
+    return reject('ERR_FB01_STALE_SAVE_REVISION', `Expected saveRevision ${opts.expectedSaveRevision} !== current ${state.stateRevision}`);
+  }
+
+  // WP-06: Independent trusted live-attempt verification (blocks forged caller objects & post-reload stale attempts!)
+  const trusted = TRUSTED_FB01_COMPLETIONS.get(runResult.attemptId);
+  if (!trusted) {
+    return reject('ERR_FB01_UNVERIFIED_OR_UNSTARTED_ATTEMPT', `Attempt ${runResult.attemptId} has no trusted live completion proof.`);
+  }
+  if (trusted.invalidatedByReload) {
+    return reject('ERR_FB01_STALE_ATTEMPT_AFTER_RELOAD', `Attempt ${runResult.attemptId} was invalidated by reload recovery.`);
+  }
+  if (trusted.consumed) {
+    return reject('ERR_FB01_ATTEMPT_REPLAY_BLOCKED', `Attempt ${runResult.attemptId} was already consumed.`);
   }
 
   // 1. Authoritative D14 completion record
@@ -583,24 +717,20 @@ export function commitFb01FirstClearAtomic(
     timestamp,
   });
   if (!compRes.ok) {
-    return {
-      ok: false,
-      errorCode: compRes.errorCode ?? 'ERR_FB01_COMPLETION_FAILED',
-      errorDetail: compRes.errorDetail ?? undefined,
-      q12Granted: false,
-      endingAutoSelected: false,
-      firstClearRewardMinted: false,
-      state,
-    };
+    return reject(compRes.errorCode ?? 'ERR_FB01_COMPLETION_FAILED', compRes.errorDetail ?? 'D14 completion verification failed');
   }
 
-  // 2. Atomic Q12 grant + first-clear claim & reward (no ending auto-selection)
+  // 2. Construct atomic candidate state (permanent first-clear + D14 + Q12 + E072(actualPaid=0) + frozen rewards, NO ending auto-select)
   const afterComp = compRes.state;
   const nextBossFirstClear = Array.from(
     new Set([...(afterComp.permanentClaims.bossFirstClear ?? []), V13_FB01_CANONICAL_ID])
   );
-  const nextState: Volume13State = {
+  const nextFirstClearClaims = Array.from(
+    new Set([...(afterComp.permanentClaims.firstClearClaims ?? []), 'FB01_REWARD_E072'])
+  );
+  const candidateState: Volume13State = {
     ...afterComp,
+    stateRevision: afterComp.stateRevision + 1,
     authorityTier: 'Q12',
     currencies: {
       ...afterComp.currencies,
@@ -611,14 +741,51 @@ export function commitFb01FirstClearAtomic(
     permanentClaims: {
       ...afterComp.permanentClaims,
       bossFirstClear: nextBossFirstClear,
+      firstClearClaims: nextFirstClearClaims,
     },
   };
 
+  // 3. Persistence boundary & fault injection handling
+  if (opts.persistenceAdapter) {
+    const pRes = opts.persistenceAdapter.persist(candidateState, txId);
+    if (pRes.status === 'PRE_PERSIST_FAILED' || pRes.status === 'MID_PERSIST_FAILED') {
+      return reject(`ERR_FB01_${pRes.status}`, pRes.reason, 'ROLLED_BACK');
+    }
+    if (pRes.status === 'COMMIT_UNKNOWN') {
+      const unknownState: Volume13State = {
+        ...state,
+        pendingCommitGuard: {
+          txId,
+          expectedRevision: state.stateRevision,
+          actionType: 'FB01_FIRST_CLEAR_Q12_ATOMIC',
+          recordedAt: timestamp,
+        },
+      };
+      return {
+        ok: false,
+        status: 'COMMIT_UNKNOWN',
+        errorCode: 'ERR_FB01_PERSISTENCE_COMMIT_UNKNOWN',
+        errorDetail: pRes.reason,
+        q12Granted: false,
+        e072Granted: false,
+        e072ActualPaidDaoOrigin: 0,
+        endingAutoSelected: false,
+        firstClearRewardMinted: false,
+        state: unknownState,
+      };
+    }
+  }
+
+  trusted.consumed = true;
+
   return {
     ok: true,
+    status: 'COMMITTED',
     q12Granted: true,
+    e072Granted: true,
+    e072ActualPaidDaoOrigin: 0,
     endingAutoSelected: false,
     firstClearRewardMinted: true,
-    state: nextState,
+    state: candidateState,
   };
 }

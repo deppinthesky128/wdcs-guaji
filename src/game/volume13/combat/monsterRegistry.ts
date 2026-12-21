@@ -5,6 +5,55 @@
  */
 
 export type V13MonsterTier = 'normal' | 'elite' | 'rare' | 'disaster';
+export type V13CanonicalMonsterTier = 'normal' | 'trait' | 'elite' | 'rare';
+export type V13CanonicalMonsterTierZh = '普通' | '特性' | '精英' | '稀有';
+
+export const V13_MONSTER_TIER_SEMANTIC_MAP: Readonly<
+  Record<
+    V13MonsterTier,
+    {
+      readonly canonicalTier: V13CanonicalMonsterTier;
+      readonly canonicalTierZh: V13CanonicalMonsterTierZh;
+      readonly frozenBudgetCount: number;
+      readonly ttkTargetSec: readonly [number, number];
+      readonly dropCategory: string;
+      readonly rarityRank: 1 | 2 | 3 | 4;
+    }
+  >
+> = Object.freeze({
+  normal: Object.freeze({
+    canonicalTier: 'normal',
+    canonicalTierZh: '普通',
+    frozenBudgetCount: 72,
+    ttkTargetSec: [3, 8] as const,
+    dropCategory: 'STANDARD_DAO_ORIGIN',
+    rarityRank: 1 as const,
+  }),
+  elite: Object.freeze({
+    canonicalTier: 'trait',
+    canonicalTierZh: '特性',
+    frozenBudgetCount: 30,
+    ttkTargetSec: [8, 18] as const,
+    dropCategory: 'TRAIT_MATERIAL_AND_ORIGIN',
+    rarityRank: 2 as const,
+  }),
+  rare: Object.freeze({
+    canonicalTier: 'elite',
+    canonicalTierZh: '精英',
+    frozenBudgetCount: 12,
+    ttkTargetSec: [18, 35] as const,
+    dropCategory: 'ELITE_ESSENCE_AND_SHARD',
+    rarityRank: 3 as const,
+  }),
+  disaster: Object.freeze({
+    canonicalTier: 'rare',
+    canonicalTierZh: '稀有',
+    frozenBudgetCount: 6,
+    ttkTargetSec: [35, 65] as const,
+    dropCategory: 'RARE_SOURCE_AND_CRYSTAL',
+    rarityRank: 4 as const,
+  }),
+});
 
 export interface V13MonsterTemplate {
   readonly monsterId: string;
@@ -140,6 +189,23 @@ export function getV13MonsterDistribution() {
   }
   return {
     total: V13_MONSTER_TEMPLATES.length,
+    ...counts,
+  };
+}
+
+export function getV13CanonicalMonsterDistribution() {
+  const counts: Record<V13CanonicalMonsterTier, number> = { normal: 0, trait: 0, elite: 0, rare: 0 };
+  for (const m of V13_MONSTER_TEMPLATES) {
+    const mapped = V13_MONSTER_TIER_SEMANTIC_MAP[m.tier].canonicalTier;
+    counts[mapped]++;
+  }
+  return {
+    total: V13_MONSTER_TEMPLATES.length,
+    categoryCount: 4 as const,
+    normal_普通: counts.normal,
+    trait_特性: counts.trait,
+    elite_精英: counts.elite,
+    rare_稀有: counts.rare,
     ...counts,
   };
 }
