@@ -19,3 +19,9 @@ export * from './domain/settlementService';
 export * from './domain/completionAuthority';
 export * from './domain/growthEventAuthority';
 export { mintV13TestFixtureSeal, isValidV13TestFixtureSeal, type V13TestFixtureSeal } from './domain/authorityToken';
+
+export * from './domain/exploration/mapRegistry';
+export * from './domain/exploration/explorationService';
+export * from './domain/worldState/worldStateConfig';
+export * from './domain/worldState/worldStateService';
+export * from './domain/automation/automationService';
