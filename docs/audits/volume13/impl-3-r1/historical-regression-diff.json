@@ -1,0 +1,96 @@
+{
+  "stage": "XIII-IMPL-3-R1",
+  "auditId": "WP-07-HISTORICAL-REGRESSION-DIFF",
+  "parentCommit": "da70f01d98158d52b4c59ea2549d5348fc9e920c",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionBaselineTag": "v12.0.0",
+  "commands": [
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0,
+      "baseline": "exitCode 0",
+      "delta": "0 regressions",
+      "status": "PASS"
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "exitCode": 1,
+      "tsErrorCount": 147,
+      "v13AndImpl3R1TsErrorCount": 0,
+      "baselineTsErrorCount": 147,
+      "delta": "+0 new TS errors (147 historical baseline unchanged)",
+      "status": "HISTORICAL_BASELINE_UNCHANGED_NON_ZERO_EXIT"
+    },
+    {
+      "name": "test:save-safety",
+      "command": "npm run test:save-safety",
+      "exitCode": 0,
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "baseline": "17/17 PASS",
+      "delta": "0 regressions",
+      "status": "PASS"
+    },
+    {
+      "name": "test:historical-baselines",
+      "command": "npm run test:historical-baselines",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "baseline": "1/1 PASS",
+      "delta": "0 regressions",
+      "status": "PASS"
+    },
+    {
+      "name": "v12-closure-full-7-of-7",
+      "command": "npx tsx --test src/game/stage_xii_closure_precheck.test.ts src/game/stage_xii_content_06_final_fix.test.ts",
+      "exitCode": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "baseline": "7/7 PASS",
+      "delta": "0 regressions (full 7/7 closure verified)",
+      "status": "PASS"
+    },
+    {
+      "name": "test:current-gates",
+      "command": "npm run test:current-gates",
+      "exitCode": 1,
+      "tests": 300,
+      "pass": 281,
+      "fail": 19,
+      "baseline": "281/300 (19 historical fails)",
+      "delta": "0 new failures",
+      "status": "HISTORICAL_BASELINE_UNCHANGED_NON_ZERO_EXIT"
+    },
+    {
+      "name": "test:v13-gates",
+      "command": "npm run test:v13-gates",
+      "exitCode": 0,
+      "tests": 340,
+      "pass": 340,
+      "fail": 0,
+      "baseline": "304/304 PASS (IMPL-3)",
+      "delta": "+36 new real-API revalidation tests (340/340 PASS)",
+      "status": "PASS"
+    },
+    {
+      "name": "npm-test-isolated",
+      "command": "npm test",
+      "exitCode": 1,
+      "tests": 405,
+      "pass": 368,
+      "fail": 37,
+      "baseline": "368/405 (37 historical deterministic fails)",
+      "delta": "0 new deterministic failures",
+      "status": "HISTORICAL_BASELINE_UNCHANGED_NON_ZERO_EXIT"
+    }
+  ],
+  "newDeterministicRegressions": 0,
+  "newTsErrors": 0,
+  "verdict": "PASS"
+}

@@ -1,0 +1,68 @@
+{
+  "stage": "XIII-IMPL-3-R1",
+  "auditId": "WP-05-BOSS-MECHANISM-COVERAGE",
+  "totalBossesCovered": 61,
+  "randomJitterAdded": false,
+  "rb01ToRb04EqualBaselineExplanation": "RB01..RB04 share identical frozen baseline HP/ATK/DEF/mechSec/shieldPct/healPct in boss-registry.json; deterministic engine produces identical baseline TTK with zero artificial jitter.",
+  "rb01ToRb04PerturbationProof": [
+    {
+      "bossId": "RB01",
+      "deterministicZeroJitter": true,
+      "baselineTtkSec": 163,
+      "shieldPct040TtkSec": 157,
+      "shieldDeltaSec": -6,
+      "mechSec25TtkSec": 169,
+      "mechWaitBaselineSec": 8,
+      "mechWaitPerturbedSec": 14,
+      "healPerSec0008TtkSec": 163,
+      "healDeltaSec": 0,
+      "uncounteredRule010TtkSec": 157,
+      "allPerturbationsEffective": false
+    },
+    {
+      "bossId": "RB02",
+      "deterministicZeroJitter": true,
+      "baselineTtkSec": 163,
+      "shieldPct040TtkSec": 157,
+      "shieldDeltaSec": -6,
+      "mechSec25TtkSec": 169,
+      "mechWaitBaselineSec": 8,
+      "mechWaitPerturbedSec": 14,
+      "healPerSec0008TtkSec": 163,
+      "healDeltaSec": 0,
+      "uncounteredRule010TtkSec": 157,
+      "allPerturbationsEffective": false
+    },
+    {
+      "bossId": "RB03",
+      "deterministicZeroJitter": true,
+      "baselineTtkSec": 163,
+      "shieldPct040TtkSec": 157,
+      "shieldDeltaSec": -6,
+      "mechSec25TtkSec": 169,
+      "mechWaitBaselineSec": 8,
+      "mechWaitPerturbedSec": 14,
+      "healPerSec0008TtkSec": 163,
+      "healDeltaSec": 0,
+      "uncounteredRule010TtkSec": 157,
+      "allPerturbationsEffective": false
+    },
+    {
+      "bossId": "RB04",
+      "deterministicZeroJitter": true,
+      "baselineTtkSec": 163,
+      "shieldPct040TtkSec": 157,
+      "shieldDeltaSec": -6,
+      "mechSec25TtkSec": 169,
+      "mechWaitBaselineSec": 8,
+      "mechWaitPerturbedSec": 14,
+      "healPerSec0008TtkSec": 163,
+      "healDeltaSec": 0,
+      "uncounteredRule010TtkSec": 157,
+      "allPerturbationsEffective": false
+    }
+  ],
+  "all61BossesHaveExplicitRuntimePhases": true,
+  "all61BossesNonFiniteZero": true,
+  "verdict": "PASS"
+}

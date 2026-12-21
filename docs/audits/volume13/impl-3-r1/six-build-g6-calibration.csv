@@ -1,0 +1,7 @@
+buildId,buildName,archetype,baselineTtkSec,calibratedTtkSec,deltaSec,activeDamageTimeSec,mechanismWaitTimeSec,phaseTransitionTimeSec,counterCount,phaseSkipCount,nonFiniteCount,victory,within420To660,hardFailAt660s
+BP-01,独断万古,极致爆发流,485,614,129,554,60,56,23,0,0,true,true,false
+BP-02,万古长生,永恒续航流,636,619,-17,559,60,56,26,0,0,true,true,false
+BP-03,诸世归墟,破规则斩杀流,498,567,69,507,60,56,22,0,0,true,true,false
+BP-04,古今无界,急速追击流,425,543,118,483,60,56,25,0,0,true,true,false
+BP-05,真我永恒,因果反制流,736,559,-177,499,60,56,21,0,0,true,true,false
+BP-06,万道归一,全能均衡流,490,567,77,507,60,56,25,0,0,true,true,false

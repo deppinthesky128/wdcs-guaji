@@ -1,0 +1,9 @@
+profileKey,tier,realmStage,sourceDescription,realmPanelMultiplier,frozenAtk,frozenDef,frozenHp,atkRatioVsG1,usesA5,usesDeepGear,usesDomain,usesImpl4Output,usesE072,reconciliationStatus
+G1_V12_TRUE_ENDING,G1,T00,V12 True Ending Baseline Entry (pre-V13 realm growth),1,5.655608244170588e+28,1.5435505800106315e+29,1.5643999800170106e+30,1,false,false,false,false,false,VERIFIED
+G1_C06_DEEP,G1,T00,V12 C06 Deep Endgame Entry Anchor (same T00 realm mult 1.0x),1,5.655608244170588e+28,1.5435505800106315e+29,1.5643999800170106e+30,1,false,false,false,false,false,VERIFIED
+G2_T03,G2,T03,Stage T03 Production Benchmark,4,4.5841667452825234e+29,7.338847786161357e+29,1.1237526729990975e+31,8.1055,false,false,false,false,false,VERIFIED
+G3_T05,G3,T05,Stage T05 Production Benchmark,10.5,2.5076981433009495e+30,2.785386242759086e+30,5.1340492323922635e+31,44.34,false,false,false,false,false,VERIFIED
+G4_T08,G4,T08,Stage T08 Production Benchmark,43,2.3670559705654915e+31,1.8524904432524037e+31,4.026328774267121e+32,418.5325,false,false,false,false,false,VERIFIED
+G5_T11,G5,T11,Stage T11 Production Benchmark,180,2.1654659591317526e+32,1.269909211636572e+32,3.140905478071369e+33,3828.8825,false,false,false,false,false,VERIFIED
+G6_T12_ORDINARY,G6,T12,"T12 Ordinary First-Clear Benchmark (zero A5, zero deep gear, zero domain, zero IMPL-4, zero E072)",500,5.086149122102987e+32,2.5544668603854117e+32,6.765473434633064e+33,8993.1072,false,false,false,false,false,VERIFIED
+G7_T12+_DEEP,G7,T12+,T12 Deep Endgame Benchmark (A5 + deep gear + domain unlocked),1,1.3327971040660883e+33,4.135116489363133e+32,1.3537178575565863e+34,23565.9375,true,true,true,false,true,VERIFIED

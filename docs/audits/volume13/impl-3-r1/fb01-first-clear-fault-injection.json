@@ -1,0 +1,128 @@
+{
+  "stage": "XIII-IMPL-3-R1",
+  "auditId": "WP-06-FB01-FAULT-INJECTION",
+  "totalCases": 14,
+  "cases": [
+    {
+      "caseId": "FI-01",
+      "name": "Forged / unstarted attemptId",
+      "ok": false,
+      "status": "REJECTED",
+      "errorCode": "ERR_FB01_UNVERIFIED_OR_UNSTARTED_ATTEMPT",
+      "stateUnchanged": true
+    },
+    {
+      "caseId": "FI-02",
+      "name": "Wrong bossId",
+      "ok": false,
+      "status": "REJECTED",
+      "errorCode": "ERR_FB01_WRONG_BOSS_INSTANCE",
+      "stateUnchanged": true
+    },
+    {
+      "caseId": "FI-03",
+      "name": "Incomplete P5 (p5Reached=false)",
+      "ok": false,
+      "status": "REJECTED",
+      "errorCode": "ERR_FB01_PHASE5_INCOMPLETE",
+      "stateUnchanged": true
+    },
+    {
+      "caseId": "FI-04",
+      "name": "Unmet P5 mechanism",
+      "ok": false,
+      "status": "REJECTED",
+      "errorCode": "ERR_FB01_PHASE5_MECHANISM_UNMET",
+      "stateUnchanged": true
+    },
+    {
+      "caseId": "FI-05",
+      "name": "Failed attempt (victory=false)",
+      "ok": false,
+      "status": "REJECTED",
+      "errorCode": "ERR_FB01_NOT_CLEARED",
+      "stateUnchanged": true
+    },
+    {
+      "caseId": "FI-06",
+      "name": "Fixture run rejected",
+      "ok": false,
+      "status": "REJECTED",
+      "errorCode": "ERR_FB01_FIXTURE_OR_OFFLINE_BLOCKED",
+      "stateUnchanged": true
+    },
+    {
+      "caseId": "FI-07",
+      "name": "Stale saveRevision",
+      "ok": false,
+      "status": "REJECTED",
+      "errorCode": "ERR_FB01_STALE_SAVE_REVISION",
+      "stateUnchanged": true
+    },
+    {
+      "caseId": "FI-08",
+      "name": "Post-reload invalidated attempt",
+      "ok": false,
+      "status": "REJECTED",
+      "errorCode": "ERR_FB01_STALE_ATTEMPT_AFTER_RELOAD",
+      "stateUnchanged": true
+    },
+    {
+      "caseId": "FI-09",
+      "name": "PRE_PERSIST_FAILED atomic rollback",
+      "ok": false,
+      "status": "ROLLED_BACK",
+      "errorCode": "ERR_FB01_PRE_PERSIST_FAILED",
+      "authorityTierAfter": "Q11",
+      "e072Granted": false
+    },
+    {
+      "caseId": "FI-10",
+      "name": "MID_PERSIST_FAILED atomic rollback",
+      "ok": false,
+      "status": "ROLLED_BACK",
+      "errorCode": "ERR_FB01_MID_PERSIST_FAILED",
+      "authorityTierAfter": "Q11",
+      "e072Granted": false
+    },
+    {
+      "caseId": "FI-11",
+      "name": "COMMIT_UNKNOWN recovery contract",
+      "ok": false,
+      "status": "COMMIT_UNKNOWN",
+      "errorCode": "ERR_FB01_PERSISTENCE_COMMIT_UNKNOWN",
+      "authorityTierAfter": "Q11",
+      "pendingCommitGuardSet": true,
+      "e072Granted": false
+    },
+    {
+      "caseId": "FI-12",
+      "name": "Valid live atomic commit (Q12 + D14 + E072 actualPaid=0 + endingAutoSelected=false)",
+      "ok": true,
+      "status": "COMMITTED",
+      "authorityTierAfter": "Q12",
+      "d14Issued": false,
+      "q12Granted": true,
+      "e072Granted": true,
+      "e072ActualPaidDaoOrigin": 0,
+      "endingAutoSelected": false
+    },
+    {
+      "caseId": "FI-13",
+      "name": "Duplicate txId idempotent replay",
+      "ok": false,
+      "status": "REJECTED",
+      "firstClearRewardMinted": false,
+      "e072GrantedOnReplay": false
+    },
+    {
+      "caseId": "FI-14",
+      "name": "Different txId after first clear (no duplicate E072)",
+      "ok": false,
+      "status": "REJECTED",
+      "firstClearRewardMinted": false,
+      "e072GrantedOnReplay": false
+    }
+  ],
+  "verdict": "PASS"
+}

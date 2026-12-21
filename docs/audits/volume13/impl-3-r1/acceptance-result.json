@@ -1,0 +1,80 @@
+{
+  "stage": "XIII-IMPL-3-R1",
+  "authorizedScope": "IMPL-3-R1_ONLY",
+  "parentBranch": "origin/test/xiii-impl-3",
+  "parentCommit": "da70f01d98158d52b4c59ea2549d5348fc9e920c",
+  "parentTree": "6974cf6d1029bd6cbcc3905e568a36e7b03590cb",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "productionBaselineTag": "v12.0.0",
+  "branch": "test/xiii-impl-3-r1",
+  "status": "READY_FOR_GPT_FINAL_ACCEPTANCE",
+  "impl4Started": false,
+  "honestyFlags": {
+    "fourLayerClosedLoopPassed": false,
+    "v13RuntimeVerified": false,
+    "v13FoundationRuntimeVerified": true,
+    "v13ProgressionKernelRuntimeVerified": true,
+    "v13EconomyKernelRuntimeVerified": true,
+    "v13ExplorationKernelRuntimeVerified": true,
+    "v13CausalKernelRuntimeVerified": true,
+    "v13DaoKernelRuntimeVerified": true,
+    "v13FusionKernelRuntimeVerified": true,
+    "v13AuthorityGrowthKernelRuntimeVerified": true,
+    "v13CombatKernelRuntimeVerified": true,
+    "v13BossKernelRuntimeVerified": true,
+    "v13EquipmentKernelRuntimeVerified": true,
+    "v13TechniqueSkillKernelRuntimeVerified": true,
+    "v13FinalTrialKernelRuntimeVerified": true
+  },
+  "keyMetrics": {
+    "fb01G6TtkSec": {
+      "min": 543,
+      "max": 619,
+      "median": 567,
+      "spreadPct": 14.0,
+      "allIn420To660": true,
+      "medianIn540To600": true,
+      "spreadLeq30Pct": true,
+      "hardFailAt660s": false
+    },
+    "fb01G7TtkSec": {
+      "min": 183,
+      "max": 204,
+      "median": 188,
+      "spreadPct": 11.48,
+      "allIn180To420": true
+    },
+    "matrixTotalRows": 2562,
+    "matrixClassification": {
+      "LEGAL_RUNTIME_TESTED": 1470,
+      "BLOCKED_BY_AUTHORITY": 282,
+      "BLOCKED_BY_CONTENT": 492,
+      "ISOLATED_FIXTURE_RUNTIME_TESTED": 318
+    },
+    "g5Fb01FormallyBlocked": true,
+    "canonicalNormalMonsters": {
+      "normal_普通": 72,
+      "trait_特性": 30,
+      "elite_精英": 12,
+      "rare_稀有": 6,
+      "total": 120,
+      "categoryCount": 4
+    },
+    "v13Gates": {
+      "tests": 340,
+      "pass": 340,
+      "fail": 0
+    },
+    "v12ClosureFull": {
+      "tests": 7,
+      "pass": 7,
+      "fail": 0
+    },
+    "lintTsErrors": 147,
+    "newTsErrors": 0,
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0
+  },
+  "auditFilesDelivered": 20
+}

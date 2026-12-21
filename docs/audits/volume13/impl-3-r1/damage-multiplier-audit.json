@@ -1,0 +1,42 @@
+{
+  "stage": "XIII-IMPL-3-R1",
+  "auditId": "WP-01-DAMAGE-MULTIPLIER-AUDIT",
+  "realmMultiplierT00": 1,
+  "realmMultiplierT12": 500,
+  "realmMultiplierExpected": 500,
+  "realmMultiplierMatchesFrozen": true,
+  "nonRealmDecomposition": {
+    "g1Atk": 5.655608244170588e+28,
+    "g6Atk": 5.086149122102987e+32,
+    "totalSheetRatio": 8993.1072,
+    "realmT12Mult": 500,
+    "nonRealmPermanentMult": 17.986214,
+    "arithmeticProduct": 8993.107,
+    "permanentBuckets": {
+      "daoPerm": 2.2,
+      "equip19Slot": 3.85,
+      "techPerm": 1.92,
+      "proofAndInitialDomainBase": 1.106
+    },
+    "combatOnlyNotInSheetAtk": {
+      "skillAndChaseCdr": 1.88,
+      "conditionalFusionAndRuleAmp": 1.36,
+      "critExpected": 2.054
+    }
+  },
+  "nonRealmTotalExpected": 17.986214,
+  "combinedMultiplierActual": 8993.107,
+  "combinedMultiplierExpected": 8993.1072,
+  "realmAndNonRealmStrictlyIndependent": true,
+  "doubleDippingDetected": false,
+  "ordinaryG6Compliance": {
+    "usesA5": false,
+    "usesDeepGear": false,
+    "usesDomain": false,
+    "usesImpl4Output": false,
+    "usesE072": false,
+    "authorityLevelCap": 4,
+    "daoLevelCap": 9
+  },
+  "verdict": "PASS"
+}

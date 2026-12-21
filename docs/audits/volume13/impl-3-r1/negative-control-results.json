@@ -1,0 +1,36 @@
+{
+  "stage": "XIII-IMPL-3-R1",
+  "auditId": "WP-07-NEGATIVE-CONTROLS",
+  "controls": [
+    {
+      "id": "NC-R1-01",
+      "name": "P5 safeguard disabled negative control (forceP5EntrySpirit=0, maxCD=60)",
+      "p5SafeguardTriggerCount": 0,
+      "p5EntrySpiritBefore": null,
+      "p5EntrySpiritAfter": null,
+      "expectedBehavior": "Safeguard fires 0 times when disabled, proving positive control depends on real safeguard execution",
+      "passed": true
+    },
+    {
+      "id": "NC-R1-02",
+      "name": "Pause/Resume preserves P5 safeguard once-per-attempt lock and reload recovery resets active attempt",
+      "firstTriggerFired": true,
+      "secondTriggerBlocked": true,
+      "safeguardPreservedAfterPauseResume": true,
+      "reloadClearedActiveAttempt": true,
+      "passed": true
+    },
+    {
+      "id": "NC-R1-03",
+      "name": "G5 (T11/Q10) formally blocked from FB01 entry across all 6 builds",
+      "g5BlockedCount": 6,
+      "passed": true
+    },
+    {
+      "id": "NC-R1-04",
+      "name": "Forged, fixture & post-reload FB01 completion payloads rejected by commitFb01FirstClearAtomic",
+      "passed": true
+    }
+  ],
+  "verdict": "PASS"
+}

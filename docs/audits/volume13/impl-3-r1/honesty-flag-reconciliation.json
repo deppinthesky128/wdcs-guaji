@@ -1,0 +1,37 @@
+{
+  "stage": "XIII-IMPL-3-R1",
+  "auditId": "WP-07-HONESTY-FLAG-RECONCILIATION",
+  "authoritativeSource": "docs/audits/volume13/impl-2/acceptance-result.json",
+  "reconciledDriftMappings": [
+    {
+      "impl2AuthoritativeName": "v13CausalKernelRuntimeVerified",
+      "impl3DriftedName": "v13CausalTreeKernelRuntimeVerified",
+      "impl3R1RestoredName": "v13CausalKernelRuntimeVerified",
+      "value": true
+    },
+    {
+      "impl2AuthoritativeName": "v13AuthorityGrowthKernelRuntimeVerified",
+      "impl3DriftedName": "v13AuthorityKernelRuntimeVerified",
+      "impl3R1RestoredName": "v13AuthorityGrowthKernelRuntimeVerified",
+      "value": true
+    }
+  ],
+  "canonicalHonestyFlags": {
+    "fourLayerClosedLoopPassed": false,
+    "v13RuntimeVerified": false,
+    "v13FoundationRuntimeVerified": true,
+    "v13ProgressionKernelRuntimeVerified": true,
+    "v13EconomyKernelRuntimeVerified": true,
+    "v13ExplorationKernelRuntimeVerified": true,
+    "v13CausalKernelRuntimeVerified": true,
+    "v13DaoKernelRuntimeVerified": true,
+    "v13FusionKernelRuntimeVerified": true,
+    "v13AuthorityGrowthKernelRuntimeVerified": true,
+    "v13CombatKernelRuntimeVerified": true,
+    "v13BossKernelRuntimeVerified": true,
+    "v13EquipmentKernelRuntimeVerified": true,
+    "v13TechniqueSkillKernelRuntimeVerified": true,
+    "v13FinalTrialKernelRuntimeVerified": true
+  },
+  "verdict": "PASS"
+}

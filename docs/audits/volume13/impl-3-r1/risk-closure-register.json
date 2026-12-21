@@ -1,0 +1,97 @@
+{
+  "stage": "XIII-IMPL-3-R1",
+  "auditId": "WP-08-RISK-CLOSURE-REGISTER",
+  "summary": {
+    "openP0": 0,
+    "openP1": 0,
+    "openP2": 0,
+    "closedP1": 2,
+    "closedP2": 5,
+    "historicalNonBlockingAnchorsRetained": true
+  },
+  "items": [
+    {
+      "riskId": "P1-01",
+      "severity": "P1",
+      "title": "FB01 6流派G6/G7通关时间与离散度偏离冻结目标",
+      "baselineReproduction": "G6 [425s..736s], median 494s, spread 73.18%; G7 [151s..236s]",
+      "resolution": "Wired dropped daoEval.counterAmplifyPct, fixed DAO-04 haste double-dip, balanced DAO-02/06/07 & BP-02 passive bias, calibrated FB01 NORMALIZATION_DIVISOR=8.75 (0 frozen budget edits, 0 artificial waits, 0 A5 for G6).",
+      "verifiedResult": "G6 [543s..619s], median 567s, spread 14% (<=30%); G7 [183s..204s] (all in 180..420s).",
+      "evidence": [
+        "six-build-g6-calibration.csv",
+        "six-build-g7-calibration.csv",
+        "numeric-calibration-candidates.json",
+        "fb01-phase-time-breakdown.csv"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "riskId": "P1-02",
+      "severity": "P1",
+      "title": "2562场景运行矩阵缺失完整字段与正式/夹具/阻断分类，且G5未明确阻断于FB01",
+      "baselineReproduction": "IMPL-3 matrix omitted required schema columns and formal vs isolated-fixture vs authority/content-blocked classification.",
+      "resolution": "Rebuilt full 2,562-row (61x7x6) matrix with all 32 required columns, explicit 4-way classification summing to 2,562, null/NOT_APPLICABLE on blocked rows, and G5 formally BLOCKED_BY_AUTHORITY on FB01.",
+      "verifiedResult": "2,562 rows exact: LEGAL_RUNTIME_TESTED=1470, BLOCKED_BY_AUTHORITY=282, BLOCKED_BY_CONTENT=492, ISOLATED_FIXTURE_RUNTIME_TESTED=318.",
+      "evidence": [
+        "boss-ttk-runtime-matrix.csv",
+        "matrix-execution-classification.json"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "riskId": "P2-01",
+      "severity": "P2",
+      "title": "RB01..RB04 等同TTK缺乏机制真实执行证明与扰动验证",
+      "resolution": "Added mechanismOverride perturbation support in bossEngine.ts and executed shieldPct, mechSec, healPerSec, and uncounteredRuleMult perturbations on RB01..RB04 with 0 random jitter.",
+      "evidence": [
+        "boss-mechanism-runtime-coverage.json",
+        "hp-sensitivity-results.json"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "riskId": "P2-02",
+      "severity": "P2",
+      "title": "120普通怪物分类口径与冻结四类口径（72普通/30特性/12精英/6稀有）未显式1对1对齐",
+      "resolution": "Added V13_MONSTER_TIER_SEMANTIC_MAP and getV13CanonicalMonsterDistribution() in monsterRegistry.ts reconciling all 120 monsters 1-to-1 to 72普通/30特性/12精英/6稀有.",
+      "evidence": [
+        "monster-classification-reconciliation.json"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "riskId": "P2-03",
+      "severity": "P2",
+      "title": "FB01 首通原子提交缺乏模块私有可信实时登记与持久化故障注入合同",
+      "resolution": "Hardened commitFb01FirstClearAtomic with module-private TRUSTED_FB01_COMPLETIONS registry, invalidateAllLiveFb01Attempts on reload, persistenceAdapter fault injection (PRE/MID/COMMIT_UNKNOWN -> pendingCommitGuard), and 14 live fault-injection cases.",
+      "evidence": [
+        "fb01-first-clear-fault-injection.json",
+        "completion-authority-verification.json"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "riskId": "P2-04",
+      "severity": "P2",
+      "title": "诚实标志字段名较 IMPL-2 发生漂移",
+      "resolution": "Restored exact IMPL-2 authoritative names v13CausalKernelRuntimeVerified and v13AuthorityGrowthKernelRuntimeVerified while keeping fourLayerClosedLoopPassed=false and v13RuntimeVerified=false.",
+      "evidence": [
+        "honesty-flag-reconciliation.json",
+        "acceptance-result.json"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "riskId": "P2-05",
+      "severity": "P2",
+      "title": "历史回归门禁需完整执行7/7 V12收口套件并补充真实API复验用例",
+      "resolution": "Added 36 new real-API tests in stage_xiii_impl_3_r1_revalidation.test.ts (total 340/340 PASS) and executed full 8-command regression suite including 7/7 V12 closure.",
+      "evidence": [
+        "historical-regression-diff.json",
+        "negative-control-results.json"
+      ],
+      "status": "CLOSED"
+    }
+  ],
+  "verdict": "PASS"
+}

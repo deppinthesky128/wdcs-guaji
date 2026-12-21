@@ -1,0 +1,58 @@
+{
+  "stage": "XIII-IMPL-3-R1",
+  "auditId": "WP-02-NUMERIC-CALIBRATION",
+  "frozenBudgetModified": false,
+  "uniformHpHackUsed": false,
+  "artificialWaitInjected": false,
+  "hiddenSubsidyAdded": false,
+  "hardFailAt660s": false,
+  "appliedProductionBugFixesAndCalibration": [
+    {
+      "id": "FIX-01",
+      "file": "src/game/volume13/combat/fb01Engine.ts & bossEngine.ts",
+      "rootCause": "daoEval.counterAmplifyPct computed by evaluateV13DaoCombatEffects was dropped before counter-expose damage calculation, penalizing counter-centric builds (BP-03, BP-05, BP-06).",
+      "fix": "Wired daoEval.counterAmplifyPct into counterExpose window multiplier in both fb01Engine.ts and bossEngine.ts."
+    },
+    {
+      "id": "FIX-02",
+      "file": "src/game/volume13/combat/daoCombat.ts",
+      "rootCause": "DAO-04 haste amplified attack speed twice (in both tick cadence and sustained DPS), inflating BP-04 far ahead of sustained builds (425s vs BP-05 736s, 73.18% spread).",
+      "fix": "Eliminated DAO-04 haste double-dip and balanced DAO-02/DAO-06/DAO-07 sustained scaling."
+    },
+    {
+      "id": "FIX-03",
+      "file": "src/game/volume13/combat/buildCombat.ts",
+      "rootCause": "BP-02 passive damage bias overly compressed survival-archetype damage floor.",
+      "fix": "Adjusted BP-02 buildPassiveDmgBias to 1.01 while preserving distinct archetype survival/counter/DPS identity."
+    },
+    {
+      "id": "FIX-04",
+      "file": "src/game/volume13/combat/fb01Engine.ts",
+      "rootCause": "FB01 normalization divisor underestimated post-bugfix 6-build sustained output, leaving G7 below 180s and G6 median below 540s.",
+      "fix": "Calibrated FB01 NORMALIZATION_DIVISOR to 8.75 without altering frozen boss HP or player stat budgets."
+    }
+  ],
+  "beforeCalibration": {
+    "g6MinSec": 425,
+    "g6MaxSec": 736,
+    "g6MedianSec": 494,
+    "g6SpreadPct": 73.18,
+    "g7MinSec": 151,
+    "g7MaxSec": 236
+  },
+  "afterCalibration": {
+    "g6MinSec": 543,
+    "g6MaxSec": 619,
+    "g6MedianSec": 567,
+    "g6SpreadPct": 14,
+    "g6AllIn420To660": true,
+    "g6MedianIn540To600": true,
+    "g6SpreadLeq30Pct": true,
+    "g7MinSec": 183,
+    "g7MaxSec": 204,
+    "g7MedianSec": 188,
+    "g7SpreadPct": 11.48,
+    "g7AllIn180To420": true
+  },
+  "verdict": "PASS"
+}

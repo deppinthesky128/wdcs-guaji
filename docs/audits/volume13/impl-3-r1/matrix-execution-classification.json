@@ -1,0 +1,67 @@
+{
+  "stage": "XIII-IMPL-3-R1",
+  "auditId": "WP-04-MATRIX-CLASSIFICATION",
+  "totalBosses": 61,
+  "totalPlayerTiers": 7,
+  "totalBuilds": 6,
+  "expectedTotalRows": 2562,
+  "actualTotalRows": 2562,
+  "classificationCounts": {
+    "LEGAL_RUNTIME_TESTED": 1470,
+    "BLOCKED_BY_AUTHORITY": 282,
+    "BLOCKED_BY_CONTENT": 492,
+    "ISOLATED_FIXTURE_RUNTIME_TESTED": 318
+  },
+  "classificationSum": 2562,
+  "sumMatches2562": true,
+  "byCategoryClassification": {
+    "regional_boss": {
+      "LEGAL_RUNTIME_TESTED": 612,
+      "BLOCKED_BY_AUTHORITY": 36,
+      "BLOCKED_BY_CONTENT": 222,
+      "ISOLATED_FIXTURE_RUNTIME_TESTED": 138
+    },
+    "chapter_boss": {
+      "LEGAL_RUNTIME_TESTED": 198,
+      "BLOCKED_BY_AUTHORITY": 0,
+      "BLOCKED_BY_CONTENT": 54,
+      "ISOLATED_FIXTURE_RUNTIME_TESTED": 42
+    },
+    "dao_trial_boss": {
+      "LEGAL_RUNTIME_TESTED": 270,
+      "BLOCKED_BY_AUTHORITY": 0,
+      "BLOCKED_BY_CONTENT": 54,
+      "ISOLATED_FIXTURE_RUNTIME_TESTED": 54
+    },
+    "hidden_challenge_boss": {
+      "LEGAL_RUNTIME_TESTED": 198,
+      "BLOCKED_BY_AUTHORITY": 0,
+      "BLOCKED_BY_CONTENT": 90,
+      "ISOLATED_FIXTURE_RUNTIME_TESTED": 48
+    },
+    "true_self_trial_boss": {
+      "LEGAL_RUNTIME_TESTED": 144,
+      "BLOCKED_BY_AUTHORITY": 0,
+      "BLOCKED_BY_CONTENT": 72,
+      "ISOLATED_FIXTURE_RUNTIME_TESTED": 36
+    },
+    "final_trial_boss": {
+      "LEGAL_RUNTIME_TESTED": 12,
+      "BLOCKED_BY_AUTHORITY": 30,
+      "BLOCKED_BY_CONTENT": 0,
+      "ISOLATED_FIXTURE_RUNTIME_TESTED": 0
+    },
+    "reconstructed_world_boss": {
+      "LEGAL_RUNTIME_TESTED": 36,
+      "BLOCKED_BY_AUTHORITY": 216,
+      "BLOCKED_BY_CONTENT": 0,
+      "ISOLATED_FIXTURE_RUNTIME_TESTED": 0
+    }
+  },
+  "g5Fb01Verification": {
+    "rowCount": 6,
+    "allBlockedByAuthority": true,
+    "allTotalTtkNull": true
+  },
+  "verdict": "PASS"
+}

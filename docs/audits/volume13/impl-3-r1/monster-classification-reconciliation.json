@@ -1,0 +1,79 @@
+{
+  "stage": "XIII-IMPL-3-R1",
+  "auditId": "WP-05-MONSTER-CLASSIFICATION",
+  "totalMonsters": 120,
+  "legacyInternalFiveTierCounts": {
+    "total": 120,
+    "normal": 72,
+    "elite": 30,
+    "rare": 12,
+    "disaster": 6
+  },
+  "semanticMappingTable": {
+    "normal": {
+      "canonicalTier": "normal",
+      "canonicalTierZh": "普通",
+      "frozenBudgetCount": 72,
+      "ttkTargetSec": [
+        3,
+        8
+      ],
+      "dropCategory": "STANDARD_DAO_ORIGIN",
+      "rarityRank": 1
+    },
+    "elite": {
+      "canonicalTier": "trait",
+      "canonicalTierZh": "特性",
+      "frozenBudgetCount": 30,
+      "ttkTargetSec": [
+        8,
+        18
+      ],
+      "dropCategory": "TRAIT_MATERIAL_AND_ORIGIN",
+      "rarityRank": 2
+    },
+    "rare": {
+      "canonicalTier": "elite",
+      "canonicalTierZh": "精英",
+      "frozenBudgetCount": 12,
+      "ttkTargetSec": [
+        18,
+        35
+      ],
+      "dropCategory": "ELITE_ESSENCE_AND_SHARD",
+      "rarityRank": 3
+    },
+    "disaster": {
+      "canonicalTier": "rare",
+      "canonicalTierZh": "稀有",
+      "frozenBudgetCount": 6,
+      "ttkTargetSec": [
+        35,
+        65
+      ],
+      "dropCategory": "RARE_SOURCE_AND_CRYSTAL",
+      "rarityRank": 4
+    }
+  },
+  "canonicalFourCategoryCounts": {
+    "total": 120,
+    "categoryCount": 4,
+    "normal_普通": 72,
+    "trait_特性": 30,
+    "elite_精英": 12,
+    "rare_稀有": 6,
+    "normal": 72,
+    "trait": 30,
+    "elite": 12,
+    "rare": 6
+  },
+  "canonicalTarget": {
+    "normal_普通": 72,
+    "trait_特性": 30,
+    "elite_精英": 12,
+    "rare_稀有": 6,
+    "total": 120
+  },
+  "matchesCanonical4CategoryTargetExactly": true,
+  "verdict": "PASS"
+}
