@@ -1,0 +1,112 @@
+{
+  "stage": "XIII-IMPL-0-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-0-r1",
+  "parentBranch": "origin/test/xiii-impl-0",
+  "parentCommit": "f44ac34e8d954aeada7278a898ccf993afbd415b",
+  "parentTree": "8b51957fc32d2a21b85c4677387588fe9685acc8",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "riskId": "P0-01",
+  "workPackage": "WP-01",
+  "zeroSilentFallbackEnforced": true,
+  "coveredPermanentDomains": [
+    {
+      "domain": "schemaVersion & stateRevision & unlocked",
+      "strictTypeChecks": true,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "realmStage & authorityTier & daoExp & daoExpReserve & daoFruit",
+      "strictTypeChecks": true,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "breakthroughHistory",
+      "requiredArray": true,
+      "entrySchemaValidated": true,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "currencies (8 fixed keys)",
+      "exactKeySet": true,
+      "safeNonNegativeInt": true,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "permanentClaims (10 fields)",
+      "exactSyncChecks": [
+        "bossFirstClear<->firstClearClaims",
+        "authUnifyCert<->unificationCertCompleted"
+      ],
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "repeatableReplayGuard",
+      "strictMapValidation": true,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "pendingCommitGuard",
+      "nullOrStrictObject": true,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "daosAndFusions (9 exact dao keys + fusions + presets)",
+      "exactKeySetCount": 9,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "authoritiesAndProofs (7 exact authority keys + 7 exact proof keys + unificationCertCompleted)",
+      "exactKeySetCount": 14,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "domainsState (3 exact domain keys + activeDomainId)",
+      "exactKeySetCount": 3,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "worldExploration",
+      "strictArrayStringChecks": true,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "causalTree",
+      "strictArrayStringChecks": true,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "trueSelfAndSteles (13 exact stele keys)",
+      "exactKeySetCount": 13,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "reconstructedWorlds (6 exact world keys + D10 <=3 passive)",
+      "exactKeySetCount": 6,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "ringPolicyAndLegacyAscension (unique ring/legacy IDs, active subset of ascended, <=5 active)",
+      "subsetCheck": true,
+      "uniquenessCheck": true,
+      "quarantineOnViolation": true
+    },
+    {
+      "domain": "endingsAndAchievements (highestEnding <-> endingHistory rank sync)",
+      "rankSyncCheck": true,
+      "quarantineOnViolation": true
+    }
+  ],
+  "verifiedByTests": [
+    "NC-I0R1-01",
+    "NC-I0R1-02",
+    "NC-I0R1-03",
+    "NC-I0R1-04",
+    "NC-I0R1-05",
+    "NC-I0R1-06"
+  ],
+  "status": "PASS"
+}

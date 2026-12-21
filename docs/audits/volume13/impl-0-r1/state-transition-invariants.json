@@ -1,0 +1,67 @@
+{
+  "stage": "XIII-IMPL-0-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-0-r1",
+  "parentBranch": "origin/test/xiii-impl-0",
+  "parentCommit": "f44ac34e8d954aeada7278a898ccf993afbd415b",
+  "parentTree": "8b51957fc32d2a21b85c4677387588fe9685acc8",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "riskId": "P0-02",
+  "workPackage": "WP-02",
+  "validatorFunction": "validateV13StateTransition",
+  "executionPipelineSteps": 9,
+  "invariants": [
+    {
+      "id": "INV-01",
+      "rule": "schemaVersion immutable across transactions",
+      "errorCode": "TX_ERR_TRANSITION_INVARIANT_VIOLATION",
+      "verifiedBy": "NC-I0R1-12"
+    },
+    {
+      "id": "INV-02",
+      "rule": "stateRevision strictly increments by +1",
+      "errorCode": "TX_ERR_TRANSITION_INVARIANT_VIOLATION",
+      "verifiedBy": "NC-I0R1-17"
+    },
+    {
+      "id": "INV-03",
+      "rule": "currencies MUST equal before - costs + rewards (no callback currency bypass)",
+      "errorCode": "TX_ERR_TRANSITION_INVARIANT_VIOLATION",
+      "verifiedBy": "NC-I0R1-09"
+    },
+    {
+      "id": "INV-04",
+      "rule": "permanentClaims strictly monotonic (zero deletion, zero unauthorized forgery)",
+      "errorCode": "TX_ERR_TRANSITION_INVARIANT_VIOLATION",
+      "verifiedBy": "NC-I0R1-07"
+    },
+    {
+      "id": "INV-05",
+      "rule": "txReplayLog and repeatableReplayGuard immutable to applyStateMutation callbacks",
+      "errorCode": "TX_ERR_TRANSITION_INVARIANT_VIOLATION",
+      "verifiedBy": "NC-I0R1-08"
+    },
+    {
+      "id": "INV-06",
+      "rule": "daoFruit, realmStage, authorityTier, highestEnding, proofStates, breakthroughHistory non-regressing",
+      "errorCode": "TX_ERR_TRANSITION_INVARIANT_VIOLATION",
+      "verifiedBy": "NC-I0R1-10"
+    },
+    {
+      "id": "INV-07",
+      "rule": "Privileged transitions (T12/Q11/Q12/S3/daoFruit/ending/authUnifyCert) require explicit authorization grant",
+      "errorCode": "TX_ERR_TRANSITION_INVARIANT_VIOLATION",
+      "verifiedBy": "NC-I0R1-11"
+    },
+    {
+      "id": "INV-08",
+      "rule": "quarantine state cannot be toggled by transaction mutation callback",
+      "errorCode": "TX_ERR_TRANSITION_INVARIANT_VIOLATION",
+      "verifiedBy": "NC-I0R1-12"
+    }
+  ],
+  "status": "PASS"
+}

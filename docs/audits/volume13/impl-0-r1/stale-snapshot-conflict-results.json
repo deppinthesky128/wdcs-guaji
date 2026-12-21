@@ -1,0 +1,36 @@
+{
+  "stage": "XIII-IMPL-0-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-0-r1",
+  "parentBranch": "origin/test/xiii-impl-0",
+  "parentCommit": "f44ac34e8d954aeada7278a898ccf993afbd415b",
+  "parentTree": "8b51957fc32d2a21b85c4677387588fe9685acc8",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "riskId": "P1-01",
+  "workPackage": "WP-03",
+  "revisionField": "stateRevision",
+  "checks": [
+    {
+      "mechanism": "req.expectedStateRevision !== originalState.stateRevision",
+      "errorCode": "TX_ERR_STALE_SNAPSHOT_CONFLICT",
+      "status": "REJECTED",
+      "verifiedBy": "NC-I0R1-17"
+    },
+    {
+      "mechanism": "persistenceAdapter.readCurrentRevision().revision !== originalState.stateRevision",
+      "errorCode": "TX_ERR_STALE_SNAPSHOT_CONFLICT",
+      "status": "REJECTED",
+      "verifiedBy": "NC-I0R1-17"
+    },
+    {
+      "mechanism": "persistenceAdapter.readCurrentRevision() failure",
+      "errorCode": "TX_ERR_PERSISTENCE_FAILED",
+      "status": "ROLLED_BACK",
+      "verifiedBy": "WP-03 code inspection"
+    }
+  ],
+  "status": "PASS"
+}

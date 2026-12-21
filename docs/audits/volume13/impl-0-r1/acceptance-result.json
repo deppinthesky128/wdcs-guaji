@@ -1,0 +1,39 @@
+{
+  "stage": "XIII-IMPL-0-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-0-r1",
+  "parentBranch": "origin/test/xiii-impl-0",
+  "parentCommit": "f44ac34e8d954aeada7278a898ccf993afbd415b",
+  "parentTree": "8b51957fc32d2a21b85c4677387588fe9685acc8",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "workPackage": "WP-08",
+  "recommendation": "READY_FOR_GPT_FINAL_ACCEPTANCE",
+  "preWP8Commit": "009c6e942976944010d1afd79d7274ccbd534ffb",
+  "risksReproduced": 6,
+  "risksClosed": 6,
+  "v13GatesSummary": {
+    "total": 38,
+    "passed": 38,
+    "failed": 0
+  },
+  "regressionSummary": {
+    "buildExitCode": 0,
+    "newTypeScriptErrors": 0,
+    "saveSafetyPassed": "17/17",
+    "historicalBaselinesPassed": "1/1",
+    "v12ClosurePassed": "7/7",
+    "currentGatesNewRegressions": 0,
+    "fullTestNewDeterministicRegressions": 0
+  },
+  "honestyFlags": {
+    "fourLayerClosedLoopPassed": false,
+    "v13RuntimeVerified": false,
+    "v13FoundationRuntimeVerified": true,
+    "impl1Started": false,
+    "mainModified": false,
+    "prCreated": false
+  }
+}

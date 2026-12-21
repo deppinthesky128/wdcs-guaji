@@ -1,0 +1,201 @@
+{
+  "stage": "XIII-IMPL-0-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-0-r1",
+  "parentBranch": "origin/test/xiii-impl-0",
+  "parentCommit": "f44ac34e8d954aeada7278a898ccf993afbd415b",
+  "parentTree": "8b51957fc32d2a21b85c4677387588fe9685acc8",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "workPackage": "WP-07",
+  "command": "npm run test:v13-gates",
+  "totalTestsExecuted": 38,
+  "originalImpl0GatesPassed": 8,
+  "newImpl0R1TestsPassed": 30,
+  "failed": 0,
+  "durationMs": 8002.3,
+  "cases": [
+    {
+      "id": "NC-I0R1-01",
+      "riskId": "P0-01",
+      "description": "Primitive/string/array substitution on permanent subtrees quarantined",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-02",
+      "riskId": "P0-01",
+      "description": "Missing or corrupted breakthroughHistory quarantined",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-03",
+      "riskId": "P0-01",
+      "description": "Missing/extra keys in fixed key sets quarantined",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-04",
+      "riskId": "P0-01",
+      "description": "bossFirstClear/firstClearClaims & authUnifyCert/unificationCertCompleted desync quarantined",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-05",
+      "riskId": "P0-01",
+      "description": "highestEnding/endingHistory rank mismatch quarantined",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-06",
+      "riskId": "P0-01",
+      "description": "activeLegacyAscensionIds subset violation, duplicate rings, unsafe integers quarantined",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-07",
+      "riskId": "P0-02",
+      "description": "Callback deleting permanent claim rejected & rolled back",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-08",
+      "riskId": "P0-02",
+      "description": "Callback tampering with txReplayLog or repeatableReplayGuard rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-09",
+      "riskId": "P0-02",
+      "description": "Callback mutating currencies bypassing costs/rewards rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-10",
+      "riskId": "P0-02",
+      "description": "Callback regressing daoFruit/realmStage/authorityTier/highestEnding/breakthroughHistory rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-11",
+      "riskId": "P0-02",
+      "description": "Unauthorized T12/Q11/Q12/S3/bossFirstClear forgery blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-12",
+      "riskId": "P0-02",
+      "description": "Callback altering schemaVersion or toggling quarantine blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-13",
+      "riskId": "P1-01",
+      "description": "Sync persist() throw caught and cleanly rolled back",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-14",
+      "riskId": "P1-01",
+      "description": "Ambiguous post-write failure enters COMMIT_UNKNOWN with pendingCommitGuard",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-15",
+      "riskId": "P1-01",
+      "description": "Blind retry blocked while pendingCommitGuard active",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-16",
+      "riskId": "P1-01",
+      "description": "confirmOrRecoverPendingV13Commit resolves CONFIRMED_COMMITTED & CONFIRMED_NOT_COMMITTED_CLEARED",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-17",
+      "riskId": "P1-01",
+      "description": "Stale snapshot conflict rejected via expectedStateRevision and readCurrentRevision",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-18",
+      "riskId": "P1-01",
+      "description": "Honest persistenceMode reporting (IN_MEMORY_ONLY vs PERSISTENCE_VERIFIED)",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-19",
+      "riskId": "P1-02",
+      "description": "Immutable first pre-V13 backup blocks overwrite, allows idempotent retry",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-20",
+      "riskId": "P1-02",
+      "description": "Invalid slotId and bad/unlocked payloads rejected without corrupting backup; 6-slot isolation",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-21",
+      "riskId": "P1-02",
+      "description": "Explicit volume13: null quarantined/blocked while undefined passes as legacy absent",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-22",
+      "riskId": "P1-02",
+      "description": "Host saveSystem roundtrip quarantines/blocks explicit volume13: null",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-23",
+      "riskId": "P1-03",
+      "description": "Repeatable unique_cycle replay blocked across 4096 evictions & cross-txId; next cycle allowed",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-24",
+      "riskId": "P1-03",
+      "description": "Repeatable monotonic_seq blocks replay across reload; seq+1 allowed",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-25",
+      "riskId": "P1-03",
+      "description": "Repeatable time_range blocks clock rollback; forward window allowed",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-26",
+      "riskId": "P1-03",
+      "description": "task_instance blocks replay; failed persistence does not consume guard",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-27",
+      "riskId": "P2-01",
+      "description": "validateV13RegistryConsistency(overrideData) catches duplicates & broken cross-refs",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-28",
+      "riskId": "P2-01",
+      "description": "classifyContentId distinguishes UNKNOWN_ID vs FROZEN_UNOPENED_PLACEHOLDER",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-29",
+      "riskId": "P2-01",
+      "description": "txEngine directly rejects budget-placeholder claims",
+      "status": "PASS"
+    },
+    {
+      "id": "NC-I0R1-30",
+      "riskId": "P2-01",
+      "description": "Production frozen registry passes deep consistency validation with 0 errors",
+      "status": "PASS"
+    }
+  ]
+}

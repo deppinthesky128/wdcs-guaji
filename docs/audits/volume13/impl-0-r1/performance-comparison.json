@@ -1,0 +1,30 @@
+{
+  "stage": "XIII-IMPL-0-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-0-r1",
+  "parentBranch": "origin/test/xiii-impl-0",
+  "parentCommit": "f44ac34e8d954aeada7278a898ccf993afbd415b",
+  "parentTree": "8b51957fc32d2a21b85c4677387588fe9685acc8",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "workPackage": "WP-08",
+  "defaultStateJsonBytes": {
+    "impl0Baseline": 3288,
+    "impl0R1Actual": 3472,
+    "deltaBytes": 184,
+    "deltaPercent": 5.6,
+    "reason": "Added compact stateRevision, repeatableReplayGuard, and pendingCommitGuard fields"
+  },
+  "runtimeBenchmarks": {
+    "validateVolume13State_1000CallsMs": 23.62,
+    "validateVolume13State_PerCallMs": 0.0236,
+    "validateV13RegistryConsistency_100CallsMs": 9.02,
+    "validateV13RegistryConsistency_PerCallMs": 0.0902,
+    "executeV13Transaction_512SequentialTxMs": 170.92,
+    "executeV13Transaction_PerTxMs": 0.3338,
+    "stateBytesAfter512Transactions": 47304
+  },
+  "status": "PASS_WITHIN_BUDGET"
+}

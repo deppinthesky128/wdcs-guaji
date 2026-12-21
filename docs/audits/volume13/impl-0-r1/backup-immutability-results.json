@@ -1,0 +1,60 @@
+{
+  "stage": "XIII-IMPL-0-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-0-r1",
+  "parentBranch": "origin/test/xiii-impl-0",
+  "parentCommit": "f44ac34e8d954aeada7278a898ccf993afbd415b",
+  "parentTree": "8b51957fc32d2a21b85c4677387588fe9685acc8",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "riskId": "P1-02",
+  "workPackage": "WP-04",
+  "validSlots": [
+    "slot_1",
+    "slot_2",
+    "slot_3",
+    "slot_4",
+    "slot_5",
+    "slot_6"
+  ],
+  "checks": [
+    {
+      "case": "First valid pre-V13 backup write + read-back verification",
+      "result": "ok=true, verified=true, alreadyExists=false",
+      "verifiedBy": "NC-I0R1-19"
+    },
+    {
+      "case": "Idempotent retry with identical payload",
+      "result": "ok=true, alreadyExists=true, idempotentMatch=true",
+      "verifiedBy": "NC-I0R1-19"
+    },
+    {
+      "case": "Overwrite attempt with different payload on same slot",
+      "result": "ok=false, errorCode=BACKUP_IMMUTABLE_EXISTS, original preserved",
+      "verifiedBy": "NC-I0R1-19"
+    },
+    {
+      "case": "Invalid slot ID (slot_0 / slot_7)",
+      "result": "ok=false, errorCode=BACKUP_INVALID_SLOT",
+      "verifiedBy": "NC-I0R1-20"
+    },
+    {
+      "case": "Empty / corrupt / already-unlocked V13 payload",
+      "result": "ok=false, errorCode=BACKUP_INVALID_PAYLOAD, existing backup untouched",
+      "verifiedBy": "NC-I0R1-20"
+    },
+    {
+      "case": "6-slot independent backup isolation",
+      "result": "slot_1..slot_6 isolated",
+      "verifiedBy": "NC-I0R1-20"
+    },
+    {
+      "case": "Explicit volume13: null vs absent volume13: undefined",
+      "result": "undefined=ABSENT_LEGACY_SAFE; null=QUARANTINED/BLOCKED (ERR_V13_EXPLICIT_NULL_NAMESPACE)",
+      "verifiedBy": "NC-I0R1-21, NC-I0R1-22"
+    }
+  ],
+  "status": "PASS"
+}

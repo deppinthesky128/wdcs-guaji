@@ -1,0 +1,68 @@
+{
+  "stage": "XIII-IMPL-0-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-0-r1",
+  "parentBranch": "origin/test/xiii-impl-0",
+  "parentCommit": "f44ac34e8d954aeada7278a898ccf993afbd415b",
+  "parentTree": "8b51957fc32d2a21b85c4677387588fe9685acc8",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "workPackage": "WP-08",
+  "baselineReference": "origin/main (cdd3e45d1823ddfdbcb846e757aca241f2489aa6, v12.0.0)",
+  "commands": {
+    "build": {
+      "exitCode": 0,
+      "durationMs": 9271.1,
+      "status": "PASS"
+    },
+    "lint": {
+      "baselineTsErrors": 147,
+      "actualTsErrors": 147,
+      "newTsErrors": 0,
+      "delta": 0,
+      "status": "PASS_ZERO_NEW_ERRORS"
+    },
+    "test:save-safety": {
+      "baseline": "17/17 PASS",
+      "actual": "17/17 PASS",
+      "fail": 0,
+      "status": "PASS"
+    },
+    "test:historical-baselines": {
+      "baseline": "1/1 PASS",
+      "actual": "1/1 PASS",
+      "fail": 0,
+      "status": "PASS"
+    },
+    "v12-closure": {
+      "baseline": "7/7 PASS",
+      "actual": "7/7 PASS",
+      "fail": 0,
+      "status": "PASS"
+    },
+    "test:v13-gates": {
+      "actual": "38/38 PASS",
+      "fail": 0,
+      "status": "PASS"
+    },
+    "test:current-gates": {
+      "baselineHistoricalFails": 19,
+      "actualTotalTests": 300,
+      "actualPass": 281,
+      "actualFail": 19,
+      "newRegressions": 0,
+      "status": "PASS_ZERO_NEW_REGRESSIONS"
+    },
+    "npm_test": {
+      "baselineDeterministicHistoricalFails": 37,
+      "timingSensitiveAnchorPresent": true,
+      "actualTotalTests": 405,
+      "actualPass": 367,
+      "actualFail": 38,
+      "newV13OrDeterministicRegressions": 0,
+      "status": "PASS_ZERO_NEW_DETERMINISTIC_REGRESSIONS"
+    }
+  }
+}

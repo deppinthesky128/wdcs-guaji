@@ -1,0 +1,129 @@
+{
+  "stage": "XIII-IMPL-0-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-0-r1",
+  "parentBranch": "origin/test/xiii-impl-0",
+  "parentCommit": "f44ac34e8d954aeada7278a898ccf993afbd415b",
+  "parentTree": "8b51957fc32d2a21b85c4677387588fe9685acc8",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "workPackage": "WP-08",
+  "risks": [
+    {
+      "riskId": "P0-01",
+      "title": "Permanent authoritative fields lack strict runtime structural validation / silent fallback",
+      "reproducedInWP00": true,
+      "hardeningWP": "WP-01",
+      "modifiedFiles": [
+        "src/game/volume13/types/index.ts",
+        "src/game/volume13/state/defaultState.ts",
+        "src/game/volume13/validation/validator.ts",
+        "src/game/volume13/migration/migrator.ts"
+      ],
+      "closingTests": [
+        "NC-I0R1-01",
+        "NC-I0R1-02",
+        "NC-I0R1-03",
+        "NC-I0R1-04",
+        "NC-I0R1-05",
+        "NC-I0R1-06"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "riskId": "P0-02",
+      "title": "applyStateMutation callback can bypass transaction invariants & authorization",
+      "reproducedInWP00": true,
+      "hardeningWP": "WP-02",
+      "modifiedFiles": [
+        "src/game/volume13/transactions/txEngine.ts",
+        "src/game/volume13/types/index.ts"
+      ],
+      "closingTests": [
+        "NC-I0R1-07",
+        "NC-I0R1-08",
+        "NC-I0R1-09",
+        "NC-I0R1-10",
+        "NC-I0R1-11",
+        "NC-I0R1-12"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "riskId": "P1-01",
+      "title": "Persistence synchronous throw uncaught, COMMIT_UNKNOWN unhandled, no stale-snapshot conflict guard",
+      "reproducedInWP00": true,
+      "hardeningWP": "WP-03",
+      "modifiedFiles": [
+        "src/game/volume13/transactions/txEngine.ts",
+        "src/game/volume13/types/index.ts",
+        "src/game/volume13/state/defaultState.ts"
+      ],
+      "closingTests": [
+        "NC-I0R1-13",
+        "NC-I0R1-14",
+        "NC-I0R1-15",
+        "NC-I0R1-16",
+        "NC-I0R1-17",
+        "NC-I0R1-18"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "riskId": "P1-02",
+      "title": "Pre-V13 backup overwriteable & explicit volume13: null conflated with legacy absent",
+      "reproducedInWP00": true,
+      "hardeningWP": "WP-04",
+      "modifiedFiles": [
+        "src/game/volume13/adapters/backupAndImport.ts",
+        "src/game/volume13/migration/migrator.ts",
+        "src/game/systems/saveSystem.ts"
+      ],
+      "closingTests": [
+        "NC-I0R1-19",
+        "NC-I0R1-20",
+        "NC-I0R1-21",
+        "NC-I0R1-22"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "riskId": "P1-03",
+      "title": "Repeatable events lack long-term replay protection after 512-entry txReplayLog eviction",
+      "reproducedInWP00": true,
+      "hardeningWP": "WP-05",
+      "modifiedFiles": [
+        "src/game/volume13/transactions/claimLedger.ts",
+        "src/game/volume13/transactions/txEngine.ts",
+        "src/game/volume13/types/index.ts"
+      ],
+      "closingTests": [
+        "NC-I0R1-23",
+        "NC-I0R1-24",
+        "NC-I0R1-25",
+        "NC-I0R1-26"
+      ],
+      "status": "CLOSED"
+    },
+    {
+      "riskId": "P2-01",
+      "title": "Registry validation count-only & txEngine lacks direct budget-placeholder guard",
+      "reproducedInWP00": true,
+      "hardeningWP": "WP-06",
+      "modifiedFiles": [
+        "src/game/volume13/registry/index.ts",
+        "src/game/volume13/transactions/txEngine.ts"
+      ],
+      "closingTests": [
+        "NC-I0R1-27",
+        "NC-I0R1-28",
+        "NC-I0R1-29",
+        "NC-I0R1-30"
+      ],
+      "status": "CLOSED"
+    }
+  ],
+  "allRisksClosed": true
+}

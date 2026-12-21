@@ -1,0 +1,50 @@
+{
+  "stage": "XIII-IMPL-0-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-0-r1",
+  "parentBranch": "origin/test/xiii-impl-0",
+  "parentCommit": "f44ac34e8d954aeada7278a898ccf993afbd415b",
+  "parentTree": "8b51957fc32d2a21b85c4677387588fe9685acc8",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "riskId": "P1-03",
+  "workPackage": "WP-05",
+  "independentOfTxReplayLog": true,
+  "txReplayLogLimit": 512,
+  "testedEvictionDepths": [
+    512,
+    4096
+  ],
+  "modes": [
+    {
+      "mode": "unique_cycle",
+      "replayBlockedAfter4096Evictions": true,
+      "crossTxIdBlocked": true,
+      "nextCycleAllowed": true,
+      "verifiedBy": "NC-I0R1-23"
+    },
+    {
+      "mode": "monotonic_seq",
+      "outOfOrderAndDuplicateBlocked": true,
+      "reloadPreserved": true,
+      "nextSeqAllowed": true,
+      "verifiedBy": "NC-I0R1-24"
+    },
+    {
+      "mode": "time_range",
+      "clockRollbackBlocked": true,
+      "errorCode": "TX_ERR_REPEATABLE_CLOCK_ROLLBACK",
+      "forwardWindowAllowed": true,
+      "verifiedBy": "NC-I0R1-25"
+    },
+    {
+      "mode": "task_instance",
+      "duplicateBlocked": true,
+      "failedPersistenceDoesNotConsumeGuard": true,
+      "verifiedBy": "NC-I0R1-26"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,88 @@
+{
+  "stage": "XIII-IMPL-0-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-0-r1",
+  "parentBranch": "origin/test/xiii-impl-0",
+  "parentCommit": "f44ac34e8d954aeada7278a898ccf993afbd415b",
+  "parentTree": "8b51957fc32d2a21b85c4677387588fe9685acc8",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "riskId": "P1-01",
+  "workPackage": "WP-03",
+  "outcomeStatuses": [
+    "COMMITTED",
+    "REJECTED",
+    "ROLLED_BACK",
+    "COMMIT_UNKNOWN"
+  ],
+  "persistenceModes": [
+    "IN_MEMORY_ONLY",
+    "PERSISTENCE_VERIFIED",
+    "COMMIT_UNKNOWN"
+  ],
+  "cases": [
+    {
+      "scenario": "No persistenceAdapter (in-memory only)",
+      "status": "COMMITTED",
+      "persistenceMode": "IN_MEMORY_ONLY",
+      "persisted": false,
+      "verifiedBy": "NC-I0R1-18"
+    },
+    {
+      "scenario": "Adapter persist() returns ok=true",
+      "status": "COMMITTED",
+      "persistenceMode": "PERSISTENCE_VERIFIED",
+      "persisted": true,
+      "verifiedBy": "NC-I0R1-18"
+    },
+    {
+      "scenario": "Adapter persist() returns ok=false (pre-write)",
+      "status": "ROLLED_BACK",
+      "errorCode": "TX_ERR_PERSISTENCE_FAILED",
+      "rolledBack": true,
+      "verifiedBy": "NC-I0R1-26"
+    },
+    {
+      "scenario": "Adapter persist() throws sync pre-write/quota error",
+      "status": "ROLLED_BACK",
+      "errorCode": "TX_ERR_PERSISTENCE_FAILED",
+      "rolledBack": true,
+      "verifiedBy": "NC-I0R1-13"
+    },
+    {
+      "scenario": "Adapter persist() returns outcomeUnknown=true / writeAttempted=true",
+      "status": "COMMIT_UNKNOWN",
+      "persistenceMode": "COMMIT_UNKNOWN",
+      "pendingCommitGuardSet": true,
+      "verifiedBy": "NC-I0R1-14"
+    },
+    {
+      "scenario": "Adapter persist() throws ambiguous post-write timeout",
+      "status": "COMMIT_UNKNOWN",
+      "persistenceMode": "COMMIT_UNKNOWN",
+      "pendingCommitGuardSet": true,
+      "verifiedBy": "NC-I0R1-15"
+    },
+    {
+      "scenario": "Blind retry while pendingCommitGuard active",
+      "status": "REJECTED",
+      "errorCode": "TX_ERR_PENDING_COMMIT_UNKNOWN",
+      "verifiedBy": "NC-I0R1-15"
+    },
+    {
+      "scenario": "confirmOrRecoverPendingV13Commit (storage has commit)",
+      "resolution": "CONFIRMED_COMMITTED",
+      "guardCleared": true,
+      "verifiedBy": "NC-I0R1-16"
+    },
+    {
+      "scenario": "confirmOrRecoverPendingV13Commit (storage lacks commit)",
+      "resolution": "CONFIRMED_NOT_COMMITTED_CLEARED",
+      "guardCleared": true,
+      "verifiedBy": "NC-I0R1-16"
+    }
+  ],
+  "status": "PASS"
+}

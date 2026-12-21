@@ -1,0 +1,53 @@
+{
+  "stage": "XIII-IMPL-0-R1",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-impl-0-r1",
+  "parentBranch": "origin/test/xiii-impl-0",
+  "parentCommit": "f44ac34e8d954aeada7278a898ccf993afbd415b",
+  "parentTree": "8b51957fc32d2a21b85c4677387588fe9685acc8",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13FoundationRuntimeVerified": true,
+  "riskId": "P0-02",
+  "workPackage": "WP-02",
+  "grants": [
+    {
+      "grant": "GRANT_STAGE_BREAKTHROUGH",
+      "controls": "realmStage advance (including T11->T12)",
+      "deniedWithoutGrant": true
+    },
+    {
+      "grant": "GRANT_PERMISSION_UPGRADE",
+      "controls": "authorityTier upgrade (including Q10->Q11/Q12)",
+      "deniedWithoutGrant": true
+    },
+    {
+      "grant": "GRANT_DAO_FRUIT_ADVANCE",
+      "controls": "daoFruit increment",
+      "deniedWithoutGrant": true
+    },
+    {
+      "grant": "GRANT_PROOF_UPGRADE",
+      "controls": "proofStates upgrade (S0->S1->S2->S3)",
+      "deniedWithoutGrant": true
+    },
+    {
+      "grant": "GRANT_ENDING_RECORD",
+      "controls": "endingHistory / highestEnding progression",
+      "deniedWithoutGrant": true
+    },
+    {
+      "grant": "GRANT_AUTH_UNIFY_CERT",
+      "controls": "authUnifyCert / unificationCertCompleted activation",
+      "deniedWithoutGrant": true
+    }
+  ],
+  "budgetPlaceholderIsolationFlag": {
+    "flag": "allowBudgetPlaceholderFixture",
+    "defaultValue": false,
+    "productionBehavior": "TX_ERR_BUDGET_PLACEHOLDER_FORBIDDEN",
+    "verifiedBy": "NC-I0R1-29"
+  },
+  "status": "PASS"
+}
