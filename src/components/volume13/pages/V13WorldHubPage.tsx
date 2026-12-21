@@ -3,12 +3,15 @@ import {
   V13UiViewModel,
   V13_SIX_RECONSTRUCTED_WORLDS,
   V13HostIntent,
+  V13HostDomainAction,
   V13CanonicalEndingId,
 } from '../../../game/volume13';
 
 interface Props {
   readonly vm: V13UiViewModel;
-  readonly onDispatchIntent: (intent: V13HostIntent) => void;
+  readonly readOnlyPreview?: boolean;
+  readonly onDispatchAction: (action: V13HostDomainAction) => void;
+  readonly onDispatchIntent?: (intent: V13HostIntent) => void;
 }
 
 const ENDINGS: readonly { id: V13CanonicalEndingId; label: string }[] = [
@@ -17,7 +20,11 @@ const ENDINGS: readonly { id: V13CanonicalEndingId; label: string }[] = [
   { id: 'eternal_longevity', label: '万古长生（隐藏结局）' },
 ];
 
-export const V13WorldHubPage: React.FC<Props> = ({ vm, onDispatchIntent }) => (
+export const V13WorldHubPage: React.FC<Props> = ({
+  vm,
+  readOnlyPreview,
+  onDispatchAction,
+}) => (
   <div className="v13-grid" data-testid="v13-page-world-hub">
     <div className="v13-card">
       <h3>六大独立重构世界（72h 独立离线）</h3>
@@ -25,18 +32,66 @@ export const V13WorldHubPage: React.FC<Props> = ({ vm, onDispatchIntent }) => (
         <div>当前主重构世界：{vm.worldsSummary.activeWorldId ?? '未选定'}</div>
         <div>挂机产出槽位：{vm.worldsSummary.passiveWorldIds.length} / {vm.worldsSummary.maxPassiveWorlds}</div>
         <div>常规离线保持 {vm.worldsSummary.ordinaryOfflineCapHours}h · 独立世界离线 {vm.worldsSummary.worldOfflineCapHours}h</div>
+        {readOnlyPreview && <div style={{ opacity: 0.78 }}>（只读预览：世界建设、演化与终局抉择需对应权限）</div>}
       </div>
       <div style={{ marginTop: 8, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
         {V13_SIX_RECONSTRUCTED_WORLDS.map((w) => (
           <span key={w.worldId} className="v13-badge">{w.worldId} · {w.name}</span>
         ))}
       </div>
-      <div style={{ marginTop: 10 }}>
+      <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
         <button
           type="button"
           className="v13-btn"
+          data-testid="v13-btn-develop-world"
           onClick={() =>
-            onDispatchIntent({
+            onDispatchAction({
+              type: 'DEVELOP_RECONSTRUCTED_WORLD',
+              worldId: 'RW01',
+              actionType: 'WORLD_INVESTIGATION',
+              txId: `tx_ui_rw_dev_${Date.now()}`,
+              timestamp: Date.now(),
+            })
+          }
+        >
+          建设 RW01
+        </button>
+        <button
+          type="button"
+          className="v13-btn"
+          data-testid="v13-btn-evolve-world"
+          onClick={() =>
+            onDispatchAction({
+              type: 'EVOLVE_RECONSTRUCTED_WORLD',
+              worldId: 'RW01',
+              txId: `tx_ui_rw_evo_${Date.now()}`,
+              nowMs: Date.now(),
+            })
+          }
+        >
+          演化 RW01
+        </button>
+        <button
+          type="button"
+          className="v13-btn"
+          data-testid="v13-btn-set-passive-worlds"
+          onClick={() =>
+            onDispatchAction({
+              type: 'SET_PASSIVE_WORLD_SLOTS',
+              worldIds: ['RW01'],
+              nowMs: Date.now(),
+              txId: `tx_ui_rw_slots_${Date.now()}`,
+            })
+          }
+        >
+          配置挂机槽位
+        </button>
+        <button
+          type="button"
+          className="v13-btn"
+          data-testid="v13-btn-claim-warehouse"
+          onClick={() =>
+            onDispatchAction({
               type: 'CLAIM_WORLD_WAREHOUSE',
               nowMs: Date.now(),
               txId: `tx_ui_claim_${Date.now()}`,
@@ -68,13 +123,15 @@ export const V13WorldHubPage: React.FC<Props> = ({ vm, onDispatchIntent }) => (
               key={e.id}
               type="button"
               className="v13-btn"
+              data-testid={`v13-btn-ending-${e.id}`}
               disabled={!eligible}
               onClick={() =>
-                onDispatchIntent({
+                onDispatchAction({
                   type: 'SELECT_ENDING',
                   endingId: e.id,
                   playerConfirmedSelection: true,
                   txId: `tx_ui_ending_${e.id}_${Date.now()}`,
+                  timestamp: Date.now(),
                 })
               }
             >

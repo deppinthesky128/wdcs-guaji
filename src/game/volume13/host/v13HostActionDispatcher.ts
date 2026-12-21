@@ -1,0 +1,1356 @@
+/**
+ * Stage XIII-IMPL-5-R1 (WP-02 D28 & WP-04 D30):
+ * - Full-host authoritative Volume 13 formal entry (reuses enterVolume13Formal + real backup + atomic host persist)
+ * - Complete type-safe UI-to-Domain Action Dispatcher covering all 25 formal UI operations
+ * - Zero re-implementation of domain rules; zero direct UI mutation of authoritative state
+ */
+
+import type { GameState } from '../../types';
+import { exportEncryptedSave } from '../../systems/saveSystem';
+import type {
+  Volume13State,
+  V13RealmStage,
+  V13WorldStateMode,
+  V13TrueSelfDifficulty,
+  V13ActiveDaoBuild,
+  V13PersistenceAdapter,
+} from '../types';
+import { createDefaultVolume13State } from '../state/defaultState';
+import type { V13StorageBackend } from '../adapters/backupAndImport';
+import {
+  type V13HostPersistenceAdapter,
+  confirmOrRecoverPendingHostCommit,
+} from '../adapters/productionPersistence';
+import {
+  evaluateV13EntryEligibility,
+  enterVolume13Formal,
+} from '../domain/entryService';
+import { executeV13Breakthrough } from '../domain/realmService';
+import { enterV13Map, exploreV13Node } from '../domain/exploration/explorationService';
+import { switchV13WorldState, upgradeV13Anchor } from '../domain/worldState/worldStateService';
+import { unlockV13CausalNode } from '../domain/causal/causalService';
+import { upgradeV13DaoLevel } from '../domain/dao/daoService';
+import { applyV13OfficialBuildPreset, setV13ActiveDaoBuild } from '../domain/loadout/buildService';
+import { discoverAndResearchBasicFusion, researchAdvancedFusion } from '../domain/fusion/fusionService';
+import {
+  unlockV13Authority,
+  upgradeV13AuthorityLevel,
+  certifyV13AuthorityUnification,
+} from '../domain/authority/authorityService';
+import {
+  upgradeTranscendDomain,
+  switchActiveTranscendDomain,
+} from '../domain/transcendDomain/domainService';
+import type { V13OfficialDomainId } from '../combat/domainHook';
+import { runTrueSelfTrialChallenge } from '../domain/trueSelf/trueSelfService';
+import type { V13TrueSelfTrialDef } from '../domain/trueSelf/trueSelfRegistry';
+import {
+  upgradeLegacyStele,
+  type V13HistoricalEvidenceInput,
+} from '../domain/legacy/steleService';
+import {
+  ascendLegacyEquipment,
+  setLegacyEquipmentActive,
+} from '../domain/legacy/legacyAscensionService';
+import {
+  performWorldDevelopmentAction,
+  challengeWorldBossAndCompleteWs5,
+  upgradeWorldEvolutionLevel,
+  setActiveReconstructionWorld,
+  setPassiveYieldWorldSlots,
+} from '../domain/worldReconstruction/worldService';
+import type { V13WorldDevelopmentActionType } from '../domain/worldReconstruction/worldRegistry';
+import type { V13WorldId } from '../domain/worldReconstruction/worldRegistry';
+import { settlePassiveReconstructedWorlds } from '../domain/worldReconstruction/worldSettlementService';
+import { selectAndCommitEndingAtomic } from '../domain/endings/endingService';
+import type { V13CanonicalEndingId } from '../domain/endings/endingRegistry';
+import type { V13CombatPlayerProfile } from '../combat/types';
+import {
+  startHostV13CombatOnMap,
+  runAndCommitHostFb01Challenge,
+} from './v13HostCombatAdapter';
+import {
+  runV13AutomationTick,
+  type V13AutomationConfig,
+  type V13AutomationTickContext,
+} from './v13AutomationEngine';
+import { checkV13MapContentGate } from './v13ContentIntegrationContract';
+import {
+  prepareV13ForHostPersist,
+  reconcileV13PendingCommitGuard,
+} from './v13HostSaveCoordinator';
+import { buildV13UserFeedback, type V13UserFeedback } from './v13ErrorFeedback';
+
+export interface V13HostFormalEntryRequest {
+  readonly slotId: string;
+  readonly storage: V13StorageBackend;
+  readonly txId: string;
+  readonly timestamp: number;
+  readonly playerConfirmedEntry: boolean;
+  readonly persistenceAdapter?: V13PersistenceAdapter;
+  readonly hostPersistenceAdapter?: V13HostPersistenceAdapter;
+}
+
+export interface V13HostFormalEntryResult {
+  readonly ok: boolean;
+  readonly status: 'COMMITTED' | 'REJECTED' | 'ROLLED_BACK' | 'COMMIT_UNKNOWN';
+  readonly errorCode: string | null;
+  readonly hostState: GameState;
+  readonly state: Volume13State;
+  readonly persisted: boolean;
+  readonly backupKey: string | null;
+  readonly missingRequirements: readonly string[];
+  readonly feedback: V13UserFeedback;
+}
+
+/**
+ * WP-02 (D28): Authoritative full-host Volume 13 formal entry.
+ * - Independently verifies V12 real authority via evaluateV13EntryEligibility(hostState)
+ * - NEVER trusts caller booleans v12Completed or backupVerified
+ * - Performs real WDCS1 pre-V13 backup via enterVolume13Formal
+ * - Enters strictly at T00 / Q0 (NEVER Q1)
+ * - Persists full host GameState atomically with stale-revision check & COMMIT_UNKNOWN guard (no partial entry)
+ */
+export function executeHostFormalVolume13Entry(
+  hostState: GameState,
+  req: V13HostFormalEntryRequest
+): V13HostFormalEntryResult {
+  const currentV13 = hostState.volume13 ?? createDefaultVolume13State();
+
+  if (!req.playerConfirmedEntry) {
+    return {
+      ok: false,
+      status: 'REJECTED',
+      errorCode: 'ERR_ENTRY_REQUIRES_EXPLICIT_CONFIRMATION',
+      hostState,
+      state: currentV13,
+      persisted: false,
+      backupKey: null,
+      missingRequirements: [],
+      feedback: buildV13UserFeedback('ERR_ENTRY_REQUIRES_EXPLICIT_CONFIRMATION'),
+    };
+  }
+
+  if (currentV13.pendingCommitGuard) {
+    return {
+      ok: false,
+      status: 'REJECTED',
+      errorCode: 'ERR_COMMIT_UNKNOWN',
+      hostState,
+      state: currentV13,
+      persisted: false,
+      backupKey: null,
+      missingRequirements: [],
+      feedback: buildV13UserFeedback('ERR_COMMIT_UNKNOWN', `待核对事务 ${currentV13.pendingCommitGuard.txId}`),
+    };
+  }
+
+  if (hostState.volume13?.unlocked === true) {
+    return {
+      ok: false,
+      status: 'REJECTED',
+      errorCode: 'ERR_V13_ALREADY_ENTERED',
+      hostState,
+      state: hostState.volume13,
+      persisted: false,
+      backupKey: null,
+      missingRequirements: ['ERR_V13_ALREADY_ENTERED'],
+      feedback: buildV13UserFeedback('ERR_V13_ALREADY_ENTERED'),
+    };
+  }
+
+  const eligibility = evaluateV13EntryEligibility(hostState);
+  if (!eligibility.eligible) {
+    return {
+      ok: false,
+      status: 'REJECTED',
+      errorCode: 'ERR_V13_ENTRY_PREREQS_NOT_MET',
+      hostState,
+      state: currentV13,
+      persisted: false,
+      backupKey: null,
+      missingRequirements: eligibility.missingRequirements,
+      feedback: buildV13UserFeedback(
+        'ERR_V13_ENTRY_PREREQS_NOT_MET',
+        eligibility.missingRequirements.join(', ')
+      ),
+    };
+  }
+
+  if (req.hostPersistenceAdapter) {
+    const revCheck = req.hostPersistenceAdapter.readCurrentRevision();
+    if (!revCheck.ok) {
+      return {
+        ok: false,
+        status: 'REJECTED',
+        errorCode: 'ERR_V13_ENTRY_TX_FAILED',
+        hostState,
+        state: currentV13,
+        persisted: false,
+        backupKey: null,
+        missingRequirements: [],
+        feedback: buildV13UserFeedback('ERR_V13_ENTRY_TX_FAILED', revCheck.error),
+      };
+    }
+    const localRev = hostState.volume13?.stateRevision ?? 0;
+    if ((revCheck.revision ?? 0) > localRev) {
+      return {
+        ok: false,
+        status: 'REJECTED',
+        errorCode: 'ERR_V13_STALE_REVISION',
+        hostState,
+        state: currentV13,
+        persisted: false,
+        backupKey: null,
+        missingRequirements: [],
+        feedback: buildV13UserFeedback(
+          'ERR_V13_STALE_REVISION',
+          `local=${localRev} < persisted=${revCheck.revision}`
+        ),
+      };
+    }
+  }
+
+  // Work on an isolated deep clone so live hostState is NEVER partially mutated on backup/tx/persist failure
+  const candidateHost: GameState = structuredClone(hostState);
+  const rawPreV13SavePayload = exportEncryptedSave(hostState, req.timestamp);
+
+  const entryRes = enterVolume13Formal(candidateHost, {
+    slotId: req.slotId,
+    rawPreV13SavePayload,
+    storage: req.storage,
+    txId: req.txId,
+    timestamp: req.timestamp,
+    persistenceAdapter: req.persistenceAdapter,
+  });
+
+  if (!entryRes.ok || !entryRes.volume13State) {
+    return {
+      ok: false,
+      status: 'ROLLED_BACK',
+      errorCode: entryRes.errorCode ?? 'ERR_V13_ENTRY_TX_FAILED',
+      hostState,
+      state: currentV13,
+      persisted: false,
+      backupKey: entryRes.backupKey,
+      missingRequirements: entryRes.missingRequirements,
+      feedback: buildV13UserFeedback(
+        entryRes.errorCode ?? 'ERR_V13_ENTRY_TX_FAILED',
+        entryRes.errorDetail ?? undefined
+      ),
+    };
+  }
+
+  // Enforce strict invariant: legal entry MUST land on T00 / Q0 (never Q1)
+  if (entryRes.volume13State.realmStage !== 'T00' || entryRes.volume13State.authorityTier !== 'Q0') {
+    return {
+      ok: false,
+      status: 'ROLLED_BACK',
+      errorCode: 'ERR_V13_ENTRY_TX_FAILED',
+      hostState,
+      state: currentV13,
+      persisted: false,
+      backupKey: entryRes.backupKey,
+      missingRequirements: [],
+      feedback: buildV13UserFeedback('ERR_V13_ENTRY_TX_FAILED', '入卷后境界/权限必须为 T00/Q0'),
+    };
+  }
+
+  const budgetCheck = prepareV13ForHostPersist(entryRes.volume13State);
+  if (!budgetCheck.ok) {
+    return {
+      ok: false,
+      status: 'ROLLED_BACK',
+      errorCode: budgetCheck.feedback.code,
+      hostState,
+      state: currentV13,
+      persisted: false,
+      backupKey: entryRes.backupKey,
+      missingRequirements: [],
+      feedback: budgetCheck.feedback,
+    };
+  }
+  candidateHost.volume13 = budgetCheck.state;
+
+  let persisted = false;
+  if (req.hostPersistenceAdapter) {
+    const pRes = req.hostPersistenceAdapter.persistHostState(candidateHost);
+    if (!pRes.ok) {
+      if (pRes.outcomeUnknown) {
+        const guardedHost: GameState = structuredClone(hostState);
+        const guardedV13: Volume13State = {
+          ...(guardedHost.volume13 ?? createDefaultVolume13State()),
+          unlocked: false,
+          pendingCommitGuard: {
+            txId: req.txId,
+            actionType: 'V13_FORMAL_ENTRY',
+            expectedRevision: candidateHost.volume13.stateRevision,
+            recordedAt: req.timestamp,
+          },
+        };
+        guardedHost.volume13 = guardedV13;
+        return {
+          ok: false,
+          status: 'COMMIT_UNKNOWN',
+          errorCode: 'ERR_COMMIT_UNKNOWN',
+          hostState: guardedHost,
+          state: guardedV13,
+          persisted: false,
+          backupKey: entryRes.backupKey,
+          missingRequirements: [],
+          feedback: buildV13UserFeedback('ERR_COMMIT_UNKNOWN', pRes.error),
+        };
+      }
+      return {
+        ok: false,
+        status: 'ROLLED_BACK',
+        errorCode: 'ERR_V13_ENTRY_TX_FAILED',
+        hostState,
+        state: currentV13,
+        persisted: false,
+        backupKey: entryRes.backupKey,
+        missingRequirements: [],
+        feedback: buildV13UserFeedback('ERR_V13_ENTRY_TX_FAILED', pRes.error),
+      };
+    }
+    persisted = true;
+  }
+
+  return {
+    ok: true,
+    status: 'COMMITTED',
+    errorCode: null,
+    hostState: candidateHost,
+    state: candidateHost.volume13,
+    persisted,
+    backupKey: entryRes.backupKey,
+    missingRequirements: [],
+    feedback: buildV13UserFeedback(
+      'OK',
+      `已通过正式入卷事务踏入【超脱诸世】（T00 / Q0），入卷前备份：${entryRes.backupKey ?? '已验证'}`
+    ),
+  };
+}
+
+export type V13HostDomainAction =
+  | { readonly type: 'FORMAL_ENTRY'; readonly slotId: string; readonly storage: V13StorageBackend; readonly txId: string; readonly timestamp: number; readonly playerConfirmedEntry: boolean }
+  | { readonly type: 'REALM_BREAKTHROUGH'; readonly targetStage: V13RealmStage; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'ENTER_MAP'; readonly mapId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'EXPLORE_NODE'; readonly mapId: string; readonly nodeId: string; readonly isOnline: boolean; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'SWITCH_WORLD_STATE'; readonly targetWorldState: V13WorldStateMode; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'GROW_ANCHOR'; readonly anchorId: 'ANCHOR-01' | 'ANCHOR-02' | 'ANCHOR-03' | 'ANCHOR-04'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CHOOSE_CAUSAL_BRANCH'; readonly branchId: string; readonly nodeId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'UNLOCK_OR_UPGRADE_DAO'; readonly daoId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'SWITCH_BUILD_PRESET'; readonly presetId?: string; readonly build?: V13ActiveDaoBuild; readonly inCombat?: boolean; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'RESEARCH_FUSION'; readonly kind: 'basic'; readonly daoA: string; readonly daoB: string; readonly targetTier: 1 | 2 | 3; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'RESEARCH_FUSION'; readonly kind: 'advanced'; readonly advancedFusionId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'GROW_AUTHORITY'; readonly mode: 'unlock' | 'upgrade'; readonly authorityId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CERTIFY_SEVEN_AUTHORITY_UNIFICATION'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'GROW_OR_SWITCH_DOMAIN'; readonly mode: 'upgrade'; readonly domainId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'GROW_OR_SWITCH_DOMAIN'; readonly mode: 'switch'; readonly domainId: V13OfficialDomainId | null; readonly inActiveCombat: boolean }
+  | { readonly type: 'CHALLENGE_TRUE_SELF_TRIAL'; readonly trialId: V13TrueSelfTrialDef['trialId']; readonly difficulty: V13TrueSelfDifficulty; readonly profile: V13CombatPlayerProfile; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'UPGRADE_LEGACY_STELE'; readonly steleId: string; readonly evidenceInput: V13HistoricalEvidenceInput; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'ASCEND_OR_EQUIP_LEGACY_EQUIPMENT'; readonly mode: 'ascend'; readonly itemId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'ASCEND_OR_EQUIP_LEGACY_EQUIPMENT'; readonly mode: 'toggle_active'; readonly itemId: string; readonly activate: boolean }
+  | { readonly type: 'DEVELOP_RECONSTRUCTED_WORLD'; readonly worldId: V13WorldId; readonly actionType?: V13WorldDevelopmentActionType; readonly setActiveOnly?: boolean; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CHALLENGE_WORLD_BOSS'; readonly worldId: V13WorldId; readonly profile: V13CombatPlayerProfile; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'EVOLVE_RECONSTRUCTED_WORLD'; readonly worldId: V13WorldId; readonly txId: string; readonly nowMs: number }
+  | { readonly type: 'SET_PASSIVE_WORLD_SLOTS'; readonly worldIds: readonly string[]; readonly nowMs: number; readonly txId: string }
+  | { readonly type: 'CLAIM_WORLD_WAREHOUSE'; readonly nowMs: number; readonly txId: string }
+  | { readonly type: 'SELECT_ENDING'; readonly endingId: V13CanonicalEndingId; readonly playerConfirmedSelection: boolean; readonly txId: string; readonly timestamp?: number }
+  | { readonly type: 'TOGGLE_OR_TICK_AUTOMATION'; readonly config: V13AutomationConfig; readonly ctx: V13AutomationTickContext }
+  | { readonly type: 'COMBAT_COUNTER_OR_FB01'; readonly mode: 'enter_map_combat'; readonly mapId: string }
+  | { readonly type: 'COMBAT_COUNTER_OR_FB01'; readonly mode: 'run_fb01'; readonly profile: V13CombatPlayerProfile; readonly isOnlineRealRun: boolean; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'RECONCILE_SAVE_RECOVERY'; readonly resolution: 'CONFIRMED_ON_STORAGE' | 'CONFIRMED_ROLLED_BACK' };
+
+export interface V13HostDomainActionResult {
+  readonly ok: boolean;
+  readonly actionType: V13HostDomainAction['type'];
+  readonly domainService: string;
+  readonly persisted: boolean;
+  readonly hostState: GameState;
+  readonly state: Volume13State;
+  readonly feedback: V13UserFeedback;
+  readonly detail?: Record<string, unknown>;
+}
+
+function finalizeHostMutation(
+  baseHost: GameState,
+  nextV13: Volume13State,
+  actionType: V13HostDomainAction['type'],
+  domainService: string,
+  feedback: V13UserFeedback,
+  hostPersistenceAdapter?: V13HostPersistenceAdapter,
+  detail?: Record<string, unknown>
+): V13HostDomainActionResult {
+  const prep = prepareV13ForHostPersist(nextV13);
+  if (!prep.ok) {
+    return {
+      ok: false,
+      actionType,
+      domainService,
+      persisted: false,
+      hostState: baseHost,
+      state: baseHost.volume13 ?? createDefaultVolume13State(),
+      feedback: prep.feedback,
+      detail,
+    };
+  }
+  const candidateHost: GameState = { ...baseHost, volume13: prep.state };
+  if (hostPersistenceAdapter) {
+    const pRes = hostPersistenceAdapter.persistHostState(candidateHost);
+    if (!pRes.ok) {
+      return {
+        ok: false,
+        actionType,
+        domainService,
+        persisted: false,
+        hostState: baseHost,
+        state: baseHost.volume13 ?? createDefaultVolume13State(),
+        feedback: buildV13UserFeedback(
+          pRes.outcomeUnknown ? 'ERR_COMMIT_UNKNOWN' : 'ERR_V13_PERSIST_FAILED',
+          pRes.error
+        ),
+        detail,
+      };
+    }
+    return {
+      ok: true,
+      actionType,
+      domainService,
+      persisted: true,
+      hostState: candidateHost,
+      state: prep.state,
+      feedback,
+      detail,
+    };
+  }
+  return {
+    ok: true,
+    actionType,
+    domainService,
+    persisted: false,
+    hostState: candidateHost,
+    state: prep.state,
+    feedback,
+    detail,
+  };
+}
+
+/**
+ * WP-04 (D30): Unified, type-safe host-to-domain action dispatcher covering all 25 UI operations.
+ */
+export function dispatchV13HostDomainAction(
+  hostState: GameState,
+  action: V13HostDomainAction,
+  opts: {
+    readonly quarantineReadOnly?: boolean;
+    readonly hostPersistenceAdapter?: V13HostPersistenceAdapter;
+    readonly persistenceAdapter?: V13PersistenceAdapter;
+  } = {}
+): V13HostDomainActionResult {
+  const v13 = hostState.volume13 ?? createDefaultVolume13State();
+
+  if (action.type === 'RECONCILE_SAVE_RECOVERY') {
+    if (opts.hostPersistenceAdapter) {
+      const rec = confirmOrRecoverPendingHostCommit(hostState, opts.hostPersistenceAdapter);
+      const nextV13 = rec.hostState.volume13 ?? v13;
+      return {
+        ok: rec.ok,
+        actionType: action.type,
+        domainService: 'productionPersistence.confirmOrRecoverPendingHostCommit',
+        persisted: false,
+        hostState: rec.hostState,
+        state: nextV13,
+        feedback: rec.ok
+          ? buildV13UserFeedback('OK', `已核对存储状态：${rec.resolution}`)
+          : buildV13UserFeedback('ERR_COMMIT_UNKNOWN', rec.error),
+        detail: { resolution: rec.resolution },
+      };
+    }
+    const rec = reconcileV13PendingCommitGuard(v13, action.resolution);
+    return {
+      ok: rec.ok,
+      actionType: action.type,
+      domainService: 'v13HostSaveCoordinator.reconcileV13PendingCommitGuard',
+      persisted: false,
+      hostState: { ...hostState, volume13: rec.state },
+      state: rec.state,
+      feedback: rec.feedback,
+      detail: { resolution: rec.resolution },
+    };
+  }
+
+  if (opts.quarantineReadOnly) {
+    return {
+      ok: false,
+      actionType: action.type,
+      domainService: 'v13HostActionDispatcher.quarantineGuard',
+      persisted: false,
+      hostState,
+      state: v13,
+      feedback: buildV13UserFeedback('ERR_QUARANTINE_READ_ONLY'),
+    };
+  }
+
+  if (v13.pendingCommitGuard) {
+    return {
+      ok: false,
+      actionType: action.type,
+      domainService: 'v13HostActionDispatcher.commitUnknownGuard',
+      persisted: false,
+      hostState,
+      state: v13,
+      feedback: buildV13UserFeedback('ERR_COMMIT_UNKNOWN', `待核对事务 ${v13.pendingCommitGuard.txId}`),
+    };
+  }
+
+  switch (action.type) {
+    case 'FORMAL_ENTRY': {
+      const res = executeHostFormalVolume13Entry(hostState, {
+        slotId: action.slotId,
+        storage: action.storage,
+        txId: action.txId,
+        timestamp: action.timestamp,
+        playerConfirmedEntry: action.playerConfirmedEntry,
+        persistenceAdapter: opts.persistenceAdapter,
+        hostPersistenceAdapter: opts.hostPersistenceAdapter,
+      });
+      return {
+        ok: res.ok,
+        actionType: action.type,
+        domainService: 'entryService.enterVolume13Formal',
+        persisted: res.persisted,
+        hostState: res.hostState,
+        state: res.state,
+        feedback: res.feedback,
+        detail: { status: res.status, backupKey: res.backupKey, missingRequirements: res.missingRequirements },
+      };
+    }
+
+    case 'REALM_BREAKTHROUGH': {
+      const candidateHost: GameState = structuredClone(hostState);
+      const res = executeV13Breakthrough(candidateHost, {
+        targetStage: action.targetStage,
+        txId: action.txId,
+        timestamp: action.timestamp,
+        hostPersistenceAdapter: opts.hostPersistenceAdapter,
+      });
+      if (!res.ok || !res.volume13State) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'realmService.executeV13Breakthrough',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail ?? undefined),
+          detail: { status: res.status },
+        };
+      }
+      return {
+        ok: true,
+        actionType: action.type,
+        domainService: 'realmService.executeV13Breakthrough',
+        persisted: res.persistedHostAtomic,
+        hostState: candidateHost,
+        state: res.volume13State,
+        feedback: buildV13UserFeedback('OK', `已突破至 ${action.targetStage}`),
+        detail: { copperDeducted: res.copperDeducted },
+      };
+    }
+
+    case 'ENTER_MAP': {
+      const gate = checkV13MapContentGate(action.mapId);
+      if (!gate.allowed) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'explorationService.enterV13Map',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(gate.errorCode ?? 'ERR_CONTENT_PENDING', gate.reason),
+          detail: { mapId: action.mapId, mapKind: gate.mapKind, status: gate.status },
+        };
+      }
+      const res = enterV13Map(v13, {
+        mapId: action.mapId,
+        txId: action.txId,
+        timestamp: action.timestamp,
+        persistenceAdapter: opts.persistenceAdapter,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'explorationService.enterV13Map',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail ?? undefined),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'explorationService.enterV13Map',
+        buildV13UserFeedback('OK', `已进入地图 ${action.mapId}`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'EXPLORE_NODE': {
+      const gate = checkV13MapContentGate(action.mapId);
+      if (!gate.allowed) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'explorationService.exploreV13Node',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(gate.errorCode ?? 'ERR_CONTENT_PENDING', gate.reason),
+          detail: { mapId: action.mapId, nodeId: action.nodeId, rewardsMinted: 0 },
+        };
+      }
+      const res = exploreV13Node(v13, {
+        nodeId: action.nodeId,
+        mode: action.isOnline ? 'ONLINE' : 'OFFLINE',
+        txId: action.txId,
+        timestamp: action.timestamp,
+        persistenceAdapter: opts.persistenceAdapter,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'explorationService.exploreV13Node',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail ?? undefined),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'explorationService.exploreV13Node',
+        buildV13UserFeedback('OK', `已完成探索节点 ${action.nodeId}`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'SWITCH_WORLD_STATE': {
+      const res = switchV13WorldState(v13, {
+        targetWorldState: action.targetWorldState,
+        txId: action.txId,
+        timestamp: action.timestamp,
+        persistenceAdapter: opts.persistenceAdapter,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'worldStateService.switchV13WorldState',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail ?? undefined),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'worldStateService.switchV13WorldState',
+        buildV13UserFeedback('OK', `世界态已切换至 ${action.targetWorldState}`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'GROW_ANCHOR': {
+      const res = upgradeV13Anchor(v13, {
+        anchorId: action.anchorId,
+        txId: action.txId,
+        timestamp: action.timestamp,
+        persistenceAdapter: opts.persistenceAdapter,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'worldStateService.upgradeV13Anchor',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail ?? undefined),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'worldStateService.upgradeV13Anchor',
+        buildV13UserFeedback('OK', `锚点 ${action.anchorId} 成长已提交`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'CHOOSE_CAUSAL_BRANCH': {
+      const res = unlockV13CausalNode(v13, {
+        branchId: action.branchId,
+        nodeId: action.nodeId,
+        txId: action.txId,
+        timestamp: action.timestamp,
+        persistenceAdapter: opts.persistenceAdapter,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'causalService.unlockV13CausalNode',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail ?? undefined),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'causalService.unlockV13CausalNode',
+        buildV13UserFeedback('OK', `因果节点 ${action.nodeId} 已提交`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'UNLOCK_OR_UPGRADE_DAO': {
+      const res = upgradeV13DaoLevel(v13, {
+        daoId: action.daoId,
+        txId: action.txId,
+        timestamp: action.timestamp,
+        persistenceAdapter: opts.persistenceAdapter,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'daoService.upgradeV13DaoLevel',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail ?? undefined),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'daoService.upgradeV13DaoLevel',
+        buildV13UserFeedback('OK', `大道 ${action.daoId} 已进阶`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'SWITCH_BUILD_PRESET': {
+      const res = action.presetId
+        ? applyV13OfficialBuildPreset(v13, {
+            presetId: action.presetId,
+            inCombat: action.inCombat,
+            txId: action.txId,
+            timestamp: action.timestamp,
+            persistenceAdapter: opts.persistenceAdapter,
+          })
+        : setV13ActiveDaoBuild(v13, {
+            build: action.build!,
+            inCombat: action.inCombat,
+            txId: action.txId,
+            timestamp: action.timestamp,
+            persistenceAdapter: opts.persistenceAdapter,
+          });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: action.presetId
+            ? 'buildService.applyV13OfficialBuildPreset'
+            : 'buildService.setV13ActiveDaoBuild',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail ?? undefined),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        action.presetId
+          ? 'buildService.applyV13OfficialBuildPreset'
+          : 'buildService.setV13ActiveDaoBuild',
+        buildV13UserFeedback('OK', `构筑已切换为 ${action.presetId ?? '自定义构筑'}`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'RESEARCH_FUSION': {
+      const res =
+        action.kind === 'basic'
+          ? discoverAndResearchBasicFusion(v13, {
+              daoA: action.daoA,
+              daoB: action.daoB,
+              targetTier: action.targetTier,
+              txId: action.txId,
+              timestamp: action.timestamp,
+              persistenceAdapter: opts.persistenceAdapter,
+            })
+          : researchAdvancedFusion(v13, {
+              advancedFusionId: action.advancedFusionId,
+              txId: action.txId,
+              timestamp: action.timestamp,
+              persistenceAdapter: opts.persistenceAdapter,
+            });
+      const svc =
+        action.kind === 'basic'
+          ? 'fusionService.discoverAndResearchBasicFusion'
+          : 'fusionService.researchAdvancedFusion';
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: svc,
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail ?? undefined),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        svc,
+        buildV13UserFeedback('OK', '融合研究已提交'),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'GROW_AUTHORITY': {
+      const res =
+        action.mode === 'unlock'
+          ? unlockV13Authority(v13, {
+              authorityId: action.authorityId,
+              txId: action.txId,
+              timestamp: action.timestamp,
+              persistenceAdapter: opts.persistenceAdapter,
+            })
+          : upgradeV13AuthorityLevel(v13, {
+              authorityId: action.authorityId,
+              txId: action.txId,
+              timestamp: action.timestamp,
+              persistenceAdapter: opts.persistenceAdapter,
+            });
+      const svc =
+        action.mode === 'unlock'
+          ? 'authorityService.unlockV13Authority'
+          : 'authorityService.upgradeV13AuthorityLevel';
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: svc,
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail ?? undefined),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        svc,
+        buildV13UserFeedback('OK', `超脱权能 ${action.authorityId} 已更新`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'CERTIFY_SEVEN_AUTHORITY_UNIFICATION': {
+      const res = certifyV13AuthorityUnification(v13, {
+        txId: action.txId,
+        timestamp: action.timestamp,
+        persistenceAdapter: opts.persistenceAdapter,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'authorityService.certifyV13AuthorityUnification',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail ?? undefined),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'authorityService.certifyV13AuthorityUnification',
+        buildV13UserFeedback('OK', '七权归一认证已完成'),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'GROW_OR_SWITCH_DOMAIN': {
+      if (action.mode === 'upgrade') {
+        const res = upgradeTranscendDomain(v13, action.domainId, {
+          txId: action.txId,
+          timestamp: action.timestamp,
+        });
+        if (!res.ok) {
+          return {
+            ok: false,
+            actionType: action.type,
+            domainService: 'domainService.upgradeTranscendDomain',
+            persisted: false,
+            hostState,
+            state: v13,
+            feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+          };
+        }
+        return finalizeHostMutation(
+          hostState,
+          res.state,
+          action.type,
+          'domainService.upgradeTranscendDomain',
+          buildV13UserFeedback('OK', `超脱道域 ${action.domainId} 已升级`),
+          opts.hostPersistenceAdapter
+        );
+      }
+      const res = switchActiveTranscendDomain(v13, action.domainId, {
+        inActiveCombat: action.inActiveCombat,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'domainService.switchActiveTranscendDomain',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'domainService.switchActiveTranscendDomain',
+        buildV13UserFeedback('OK', `当前超脱道域已切换为 ${action.domainId ?? '无'}`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'CHALLENGE_TRUE_SELF_TRIAL': {
+      const res = runTrueSelfTrialChallenge(v13, action.trialId, action.difficulty, action.profile, {
+        txId: action.txId,
+        timestamp: action.timestamp,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'trueSelfService.runTrueSelfTrialChallenge',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+          detail: { victory: res.victory, d14Issued: res.d14Issued },
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'trueSelfService.runTrueSelfTrialChallenge',
+        buildV13UserFeedback(
+          'OK',
+          `真我试炼 ${action.trialId}（${action.difficulty}）${res.victory ? '通关' : '未胜'}${res.d14Issued ? '，已签发 D14' : ''}`
+        ),
+        opts.hostPersistenceAdapter,
+        { victory: res.victory, d14Issued: res.d14Issued, d14CompletionId: res.d14CompletionId }
+      );
+    }
+
+    case 'UPGRADE_LEGACY_STELE': {
+      const res = upgradeLegacyStele(v13, action.steleId, action.evidenceInput, {
+        txId: action.txId,
+        timestamp: action.timestamp,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'steleService.upgradeLegacyStele',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'steleService.upgradeLegacyStele',
+        buildV13UserFeedback('OK', `长生碑 ${action.steleId} 已升至 L${res.newLevel}`),
+        opts.hostPersistenceAdapter,
+        { steleId: action.steleId, newLevel: res.newLevel }
+      );
+    }
+
+    case 'ASCEND_OR_EQUIP_LEGACY_EQUIPMENT': {
+      if (action.mode === 'ascend') {
+        const res = ascendLegacyEquipment(v13, action.itemId, {
+          txId: action.txId,
+          timestamp: action.timestamp,
+        });
+        if (!res.ok) {
+          return {
+            ok: false,
+            actionType: action.type,
+            domainService: 'legacyAscensionService.ascendLegacyEquipment',
+            persisted: false,
+            hostState,
+            state: v13,
+            feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+          };
+        }
+        return finalizeHostMutation(
+          hostState,
+          res.state,
+          action.type,
+          'legacyAscensionService.ascendLegacyEquipment',
+          buildV13UserFeedback('OK', `历史装备 ${action.itemId} 升华成功`),
+          opts.hostPersistenceAdapter
+        );
+      }
+      const res = setLegacyEquipmentActive(v13, action.itemId, action.activate);
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'legacyAscensionService.setLegacyEquipmentActive',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'legacyAscensionService.setLegacyEquipmentActive',
+        buildV13UserFeedback('OK', `历史升华装备 ${action.itemId} 已${action.activate ? '启用' : '停用'}`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'DEVELOP_RECONSTRUCTED_WORLD': {
+      if (action.setActiveOnly || !action.actionType) {
+        const res = setActiveReconstructionWorld(v13, action.worldId);
+        if (!res.ok) {
+          return {
+            ok: false,
+            actionType: action.type,
+            domainService: 'worldService.setActiveReconstructionWorld',
+            persisted: false,
+            hostState,
+            state: v13,
+            feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+          };
+        }
+        return finalizeHostMutation(
+          hostState,
+          res.state,
+          action.type,
+          'worldService.setActiveReconstructionWorld',
+          buildV13UserFeedback('OK', `当前主重构世界已切换为 ${action.worldId}`),
+          opts.hostPersistenceAdapter
+        );
+      }
+      const res = performWorldDevelopmentAction(v13, action.worldId, action.actionType, {
+        txId: action.txId,
+        timestamp: action.timestamp,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'worldService.performWorldDevelopmentAction',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'worldService.performWorldDevelopmentAction',
+        buildV13UserFeedback('OK', `重构世界 ${action.worldId} 发展动作 ${action.actionType} 已提交`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'CHALLENGE_WORLD_BOSS': {
+      const res = challengeWorldBossAndCompleteWs5(v13, action.worldId, action.profile, {
+        txId: action.txId,
+        timestamp: action.timestamp,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'worldService.challengeWorldBossAndCompleteWs5',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'worldService.challengeWorldBossAndCompleteWs5',
+        buildV13UserFeedback('OK', `重构世界 ${action.worldId} 首领挑战已结算`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'EVOLVE_RECONSTRUCTED_WORLD': {
+      const res = upgradeWorldEvolutionLevel(v13, action.worldId, {
+        txId: action.txId,
+        nowMs: action.nowMs,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'worldService.upgradeWorldEvolutionLevel',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'worldService.upgradeWorldEvolutionLevel',
+        buildV13UserFeedback('OK', `重构世界 ${action.worldId} 已完成世界演化`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'SET_PASSIVE_WORLD_SLOTS': {
+      const res = setPassiveYieldWorldSlots(v13, action.worldIds, {
+        nowMs: action.nowMs,
+        txId: action.txId,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'worldService.setPassiveYieldWorldSlots',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'worldService.setPassiveYieldWorldSlots',
+        buildV13UserFeedback('OK', `挂机产出世界已更新（${res.passiveWorldIds.length}/3）`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'CLAIM_WORLD_WAREHOUSE': {
+      const res = settlePassiveReconstructedWorlds(v13, action.nowMs, {
+        txId: action.txId,
+        claimToInventory: true,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'worldSettlementService.settlePassiveReconstructedWorlds',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'worldSettlementService.settlePassiveReconstructedWorlds',
+        buildV13UserFeedback('OK', '已领取全部独立重构世界仓库产出。'),
+        opts.hostPersistenceAdapter,
+        { mintedByCurrency: res.mintedByCurrency }
+      );
+    }
+
+    case 'SELECT_ENDING': {
+      if (!action.playerConfirmedSelection) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'endingService.selectAndCommitEndingAtomic',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback('ERR_ENDING_REQUIRES_CONFIRMATION'),
+        };
+      }
+      const res = selectAndCommitEndingAtomic(v13, action.endingId, {
+        txId: action.txId,
+        playerConfirmedSelection: true,
+        timestamp: action.timestamp,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'endingService.selectAndCommitEndingAtomic',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'endingService.selectAndCommitEndingAtomic',
+        buildV13UserFeedback('OK', `已手动确认并提交结局：${action.endingId}`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'TOGGLE_OR_TICK_AUTOMATION': {
+      const tick = runV13AutomationTick(v13, action.config, action.ctx);
+      return {
+        ok: tick.ok && !tick.blockedByPolicy,
+        actionType: action.type,
+        domainService: 'v13AutomationEngine.runV13AutomationTick',
+        persisted: false,
+        hostState,
+        state: v13,
+        feedback: tick.feedback,
+        detail: {
+          executed: tick.executed,
+          blockedByPolicy: tick.blockedByPolicy,
+          authorityTriggered: tick.authorityTriggered,
+          rewardsMinted: tick.rewardsMinted,
+        },
+      };
+    }
+
+    case 'COMBAT_COUNTER_OR_FB01': {
+      if (action.mode === 'enter_map_combat') {
+        const res = startHostV13CombatOnMap(v13, action.mapId);
+        return {
+          ok: res.allowed,
+          actionType: action.type,
+          domainService: 'v13HostCombatAdapter.startHostV13CombatOnMap',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: res.feedback,
+          detail: { mapId: action.mapId, rewardsMinted: res.rewardsMinted },
+        };
+      }
+      const res = runAndCommitHostFb01Challenge(v13, action.profile, {
+        txId: action.txId,
+        isOnlineRealRun: action.isOnlineRealRun,
+        timestamp: action.timestamp,
+      });
+      if (!res.commitResult.ok || !res.commitResult.state) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'v13HostCombatAdapter.runAndCommitHostFb01Challenge',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: res.feedback,
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.commitResult.state,
+        action.type,
+        'v13HostCombatAdapter.runAndCommitHostFb01Challenge',
+        res.feedback,
+        opts.hostPersistenceAdapter
+      );
+    }
+  }
+}
+
+export interface V13UiActionCoverageEntry {
+  readonly actionType: V13HostDomainAction['type'];
+  readonly uiComponent: string;
+  readonly trigger: string;
+  readonly bridgeInterface: string;
+  readonly domainFunction: string;
+  readonly permissionCheck: string;
+  readonly txEntry: string;
+  readonly persistenceAdapter: string;
+  readonly errorFeedback: string;
+  readonly reloadRecovery: string;
+}
+
+export const V13_UI_ACTION_COVERAGE_CATALOG: readonly V13UiActionCoverageEntry[] = Object.freeze([
+  { actionType: 'FORMAL_ENTRY', uiComponent: 'V13EntryConfirmModal', trigger: 'Checkbox + 确认踏入按钮', bridgeInterface: 'executeHostFormalVolume13Entry', domainFunction: 'entryService.enterVolume13Formal', permissionCheck: 'evaluateV13EntryEligibility(GameState) -> T00/Q0', txEntry: 'txEngine(V13_FORMAL_ENTRY)', persistenceAdapter: 'V13HostPersistenceAdapter + WDCS1 PreBackup', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted GameState.volume13 + pendingCommitGuard' },
+  { actionType: 'REALM_BREAKTHROUGH', uiComponent: 'V13OverviewPage', trigger: '境界突破按钮', bridgeInterface: 'dispatchV13HostDomainAction(REALM_BREAKTHROUGH)', domainFunction: 'realmService.executeV13Breakthrough', permissionCheck: 'validateV13BreakthroughPrerequisites + Q0..Q11', txEntry: 'Full-Host Atomic Tx', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'confirmOrRecoverPendingHostCommit' },
+  { actionType: 'ENTER_MAP', uiComponent: 'V13WorldsAtlasPage', trigger: '点击地图进入按钮', bridgeInterface: 'dispatchV13HostDomainAction(ENTER_MAP)', domainFunction: 'explorationService.enterV13Map', permissionCheck: 'checkV13MapContentGate + stage/Q', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'ERR_CONTENT_PENDING / ERR_FORBIDDEN_MAP_ID', reloadRecovery: 'PENDING_CONTENT zero mutation' },
+  { actionType: 'EXPLORE_NODE', uiComponent: 'V13WorldsAtlasPage', trigger: '探索节点按钮', bridgeInterface: 'dispatchV13HostDomainAction(EXPLORE_NODE)', domainFunction: 'explorationService.exploreV13Node', permissionCheck: 'checkV13MapContentGate + onlineOnly', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'ERR_CONTENT_PENDING', reloadRecovery: 'PENDING_CONTENT zero reward' },
+  { actionType: 'SWITCH_WORLD_STATE', uiComponent: 'V13CausalTreePage', trigger: '界态切换按钮(present/past/future/void)', bridgeInterface: 'dispatchV13HostDomainAction(SWITCH_WORLD_STATE)', domainFunction: 'worldStateService.switchV13WorldState', permissionCheck: 'Q0..Q8 + worldState permission', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted worldExploration.currentWorldState' },
+  { actionType: 'GROW_ANCHOR', uiComponent: 'V13CausalTreePage', trigger: '锚点升级按钮(ANCHOR-01..04)', bridgeInterface: 'dispatchV13HostDomainAction(GROW_ANCHOR)', domainFunction: 'worldStateService.upgradeV13Anchor', permissionCheck: 'Q2+ & currency check', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted worldExploration.anchorLevels' },
+  { actionType: 'CHOOSE_CAUSAL_BRANCH', uiComponent: 'V13CausalTreePage', trigger: '因果分支解锁按钮', bridgeInterface: 'dispatchV13HostDomainAction(CHOOSE_CAUSAL_BRANCH)', domainFunction: 'causalService.unlockV13CausalNode', permissionCheck: 'Q4+ & canon guard', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted causalTree.unlockedNodeIds' },
+  { actionType: 'UNLOCK_OR_UPGRADE_DAO', uiComponent: 'V13DaoHallPage', trigger: '大道进阶按钮(DAO-01..09)', bridgeInterface: 'dispatchV13HostDomainAction(UNLOCK_OR_UPGRADE_DAO)', domainFunction: 'daoService.upgradeV13DaoLevel', permissionCheck: 'Q2+ & dao insight/currency', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted daosAndFusions.daoLevels' },
+  { actionType: 'SWITCH_BUILD_PRESET', uiComponent: 'V13DaoHallPage', trigger: '构筑预设切换按钮(BP-01..06)', bridgeInterface: 'dispatchV13HostDomainAction(SWITCH_BUILD_PRESET)', domainFunction: 'buildService.applyV13OfficialBuildPreset', permissionCheck: 'Q2+ & out-of-combat check', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted daosAndFusions.activeBuild' },
+  { actionType: 'RESEARCH_FUSION', uiComponent: 'V13DaoHallPage', trigger: '融合研究按钮', bridgeInterface: 'dispatchV13HostDomainAction(RESEARCH_FUSION)', domainFunction: 'fusionService.discoverAndResearchBasicFusion / researchAdvancedFusion', permissionCheck: 'Q2+ & Dao tier', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted unlockedBasicFusions / unlockedAdvancedFusions' },
+  { actionType: 'GROW_AUTHORITY', uiComponent: 'V13AuthorityHallPage', trigger: '权能解锁/升级按钮', bridgeInterface: 'dispatchV13HostDomainAction(GROW_AUTHORITY)', domainFunction: 'authorityService.unlockV13Authority / upgradeV13AuthorityLevel', permissionCheck: 'Q4+ & authority prereq', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted authoritiesAndProofs.authorityLevels' },
+  { actionType: 'CERTIFY_SEVEN_AUTHORITY_UNIFICATION', uiComponent: 'V13AuthorityHallPage', trigger: '七权归一认证按钮', bridgeInterface: 'dispatchV13HostDomainAction(CERTIFY_SEVEN_AUTHORITY_UNIFICATION)', domainFunction: 'authorityService.certifyV13AuthorityUnification', permissionCheck: '7 authorities A3+', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted unificationCertCompleted' },
+  { actionType: 'GROW_OR_SWITCH_DOMAIN', uiComponent: 'V13AuthorityHallPage', trigger: '超脱道域升级/切换按钮', bridgeInterface: 'dispatchV13HostDomainAction(GROW_OR_SWITCH_DOMAIN)', domainFunction: 'domainService.upgradeTranscendDomain / switchActiveTranscendDomain', permissionCheck: 'Q8+ & out-of-combat switch', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted domainsState' },
+  { actionType: 'CHALLENGE_TRUE_SELF_TRIAL', uiComponent: 'V13TrueSelfHallPage', trigger: '真我试炼挑战按钮', bridgeInterface: 'dispatchV13HostDomainAction(CHALLENGE_TRUE_SELF_TRIAL)', domainFunction: 'trueSelfService.runTrueSelfTrialChallenge', permissionCheck: 'Q6+ & trial stage/diff', txEntry: 'txEngine + D14', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted trueSelfAndSteles.clearedTrialIds + D14' },
+  { actionType: 'UPGRADE_LEGACY_STELE', uiComponent: 'V13TrueSelfHallPage', trigger: '长生碑点亮/升级按钮', bridgeInterface: 'dispatchV13HostDomainAction(UPGRADE_LEGACY_STELE)', domainFunction: 'steleService.upgradeLegacyStele', permissionCheck: 'Historical 3-tier evidence', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted trueSelfAndSteles.steleLevels' },
+  { actionType: 'ASCEND_OR_EQUIP_LEGACY_EQUIPMENT', uiComponent: 'V13TrueSelfHallPage', trigger: '历史装备升华/启停按钮', bridgeInterface: 'dispatchV13HostDomainAction(ASCEND_OR_EQUIP_LEGACY_EQUIPMENT)', domainFunction: 'legacyAscensionService.ascendLegacyEquipment / setLegacyEquipmentActive', permissionCheck: 'Max 5 active cap', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted ringPolicyAndLegacyAscension' },
+  { actionType: 'DEVELOP_RECONSTRUCTED_WORLD', uiComponent: 'V13WorldHubPage', trigger: '重构世界切换/发展按钮(RW01..06)', bridgeInterface: 'dispatchV13HostDomainAction(DEVELOP_RECONSTRUCTED_WORLD)', domainFunction: 'worldService.setActiveReconstructionWorld / performWorldDevelopmentAction', permissionCheck: 'Q7+ / T12', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted reconstructedWorlds' },
+  { actionType: 'CHALLENGE_WORLD_BOSS', uiComponent: 'V13WorldHubPage', trigger: '世界首领挑战按钮', bridgeInterface: 'dispatchV13HostDomainAction(CHALLENGE_WORLD_BOSS)', domainFunction: 'worldService.challengeWorldBossAndCompleteWs5', permissionCheck: 'WS4 + combat check', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted worldBossCleared' },
+  { actionType: 'EVOLVE_RECONSTRUCTED_WORLD', uiComponent: 'V13WorldHubPage', trigger: '世界演化升级按钮', bridgeInterface: 'dispatchV13HostDomainAction(EVOLVE_RECONSTRUCTED_WORLD)', domainFunction: 'worldService.upgradeWorldEvolutionLevel', permissionCheck: 'WS5 + material check', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted evolutionLevel' },
+  { actionType: 'SET_PASSIVE_WORLD_SLOTS', uiComponent: 'V13WorldHubPage', trigger: '被动世界槽位配置按钮(上限3)', bridgeInterface: 'dispatchV13HostDomainAction(SET_PASSIVE_WORLD_SLOTS)', domainFunction: 'worldService.setPassiveYieldWorldSlots', permissionCheck: 'WS5 + max 3 cap', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted passiveWorldIds' },
+  { actionType: 'CLAIM_WORLD_WAREHOUSE', uiComponent: 'V13WorldHubPage', trigger: '领取独立世界仓库产出按钮', bridgeInterface: 'dispatchV13HostDomainAction(CLAIM_WORLD_WAREHOUSE)', domainFunction: 'worldSettlementService.settlePassiveReconstructedWorlds', permissionCheck: '72h cap & conservation', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted currencies + remainderMsByCurrency' },
+  { actionType: 'SELECT_ENDING', uiComponent: 'V13WorldHubPage', trigger: '三大结局手动确认按钮', bridgeInterface: 'dispatchV13HostDomainAction(SELECT_ENDING)', domainFunction: 'endingService.selectAndCommitEndingAtomic', permissionCheck: 'playerConfirmedSelection + eligibility', txEntry: 'txEngine', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'persisted endingsAndAchievements' },
+  { actionType: 'TOGGLE_OR_TICK_AUTOMATION', uiComponent: 'V13AuthorityHallPage', trigger: '自动化策略切换与启停按钮', bridgeInterface: 'dispatchV13HostDomainAction(TOGGLE_OR_TICK_AUTOMATION)', domainFunction: 'v13AutomationEngine.runV13AutomationTick', permissionCheck: '7 forbidden actions + PENDING_CONTENT block', txEntry: 'Policy-guarded tick', persistenceAdapter: 'Non-mutating or guarded', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'Zero forbidden mutation' },
+  { actionType: 'COMBAT_COUNTER_OR_FB01', uiComponent: 'V13CombatHudPanel / V13Fb01Modal', trigger: '战斗反制 / FB01 挑战按钮', bridgeInterface: 'dispatchV13HostDomainAction(COMBAT_COUNTER_OR_FB01)', domainFunction: 'v13HostCombatAdapter.startHostV13CombatOnMap / runAndCommitHostFb01Challenge', permissionCheck: 'Online-only FB01 + Q11 + T12', txEntry: 'fb01Engine atomic commit', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'recoverFb01AfterReload' },
+  { actionType: 'RECONCILE_SAVE_RECOVERY', uiComponent: 'V13FeedbackBanner', trigger: 'COMMIT_UNKNOWN 核对恢复按钮', bridgeInterface: 'dispatchV13HostDomainAction(RECONCILE_SAVE_RECOVERY)', domainFunction: 'productionPersistence.confirmOrRecoverPendingHostCommit', permissionCheck: 'pendingCommitGuard present', txEntry: 'Storage read-back reconciliation', persistenceAdapter: 'V13HostPersistenceAdapter', errorFeedback: 'V13FeedbackBanner', reloadRecovery: 'Restores committed or clears guard' },
+]);

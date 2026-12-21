@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-12-21T10:56:52.444Z",
+  "stage": "XIII-IMPL-5-R1",
+  "authorizedScope": "IMPL-5-R1_ONLY",
+  "closedIssues": [
+    "P0-01",
+    "P1-01",
+    "P1-02",
+    "P1-03",
+    "P2-01"
+  ],
+  "contractsSatisfied": [
+    "D27",
+    "D28",
+    "D29",
+    "D30"
+  ],
+  "browserE2ESummary": {
+    "zeroConsoleErrors": true,
+    "zeroPageErrors": true,
+    "scenarioAPassed": true,
+    "scenarioBPassed": false,
+    "scenarioCPassed": false,
+    "allFiveViewportsPassed": true
+  },
+  "browserE2EPassed": false,
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "allEightChaptersStatus": "PENDING_CONTENT",
+  "regressionSummary": [
+    {
+      "id": "build",
+      "exitCode": 0,
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "tsErrors": null
+    },
+    {
+      "id": "lint",
+      "exitCode": 1,
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "tsErrors": 147
+    },
+    {
+      "id": "save_safety",
+      "exitCode": 0,
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "tsErrors": null
+    },
+    {
+      "id": "historical_baselines",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "tsErrors": null
+    },
+    {
+      "id": "current_gates",
+      "exitCode": 1,
+      "tests": 300,
+      "pass": 281,
+      "fail": 19,
+      "tsErrors": null
+    },
+    {
+      "id": "v13_gates",
+      "exitCode": 0,
+      "tests": 602,
+      "pass": 602,
+      "fail": 0,
+      "tsErrors": null
+    },
+    {
+      "id": "v12_closure",
+      "exitCode": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "tsErrors": null
+    },
+    {
+      "id": "full_test",
+      "exitCode": 1,
+      "tests": 405,
+      "pass": 368,
+      "fail": 37,
+      "tsErrors": null
+    }
+  ],
+  "readyForGptReview": true
+}

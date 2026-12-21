@@ -36,6 +36,7 @@ import { SeaOfRealmsView } from './components/SeaOfRealmsView';
 import { UltimateAncientLandView } from './components/UltimateAncientLandView';
 import { AboveHeavensView } from './components/AboveHeavensView';
 import { Volume12View } from './components/Volume12View';
+import { canAutoSaveOverwriteV13State } from './game/volume13';
 const Volume13Root = React.lazy(() => import('./components/volume13/Volume13Root'));
 import { isV12C06MapId } from './game/data/volume12Content06FrozenData';
 import {
@@ -668,6 +669,13 @@ export default function App() {
         return {
           ok: false,
           reason: 'guard_blocked_reset_transaction_in_progress',
+          blockedByGuard: true,
+        };
+      }
+      if (!canAutoSaveOverwriteV13State(st.volume13).allowed) {
+        return {
+          ok: false,
+          reason: 'guard_blocked_v13_commit_unknown',
           blockedByGuard: true,
         };
       }
@@ -4968,8 +4976,16 @@ export default function App() {
         {activeTab === 'volume13' && pzModEnabled && (
           <React.Suspense fallback={<div className="p-6 text-sm text-[#E2C896]">正在加载【超脱诸世】模块…</div>}>
             <Volume13Root
+              hostState={gameState}
+              slotId={activeSlotId}
               v13State={gameState.volume13}
-              v12Completed={Boolean(gameState.volume12 || gameState.volume13?.unlocked)}
+              onCommitHostState={(nextHost, feedback) => {
+                mutateGame((d) => {
+                  Object.assign(d, nextHost);
+                  persistIfFormal(d);
+                });
+                showToast(feedback.message);
+              }}
               onCommitV13State={(nextV13, feedback) => {
                 mutateGame((d) => {
                   d.volume13 = nextV13;

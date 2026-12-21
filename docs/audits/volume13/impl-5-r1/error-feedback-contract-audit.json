@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-21T10:46:44.717Z",
+  "unifiedErrorFeedbackModule": "src/game/volume13/host/v13ErrorFeedback.ts",
+  "noSilentUiFailures": true,
+  "verifiedCodes": [
+    "V12_NOT_COMPLETED",
+    "BACKUP_REQUIRED",
+    "AUTHORITY_INSUFFICIENT",
+    "CONTENT_NOT_IMPLEMENTED",
+    "MAP_ID_FORBIDDEN"
+  ],
+  "status": "PASSED"
+}

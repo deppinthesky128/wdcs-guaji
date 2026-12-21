@@ -53,11 +53,89 @@ import {
   createHostPreV13Backup,
   inspectHostWdcs1V13Import,
   V13_CONTENT_INTEGRATION_CONTRACTS,
+  V13_HIDDEN_MAP_ENTRIES,
   checkV13ContentStageGate,
   checkV13MapContentGate,
+  executeHostFormalVolume13Entry,
   buildV13UserFeedback,
   getV13ErrorFeedbackCatalogKeys,
 } from './volume13';
+import { createInitialGameState } from './systems/saveSystem';
+import type { GameState, Volume12AncestorRecord } from './types';
+
+function makeV12CompletedHostForImpl5(): GameState {
+  const NOW = 1700000000000;
+  const g = createInitialGameState('Impl5V12Hero', { now: NOW });
+  g.realmIndex = 29;
+  g.copper = 500_000;
+  const ancestorsTracker: Record<string, Volume12AncestorRecord> = {};
+  for (let i = 1; i <= 10; i++) {
+    ancestorsTracker[`anc_${i}`] = {
+      suppressedCount: 2,
+      revivalObservedCount: 1,
+      permanentlyTerminated: true,
+      lifecycleVersion: 2,
+      permanentlyTerminatedAt: NOW - 1000,
+    };
+  }
+  g.volume12 = {
+    enteredAt: NOW - 100_000,
+    r29InternalTier: 10,
+    r29StageId: 'r29_jidao_steady',
+    xiandiInternalSubStage: 'peak',
+    jidaoSubStage: 'steady',
+    daoTraceInsight: 150,
+    daoTraceSourcesRecorded: [],
+    authorityLevel: 'P10',
+    completedChannels: { soulRiver: true, emperorTomb: true, fourPoles: true },
+    v12Corruption: 0,
+    v12CorruptionLastSettledAt: NOW - 1000,
+    primordialResearch: {
+      l1Fragments: 10,
+      l2HighDensitySamples: 10,
+      plateauConsciousnessStudied: true,
+      revivalMechanismCracked: true,
+      altarNodesLocated: true,
+      consciousnessInterferenceBlocked: true,
+      netherworldEvidenceFound: true,
+      studiedNodes: [],
+    },
+    anlanState: {
+      xiandiDefeated: true,
+      enteredMist: true,
+      jidaoDefeated: true,
+      darkMarkObtained: true,
+      altarProtectorCleared: true,
+    },
+    tenFiendsDefeated: [],
+    ancestorsTracker,
+    altarFinalBattle: {
+      active: false,
+      route: 'sages',
+      nodesRemaining: [false, false, false, false],
+      nodeHp: [0, 0, 0, 0],
+      sourceBreakWindowSec: 0,
+      interferenceBlocked: true,
+      ancestorsTerminated: true,
+      retreatCount: 0,
+      triggeredAt: NOW - 5000,
+    },
+    endingReached: 'shatter_origin',
+    endingHistory: ['shatter_origin'],
+    endingLocked: true,
+    copperCoffinLordPrereqUnlocked: true,
+  } as unknown as GameState['volume12'];
+  return g;
+}
+
+function makeMemStorageForImpl5() {
+  const map = new Map<string, string>();
+  return {
+    getItem: (k: string) => map.get(k) ?? null,
+    setItem: (k: string, v: string) => { map.set(k, v); },
+    removeItem: (k: string) => { map.delete(k); },
+  };
+}
 
 function makeUnlockedV13State(overrides: Partial<Volume13State> = {}): Volume13State {
   const base = createDefaultVolume13State();
@@ -727,7 +805,8 @@ test('IMPL5-048 [WP-02]: Pre-V12 player sees entryVisible=false and all 7 pages 
 });
 
 test('IMPL5-049 [WP-02]: V12-completed but not yet manually entered requires explicit entry modal', () => {
-  const vm = buildV13UiViewModel(createDefaultVolume13State(), { v12Completed: true });
+  const host = makeV12CompletedHostForImpl5();
+  const vm = buildV13UiViewModel(createDefaultVolume13State(), { hostGameState: host });
   assert.equal(vm.entryVisible, true);
   assert.equal(vm.entryUnlocked, false);
   assert.equal(vm.requiresExplicitEntryModal, true);
@@ -754,7 +833,7 @@ test('IMPL5-052 [WP-02]: Q7+ player unlocks all 7 official pages', () => {
   assert.equal(nav.every((p) => p.accessible), true);
 });
 
-test('IMPL5-053 [WP-03]: CONFIRM_MANUAL_ENTRY rejected when v12Completed=false', () => {
+test('IMPL5-053 [WP-03]: CONFIRM_MANUAL_ENTRY direct mutation is unconditionally forbidden (D28)', () => {
   const res = dispatchV13HostIntent(createDefaultVolume13State(), {
     type: 'CONFIRM_MANUAL_ENTRY',
     v12Completed: false,
@@ -762,7 +841,7 @@ test('IMPL5-053 [WP-03]: CONFIRM_MANUAL_ENTRY rejected when v12Completed=false',
     backupVerified: true,
   });
   assert.equal(res.ok, false);
-  assert.equal(res.feedback.code, 'ERR_V13_NOT_UNLOCKED');
+  assert.equal(res.feedback.code, 'ERR_V13_DIRECT_ENTRY_MUTATION_FORBIDDEN');
 });
 
 test('IMPL5-054 [WP-03]: CONFIRM_MANUAL_ENTRY rejected when playerConfirmedEntry=false or backupVerified=false', () => {
@@ -783,15 +862,19 @@ test('IMPL5-054 [WP-03]: CONFIRM_MANUAL_ENTRY rejected when playerConfirmedEntry
   assert.equal(r1.feedback.code, 'ERR_ENTRY_REQUIRES_EXPLICIT_CONFIRMATION');
 });
 
-test('IMPL5-055 [WP-03]: CONFIRM_MANUAL_ENTRY succeeds when all 3 conditions are satisfied', () => {
-  const res = dispatchV13HostIntent(createDefaultVolume13State(), {
-    type: 'CONFIRM_MANUAL_ENTRY',
-    v12Completed: true,
+test('IMPL5-055 [WP-03]: Formal entry succeeds only via executeHostFormalVolume13Entry to T00/Q0 (D28)', () => {
+  const host = makeV12CompletedHostForImpl5();
+  const res = executeHostFormalVolume13Entry(host, {
+    slotId: 'slot_1',
+    storage: makeMemStorageForImpl5(),
+    txId: 'tx_impl5_055',
+    timestamp: 1700000000000,
     playerConfirmedEntry: true,
-    backupVerified: true,
   });
   assert.equal(res.ok, true);
   assert.equal(res.state.unlocked, true);
+  assert.equal(res.state.realmStage, 'T00');
+  assert.equal(res.state.authorityTier, 'Q0');
 });
 
 test('IMPL5-056 [WP-03]: quarantineReadOnly blocks all host intents cleanly', () => {
@@ -1142,19 +1225,23 @@ for (let c = 0; c < V13_CONTENT_INTEGRATION_CONTRACTS.length; c++) {
 // ============================================================================
 // WP-24: 8 Host Integration Closed Loops A..H (10 tests)
 // ============================================================================
-test('IMPL5-097 [Loop A]: Pre-V13 backup -> manual entry confirm -> V13 unlocked with Q1 & 7-page nav', () => {
+test('IMPL5-097 [Loop A]: Pre-V13 backup -> formal entry confirm -> V13 unlocked with T00/Q0 & Q0 overview/atlas nav', () => {
+  const host = makeV12CompletedHostForImpl5();
   const loaded = loadOrMigrateV13FromHostSave({ version: 12 });
   assert.equal(loaded.state.unlocked, false);
-  const entered = dispatchV13HostIntent(loaded.state, {
-    type: 'CONFIRM_MANUAL_ENTRY',
-    v12Completed: true,
+  const entered = executeHostFormalVolume13Entry(host, {
+    slotId: 'slot_1',
+    storage: makeMemStorageForImpl5(),
+    txId: 'tx_impl5_097',
+    timestamp: 1700000000100,
     playerConfirmedEntry: true,
-    backupVerified: true,
   });
   assert.equal(entered.ok, true);
   assert.equal(entered.state.unlocked, true);
-  const vm = buildV13UiViewModel(entered.state, { v12Completed: true });
+  assert.equal(entered.state.authorityTier, 'Q0');
+  const vm = buildV13UiViewModel(entered.state, { hostGameState: entered.hostState });
   assert.equal(vm.pages.find((p) => p.id === 'overview')?.accessible, true);
+  assert.equal(vm.pages.find((p) => p.id === 'worlds_atlas')?.accessible, true);
 });
 
 test('IMPL5-098 [Loop B]: Permission escalation Q1 -> Q4 -> Q7 progressively unlocks all 7 official pages', () => {
@@ -1258,12 +1345,17 @@ test('IMPL5-104 [Loop H]: COMMIT_UNKNOWN -> blocked intents -> manual reconcilia
   assert.equal(prep.sizeReport.withinCandidateTarget, true);
 });
 
-test('IMPL5-105 [WP-23]: All 40 official map IDs XIII-01..XIII-40 are covered by CONTENT-01..08 contracts', () => {
-  const allMaps = V13_CONTENT_INTEGRATION_CONTRACTS.flatMap((c) => c.mapIds);
-  assert.equal(allMaps.length, 40);
-  for (let i = 1; i <= 40; i++) {
+test('IMPL5-105 [WP-23]: Exact 32 official maps (XIII-01..32) + 8 hidden maps (XIII-H01..H08) covered by CONTENT-01..08 contracts (D27)', () => {
+  const allOfficialMaps = V13_CONTENT_INTEGRATION_CONTRACTS.flatMap((c) => c.mapIds);
+  assert.equal(allOfficialMaps.length, 32);
+  for (let i = 1; i <= 32; i++) {
     const id = `XIII-${String(i).padStart(2, '0')}`;
-    assert.ok(allMaps.includes(id), `Missing ${id}`);
+    assert.ok(allOfficialMaps.includes(id), `Missing official map ${id}`);
+  }
+  assert.equal(V13_HIDDEN_MAP_ENTRIES.length, 8);
+  for (let i = 1; i <= 8; i++) {
+    const id = `XIII-H${String(i).padStart(2, '0')}`;
+    assert.ok(V13_HIDDEN_MAP_ENTRIES.some((h) => h.mapId === id), `Missing hidden map ${id}`);
   }
 });
 

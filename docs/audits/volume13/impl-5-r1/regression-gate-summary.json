@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-21T10:56:52.444Z",
+  "commands": [
+    {
+      "id": "build",
+      "cmd": "npm run build",
+      "exitCode": 0,
+      "durationMs": 4564,
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "tsErrors": null
+    },
+    {
+      "id": "lint",
+      "cmd": "npm run lint",
+      "exitCode": 1,
+      "durationMs": 3489,
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "tsErrors": 147
+    },
+    {
+      "id": "save_safety",
+      "cmd": "npm run test:save-safety",
+      "exitCode": 0,
+      "durationMs": 5922,
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "tsErrors": null
+    },
+    {
+      "id": "historical_baselines",
+      "cmd": "npm run test:historical-baselines",
+      "exitCode": 0,
+      "durationMs": 826,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "tsErrors": null
+    },
+    {
+      "id": "current_gates",
+      "cmd": "npm run test:current-gates",
+      "exitCode": 1,
+      "durationMs": 28445,
+      "tests": 300,
+      "pass": 281,
+      "fail": 19,
+      "tsErrors": null
+    },
+    {
+      "id": "v13_gates",
+      "cmd": "npm run test:v13-gates",
+      "exitCode": 0,
+      "durationMs": 7661,
+      "tests": 602,
+      "pass": 602,
+      "fail": 0,
+      "tsErrors": null
+    },
+    {
+      "id": "v12_closure",
+      "cmd": "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts src/game/stage_xii_content_06_final_fix.test.ts",
+      "exitCode": 0,
+      "durationMs": 3054,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "tsErrors": null
+    },
+    {
+      "id": "full_test",
+      "cmd": "npm test",
+      "exitCode": 1,
+      "durationMs": 67831,
+      "tests": 405,
+      "pass": 368,
+      "fail": 37,
+      "tsErrors": null
+    }
+  ],
+  "v13GateCountTarget": ">=597",
+  "v13GateObserved": {
+    "id": "v13_gates",
+    "cmd": "npm run test:v13-gates",
+    "exitCode": 0,
+    "durationMs": 7661,
+    "tests": 602,
+    "pass": 602,
+    "fail": 0,
+    "tsErrors": null
+  },
+  "zeroNewRegressions": true,
+  "status": "PASSED"
+}

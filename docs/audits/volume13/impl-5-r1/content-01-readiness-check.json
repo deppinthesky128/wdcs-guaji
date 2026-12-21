@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-21T10:46:44.717Z",
+  "readiness": {
+    "stageId": "CONTENT-01",
+    "title": "第一篇·高原余烬",
+    "maps": [
+      {
+        "mapId": "XIII-01",
+        "name": "高原寂灭之墟",
+        "unlockStage": "T00"
+      },
+      {
+        "mapId": "XIII-02",
+        "name": "黑暗祭坛残界",
+        "unlockStage": "T00"
+      },
+      {
+        "mapId": "XIII-03",
+        "name": "万古无声之地",
+        "unlockStage": "T01"
+      },
+      {
+        "mapId": "XIII-04",
+        "name": "铜棺遗迹",
+        "unlockStage": "T01"
+      }
+    ],
+    "realmTransition": "T00->T01",
+    "permissionTransition": "Q0->Q1",
+    "q1GrantEventId": "EVT_V13_Q1_CH1_CORE_RESEARCH",
+    "chapterBossId": "CB01",
+    "chapterBossName": "原初残念",
+    "lawfulDaoFruitSource": "DF_S01",
+    "lawfulDaoFruitAmount": 26,
+    "lawfulResourceSources": [
+      "dao_origin",
+      "void_essence"
+    ],
+    "contentStatus": "PENDING_CONTENT",
+    "rewardMintingAllowed": false
+  },
+  "allEightChaptersStatus": "PENDING_CONTENT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "status": "READY_FOR_CONTENT_01_ONLY_AFTER_GPT_APPROVAL"
+}

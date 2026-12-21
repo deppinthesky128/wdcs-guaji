@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-21T10:46:44.717Z",
+  "contract": "D29",
+  "issueClosed": "P1-02",
+  "q0CycleDeadlockResolved": true,
+  "q0AccessiblePages": [
+    null,
+    null
+  ],
+  "matrixAtQ0": [
+    {
+      "id": "overview",
+      "label": "超脱总览",
+      "shortLabel": "总览",
+      "requiredPermission": "Q0",
+      "accessible": true,
+      "actionPermitted": true,
+      "readOnlyPreviewAllowed": true,
+      "readOnlyPreview": false,
+      "lockReason": null
+    },
+    {
+      "id": "worlds_atlas",
+      "label": "诸世图鉴",
+      "shortLabel": "诸世",
+      "requiredPermission": "Q0",
+      "accessible": true,
+      "actionPermitted": true,
+      "readOnlyPreviewAllowed": true,
+      "readOnlyPreview": false,
+      "lockReason": null
+    },
+    {
+      "id": "dao_hall",
+      "label": "大道殿",
+      "shortLabel": "大道",
+      "requiredPermission": "Q2",
+      "accessible": false,
+      "actionPermitted": false,
+      "readOnlyPreviewAllowed": true,
+      "readOnlyPreview": true,
+      "lockReason": "操作需权限 Q2（当前 Q0，仅开放目标只读预览）"
+    },
+    {
+      "id": "causal_tree",
+      "label": "因果树",
+      "shortLabel": "因果",
+      "requiredPermission": "Q4",
+      "accessible": false,
+      "actionPermitted": false,
+      "readOnlyPreviewAllowed": true,
+      "readOnlyPreview": true,
+      "lockReason": "操作需权限 Q4（当前 Q0，仅开放目标只读预览）"
+    },
+    {
+      "id": "authority_hall",
+      "label": "权能殿",
+      "shortLabel": "权能",
+      "requiredPermission": "Q4",
+      "accessible": false,
+      "actionPermitted": false,
+      "readOnlyPreviewAllowed": true,
+      "readOnlyPreview": true,
+      "lockReason": "操作需权限 Q4（当前 Q0，仅开放目标只读预览）"
+    },
+    {
+      "id": "true_self_hall",
+      "label": "真我殿",
+      "shortLabel": "真我",
+      "requiredPermission": "Q6",
+      "accessible": false,
+      "actionPermitted": false,
+      "readOnlyPreviewAllowed": true,
+      "readOnlyPreview": true,
+      "lockReason": "操作需权限 Q6（当前 Q0，仅开放目标只读预览）"
+    },
+    {
+      "id": "world_hub",
+      "label": "诸世中枢",
+      "shortLabel": "中枢",
+      "requiredPermission": "Q7",
+      "accessible": false,
+      "actionPermitted": false,
+      "readOnlyPreviewAllowed": true,
+      "readOnlyPreview": true,
+      "lockReason": "操作需权限 Q7（当前 Q0，仅开放目标只读预览）"
+    }
+  ],
+  "domainHardEnforcementOnLockedPreview": true,
+  "status": "PASSED"
+}

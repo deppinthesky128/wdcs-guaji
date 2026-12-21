@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-21T10:56:52.444Z",
+  "buildResult": {
+    "id": "build",
+    "cmd": "npm run build",
+    "exitCode": 0,
+    "durationMs": 4564,
+    "tests": null,
+    "pass": null,
+    "fail": null,
+    "tsErrors": null
+  },
+  "lazyChunkVerified": true,
+  "status": "PASSED"
+}

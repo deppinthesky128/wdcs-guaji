@@ -1,0 +1,110 @@
+{
+  "stage": "XIII-IMPL-5-R1",
+  "reproducedOnParentCommit": "d2ef8c0a2eafa3a8422d7a836be8b153f3422161",
+  "reproducedOnParentTree": "a8f29464d7b33e4701943f5c6e04913a6d9faab2",
+  "reproducedBeforeSourceModification": true,
+  "risks": [
+    {
+      "riskId": "P0-01",
+      "severity": "P0",
+      "reproduced": true,
+      "observedEvidence": {
+        "ok": true,
+        "unlocked": true,
+        "realmStage": "T00",
+        "authorityTier": "Q1",
+        "bypassedFormalEntryService": true,
+        "trustedCallerBooleans": [
+          "v12Completed",
+          "backupVerified"
+        ]
+      }
+    },
+    {
+      "riskId": "P1-01",
+      "severity": "P1",
+      "reproduced": true,
+      "observedEvidence": {
+        "content01Maps": [
+          "XIII-01",
+          "XIII-02",
+          "XIII-03",
+          "XIII-04",
+          "XIII-05"
+        ],
+        "content08Maps": [
+          "XIII-32",
+          "XIII-33",
+          "XIII-34",
+          "XIII-35",
+          "XIII-36",
+          "XIII-37",
+          "XIII-38",
+          "XIII-39",
+          "XIII-40"
+        ],
+        "forbiddenXiii33To40": [
+          "XIII-33",
+          "XIII-34",
+          "XIII-35",
+          "XIII-36",
+          "XIII-37",
+          "XIII-38",
+          "XIII-39",
+          "XIII-40"
+        ],
+        "totalContractMaps": 40,
+        "hiddenMapsMissingFromContract": true
+      }
+    },
+    {
+      "riskId": "P1-02",
+      "severity": "P1",
+      "reproduced": true,
+      "observedEvidence": {
+        "overviewRequiredPermission": "Q1",
+        "worldsAtlasRequiredPermission": "Q1",
+        "overviewAccessibleAtLegalQ0": false,
+        "worldsAtlasAccessibleAtLegalQ0": false,
+        "circularGateDeadlockConfirmed": true
+      }
+    },
+    {
+      "riskId": "P1-03",
+      "severity": "P1",
+      "reproduced": true,
+      "observedEvidence": {
+        "originalIntentCount": 5,
+        "uiPageInteractiveHandlerCounts": {
+          "V13AuthorityHallPage.tsx": 0,
+          "V13CausalTreePage.tsx": 0,
+          "V13DaoHallPage.tsx": 0,
+          "V13OverviewPage.tsx": 0,
+          "V13TrueSelfHallPage.tsx": 0,
+          "V13WorldHubPage.tsx": 6,
+          "V13WorldsAtlasPage.tsx": 0
+        }
+      }
+    },
+    {
+      "riskId": "P2-01",
+      "severity": "P2",
+      "reproduced": true,
+      "observedEvidence": {
+        "impl5LoopAuditFiles": [
+          "host-integration-closed-loops.json"
+        ],
+        "missingTrueSelfSteleResonanceLoop": true
+      }
+    },
+    {
+      "riskId": "ENV-01",
+      "severity": "ENV",
+      "reproduced": true,
+      "observedEvidence": {
+        "parentRunnerHadBrowserBinary": false,
+        "remediationInR1": "Playwright Chromium 161.0.8219.4 installed in external R:/wdcs/.pw-runner for real browser verification"
+      }
+    }
+  ]
+}

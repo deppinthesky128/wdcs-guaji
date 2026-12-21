@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-21T10:56:39.867Z",
+  "browserEngine": "chromium",
+  "browserVersion": "161.0.8219.4",
+  "viewports": [
+    {
+      "viewport": "390x844",
+      "width": 390,
+      "height": 844,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "horizontalOverflowPx": 0,
+      "passedOverflowCheck": true,
+      "screenshotRelativePath": "docs/audits/volume13/impl-5-r1/screenshots/v13_390x844.png",
+      "screenshotBytes": 127923
+    },
+    {
+      "viewport": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "innerWidth": 768,
+      "scrollWidth": 768,
+      "horizontalOverflowPx": 0,
+      "passedOverflowCheck": true,
+      "screenshotRelativePath": "docs/audits/volume13/impl-5-r1/screenshots/v13_768x1024.png",
+      "screenshotBytes": 160745
+    },
+    {
+      "viewport": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "horizontalOverflowPx": 0,
+      "passedOverflowCheck": true,
+      "screenshotRelativePath": "docs/audits/volume13/impl-5-r1/screenshots/v13_1280x720.png",
+      "screenshotBytes": 244939
+    },
+    {
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "horizontalOverflowPx": 0,
+      "passedOverflowCheck": true,
+      "screenshotRelativePath": "docs/audits/volume13/impl-5-r1/screenshots/v13_1440x900.png",
+      "screenshotBytes": 294694
+    },
+    {
+      "viewport": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "innerWidth": 1920,
+      "scrollWidth": 1920,
+      "horizontalOverflowPx": 0,
+      "passedOverflowCheck": true,
+      "screenshotRelativePath": "docs/audits/volume13/impl-5-r1/screenshots/v13_1920x1080.png",
+      "screenshotBytes": 364987
+    }
+  ],
+  "allFiveViewportsPassed": true,
+  "zeroConsoleErrors": true,
+  "zeroPageErrors": true
+}

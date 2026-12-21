@@ -125,6 +125,52 @@ const FEEDBACK_CATALOG: Readonly<Record<string, V13FeedbackTemplate>> = Object.f
     recoveryHint: '请从入卷前备份或合法 WDCS1 备份导入恢复。',
     blockingModal: true,
   },
+  ERR_V13_DIRECT_ENTRY_MUTATION_FORBIDDEN: {
+    severity: 'critical',
+    title: '禁止绕过正式入卷事务',
+    message: '宿主桥接层严禁直接修改 unlocked 或 authorityTier，必须经由正式入卷领域服务与可信 GameState 核验。',
+    recoveryHint: '请通过【超脱诸世】正式入卷确认流程完成入卷前备份与原子提交。',
+    blockingModal: true,
+  },
+  ERR_V13_ENTRY_PREREQS_NOT_MET: {
+    severity: 'warning',
+    title: '第十二卷入卷条件尚未满足',
+    message: '需满足祭道稳固、P10、重创本源真结局、十大始祖永灭、祭坛本源破坏及三世铜棺之主挑战前置。',
+    recoveryHint: '请先在第十二卷完成全部入卷前置条件（暂封黑暗结局不可入卷）。',
+  },
+  ERR_V13_PRE_ENTRY_BACKUP_FAILED: {
+    severity: 'error',
+    title: '入卷前存档备份校验失败',
+    message: '真实 WDCS1 入卷前备份未通过写入或回读校验，为保护原有存档已中止入卷。',
+    recoveryHint: '请检查浏览器存储空间或导出手动备份后重试。',
+    blockingModal: true,
+  },
+  ERR_V13_ENTRY_TX_FAILED: {
+    severity: 'error',
+    title: '正式入卷原子事务未提交',
+    message: '入卷事务校验或落盘失败，当前存档保持原状，未产生部分入卷状态。',
+    recoveryHint: '请核对存储状态后重试正式入卷。',
+    blockingModal: true,
+  },
+  ERR_V13_ALREADY_ENTERED: {
+    severity: 'info',
+    title: '已正式踏入第十三卷',
+    message: '当前存档已拥有正式入卷凭证，重复入卷已安全拦截。',
+    recoveryHint: '请直接前往【超脱总览】或【诸世图鉴】继续探索。',
+  },
+  ERR_FORBIDDEN_MAP_ID: {
+    severity: 'error',
+    title: '非法地图编号已拦截',
+    message: 'XIII-33～XIII-40 已被 D27 契约明确废止，第十三卷仅含 32 张正式地图与 8 张独立隐藏地图。',
+    recoveryHint: '请选择正式地图（XIII-01～XIII-32）或独立隐藏地图（XIII-H01～XIII-H08）。',
+  },
+  ERR_V13_STALE_REVISION: {
+    severity: 'warning',
+    title: '检测到陈旧修订版本',
+    message: '当前内存状态修订号落后于持久化存档，为防覆盖已拒绝本次写入。',
+    recoveryHint: '请刷新页面重新加载最新存档后再执行操作。',
+    blockingModal: true,
+  },
 });
 
 export function buildV13UserFeedback(code: string, detail?: string): V13UserFeedback {

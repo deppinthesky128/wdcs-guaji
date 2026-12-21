@@ -1,0 +1,212 @@
+{
+  "generatedAt": "2026-12-21T10:46:44.717Z",
+  "contract": "D27",
+  "officialMaps": [
+    {
+      "mapId": "XIII-01"
+    },
+    {
+      "mapId": "XIII-02"
+    },
+    {
+      "mapId": "XIII-03"
+    },
+    {
+      "mapId": "XIII-04"
+    },
+    {
+      "mapId": "XIII-05"
+    },
+    {
+      "mapId": "XIII-06"
+    },
+    {
+      "mapId": "XIII-07"
+    },
+    {
+      "mapId": "XIII-08"
+    },
+    {
+      "mapId": "XIII-09"
+    },
+    {
+      "mapId": "XIII-10"
+    },
+    {
+      "mapId": "XIII-11"
+    },
+    {
+      "mapId": "XIII-12"
+    },
+    {
+      "mapId": "XIII-13"
+    },
+    {
+      "mapId": "XIII-14"
+    },
+    {
+      "mapId": "XIII-15"
+    },
+    {
+      "mapId": "XIII-16"
+    },
+    {
+      "mapId": "XIII-17"
+    },
+    {
+      "mapId": "XIII-18"
+    },
+    {
+      "mapId": "XIII-19"
+    },
+    {
+      "mapId": "XIII-20"
+    },
+    {
+      "mapId": "XIII-21"
+    },
+    {
+      "mapId": "XIII-22"
+    },
+    {
+      "mapId": "XIII-23"
+    },
+    {
+      "mapId": "XIII-24"
+    },
+    {
+      "mapId": "XIII-25"
+    },
+    {
+      "mapId": "XIII-26"
+    },
+    {
+      "mapId": "XIII-27"
+    },
+    {
+      "mapId": "XIII-28"
+    },
+    {
+      "mapId": "XIII-29"
+    },
+    {
+      "mapId": "XIII-30"
+    },
+    {
+      "mapId": "XIII-31"
+    },
+    {
+      "mapId": "XIII-32"
+    }
+  ],
+  "hiddenMaps": [
+    {
+      "mapId": "XIII-H01",
+      "name": "荒天帝道场",
+      "chapter": 2,
+      "stageId": "CONTENT-02",
+      "requiredStage": "T01",
+      "requiredPermission": "Q2",
+      "requiredForNormalMainline": false,
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H02",
+      "name": "天帝故土",
+      "chapter": 3,
+      "stageId": "CONTENT-03",
+      "requiredStage": "T02",
+      "requiredPermission": "Q4",
+      "requiredForNormalMainline": false,
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H03",
+      "name": "楚天帝轮回地",
+      "chapter": 4,
+      "stageId": "CONTENT-04",
+      "requiredStage": "T04",
+      "requiredPermission": "Q6",
+      "requiredForNormalMainline": false,
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H04",
+      "name": "三帝论道之地",
+      "chapter": 7,
+      "stageId": "CONTENT-07",
+      "requiredStage": "T09",
+      "requiredPermission": "Q10",
+      "requiredForNormalMainline": false,
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H05",
+      "name": "石罐原初秘境",
+      "chapter": 5,
+      "stageId": "CONTENT-05",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "requiredForNormalMainline": false,
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H06",
+      "name": "铜棺三世梦境",
+      "chapter": 6,
+      "stageId": "CONTENT-06",
+      "requiredStage": "T07",
+      "requiredPermission": "Q9",
+      "requiredForNormalMainline": false,
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H07",
+      "name": "无名者的故乡",
+      "chapter": 7,
+      "stageId": "CONTENT-07",
+      "requiredStage": "T09",
+      "requiredPermission": "Q10",
+      "requiredForNormalMainline": false,
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H08",
+      "name": "万古长生殿",
+      "chapter": 8,
+      "stageId": "CONTENT-08",
+      "requiredStage": "T11",
+      "requiredPermission": "Q10",
+      "requiredForNormalMainline": false,
+      "openStatus": "PENDING_CONTENT"
+    }
+  ],
+  "reconstructedWorlds": [
+    {
+      "worldId": "RW01",
+      "name": "末法残界"
+    },
+    {
+      "worldId": "RW02",
+      "name": "永夜诸天"
+    },
+    {
+      "worldId": "RW03",
+      "name": "百世轮回界"
+    },
+    {
+      "worldId": "RW04",
+      "name": "万灵寂灭界"
+    },
+    {
+      "worldId": "RW05",
+      "name": "无道遗世"
+    },
+    {
+      "worldId": "RW06",
+      "name": "原初新界"
+    }
+  ],
+  "xiii33To40Forbidden": true,
+  "status": "PASSED"
+}

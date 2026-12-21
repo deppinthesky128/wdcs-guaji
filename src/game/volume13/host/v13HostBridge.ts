@@ -1,10 +1,12 @@
 /**
- * Stage XIII-IMPL-5 (WP-02..WP-15): Single Authoritative UI-to-Kernel Bridge
+ * Stage XIII-IMPL-5-R1 (WP-01..WP-04, D27..D30): Single Authoritative UI-to-Kernel Bridge
  * - Evaluates the single top-level entry【超脱诸世】& 7 official pages
- * - Enforces permission gates (Q01..Q12), explicit entry confirmation, explicit ending confirmation
+ * - D28: NEVER mutates unlocked/authorityTier directly or trusts caller booleans v12Completed/backupVerified
+ * - D29: Decouples Q0 navigation (overview & worlds_atlas open at Q0) from business action permissions
  * - Prevents UI components from mutating Volume13State directly
  */
 
+import type { GameState } from '../../types';
 import {
   Volume13State,
   V13PermissionLevel,
@@ -12,6 +14,10 @@ import {
   V13HostEquipmentSlotId,
 } from '../types';
 import { V13_STAGE_CONFIG_MAP } from '../domain/realmConfig';
+import {
+  evaluateV13EntryEligibility,
+  type V13EntryEligibilityReport,
+} from '../domain/entryService';
 import { evaluateV13EquipmentLoadout, V13_HOST_RING_SLOT_IDS } from '../combat/equipmentService';
 import {
   evaluateEndingEligibility,
@@ -24,7 +30,10 @@ import { setActiveReconstructionWorld, setPassiveYieldWorldSlots } from '../doma
 import { settlePassiveReconstructedWorlds } from '../domain/worldReconstruction/worldSettlementService';
 import {
   V13_CONTENT_INTEGRATION_CONTRACTS,
+  V13_HIDDEN_MAP_ENTRIES,
+  V13_MAP_AUTHORITY_SUMMARY,
   V13ContentStageContract,
+  V13HiddenMapEntry,
 } from './v13ContentIntegrationContract';
 import { buildV13UserFeedback, V13UserFeedback } from './v13ErrorFeedback';
 import { measureV13SaveSize, V13SaveSizeReport } from './v13HostSaveCoordinator';
@@ -43,17 +52,73 @@ export interface V13OfficialPageSpec {
   readonly label: string;
   readonly shortLabel: string;
   readonly requiredPermission: V13PermissionLevel;
+  readonly readOnlyPreviewAllowed: true;
   readonly description: string;
 }
 
+/**
+ * D29 Navigation & Growth Permission Decoupling:
+ * - overview & worlds_atlas open immediately at Q0 (legal entry T00/Q0) so Chapter 1 core research (Q1) is reachable
+ * - Remaining 5 pages align with frozen gameplay unlock milestones; locked pages allow read-only preview of goals
+ *   without ever granting business action permissions.
+ */
 export const V13_OFFICIAL_PAGES: readonly V13OfficialPageSpec[] = Object.freeze([
-  { id: 'overview', label: '超脱总览', shortLabel: '总览', requiredPermission: 'Q1', description: '境界T01～T12、超脱道验、道果、权限与存档状态总览' },
-  { id: 'worlds_atlas', label: '诸世图鉴', shortLabel: '诸世', requiredPermission: 'Q1', description: '40张官方地图与CONTENT-01～08开放状态门禁' },
-  { id: 'causal_tree', label: '因果树', shortLabel: '因果', requiredPermission: 'Q3', description: '因果分支、世界态与可回溯节点管理' },
-  { id: 'dao_hall', label: '大道殿', shortLabel: '大道', requiredPermission: 'Q2', description: '九大道演化、融合研究与六大构筑预设' },
-  { id: 'authority_hall', label: '权能殿', shortLabel: '权能', requiredPermission: 'Q4', description: '超脱权能、三大超脱道域与六种自动权能策略' },
-  { id: 'true_self_hall', label: '真我殿', shortLabel: '真我', requiredPermission: 'Q6', description: '真我试炼、十三长生碑与历史装备升华（上限5件生效）' },
-  { id: 'world_hub', label: '诸世中枢', shortLabel: '中枢', requiredPermission: 'Q7', description: '六大独立重构世界（72h独立离线）与三大结局手动抉择' },
+  {
+    id: 'overview',
+    label: '超脱总览',
+    shortLabel: '总览',
+    requiredPermission: 'Q0',
+    readOnlyPreviewAllowed: true,
+    description: '境界T00～T12、超脱道验、道果、权限与存档状态总览（Q0合法入卷即可访问）',
+  },
+  {
+    id: 'worlds_atlas',
+    label: '诸世图鉴',
+    shortLabel: '诸世',
+    requiredPermission: 'Q0',
+    readOnlyPreviewAllowed: true,
+    description: '八篇32张正式地图、8张独立隐藏地图及第一篇核心研究入口（Q0合法入卷即可访问）',
+  },
+  {
+    id: 'dao_hall',
+    label: '大道殿',
+    shortLabel: '大道',
+    requiredPermission: 'Q2',
+    readOnlyPreviewAllowed: true,
+    description: '九大道演化、融合研究与六大构筑预设（Q2开放操作，低权限可只读预览）',
+  },
+  {
+    id: 'causal_tree',
+    label: '因果树',
+    shortLabel: '因果',
+    requiredPermission: 'Q4',
+    readOnlyPreviewAllowed: true,
+    description: '因果分支、世界态与可回溯节点管理（对齐XIII-09因果树Q4开放）',
+  },
+  {
+    id: 'authority_hall',
+    label: '权能殿',
+    shortLabel: '权能',
+    requiredPermission: 'Q4',
+    readOnlyPreviewAllowed: true,
+    description: '超脱权能、七权归一认证、三大超脱道域与六种自动权能策略',
+  },
+  {
+    id: 'true_self_hall',
+    label: '真我殿',
+    shortLabel: '真我',
+    requiredPermission: 'Q6',
+    readOnlyPreviewAllowed: true,
+    description: '真我试炼、十三长生碑共鸣与历史装备升华（上限5件生效）',
+  },
+  {
+    id: 'world_hub',
+    label: '诸世中枢',
+    shortLabel: '中枢',
+    requiredPermission: 'Q7',
+    readOnlyPreviewAllowed: true,
+    description: '六大独立重构世界（RW01～RW06，72h独立离线）与三大结局手动抉择',
+  },
 ]);
 
 const TIER_RANK: Readonly<Record<string, number>> = Object.freeze({
@@ -62,7 +127,10 @@ const TIER_RANK: Readonly<Record<string, number>> = Object.freeze({
 });
 
 export interface V13HostContext {
-  readonly v12Completed: boolean;
+  /** Authoritative host GameState; when supplied, entry eligibility is verified directly from real V12 authority */
+  readonly hostGameState?: GameState;
+  /** Legacy advisory flag (NEVER trusted as formal entry authority) */
+  readonly v12Completed?: boolean;
   readonly quarantineReadOnly?: boolean;
   readonly equippedV13Ids?: readonly string[];
   readonly designatedPrimaryRingIds?: readonly string[];
@@ -74,6 +142,8 @@ export interface V13PageAccessState {
   readonly shortLabel: string;
   readonly requiredPermission: V13PermissionLevel;
   readonly accessible: boolean;
+  readonly actionPermitted: boolean;
+  readonly readOnlyPreview: boolean;
   readonly lockReason: string | null;
 }
 
@@ -81,6 +151,8 @@ export interface V13UiViewModel {
   readonly entryLabel: '超脱诸世';
   readonly entryVisible: boolean;
   readonly entryUnlocked: boolean;
+  readonly entryEligible: boolean;
+  readonly entryEligibilityReport: V13EntryEligibilityReport | null;
   readonly requiresExplicitEntryModal: boolean;
   readonly autoEntryForbidden: true;
   readonly quarantineReadOnly: boolean;
@@ -93,6 +165,8 @@ export interface V13UiViewModel {
   readonly currencies: Volume13State['currencies'];
   readonly pages: readonly V13PageAccessState[];
   readonly contentContracts: readonly V13ContentStageContract[];
+  readonly hiddenMaps: readonly V13HiddenMapEntry[];
+  readonly mapAuthoritySummary: typeof V13_MAP_AUTHORITY_SUMMARY;
   readonly equipmentBridge: {
     readonly hostSlotCount: 19;
     readonly hostSlotIds: readonly V13HostEquipmentSlotId[];
@@ -133,18 +207,25 @@ export function evaluateV13NavigationMatrix(state: Volume13State): readonly V13P
         shortLabel: p.shortLabel,
         requiredPermission: p.requiredPermission,
         accessible: false,
-        lockReason: '需先完成第十二卷并手动确认踏入【超脱诸世】',
+        actionPermitted: false,
+        readOnlyPreview: false,
+        lockReason: '需先完成第十二卷全部入卷前置并经正式入卷事务确认踏入【超脱诸世】',
       };
     }
     const reqRank = TIER_RANK[p.requiredPermission] ?? 0;
-    const ok = rank >= reqRank;
+    const actionPermitted = rank >= reqRank;
     return {
       id: p.id,
       label: p.label,
       shortLabel: p.shortLabel,
       requiredPermission: p.requiredPermission,
-      accessible: ok,
-      lockReason: ok ? null : `需权限 ${p.requiredPermission}（当前 ${state.authorityTier}）`,
+      accessible: actionPermitted,
+      actionPermitted,
+      readOnlyPreviewAllowed: p.readOnlyPreviewAllowed,
+      readOnlyPreview: !actionPermitted && p.readOnlyPreviewAllowed,
+      lockReason: actionPermitted
+        ? null
+        : `操作需权限 ${p.requiredPermission}（当前 ${state.authorityTier}，仅开放目标只读预览）`,
     };
   });
 }
@@ -164,11 +245,20 @@ export function buildV13UiViewModel(
   const hElig = evaluateEndingEligibility(state, 'eternal_longevity', { playerConfirmedSelection: true });
   const hubPerm = evaluateHubXiii32Permissions(state);
 
+  const entryEligibilityReport = hostCtx.hostGameState
+    ? evaluateV13EntryEligibility(hostCtx.hostGameState)
+    : null;
+  const entryEligible = entryEligibilityReport ? entryEligibilityReport.eligible : false;
+
   return {
     entryLabel: '超脱诸世',
-    entryVisible: hostCtx.v12Completed || state.unlocked,
+    entryVisible: hostCtx.hostGameState
+      ? Boolean(entryEligible || state.unlocked)
+      : Boolean(entryEligible || state.unlocked || hostCtx.v12Completed),
     entryUnlocked: state.unlocked,
-    requiresExplicitEntryModal: hostCtx.v12Completed && !state.unlocked,
+    entryEligible,
+    entryEligibilityReport,
+    requiresExplicitEntryModal: entryEligible && !state.unlocked,
     autoEntryForbidden: true,
     quarantineReadOnly: Boolean(hostCtx.quarantineReadOnly),
     hasPendingCommitUnknown: Boolean(state.pendingCommitGuard),
@@ -180,6 +270,8 @@ export function buildV13UiViewModel(
     currencies: { ...state.currencies },
     pages: evaluateV13NavigationMatrix(state),
     contentContracts: V13_CONTENT_INTEGRATION_CONTRACTS,
+    hiddenMaps: V13_HIDDEN_MAP_ENTRIES,
+    mapAuthoritySummary: V13_MAP_AUTHORITY_SUMMARY,
     equipmentBridge: {
       hostSlotCount: 19,
       hostSlotIds: V13_HOST_EQUIPMENT_SLOT_IDS,
@@ -224,6 +316,12 @@ export interface V13HostIntentResult {
   readonly feedback: V13UserFeedback;
 }
 
+/**
+ * Legacy narrow intent dispatcher retained for backwards compatibility with non-entry intents.
+ * D28 HARDENING: CONFIRM_MANUAL_ENTRY is strictly CLOSED here — it NEVER mutates unlocked/authorityTier
+ * and NEVER trusts caller booleans v12Completed / backupVerified. Formal entry MUST go through
+ * executeHostFormalVolume13Entry(hostGameState, ...) in v13HostActionDispatcher.ts.
+ */
 export function dispatchV13HostIntent(
   state: Volume13State,
   intent: V13HostIntent,
@@ -246,29 +344,21 @@ export function dispatchV13HostIntent(
 
   switch (intent.type) {
     case 'CONFIRM_MANUAL_ENTRY': {
-      if (!intent.v12Completed) {
-        return { ok: false, state, feedback: buildV13UserFeedback('ERR_V13_NOT_UNLOCKED', '第十二卷尚未完成') };
-      }
-      if (!intent.playerConfirmedEntry || !intent.backupVerified) {
+      // D28: Direct boolean-trusted entry mutation is permanently forbidden.
+      if (!intent.playerConfirmedEntry) {
         return {
           ok: false,
           state,
           feedback: buildV13UserFeedback('ERR_ENTRY_REQUIRES_EXPLICIT_CONFIRMATION'),
         };
       }
-      if (state.unlocked) {
-        return { ok: true, state, feedback: buildV13UserFeedback('OK', '已处于第十三卷状态') };
-      }
-      const unlockedState: Volume13State = {
-        ...state,
-        unlocked: true,
-        authorityTier: state.authorityTier === 'Q0' ? 'Q1' : state.authorityTier,
-        stateRevision: state.stateRevision + 1,
-      };
       return {
-        ok: true,
-        state: unlockedState,
-        feedback: buildV13UserFeedback('OK', '已通过手动确认正式踏入【超脱诸世】！'),
+        ok: false,
+        state,
+        feedback: buildV13UserFeedback(
+          'ERR_V13_DIRECT_ENTRY_MUTATION_FORBIDDEN',
+          '调用方布尔值 v12Completed/backupVerified 不可作为入卷权威，必须调用 executeHostFormalVolume13Entry(hostGameState, ...)'
+        ),
       };
     }
 

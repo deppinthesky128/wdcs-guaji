@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-12-21T10:46:44.717Z",
+  "totalChapters": 8,
+  "chapters": [
+    {
+      "stageId": "CONTENT-01",
+      "status": "PENDING_CONTENT",
+      "mapIds": [
+        "XIII-01",
+        "XIII-02",
+        "XIII-03",
+        "XIII-04"
+      ]
+    },
+    {
+      "stageId": "CONTENT-02",
+      "status": "PENDING_CONTENT",
+      "mapIds": [
+        "XIII-05",
+        "XIII-06",
+        "XIII-07",
+        "XIII-08"
+      ]
+    },
+    {
+      "stageId": "CONTENT-03",
+      "status": "PENDING_CONTENT",
+      "mapIds": [
+        "XIII-09",
+        "XIII-10",
+        "XIII-11",
+        "XIII-12"
+      ]
+    },
+    {
+      "stageId": "CONTENT-04",
+      "status": "PENDING_CONTENT",
+      "mapIds": [
+        "XIII-13",
+        "XIII-14",
+        "XIII-15",
+        "XIII-16"
+      ]
+    },
+    {
+      "stageId": "CONTENT-05",
+      "status": "PENDING_CONTENT",
+      "mapIds": [
+        "XIII-17",
+        "XIII-18",
+        "XIII-19",
+        "XIII-20"
+      ]
+    },
+    {
+      "stageId": "CONTENT-06",
+      "status": "PENDING_CONTENT",
+      "mapIds": [
+        "XIII-21",
+        "XIII-22",
+        "XIII-23",
+        "XIII-24"
+      ]
+    },
+    {
+      "stageId": "CONTENT-07",
+      "status": "PENDING_CONTENT",
+      "mapIds": [
+        "XIII-25",
+        "XIII-26",
+        "XIII-27",
+        "XIII-28"
+      ]
+    },
+    {
+      "stageId": "CONTENT-08",
+      "status": "PENDING_CONTENT",
+      "mapIds": [
+        "XIII-29",
+        "XIII-30",
+        "XIII-31",
+        "XIII-32"
+      ]
+    }
+  ],
+  "contentImplemented": false,
+  "status": "PASSED"
+}

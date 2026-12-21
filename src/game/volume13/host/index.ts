@@ -5,3 +5,5 @@ export * from './v13HostOfflineCoordinator';
 export * from './v13HostSaveCoordinator';
 export * from './v13HostCombatAdapter';
 export * from './v13HostBridge';
+export * from './v13HostActionDispatcher';
+export * from './v13HostRuntimeScheduler';
