@@ -233,13 +233,13 @@ export function challengeWorldBossAndCompleteWs5(
     return fail('ERR_WORLD_BOSS_REQUIRES_WS4');
   }
 
-  const combatResult = simulateV13BossEncounter(worldId, profile, { maxDurationSec: 900 });
+  const def = V13_SIX_RECONSTRUCTED_WORLDS.find((w) => w.worldId === worldId)!;
+  const combatResult = simulateV13BossEncounter(def.bossId, profile, { maxDurationSec: 900 });
   if (!combatResult.victory) {
     return fail('ERR_WORLD_BOSS_DEFEATED', combatResult);
   }
 
   const ts = opts.timestamp ?? Date.now();
-  const def = V13_SIX_RECONSTRUCTED_WORLDS.find((w) => w.worldId === worldId)!;
   const alreadyFirstReconstructed = state.permanentClaims.worldFirstReconstruct.includes(worldId);
 
   let working = state;
@@ -259,7 +259,7 @@ export function challengeWorldBossAndCompleteWs5(
       expectedSaveRevision: state.stateRevision,
       txId: `${opts.txId}_d14`,
       timestamp: ts,
-      bossId: worldId,
+      bossId: def.bossId,
       bossVictoryVerified: true,
       challengeInstanceId: `wb_${worldId}_${opts.txId}`,
     });

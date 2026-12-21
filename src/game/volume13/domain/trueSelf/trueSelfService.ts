@@ -246,6 +246,9 @@ export function runTrueSelfTrialChallenge(
       bossFirstClear: isFirstClear
         ? Array.from(new Set([...workingState.permanentClaims.bossFirstClear, firstClearKey]))
         : workingState.permanentClaims.bossFirstClear,
+      firstClearClaims: isFirstClear
+        ? Array.from(new Set([...(workingState.permanentClaims.firstClearClaims ?? []), firstClearKey]))
+        : workingState.permanentClaims.firstClearClaims,
     },
     trueSelfAndSteles: {
       ...workingState.trueSelfAndSteles,

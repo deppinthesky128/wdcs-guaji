@@ -69,7 +69,7 @@ export const V13_TRUE_SELF_DIFFICULTY_SPECS: readonly V13TrueSelfDifficultySpec[
 export interface V13TrueSelfTrialDef {
   readonly trialId: 'TS-01' | 'TS-02' | 'TS-03' | 'TS-04' | 'TS-05' | 'TS-06';
   readonly name: string;
-  readonly bossId: 'TB01' | 'TB02' | 'TB03' | 'TB04' | 'TB05' | 'TB06';
+  readonly bossId: 'TS01' | 'TS02' | 'TS03' | 'TS04' | 'TS05' | 'TS06';
   readonly archetypeId: V13TrueSelfArchetypeDef['id'];
   readonly historyLink: string;
   readonly collectionRewardName: string;
@@ -84,7 +84,7 @@ export const V13_SIX_TRUE_SELF_TRIALS: readonly V13TrueSelfTrialDef[] = Object.f
   {
     trialId: 'TS-01',
     name: '武道真我',
-    bossId: 'TB01',
+    bossId: 'TS01',
     archetypeId: 'PAST',
     historyLink: 'V1-V4',
     collectionRewardName: '武道初心传承',
@@ -97,7 +97,7 @@ export const V13_SIX_TRUE_SELF_TRIALS: readonly V13TrueSelfTrialDef[] = Object.f
   {
     trialId: 'TS-02',
     name: '仙道真我',
-    bossId: 'TB02',
+    bossId: 'TS02',
     archetypeId: 'PAST',
     historyLink: 'V5-V10',
     collectionRewardName: '仙道长生传承',
@@ -110,7 +110,7 @@ export const V13_SIX_TRUE_SELF_TRIALS: readonly V13TrueSelfTrialDef[] = Object.f
   {
     trialId: 'TS-03',
     name: '帝道真我',
-    bossId: 'TB03',
+    bossId: 'TS03',
     archetypeId: 'PRESENT',
     historyLink: 'V11',
     collectionRewardName: '帝道归一传承',
@@ -123,7 +123,7 @@ export const V13_SIX_TRUE_SELF_TRIALS: readonly V13TrueSelfTrialDef[] = Object.f
   {
     trialId: 'TS-04',
     name: '祭道真我',
-    bossId: 'TB04',
+    bossId: 'TS04',
     archetypeId: 'PRESENT',
     historyLink: 'V12',
     collectionRewardName: '祭道不灭传承',
@@ -136,7 +136,7 @@ export const V13_SIX_TRUE_SELF_TRIALS: readonly V13TrueSelfTrialDef[] = Object.f
   {
     trialId: 'TS-05',
     name: '大道真我',
-    bossId: 'TB05',
+    bossId: 'TS05',
     archetypeId: 'DAO',
     historyLink: 'V13 Ch4',
     collectionRewardName: '万道真我传承',
@@ -149,7 +149,7 @@ export const V13_SIX_TRUE_SELF_TRIALS: readonly V13TrueSelfTrialDef[] = Object.f
   {
     trialId: 'TS-06',
     name: '超脱真我',
-    bossId: 'TB06',
+    bossId: 'TS06',
     archetypeId: 'UNIQUE',
     historyLink: 'V13 All',
     collectionRewardName: '超脱真我传承',

@@ -735,7 +735,7 @@ export function commitFb01FirstClearAtomic(
 
   // 2. Construct atomic candidate state (permanent first-clear + D14 + Q12 + E072(actualPaid=0) + frozen rewards, NO ending auto-select)
   const nextBossFirstClear = Array.from(
-    new Set([...(afterComp.permanentClaims.bossFirstClear ?? []), V13_FB01_CANONICAL_ID])
+    new Set([...(afterComp.permanentClaims.bossFirstClear ?? []), V13_FB01_BOSS_ID, V13_FB01_CANONICAL_ID])
   );
   const nextFirstClearClaims = Array.from(
     new Set([...(afterComp.permanentClaims.firstClearClaims ?? []), 'FB01_REWARD_E072'])

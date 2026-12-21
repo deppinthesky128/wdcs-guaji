@@ -80,7 +80,7 @@ export interface V13ReconstructedWorldDef {
   readonly worldId: V13WorldId;
   readonly name: string;
   readonly theme: string;
-  readonly bossId: V13WorldId;
+  readonly bossId: 'WB01' | 'WB02' | 'WB03' | 'WB04' | 'WB05' | 'WB06';
   readonly countedInOfficial40MapBudget: false;
   readonly guardianLimitedAccessible: boolean;
   readonly baseDailyYield: Readonly<Partial<V13Currencies>>;
@@ -95,7 +95,7 @@ export const V13_SIX_RECONSTRUCTED_WORLDS: readonly V13ReconstructedWorldDef[] =
     worldId: 'RW01',
     name: '末法残界',
     theme: '末法重燃·大道本源回流',
-    bossId: 'RW01',
+    bossId: 'WB01',
     countedInOfficial40MapBudget: false,
     guardianLimitedAccessible: true,
     baseDailyYield: Object.freeze({ dao_origin: 180 }),
@@ -108,7 +108,7 @@ export const V13_SIX_RECONSTRUCTED_WORLDS: readonly V13ReconstructedWorldDef[] =
     worldId: 'RW02',
     name: '永夜诸天',
     theme: '破夜长明·虚无精华凝炼',
-    bossId: 'RW02',
+    bossId: 'WB02',
     countedInOfficial40MapBudget: false,
     guardianLimitedAccessible: true,
     baseDailyYield: Object.freeze({ void_essence: 30 }),
@@ -121,7 +121,7 @@ export const V13_SIX_RECONSTRUCTED_WORLDS: readonly V13ReconstructedWorldDef[] =
     worldId: 'RW03',
     name: '百世轮回界',
     theme: '轮回归一·因果岁月双蕴',
-    bossId: 'RW03',
+    bossId: 'WB03',
     countedInOfficial40MapBudget: false,
     guardianLimitedAccessible: false,
     baseDailyYield: Object.freeze({ karma_shard: 20, time_crystal: 20 }),
@@ -134,7 +134,7 @@ export const V13_SIX_RECONSTRUCTED_WORLDS: readonly V13ReconstructedWorldDef[] =
     worldId: 'RW04',
     name: '万灵寂灭界',
     theme: '万灵复苏·本源真我共鸣',
-    bossId: 'RW04',
+    bossId: 'WB04',
     countedInOfficial40MapBudget: false,
     guardianLimitedAccessible: false,
     baseDailyYield: Object.freeze({ dao_origin: 100, true_self_mark: 2 }),
@@ -147,7 +147,7 @@ export const V13_SIX_RECONSTRUCTED_WORLDS: readonly V13ReconstructedWorldDef[] =
     worldId: 'RW05',
     name: '无道遗世',
     theme: '无道归元·原初道源涌现',
-    bossId: 'RW05',
+    bossId: 'WB05',
     countedInOfficial40MapBudget: false,
     guardianLimitedAccessible: false,
     baseDailyYield: Object.freeze({ primal_source: 8 }),
@@ -160,7 +160,7 @@ export const V13_SIX_RECONSTRUCTED_WORLDS: readonly V13ReconstructedWorldDef[] =
     worldId: 'RW06',
     name: '原初新界',
     theme: '原初演世·世界之心与超脱印记',
-    bossId: 'RW06',
+    bossId: 'WB06',
     countedInOfficial40MapBudget: false,
     guardianLimitedAccessible: false,
     baseDailyYield: Object.freeze({ world_heart: 1, transcend_mark: 1 }),

@@ -87,7 +87,7 @@ export function evaluateEndingEligibility(
     checks.push({ code: 'T_DAO_FRUIT_300', satisfied: state.daoFruit >= 300, reason: 'Requires daoFruit >= 300' });
     const allS3 = SEVEN_PROOFS.every((p) => state.authoritiesAndProofs.proofStates[p] === 'S3');
     checks.push({ code: 'T_SEVEN_PROOFS_S3', satisfied: allS3, reason: 'Requires all 7 proofs at S3' });
-    const fb01Cleared = state.permanentClaims.bossFirstClear.includes('FB01_BRONZE_COFFIN');
+    const fb01Cleared = state.permanentClaims.bossFirstClear.includes('boss_v13_copper_coffin_master') || state.permanentClaims.bossFirstClear.includes('FB01');
     checks.push({ code: 'T_FB01_FIRST_CLEAR', satisfied: fb01Cleared, reason: 'Requires FB01 real first clear' });
     const d14Present = Boolean(state.completionRecords?.['EV_FB01_FIRST_CLEAR']);
     checks.push({ code: 'T_D14_RECORD', satisfied: d14Present, reason: 'Requires D14 authoritative completion record for FB01' });
