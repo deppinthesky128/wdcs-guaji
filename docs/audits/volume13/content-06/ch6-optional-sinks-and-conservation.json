@@ -1,0 +1,31 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "optionalSinks": [
+    {
+      "sinkId": "CH6_SINK_MIRROR_POLISH",
+      "name": "镜海澄心温养",
+      "maxPurchases": 3,
+      "costs": {
+        "dao_origin": 120,
+        "void_essence": 8
+      },
+      "daoExpBonus": "5000000",
+      "summary": "可选消费：温养镜海心印，获得额外道行沉淀（不影响主线突破）。"
+    },
+    {
+      "sinkId": "CH6_SINK_STELE_INK",
+      "name": "遗碑星墨拓印",
+      "maxPurchases": 3,
+      "costs": {
+        "dao_origin": 140,
+        "time_crystal": 4
+      },
+      "daoExpBonus": "6000000",
+      "summary": "可选消费：以岁月星墨拓印遗碑古纹（不影响主线突破）。"
+    }
+  ],
+  "routeCClaimedSinks": {
+    "CH6_SINK_MIRROR_POLISH": 1,
+    "CH6_SINK_STELE_INK": 1
+  }
+}

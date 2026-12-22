@@ -1,0 +1,138 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "count": 10,
+  "sixChapterCumulative": 62,
+  "quests": [
+    {
+      "questId": "CH6_SQ01",
+      "title": "镜海拾光记",
+      "mapId": "XIII-21",
+      "requiredNodeId": "CH6_N02",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 55,
+        "void_essence": 4
+      },
+      "daoExpReward": "2600000",
+      "summary": "收集万象倒影廊中散落的真我微光。"
+    },
+    {
+      "questId": "CH6_SQ02",
+      "title": "初碑拭尘",
+      "mapId": "XIII-21",
+      "requiredNodeId": "CH6_N03",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 55,
+        "time_crystal": 3
+      },
+      "daoExpReward": "2700000",
+      "summary": "拂去前卷遗碑上的岁月尘埃。"
+    },
+    {
+      "questId": "CH6_SQ03",
+      "title": "千世回声录",
+      "mapId": "XIII-21",
+      "requiredNodeId": "CH6_N12",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 60,
+        "karma_shard": 6
+      },
+      "daoExpReward": "3000000",
+      "summary": "记录镜海千世修行者的道心问答。"
+    },
+    {
+      "questId": "CH6_SQ04",
+      "title": "凡尘旧剑意",
+      "mapId": "XIII-22",
+      "requiredNodeId": "CH6_N16",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 65,
+        "time_crystal": 3
+      },
+      "daoExpReward": "3300000",
+      "summary": "在青衫初剑碑重温最初的剑意初心。"
+    },
+    {
+      "questId": "CH6_SQ05",
+      "title": "旧档残页考",
+      "mapId": "XIII-22",
+      "requiredNodeId": "CH6_N19",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 65,
+        "primal_source": 3
+      },
+      "daoExpReward": "3400000",
+      "summary": "通过回溯勘验补全历史遗碑典籍。"
+    },
+    {
+      "questId": "CH6_SQ06",
+      "title": "祭道明灯志",
+      "mapId": "XIII-22",
+      "requiredNodeId": "CH6_N26",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 70,
+        "primal_source": 4
+      },
+      "daoExpReward": "3600000",
+      "summary": "于祭道余焰池点亮不灭灯芯。"
+    },
+    {
+      "questId": "CH6_SQ07",
+      "title": "未来星图录",
+      "mapId": "XIII-23",
+      "requiredNodeId": "CH6_N32",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 75,
+        "karma_shard": 8
+      },
+      "daoExpReward": "3900000",
+      "summary": "测绘千途分岔口的三条主干星轨。"
+    },
+    {
+      "questId": "CH6_SQ08",
+      "title": "虚实辨心",
+      "mapId": "XIII-23",
+      "requiredNodeId": "CH6_N35",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 75,
+        "void_essence": 6
+      },
+      "daoExpReward": "4100000",
+      "summary": "于虚实折界桥斩去三道未来虚妄。"
+    },
+    {
+      "questId": "CH6_SQ09",
+      "title": "十三碑星谱",
+      "mapId": "XIII-24",
+      "requiredNodeId": "CH6_N51",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 85,
+        "time_crystal": 5,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "4600000",
+      "summary": "校验十三遗碑与唯一真我星穹的共振频谱。"
+    },
+    {
+      "questId": "CH6_SQ10",
+      "title": "无垢本心铭",
+      "mapId": "XIII-24",
+      "requiredNodeId": "CH6_N56",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 90,
+        "primal_source": 5
+      },
+      "daoExpReward": "5000000",
+      "summary": "于无垢心殿刻下真我唯一誓铭。"
+    }
+  ]
+}

@@ -42,12 +42,23 @@ const DAO_SHORT_AND_MAT: Record<string, { shortName: string; secondaryCurrency: 
 };
 
 /**
- * Frozen per-level Dao upgrade costs (D1..D10).
+ * Frozen per-level Dao upgrade costs (D1..D10) reconciled under D56:
+ * - D1 = 40 (fixes pre-D56 80 overcharge)
+ * - D1..D6 = 750, D1..D8 = 1600, D1..D9 = 2350, D1..D10 = 3550 (9 Daos = 31950)
  * Note: Life Dao (DAO-02) uses the exact standard dao_origin curve (no removed extra tax).
  */
+export const V13_DAO_FROZEN_ORIGIN_CURVE: readonly number[] = Object.freeze([
+  0, 40, 70, 100, 130, 180, 230, 350, 500, 750, 1200,
+]);
+
+/** Pre-D56 legacy curve preserved only for auditable overcharge refund reconciliation */
+export const V13_DAO_LEGACY_ORIGIN_CURVE: readonly number[] = Object.freeze([
+  0, 80, 110, 150, 200, 260, 340, 440, 560, 720, 960,
+]);
+
 function buildDaoUpgradeCosts(daoId: string): Readonly<Record<Exclude<V13DaoLevel, 0>, Partial<V13Currencies>>> {
   const sec = DAO_SHORT_AND_MAT[daoId]?.secondaryCurrency ?? 'primal_source';
-  const baseOrigin = [0, 80, 110, 150, 200, 260, 340, 440, 560, 720, 960];
+  const baseOrigin = V13_DAO_FROZEN_ORIGIN_CURVE;
   const baseSec = [0, 0, 0, 2, 3, 4, 6, 8, 10, 14, 20];
   const out: Record<number, Partial<V13Currencies>> = {};
   for (let lv = 1; lv <= 10; lv++) {

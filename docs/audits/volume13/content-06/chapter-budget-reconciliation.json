@@ -1,0 +1,75 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "ch6Budget": {
+    "deterministicNodeSupply": {
+      "dao_origin": 5185,
+      "primal_source": 105,
+      "time_crystal": 83,
+      "karma_shard": 74,
+      "void_essence": 47,
+      "true_self_mark": 23,
+      "world_heart": 0,
+      "transcend_mark": 0
+    },
+    "deterministicMainQuestSupply": {
+      "dao_origin": 1250,
+      "primal_source": 50,
+      "time_crystal": 20,
+      "karma_shard": 14,
+      "void_essence": 10,
+      "true_self_mark": 9,
+      "world_heart": 0,
+      "transcend_mark": 0
+    },
+    "deterministicBossFirstClearSupply": {
+      "dao_origin": 705,
+      "primal_source": 37,
+      "time_crystal": 22,
+      "karma_shard": 0,
+      "void_essence": 0,
+      "true_self_mark": 5,
+      "world_heart": 0,
+      "transcend_mark": 0
+    },
+    "optionalSideAndHiddenSupply": {
+      "dao_origin": 1270,
+      "primal_source": 23,
+      "time_crystal": 23,
+      "karma_shard": 24,
+      "void_essence": 18,
+      "true_self_mark": 4,
+      "world_heart": 0,
+      "transcend_mark": 0
+    },
+    "totalDeterministicSupply": {
+      "dao_origin": 7140,
+      "primal_source": 192,
+      "time_crystal": 125,
+      "karma_shard": 88,
+      "void_essence": 57,
+      "true_self_mark": 37,
+      "world_heart": 0,
+      "transcend_mark": 0
+    },
+    "mandatoryBreakthroughSinks": {
+      "dao_origin": 1350,
+      "primal_source": 92,
+      "time_crystal": 0,
+      "karma_shard": 0,
+      "void_essence": 80,
+      "true_self_mark": 12,
+      "world_heart": 0,
+      "transcend_mark": 0
+    },
+    "netDeterministicSurplusBeforeOptional": {
+      "dao_origin": 5790,
+      "primal_source": 100,
+      "time_crystal": 125,
+      "karma_shard": 88,
+      "void_essence": -23,
+      "true_self_mark": 25,
+      "world_heart": 0,
+      "transcend_mark": 0
+    }
+  }
+}

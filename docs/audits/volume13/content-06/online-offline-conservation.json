@@ -1,0 +1,14 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "ch6Offline24h": {
+    "effectiveHours": 24,
+    "daoOriginGained": 144,
+    "daoExpGained": "57600000"
+  },
+  "ch6Offline72h": {
+    "effectiveHours": 24,
+    "daoOriginGained": 144,
+    "daoExpGained": "57600000"
+  },
+  "strict24hCapEnforced": true
+}

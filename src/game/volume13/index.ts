@@ -87,3 +87,6 @@ export * from './content/ch4';
 
 // Stage XIII-CONTENT-05: Chapter 5「诸世之外」Full Content
 export * from './content/ch5';
+
+// Stage XIII-CONTENT-06: Chapter 6「真我唯一」Full Content
+export * from './content/ch6';

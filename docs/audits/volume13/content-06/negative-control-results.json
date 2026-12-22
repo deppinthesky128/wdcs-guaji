@@ -1,0 +1,37 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "checks": [
+    {
+      "id": "NC-CONTENT07-MAP-XIII25",
+      "blocked": true
+    },
+    {
+      "id": "NC-CONTENT07-STAGE",
+      "blocked": true
+    },
+    {
+      "id": "NC-CONTENT08-STAGE",
+      "blocked": true
+    },
+    {
+      "id": "NC-HIDDEN-MAPS-H01-H08",
+      "blocked": true
+    },
+    {
+      "id": "NC-RECONSTRUCTED-WORLDS-UNACTIVATED",
+      "blocked": true
+    },
+    {
+      "id": "NC-T09-BLOCKED",
+      "blocked": true
+    },
+    {
+      "id": "NC-ST13-ANTI-CYCLE",
+      "blocked": true
+    },
+    {
+      "id": "NC-TS-DEEP-BLOCKED",
+      "blocked": true
+    }
+  ]
+}

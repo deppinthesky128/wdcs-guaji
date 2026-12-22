@@ -53,6 +53,17 @@ import {
   CH5_OPTIONAL_SINKS,
   evaluateCh5ExistenceStability,
   type V13Ch5MapId,
+  CH6_MAPS,
+  CH6_EXPLORATION_NODES,
+  CH6_MAIN_QUESTS,
+  CH6_SIDE_QUESTS,
+  CH6_HIDDEN_EVENTS,
+  CH6_REPEATABLE_EVENTS,
+  CH6_REGULAR_MONSTERS,
+  CH6_BOSSES,
+  CH6_OPTIONAL_SINKS,
+  type V13Ch6MapId,
+  V13_SIX_TRUE_SELF_TRIALS,
 } from '../../../game/volume13';
 
 interface Props {
@@ -74,14 +85,16 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
   const ch3 = vm.ch3Content;
   const ch4 = vm.ch4Content;
   const ch5 = vm.ch5Content;
-  const [activeChapterTab, setActiveChapterTab] = useState<'ch1' | 'ch2' | 'ch3' | 'ch4' | 'ch5'>(
-    ch4.chapterClosed ? 'ch5' : ch3.chapterClosed ? 'ch4' : ch2.chapterClosed ? 'ch3' : vm.realmStage !== 'T00' && ch1.chapterClosed ? 'ch2' : 'ch1'
+  const ch6 = vm.ch6Content;
+  const [activeChapterTab, setActiveChapterTab] = useState<'ch1' | 'ch2' | 'ch3' | 'ch4' | 'ch5' | 'ch6'>(
+    ch5.chapterClosed ? 'ch6' : ch4.chapterClosed ? 'ch5' : ch3.chapterClosed ? 'ch4' : ch2.chapterClosed ? 'ch3' : vm.realmStage !== 'T00' && ch1.chapterClosed ? 'ch2' : 'ch1'
   );
   const activeMapId = ch1.activeMapId;
   const ch2ActiveMapId = ch2.activeMapId;
   const ch3ActiveMapId = ch3.activeMapId;
   const ch4ActiveMapId = ch4.activeMapId;
   const ch5ActiveMapId = ch5.currentMapId;
+  const ch6ActiveMapId = ch6.currentMapId;
   const [selectedStrategy, setSelectedStrategy] = useState<V13AutoExploreStrategyId>(
     ch1.lastAutoExploreStrategy || 'mainline_first'
   );
@@ -133,6 +146,15 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
   const ch5MapBosses = CH5_BOSSES.filter((b) => b.mapId === ch5ActiveMapId);
   const ch5StabilityEval = evaluateCh5ExistenceStability(ch5.existenceStability);
 
+  const ch6ActiveMap = CH6_MAPS.find((m) => m.mapId === ch6ActiveMapId) ?? CH6_MAPS[0];
+  const ch6MapNodes = CH6_EXPLORATION_NODES.filter((n) => n.mapId === ch6ActiveMapId);
+  const ch6MapMainQuests = CH6_MAIN_QUESTS.filter((q) => q.mapId === ch6ActiveMapId);
+  const ch6MapSideQuests = CH6_SIDE_QUESTS.filter((q) => q.mapId === ch6ActiveMapId);
+  const ch6MapHiddenEvents = CH6_HIDDEN_EVENTS.filter((e) => e.mapId === ch6ActiveMapId);
+  const ch6MapRepeatEvents = CH6_REPEATABLE_EVENTS.filter((e) => e.mapId === ch6ActiveMapId);
+  const ch6MapMonsters = CH6_REGULAR_MONSTERS.filter((m) => m.mapId === ch6ActiveMapId);
+  const ch6MapBosses = CH6_BOSSES.filter((b) => b.mapId === ch6ActiveMapId);
+
   return (
     <div className="v13-grid" data-testid="v13-page-worlds-atlas">
       <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-atlas-chapter-switcher">
@@ -183,12 +205,374 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
             >
               第五篇「诸世之外」(XIII-17～20 · OPEN)
             </button>
+            <button
+              type="button"
+              className="v13-btn"
+              data-testid="v13-atlas-chapter-tab-6"
+              style={{ fontWeight: activeChapterTab === 'ch6' ? 700 : 400 }}
+              onClick={() => setActiveChapterTab('ch6')}
+            >
+              第六篇「真我唯一」(XIII-21～24 · OPEN)
+            </button>
           </div>
           <div style={{ fontSize: '0.8rem', opacity: 0.85 }}>
-            全卷 8 篇 · 32 正式地图 / 464 正式节点 + 8 隐藏地图 / 96 节点 = 560 节点 · CONTENT-06～08 与隐藏图仍为 PENDING_CONTENT
+            全卷 8 篇 · 32 正式地图 / 464 正式节点 + 8 隐藏地图 / 96 节点 = 560 节点 · CONTENT-07～08、隐藏图与重构世界仍为 PENDING_CONTENT
           </div>
         </div>
       </div>
+
+      {activeChapterTab === 'ch6' && (
+        <>
+          <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-ch6-authority-summary">
+            <h3>第六篇「真我唯一」实战探索工作台（CONTENT-06 · OPEN）</h3>
+            <div style={{ fontSize: '0.84rem', lineHeight: 1.65 }}>
+              <div>
+                进度：探索节点 {ch6.completedNodeIds.length}/64 · 主线 {ch6.completedMainQuestIds.length}/8 · 支线 {ch6.completedSideQuestIds.length}/10 · 隐藏事件 {ch6.triggeredHiddenEventIds.length}/6 · 权限 {vm.authorityTier} · 境界 {vm.realmStage} · 道果 {vm.daoFruit}
+              </div>
+              <div>
+                真我试炼（问道）：{ch6.clearedTrueSelfTrialIds.length}/6 · 唯一证明 P06：{vm.proofStates.P06 ?? 'S0'} · DF_S07：{ch6.dfS07Claimed ? '已领取(+22)' : '未领取'} · DF_S08：{ch6.dfS08Claimed ? '已领取(+28)' : '未领取'} · 第六篇收束：{ch6.chapterClosed ? '已收束' : '进行中'}
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+              {CH6_MAPS.map((m) => {
+                const unlocked = ch6.unlockedMapIds.includes(m.mapId);
+                const doneCount = ch6.completedNodeIds.filter((id) =>
+                  CH6_EXPLORATION_NODES.some((n) => n.nodeId === id && n.mapId === m.mapId)
+                ).length;
+                const isActive = ch6ActiveMapId === m.mapId;
+                return (
+                  <button
+                    key={m.mapId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch6-map-${m.mapId}`}
+                    style={{ fontWeight: isActive ? 700 : 400 }}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH6_ENTER_MAP',
+                        mapId: m.mapId as V13Ch6MapId,
+                        txId: `tx_ui_ch6_map_${m.mapId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {m.mapId}「{m.name}」({doneCount}/{m.nodeBudget}){unlocked ? '' : ' [待前置]'}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch6-dfs07"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH6_CLAIM_DAO_FRUIT_DF_S07',
+                    txId: `tx_ui_ch6_dfs07_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                领取 DF_S07 (+22道果 → 176)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch6-t07"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH6_PERFORM_T07_BREAKTHROUGH',
+                    txId: `tx_ui_ch6_t07_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                突破至 T07 唯我独尊
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch6-q9"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH6_UNLOCK_Q9',
+                    txId: `tx_ui_ch6_q9_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                晋升 Q9 权限
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch6-p06"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH6_COMPLETE_PROOF_P06',
+                    txId: `tx_ui_ch6_p06_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                完成唯一证明 P06 (S2)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch6-dfs08"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH6_CLAIM_DAO_FRUIT_DF_S08',
+                    txId: `tx_ui_ch6_dfs08_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                领取 DF_S08 (+28道果 → 204)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch6-t08"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH6_PERFORM_T08_BREAKTHROUGH',
+                    txId: `tx_ui_ch6_t08_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                突破至 T08 真我唯一
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch6-close"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH6_CLOSE_CHAPTER',
+                    txId: `tx_ui_ch6_close_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                收束第六篇闭环
+              </button>
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch6-nodes-card">
+            <h3>{ch6ActiveMap.mapId}「{ch6ActiveMap.name}」探索节点 ({ch6MapNodes.length})</h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              {ch6MapNodes.map((n) => {
+                const done = ch6.completedNodeIds.includes(n.nodeId);
+                return (
+                  <button
+                    key={n.nodeId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch6-node-${n.nodeId}`}
+                    disabled={done}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH6_EXPLORE_NODE',
+                        nodeId: n.nodeId,
+                        txId: `tx_ui_ch6_node_${n.nodeId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {done ? '✓ ' : ''}{n.nodeId} {n.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch6-quests-card">
+            <h3>主线 / 支线 / 隐藏 / 重复事件</h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              {ch6MapMainQuests.map((q) => {
+                const done = ch6.completedMainQuestIds.includes(q.questId);
+                return (
+                  <button
+                    key={q.questId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch6-mq-${q.questId}`}
+                    disabled={done}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH6_COMPLETE_MAIN_QUEST',
+                        questId: q.questId,
+                        txId: `tx_ui_ch6_mq_${q.questId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {done ? '✓ ' : ''}{q.questId} {q.title}
+                  </button>
+                );
+              })}
+              {ch6MapSideQuests.map((q) => {
+                const done = ch6.completedSideQuestIds.includes(q.questId);
+                return (
+                  <button
+                    key={q.questId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch6-sq-${q.questId}`}
+                    disabled={done}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH6_COMPLETE_SIDE_QUEST',
+                        questId: q.questId,
+                        txId: `tx_ui_ch6_sq_${q.questId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {done ? '✓ ' : ''}{q.questId} {q.title}
+                  </button>
+                );
+              })}
+              {ch6MapHiddenEvents.map((e) => {
+                const done = ch6.triggeredHiddenEventIds.includes(e.eventId);
+                return (
+                  <button
+                    key={e.eventId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch6-he-${e.eventId}`}
+                    disabled={done}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH6_TRIGGER_HIDDEN_EVENT',
+                        eventId: e.eventId,
+                        txId: `tx_ui_ch6_he_${e.eventId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {done ? '✓ ' : ''}{e.eventId} {e.title}
+                  </button>
+                );
+              })}
+              {ch6MapRepeatEvents.map((e) => (
+                <button
+                  key={e.eventId}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch6-re-${e.eventId}`}
+                  onClick={() => {
+                    const nextCycle = repeatCycle + 1;
+                    setRepeatCycle(nextCycle);
+                    onDispatchAction({
+                      type: 'CH6_RUN_REPEATABLE_EVENT',
+                      eventId: e.eventId,
+                      cycleKey: `ui_c${nextCycle}`,
+                      txId: `tx_ui_ch6_re_${e.eventId}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    });
+                  }}
+                >
+                  {e.eventId} {e.title}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch6-combat-card">
+            <h3>第六篇战斗与真我试炼 ({ch6MapMonsters.length} 常规 / {ch6MapBosses.length} Boss)</h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              {ch6MapMonsters.map((m) => (
+                <button
+                  key={m.monsterId}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch6-mob-${m.monsterId}`}
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH6_FIGHT_TARGET',
+                      targetId: m.monsterId,
+                      txId: `tx_ui_ch6_mob_${m.monsterId}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  挑战 {m.name} ({m.tier})
+                </button>
+              ))}
+              {ch6MapBosses.map((b) => (
+                <button
+                  key={b.bossId}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch6-boss-${b.bossId}`}
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH6_FIGHT_TARGET',
+                      targetId: b.bossId,
+                      txId: `tx_ui_ch6_boss_${b.bossId}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  首领 {b.bossId} {b.name}
+                </button>
+              ))}
+              {V13_SIX_TRUE_SELF_TRIALS.map((t) => {
+                const cleared = ch6.clearedTrueSelfTrialIds.includes(t.trialId);
+                return (
+                  <button
+                    key={t.trialId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch6-ts-${t.trialId}`}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH6_RUN_TRUE_SELF_TRIAL',
+                        trialId: t.trialId,
+                        difficulty: '问道',
+                        txId: `tx_ui_ch6_ts_${t.trialId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {cleared ? '✓ ' : ''}{t.trialId}「{t.name}」(问道)
+                  </button>
+                );
+              })}
+              {CH6_OPTIONAL_SINKS.map((s) => {
+                const claimed = (ch6.optionalSinkClaims?.[s.sinkId] ?? 0) > 0;
+                return (
+                <button
+                  key={s.sinkId}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch6-sink-${s.sinkId}`}
+                  disabled={claimed}
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH6_CLAIM_OPTIONAL_SINK',
+                      sinkId: s.sinkId,
+                      txId: `tx_ui_ch6_sink_${s.sinkId}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  {claimed ? '✓ ' : ''}{s.name}
+                </button>
+                );
+              })}
+            </div>
+          </div>
+        </>
+      )}
 
       {activeChapterTab === 'ch5' && (
         <>
@@ -199,7 +583,7 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
                 进度：探索节点 {ch5.completedNodeIds.length}/56 · 主线 {ch5.completedMainQuestIds.length}/8 · 支线 {ch5.completedSideQuestIds.length}/10 · 隐藏事件 {ch5.triggeredHiddenEventIds.length}/5 · 权限 {vm.authorityTier} · 境界 {vm.realmStage} · 道果 {vm.daoFruit}
               </div>
               <div>
-                存在感（XIII-18 局部机制）：{ch5.existenceStability}/100（{ch5StabilityEval.label} · 面板修正 -{ch5StabilityEval.combatPenaltyPct}%） · 虚无锚点 ANCHOR-03：L{vm.anchorLevels['ANCHOR-03'] ?? 0} · 存在证明 P04：{vm.proofStates.P04 ?? 'S0'} · DF_S06 印记：{ch5.dfS06Claimed ? '3/3（已领取）' : '未领取'} · 第五篇收束：{ch5.chapterClosed ? '已收束' : '进行中'}
+                存在感（XIII-18 局部探索机制）：{ch5.existenceStability}/100（{ch5StabilityEval.label} · 探索效率修正 -{ch5StabilityEval.explorationEfficiencyPenaltyPct}% · 战斗无跨图惩罚） · 虚无锚点 ANCHOR-03：L{vm.anchorLevels['ANCHOR-03'] ?? 0} · 存在证明 P04：{vm.proofStates.P04 ?? 'S0'} · DF_S06 印记：{ch5.dfS06Claimed ? '3/3（已领取）' : '未领取'} · 第五篇收束：{ch5.chapterClosed ? '已收束' : '进行中'}
               </div>
             </div>
 
@@ -305,6 +689,21 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
                 }
               >
                 ANCHOR-03 稳固存在感
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch5-safe-evacuate"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH5_CRITICAL_SAFE_EVACUATE',
+                    targetSafeMapId: 'XIII-17',
+                    txId: `tx_ui_ch5_evac_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                安全撤离至 XIII-17（零成本）
               </button>
               <button
                 type="button"

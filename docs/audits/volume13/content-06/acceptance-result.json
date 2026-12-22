@@ -1,0 +1,35 @@
+{
+  "verifiedAt": "2026-12-22T16:41:07.661Z",
+  "stage": "XIII-CONTENT-06",
+  "authorizedScope": "CONTENT-06_ONLY",
+  "overallPass": true,
+  "gates": {
+    "v13GateTests": {
+      "passed": 1176,
+      "failed": 0,
+      "pass": true
+    },
+    "v12RegressionTests": {
+      "passed": 7,
+      "failed": 0,
+      "pass": true
+    },
+    "productionBuild": {
+      "pass": true
+    },
+    "d55ToD60PreIntegrationCorrections": {
+      "pass": true
+    },
+    "playwrightDesktopE2E": {
+      "pass": true,
+      "badge": "T08 · Q9"
+    },
+    "playwrightMobileE2E": {
+      "pass": true,
+      "badge": "T08 · Q9"
+    }
+  },
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "v13Content06RuntimeVerified": true
+}

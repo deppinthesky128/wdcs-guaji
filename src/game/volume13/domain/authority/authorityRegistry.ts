@@ -176,7 +176,11 @@ export const V13_AUTHORITY_QUALIFICATION_SCHEDULE: Readonly<
 export const V13_D44_END_OF_CHAPTER_MAX_QUAL: Readonly<{
   readonly ch3: Readonly<Record<V13AuthorityContract['authorityId'], 0 | 1 | 2 | 4>>;
   readonly ch4: Readonly<Record<V13AuthorityContract['authorityId'], 0 | 1 | 2 | 4>>;
+  readonly ch5: Readonly<Record<V13AuthorityContract['authorityId'], 0 | 1 | 2 | 4>>;
+  readonly ch6: Readonly<Record<V13AuthorityContract['authorityId'], 0 | 1 | 2 | 4>>;
 }> = Object.freeze({
   ch3: Object.freeze({ 'AUTH-01': 1, 'AUTH-02': 2, 'AUTH-03': 4, 'AUTH-04': 1, 'AUTH-05': 0, 'AUTH-06': 0, 'AUTH-07': 0 }),
   ch4: Object.freeze({ 'AUTH-01': 4, 'AUTH-02': 2, 'AUTH-03': 4, 'AUTH-04': 1, 'AUTH-05': 0, 'AUTH-06': 0, 'AUTH-07': 0 }),
+  ch5: Object.freeze({ 'AUTH-01': 4, 'AUTH-02': 4, 'AUTH-03': 4, 'AUTH-04': 2, 'AUTH-05': 4, 'AUTH-06': 0, 'AUTH-07': 0 }),
+  ch6: Object.freeze({ 'AUTH-01': 4, 'AUTH-02': 4, 'AUTH-03': 4, 'AUTH-04': 2, 'AUTH-05': 4, 'AUTH-06': 1, 'AUTH-07': 2 }),
 });

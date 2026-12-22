@@ -1,0 +1,219 @@
+{
+  "verifiedAt": "2026-12-22T16:41:07.661Z",
+  "stage": "XIII-CONTENT-06",
+  "distServedOverHttp": true,
+  "seededFromGenuineV12TrueEnding": true,
+  "allPassed": true,
+  "desktop1440x900": {
+    "viewport": "desktop_1440x900",
+    "width": 1440,
+    "height": 900,
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh1Done": "T01 · Q1",
+    "badgeCh2Done": "T02 · Q3",
+    "badgeCh3Done": "T04 · Q5",
+    "badgeCh4Done": "T04 · Q7",
+    "badgeCh5Done": "T06 · Q8",
+    "badgeAfterT07": "T07 · Q8",
+    "badgeAfterQ9": "T07 · Q9",
+    "badgeCh6Done": "T08 · Q9",
+    "badgeCh6Reload": "T08 · Q9",
+    "ch6ClosedInUi": true,
+    "ch6ClosedAfterReload": true,
+    "daoFruit204AfterReload": true,
+    "t09RemainsBlockedConfirmed": true,
+    "persistedStorageKeyCount": 4,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "responsiveChecks": [
+      {
+        "viewport": "vp_1920x1080",
+        "width": 1920,
+        "height": 1080,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_1920x1080.png"
+      },
+      {
+        "viewport": "vp_1280x800",
+        "width": 1280,
+        "height": 800,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_1280x800.png"
+      },
+      {
+        "viewport": "vp_1024x768",
+        "width": 1024,
+        "height": 768,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_1024x768.png"
+      },
+      {
+        "viewport": "vp_768x1024",
+        "width": 768,
+        "height": 1024,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_768x1024.png"
+      },
+      {
+        "viewport": "vp_390x844",
+        "width": 390,
+        "height": 844,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_390x844.png"
+      }
+    ],
+    "ch6Passed": true,
+    "timelineSteps": 12,
+    "timeline": [
+      {
+        "step": "BOOT_GENUINE_V12_SAVE",
+        "ts": "2026-12-22T16:36:50.773Z",
+        "detail": "1440x900"
+      },
+      {
+        "step": "OPEN_V13_TAB",
+        "ts": "2026-12-22T16:36:54.373Z"
+      },
+      {
+        "step": "FORMAL_MANUAL_ENTRY_DONE",
+        "ts": "2026-12-22T16:36:54.861Z",
+        "detail": "T00 · Q0"
+      },
+      {
+        "step": "CH1_COMPLETE",
+        "ts": "2026-12-22T16:37:23.514Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CH2_COMPLETE",
+        "ts": "2026-12-22T16:38:18.492Z",
+        "detail": "T02 · Q3"
+      },
+      {
+        "step": "CH3_COMPLETE",
+        "ts": "2026-12-22T16:39:08.948Z",
+        "detail": "T04 · Q5"
+      },
+      {
+        "step": "CH4_COMPLETE",
+        "ts": "2026-12-22T16:39:50.054Z",
+        "detail": "T04 · Q7 | 第四篇「大道尽头」实战探索工作台（CONTENT-04 · OPEN）进度：探索节点 64/64 · 主线 8/8 · 支线 0/11 · 隐藏事件 0/5 · 权限 Q7 · 境界 T04 · 道果 126大道证明 P01：S2 · DF_S05 印记：4/4 · 无道压制：0"
+      },
+      {
+        "step": "CH5_COMPLETE",
+        "ts": "2026-12-22T16:40:22.652Z",
+        "detail": "T06 · Q8 | 第五篇「诸世之外」实战探索工作台（CONTENT-05 · OPEN）进度：探索节点 56/56 · 主线 8/8 · 支线 0/10 · 隐藏事件 0/5 · 权限 Q8 · 境界 T06 · 道果 154存在感（XIII-18 局部探索机制）：100/100（稳固（80~10"
+      },
+      {
+        "step": "CH6_T07_BREAKTHROUGH",
+        "ts": "2026-12-22T16:40:31.452Z",
+        "detail": "T07 · Q8"
+      },
+      {
+        "step": "CH6_Q9_UNLOCKED",
+        "ts": "2026-12-22T16:40:52.662Z",
+        "detail": "T07 · Q9"
+      },
+      {
+        "step": "CH6_COMPLETE",
+        "ts": "2026-12-22T16:41:01.154Z",
+        "detail": "T08 · Q9"
+      },
+      {
+        "step": "CH6_RELOAD_VERIFIED",
+        "ts": "2026-12-22T16:41:05.975Z",
+        "detail": "T08 · Q9"
+      }
+    ]
+  },
+  "mobile390x844": {
+    "viewport": "mobile_390x844",
+    "width": 390,
+    "height": 844,
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh1Done": "T01 · Q1",
+    "badgeCh2Done": "T02 · Q3",
+    "badgeCh3Done": "T04 · Q5",
+    "badgeCh4Done": "T04 · Q7",
+    "badgeCh5Done": "T06 · Q8",
+    "badgeAfterT07": "T07 · Q8",
+    "badgeAfterQ9": "T07 · Q9",
+    "badgeCh6Done": "T08 · Q9",
+    "badgeCh6Reload": "T08 · Q9",
+    "ch6ClosedInUi": true,
+    "ch6ClosedAfterReload": true,
+    "daoFruit204AfterReload": true,
+    "t09RemainsBlockedConfirmed": true,
+    "persistedStorageKeyCount": 4,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "responsiveChecks": [],
+    "ch6Passed": true,
+    "timelineSteps": 12,
+    "timeline": [
+      {
+        "step": "BOOT_GENUINE_V12_SAVE",
+        "ts": "2026-12-22T16:36:50.819Z",
+        "detail": "390x844"
+      },
+      {
+        "step": "OPEN_V13_TAB",
+        "ts": "2026-12-22T16:36:54.292Z"
+      },
+      {
+        "step": "FORMAL_MANUAL_ENTRY_DONE",
+        "ts": "2026-12-22T16:36:54.804Z",
+        "detail": "T00 · Q0"
+      },
+      {
+        "step": "CH1_COMPLETE",
+        "ts": "2026-12-22T16:37:24.050Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CH2_COMPLETE",
+        "ts": "2026-12-22T16:38:20.379Z",
+        "detail": "T02 · Q3"
+      },
+      {
+        "step": "CH3_COMPLETE",
+        "ts": "2026-12-22T16:39:11.697Z",
+        "detail": "T04 · Q5"
+      },
+      {
+        "step": "CH4_COMPLETE",
+        "ts": "2026-12-22T16:39:52.293Z",
+        "detail": "T04 · Q7 | 第四篇「大道尽头」实战探索工作台（CONTENT-04 · OPEN）进度：探索节点 64/64 · 主线 8/8 · 支线 0/11 · 隐藏事件 0/5 · 权限 Q7 · 境界 T04 · 道果 126大道证明 P01：S2 · DF_S05 印记：4/4 · 无道压制：0"
+      },
+      {
+        "step": "CH5_COMPLETE",
+        "ts": "2026-12-22T16:40:25.380Z",
+        "detail": "T06 · Q8 | 第五篇「诸世之外」实战探索工作台（CONTENT-05 · OPEN）进度：探索节点 56/56 · 主线 8/8 · 支线 0/10 · 隐藏事件 0/5 · 权限 Q8 · 境界 T06 · 道果 154存在感（XIII-18 局部探索机制）：100/100（稳固（80~10"
+      },
+      {
+        "step": "CH6_T07_BREAKTHROUGH",
+        "ts": "2026-12-22T16:40:33.879Z",
+        "detail": "T07 · Q8"
+      },
+      {
+        "step": "CH6_Q9_UNLOCKED",
+        "ts": "2026-12-22T16:40:55.241Z",
+        "detail": "T07 · Q9"
+      },
+      {
+        "step": "CH6_COMPLETE",
+        "ts": "2026-12-22T16:41:03.455Z",
+        "detail": "T08 · Q9"
+      },
+      {
+        "step": "CH6_RELOAD_VERIFIED",
+        "ts": "2026-12-22T16:41:07.470Z",
+        "detail": "T08 · Q9"
+      }
+    ]
+  }
+}

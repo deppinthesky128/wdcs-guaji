@@ -418,7 +418,7 @@ test('R1-15 [WP-01/D27]: Exact 8 chapters x 4 official maps = 32 official maps (
   assert.equal(V13_OFFICIAL_MAP_CONTRACTS.length, 32);
   for (const c of V13_CONTENT_INTEGRATION_CONTRACTS) {
     assert.equal(c.mapIds.length, 4, `${c.stageId} must have exactly 4 official maps`);
-    const expectOpen = c.stageId === 'CONTENT-01' || c.stageId === 'CONTENT-02' || c.stageId === 'CONTENT-03' || c.stageId === 'CONTENT-04' || c.stageId === 'CONTENT-05';
+    const expectOpen = c.stageId === 'CONTENT-01' || c.stageId === 'CONTENT-02' || c.stageId === 'CONTENT-03' || c.stageId === 'CONTENT-04' || c.stageId === 'CONTENT-05' || c.stageId === 'CONTENT-06';
     assert.equal(c.status, expectOpen ? 'OPEN' : 'PENDING_CONTENT');
     assert.equal(c.rewardMintingAllowed, expectOpen);
   }
@@ -558,13 +558,13 @@ test('R1-25 [WP-04/D30]: Actions 03 & 04 ENTER_MAP and EXPLORE_NODE strictly blo
   const beforeDaoOrigin = host.volume13!.currencies.dao_origin;
   const r3 = dispatchV13HostDomainAction(host, {
     type: 'ENTER_MAP',
-    mapId: 'XIII-21',
+    mapId: 'XIII-25',
     txId: 'tx_act_03',
     timestamp: 1700000001002,
   });
   const r4 = dispatchV13HostDomainAction(host, {
     type: 'EXPLORE_NODE',
-    mapId: 'XIII-21',
+    mapId: 'XIII-25',
     nodeId: 'N_XIII_21_01',
     isOnline: true,
     txId: 'tx_act_04',
@@ -772,7 +772,7 @@ test('R1-32 [WP-04/D30]: Actions 23/24/25 AUTOMATION, COMBAT_COUNTER_OR_FB01, RE
   const r24 = dispatchV13HostDomainAction(host, {
     type: 'COMBAT_COUNTER_OR_FB01',
     mode: 'enter_map_combat',
-    mapId: 'XIII-21',
+    mapId: 'XIII-25',
   });
   assert.equal(r24.ok, false);
   assert.equal(r24.domainService, 'v13HostCombatAdapter.startHostV13CombatOnMap');
@@ -936,7 +936,7 @@ test('R1-38 [WP-05]: Automation tick on PENDING_CONTENT map is strictly blocked 
   const host = makeEnteredHost({ authorityTier: 'Q12' });
   const res = runV13AutomationTick(
     host.volume13!,
-    { enabled: true, exploreStrategy: 'SAFE_LOW_RISK', authorityStrategy: 'MANUAL_ONLY', targetMapId: 'XIII-21' },
+    { enabled: true, exploreStrategy: 'SAFE_LOW_RISK', authorityStrategy: 'MANUAL_ONLY', targetMapId: 'XIII-25' },
     { nowMs: 1700000004000, isOnline: true, playerHpPct: 100, authorityEnergyPct: 100, bossCounterWindowActive: false, domainActive: false }
   );
   assert.equal(res.ok, false);

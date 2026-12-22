@@ -15,7 +15,11 @@ import {
   mintV13DomainAuthSeal,
   type V13TestFixtureSeal,
 } from '../authorityToken';
-import { V13_DAO_MAP } from './daoRegistry';
+import {
+  V13_DAO_FROZEN_ORIGIN_CURVE,
+  V13_DAO_LEGACY_ORIGIN_CURVE,
+  V13_DAO_MAP,
+} from './daoRegistry';
 
 export interface V13DaoOpResult {
   ok: boolean;
@@ -199,4 +203,84 @@ export function upgradeV13DaoLevel(
   );
 
   return { ok: txRes.ok, errorCode: txRes.errorCode, errorDetail: txRes.errorDetail, state: txRes.state };
+}
+
+export interface V13DaoOverchargeReconcileResult extends V13DaoOpResult {
+  readonly alreadyReconciled: boolean;
+  readonly refundedDaoOrigin: number;
+  readonly perDaoDiffs: Readonly<Record<string, { readonly level: number; readonly legacyPaid: number; readonly frozenCost: number; readonly refund: number }>>;
+}
+
+/**
+ * D56 Idempotent & Auditable Legacy Dao Cost Overcharge Reconciliation:
+ * Refunds exact positive difference (legacyCurve - frozenCurve) for legacy saves that researched
+ * Daos under the pre-D56 curve (D1=80..D8=560) before CONTENT-06 alignment (D1=40..D10=1200, sum=3550).
+ * Never deletes player Dao levels, never grants free levels, and enforces single-claim idempotency.
+ */
+export function reconcileV13LegacyDaoOvercharge(
+  state: Volume13State,
+  req: {
+    txId: string;
+    timestamp: number;
+    legacyCurveConfirmed: boolean;
+    persistenceAdapter?: V13PersistenceAdapter;
+  }
+): V13DaoOverchargeReconcileResult {
+  const claimId = 'MIGRATION:D56_DAO_COST_RECONCILE';
+  if (state.permanentClaims.questOneTime.includes(claimId)) {
+    return {
+      ok: true,
+      errorCode: null,
+      errorDetail: null,
+      state,
+      alreadyReconciled: true,
+      refundedDaoOrigin: 0,
+      perDaoDiffs: {},
+    };
+  }
+
+  const perDaoDiffs: Record<string, { level: number; legacyPaid: number; frozenCost: number; refund: number }> = {};
+  let totalRefund = 0;
+
+  if (req.legacyCurveConfirmed) {
+    for (const [daoId, lvRaw] of Object.entries(state.daosAndFusions.daoLevels ?? {})) {
+      const lv = Math.max(0, Math.min(10, Number(lvRaw ?? 0)));
+      if (lv <= 0 || !V13_DAO_MAP[daoId]) continue;
+      let legacyPaid = 0;
+      let frozenCost = 0;
+      for (let i = 1; i <= lv; i++) {
+        legacyPaid += V13_DAO_LEGACY_ORIGIN_CURVE[i] ?? 0;
+        frozenCost += V13_DAO_FROZEN_ORIGIN_CURVE[i] ?? 0;
+      }
+      const diff = Math.max(0, legacyPaid - frozenCost);
+      perDaoDiffs[daoId] = { level: lv, legacyPaid, frozenCost, refund: diff };
+      totalRefund += diff;
+    }
+  }
+
+  const authSeal = mintV13DomainAuthSeal('daoService', 'V13_D56_DAO_COST_RECONCILE', false);
+  const txRes = executeV13Transaction(
+    state,
+    {
+      txId: req.txId,
+      actionType: 'V13_D56_DAO_COST_RECONCILE',
+      timestamp: req.timestamp,
+      callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
+      authorizations: ['GRANT_DAO_ADVANCE'],
+      rewards: totalRefund > 0 ? { dao_origin: totalRefund } : undefined,
+      permanentClaim: { category: 'questOneTime', claimId },
+    },
+    req.persistenceAdapter,
+    authSeal
+  );
+
+  return {
+    ok: txRes.ok,
+    errorCode: txRes.errorCode,
+    errorDetail: txRes.errorDetail,
+    state: txRes.state,
+    alreadyReconciled: false,
+    refundedDaoOrigin: txRes.ok ? totalRefund : 0,
+    perDaoDiffs,
+  };
 }

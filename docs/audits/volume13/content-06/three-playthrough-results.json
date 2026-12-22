@@ -1,0 +1,314 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "independentRuns": [
+    {
+      "route": "A",
+      "cohort": "std",
+      "snapshots": [
+        {
+          "chapter": 1,
+          "realmStage": "T01",
+          "authorityTier": "Q1",
+          "daoFruit": 26,
+          "currencies": {
+            "dao_origin": 430,
+            "primal_source": 10,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 2,
+          "realmStage": "T02",
+          "authorityTier": "Q3",
+          "daoFruit": 52,
+          "currencies": {
+            "dao_origin": 1150,
+            "primal_source": 24,
+            "time_crystal": 15,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 3,
+          "realmStage": "T04",
+          "authorityTier": "Q5",
+          "daoFruit": 98,
+          "currencies": {
+            "dao_origin": 2312,
+            "primal_source": 50,
+            "time_crystal": 38,
+            "karma_shard": 132,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 4,
+          "realmStage": "T04",
+          "authorityTier": "Q7",
+          "daoFruit": 126,
+          "currencies": {
+            "dao_origin": 3931,
+            "primal_source": 132,
+            "time_crystal": 38,
+            "karma_shard": 132,
+            "void_essence": 181,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 5,
+          "realmStage": "T06",
+          "authorityTier": "Q8",
+          "daoFruit": 154,
+          "currencies": {
+            "dao_origin": 8001,
+            "primal_source": 217,
+            "time_crystal": 38,
+            "karma_shard": 409,
+            "void_essence": 379,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 6,
+          "realmStage": "T08",
+          "authorityTier": "Q9",
+          "daoFruit": 204,
+          "currencies": {
+            "dao_origin": 14511,
+            "primal_source": 317,
+            "time_crystal": 163,
+            "karma_shard": 497,
+            "void_essence": 356,
+            "true_self_mark": 31,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        }
+      ],
+      "ch6Closed": true
+    },
+    {
+      "route": "B",
+      "cohort": "deep",
+      "snapshots": [
+        {
+          "chapter": 1,
+          "realmStage": "T01",
+          "authorityTier": "Q1",
+          "daoFruit": 26,
+          "currencies": {
+            "dao_origin": 430,
+            "primal_source": 10,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 2,
+          "realmStage": "T02",
+          "authorityTier": "Q3",
+          "daoFruit": 52,
+          "currencies": {
+            "dao_origin": 1150,
+            "primal_source": 24,
+            "time_crystal": 15,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 3,
+          "realmStage": "T04",
+          "authorityTier": "Q5",
+          "daoFruit": 98,
+          "currencies": {
+            "dao_origin": 2312,
+            "primal_source": 50,
+            "time_crystal": 38,
+            "karma_shard": 132,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 4,
+          "realmStage": "T04",
+          "authorityTier": "Q7",
+          "daoFruit": 126,
+          "currencies": {
+            "dao_origin": 3931,
+            "primal_source": 132,
+            "time_crystal": 38,
+            "karma_shard": 132,
+            "void_essence": 181,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 5,
+          "realmStage": "T06",
+          "authorityTier": "Q8",
+          "daoFruit": 154,
+          "currencies": {
+            "dao_origin": 7796,
+            "primal_source": 220,
+            "time_crystal": 38,
+            "karma_shard": 415,
+            "void_essence": 404,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 6,
+          "realmStage": "T08",
+          "authorityTier": "Q9",
+          "daoFruit": 204,
+          "currencies": {
+            "dao_origin": 14556,
+            "primal_source": 320,
+            "time_crystal": 167,
+            "karma_shard": 509,
+            "void_essence": 393,
+            "true_self_mark": 32,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        }
+      ],
+      "ch6Closed": true
+    },
+    {
+      "route": "C",
+      "cohort": "min",
+      "snapshots": [
+        {
+          "chapter": 1,
+          "realmStage": "T01",
+          "authorityTier": "Q1",
+          "daoFruit": 26,
+          "currencies": {
+            "dao_origin": 430,
+            "primal_source": 10,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 2,
+          "realmStage": "T02",
+          "authorityTier": "Q3",
+          "daoFruit": 52,
+          "currencies": {
+            "dao_origin": 1150,
+            "primal_source": 24,
+            "time_crystal": 15,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 3,
+          "realmStage": "T04",
+          "authorityTier": "Q5",
+          "daoFruit": 98,
+          "currencies": {
+            "dao_origin": 2312,
+            "primal_source": 50,
+            "time_crystal": 38,
+            "karma_shard": 132,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 4,
+          "realmStage": "T04",
+          "authorityTier": "Q7",
+          "daoFruit": 126,
+          "currencies": {
+            "dao_origin": 3931,
+            "primal_source": 132,
+            "time_crystal": 38,
+            "karma_shard": 132,
+            "void_essence": 181,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 5,
+          "realmStage": "T06",
+          "authorityTier": "Q8",
+          "daoFruit": 154,
+          "currencies": {
+            "dao_origin": 7885,
+            "primal_source": 217,
+            "time_crystal": 38,
+            "karma_shard": 419,
+            "void_essence": 391,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        },
+        {
+          "chapter": 6,
+          "realmStage": "T08",
+          "authorityTier": "Q9",
+          "daoFruit": 204,
+          "currencies": {
+            "dao_origin": 14279,
+            "primal_source": 317,
+            "time_crystal": 159,
+            "karma_shard": 507,
+            "void_essence": 360,
+            "true_self_mark": 31,
+            "world_heart": 0,
+            "transcend_mark": 0
+          }
+        }
+      ],
+      "ch6Closed": true
+    }
+  ]
+}

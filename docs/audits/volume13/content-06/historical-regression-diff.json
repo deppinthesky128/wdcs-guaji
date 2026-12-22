@@ -1,0 +1,16 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "parentCommit": "b9cb86febc6db25d275d81dc36778e19cf12edf2",
+  "parentTree": "f430fb388bfc123d41a5c3280f6a6872e6d2df56",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "v12ClosureTests": {
+    "passed": 7,
+    "total": 7
+  },
+  "v13GateTests": {
+    "passed": 1176,
+    "total": 1176,
+    "newContent06Tests": 125
+  },
+  "historicalAssetsOverwritten": false
+}

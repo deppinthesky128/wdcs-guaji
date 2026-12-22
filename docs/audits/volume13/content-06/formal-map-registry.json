@@ -1,0 +1,83 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "ch6Maps": [
+    {
+      "mapId": "XIII-21",
+      "name": "万世真我镜海",
+      "nodeCount": 14,
+      "requiredStage": "T06",
+      "requiredPermission": "Q8",
+      "bossId": "RB16",
+      "summary": "第六篇首图（14节点）：T06/Q8合法入图，前区完成RB16与DF_S07(+22)后突破T07，解锁AUTH-06 A1与AUTH-07 A1及TS-01/TS-02试炼入口。"
+    },
+    {
+      "mapId": "XIII-22",
+      "name": "昔日之我",
+      "nodeCount": 16,
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "bossId": "RB17",
+      "summary": "第六篇次图（16节点）：回溯凡尘至超脱前的过往真我投影，开放TS-03/TS-04与旧档回溯遗碑勘验，击败RB17并取得DF_S08首印。"
+    },
+    {
+      "mapId": "XIII-23",
+      "name": "未来之我",
+      "nodeCount": 16,
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "bossId": "RB18",
+      "summary": "第六篇三图（16节点）：映照诸世未至之我，开放TS-05/TS-06与因果树第六支CT-B06锚点，击败RB18并取得DF_S08次印。"
+    },
+    {
+      "mapId": "XIII-24",
+      "name": "唯一真我之境",
+      "nodeCount": 18,
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "bossId": "CB06",
+      "summary": "第六篇终图（18节点）：获取AUTH-07 A2资格，挑战五阶段CB06诸世真我，解锁Q9、铸就P06(S2)、领取DF_S08(+28->204)并突破T08收束第六篇。"
+    }
+  ],
+  "canonicalNames": {
+    "XIII-21": "万世真我镜海",
+    "XIII-22": "昔日之我",
+    "XIII-23": "未来之我",
+    "XIII-24": "唯一真我之境"
+  },
+  "sixChapterTotalMaps": 24,
+  "sixChapterTotalNodes": 352,
+  "hiddenMapsBlocked": [
+    {
+      "mapId": "XIII-H01",
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H02",
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H03",
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H04",
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H05",
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H06",
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H07",
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H08",
+      "openStatus": "PENDING_CONTENT"
+    }
+  ]
+}

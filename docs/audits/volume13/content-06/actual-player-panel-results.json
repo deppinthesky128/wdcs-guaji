@@ -1,0 +1,273 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "panels": {
+    "min": {
+      "stage": "T08",
+      "atk": 43961,
+      "def": 23947,
+      "maxHp": 593258,
+      "attackIntervalSec": 0.68,
+      "critRate": 0.28,
+      "critMult": 1.8,
+      "dmgReductionPct": 0.14,
+      "regenPctPerTick": 0.008,
+      "primaryDaoId": null,
+      "secondaryDaoIds": [],
+      "fusionId": null,
+      "fusionSynergyPct": 0,
+      "daoLevels": {
+        "DAO-01": 0,
+        "DAO-02": 0,
+        "DAO-03": 0,
+        "DAO-04": 0,
+        "DAO-05": 0,
+        "DAO-06": 0,
+        "DAO-07": 0,
+        "DAO-08": 0,
+        "DAO-09": 0
+      },
+      "authorityLevels": {
+        "AUTH-01": 0,
+        "AUTH-02": 0,
+        "AUTH-03": 0,
+        "AUTH-04": 0,
+        "AUTH-05": 0,
+        "AUTH-06": 0,
+        "AUTH-07": 0
+      },
+      "steleResonanceBonusPct": 0,
+      "trueSelfStability": 48,
+      "dataflowTrace": {
+        "hasHostState": true,
+        "hostRealmIndex": 29,
+        "r29InternalTier": 10,
+        "daoTraceInsight": 110,
+        "equippedItemIds": [
+          "eq_mod_three_era_copper_coffin"
+        ],
+        "activeSkillIds": [
+          "skill_v12_basic_slash",
+          "skill_v12_guard"
+        ],
+        "v12DerivedRaw": {
+          "atk": 5.966881472096988e+28,
+          "def": 9.14516717679791e+27,
+          "maxHp": 1.3302061350511498e+29,
+          "combatPower": 2.3238096532814375e+29
+        },
+        "v13Stage": "T08",
+        "v13StageMultipliers": {
+          "atkMult": 43,
+          "defMult": 33,
+          "hpMult": 48
+        },
+        "preNormalization": {
+          "atk": 2.5657590330017047e+30,
+          "def": 3.01790516834331e+29,
+          "maxHp": 6.38498944824552e+30
+        },
+        "normalizationFactors": {
+          "hostAtkFactor": 1.2402,
+          "hostDefFactor": 1.1994,
+          "hostHpFactor": 1.2158
+        },
+        "postNormalization": {
+          "atk": 43961,
+          "def": 23947,
+          "maxHp": 593258
+        },
+        "daoBuild": {
+          "primaryDaoId": null,
+          "secondaryDaoIds": [],
+          "fusionId": null,
+          "fusionSynergyPct": 0,
+          "daoLevelsCount": 0,
+          "authorityLevelsSum": 0,
+          "causalNodesUnlocked": 8
+        }
+      }
+    },
+    "std": {
+      "stage": "T08",
+      "atk": 45396,
+      "def": 24786,
+      "maxHp": 613166,
+      "attackIntervalSec": 0.68,
+      "critRate": 0.28,
+      "critMult": 1.8,
+      "dmgReductionPct": 0.14,
+      "regenPctPerTick": 0.008,
+      "primaryDaoId": null,
+      "secondaryDaoIds": [],
+      "fusionId": null,
+      "fusionSynergyPct": 0,
+      "daoLevels": {
+        "DAO-01": 0,
+        "DAO-02": 0,
+        "DAO-03": 0,
+        "DAO-04": 0,
+        "DAO-05": 0,
+        "DAO-06": 0,
+        "DAO-07": 0,
+        "DAO-08": 0,
+        "DAO-09": 0
+      },
+      "authorityLevels": {
+        "AUTH-01": 0,
+        "AUTH-02": 0,
+        "AUTH-03": 0,
+        "AUTH-04": 0,
+        "AUTH-05": 0,
+        "AUTH-06": 0,
+        "AUTH-07": 0
+      },
+      "steleResonanceBonusPct": 0,
+      "trueSelfStability": 48,
+      "dataflowTrace": {
+        "hasHostState": true,
+        "hostRealmIndex": 29,
+        "r29InternalTier": 10,
+        "daoTraceInsight": 150,
+        "equippedItemIds": [
+          "eq_mod_three_era_copper_coffin",
+          "eq_v12_c06_past_dao_crown",
+          "eq_v12_c06_present_dao_robe"
+        ],
+        "activeSkillIds": [
+          "skill_v12_jidao_strike",
+          "skill_v12_void_ward",
+          "skill_v12_time_step"
+        ],
+        "v12DerivedRaw": {
+          "atk": 1.7487381561146956e+29,
+          "def": 2.6119876799671996e+29,
+          "maxHp": 3.7992548072822673e+30,
+          "combatPower": 2.0490724382477595e+30
+        },
+        "v13Stage": "T08",
+        "v13StageMultipliers": {
+          "atkMult": 43,
+          "defMult": 33,
+          "hpMult": 48
+        },
+        "preNormalization": {
+          "atk": 7.519574071293191e+30,
+          "def": 8.619559343891758e+30,
+          "maxHp": 1.8236423074954883e+32
+        },
+        "normalizationFactors": {
+          "hostAtkFactor": 1.2807,
+          "hostDefFactor": 1.2414,
+          "hostHpFactor": 1.2566
+        },
+        "postNormalization": {
+          "atk": 45396,
+          "def": 24786,
+          "maxHp": 613166
+        },
+        "daoBuild": {
+          "primaryDaoId": null,
+          "secondaryDaoIds": [],
+          "fusionId": null,
+          "fusionSynergyPct": 0,
+          "daoLevelsCount": 0,
+          "authorityLevelsSum": 0,
+          "causalNodesUnlocked": 8
+        }
+      }
+    },
+    "deep": {
+      "stage": "T08",
+      "atk": 48045,
+      "def": 26023,
+      "maxHp": 642944,
+      "attackIntervalSec": 0.68,
+      "critRate": 0.28,
+      "critMult": 1.8,
+      "dmgReductionPct": 0.14,
+      "regenPctPerTick": 0.008,
+      "primaryDaoId": null,
+      "secondaryDaoIds": [],
+      "fusionId": null,
+      "fusionSynergyPct": 0,
+      "daoLevels": {
+        "DAO-01": 3,
+        "DAO-02": 0,
+        "DAO-03": 0,
+        "DAO-04": 0,
+        "DAO-05": 3,
+        "DAO-06": 0,
+        "DAO-07": 0,
+        "DAO-08": 0,
+        "DAO-09": 0
+      },
+      "authorityLevels": {
+        "AUTH-01": 0,
+        "AUTH-02": 0,
+        "AUTH-03": 0,
+        "AUTH-04": 0,
+        "AUTH-05": 0,
+        "AUTH-06": 0,
+        "AUTH-07": 0
+      },
+      "steleResonanceBonusPct": 1.8,
+      "trueSelfStability": 48,
+      "dataflowTrace": {
+        "hasHostState": true,
+        "hostRealmIndex": 29,
+        "r29InternalTier": 10,
+        "daoTraceInsight": 210,
+        "equippedItemIds": [
+          "eq_mod_three_era_copper_coffin",
+          "eq_v12_c06_future_dao_boots",
+          "eq_v12_c06_past_dao_crown",
+          "eq_v12_c06_present_dao_robe",
+          "eq_v12_c06_three_era_origin_pendant",
+          "eq_v12_c06_wan_dao_origin_ring"
+        ],
+        "activeSkillIds": [
+          "skill_v12_c06_sunder",
+          "skill_v12_c06_domain",
+          "skill_v12_c06_eternal",
+          "skill_v12_c06_counter"
+        ],
+        "v12DerivedRaw": {
+          "atk": 5.032311938587161e+29,
+          "def": 1.1337517935882645e+30,
+          "maxHp": 1.7030246286466664e+31,
+          "combatPower": 8.261509099086997e+30
+        },
+        "v13Stage": "T08",
+        "v13StageMultipliers": {
+          "atkMult": 43,
+          "defMult": 33,
+          "hpMult": 48
+        },
+        "preNormalization": {
+          "atk": 2.163894133592479e+31,
+          "def": 3.741380918841273e+31,
+          "maxHp": 8.174518217503999e+32
+        },
+        "normalizationFactors": {
+          "hostAtkFactor": 1.3357,
+          "hostDefFactor": 1.2881,
+          "hostHpFactor": 1.3009
+        },
+        "postNormalization": {
+          "atk": 48045,
+          "def": 26023,
+          "maxHp": 642944
+        },
+        "daoBuild": {
+          "primaryDaoId": null,
+          "secondaryDaoIds": [],
+          "fusionId": null,
+          "fusionSynergyPct": 0,
+          "daoLevelsCount": 2,
+          "authorityLevelsSum": 0,
+          "causalNodesUnlocked": 8
+        }
+      }
+    }
+  }
+}

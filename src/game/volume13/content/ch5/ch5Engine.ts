@@ -89,8 +89,14 @@ export interface V13ExistenceStabilityEvaluation {
   readonly value: number;
   readonly band: V13ExistenceBandId;
   readonly label: string;
+  /** Legacy field name retained for backward compatibility; equals explorationEfficiencyPenaltyPct */
   readonly combatPenaltyPct: number;
+  /** D59: XIII-18 existence stability is an exploration-efficiency penalty, NOT cross-map/permanent combat penalty */
+  readonly explorationEfficiencyPenaltyPct: number;
+  readonly appliesToCombat: false;
+  readonly scope: 'XIII-18_LOCAL_EXPLORATION_ONLY';
   readonly hazardExplorationPaused: boolean;
+  readonly evacuationAvailable: boolean;
 }
 
 export interface Ch5ActionResult {
@@ -120,6 +126,8 @@ export interface Ch5CombatPlayerPanel {
   readonly anchor03Level: number;
   readonly existenceStability: number;
   readonly existencePenaltyPct: number;
+  /** D59: Optional explicit authority selection override for CB05 phase counter verification */
+  readonly activeCounterAuthorityOverride?: string | null;
   readonly dataflowTrace?: V13HostCombatDataflowTrace;
 }
 
@@ -128,6 +136,16 @@ export interface Ch5CombatPhaseCounterRecord {
   readonly phaseName: string;
   readonly counterAuthorityId: string;
   readonly counterActive: boolean;
+  readonly counterStatus: 'CORRECT_COUNTER' | 'LOW_LEVEL_COUNTER' | 'WRONG_AUTHORITY' | 'UNCOUNTERED';
+  readonly selectedAuthorityId: string | null;
+  readonly authorityLevel: number;
+  readonly suppressionMult: number;
+  readonly damageDeltaPct: number;
+  readonly defOrHealDeltaPct: number;
+  readonly counterSuccessCount: number;
+  readonly authorityCost: number;
+  readonly suppressionDurationSec: number;
+  readonly dispelReason: string;
   readonly mitigationApplied: string;
 }
 
@@ -157,18 +175,68 @@ export interface Ch5CombatSimulationResult {
 export function evaluateCh5ExistenceStability(value: number): V13ExistenceStabilityEvaluation {
   const clamped = Math.max(0, Math.min(CH5_EXISTENCE_STABILITY_MAX, Math.round(value)));
   if (clamped >= 80) {
-    return { value: clamped, band: 'STABLE', label: '稳固（80~100）', combatPenaltyPct: 0, hazardExplorationPaused: false };
+    return {
+      value: clamped,
+      band: 'STABLE',
+      label: '稳固（80~100）',
+      combatPenaltyPct: 0,
+      explorationEfficiencyPenaltyPct: 0,
+      appliesToCombat: false,
+      scope: 'XIII-18_LOCAL_EXPLORATION_ONLY',
+      hazardExplorationPaused: false,
+      evacuationAvailable: false,
+    };
   }
   if (clamped >= 60) {
-    return { value: clamped, band: 'MILD_EROSION', label: '轻度侵蚀（60~79）', combatPenaltyPct: 5, hazardExplorationPaused: false };
+    return {
+      value: clamped,
+      band: 'MILD_EROSION',
+      label: '轻度侵蚀（60~79）',
+      combatPenaltyPct: 5,
+      explorationEfficiencyPenaltyPct: 5,
+      appliesToCombat: false,
+      scope: 'XIII-18_LOCAL_EXPLORATION_ONLY',
+      hazardExplorationPaused: false,
+      evacuationAvailable: true,
+    };
   }
   if (clamped >= 40) {
-    return { value: clamped, band: 'MODERATE_EROSION', label: '中度侵蚀（40~59）', combatPenaltyPct: 10, hazardExplorationPaused: false };
+    return {
+      value: clamped,
+      band: 'MODERATE_EROSION',
+      label: '中度侵蚀（40~59）',
+      combatPenaltyPct: 10,
+      explorationEfficiencyPenaltyPct: 10,
+      appliesToCombat: false,
+      scope: 'XIII-18_LOCAL_EXPLORATION_ONLY',
+      hazardExplorationPaused: false,
+      evacuationAvailable: true,
+    };
   }
   if (clamped >= 20) {
-    return { value: clamped, band: 'SEVERE_EROSION', label: '重度侵蚀（20~39）', combatPenaltyPct: 20, hazardExplorationPaused: false };
+    return {
+      value: clamped,
+      band: 'SEVERE_EROSION',
+      label: '重度侵蚀（20~39）',
+      combatPenaltyPct: 20,
+      explorationEfficiencyPenaltyPct: 20,
+      appliesToCombat: false,
+      scope: 'XIII-18_LOCAL_EXPLORATION_ONLY',
+      hazardExplorationPaused: false,
+      evacuationAvailable: true,
+    };
   }
-  return { value: clamped, band: 'CRITICAL_EVACUATION', label: '临界撤离（0~19）', combatPenaltyPct: 20, hazardExplorationPaused: true };
+  return {
+    value: clamped,
+    band: 'CRITICAL_EVACUATION',
+    label: '临界撤离（0~19）',
+    combatPenaltyPct: 20,
+    explorationEfficiencyPenaltyPct: 20,
+    appliesToCombat: false,
+    scope: 'XIII-18_LOCAL_EXPLORATION_ONLY',
+    hazardExplorationPaused: true,
+    evacuationAvailable: true,
+  };
 }
 
 export function createDefaultCh5ContentState(): V13Ch5ContentState {
@@ -550,6 +618,90 @@ export function recoverCh5ExistenceStability(
     state: tx.state,
     stabilityAfter: tx.ok ? nextVal : ch5.existenceStability,
     summary: tx.ok ? `存在稳定度已恢复至 ${nextVal}/100` : undefined,
+  };
+}
+
+/**
+ * D55: Dedicated Zero-Cost, Always-Available Critical Safe Evacuation Action.
+ * - Does NOT require completing any hazard node.
+ * - Requires ZERO resources (never soft-locks even at 0 resources and 0..19 stability).
+ * - Relocates player to legal safe zone (XIII-17 诸世边界灯塔港), increments evacuation counter,
+ *   and stabilizes existence to safe evacuation floor (65) if below 65.
+ * - Persists through V13 transaction engine (survives reload & save switch).
+ */
+export function evacuateCh5FromCriticalZone(
+  state: Volume13State,
+  req: {
+    txId: string;
+    timestamp: number;
+    targetSafeMapId?: 'XIII-17';
+    persistenceAdapter?: V13PersistenceAdapter;
+  }
+): Ch5ActionResult & {
+  readonly evacuated: boolean;
+  readonly beforeStability: number;
+  readonly afterStability: number;
+  readonly safeMapId: 'XIII-17';
+  readonly resourceCost: 0;
+} {
+  const entry = checkCh5EntryGate(state);
+  const ch5 = ensureCh5ContentState(state);
+  if (!entry.ok) {
+    return {
+      ok: false,
+      errorCode: entry.errorCode,
+      errorDetail: entry.errorDetail,
+      state,
+      evacuated: false,
+      beforeStability: ch5.existenceStability,
+      afterStability: ch5.existenceStability,
+      safeMapId: 'XIII-17',
+      resourceCost: 0,
+    };
+  }
+  const safeMapId: 'XIII-17' = req.targetSafeMapId ?? 'XIII-17';
+  const beforeStability = ch5.existenceStability;
+  const afterStability = Math.max(beforeStability, CH5_EXISTENCE_EVACUATION_RECOVERY);
+  const seal = mintV13DomainAuthSeal('ch5Engine', 'CH5_CRITICAL_SAFE_EVACUATE', false);
+  const tx = executeV13Transaction(
+    state,
+    {
+      txId: req.txId,
+      actionType: 'CH5_CRITICAL_SAFE_EVACUATE',
+      timestamp: req.timestamp,
+      callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
+      authorizations: ['GRANT_EXPLORATION_PROGRESS'],
+      applyStateMutation: (draft) => {
+        if (!draft.ch5Content) draft.ch5Content = createDefaultCh5ContentState();
+        draft.ch5Content.entered = true;
+        draft.ch5Content.currentMapId = safeMapId;
+        if (!draft.ch5Content.unlockedMapIds.includes(safeMapId)) {
+          draft.ch5Content.unlockedMapIds.push(safeMapId);
+        }
+        draft.worldExploration.currentMapId = safeMapId;
+        draft.ch5Content.existenceMinObserved = Math.min(draft.ch5Content.existenceMinObserved, beforeStability);
+        draft.ch5Content.existenceStability = afterStability;
+        draft.ch5Content.existenceEvacuationCount += 1;
+        draft.ch5Content.recentLogs = appendLog(
+          draft.ch5Content.recentLogs,
+          `临界安全撤离成功（零资源消耗）：从危险区撤至安全区 ${safeMapId}，稳定度 ${beforeStability} -> ${afterStability}/100`
+        );
+      },
+    },
+    req.persistenceAdapter,
+    seal
+  );
+  return {
+    ok: tx.ok,
+    errorCode: tx.errorCode,
+    errorDetail: tx.errorDetail,
+    state: tx.state,
+    evacuated: tx.ok,
+    beforeStability,
+    afterStability: tx.ok ? afterStability : beforeStability,
+    safeMapId,
+    resourceCost: 0,
+    summary: tx.ok ? `已零消耗安全撤离至 ${safeMapId}（稳定度 ${beforeStability} -> ${afterStability}/100）` : undefined,
   };
 }
 
@@ -1038,7 +1190,8 @@ export function deriveCh5CombatPanelFromHost(
 
   const stabilityVal = override?.existenceStability !== undefined ? override.existenceStability : ch5.existenceStability;
   const stabEval = evaluateCh5ExistenceStability(stabilityVal);
-  const stabilityMult = 1 - stabEval.combatPenaltyPct / 100;
+  // D59: XIII-18 existence stability is an exploration-efficiency penalty ONLY, never a cross-map/permanent combat penalty
+  const stabilityMult = 1.0;
 
   const effectiveDaoBonusPct = preview.totalPrimaryStatBonusPct;
   const primaryId = effectiveBuild.primaryDaoId;
@@ -1110,7 +1263,7 @@ export function deriveCh5CombatPanelFromHost(
     authorityLevels: { ...authLevels },
     anchor03Level,
     existenceStability: stabEval.value,
-    existencePenaltyPct: stabEval.combatPenaltyPct,
+    existencePenaltyPct: 0,
     dataflowTrace: {
       ...hostFlow.trace,
       postNormalization: { atk: finalAtk, def: finalDef, maxHp: finalMaxHp },
@@ -1172,18 +1325,104 @@ export function simulateCh5Combat(
   let phaseIdx = 0;
   const phasesTriggered: string[] = boss && phases.length > 0 ? [phases[0].phaseId] : [];
   const phaseCounterLog: Ch5CombatPhaseCounterRecord[] = [];
-  const recordPhaseCounter = (ph: typeof phases[number]) => {
+  const evalPhaseCounter = (ph: typeof phases[number]) => {
     const cid = ph.counterAuthorityId;
-    const active =
-      cid === 'ANCHOR-03'
-        ? panel.anchor03Level >= 1
-        : (panel.authorityLevels[cid] ?? 0) >= 1;
+    const overrideAuth = panel.activeCounterAuthorityOverride;
+    const hasOverride = overrideAuth !== undefined;
+    const selectedId = hasOverride ? overrideAuth : cid;
+    const requiredFullLevel = cid === 'ANCHOR-03' ? 1 : 2;
+    const rawLevel =
+      selectedId === null
+        ? 0
+        : selectedId === 'ANCHOR-03'
+          ? panel.anchor03Level
+          : (panel.authorityLevels[selectedId] ?? 0);
+    let status: Ch5CombatPhaseCounterRecord['counterStatus'];
+    let suppressionMult = 1.0;
+    let damageDeltaPct = 0;
+    let defOrHealDeltaPct = 0;
+    let counterSuccessCount = 0;
+    let authorityCost = 0;
+    let suppressionDurationSec = 0;
+    let dispelReason = '';
+    if (selectedId === null) {
+      status = 'UNCOUNTERED';
+      suppressionMult = 1.0;
+      damageDeltaPct = -18;
+      defOrHealDeltaPct = -15;
+      dispelReason = 'NO_AUTHORITY_INVOKED';
+    } else if (selectedId !== cid) {
+      status = 'WRONG_AUTHORITY';
+      suppressionMult = 0.95;
+      damageDeltaPct = -14;
+      defOrHealDeltaPct = -12;
+      authorityCost = 1;
+      dispelReason = `WRONG_AUTHORITY_${selectedId}_EXPECTED_${cid}`;
+    } else if (rawLevel <= 0) {
+      status = 'UNCOUNTERED';
+      suppressionMult = 1.0;
+      damageDeltaPct = -18;
+      defOrHealDeltaPct = -15;
+      dispelReason = 'NO_AUTHORITY_INVOKED';
+    } else if (rawLevel < requiredFullLevel) {
+      status = 'LOW_LEVEL_COUNTER';
+      suppressionMult = 0.55;
+      damageDeltaPct = -6;
+      defOrHealDeltaPct = -5;
+      counterSuccessCount = 1;
+      authorityCost = 1;
+      suppressionDurationSec = 6;
+      dispelReason = `PARTIAL_SUPPRESSION_A${rawLevel}_BELOW_A${requiredFullLevel}`;
+    } else {
+      status = 'CORRECT_COUNTER';
+      suppressionMult = 0.2;
+      damageDeltaPct = 10;
+      defOrHealDeltaPct = 12;
+      counterSuccessCount = 1;
+      authorityCost = 1;
+      suppressionDurationSec = 12;
+      dispelReason = `COUNTERED_BY_${cid}_A${rawLevel}`;
+    }
+    return {
+      cid,
+      selectedId,
+      rawLevel,
+      status,
+      active: status === 'CORRECT_COUNTER' || status === 'LOW_LEVEL_COUNTER',
+      suppressionMult,
+      damageDeltaPct,
+      defOrHealDeltaPct,
+      counterSuccessCount,
+      authorityCost,
+      suppressionDurationSec,
+      dispelReason,
+    };
+  };
+  const recordPhaseCounter = (ph: typeof phases[number]) => {
+    const ev = evalPhaseCounter(ph);
     phaseCounterLog.push({
       phaseId: ph.phaseId,
       phaseName: ph.name,
-      counterAuthorityId: cid,
-      counterActive: active,
-      mitigationApplied: active ? ph.counterDescription : '未启用对应权能/锚点，承受全额阶段压制',
+      counterAuthorityId: ev.cid,
+      counterActive: ev.active,
+      counterStatus: ev.status,
+      selectedAuthorityId: ev.selectedId,
+      authorityLevel: ev.rawLevel,
+      suppressionMult: ev.suppressionMult,
+      damageDeltaPct: ev.damageDeltaPct,
+      defOrHealDeltaPct: ev.defOrHealDeltaPct,
+      counterSuccessCount: ev.counterSuccessCount,
+      authorityCost: ev.authorityCost,
+      suppressionDurationSec: ev.suppressionDurationSec,
+      dispelReason: ev.dispelReason,
+      mitigationApplied:
+        ev.status === 'CORRECT_COUNTER'
+          ? ph.counterDescription
+          : ev.status === 'LOW_LEVEL_COUNTER'
+            ? `低阶权能部分反制（${ph.counterDescription}，压制系数 ${ev.suppressionMult}）`
+            : ev.status === 'WRONG_AUTHORITY'
+              ? `错配权能 ${ev.selectedId} 未能瓦解阶段压制（需 ${ev.cid}）`
+              : '未启用对应权能/锚点，承受全额阶段压制',
     });
   };
   if (boss && phases.length > 0) recordPhaseCounter(phases[0]);
@@ -1205,23 +1444,33 @@ export function simulateCh5Combat(
     enemySwingTimer += effectiveInterval;
 
     const activePhase = boss ? phases[phaseIdx] : null;
+    const activeCounterEval = activePhase ? evalPhaseCounter(activePhase) : null;
     const isSuppressed = Boolean(activePhase?.transientDaoSuppression);
     const critStride = Math.max(2, Math.round(1 / Math.max(0.1, panel.critRate)));
     const isCrit = ticks % critStride === 0;
 
     const enemyDef = (boss ? boss.def : monster.def) * (activePhase?.defMult ?? 1.0);
     const dmgTakenMult = activePhase?.damageTakenMult ?? 1.0;
-    const auth01CounterFactor = isSuppressed && auth01Lv >= 1 ? 0.96 : isSuppressed ? 0.85 : 1.0;
+    const phaseCounterDmgFactor = activeCounterEval ? 1 + activeCounterEval.damageDeltaPct / 100 : 1.0;
+    const auth01CounterFactor = isSuppressed
+      ? activeCounterEval?.status === 'CORRECT_COUNTER'
+        ? 0.96
+        : activeCounterEval?.status === 'LOW_LEVEL_COUNTER'
+          ? 0.90
+          : 0.80
+      : 1.0;
     const isolationShieldPenalty =
       activePhase?.worldIsolationShieldRatio
-        ? panel.anchor03Level >= 1 || auth05Lv >= 1
-          ? 1 - activePhase.worldIsolationShieldRatio * 0.35
-          : 1 - activePhase.worldIsolationShieldRatio
+        ? activeCounterEval?.status === 'CORRECT_COUNTER'
+          ? 1 - activePhase.worldIsolationShieldRatio * 0.25
+          : activeCounterEval?.status === 'LOW_LEVEL_COUNTER'
+            ? 1 - activePhase.worldIsolationShieldRatio * 0.55
+            : 1 - activePhase.worldIsolationShieldRatio
         : 1.0;
     const fusionFactor = 1 + (panel.fusionSynergyPct / 100) * (isSuppressed ? 0.7 : 1.0);
 
     let dmg = Math.max(panel.atk * 0.28, panel.atk - enemyDef * 0.50);
-    dmg *= (1 + overflowDamageBonusPct) * fusionFactor * auth01CounterFactor * isolationShieldPenalty * dmgTakenMult;
+    dmg *= (1 + overflowDamageBonusPct) * fusionFactor * auth01CounterFactor * isolationShieldPenalty * dmgTakenMult * phaseCounterDmgFactor;
     if (isCrit) dmg *= panel.critMult;
     if (dao03Ratio > 0 && targetHp / maxTargetHp <= 0.25) {
       dmg *= 1 + dao03LowHpBonus;

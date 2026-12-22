@@ -1,0 +1,1332 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "count": 64,
+  "nodes": [
+    {
+      "nodeId": "CH6_N01",
+      "mapId": "XIII-21",
+      "indexInMap": 1,
+      "name": "镜海初渡台",
+      "category": "regular",
+      "requiredStage": "T06",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 55,
+        "primal_source": 3
+      },
+      "daoExpReward": "3200000",
+      "description": "踏入万世真我镜海的首座渡台（T06/Q8合法直达）。"
+    },
+    {
+      "nodeId": "CH6_N02",
+      "mapId": "XIII-21",
+      "indexInMap": 2,
+      "name": "万象倒影廊",
+      "category": "regular",
+      "requiredStage": "T06",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N01"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 55,
+        "void_essence": 4
+      },
+      "daoExpReward": "3400000",
+      "description": "镜面折射出千百道似是而非的道影。"
+    },
+    {
+      "nodeId": "CH6_N03",
+      "mapId": "XIII-21",
+      "indexInMap": 3,
+      "name": "真我初鉴碑",
+      "category": "stele_site",
+      "requiredStage": "T06",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N02"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 60,
+        "time_crystal": 4,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "3600000",
+      "steleResonanceId": "ST-01",
+      "description": "唤醒前十二卷遗碑共鸣的首座镜碑。"
+    },
+    {
+      "nodeId": "CH6_N04",
+      "mapId": "XIII-21",
+      "indexInMap": 4,
+      "name": "寂灭镜渊口",
+      "category": "authority_site",
+      "requiredStage": "T06",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N03"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 65,
+        "primal_source": 4,
+        "void_essence": 5
+      },
+      "daoExpReward": "3900000",
+      "grantsAuthorityQualification": {
+        "authorityId": "AUTH-06",
+        "tier": 1
+      },
+      "description": "于寂灭镜渊证得 AUTH-06「寂灭」A1 资格（D44权威节点）。"
+    },
+    {
+      "nodeId": "CH6_N05",
+      "mapId": "XIII-21",
+      "indexInMap": 5,
+      "name": "归真灵台",
+      "category": "authority_site",
+      "requiredStage": "T06",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N04"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 65,
+        "primal_source": 4,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "4100000",
+      "grantsAuthorityQualification": {
+        "authorityId": "AUTH-07",
+        "tier": 1
+      },
+      "description": "于归真灵台证得 AUTH-07「归真」A1 资格（D44权威节点）。"
+    },
+    {
+      "nodeId": "CH6_N06",
+      "mapId": "XIII-21",
+      "indexInMap": 6,
+      "name": "镜海真影门",
+      "category": "boss_gate",
+      "requiredStage": "T06",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N05"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 75,
+        "primal_source": 5,
+        "void_essence": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "4500000",
+      "description": "通往 RB16「镜海真影」与 T07 突破前置试炼的镜门。"
+    },
+    {
+      "nodeId": "CH6_N07",
+      "mapId": "XIII-21",
+      "indexInMap": 7,
+      "name": "心镜明台",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N06"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 60,
+        "time_crystal": 3
+      },
+      "daoExpReward": "4200000",
+      "description": "突破 T07 后方可稳立的明心镜台。"
+    },
+    {
+      "nodeId": "CH6_N08",
+      "mapId": "XIII-21",
+      "indexInMap": 8,
+      "name": "真我试炼门·壹",
+      "category": "trial_gate",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N07"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 65,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "4400000",
+      "trueSelfTrialUnlockId": "TS-01",
+      "description": "开启六重真我试炼 TS-01（问道初阶）。"
+    },
+    {
+      "nodeId": "CH6_N09",
+      "mapId": "XIII-21",
+      "indexInMap": 9,
+      "name": "遗碑铭文廊·上",
+      "category": "stele_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH6_N08"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 60,
+        "time_crystal": 4
+      },
+      "daoExpReward": "4500000",
+      "steleResonanceId": "ST-02",
+      "description": "在过去态镜海映照凡尘与筑基时代遗碑。"
+    },
+    {
+      "nodeId": "CH6_N10",
+      "mapId": "XIII-21",
+      "indexInMap": 10,
+      "name": "虚影折光池",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "void",
+      "prerequisiteNodeIds": [
+        "CH6_N09"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 60,
+        "void_essence": 5
+      },
+      "daoExpReward": "4600000",
+      "description": "虚无态下显露镜海底层折射纹路。"
+    },
+    {
+      "nodeId": "CH6_N11",
+      "mapId": "XIII-21",
+      "indexInMap": 11,
+      "name": "真我试炼门·贰",
+      "category": "trial_gate",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N10"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 65,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "4700000",
+      "trueSelfTrialUnlockId": "TS-02",
+      "description": "开启六重真我试炼 TS-02（问道二阶）。"
+    },
+    {
+      "nodeId": "CH6_N12",
+      "mapId": "XIII-21",
+      "indexInMap": 12,
+      "name": "千世回声阁",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N11"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 65,
+        "karma_shard": 6
+      },
+      "daoExpReward": "4800000",
+      "description": "收集万世修行者的真我低语。"
+    },
+    {
+      "nodeId": "CH6_N13",
+      "mapId": "XIII-21",
+      "indexInMap": 13,
+      "name": "镜海古碑殿",
+      "category": "stele_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N12"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 70,
+        "time_crystal": 4
+      },
+      "daoExpReward": "4900000",
+      "steleResonanceId": "ST-03",
+      "description": "十三遗碑共鸣殿堂的镜海分阁。"
+    },
+    {
+      "nodeId": "CH6_N14",
+      "mapId": "XIII-21",
+      "indexInMap": 14,
+      "name": "昔世渡桥口",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N13"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 70,
+        "primal_source": 4,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "5100000",
+      "description": "打通前往 XIII-22「昔日之我」的镜海渡桥。"
+    },
+    {
+      "nodeId": "CH6_N15",
+      "mapId": "XIII-22",
+      "indexInMap": 1,
+      "name": "旧世凡尘墟",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH6_N14"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 65,
+        "time_crystal": 4
+      },
+      "daoExpReward": "5200000",
+      "description": "昔日初入武道时的旧世残影。"
+    },
+    {
+      "nodeId": "CH6_N16",
+      "mapId": "XIII-22",
+      "indexInMap": 2,
+      "name": "青衫初剑碑",
+      "category": "stele_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH6_N15"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 65,
+        "time_crystal": 4
+      },
+      "daoExpReward": "5300000",
+      "steleResonanceId": "ST-04",
+      "description": "拓印前卷剑道与武道成长遗碑。"
+    },
+    {
+      "nodeId": "CH6_N17",
+      "mapId": "XIII-22",
+      "indexInMap": 3,
+      "name": "岁月旧影廊",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH6_N16"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 65,
+        "karma_shard": 6
+      },
+      "daoExpReward": "5400000",
+      "description": "旧日抉择与因果交织的长廊。"
+    },
+    {
+      "nodeId": "CH6_N18",
+      "mapId": "XIII-22",
+      "indexInMap": 4,
+      "name": "真我试炼门·叁",
+      "category": "trial_gate",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N17"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 70,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "5600000",
+      "trueSelfTrialUnlockId": "TS-03",
+      "description": "开启六重真我试炼 TS-03（昔世执念）。"
+    },
+    {
+      "nodeId": "CH6_N19",
+      "mapId": "XIII-22",
+      "indexInMap": 5,
+      "name": "古籍残页台",
+      "category": "stele_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH6_N18"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 65,
+        "time_crystal": 4
+      },
+      "daoExpReward": "5600000",
+      "steleResonanceId": "ST-05",
+      "description": "旧档若缺历史计数，可在此完成回溯勘验补全遗碑资格。"
+    },
+    {
+      "nodeId": "CH6_N20",
+      "mapId": "XIII-22",
+      "indexInMap": 6,
+      "name": "破碎道心潭",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N19"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 65,
+        "primal_source": 4
+      },
+      "daoExpReward": "5700000",
+      "description": "洗涤过往道心裂痕的静潭。"
+    },
+    {
+      "nodeId": "CH6_N21",
+      "mapId": "XIII-22",
+      "indexInMap": 7,
+      "name": "旧友虚影亭",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH6_N20"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 70,
+        "karma_shard": 7
+      },
+      "daoExpReward": "5800000",
+      "description": "重温前十二卷同道并肩的回响。"
+    },
+    {
+      "nodeId": "CH6_N22",
+      "mapId": "XIII-22",
+      "indexInMap": 8,
+      "name": "山河遗碑阁",
+      "category": "stele_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N21"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 70,
+        "time_crystal": 4
+      },
+      "daoExpReward": "5900000",
+      "steleResonanceId": "ST-06",
+      "description": "收录大荒至仙域征程的遗碑阁。"
+    },
+    {
+      "nodeId": "CH6_N23",
+      "mapId": "XIII-22",
+      "indexInMap": 9,
+      "name": "劫灰重燃炉",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "void",
+      "prerequisiteNodeIds": [
+        "CH6_N22"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 70,
+        "void_essence": 6
+      },
+      "daoExpReward": "6000000",
+      "description": "虚无态下提炼昔日劫火余温。"
+    },
+    {
+      "nodeId": "CH6_N24",
+      "mapId": "XIII-22",
+      "indexInMap": 10,
+      "name": "真我试炼门·肆",
+      "category": "trial_gate",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N23"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 75,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "6200000",
+      "trueSelfTrialUnlockId": "TS-04",
+      "description": "开启六重真我试炼 TS-04（旧世心魔）。"
+    },
+    {
+      "nodeId": "CH6_N25",
+      "mapId": "XIII-22",
+      "indexInMap": 11,
+      "name": "帝路残阶",
+      "category": "stele_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH6_N24"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 70,
+        "primal_source": 4
+      },
+      "daoExpReward": "6300000",
+      "steleResonanceId": "ST-07",
+      "description": "铭刻准帝至仙帝征途的古碑石阶。"
+    },
+    {
+      "nodeId": "CH6_N26",
+      "mapId": "XIII-22",
+      "indexInMap": 12,
+      "name": "祭道余焰池",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N25"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 75,
+        "primal_source": 4
+      },
+      "daoExpReward": "6400000",
+      "description": "祭道余火在昔日之我境中化作温润明灯。"
+    },
+    {
+      "nodeId": "CH6_N27",
+      "mapId": "XIII-22",
+      "indexInMap": 13,
+      "name": "高原旧誓碑",
+      "category": "stele_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH6_N26"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 75,
+        "time_crystal": 5
+      },
+      "daoExpReward": "6500000",
+      "steleResonanceId": "ST-08",
+      "description": "对照第十二卷终战誓铭的遗碑。"
+    },
+    {
+      "nodeId": "CH6_N28",
+      "mapId": "XIII-22",
+      "indexInMap": 14,
+      "name": "忘川回望岸",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N27"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 75,
+        "karma_shard": 8
+      },
+      "daoExpReward": "6600000",
+      "description": "回望而不沉溺的道心试炼岸。"
+    },
+    {
+      "nodeId": "CH6_N29",
+      "mapId": "XIII-22",
+      "indexInMap": 15,
+      "name": "昔我印证台",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N28"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 80,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "6800000",
+      "grantsDfS08SubKey": "DF_S08_SUB_XIII22",
+      "description": "取得 DF_S08 唯一真我道果的首枚子印凭证。"
+    },
+    {
+      "nodeId": "CH6_N30",
+      "mapId": "XIII-22",
+      "indexInMap": 16,
+      "name": "昔世道影殿",
+      "category": "boss_gate",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N29"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 85,
+        "primal_source": 5,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "7100000",
+      "description": "直面区域首领 RB17「昔世道影」的终殿。"
+    },
+    {
+      "nodeId": "CH6_N31",
+      "mapId": "XIII-23",
+      "indexInMap": 1,
+      "name": "未至星廊",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "future",
+      "prerequisiteNodeIds": [
+        "CH6_N30"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 75,
+        "time_crystal": 4
+      },
+      "daoExpReward": "7200000",
+      "description": "踏入未来之我疆域的首条星光回廊。"
+    },
+    {
+      "nodeId": "CH6_N32",
+      "mapId": "XIII-23",
+      "indexInMap": 2,
+      "name": "千途分岔口",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "future",
+      "prerequisiteNodeIds": [
+        "CH6_N31"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 75,
+        "karma_shard": 8
+      },
+      "daoExpReward": "7300000",
+      "description": "万千未定未来在此分岔流转。"
+    },
+    {
+      "nodeId": "CH6_N33",
+      "mapId": "XIII-23",
+      "indexInMap": 3,
+      "name": "星海遗碑柱",
+      "category": "stele_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "future",
+      "prerequisiteNodeIds": [
+        "CH6_N32"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 75,
+        "time_crystal": 5
+      },
+      "daoExpReward": "7400000",
+      "steleResonanceId": "ST-09",
+      "description": "将旧世遗碑投影向未来纪元。"
+    },
+    {
+      "nodeId": "CH6_N34",
+      "mapId": "XIII-23",
+      "indexInMap": 4,
+      "name": "真我试炼门·伍",
+      "category": "trial_gate",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N33"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 80,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "7600000",
+      "trueSelfTrialUnlockId": "TS-05",
+      "description": "开启六重真我试炼 TS-05（未来道劫）。"
+    },
+    {
+      "nodeId": "CH6_N35",
+      "mapId": "XIII-23",
+      "indexInMap": 5,
+      "name": "虚实折界桥",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "void",
+      "prerequisiteNodeIds": [
+        "CH6_N34"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 80,
+        "void_essence": 6
+      },
+      "daoExpReward": "7700000",
+      "description": "在虚无态中分辨真实未来与虚幻泡影。"
+    },
+    {
+      "nodeId": "CH6_N36",
+      "mapId": "XIII-23",
+      "indexInMap": 6,
+      "name": "诸天明灯台",
+      "category": "stele_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N35"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 80,
+        "time_crystal": 5
+      },
+      "daoExpReward": "7800000",
+      "steleResonanceId": "ST-10",
+      "description": "以遗碑星火锚定未来真我坐标。"
+    },
+    {
+      "nodeId": "CH6_N37",
+      "mapId": "XIII-23",
+      "indexInMap": 7,
+      "name": "未成道果园",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "future",
+      "prerequisiteNodeIds": [
+        "CH6_N36"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 80,
+        "primal_source": 5
+      },
+      "daoExpReward": "7900000",
+      "description": "尚未结成的未来道果虚影林。"
+    },
+    {
+      "nodeId": "CH6_N38",
+      "mapId": "XIII-23",
+      "indexInMap": 8,
+      "name": "因果真我支锚",
+      "category": "causal_anchor",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N37"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 85,
+        "karma_shard": 10,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "8200000",
+      "description": "点亮因果树第六支 CT-B06「真我」的正式锚点（不提前开放CT-B07）。"
+    },
+    {
+      "nodeId": "CH6_N39",
+      "mapId": "XIII-23",
+      "indexInMap": 9,
+      "name": "长河映照亭",
+      "category": "stele_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "future",
+      "prerequisiteNodeIds": [
+        "CH6_N38"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 80,
+        "time_crystal": 5
+      },
+      "daoExpReward": "8300000",
+      "steleResonanceId": "ST-11",
+      "description": "映照岁月长河未来段的遗碑亭。"
+    },
+    {
+      "nodeId": "CH6_N40",
+      "mapId": "XIII-23",
+      "indexInMap": 10,
+      "name": "真我试炼门·陆",
+      "category": "trial_gate",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N39"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 85,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "8500000",
+      "trueSelfTrialUnlockId": "TS-06",
+      "description": "开启六重真我试炼 TS-06（万世归一）。"
+    },
+    {
+      "nodeId": "CH6_N41",
+      "mapId": "XIII-23",
+      "indexInMap": 11,
+      "name": "无尽回环廊",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "future",
+      "prerequisiteNodeIds": [
+        "CH6_N40"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 85,
+        "karma_shard": 9
+      },
+      "daoExpReward": "8600000",
+      "description": "斩断未来回环幻境的澄明回廊。"
+    },
+    {
+      "nodeId": "CH6_N42",
+      "mapId": "XIII-23",
+      "indexInMap": 12,
+      "name": "超脱古铭石",
+      "category": "stele_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N41"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 85,
+        "time_crystal": 5
+      },
+      "daoExpReward": "8700000",
+      "steleResonanceId": "ST-12",
+      "description": "十三遗碑第十二碑铭共鸣石。"
+    },
+    {
+      "nodeId": "CH6_N43",
+      "mapId": "XIII-23",
+      "indexInMap": 13,
+      "name": "万影归一桥",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N42"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 85,
+        "primal_source": 5
+      },
+      "daoExpReward": "8800000",
+      "description": "收拢所有未来分身投影的归桥。"
+    },
+    {
+      "nodeId": "CH6_N44",
+      "mapId": "XIII-23",
+      "indexInMap": 14,
+      "name": "真我铭心阁",
+      "category": "stele_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N43"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 85,
+        "time_crystal": 6
+      },
+      "daoExpReward": "8900000",
+      "steleResonanceId": "ST-13",
+      "description": "十三遗碑终碑共鸣阁，补全十三碑总谱。"
+    },
+    {
+      "nodeId": "CH6_N45",
+      "mapId": "XIII-23",
+      "indexInMap": 15,
+      "name": "未来印证台",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N44"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 90,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "9100000",
+      "grantsDfS08SubKey": "DF_S08_SUB_XIII23",
+      "description": "取得 DF_S08 唯一真我道果的次枚子印凭证。"
+    },
+    {
+      "nodeId": "CH6_N46",
+      "mapId": "XIII-23",
+      "indexInMap": 16,
+      "name": "未来投影殿",
+      "category": "boss_gate",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N45"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 95,
+        "primal_source": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "9400000",
+      "description": "直面区域首领 RB18「未来投影」的终殿。"
+    },
+    {
+      "nodeId": "CH6_N47",
+      "mapId": "XIII-24",
+      "indexInMap": 1,
+      "name": "唯一境初门",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N46"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 90,
+        "primal_source": 5
+      },
+      "daoExpReward": "9600000",
+      "description": "万世投影止步于此，唯真我本源可入。"
+    },
+    {
+      "nodeId": "CH6_N48",
+      "mapId": "XIII-24",
+      "indexInMap": 2,
+      "name": "三世同映阶",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH6_N47"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 90,
+        "time_crystal": 5
+      },
+      "daoExpReward": "9800000",
+      "description": "过去、现世、未来三影同聚之阶。"
+    },
+    {
+      "nodeId": "CH6_N49",
+      "mapId": "XIII-24",
+      "indexInMap": 3,
+      "name": "虚海止澜台",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "void",
+      "prerequisiteNodeIds": [
+        "CH6_N48"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 90,
+        "void_essence": 7
+      },
+      "daoExpReward": "10000000",
+      "description": "在虚无态中令万世波澜尽归平镜。"
+    },
+    {
+      "nodeId": "CH6_N50",
+      "mapId": "XIII-24",
+      "indexInMap": 4,
+      "name": "诸法归心廊",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N49"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 95,
+        "karma_shard": 10
+      },
+      "daoExpReward": "10200000",
+      "description": "九大道与融合印记在此归于本心。"
+    },
+    {
+      "nodeId": "CH6_N51",
+      "mapId": "XIII-24",
+      "indexInMap": 5,
+      "name": "十三碑星穹",
+      "category": "stele_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N50"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 95,
+        "time_crystal": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "10400000",
+      "description": "十三遗碑星光垂落，为真我之战提供共鸣见证。"
+    },
+    {
+      "nodeId": "CH6_N52",
+      "mapId": "XIII-24",
+      "indexInMap": 6,
+      "name": "归真二阶坛",
+      "category": "authority_site",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N51"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 100,
+        "primal_source": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "10800000",
+      "grantsAuthorityQualification": {
+        "authorityId": "AUTH-07",
+        "tier": 2
+      },
+      "description": "证得 AUTH-07「归真」A2 资格（D44权威节点；A4保留至XIII-30）。"
+    },
+    {
+      "nodeId": "CH6_N53",
+      "mapId": "XIII-24",
+      "indexInMap": 7,
+      "name": "破妄澄明池",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N52"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 95,
+        "primal_source": 5
+      },
+      "daoExpReward": "11000000",
+      "description": "剥离一切虚伪道影的澄明古池。"
+    },
+    {
+      "nodeId": "CH6_N54",
+      "mapId": "XIII-24",
+      "indexInMap": 8,
+      "name": "因果净庭",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N53"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 95,
+        "karma_shard": 10
+      },
+      "daoExpReward": "11200000",
+      "description": "因果线在此收束为唯一主轴。"
+    },
+    {
+      "nodeId": "CH6_N55",
+      "mapId": "XIII-24",
+      "indexInMap": 9,
+      "name": "未来澄镜亭",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "future",
+      "prerequisiteNodeIds": [
+        "CH6_N54"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 95,
+        "time_crystal": 6
+      },
+      "daoExpReward": "11400000",
+      "description": "未来态下确认真我唯一不散。"
+    },
+    {
+      "nodeId": "CH6_N56",
+      "mapId": "XIII-24",
+      "indexInMap": 10,
+      "name": "无垢心殿",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N55"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 100,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "11600000",
+      "description": "直面诸世真我前的最终调息殿堂。"
+    },
+    {
+      "nodeId": "CH6_N57",
+      "mapId": "XIII-24",
+      "indexInMap": 11,
+      "name": "万世映心桥",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N56"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 100,
+        "primal_source": 6
+      },
+      "daoExpReward": "11800000",
+      "description": "横跨万世镜渊的最后一道长桥。"
+    },
+    {
+      "nodeId": "CH6_N58",
+      "mapId": "XIII-24",
+      "indexInMap": 12,
+      "name": "诸世真我终庭",
+      "category": "boss_gate",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N57"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 110,
+        "primal_source": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "12200000",
+      "description": "章节首领 CB06「诸世真我」（五阶段）的正式决战庭。"
+    },
+    {
+      "nodeId": "CH6_N59",
+      "mapId": "XIII-24",
+      "indexInMap": 13,
+      "name": "万影消融台",
+      "category": "regular",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N58"
+      ],
+      "onlineOnly": false,
+      "rewards": {
+        "dao_origin": 100,
+        "void_essence": 8
+      },
+      "daoExpReward": "12400000",
+      "description": "击败 CB06 后万千虚影归于唯一真我。"
+    },
+    {
+      "nodeId": "CH6_N60",
+      "mapId": "XIII-24",
+      "indexInMap": 14,
+      "name": "唯一真我收束坛",
+      "category": "closure_altar",
+      "requiredStage": "T07",
+      "requiredPermission": "Q8",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N59"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 110,
+        "primal_source": 6,
+        "true_self_mark": 2
+      },
+      "daoExpReward": "12800000",
+      "description": "完成 XIII-24 唯一真我收束试炼，解锁 Q9 权限。"
+    },
+    {
+      "nodeId": "CH6_N61",
+      "mapId": "XIII-24",
+      "indexInMap": 15,
+      "name": "真我之证铸碑",
+      "category": "closure_altar",
+      "requiredStage": "T07",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N60"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 110,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "13000000",
+      "description": "铸就第六枚超脱证明 P06「真我之证」（S0→S1→S2）。"
+    },
+    {
+      "nodeId": "CH6_N62",
+      "mapId": "XIII-24",
+      "indexInMap": 16,
+      "name": "唯一道果总台",
+      "category": "closure_altar",
+      "requiredStage": "T07",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N61"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 115,
+        "primal_source": 6
+      },
+      "daoExpReward": "13200000",
+      "grantsDfS08SubKey": "DF_S08_SUB_XIII24",
+      "description": "集齐 DF_S08 末印并领取 +28 道果（累计 204）。"
+    },
+    {
+      "nodeId": "CH6_N63",
+      "mapId": "XIII-24",
+      "indexInMap": 17,
+      "name": "唯一登阶坛",
+      "category": "closure_altar",
+      "requiredStage": "T07",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N62"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 120,
+        "primal_source": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "13600000",
+      "description": "完成 T08「超脱七重·唯一」合法突破的登阶古坛。"
+    },
+    {
+      "nodeId": "CH6_N64",
+      "mapId": "XIII-24",
+      "indexInMap": 18,
+      "name": "原初界门前哨",
+      "category": "closure_altar",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH6_N63"
+      ],
+      "onlineOnly": true,
+      "rewards": {
+        "dao_origin": 125,
+        "primal_source": 6
+      },
+      "daoExpReward": "14000000",
+      "description": "第六篇「真我唯一」正式收束之门（第七篇 XIII-25 保持待开放锁定）。"
+    }
+  ]
+}

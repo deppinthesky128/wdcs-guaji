@@ -1,0 +1,54 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "auditId": "D56",
+  "passed": true,
+  "frozenOriginCurve": [
+    0,
+    40,
+    70,
+    100,
+    130,
+    180,
+    230,
+    350,
+    500,
+    750,
+    1200
+  ],
+  "legacyOriginCurve": [
+    0,
+    80,
+    110,
+    150,
+    200,
+    260,
+    340,
+    440,
+    560,
+    720,
+    960
+  ],
+  "curveChecksums": {
+    "d1": 40,
+    "d1ToD6": 750,
+    "d1ToD8": 1600,
+    "d1ToD9": 2350,
+    "d1ToD10": 3550,
+    "allNineDaosD10": 31950
+  },
+  "legacyOverchargeReconcile": {
+    "firstRunRefundedDaoOrigin": 120,
+    "secondRunAlreadyReconciled": true,
+    "secondRunRefundedDaoOrigin": 0
+  },
+  "legalFusionRuntimeLoop": {
+    "classification": "LEGAL_RUNTIME_TESTED",
+    "unlockedFusion1": "FUS-B04",
+    "unlockedFusion2": "FUS-B01",
+    "combatFusionSynergyPct": 8,
+    "singleActiveSlotVerified": true,
+    "officialPresetBP01Applied": true,
+    "basicFusionRegistryCount": 36,
+    "advancedFusionRegistryCount": 12
+  }
+}

@@ -127,9 +127,9 @@ test('NC-I1R1-03: Unopened (PENDING_CONTENT) event cannot grant DaoFruit to form
   const g = buildUnlockedV13Host();
   g.volume13!.authorityTier = 'Q9';
   const res = grantV13DaoFruit(g.volume13!, {
-    sourceId: 'DF_S07',
-    amount: 28,
-    completionVoucher: 'VOUCHER:DF_S07:XIII-21~24',
+    sourceId: 'DF_S09',
+    amount: 32,
+    completionVoucher: 'VOUCHER:DF_S09:XIII-25~28',
     txId: 'r1_03',
     timestamp: NOW + 3,
   });
@@ -464,19 +464,20 @@ test('NC-I1R1-17: Missing trial/investigation clear voucher blocks breakthrough'
 
 test('NC-I1R1-18: Unopened chapter map blocks formal player breakthrough (even with vouchers)', () => {
   const g = prepareT01ReadyHost('FormalUnopened');
-  g.volume13!.realmStage = 'T06';
-  g.volume13!.authorityTier = 'Q9';
-  g.volume13!.daoFruit = 180;
+  g.volume13!.realmStage = 'T08';
+  g.volume13!.authorityTier = 'Q10';
+  g.volume13!.daoFruit = 250;
   g.volume13!.daoExp = '1000000000000';
   g.volume13!.currencies.dao_origin = 5000;
   g.volume13!.currencies.primal_source = 500;
   g.volume13!.currencies.time_crystal = 500;
   g.volume13!.currencies.karma_shard = 500;
   g.volume13!.currencies.void_essence = 500;
-  g.volume13!.worldExploration.clearedOfficialMaps.push('XIII-21');
-  g.volume13!.trueSelfAndSteles.clearedTrialIds.push('TRIAL:XIII-21_TRUE_SELF');
+  g.volume13!.currencies.true_self_mark = 50;
+  g.volume13!.worldExploration.clearedOfficialMaps.push('XIII-25');
+  g.volume13!.trueSelfAndSteles.clearedTrialIds.push('TRIAL:XIII-25_WORLD_ORIGIN');
   const res = executeV13Breakthrough(g, {
-    targetStage: 'T07',
+    targetStage: 'T09',
     txId: 'r1_18',
     timestamp: NOW + 21,
   });

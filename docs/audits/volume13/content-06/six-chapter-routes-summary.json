@@ -1,0 +1,89 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "routes": [
+    {
+      "route": "A",
+      "cohort": "std",
+      "finalStage": "T08",
+      "finalPermission": "Q9",
+      "finalDaoFruit": 204,
+      "proofs": {
+        "P01": "S2",
+        "P02": "S2",
+        "P03": "S2",
+        "P04": "S2",
+        "P05": "S0",
+        "P06": "S2",
+        "P07": "S0"
+      },
+      "ch6Closed": true,
+      "stateValid": true,
+      "currencies": {
+        "dao_origin": 14511,
+        "primal_source": 317,
+        "time_crystal": 163,
+        "karma_shard": 497,
+        "void_essence": 356,
+        "true_self_mark": 31,
+        "world_heart": 0,
+        "transcend_mark": 0
+      }
+    },
+    {
+      "route": "B",
+      "cohort": "deep",
+      "finalStage": "T08",
+      "finalPermission": "Q9",
+      "finalDaoFruit": 204,
+      "proofs": {
+        "P01": "S2",
+        "P02": "S2",
+        "P03": "S2",
+        "P04": "S2",
+        "P05": "S0",
+        "P06": "S2",
+        "P07": "S0"
+      },
+      "ch6Closed": true,
+      "stateValid": true,
+      "currencies": {
+        "dao_origin": 14556,
+        "primal_source": 320,
+        "time_crystal": 167,
+        "karma_shard": 509,
+        "void_essence": 393,
+        "true_self_mark": 32,
+        "world_heart": 0,
+        "transcend_mark": 0
+      }
+    },
+    {
+      "route": "C",
+      "cohort": "min",
+      "finalStage": "T08",
+      "finalPermission": "Q9",
+      "finalDaoFruit": 204,
+      "proofs": {
+        "P01": "S2",
+        "P02": "S2",
+        "P03": "S2",
+        "P04": "S2",
+        "P05": "S0",
+        "P06": "S2",
+        "P07": "S0"
+      },
+      "ch6Closed": true,
+      "stateValid": true,
+      "currencies": {
+        "dao_origin": 14279,
+        "primal_source": 317,
+        "time_crystal": 159,
+        "karma_shard": 507,
+        "void_essence": 360,
+        "true_self_mark": 31,
+        "world_heart": 0,
+        "transcend_mark": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "verifiedAt": "2026-12-22T16:41:07.661Z",
+  "stage": "XIII-CONTENT-06",
+  "v13Content06RuntimeVerified": true,
+  "v13RuntimeVerified": false,
+  "fourLayerClosedLoopPassed": false,
+  "unopenedScopeConfirmed": {
+    "content07Blocked": true,
+    "content08Blocked": true,
+    "hiddenMapsBlocked": true,
+    "reconstructedWorldsBlocked": true,
+    "t09Q10T12Fb01EndingsBlocked": true
+  }
+}

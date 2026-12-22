@@ -1,0 +1,39 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "auditId": "D58",
+  "passed": true,
+  "voidEssenceReconciliation": {
+    "r2PreBreakthroughDeterministicBaseline": 65,
+    "ch4ActualRouteARemaining": 181,
+    "classificationNote": "65 is R2 pre-breakthrough deterministic prefix baseline; additional supply in Ch4 stems from optional/post-breakthrough exploration nodes, side quests, and boss clears without duplicate minting or silent inventory reduction.",
+    "inventorySilentlyCut": false,
+    "subsequentCostsArtificiallyInflated": false
+  },
+  "auth02LegacyMigration": {
+    "preQ8Context": {
+      "realmStage": "T04",
+      "authorityTier": "Q7"
+    },
+    "before": {
+      "qual": 4,
+      "level": 4
+    },
+    "after": {
+      "qual": 2,
+      "level": 3
+    },
+    "a2MaxLegalResearchLevel": 3,
+    "refunded": {
+      "dao_origin": 650,
+      "primal_source": 14,
+      "karma_shard": 10
+    },
+    "migrationTxId": "tx_aud_d58_1",
+    "idempotentSecondCallDelta": {
+      "dao_origin": 0,
+      "primal_source": 0,
+      "karma_shard": 0
+    },
+    "historicalReceiptEvidenceNote": "Historical pre-D44 saves did not persist itemized per-level spend receipt txIds; therefore migration explicitly marks historical receipt evidence as absent and applies minimal-necessary deterministic A4 frozen-cost refund (650 dao_origin / 14 primal_source / 10 karma_shard) gated by permanent claim D44_AUTH02_A4_COMPENSATED."
+  }
+}

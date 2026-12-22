@@ -1,0 +1,74 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "count": 5,
+  "sixChapterCumulative": 30,
+  "events": [
+    {
+      "eventId": "CH6_RE01",
+      "title": "镜海拭镜巡查",
+      "mapId": "XIII-21",
+      "requiredNodeId": "CH6_N07",
+      "maxCyclesPerDay": 3,
+      "rewards": {
+        "dao_origin": 55,
+        "primal_source": 3
+      },
+      "daoExpReward": "2400000",
+      "summary": "日常维护万世镜海明心台。"
+    },
+    {
+      "eventId": "CH6_RE02",
+      "title": "遗碑拓印维护",
+      "mapId": "XIII-22",
+      "requiredNodeId": "CH6_N22",
+      "maxCyclesPerDay": 3,
+      "rewards": {
+        "dao_origin": 60,
+        "time_crystal": 4
+      },
+      "daoExpReward": "2700000",
+      "summary": "日常拓印并养护十三遗碑星纹。"
+    },
+    {
+      "eventId": "CH6_RE03",
+      "title": "真我余影演武",
+      "mapId": "XIII-23",
+      "requiredNodeId": "CH6_N38",
+      "maxCyclesPerDay": 3,
+      "rewards": {
+        "dao_origin": 65,
+        "karma_shard": 8,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "3100000",
+      "summary": "与未来真我投影切磋，稳固真我印记。"
+    },
+    {
+      "eventId": "CH6_RE04",
+      "title": "虚无止澜调息",
+      "mapId": "XIII-24",
+      "requiredNodeId": "CH6_N49",
+      "maxCyclesPerDay": 3,
+      "rewards": {
+        "dao_origin": 70,
+        "void_essence": 6
+      },
+      "daoExpReward": "3400000",
+      "summary": "于虚海止澜台平复虚无余波。"
+    },
+    {
+      "eventId": "CH6_RE05",
+      "title": "唯一真我观想",
+      "mapId": "XIII-24",
+      "requiredNodeId": "CH6_N59",
+      "maxCyclesPerDay": 2,
+      "rewards": {
+        "dao_origin": 85,
+        "primal_source": 4,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "4000000",
+      "summary": "于万影消融台静修观想，凝炼真我印记与大道本源。"
+    }
+  ]
+}

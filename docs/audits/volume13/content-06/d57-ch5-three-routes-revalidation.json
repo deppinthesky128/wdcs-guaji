@@ -1,0 +1,94 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "auditId": "D57",
+  "passed": true,
+  "routes": [
+    {
+      "route": "A",
+      "cohort": "std",
+      "realmStage": "T06",
+      "authorityTier": "Q8",
+      "daoFruit": 154,
+      "proofs": {
+        "P01": "S2",
+        "P02": "S2",
+        "P03": "S2",
+        "P04": "S2"
+      },
+      "ch5Closed": true,
+      "completedNodes": 56,
+      "completedMainQuests": 8,
+      "evacuationCount": 0,
+      "unlockedBasicFusions": 0,
+      "currencies": {
+        "dao_origin": 8001,
+        "primal_source": 217,
+        "time_crystal": 38,
+        "karma_shard": 409,
+        "void_essence": 379,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "stateValid": true
+    },
+    {
+      "route": "B",
+      "cohort": "deep",
+      "realmStage": "T06",
+      "authorityTier": "Q8",
+      "daoFruit": 154,
+      "proofs": {
+        "P01": "S2",
+        "P02": "S2",
+        "P03": "S2",
+        "P04": "S2"
+      },
+      "ch5Closed": true,
+      "completedNodes": 56,
+      "completedMainQuests": 8,
+      "evacuationCount": 0,
+      "unlockedBasicFusions": 1,
+      "currencies": {
+        "dao_origin": 7796,
+        "primal_source": 220,
+        "time_crystal": 38,
+        "karma_shard": 415,
+        "void_essence": 404,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "stateValid": true
+    },
+    {
+      "route": "C",
+      "cohort": "min",
+      "realmStage": "T06",
+      "authorityTier": "Q8",
+      "daoFruit": 154,
+      "proofs": {
+        "P01": "S2",
+        "P02": "S2",
+        "P03": "S2",
+        "P04": "S2"
+      },
+      "ch5Closed": true,
+      "completedNodes": 56,
+      "completedMainQuests": 8,
+      "evacuationCount": 1,
+      "unlockedBasicFusions": 0,
+      "currencies": {
+        "dao_origin": 7885,
+        "primal_source": 217,
+        "time_crystal": 38,
+        "karma_shard": 419,
+        "void_essence": 391,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "stateValid": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "authorities": [
+    {
+      "authorityId": "AUTH-01",
+      "name": "斩道",
+      "unlockMapId": "XIII-16",
+      "requiredPermission": "Q7"
+    },
+    {
+      "authorityId": "AUTH-02",
+      "name": "断因",
+      "unlockMapId": "XIII-12",
+      "requiredPermission": "Q5"
+    },
+    {
+      "authorityId": "AUTH-03",
+      "name": "逆岁",
+      "unlockMapId": "XIII-08",
+      "requiredPermission": "Q3"
+    },
+    {
+      "authorityId": "AUTH-04",
+      "name": "破命",
+      "unlockMapId": "XIII-20",
+      "requiredPermission": "Q8"
+    },
+    {
+      "authorityId": "AUTH-05",
+      "name": "离世",
+      "unlockMapId": "XIII-17",
+      "requiredPermission": "Q8"
+    },
+    {
+      "authorityId": "AUTH-06",
+      "name": "寂灭",
+      "unlockMapId": "XIII-29",
+      "requiredPermission": "Q10"
+    },
+    {
+      "authorityId": "AUTH-07",
+      "name": "归真",
+      "unlockMapId": "XIII-24",
+      "requiredPermission": "Q9"
+    }
+  ]
+}

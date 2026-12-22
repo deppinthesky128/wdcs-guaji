@@ -1,0 +1,8 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "auditId": "D60",
+  "passed": true,
+  "c05StructuredFileCount": 44,
+  "c05Modified": false,
+  "c06ManifestIncludesBytesAndSha256": true
+}

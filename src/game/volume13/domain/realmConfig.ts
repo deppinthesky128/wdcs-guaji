@@ -160,6 +160,7 @@ export interface V13BreakthroughPrerequisiteSpec {
   readonly openInContent02?: boolean;
   readonly openInContent03?: boolean;
   readonly openInContent05?: boolean;
+  readonly openInContent06?: boolean;
   readonly description: string;
 }
 
@@ -179,8 +180,8 @@ export const V13_BREAKTHROUGH_PREREQUISITES: Readonly<
   T04: { stage: 'T04', requiredMapId: 'XIII-12', requiredTrialOrInvestigationId: 'TRIAL:XIII-12_POST_REVERSE_TIME', requiredQuestOrPostVoucher: 'POST_GROWTH:T04_XIII12_AFTER', openInImpl1: false, openInContent03: true, description: 'XIII-12后置逆岁成长条件与试炼完成' },
   T05: { stage: 'T05', requiredMapId: 'XIII-17', requiredTrialOrInvestigationId: 'TRIAL:XIII-16_DAO', openInImpl1: false, openInContent05: true, description: '第五篇XIII-17前置通关与XIII-16大道试炼完成' },
   T06: { stage: 'T06', requiredMapId: 'XIII-20', requiredTrialOrInvestigationId: 'TRIAL:XIII-20_FATE', openInImpl1: false, openInContent05: true, description: '第五篇XIII-20通关与破命试炼完成' },
-  T07: { stage: 'T07', requiredMapId: 'XIII-21', requiredTrialOrInvestigationId: 'TRIAL:XIII-21_EXTINCTION', openInImpl1: false, description: '第五篇XIII-21通关与寂灭试炼完成' },
-  T08: { stage: 'T08', requiredMapId: 'XIII-24', requiredTrialOrInvestigationId: 'TRIAL:XIII-24_TRUE_SELF', openInImpl1: false, description: '第六篇XIII-24通关与唯一真我试炼完成' },
+  T07: { stage: 'T07', requiredMapId: 'XIII-21', requiredTrialOrInvestigationId: 'TRIAL:XIII-21_EXTINCTION', openInImpl1: false, openInContent06: true, description: '第六篇XIII-21通关与寂灭试炼完成' },
+  T08: { stage: 'T08', requiredMapId: 'XIII-24', requiredTrialOrInvestigationId: 'TRIAL:XIII-24_TRUE_SELF', openInImpl1: false, openInContent06: true, description: '第六篇XIII-24通关与唯一真我试炼完成' },
   T09: { stage: 'T09', requiredMapId: 'XIII-27', requiredTrialOrInvestigationId: 'TRIAL:XIII-27_FORMLESS', openInImpl1: false, description: '第六篇XIII-27通关与无相试炼完成' },
   T10: { stage: 'T10', requiredMapId: 'XIII-28', requiredTrialOrInvestigationId: 'TRIAL:XIII-28_PRIMAL', openInImpl1: false, description: '第七篇XIII-28通关与原初证明试炼完成' },
   T11: { stage: 'T11', requiredMapId: 'XIII-29', requiredTrialOrInvestigationId: 'TRIAL:XIII-29_LIFE_DEATH', openInImpl1: false, description: '第七篇XIII-29通关与生死超脱试炼完成' },
@@ -214,8 +215,8 @@ export function validateV13BreakthroughPrerequisites(
     };
   }
 
-  // Unopened chapter content blocks formal player breakthrough (T01..T06 opened in CONTENT-01..05; T07..T12 remain closed)
-  if (!spec.openInImpl1 && !spec.openInContent01 && !spec.openInContent02 && !spec.openInContent03 && !spec.openInContent05 && !hasValidSeal) {
+  // Unopened chapter content blocks formal player breakthrough (T01..T08 opened in CONTENT-01..06; T09..T12 remain closed)
+  if (!spec.openInImpl1 && !spec.openInContent01 && !spec.openInContent02 && !spec.openInContent03 && !spec.openInContent05 && !spec.openInContent06 && !hasValidSeal) {
     return {
       ok: false,
       errorCode: 'ERR_V13_BREAKTHROUGH_CONTENT_NOT_OPEN',

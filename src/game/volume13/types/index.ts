@@ -394,6 +394,39 @@ export interface V13Ch5ContentState {
   recentLogs: string[];
 }
 
+export interface V13Ch6ContentState {
+  entered: boolean;
+  currentMapId: 'XIII-21' | 'XIII-22' | 'XIII-23' | 'XIII-24';
+  unlockedMapIds: ('XIII-21' | 'XIII-22' | 'XIII-23' | 'XIII-24')[];
+  completedNodeIds: string[];
+  activeMainQuestId: string | null;
+  completedMainQuestIds: string[];
+  completedSideQuestIds: string[];
+  triggeredHiddenEventIds: string[];
+  repeatableEventCounts: Record<string, number>;
+  defeatedMonsterCounts: Record<string, number>;
+  defeatedBossCounts: Record<string, number>;
+  unlockedTrueSelfTrialIds: string[];
+  clearedTrueSelfTrialIds: string[];
+  steleFallbackVerifiedVolumes: number[];
+  t07Completed: boolean;
+  t08Completed: boolean;
+  q9Unlocked: boolean;
+  p06Completed: boolean;
+  dfS07Claimed: boolean;
+  dfS08Claimed: boolean;
+  auth06A1Qualified: boolean;
+  auth07A1Qualified: boolean;
+  auth07A2Qualified: boolean;
+  ctB06Anchored: boolean;
+  chapterClosed: boolean;
+  chapterClosedAt: number | null;
+  optionalSinkClaims: Record<string, number>;
+  lastOfflineSettledAt: number | null;
+  lastAutoExploreStrategy: V13AutoExploreStrategyId;
+  recentLogs: string[];
+}
+
 export interface V13QuarantineRecord {
   quarantined: boolean;
   reason: string | null;
@@ -504,6 +537,7 @@ export interface Volume13State {
   ch3Content?: V13Ch3ContentState;
   ch4Content?: V13Ch4ContentState;
   ch5Content?: V13Ch5ContentState;
+  ch6Content?: V13Ch6ContentState;
   quarantine?: V13QuarantineRecord;
 }
 

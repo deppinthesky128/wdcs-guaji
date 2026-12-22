@@ -1,0 +1,56 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "breakthroughHistory": [
+    {
+      "stage": "T01",
+      "txId": "tx_c1_audA_t01",
+      "atTimestamp": 1786000001168,
+      "permissionAtBreakthrough": "Q1"
+    },
+    {
+      "stage": "T02",
+      "txId": "tx_c2_audA_t02",
+      "atTimestamp": 1786000001258,
+      "permissionAtBreakthrough": "Q3"
+    },
+    {
+      "stage": "T03",
+      "txId": "tx_c3_audA_t03",
+      "atTimestamp": 1786000001350,
+      "permissionAtBreakthrough": "Q5"
+    },
+    {
+      "stage": "T04",
+      "txId": "tx_c3_audA_t04",
+      "atTimestamp": 1786000001365,
+      "permissionAtBreakthrough": "Q5"
+    },
+    {
+      "stage": "T05",
+      "txId": "tx_c5_audA_t05_bt",
+      "atTimestamp": 1786000001453,
+      "permissionAtBreakthrough": "Q7"
+    },
+    {
+      "stage": "T06",
+      "txId": "tx_c5_audA_t06_bt_t06",
+      "atTimestamp": 1786000001521,
+      "permissionAtBreakthrough": "Q8"
+    },
+    {
+      "stage": "T07",
+      "txId": "tx_c6_audA_t07_bt_t07",
+      "atTimestamp": 1786000001532,
+      "permissionAtBreakthrough": "Q8"
+    },
+    {
+      "stage": "T08",
+      "txId": "tx_c6_audA_t08_bt_t08",
+      "atTimestamp": 1786000001611,
+      "permissionAtBreakthrough": "Q9"
+    }
+  ],
+  "t07Reached": true,
+  "t08Reached": true,
+  "t09Blocked": true
+}

@@ -1,0 +1,88 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "count": 6,
+  "sixChapterCumulative": 31,
+  "events": [
+    {
+      "eventId": "CH6_HE01",
+      "title": "镜海逆影秘匣",
+      "mapId": "XIII-21",
+      "requiredNodeId": "CH6_N10",
+      "requiredWorldState": "void",
+      "rewards": {
+        "dao_origin": 85,
+        "void_essence": 8
+      },
+      "daoExpReward": "4200000",
+      "summary": "在虚无态折光池底发现逆影秘匣。"
+    },
+    {
+      "eventId": "CH6_HE02",
+      "title": "旧世青灯回响",
+      "mapId": "XIII-22",
+      "requiredNodeId": "CH6_N21",
+      "requiredWorldState": "past",
+      "rewards": {
+        "dao_origin": 90,
+        "time_crystal": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "4800000",
+      "summary": "于过去态旧友虚影亭触发昔日故人共鸣。"
+    },
+    {
+      "eventId": "CH6_HE03",
+      "title": "劫灰真火莲",
+      "mapId": "XIII-22",
+      "requiredNodeId": "CH6_N23",
+      "requiredWorldState": "void",
+      "rewards": {
+        "dao_origin": 90,
+        "primal_source": 5
+      },
+      "daoExpReward": "5000000",
+      "summary": "在虚无态劫灰炉内采得真火余莲。"
+    },
+    {
+      "eventId": "CH6_HE04",
+      "title": "未来星辉遗卷",
+      "mapId": "XIII-23",
+      "requiredNodeId": "CH6_N37",
+      "requiredWorldState": "future",
+      "rewards": {
+        "dao_origin": 95,
+        "karma_shard": 10
+      },
+      "daoExpReward": "5400000",
+      "summary": "在未来态道果园拾获未至纪元残卷。"
+    },
+    {
+      "eventId": "CH6_HE05",
+      "title": "三世同镜奇观",
+      "mapId": "XIII-24",
+      "requiredNodeId": "CH6_N48",
+      "requiredWorldState": "past",
+      "rewards": {
+        "dao_origin": 105,
+        "time_crystal": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "6000000",
+      "summary": "在过去态三世同映阶观测三影合一瞬间。"
+    },
+    {
+      "eventId": "CH6_HE06",
+      "title": "澄镜唯一微光",
+      "mapId": "XIII-24",
+      "requiredNodeId": "CH6_N55",
+      "requiredWorldState": "future",
+      "rewards": {
+        "dao_origin": 110,
+        "primal_source": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "6400000",
+      "summary": "于未来态澄镜亭捕获唯一真我余辉。"
+    }
+  ]
+}

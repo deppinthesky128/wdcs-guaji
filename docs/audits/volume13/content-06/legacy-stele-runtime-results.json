@@ -1,0 +1,11 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "totalSteles": 13,
+  "routeBLitSteles": {
+    "ST-01": 1,
+    "ST-02": 1,
+    "ST-03": 1,
+    "ST-04": 1
+  },
+  "st13AntiCycleBlocked": true
+}

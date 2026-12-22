@@ -1,0 +1,13 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "worldHeartZeroVerified": true,
+  "transcendMarkZeroVerified": true,
+  "sources": [
+    "CH6_EXPLORATION_NODES",
+    "CH6_MAIN_QUESTS",
+    "CH6_SIDE_QUESTS",
+    "CH6_HIDDEN_EVENTS",
+    "CH6_REPEATABLE_EVENTS",
+    "CH6_BOSSES"
+  ]
+}

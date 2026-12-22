@@ -1,0 +1,9 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "distinctCohortsVerified": true,
+  "orderingCheck": {
+    "atkStrictlyIncreasing": true,
+    "hpStrictlyIncreasing": true,
+    "rowCount": 75
+  }
+}

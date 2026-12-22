@@ -1,0 +1,180 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "count": 8,
+  "sixChapterCumulative": 48,
+  "quests": [
+    {
+      "questId": "CH6_MQ01",
+      "order": 1,
+      "title": "镜海初临·寂灭归真",
+      "mapId": "XIII-21",
+      "requiredNodeIds": [
+        "CH6_N01",
+        "CH6_N04",
+        "CH6_N05"
+      ],
+      "requiredBossIds": [],
+      "requiredPrevQuestId": null,
+      "rewards": {
+        "dao_origin": 120,
+        "primal_source": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "6500000",
+      "summary": "踏入万世真我镜海，证得 AUTH-06 A1 与 AUTH-07 A1 资格。"
+    },
+    {
+      "questId": "CH6_MQ02",
+      "order": 2,
+      "title": "镜海真影·登阶不朽",
+      "mapId": "XIII-21",
+      "requiredNodeIds": [
+        "CH6_N06"
+      ],
+      "requiredBossIds": [
+        "RB16"
+      ],
+      "requiredPrevQuestId": "CH6_MQ01",
+      "rewards": {
+        "dao_origin": 140,
+        "primal_source": 8,
+        "void_essence": 10,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "8200000",
+      "summary": "击败 RB16 镜海真影，领取 DF_S07(+22) 并完成 T07 突破前置。"
+    },
+    {
+      "questId": "CH6_MQ03",
+      "order": 3,
+      "title": "问道真我·遗碑初鸣",
+      "mapId": "XIII-21",
+      "requiredNodeIds": [
+        "CH6_N08",
+        "CH6_N11",
+        "CH6_N14"
+      ],
+      "requiredBossIds": [],
+      "requiredPrevQuestId": "CH6_MQ02",
+      "rewards": {
+        "dao_origin": 130,
+        "time_crystal": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "9000000",
+      "summary": "开启 TS-01/TS-02 真我试炼与前卷遗碑共鸣，贯通昔世渡桥。"
+    },
+    {
+      "questId": "CH6_MQ04",
+      "order": 4,
+      "title": "昔日之我·旧影勘心",
+      "mapId": "XIII-22",
+      "requiredNodeIds": [
+        "CH6_N18",
+        "CH6_N24",
+        "CH6_N29",
+        "CH6_N30"
+      ],
+      "requiredBossIds": [
+        "RB17"
+      ],
+      "requiredPrevQuestId": "CH6_MQ03",
+      "rewards": {
+        "dao_origin": 150,
+        "primal_source": 8,
+        "time_crystal": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "11000000",
+      "summary": "遍历昔日之我，击败 RB17 昔世道影并取得 DF_S08 首印。"
+    },
+    {
+      "questId": "CH6_MQ05",
+      "order": 5,
+      "title": "未来之我·因果真锚",
+      "mapId": "XIII-23",
+      "requiredNodeIds": [
+        "CH6_N34",
+        "CH6_N38",
+        "CH6_N40"
+      ],
+      "requiredBossIds": [],
+      "requiredPrevQuestId": "CH6_MQ04",
+      "rewards": {
+        "dao_origin": 150,
+        "karma_shard": 14,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "12500000",
+      "summary": "在未来之我点亮因果树第六支 CT-B06 真我锚点并开启 TS-05/TS-06。"
+    },
+    {
+      "questId": "CH6_MQ06",
+      "order": 6,
+      "title": "万影归一·未来投影",
+      "mapId": "XIII-23",
+      "requiredNodeIds": [
+        "CH6_N44",
+        "CH6_N45",
+        "CH6_N46"
+      ],
+      "requiredBossIds": [
+        "RB18"
+      ],
+      "requiredPrevQuestId": "CH6_MQ05",
+      "rewards": {
+        "dao_origin": 160,
+        "primal_source": 8,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "14000000",
+      "summary": "补全十三遗碑总谱，击败 RB18 未来投影并取得 DF_S08 次印。"
+    },
+    {
+      "questId": "CH6_MQ07",
+      "order": 7,
+      "title": "诸世真我·归真二阶",
+      "mapId": "XIII-24",
+      "requiredNodeIds": [
+        "CH6_N52",
+        "CH6_N58",
+        "CH6_N60"
+      ],
+      "requiredBossIds": [
+        "CB06"
+      ],
+      "requiredPrevQuestId": "CH6_MQ06",
+      "rewards": {
+        "dao_origin": 190,
+        "primal_source": 10,
+        "true_self_mark": 2
+      },
+      "daoExpReward": "17500000",
+      "summary": "证得 AUTH-07 A2，击败五阶段 CB06 诸世真我，完成 Q9 收束。"
+    },
+    {
+      "questId": "CH6_MQ08",
+      "order": 8,
+      "title": "真我唯一·第七重登阶",
+      "mapId": "XIII-24",
+      "requiredNodeIds": [
+        "CH6_N61",
+        "CH6_N62",
+        "CH6_N63",
+        "CH6_N64"
+      ],
+      "requiredBossIds": [
+        "CB06"
+      ],
+      "requiredPrevQuestId": "CH6_MQ07",
+      "rewards": {
+        "dao_origin": 210,
+        "primal_source": 10,
+        "time_crystal": 8,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "21000000",
+      "summary": "铸就 P06 真我之证(S2)，领取 DF_S08(+28->204)，突破 T08 收束第六篇。"
+    }
+  ]
+}

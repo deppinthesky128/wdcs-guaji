@@ -1,0 +1,21 @@
+{
+  "stage": "XIII-CONTENT-06",
+  "reusedCanonicalIds": [
+    "TS-01",
+    "TS-02",
+    "TS-03",
+    "TS-04",
+    "TS-05",
+    "TS-06"
+  ],
+  "clearedWendaoIds": [
+    "TS-01",
+    "TS-02",
+    "TS-03",
+    "TS-04",
+    "TS-05",
+    "TS-06"
+  ],
+  "zhengdaoBlocked": true,
+  "chaotuoBlocked": true
+}
