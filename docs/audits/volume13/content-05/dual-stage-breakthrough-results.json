@@ -1,0 +1,12 @@
+{
+  "entryStage": "T04",
+  "cb05FirstClearStage": "T05",
+  "finalStage": "T06",
+  "finalPermission": "Q8",
+  "t05GateOpen": true,
+  "t06GateOpen": true,
+  "t07Blocked": {
+    "ok": false,
+    "errorCode": "ERR_CH5_T07_BLOCKED_UNTIL_CONTENT_06"
+  }
+}

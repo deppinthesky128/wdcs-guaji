@@ -1,0 +1,25 @@
+{
+  "routeA_standard": {
+    "cohort": "std",
+    "finalStage": "T06",
+    "finalPermission": "Q8",
+    "daoFruit": 154,
+    "p04State": "S2",
+    "nodesCompleted": 56,
+    "mainQuestsCompleted": 8,
+    "sideQuestsCompleted": 0,
+    "chapterClosed": true
+  },
+  "routeB_deep": {
+    "sideQuestsCompleted": 10,
+    "hiddenEventsTriggered": 5,
+    "repeatableEventsRun": 5,
+    "bp05LegalApplied": true
+  },
+  "routeC_sinksEvacOffline": {
+    "optionalSinksPurchased": 3,
+    "evacuationTriggered": false,
+    "postEvacuationStability": 15,
+    "offline72hStabilityAfter": 40
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "stage": "XIII-CONTENT-05",
+  "mapping": {
+    "D49": [
+      "d49-host-combat-dataflow-trace.json",
+      "actual-player-panel-results.json",
+      "previous-chapter-boss-calibration.csv"
+    ],
+    "D50": [
+      "d50-six-build-legal-loop-results.json",
+      "six-build-comparison.json"
+    ],
+    "D51": [
+      "d51-ch4-void-essence-reconciliation.json",
+      "five-chapter-economy-event-ledger.csv",
+      "five-chapter-economy-prefix-results.csv"
+    ],
+    "D52": [
+      "d52-auth02-legacy-migration-results.json"
+    ],
+    "D53": [
+      "d53-v12-closure-and-route-separation.json",
+      "three-playthrough-results.json",
+      "actual-player-cohort-reconciliation.json"
+    ],
+    "D54": [
+      "d54-canonical-map-names-and-cb04-phases.json",
+      "formal-map-registry.json"
+    ]
+  }
+}

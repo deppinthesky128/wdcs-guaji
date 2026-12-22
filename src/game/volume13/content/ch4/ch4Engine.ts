@@ -19,6 +19,7 @@
  */
 
 import type { GameState } from '../../../types';
+import { computeDerivedStats } from '../../../systems/statsSystem';
 import {
   V13_PERMISSION_LEVELS,
   V13_REALM_STAGES,
@@ -57,7 +58,7 @@ import {
   previewV13DaoBuildEffects,
   setV13ActiveDaoBuild,
 } from '../../domain/loadout/buildService';
-import { V13_MAIN_OFFLINE_CAP_MS } from '../../domain/realmConfig';
+import { V13_MAIN_OFFLINE_CAP_MS, V13_STAGE_CONFIG_MAP } from '../../domain/realmConfig';
 import { checkV13MapContentGate } from '../../host/v13ContentIntegrationContract';
 import {
   CH4_DF_S05_SUB_KEYS,
@@ -97,6 +98,51 @@ export interface Ch4ActionResult {
   readonly summary?: string;
 }
 
+export interface V13HostCombatDataflowTrace {
+  readonly hasHostState: boolean;
+  readonly hostRealmIndex: number;
+  readonly r29InternalTier: number;
+  readonly daoTraceInsight: number;
+  readonly equippedItemIds: readonly string[];
+  readonly activeSkillIds: readonly string[];
+  readonly v12DerivedRaw: {
+    readonly atk: number;
+    readonly def: number;
+    readonly maxHp: number;
+    readonly combatPower: number;
+  };
+  readonly v13Stage: string;
+  readonly v13StageMultipliers: {
+    readonly atkMult: number;
+    readonly defMult: number;
+    readonly hpMult: number;
+  };
+  readonly preNormalization: {
+    readonly atk: number;
+    readonly def: number;
+    readonly maxHp: number;
+  };
+  readonly normalizationFactors: {
+    readonly hostAtkFactor: number;
+    readonly hostDefFactor: number;
+    readonly hostHpFactor: number;
+  };
+  readonly postNormalization: {
+    readonly atk: number;
+    readonly def: number;
+    readonly maxHp: number;
+  };
+  readonly daoBuild: {
+    readonly primaryDaoId: string | null;
+    readonly secondaryDaoIds: readonly string[];
+    readonly fusionId: string | null;
+    readonly fusionSynergyPct: number;
+    readonly daoLevelsCount: number;
+    readonly authorityLevelsSum: number;
+    readonly causalNodesUnlocked: number;
+  };
+}
+
 export interface Ch4CombatPlayerPanel {
   readonly stage: 'T04';
   readonly atk: number;
@@ -114,6 +160,7 @@ export interface Ch4CombatPlayerPanel {
   readonly daoLevels: Readonly<Record<string, number>>;
   readonly suppressionStacks: number;
   readonly authorityIds: readonly string[];
+  readonly dataflowTrace?: V13HostCombatDataflowTrace;
 }
 
 export interface Ch4CombatSimulationResult {
@@ -1074,6 +1121,14 @@ export function evaluateCh4PresetAvailability(state: Volume13State, presetId: st
     'BP-06': 'AUTH-07',
   };
   const reqAuth = endgameAuthorityMap[preset.presetId] ?? null;
+  if (reqAuth && !(state.authoritiesAndProofs.unlockedAuthorities ?? []).includes(reqAuth)) {
+    return {
+      ...preset,
+      requiredAuthorityId: reqAuth,
+      status: 'BLOCKED_BY_AUTHORITY',
+      reason: `完整权能联动需 ${reqAuth}（第五/六篇开放）；当前尚未解锁该权能`,
+    };
+  }
   const daos = [preset.primaryDaoId, ...preset.secondaryDaoIds];
   const missingDaos = daos.filter((id) => (state.daosAndFusions.daoLevels[id] ?? 0) < 1);
   if (missingDaos.length > 0) {
@@ -1082,14 +1137,6 @@ export function evaluateCh4PresetAvailability(state: Volume13State, presetId: st
       requiredAuthorityId: reqAuth,
       status: 'BLOCKED_BY_DAO_LEVEL',
       reason: `需先修习 ${missingDaos.join('、')} 至 D1`,
-    };
-  }
-  if (reqAuth && !(state.authoritiesAndProofs.unlockedAuthorities ?? []).includes(reqAuth)) {
-    return {
-      ...preset,
-      requiredAuthorityId: reqAuth,
-      status: 'BLOCKED_BY_AUTHORITY',
-      reason: `完整权能联动需 ${reqAuth}（第五/六篇开放）；当前可预览并演练基础九道构筑`,
     };
   }
   return {
@@ -1510,6 +1557,122 @@ export function purchaseCh4OptionalSink(
   };
 }
 
+export function extractV13HostCombatDataflow(
+  hostState: GameState | null | undefined,
+  v13State: Volume13State
+): {
+  readonly trace: Omit<V13HostCombatDataflowTrace, 'postNormalization' | 'daoBuild'>;
+  readonly hostAtkFactor: number;
+  readonly hostDefFactor: number;
+  readonly hostHpFactor: number;
+} {
+  const stageCfg = V13_STAGE_CONFIG_MAP[v13State.realmStage] ?? V13_STAGE_CONFIG_MAP.T04;
+  if (!hostState) {
+    return {
+      trace: {
+        hasHostState: false,
+        hostRealmIndex: 0,
+        r29InternalTier: 0,
+        daoTraceInsight: 0,
+        equippedItemIds: [],
+        activeSkillIds: [],
+        v12DerivedRaw: { atk: 0, def: 0, maxHp: 0, combatPower: 0 },
+        v13Stage: v13State.realmStage,
+        v13StageMultipliers: { atkMult: stageCfg.atkMult, defMult: stageCfg.defMult, hpMult: stageCfg.hpMult },
+        preNormalization: { atk: 0, def: 0, maxHp: 0 },
+        normalizationFactors: { hostAtkFactor: 1, hostDefFactor: 1, hostHpFactor: 1 },
+      },
+      hostAtkFactor: 1,
+      hostDefFactor: 1,
+      hostHpFactor: 1,
+    };
+  }
+
+  const derived = computeDerivedStats(hostState);
+  const rawAtk = Number.isFinite(derived.atk) ? Math.max(1, derived.atk) : 1;
+  const rawDef = Number.isFinite(derived.def) ? Math.max(1, derived.def) : 1;
+  const rawMaxHp = Number.isFinite(derived.maxHp) ? Math.max(1, derived.maxHp) : 1;
+  const rawPower = Number.isFinite(derived.combatPower) ? Math.max(1, derived.combatPower) : 1;
+
+  const equippedItemIds = Object.values(hostState.equipment ?? {})
+    .filter((item): item is NonNullable<typeof item> => Boolean(item && typeof item === 'object' && ('itemId' in item || 'id' in item)))
+    .map((item) => String((item as { itemId?: string; id?: string }).itemId ?? (item as { id?: string }).id))
+    .filter(Boolean)
+    .sort();
+  const rawSkills: string[] = [
+    ...(Array.isArray((hostState as { equippedSkills?: string[] }).equippedSkills)
+      ? (hostState as { equippedSkills?: string[] }).equippedSkills!
+      : []),
+    ...(Array.isArray((hostState as { activeSkills?: string[] }).activeSkills)
+      ? (hostState as { activeSkills?: string[] }).activeSkills!
+      : []),
+    ...(Array.isArray((hostState as { learnedTechniques?: string[] }).learnedTechniques)
+      ? (hostState as { learnedTechniques?: string[] }).learnedTechniques!
+      : []),
+    ...Object.keys((hostState as { skillLevels?: Record<string, number> }).skillLevels ?? {}),
+  ];
+  const activeSkillIds = Array.from(new Set(rawSkills.filter(Boolean))).slice(0, 24);
+
+  const r29InternalTier = Number(hostState.volume12?.r29InternalTier ?? 0);
+  const daoTraceInsight = Number(hostState.volume12?.daoTraceInsight ?? 0);
+
+  // Smooth strictly monotonic log-compression of real V12 derived stats + V12 deep growth markers.
+  // Preserves genuine min < std < deep cohort ordering across the full V12 scale (1e4..1e35) without overflowing V13 TTK bands.
+  const logAtk = Math.log10(Math.max(10, rawAtk));
+  const logDef = Math.log10(Math.max(10, rawDef));
+  const logHp = Math.log10(Math.max(10, rawMaxHp));
+  const equipBonus = Math.min(0.06, equippedItemIds.length * 0.008);
+  const skillBonus = Math.min(0.04, activeSkillIds.length * 0.006);
+  const tierBonus = Math.min(0.05, Math.max(0, r29InternalTier) * 0.004);
+  const insightBonus = Math.min(0.08, Math.max(0, daoTraceInsight) / 3000);
+
+  const hostAtkFactor = Number(
+    Math.min(1.42, Math.max(0.86, 0.86 + Math.max(0, logAtk - 3) * 0.011 + equipBonus + skillBonus + tierBonus + insightBonus)).toFixed(4)
+  );
+  const hostDefFactor = Number(
+    Math.min(1.38, Math.max(0.86, 0.86 + Math.max(0, logDef - 3) * 0.0105 + equipBonus + tierBonus + insightBonus * 0.8)).toFixed(4)
+  );
+  const hostHpFactor = Number(
+    Math.min(1.42, Math.max(0.86, 0.86 + Math.max(0, logHp - 4) * 0.011 + equipBonus * 0.8 + tierBonus + insightBonus * 0.9)).toFixed(4)
+  );
+
+  return {
+    trace: {
+      hasHostState: true,
+      hostRealmIndex: Number(hostState.realmIndex ?? 0),
+      r29InternalTier,
+      daoTraceInsight,
+      equippedItemIds,
+      activeSkillIds,
+      v12DerivedRaw: {
+        atk: rawAtk,
+        def: rawDef,
+        maxHp: rawMaxHp,
+        combatPower: rawPower,
+      },
+      v13Stage: v13State.realmStage,
+      v13StageMultipliers: {
+        atkMult: stageCfg.atkMult,
+        defMult: stageCfg.defMult,
+        hpMult: stageCfg.hpMult,
+      },
+      preNormalization: {
+        atk: rawAtk * stageCfg.atkMult,
+        def: rawDef * stageCfg.defMult,
+        maxHp: rawMaxHp * stageCfg.hpMult,
+      },
+      normalizationFactors: {
+        hostAtkFactor,
+        hostDefFactor,
+        hostHpFactor,
+      },
+    },
+    hostAtkFactor,
+    hostDefFactor,
+    hostHpFactor,
+  };
+}
+
 export function deriveCh4CombatPanelFromHost(
   hostState: GameState | null | undefined,
   v13State: Volume13State,
@@ -1536,7 +1699,7 @@ export function deriveCh4CombatPanelFromHost(
   const ch4 = ensureCh4ContentState(v13State);
   const causalUnlocked = v13State.causalTree.unlockedNodeIds.length;
   const authLevelsSum = Object.values(v13State.authoritiesAndProofs.authorityLevels ?? {}).reduce<number>((a, b) => a + (b ?? 0), 0);
-  const hostBonus = hostState ? Math.min(0.08, Math.max(0, (hostState.realmIndex ?? 0) / 500)) : 0;
+  const hostFlow = extractV13HostCombatDataflow(hostState, effectiveV13State);
 
   const rawSuppression = override?.suppressionStacks !== undefined ? override.suppressionStacks : ch4.suppressionStackCount;
   const suppressionStacks = Math.min(CH4_MAX_SUPPRESSION_STACKS, Math.max(0, rawSuppression));
@@ -1547,10 +1710,10 @@ export function deriveCh4CombatPanelFromHost(
   const primaryId = effectiveBuild.primaryDaoId;
   const secondaryIds = effectiveBuild.secondaryDaoIds.slice(0, 2);
 
-  // Build-specific stat shaping so all 6 official build presets produce genuinely distinct combat profiles
-  let atkMult = 1.0 + effectiveDaoBonusPct / 180 + causalUnlocked * 0.002 + authLevelsSum * 0.015 + hostBonus;
-  let defMult = 1.0 + effectiveDaoBonusPct / 240 + causalUnlocked * 0.0018;
-  let hpMult = 1.0 + effectiveDaoBonusPct / 200 + authLevelsSum * 0.012;
+  // Build-specific stat shaping combined multiplicatively with real normalized V12 host growth (D49)
+  let atkMult = (1.0 + effectiveDaoBonusPct / 180 + causalUnlocked * 0.002 + authLevelsSum * 0.015) * hostFlow.hostAtkFactor;
+  let defMult = (1.0 + effectiveDaoBonusPct / 240 + causalUnlocked * 0.0018) * hostFlow.hostDefFactor;
+  let hpMult = (1.0 + effectiveDaoBonusPct / 200 + authLevelsSum * 0.012) * hostFlow.hostHpFactor;
   let baseInterval = 0.72;
   let critRate = 0.24;
   let critMult = 1.72;
@@ -1595,11 +1758,16 @@ export function deriveCh4CombatPanelFromHost(
   if (secondaryIds.includes('DAO-04') || secondaryIds.includes('DAO-05')) baseInterval = Math.min(baseInterval, 0.56);
   if (secondaryIds.includes('DAO-07')) hpMult *= 1.06;
 
+  const finalAtk = Math.round(9200 * atkMult);
+  const finalDef = Math.round(5200 * defMult);
+  const finalMaxHp = Math.round(118000 * hpMult);
+  const daoLevelsCount = Object.values(effectiveDaoLevels).filter((lv) => (lv ?? 0) > 0).length;
+
   const base: Ch4CombatPlayerPanel = {
     stage: 'T04',
-    atk: Math.round(9200 * atkMult),
-    def: Math.round(5200 * defMult),
-    maxHp: Math.round(118000 * hpMult),
+    atk: finalAtk,
+    def: finalDef,
+    maxHp: finalMaxHp,
     attackIntervalSec: baseInterval,
     critRate: Math.min(0.85, critRate),
     critMult,
@@ -1612,6 +1780,23 @@ export function deriveCh4CombatPanelFromHost(
     daoLevels: { ...effectiveDaoLevels },
     suppressionStacks,
     authorityIds: [...(v13State.authoritiesAndProofs.unlockedAuthorities ?? [])],
+    dataflowTrace: {
+      ...hostFlow.trace,
+      postNormalization: {
+        atk: finalAtk,
+        def: finalDef,
+        maxHp: finalMaxHp,
+      },
+      daoBuild: {
+        primaryDaoId: primaryId,
+        secondaryDaoIds: secondaryIds,
+        fusionId: effectiveBuild.fusionId,
+        fusionSynergyPct: preview.fusionEffect?.synergyBonusPct ?? 0,
+        daoLevelsCount,
+        authorityLevelsSum: authLevelsSum,
+        causalNodesUnlocked: causalUnlocked,
+      },
+    },
   };
 
   return {
@@ -1899,23 +2084,47 @@ export function evaluateCh4SixBuildComparison(
   targetId: 'RB10' | 'RB11' | 'RB12' | 'CB04' = 'CB04'
 ) {
   return V13_OFFICIAL_BUILD_PRESETS.map((preset) => {
-    const cloned: Volume13State = JSON.parse(JSON.stringify(baseState));
-    const daos = [preset.primaryDaoId, ...preset.secondaryDaoIds];
-    for (const d of daos) {
-      cloned.daosAndFusions.daoLevels[d] = Math.max(3, cloned.daosAndFusions.daoLevels[d] ?? 0) as V13DaoLevel;
-    }
-    if (!cloned.daosAndFusions.unlockedBasicFusions.includes(preset.recommendedFusionId)) {
-      cloned.daosAndFusions.unlockedBasicFusions.push(preset.recommendedFusionId);
-      if (!cloned.daosAndFusions.basicFusionLevels) cloned.daosAndFusions.basicFusionLevels = {};
-      cloned.daosAndFusions.basicFusionLevels[preset.recommendedFusionId] = 1;
-    }
-    cloned.daosAndFusions.activeBuild = {
-      primaryDaoId: preset.primaryDaoId,
-      secondaryDaoIds: [...preset.secondaryDaoIds],
-      fusionId: preset.recommendedFusionId,
-    };
     const availability = evaluateCh4PresetAvailability(baseState, preset.presetId);
-    const panel = deriveCh4CombatPanelFromHost(hostState, cloned);
+    const isLegallyReady = availability.status === 'READY';
+    let evalState: Volume13State;
+    let verificationCategory: 'LEGAL_RUNTIME_TESTED' | 'ISOLATED_MECHANISM_FIXTURE';
+    if (isLegallyReady) {
+      // Legal runtime test: use the player's actual researched Dao levels & unlocked fusions without fabricating levels
+      evalState = {
+        ...baseState,
+        daosAndFusions: {
+          ...baseState.daosAndFusions,
+          activeBuild: {
+            primaryDaoId: preset.primaryDaoId,
+            secondaryDaoIds: [...preset.secondaryDaoIds],
+            fusionId: baseState.daosAndFusions.unlockedBasicFusions.includes(preset.recommendedFusionId)
+              ? preset.recommendedFusionId
+              : null,
+          },
+        },
+      };
+      verificationCategory = 'LEGAL_RUNTIME_TESTED';
+    } else {
+      // Isolated mechanism fixture ONLY (strictly tagged, never mislabeled as legal player runtime test)
+      const cloned: Volume13State = JSON.parse(JSON.stringify(baseState));
+      const daos = [preset.primaryDaoId, ...preset.secondaryDaoIds];
+      for (const d of daos) {
+        cloned.daosAndFusions.daoLevels[d] = Math.max(3, cloned.daosAndFusions.daoLevels[d] ?? 0) as V13DaoLevel;
+      }
+      if (!cloned.daosAndFusions.unlockedBasicFusions.includes(preset.recommendedFusionId)) {
+        cloned.daosAndFusions.unlockedBasicFusions.push(preset.recommendedFusionId);
+        if (!cloned.daosAndFusions.basicFusionLevels) cloned.daosAndFusions.basicFusionLevels = {};
+        cloned.daosAndFusions.basicFusionLevels[preset.recommendedFusionId] = 1;
+      }
+      cloned.daosAndFusions.activeBuild = {
+        primaryDaoId: preset.primaryDaoId,
+        secondaryDaoIds: [...preset.secondaryDaoIds],
+        fusionId: preset.recommendedFusionId,
+      };
+      evalState = cloned;
+      verificationCategory = 'ISOLATED_MECHANISM_FIXTURE';
+    }
+    const panel = deriveCh4CombatPanelFromHost(hostState, evalState);
     const sim = simulateCh4Combat(panel, targetId);
     return {
       presetId: preset.presetId,
@@ -1925,6 +2134,7 @@ export function evaluateCh4SixBuildComparison(
       recommendedFusionId: preset.recommendedFusionId,
       availabilityStatus: availability.status,
       availabilityReason: availability.reason,
+      verificationCategory,
       panel: {
         atk: panel.atk,
         def: panel.def,

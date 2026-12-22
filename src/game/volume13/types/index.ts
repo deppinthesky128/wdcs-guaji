@@ -357,6 +357,43 @@ export interface V13Ch4ContentState {
   recentLogs: string[];
 }
 
+export interface V13Ch5ContentState {
+  entered: boolean;
+  currentMapId: 'XIII-17' | 'XIII-18' | 'XIII-19' | 'XIII-20';
+  unlockedMapIds: ('XIII-17' | 'XIII-18' | 'XIII-19' | 'XIII-20')[];
+  completedNodeIds: string[];
+  activeMainQuestId: string | null;
+  completedMainQuestIds: string[];
+  completedSideQuestIds: string[];
+  triggeredHiddenEventIds: string[];
+  repeatableEventCounts: Record<string, number>;
+  defeatedMonsterCounts: Record<string, number>;
+  defeatedBossCounts: Record<string, number>;
+  /** Local Existence Stability (0..100, initial 100) for XIII-18 无量虚无海 hazard exploration */
+  existenceStability: number;
+  existenceEvacuationCount: number;
+  existenceMinObserved: number;
+  t05Completed: boolean;
+  t06Completed: boolean;
+  q8Unlocked: boolean;
+  anchor03Unlocked: boolean;
+  p04Completed: boolean;
+  dfS06Claimed: boolean;
+  auth05Unlocked: boolean;
+  auth05A2Qualified: boolean;
+  auth05A4Qualified: boolean;
+  auth02A4Qualified: boolean;
+  auth04A2Qualified: boolean;
+  chapterClosed: boolean;
+  chapterClosedAt: number | null;
+  /** World reconstruction theoretical notes collected in XIII-19 (zero RW01..RW06 activation) */
+  reconstructionTheoryNotes: string[];
+  optionalSinkClaims: Record<string, number>;
+  lastOfflineSettledAt: number | null;
+  lastAutoExploreStrategy: V13AutoExploreStrategyId;
+  recentLogs: string[];
+}
+
 export interface V13QuarantineRecord {
   quarantined: boolean;
   reason: string | null;
@@ -466,6 +503,7 @@ export interface Volume13State {
   ch2Content?: V13Ch2ContentState;
   ch3Content?: V13Ch3ContentState;
   ch4Content?: V13Ch4ContentState;
+  ch5Content?: V13Ch5ContentState;
   quarantine?: V13QuarantineRecord;
 }
 

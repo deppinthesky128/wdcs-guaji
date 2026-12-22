@@ -1,0 +1,138 @@
+{
+  "ch5Count": 10,
+  "cumulativeCount": 52,
+  "nonBlockingVerified": true,
+  "quests": [
+    {
+      "questId": "CH5_SQ01",
+      "title": "界壁巡灯志",
+      "mapId": "XIII-17",
+      "requiredNodeId": "CH5_N03",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 45,
+        "void_essence": 5
+      },
+      "daoExpReward": "1800000",
+      "summary": "修复界壁残灯，记录早期诸世边界观测日志。"
+    },
+    {
+      "questId": "CH5_SQ02",
+      "title": "离世初阶印记",
+      "mapId": "XIII-17",
+      "requiredNodeId": "CH5_N04",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 45,
+        "primal_source": 2
+      },
+      "daoExpReward": "1800000",
+      "summary": "拓印石阶上的离世道韵。"
+    },
+    {
+      "questId": "CH5_SQ03",
+      "title": "漂流界船遗信",
+      "mapId": "XIII-17",
+      "requiredNodeId": "CH5_N10",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 50,
+        "karma_shard": 6
+      },
+      "daoExpReward": "2000000",
+      "summary": "打捞界外残骸中封存的渡界家书。"
+    },
+    {
+      "questId": "CH5_SQ04",
+      "title": "虚无海潮汐表",
+      "mapId": "XIII-18",
+      "requiredNodeId": "CH5_N14",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 50,
+        "void_essence": 5
+      },
+      "daoExpReward": "2000000",
+      "summary": "协助灯塔港绘制安全撤离航线。"
+    },
+    {
+      "questId": "CH5_SQ05",
+      "title": "无名观测者残碑",
+      "mapId": "XIII-18",
+      "requiredNodeId": "CH5_N17",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 55,
+        "karma_shard": 7
+      },
+      "daoExpReward": "2200000",
+      "summary": "还原旧世渡海者的真实记录。"
+    },
+    {
+      "questId": "CH5_SQ06",
+      "title": "真我永恒初悟",
+      "mapId": "XIII-18",
+      "requiredNodeId": "CH5_N19",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 55,
+        "primal_source": 3
+      },
+      "daoExpReward": "2200000",
+      "summary": "在虚海星图台演练BP-05真我永恒构筑要点。"
+    },
+    {
+      "questId": "CH5_SQ07",
+      "title": "古世星核铭文",
+      "mapId": "XIII-19",
+      "requiredNodeId": "CH5_N29",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 60,
+        "karma_shard": 8
+      },
+      "daoExpReward": "2400000",
+      "summary": "编目湮灭文明藏书阁中的世界稳定度手稿。"
+    },
+    {
+      "questId": "CH5_SQ08",
+      "title": "遗世青铜古钟",
+      "mapId": "XIII-19",
+      "requiredNodeId": "CH5_N34",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 60,
+        "void_essence": 6
+      },
+      "daoExpReward": "2400000",
+      "summary": "敲响古钟安抚遗世残响。"
+    },
+    {
+      "questId": "CH5_SQ09",
+      "title": "断因碑林校注",
+      "mapId": "XIII-20",
+      "requiredNodeId": "CH5_N43",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 65,
+        "karma_shard": 9
+      },
+      "daoExpReward": "2600000",
+      "summary": "校对断因极境碑文，为AUTH-02 A4研究提供注疏。"
+    },
+    {
+      "questId": "CH5_SQ10",
+      "title": "寂静无声之誓",
+      "mapId": "XIII-20",
+      "requiredNodeId": "CH5_N49",
+      "nonBlocking": true,
+      "rewards": {
+        "dao_origin": 70,
+        "primal_source": 4,
+        "karma_shard": 8
+      },
+      "daoExpReward": "2800000",
+      "summary": "于寂静密廊刻下不灭之证的个人誓铭。"
+    }
+  ]
+}

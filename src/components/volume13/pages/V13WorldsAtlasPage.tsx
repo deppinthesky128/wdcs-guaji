@@ -42,6 +42,17 @@ import {
   CH4_BOSSES,
   CH4_OPTIONAL_SINKS,
   type V13Ch4MapId,
+  CH5_MAPS,
+  CH5_EXPLORATION_NODES,
+  CH5_MAIN_QUESTS,
+  CH5_SIDE_QUESTS,
+  CH5_HIDDEN_EVENTS,
+  CH5_REPEATABLE_EVENTS,
+  CH5_REGULAR_MONSTERS,
+  CH5_BOSSES,
+  CH5_OPTIONAL_SINKS,
+  evaluateCh5ExistenceStability,
+  type V13Ch5MapId,
 } from '../../../game/volume13';
 
 interface Props {
@@ -62,13 +73,15 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
   const ch2 = vm.ch2Content;
   const ch3 = vm.ch3Content;
   const ch4 = vm.ch4Content;
-  const [activeChapterTab, setActiveChapterTab] = useState<'ch1' | 'ch2' | 'ch3' | 'ch4'>(
-    ch3.chapterClosed ? 'ch4' : ch2.chapterClosed ? 'ch3' : vm.realmStage !== 'T00' && ch1.chapterClosed ? 'ch2' : 'ch1'
+  const ch5 = vm.ch5Content;
+  const [activeChapterTab, setActiveChapterTab] = useState<'ch1' | 'ch2' | 'ch3' | 'ch4' | 'ch5'>(
+    ch4.chapterClosed ? 'ch5' : ch3.chapterClosed ? 'ch4' : ch2.chapterClosed ? 'ch3' : vm.realmStage !== 'T00' && ch1.chapterClosed ? 'ch2' : 'ch1'
   );
   const activeMapId = ch1.activeMapId;
   const ch2ActiveMapId = ch2.activeMapId;
   const ch3ActiveMapId = ch3.activeMapId;
   const ch4ActiveMapId = ch4.activeMapId;
+  const ch5ActiveMapId = ch5.currentMapId;
   const [selectedStrategy, setSelectedStrategy] = useState<V13AutoExploreStrategyId>(
     ch1.lastAutoExploreStrategy || 'mainline_first'
   );
@@ -109,6 +122,16 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
   const ch4MapRepeatEvents = CH4_REPEATABLE_EVENTS.filter((e) => e.mapId === ch4ActiveMapId);
   const ch4MapMonsters = CH4_MONSTERS.filter((m) => m.mapId === ch4ActiveMapId);
   const ch4MapBosses = CH4_BOSSES.filter((b) => b.mapId === ch4ActiveMapId);
+
+  const ch5ActiveMap = CH5_MAPS.find((m) => m.mapId === ch5ActiveMapId) ?? CH5_MAPS[0];
+  const ch5MapNodes = CH5_EXPLORATION_NODES.filter((n) => n.mapId === ch5ActiveMapId);
+  const ch5MapMainQuests = CH5_MAIN_QUESTS.filter((q) => q.mapId === ch5ActiveMapId);
+  const ch5MapSideQuests = CH5_SIDE_QUESTS.filter((q) => q.mapId === ch5ActiveMapId);
+  const ch5MapHiddenEvents = CH5_HIDDEN_EVENTS.filter((e) => e.mapId === ch5ActiveMapId);
+  const ch5MapRepeatEvents = CH5_REPEATABLE_EVENTS.filter((e) => e.mapId === ch5ActiveMapId);
+  const ch5MapMonsters = CH5_REGULAR_MONSTERS.filter((m) => m.mapId === ch5ActiveMapId);
+  const ch5MapBosses = CH5_BOSSES.filter((b) => b.mapId === ch5ActiveMapId);
+  const ch5StabilityEval = evaluateCh5ExistenceStability(ch5.existenceStability);
 
   return (
     <div className="v13-grid" data-testid="v13-page-worlds-atlas">
@@ -151,12 +174,412 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
             >
               第四篇「大道尽头」(XIII-13～16 · OPEN)
             </button>
+            <button
+              type="button"
+              className="v13-btn"
+              data-testid="v13-atlas-chapter-tab-5"
+              style={{ fontWeight: activeChapterTab === 'ch5' ? 700 : 400 }}
+              onClick={() => setActiveChapterTab('ch5')}
+            >
+              第五篇「诸世之外」(XIII-17～20 · OPEN)
+            </button>
           </div>
           <div style={{ fontSize: '0.8rem', opacity: 0.85 }}>
-            全卷 8 篇 · 32 正式地图 / 464 正式节点 + 8 隐藏地图 / 96 节点 = 560 节点 · CONTENT-05～08 与隐藏图仍为 PENDING_CONTENT
+            全卷 8 篇 · 32 正式地图 / 464 正式节点 + 8 隐藏地图 / 96 节点 = 560 节点 · CONTENT-06～08 与隐藏图仍为 PENDING_CONTENT
           </div>
         </div>
       </div>
+
+      {activeChapterTab === 'ch5' && (
+        <>
+          <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-ch5-authority-summary">
+            <h3>第五篇「诸世之外」实战探索工作台（CONTENT-05 · OPEN）</h3>
+            <div style={{ fontSize: '0.84rem', lineHeight: 1.65 }}>
+              <div>
+                进度：探索节点 {ch5.completedNodeIds.length}/56 · 主线 {ch5.completedMainQuestIds.length}/8 · 支线 {ch5.completedSideQuestIds.length}/10 · 隐藏事件 {ch5.triggeredHiddenEventIds.length}/5 · 权限 {vm.authorityTier} · 境界 {vm.realmStage} · 道果 {vm.daoFruit}
+              </div>
+              <div>
+                存在感（XIII-18 局部机制）：{ch5.existenceStability}/100（{ch5StabilityEval.label} · 面板修正 -{ch5StabilityEval.combatPenaltyPct}%） · 虚无锚点 ANCHOR-03：L{vm.anchorLevels['ANCHOR-03'] ?? 0} · 存在证明 P04：{vm.proofStates.P04 ?? 'S0'} · DF_S06 印记：{ch5.dfS06Claimed ? '3/3（已领取）' : '未领取'} · 第五篇收束：{ch5.chapterClosed ? '已收束' : '进行中'}
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+              {CH5_MAPS.map((m) => {
+                const unlocked = ch5.unlockedMapIds.includes(m.mapId);
+                const doneCount = ch5.completedNodeIds.filter((id) =>
+                  CH5_EXPLORATION_NODES.some((n) => n.nodeId === id && n.mapId === m.mapId)
+                ).length;
+                const isActive = ch5ActiveMapId === m.mapId;
+                return (
+                  <button
+                    key={m.mapId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch5-map-${m.mapId}`}
+                    style={{ fontWeight: isActive ? 700 : 400 }}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH5_ENTER_MAP',
+                        mapId: m.mapId as V13Ch5MapId,
+                        txId: `tx_ui_ch5_map_${m.mapId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {m.mapId}「{m.name}」({doneCount}/{m.nodeBudget}){unlocked ? '' : ' [待前置]'}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch5-t05"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH5_PERFORM_T05_BREAKTHROUGH',
+                    txId: `tx_ui_ch5_t05_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                突破至 T05 诸天道主
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch5-q8"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH5_UNLOCK_Q8_ANCHOR03_AUTH05',
+                    txId: `tx_ui_ch5_q8_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                晋升 Q8 + 铸立 ANCHOR-03 + 解锁离世(AUTH-05)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch5-ws-void"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH5_SWITCH_WORLD_STATE',
+                    targetWorldState: vm.currentWorldState === 'void' ? 'present' : 'void',
+                    txId: `tx_ui_ch5_ws_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                切换界态：{vm.currentWorldState === 'void' ? '返回当世(present)' : '切入虚无(void)'}
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch5-recover-safe"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH5_RECOVER_EXISTENCE',
+                    source: 'SAFE_NODE',
+                    txId: `tx_ui_ch5_rec_safe_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                安全节点稳固存在感 (+30)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch5-recover-anchor"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH5_RECOVER_EXISTENCE',
+                    source: 'ANCHOR_03',
+                    txId: `tx_ui_ch5_rec_anchor_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                ANCHOR-03 稳固存在感
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch5-p04"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH5_COMPLETE_PROOF_P04',
+                    txId: `tx_ui_ch5_p04_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                完成存在证明 P04 (S2)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch5-dfs06"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH5_CLAIM_DAO_FRUIT_DF_S06',
+                    txId: `tx_ui_ch5_dfs06_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                领取 DF_S06 (+28道果 → 154)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch5-t06"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH5_PERFORM_T06_BREAKTHROUGH',
+                    txId: `tx_ui_ch5_t06_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                突破至 T06 虚无踏破
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch5-close"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH5_CLOSE_CHAPTER',
+                    txId: `tx_ui_ch5_close_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                收束第五篇闭环
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch5-t07-blocked"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH5_ATTEMPT_T07_BREAKTHROUGH',
+                    txId: `tx_ui_ch5_t07_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                校验 T07 封锁
+              </button>
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch5-nodes-panel">
+            <h3>{ch5ActiveMap.mapId}「{ch5ActiveMap.name}」探索节点 ({ch5MapNodes.length})</h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+              {ch5MapNodes.map((n) => {
+                const done = ch5.completedNodeIds.includes(n.nodeId);
+                return (
+                  <button
+                    key={n.nodeId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch5-node-${n.nodeId}`}
+                    disabled={done}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH5_EXPLORE_NODE',
+                        nodeId: n.nodeId,
+                        txId: `tx_ui_ch5_node_${n.nodeId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {done ? '✓ ' : ''}{n.nodeId} {n.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch5-quests-panel">
+            <h3>{ch5ActiveMap.mapId} 任务与事件</h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+              {ch5MapMainQuests.map((q) => {
+                const done = ch5.completedMainQuestIds.includes(q.questId);
+                return (
+                  <button
+                    key={q.questId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch5-mq-${q.questId}`}
+                    disabled={done}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH5_COMPLETE_MAIN_QUEST',
+                        questId: q.questId,
+                        txId: `tx_ui_ch5_mq_${q.questId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {done ? '✓ ' : ''}[主线] {q.questId} {q.title}
+                  </button>
+                );
+              })}
+              {ch5MapSideQuests.map((q) => {
+                const done = ch5.completedSideQuestIds.includes(q.questId);
+                return (
+                  <button
+                    key={q.questId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch5-sq-${q.questId}`}
+                    disabled={done}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH5_COMPLETE_SIDE_QUEST',
+                        questId: q.questId,
+                        txId: `tx_ui_ch5_sq_${q.questId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {done ? '✓ ' : ''}[支线] {q.questId} {q.title}
+                  </button>
+                );
+              })}
+              {ch5MapHiddenEvents.map((e) => {
+                const done = ch5.triggeredHiddenEventIds.includes(e.eventId);
+                return (
+                  <button
+                    key={e.eventId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch5-he-${e.eventId}`}
+                    disabled={done}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH5_TRIGGER_HIDDEN_EVENT',
+                        eventId: e.eventId,
+                        txId: `tx_ui_ch5_he_${e.eventId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {done ? '✓ ' : ''}[隐藏] {e.eventId} {e.title}
+                  </button>
+                );
+              })}
+              {ch5MapRepeatEvents.map((e) => (
+                <button
+                  key={e.eventId}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch5-re-${e.eventId}`}
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH5_RUN_REPEATABLE_EVENT',
+                      eventId: e.eventId,
+                      txId: `tx_ui_ch5_re_${e.eventId}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  [可重复] {e.eventId} {e.title}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch5-combat-panel">
+            <h3>{ch5ActiveMap.mapId} 首领与怪物实战</h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+              {ch5MapBosses.map((b) => {
+                const cleared = (ch5.defeatedBossCounts[b.bossId] ?? 0) > 0;
+                return (
+                  <button
+                    key={b.bossId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch5-boss-${b.bossId}`}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH5_FIGHT_TARGET',
+                        targetId: b.bossId,
+                        txId: `tx_ui_ch5_boss_${b.bossId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {cleared ? '✓ ' : ''}[首领] {b.bossId} {b.name}
+                  </button>
+                );
+              })}
+              {ch5MapMonsters.map((m) => (
+                <button
+                  key={m.monsterId}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch5-mob-${m.monsterId}`}
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH5_FIGHT_TARGET',
+                      targetId: m.monsterId,
+                      txId: `tx_ui_ch5_mob_${m.monsterId}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  [{m.tier}] {m.name}
+                </button>
+              ))}
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch5-offline-settle"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH5_SETTLE_OFFLINE_AUTO',
+                    elapsedMs: 3_600_000,
+                    strategy: selectedStrategy,
+                    mapId: ch5ActiveMapId,
+                    txId: `tx_ui_ch5_off_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                第五篇离线结算（安全存在感底线≥40）
+              </button>
+              {CH5_OPTIONAL_SINKS.map((sink) => (
+                <button
+                  key={sink.sinkId}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch5-sink-${sink.sinkId}`}
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH5_PURCHASE_OPTIONAL_SINK',
+                      sinkId: sink.sinkId,
+                      txId: `tx_ui_ch5_sink_${sink.sinkId}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  可选收藏：{sink.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
 
       {activeChapterTab === 'ch4' && (
         <>
@@ -1828,6 +2251,14 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
                   onDispatchAction({
                     type: 'CH4_ENTER_MAP',
                     mapId: c.mapIds[0] as V13Ch4MapId,
+                    txId: `tx_ui_enter_${c.mapIds[0]}_${Date.now()}`,
+                    timestamp: Date.now(),
+                  });
+                } else if (c.stageId === 'CONTENT-05') {
+                  setActiveChapterTab('ch5');
+                  onDispatchAction({
+                    type: 'CH5_ENTER_MAP',
+                    mapId: c.mapIds[0] as V13Ch5MapId,
                     txId: `tx_ui_enter_${c.mapIds[0]}_${Date.now()}`,
                     timestamp: Date.now(),
                   });

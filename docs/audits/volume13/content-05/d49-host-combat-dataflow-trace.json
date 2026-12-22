@@ -1,0 +1,110 @@
+{
+  "strictMonotonicityVerified": true,
+  "cohorts": [
+    {
+      "cohort": "min",
+      "v12DerivedRaw": {
+        "atk": 1.3876468539760437e+27,
+        "def": 2.7712627808478515e+26,
+        "maxHp": 2.771262781356562e+27
+      },
+      "normalizationFactors": {
+        "hostAtkFactor": 1.2312,
+        "hostDefFactor": 1.1912,
+        "hostHpFactor": 1.2066
+      },
+      "ch4Panel": {
+        "atk": 11508,
+        "def": 6283,
+        "maxHp": 142379
+      },
+      "cb04Combat": {
+        "durationSec": 157.68,
+        "averageDps": 14665.78,
+        "playerRemainingHp": 142375.89,
+        "victory": true
+      },
+      "ch5Panel": {
+        "atk": 20653,
+        "def": 11132,
+        "maxHp": 278300
+      },
+      "cb05Combat": {
+        "durationSec": 137.2,
+        "averageDps": 20258.75,
+        "playerRemainingHp": 208740,
+        "victory": true
+      }
+    },
+    {
+      "cohort": "std",
+      "v12DerivedRaw": {
+        "atk": 4.066832921196967e+27,
+        "def": 7.915114181718787e+27,
+        "maxHp": 7.915114181838057e+28
+      },
+      "normalizationFactors": {
+        "hostAtkFactor": 1.2716,
+        "hostDefFactor": 1.2331,
+        "hostHpFactor": 1.2474
+      },
+      "ch4Panel": {
+        "atk": 11886,
+        "def": 6504,
+        "maxHp": 147193
+      },
+      "cb04Combat": {
+        "durationSec": 154.8,
+        "averageDps": 15237.4,
+        "playerRemainingHp": 147193,
+        "victory": true
+      },
+      "ch5Panel": {
+        "atk": 21328,
+        "def": 11523,
+        "maxHp": 287675
+      },
+      "cb05Combat": {
+        "durationSec": 132.3,
+        "averageDps": 21009.07,
+        "playerRemainingHp": 215802,
+        "victory": true
+      }
+    },
+    {
+      "cohort": "deep",
+      "v12DerivedRaw": {
+        "atk": 1.1703051019970142e+28,
+        "def": 3.4356114957220137e+28,
+        "maxHp": 3.547967976347222e+29
+      },
+      "normalizationFactors": {
+        "hostAtkFactor": 1.3267,
+        "hostDefFactor": 1.2798,
+        "hostHpFactor": 1.2917
+      },
+      "ch4Panel": {
+        "atk": 12401,
+        "def": 6751,
+        "maxHp": 152421
+      },
+      "cb04Combat": {
+        "durationSec": 139.68,
+        "averageDps": 16158.36,
+        "playerRemainingHp": 152421,
+        "victory": true
+      },
+      "ch5Panel": {
+        "atk": 22249,
+        "def": 11958,
+        "maxHp": 297877
+      },
+      "cb05Combat": {
+        "durationSec": 126,
+        "averageDps": 22059.52,
+        "playerRemainingHp": 223451,
+        "victory": true
+      }
+    }
+  ]
+}

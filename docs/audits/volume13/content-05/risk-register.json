@@ -1,0 +1,26 @@
+{
+  "stage": "XIII-CONTENT-05",
+  "risks": [
+    {
+      "id": "R-C05-01",
+      "description": "Host combat panel flattening across cohorts",
+      "severity": "HIGH",
+      "status": "MITIGATED",
+      "evidence": "d49-host-combat-dataflow-trace.json"
+    },
+    {
+      "id": "R-C05-02",
+      "description": "Premature AUTH-06/07 or T07/Q9/RW01..06 leak",
+      "severity": "HIGH",
+      "status": "MITIGATED",
+      "evidence": "negative-control-results.json"
+    },
+    {
+      "id": "R-C05-03",
+      "description": "XIII-18 existence erosion trapping offline players",
+      "severity": "MEDIUM",
+      "status": "MITIGATED",
+      "evidence": "existence-stability-runtime-results.json"
+    }
+  ]
+}

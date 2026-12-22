@@ -680,9 +680,9 @@ test('C04-015 [WP-00A/D44]: Dispatcher routes D44_RECONCILE_LEGACY_AUTH cleanly'
   assert.equal(r.state.authoritiesAndProofs.qualifiedAuthorityTiers?.['AUTH-02'], 2);
 });
 
-test('C04-016 [WP-01]: Content integration contracts open strictly CONTENT-01..04 and keep CONTENT-05..08 PENDING_CONTENT', () => {
+test('C04-016 [WP-01]: Content integration contracts open strictly CONTENT-01..05 and keep CONTENT-06..08 PENDING_CONTENT', () => {
   for (const c of V13_CONTENT_INTEGRATION_CONTRACTS) {
-    const shouldOpen = ['CONTENT-01', 'CONTENT-02', 'CONTENT-03', 'CONTENT-04'].includes(c.stageId);
+    const shouldOpen = ['CONTENT-01', 'CONTENT-02', 'CONTENT-03', 'CONTENT-04', 'CONTENT-05'].includes(c.stageId);
     assert.equal(c.status, shouldOpen ? 'OPEN' : 'PENDING_CONTENT', c.stageId);
     assert.equal(checkV13ContentStageGate(c.stageId).allowed, shouldOpen, c.stageId);
   }
@@ -698,11 +698,11 @@ test('C04-017 [WP-01]: All 8 hidden maps (XIII-H01..H08) and 6 reconstructed wor
 
 test('C04-018 [WP-01]: Official 32-map registry has exact 4 maps per chapter and zero XIII-33..40', () => {
   assert.equal(V13_OFFICIAL_MAP_CONTRACTS.length, 32);
-  for (let i = 1; i <= 16; i++) {
+  for (let i = 1; i <= 20; i++) {
     const id = `XIII-${String(i).padStart(2, '0')}`;
     assert.equal(checkV13MapContentGate(id).allowed, true, id);
   }
-  for (let i = 17; i <= 32; i++) {
+  for (let i = 21; i <= 32; i++) {
     const id = `XIII-${String(i).padStart(2, '0')}`;
     assert.equal(checkV13MapContentGate(id).allowed, false, id);
   }
@@ -1288,9 +1288,9 @@ test('C04-077 [WP-11]: Frozen DF_S05 registry entry specifies +28 DaoFruit', () 
   assert.equal(df5.fixedReward.daoFruitAmount, 28);
 });
 
-test('C04-078 [WP-11]: Permission grants Q6 and Q7 are OPEN while Q8..Q12 remain PENDING_CONTENT', () => {
+test('C04-078 [WP-11]: Permission grants Q6..Q8 are OPEN while Q9..Q12 remain PENDING_CONTENT', () => {
   for (const p of Object.values(V13_PERMISSION_EVENT_MAP)) {
-    if (['Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7'].includes(p.permission)) {
+    if (['Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'].includes(p.permission)) {
       assert.equal(p.openStatus.startsWith('OPEN'), true, `${p.permission}: ${p.openStatus}`);
     } else {
       assert.equal(p.openStatus, 'PENDING_CONTENT', `${p.permission}: ${p.openStatus}`);

@@ -1,0 +1,55 @@
+{
+  "ch5RegularMonstersCount": 15,
+  "ch5TierSplit": {
+    "normal": 9,
+    "trait": 3,
+    "elite": 2,
+    "rare": 1
+  },
+  "globalRegistryTierSplit": {
+    "total": 120,
+    "categoryCount": 4,
+    "normal_普通": 72,
+    "trait_特性": 30,
+    "elite_精英": 12,
+    "rare_稀有": 6,
+    "normal": 72,
+    "trait": 30,
+    "elite": 12,
+    "rare": 6
+  },
+  "ch5Bosses": [
+    {
+      "bossId": "RB13",
+      "mapId": "XIII-17",
+      "name": "边界裂隙守卫",
+      "hp": 640000,
+      "atk": 3450,
+      "def": 2950
+    },
+    {
+      "bossId": "RB14",
+      "mapId": "XIII-18",
+      "name": "虚无潮主",
+      "hp": 960000,
+      "atk": 4100,
+      "def": 3500
+    },
+    {
+      "bossId": "RB15",
+      "mapId": "XIII-19",
+      "name": "遗世残响守望者",
+      "hp": 1080000,
+      "atk": 4350,
+      "def": 3750
+    },
+    {
+      "bossId": "CB05",
+      "mapId": "XIII-20",
+      "name": "存在吞噬者",
+      "hp": 2550000,
+      "atk": 4550,
+      "def": 3950
+    }
+  ]
+}

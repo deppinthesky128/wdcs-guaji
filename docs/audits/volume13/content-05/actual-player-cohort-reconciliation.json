@@ -1,0 +1,34 @@
+{
+  "cohorts": [
+    {
+      "cohort": "min",
+      "v12Level": 280,
+      "v12DerivedAtk": 1.3876468539760437e+27,
+      "ch4Atk": 11508,
+      "ch5Atk": 20653,
+      "finalStage": "T06",
+      "finalPermission": "Q8",
+      "finalDaoFruit": 154
+    },
+    {
+      "cohort": "std",
+      "v12Level": 310,
+      "v12DerivedAtk": 4.066832921196967e+27,
+      "ch4Atk": 11886,
+      "ch5Atk": 21328,
+      "finalStage": "T06",
+      "finalPermission": "Q8",
+      "finalDaoFruit": 154
+    },
+    {
+      "cohort": "deep",
+      "v12Level": 345,
+      "v12DerivedAtk": 1.1703051019970142e+28,
+      "ch4Atk": 12401,
+      "ch5Atk": 22249,
+      "finalStage": "T06",
+      "finalPermission": "Q8",
+      "finalDaoFruit": 154
+    }
+  ]
+}

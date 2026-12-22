@@ -106,6 +106,27 @@ import {
   settleCh4OfflineAndAutoExplore,
 } from '../content/ch4/ch4Engine';
 import type { V13Ch4MapId } from '../content/ch4/ch4ExplorationData';
+import {
+  enterCh5Map,
+  exploreCh5Node,
+  recoverCh5ExistenceStability,
+  performCh5T05Breakthrough,
+  unlockCh5Q8Anchor03AndAuth05,
+  switchCh5WorldState,
+  completeCh5MainQuest,
+  completeCh5SideQuest,
+  triggerCh5HiddenEvent,
+  runCh5RepeatableEvent,
+  purchaseCh5OptionalSink,
+  fightCh5Target,
+  completeCh5P04Proof,
+  claimCh5DfS06,
+  performCh5T06Breakthrough,
+  closeCh5Chapter,
+  attemptCh5T07BreakthroughBlocked,
+  settleCh5OfflineAndAutoExplore,
+} from '../content/ch5/ch5Engine';
+import type { V13Ch5MapId } from '../content/ch5/ch5ExplorationData';
 import { reconcileD44LegacyAuthorityQualificationsAndLevels } from '../domain/authority/authorityService';
 import { createDefaultVolume13State } from '../state/defaultState';
 import type { V13StorageBackend } from '../adapters/backupAndImport';
@@ -530,7 +551,25 @@ export type V13HostDomainAction =
   | { readonly type: 'CH4_RUN_REPEATABLE_EVENT'; readonly eventId: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'CH4_PURCHASE_OPTIONAL_SINK'; readonly sinkId: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'CH4_FIGHT_TARGET'; readonly targetId: string; readonly txId: string; readonly timestamp: number }
-  | { readonly type: 'CH4_SETTLE_OFFLINE_AUTO'; readonly elapsedMs: number; readonly strategy: V13AutoExploreStrategyId; readonly txId: string; readonly timestamp: number };
+  | { readonly type: 'CH4_SETTLE_OFFLINE_AUTO'; readonly elapsedMs: number; readonly strategy: V13AutoExploreStrategyId; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_ENTER_MAP'; readonly mapId: V13Ch5MapId; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_EXPLORE_NODE'; readonly nodeId: string; readonly offlineMode?: boolean; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_RECOVER_EXISTENCE'; readonly source: 'SAFE_NODE' | 'ANCHOR_03' | 'EMERGENCY_EVACUATE'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_PERFORM_T05_BREAKTHROUGH'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_UNLOCK_Q8_ANCHOR03_AUTH05'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_SWITCH_WORLD_STATE'; readonly targetWorldState: V13WorldStateMode; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_COMPLETE_MAIN_QUEST'; readonly questId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_COMPLETE_SIDE_QUEST'; readonly questId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_TRIGGER_HIDDEN_EVENT'; readonly eventId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_RUN_REPEATABLE_EVENT'; readonly eventId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_PURCHASE_OPTIONAL_SINK'; readonly sinkId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_FIGHT_TARGET'; readonly targetId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_COMPLETE_PROOF_P04'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_CLAIM_DAO_FRUIT_DF_S06'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_PERFORM_T06_BREAKTHROUGH'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_CLOSE_CHAPTER'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_ATTEMPT_T07_BREAKTHROUGH'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH5_SETTLE_OFFLINE_AUTO'; readonly elapsedMs: number; readonly strategy: V13AutoExploreStrategyId; readonly mapId?: string; readonly txId: string; readonly timestamp: number };
 
 export interface V13HostDomainActionResult {
   readonly ok: boolean;
@@ -2082,6 +2121,113 @@ export function dispatchV13HostDomainAction(
       const r = settleCh4OfflineAndAutoExplore(v13, { elapsedMs: action.elapsedMs, strategy: action.strategy, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch4Engine.settleCh4OfflineAndAutoExplore', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH4_OFFLINE', r.errorDetail ?? undefined) };
       return finalizeHostMutation(hostState, r.state, action.type, 'ch4Engine.settleCh4OfflineAndAutoExplore', buildV13UserFeedback('OK', r.summary ?? '第四篇离线结算已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_ENTER_MAP': {
+      const r = enterCh5Map(v13, { mapId: action.mapId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.enterCh5Map', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_MAP', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.enterCh5Map', buildV13UserFeedback('OK', r.summary ?? `已进入 ${action.mapId}`), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_EXPLORE_NODE': {
+      const r = exploreCh5Node(v13, { nodeId: action.nodeId, isOffline: action.offlineMode, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.exploreCh5Node', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_NODE', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.exploreCh5Node', buildV13UserFeedback('OK', r.summary ?? `已完成 ${action.nodeId}`), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_RECOVER_EXISTENCE': {
+      const r = recoverCh5ExistenceStability(v13, { source: action.source, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.recoverCh5ExistenceStability', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_RECOVER', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.recoverCh5ExistenceStability', buildV13UserFeedback('OK', r.summary ?? '存在感已恢复'), opts.hostPersistenceAdapter, { stabilityAfter: r.stabilityAfter });
+    }
+
+    case 'CH5_PERFORM_T05_BREAKTHROUGH': {
+      const r = performCh5T05Breakthrough({ ...hostState, volume13: v13 }, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.performCh5T05Breakthrough', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_T05', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.performCh5T05Breakthrough', buildV13UserFeedback('OK', r.summary ?? '已突破至 T05 诸天道主'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_UNLOCK_Q8_ANCHOR03_AUTH05': {
+      const r = unlockCh5Q8Anchor03AndAuth05(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.unlockCh5Q8Anchor03AndAuth05', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_Q8', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.unlockCh5Q8Anchor03AndAuth05', buildV13UserFeedback('OK', r.summary ?? '已取得 Q8 权限、ANCHOR-03 与离世权能'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_SWITCH_WORLD_STATE': {
+      const r = switchCh5WorldState(v13, { targetWorldState: action.targetWorldState, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.switchCh5WorldState', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_WS', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.switchCh5WorldState', buildV13UserFeedback('OK', r.summary ?? `界态已切换为 ${action.targetWorldState}`), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_COMPLETE_MAIN_QUEST': {
+      const r = completeCh5MainQuest(v13, { questId: action.questId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.completeCh5MainQuest', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_MQ', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.completeCh5MainQuest', buildV13UserFeedback('OK', r.summary ?? '第五篇主线已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_COMPLETE_SIDE_QUEST': {
+      const r = completeCh5SideQuest(v13, { questId: action.questId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.completeCh5SideQuest', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_SQ', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.completeCh5SideQuest', buildV13UserFeedback('OK', r.summary ?? '第五篇支线已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_TRIGGER_HIDDEN_EVENT': {
+      const r = triggerCh5HiddenEvent(v13, { eventId: action.eventId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.triggerCh5HiddenEvent', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_HE', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.triggerCh5HiddenEvent', buildV13UserFeedback('OK', r.summary ?? '第五篇隐藏事件已触发'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_RUN_REPEATABLE_EVENT': {
+      const r = runCh5RepeatableEvent(v13, { eventId: action.eventId, cycleKey: (action as { cycleKey?: string }).cycleKey ?? 'cycle_1', txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.runCh5RepeatableEvent', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_RE', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.runCh5RepeatableEvent', buildV13UserFeedback('OK', r.summary ?? '第五篇重复事件已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_PURCHASE_OPTIONAL_SINK': {
+      const r = purchaseCh5OptionalSink(v13, { sinkId: action.sinkId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.purchaseCh5OptionalSink', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_SINK', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.purchaseCh5OptionalSink', buildV13UserFeedback('OK', r.summary ?? '第五篇可选收藏已兑换'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_FIGHT_TARGET': {
+      const r = fightCh5Target(hostState, v13, { targetId: action.targetId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.fightCh5Target', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_COMBAT', r.errorDetail ?? undefined), detail: { combat: r.combat } };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.fightCh5Target', buildV13UserFeedback('OK', `${r.summary ?? '第五篇战斗胜利'}（阶段：${r.combat?.phasesTriggered.join('→') ?? '常规'}，用时 ${r.combat?.durationSec ?? 0}s）`), opts.hostPersistenceAdapter, { combat: r.combat });
+    }
+
+    case 'CH5_COMPLETE_PROOF_P04': {
+      const r = completeCh5P04Proof(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.completeCh5P04Proof', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_P04', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.completeCh5P04Proof', buildV13UserFeedback('OK', r.summary ?? '存在证明 P04 已完成'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_CLAIM_DAO_FRUIT_DF_S06': {
+      const r = claimCh5DfS06(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.claimCh5DfS06', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_DFS06', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.claimCh5DfS06', buildV13UserFeedback('OK', r.summary ?? '已领取 DF_S06 (+28道果)'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_PERFORM_T06_BREAKTHROUGH': {
+      const r = performCh5T06Breakthrough({ ...hostState, volume13: v13 }, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.performCh5T06Breakthrough', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_T06', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.performCh5T06Breakthrough', buildV13UserFeedback('OK', r.summary ?? '已突破至 T06 虚无踏破'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_CLOSE_CHAPTER': {
+      const r = closeCh5Chapter(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.closeCh5Chapter', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_CLOSE', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.closeCh5Chapter', buildV13UserFeedback('OK', r.summary ?? '第五篇「诸世之外」已正式收束'), opts.hostPersistenceAdapter);
+    }
+
+    case 'CH5_ATTEMPT_T07_BREAKTHROUGH': {
+      const r = attemptCh5T07BreakthroughBlocked(v13);
+      return { ok: false, actionType: action.type, domainService: 'ch5Engine.attemptCh5T07BreakthroughBlocked', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_T07_BLOCKED_UNTIL_CONTENT_06', r.errorDetail ?? undefined) };
+    }
+
+    case 'CH5_SETTLE_OFFLINE_AUTO': {
+      const r = settleCh5OfflineAndAutoExplore(v13, { elapsedMs: action.elapsedMs, strategy: action.strategy, mapId: action.mapId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.settleCh5OfflineAndAutoExplore', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_OFFLINE', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.settleCh5OfflineAndAutoExplore', buildV13UserFeedback('OK', r.summary ?? '第五篇离线结算已完成'), opts.hostPersistenceAdapter, { existenceStabilityAfter: r.existenceStabilityAfter });
     }
   }
 }

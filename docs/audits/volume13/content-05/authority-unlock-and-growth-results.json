@@ -1,0 +1,35 @@
+{
+  "unlockedAuthoritiesAtCh5End": [
+    "AUTH-05"
+  ],
+  "auth05UpgradePath": [
+    {
+      "step": 1,
+      "ok": true,
+      "newLevel": 1
+    },
+    {
+      "step": 2,
+      "ok": true,
+      "newLevel": 2
+    },
+    {
+      "step": 3,
+      "ok": true,
+      "newLevel": 3
+    },
+    {
+      "step": 4,
+      "ok": true,
+      "newLevel": 4
+    }
+  ],
+  "auth06Blocked": {
+    "ok": false,
+    "errorCode": "ERR_V13_AUTHORITY_QUALIFICATION_MAP_NOT_OPEN"
+  },
+  "auth07Blocked": {
+    "ok": false,
+    "errorCode": "ERR_V13_AUTHORITY_QUALIFICATION_MAP_NOT_OPEN"
+  }
+}

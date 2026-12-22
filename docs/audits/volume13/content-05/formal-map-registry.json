@@ -1,0 +1,217 @@
+{
+  "officialCount": 32,
+  "hiddenCount": 8,
+  "canonicalTotal": 40,
+  "officialMaps": [
+    {
+      "mapId": "XIII-01",
+      "name": "高原寂灭之墟",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-02",
+      "name": "黑暗祭坛残界",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-03",
+      "name": "万古无声之地",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-04",
+      "name": "铜棺遗迹",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-05",
+      "name": "岁月长河彼岸",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-06",
+      "name": "太古纪元源头",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-07",
+      "name": "当世诸天投影",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-08",
+      "name": "未至之世",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-09",
+      "name": "万界因果海",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-10",
+      "name": "命运交汇之地",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-11",
+      "name": "无尽轮回天",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-12",
+      "name": "因果尽头",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-13",
+      "name": "万道起源之海",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-14",
+      "name": "三千大道天",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-15",
+      "name": "无道之境",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-16",
+      "name": "大道终焉",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-17",
+      "name": "诸世边界",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-18",
+      "name": "无量虚无海",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-19",
+      "name": "被遗忘的诸世",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-20",
+      "name": "永恒寂静之地",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-21",
+      "name": "万世真我镜海",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-22",
+      "name": "昔日之我",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-23",
+      "name": "未来之我",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-24",
+      "name": "唯一真我之境",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-25",
+      "name": "原初物质之海",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-26",
+      "name": "铜棺葬世之地",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-27",
+      "name": "无名病者旧居",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-28",
+      "name": "一切起始之地",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-29",
+      "name": "生死之外",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-30",
+      "name": "永恒无相之境",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-31",
+      "name": "三世铜棺终极之地",
+      "canonicalMatch": true
+    },
+    {
+      "mapId": "XIII-32",
+      "name": "超脱彼岸",
+      "canonicalMatch": true
+    }
+  ],
+  "hiddenMaps": [
+    {
+      "mapId": "XIII-H01",
+      "name": "荒天帝道场",
+      "stageId": "CONTENT-02",
+      "status": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H02",
+      "name": "天帝故土",
+      "stageId": "CONTENT-03",
+      "status": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H03",
+      "name": "楚天帝轮回地",
+      "stageId": "CONTENT-04",
+      "status": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H04",
+      "name": "三帝论道之地",
+      "stageId": "CONTENT-07",
+      "status": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H05",
+      "name": "石罐原初秘境",
+      "stageId": "CONTENT-05",
+      "status": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H06",
+      "name": "铜棺三世梦境",
+      "stageId": "CONTENT-06",
+      "status": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H07",
+      "name": "无名者的故乡",
+      "stageId": "CONTENT-07",
+      "status": "PENDING_CONTENT"
+    },
+    {
+      "mapId": "XIII-H08",
+      "name": "万古长生殿",
+      "stageId": "CONTENT-08",
+      "status": "PENDING_CONTENT"
+    }
+  ]
+}

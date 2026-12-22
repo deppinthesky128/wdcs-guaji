@@ -1,0 +1,43 @@
+{
+  "ch5": {
+    "maps": 4,
+    "nodesPerMap": [
+      {
+        "mapId": "XIII-17",
+        "budget": 12
+      },
+      {
+        "mapId": "XIII-18",
+        "budget": 14
+      },
+      {
+        "mapId": "XIII-19",
+        "budget": 14
+      },
+      {
+        "mapId": "XIII-20",
+        "budget": 16
+      }
+    ],
+    "totalNodes": 56,
+    "mainQuests": 8,
+    "sideQuests": 10,
+    "hiddenEvents": 5,
+    "repeatableEvents": 5,
+    "optionalSinks": 3,
+    "regularMonsters": 15,
+    "bosses": 4,
+    "daoFruitDelta": 28
+  },
+  "cumulative5Chapters": {
+    "officialMaps": 20,
+    "explorationNodes": 288,
+    "mainQuests": 40,
+    "sideQuests": 52,
+    "hiddenEvents": 25,
+    "repeatableEvents": 25,
+    "regularMonsters": 75,
+    "bosses": 20,
+    "daoFruitTotal": 154
+  }
+}

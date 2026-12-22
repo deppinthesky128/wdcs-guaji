@@ -1,0 +1,8 @@
+{
+  "stage": "XIII-CONTENT-05",
+  "authorizedScope": "CONTENT-05_ONLY",
+  "v13Content05RuntimeVerified": true,
+  "v13RuntimeVerified": false,
+  "fourLayerClosedLoopPassed": false,
+  "note": "Chapter 5 runtime & browser E2E verified; Chapters 6-8, 8 hidden maps, and 6 reconstructed worlds remain PENDING_CONTENT."
+}

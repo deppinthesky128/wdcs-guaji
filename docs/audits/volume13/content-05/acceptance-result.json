@@ -1,0 +1,21 @@
+{
+  "stage": "XIII-CONTENT-05",
+  "authorizedScope": "CONTENT-05_ONLY",
+  "verdict": "READY_FOR_REVIEW",
+  "v13Content05RuntimeVerified": true,
+  "v13RuntimeVerified": false,
+  "fourLayerClosedLoopPassed": false,
+  "gates": {
+    "stage_xiii_content_05": "115/115 PASS",
+    "test_v13_gates": "1051/1051 PASS",
+    "v12_closure": "7/7 PASS",
+    "tsc_noEmit": "147 historical (0 new)",
+    "vite_build": "PASS",
+    "test_save_safety": "17/17 PASS",
+    "test_historical_baselines": "1/1 PASS",
+    "test_current_gates": "281/300 (19 historical, 0 new)",
+    "npm_test": "368/405 (37 historical, 0 new)"
+  },
+  "d49ToD54Closed": true,
+  "browserE2ePendingUpdate": false
+}

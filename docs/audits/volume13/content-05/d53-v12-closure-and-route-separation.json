@@ -1,0 +1,34 @@
+{
+  "v12ClosureTests": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "cohortsVerified": [
+    "min",
+    "std",
+    "deep"
+  ],
+  "routesVerified": [
+    {
+      "route": "Route A (Standard)",
+      "sideQuests": 0,
+      "finalStage": "T06",
+      "daoFruit": 154,
+      "closed": true
+    },
+    {
+      "route": "Route B (Deep)",
+      "sideQuests": 10,
+      "hiddenEvents": 5,
+      "repeatableEvents": 5
+    },
+    {
+      "route": "Route C (Optional Sinks + Evacuation + Offline)",
+      "optionalSinks": 3,
+      "evacuationTriggered": false,
+      "postEvacStability": 15,
+      "offline72hStabilityAfter": 40
+    }
+  ]
+}

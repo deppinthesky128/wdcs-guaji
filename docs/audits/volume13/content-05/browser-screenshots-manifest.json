@@ -1,0 +1,143 @@
+{
+  "verifiedAt": "2026-12-22T11:47:43.618Z",
+  "stage": "XIII-CONTENT-05",
+  "screenshotDir": "docs/audits/volume13/content-05/screenshots",
+  "totalScreenshots": 15,
+  "screenshots": [
+    {
+      "filename": "mobile_390x844_01_entry_t00_q0.png",
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "step": "01_entry_t00_q0",
+      "sha256": "c629306c5a33051fbebea4a6a6b57083c5bf3f803f4b4ab24a500b35afddad03",
+      "bytes": 142204
+    },
+    {
+      "filename": "desktop_1440x900_01_entry_t00_q0.png",
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "step": "01_entry_t00_q0",
+      "sha256": "a9cc64f45c531875d07aa4a829a10f62652cfcb3409496b1edc5817b14cedfa3",
+      "bytes": 486990
+    },
+    {
+      "filename": "desktop_1440x900_02_ch5_entry.png",
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "step": "02_ch5_entry",
+      "sha256": "15b73ab241e3d0eee63b8132eaa5cd05f88f7a98dab6f47c829fbb00370faf2e",
+      "bytes": 414021
+    },
+    {
+      "filename": "mobile_390x844_02_ch5_entry.png",
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "step": "02_ch5_entry",
+      "sha256": "9b45da701f0ec277934682ea13deaf171f272f94251bb450eb5dad1cabe6835a",
+      "bytes": 127734
+    },
+    {
+      "filename": "desktop_1440x900_03_ch5_t05_breakthrough.png",
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "step": "03_ch5_t05_breakthrough",
+      "sha256": "effc7d830164d2b7ad850aa3190b39b248ae8f00d8f29197887d9b8cbd8d4fb8",
+      "bytes": 411346
+    },
+    {
+      "filename": "mobile_390x844_03_ch5_t05_breakthrough.png",
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "step": "03_ch5_t05_breakthrough",
+      "sha256": "1560cfecc167bd344fb7a51859e966ada071c2af8e5a6f97fda6c186e65a8188",
+      "bytes": 112885
+    },
+    {
+      "filename": "desktop_1440x900_04_ch5_q8_void_state.png",
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "step": "04_ch5_q8_void_state",
+      "sha256": "0b8ea081590c1421c85c54fcb29a18ceed66727476b290cd1e1ff2adfec03115",
+      "bytes": 412520
+    },
+    {
+      "filename": "mobile_390x844_04_ch5_q8_void_state.png",
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "step": "04_ch5_q8_void_state",
+      "sha256": "e43059a1594f7caa426d47f7532ff2971962ba32323e74e0d76763abd67f3c51",
+      "bytes": 95540
+    },
+    {
+      "filename": "desktop_1440x900_05_ch5_complete_t06_q8.png",
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "step": "05_ch5_complete_t06_q8",
+      "sha256": "ab88a8c4f67069bca745749eac650c501e9acc91f29e8db226b19e765a7b4e63",
+      "bytes": 419702
+    },
+    {
+      "filename": "desktop_1440x900_06_ch5_after_reload.png",
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "step": "06_ch5_after_reload",
+      "sha256": "0b7b074c92ac698eeaca9f1aa490a4aebf58b68eee09001f5a13cf099375e6e0",
+      "bytes": 429063
+    },
+    {
+      "filename": "mobile_390x844_05_ch5_complete_t06_q8.png",
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "step": "05_ch5_complete_t06_q8",
+      "sha256": "2f78fb1dc2326415b4722f77228f5c224daad94c58dd52121cd2fdc38a05384c",
+      "bytes": 95870
+    },
+    {
+      "filename": "desktop_1440x900_vp_1920x1080.png",
+      "viewport": "desktop_1440x900",
+      "width": 1920,
+      "height": 1080,
+      "step": "vp_1920x1080",
+      "sha256": "1d930b4d02170fa13d31a9d01bf956ae90992da8719fc8157b7e058076d27b0f",
+      "bytes": 617236
+    },
+    {
+      "filename": "desktop_1440x900_vp_1024x768.png",
+      "viewport": "desktop_1440x900",
+      "width": 1024,
+      "height": 768,
+      "step": "vp_1024x768",
+      "sha256": "1bdd8abb15d978ab30666b734714d822e8e8b052b7732d9bc546533075df474a",
+      "bytes": 257512
+    },
+    {
+      "filename": "desktop_1440x900_vp_768x1024.png",
+      "viewport": "desktop_1440x900",
+      "width": 768,
+      "height": 1024,
+      "step": "vp_768x1024",
+      "sha256": "a658cbe5e1faafa0ca9be13a5358537d87954e8775b03aff2aeb0f49a65300d9",
+      "bytes": 263050
+    },
+    {
+      "filename": "mobile_390x844_06_ch5_after_reload.png",
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "step": "06_ch5_after_reload",
+      "sha256": "30c862dd8af0eb5df387dfa6fc4fe8b9ec09548007c52d1901074e2821bc0770",
+      "bytes": 139615
+    }
+  ]
+}

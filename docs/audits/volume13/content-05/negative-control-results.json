@@ -1,0 +1,54 @@
+{
+  "t07Blocked": {
+    "ok": false,
+    "errorCode": "ERR_CH5_T07_BLOCKED_UNTIL_CONTENT_06"
+  },
+  "q9ToQ12Pending": [
+    {
+      "permission": "Q9",
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "permission": "Q10",
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "permission": "Q11",
+      "openStatus": "PENDING_CONTENT"
+    },
+    {
+      "permission": "Q12",
+      "openStatus": "PENDING_CONTENT"
+    }
+  ],
+  "mapXIII21Blocked": {
+    "allowed": false,
+    "status": "PENDING_CONTENT",
+    "errorCode": "ERR_CONTENT_PENDING"
+  },
+  "hiddenMapXIIIH01Blocked": {
+    "allowed": false,
+    "status": "PENDING_CONTENT",
+    "errorCode": "ERR_CONTENT_PENDING"
+  },
+  "forbiddenMapXIII33Blocked": {
+    "allowed": false,
+    "errorCode": "ERR_FORBIDDEN_MAP_ID"
+  },
+  "auth06Blocked": {
+    "ok": false,
+    "errorCode": "ERR_V13_AUTHORITY_QUALIFICATION_MAP_NOT_OPEN"
+  },
+  "auth07Blocked": {
+    "ok": false,
+    "errorCode": "ERR_V13_AUTHORITY_QUALIFICATION_MAP_NOT_OPEN"
+  },
+  "bp06Blocked": {
+    "status": "BLOCKED_BY_AUTHORITY"
+  },
+  "causalBranchesLocked": [
+    "CT-B06",
+    "CT-B07"
+  ],
+  "reconstructedWorldsActive": null
+}

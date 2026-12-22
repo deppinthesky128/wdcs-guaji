@@ -1,0 +1,41 @@
+{
+  "tscErrors": {
+    "baseline": 147,
+    "current": 147,
+    "newErrors": 0
+  },
+  "currentGates": {
+    "baselinePass": 281,
+    "baselineFail": 19,
+    "currentPass": 281,
+    "currentFail": 19,
+    "newFailures": 0
+  },
+  "fullNpmTest": {
+    "baselinePass": 368,
+    "baselineFail": 37,
+    "currentPass": 368,
+    "currentFail": 37,
+    "newFailures": 0
+  },
+  "v13Gates": {
+    "total": 1051,
+    "passed": 1051,
+    "failed": 0
+  },
+  "v12Closure": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "saveSafety": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0
+  },
+  "historicalBaselines": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+  }
+}

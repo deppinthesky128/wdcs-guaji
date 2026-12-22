@@ -1,0 +1,128 @@
+{
+  "daoCostDeductions": {
+    "DAO-01": 80,
+    "DAO-02": 80,
+    "DAO-03": 80,
+    "DAO-04": 80,
+    "DAO-05": 80,
+    "DAO-06": 80,
+    "DAO-07": 80,
+    "DAO-08": 80,
+    "DAO-09": 80
+  },
+  "fusionUnlockedCount": 0,
+  "ch4UnresearchedStatuses": [
+    {
+      "presetId": "BP-01",
+      "availabilityStatus": "BLOCKED_BY_DAO_LEVEL",
+      "verificationCategory": "ISOLATED_MECHANISM_FIXTURE"
+    },
+    {
+      "presetId": "BP-02",
+      "availabilityStatus": "BLOCKED_BY_DAO_LEVEL",
+      "verificationCategory": "ISOLATED_MECHANISM_FIXTURE"
+    },
+    {
+      "presetId": "BP-03",
+      "availabilityStatus": "BLOCKED_BY_DAO_LEVEL",
+      "verificationCategory": "ISOLATED_MECHANISM_FIXTURE"
+    },
+    {
+      "presetId": "BP-04",
+      "availabilityStatus": "BLOCKED_BY_DAO_LEVEL",
+      "verificationCategory": "ISOLATED_MECHANISM_FIXTURE"
+    },
+    {
+      "presetId": "BP-05",
+      "availabilityStatus": "BLOCKED_BY_AUTHORITY",
+      "verificationCategory": "ISOLATED_MECHANISM_FIXTURE"
+    },
+    {
+      "presetId": "BP-06",
+      "availabilityStatus": "BLOCKED_BY_AUTHORITY",
+      "verificationCategory": "ISOLATED_MECHANISM_FIXTURE"
+    }
+  ],
+  "ch4LegalResearchedStatuses": [
+    {
+      "presetId": "BP-01",
+      "availabilityStatus": "READY",
+      "verificationCategory": "LEGAL_RUNTIME_TESTED",
+      "cb04Victory": true,
+      "cb04Dps": 26954.14
+    },
+    {
+      "presetId": "BP-02",
+      "availabilityStatus": "READY",
+      "verificationCategory": "LEGAL_RUNTIME_TESTED",
+      "cb04Victory": true,
+      "cb04Dps": 20244.96
+    },
+    {
+      "presetId": "BP-03",
+      "availabilityStatus": "READY",
+      "verificationCategory": "LEGAL_RUNTIME_TESTED",
+      "cb04Victory": true,
+      "cb04Dps": 19262.03
+    },
+    {
+      "presetId": "BP-04",
+      "availabilityStatus": "READY",
+      "verificationCategory": "LEGAL_RUNTIME_TESTED",
+      "cb04Victory": true,
+      "cb04Dps": 38486.61
+    },
+    {
+      "presetId": "BP-05",
+      "availabilityStatus": "BLOCKED_BY_AUTHORITY",
+      "verificationCategory": "ISOLATED_MECHANISM_FIXTURE",
+      "cb04Victory": true,
+      "cb04Dps": 18477.79
+    },
+    {
+      "presetId": "BP-06",
+      "availabilityStatus": "BLOCKED_BY_AUTHORITY",
+      "verificationCategory": "ISOLATED_MECHANISM_FIXTURE",
+      "cb04Victory": true,
+      "cb04Dps": 21537.99
+    }
+  ],
+  "ch5LegalResearchedStatuses": [
+    {
+      "presetId": "BP-01",
+      "availabilityStatus": "READY",
+      "verificationCategory": "LEGAL_RUNTIME_TESTED"
+    },
+    {
+      "presetId": "BP-02",
+      "availabilityStatus": "READY",
+      "verificationCategory": "LEGAL_RUNTIME_TESTED"
+    },
+    {
+      "presetId": "BP-03",
+      "availabilityStatus": "READY",
+      "verificationCategory": "LEGAL_RUNTIME_TESTED"
+    },
+    {
+      "presetId": "BP-04",
+      "availabilityStatus": "READY",
+      "verificationCategory": "LEGAL_RUNTIME_TESTED"
+    },
+    {
+      "presetId": "BP-05",
+      "availabilityStatus": "READY",
+      "verificationCategory": "LEGAL_RUNTIME_TESTED"
+    },
+    {
+      "presetId": "BP-06",
+      "availabilityStatus": "BLOCKED_BY_AUTHORITY",
+      "verificationCategory": "ISOLATED_MECHANISM_FIXTURE"
+    }
+  ],
+  "ch5Bp05AppliedOk": true,
+  "ch5Bp05Cb05Combat": {
+    "victory": true,
+    "durationSec": 83.3,
+    "averageDps": 32755.1
+  }
+}

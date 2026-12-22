@@ -90,16 +90,28 @@ export const V13OverviewPage: React.FC<Props> = ({
                           })
                         : vm.realmStage === 'T04'
                           ? onDispatchAction({
-                              type: 'CH4_ATTEMPT_T05_BREAKTHROUGH',
-                              txId: `tx_ui_ch4_bt_T05_${Date.now()}`,
+                              type: 'CH5_PERFORM_T05_BREAKTHROUGH',
+                              txId: `tx_ui_ch5_bt_T05_${Date.now()}`,
                               timestamp: Date.now(),
                             })
-                          : onDispatchAction({
-                              type: 'REALM_BREAKTHROUGH',
-                              targetStage: nextStage,
-                              txId: `tx_ui_bt_${nextStage}_${Date.now()}`,
-                              timestamp: Date.now(),
-                            })
+                          : vm.realmStage === 'T05'
+                            ? onDispatchAction({
+                                type: 'CH5_PERFORM_T06_BREAKTHROUGH',
+                                txId: `tx_ui_ch5_bt_T06_${Date.now()}`,
+                                timestamp: Date.now(),
+                              })
+                            : vm.realmStage === 'T06'
+                              ? onDispatchAction({
+                                  type: 'CH5_ATTEMPT_T07_BREAKTHROUGH',
+                                  txId: `tx_ui_ch5_bt_T07_${Date.now()}`,
+                                  timestamp: Date.now(),
+                                })
+                              : onDispatchAction({
+                                  type: 'REALM_BREAKTHROUGH',
+                                  targetStage: nextStage,
+                                  txId: `tx_ui_bt_${nextStage}_${Date.now()}`,
+                                  timestamp: Date.now(),
+                                })
               }
             >
               手动突破至 {nextStage}
@@ -118,13 +130,23 @@ export const V13OverviewPage: React.FC<Props> = ({
         </div>
       </div>
 
+      <div className="v13-card" data-testid="v13-ch5-overview-card">
+        <h3>第五篇「诸世之外」进度总览（OPEN）</h3>
+        <div style={{ fontSize: '0.85rem', lineHeight: 1.7 }}>
+          <div>当前所在地图：{vm.ch5Content.currentMapId}（已解锁 {vm.ch5Content.unlockedMapIds.length} / 4 张正式地图）</div>
+          <div>存在证明 P04：{vm.proofStates.P04 ?? 'S0'} · 虚无锚点 ANCHOR-03：L{vm.anchorLevels['ANCHOR-03'] ?? 0} · 存在感：{vm.ch5Content.existenceStability}/100</div>
+          <div>探索节点：{vm.ch5Content.completedNodeIds.length} / 56 · 主线：{vm.ch5Content.completedMainQuestIds.length} / 8 · 支线：{vm.ch5Content.completedSideQuestIds.length} / 10 · 隐藏事件：{vm.ch5Content.triggeredHiddenEventIds.length} / 5</div>
+          <div>DF_S06 印记：{vm.ch5Content.dfS06Claimed ? '3 / 3（已领取）' : '进行中'} · T07 封锁（待第六篇） · 第五篇收束：{vm.ch5Content.chapterClosed ? '已收束' : '进行中'}</div>
+        </div>
+      </div>
+
       <div className="v13-card" data-testid="v13-ch4-overview-card">
         <h3>第四篇「大道尽头」进度总览（OPEN）</h3>
         <div style={{ fontSize: '0.85rem', lineHeight: 1.7 }}>
           <div>当前所在地图：{vm.ch4Content.activeMapId}（已解锁 {vm.ch4Content.unlockedMapIds.length} / 4 张正式地图）</div>
           <div>大道证明 P01：{vm.proofStates.P01 ?? 'S0'} · DF_S05 印记：{vm.ch4Content.dfS05SubItemsCompleted.length} / 4 · 无道压制：{vm.ch4Content.suppressionStackCount}/3（已恢复 {vm.ch4Content.suppressionRecoveredCount} 次）</div>
           <div>探索节点：{vm.ch4Content.completedNodeIds.length} / 64 · 主线：{vm.ch4Content.completedMainQuestIds.length} / 8 · 支线：{vm.ch4Content.completedSideQuestIds.length} / 11 · 隐藏事件：{vm.ch4Content.triggeredHiddenEventIds.length} / 5</div>
-          <div>T05 突破状态：保持封锁（需第五篇开放） · 第四篇收束：{vm.ch4Content.chapterClosed ? '已收束' : '进行中'}</div>
+          <div>T05 突破状态：已于第五篇开放（当前境界 {vm.realmStage}） · 第四篇收束：{vm.ch4Content.chapterClosed ? '已收束' : '进行中'}</div>
         </div>
       </div>
 

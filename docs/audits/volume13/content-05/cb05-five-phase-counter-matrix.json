@@ -1,0 +1,176 @@
+{
+  "bossId": "CB05",
+  "bossName": "存在吞噬者",
+  "firstClearStage": "T05",
+  "cohorts": [
+    {
+      "cohort": "min",
+      "durationSec": 137.2,
+      "averageDps": 20258.75,
+      "playerRemainingHp": 208740,
+      "phasesTriggered": [
+        "CB05_P1",
+        "CB05_P2",
+        "CB05_P3",
+        "CB05_P4",
+        "CB05_P5"
+      ],
+      "phaseCounterLog": [
+        {
+          "phaseId": "CB05_P1",
+          "phaseName": "P1 存在侵蚀",
+          "counterAuthorityId": "AUTH-05",
+          "counterActive": false,
+          "mitigationApplied": "未启用对应权能/锚点，承受全额阶段压制"
+        },
+        {
+          "phaseId": "CB05_P2",
+          "phaseName": "P2 诸法消隐",
+          "counterAuthorityId": "AUTH-01",
+          "counterActive": false,
+          "mitigationApplied": "未启用对应权能/锚点，承受全额阶段压制"
+        },
+        {
+          "phaseId": "CB05_P3",
+          "phaseName": "P3 命运吞噬",
+          "counterAuthorityId": "AUTH-02",
+          "counterActive": false,
+          "mitigationApplied": "未启用对应权能/锚点，承受全额阶段压制"
+        },
+        {
+          "phaseId": "CB05_P4",
+          "phaseName": "P4 诸世隔绝",
+          "counterAuthorityId": "ANCHOR-03",
+          "counterActive": true,
+          "mitigationApplied": "ANCHOR-03存在锚点与AUTH-05离世打破诸世隔绝护壁"
+        },
+        {
+          "phaseId": "CB05_P5",
+          "phaseName": "P5 不灭之证",
+          "counterAuthorityId": "AUTH-03",
+          "counterActive": false,
+          "mitigationApplied": "未启用对应权能/锚点，承受全额阶段压制"
+        }
+      ]
+    },
+    {
+      "cohort": "std",
+      "durationSec": 132.3,
+      "averageDps": 21009.07,
+      "playerRemainingHp": 215802,
+      "phasesTriggered": [
+        "CB05_P1",
+        "CB05_P2",
+        "CB05_P3",
+        "CB05_P4",
+        "CB05_P5"
+      ],
+      "phaseCounterLog": [
+        {
+          "phaseId": "CB05_P1",
+          "phaseName": "P1 存在侵蚀",
+          "counterAuthorityId": "AUTH-05",
+          "counterActive": false,
+          "mitigationApplied": "未启用对应权能/锚点，承受全额阶段压制"
+        },
+        {
+          "phaseId": "CB05_P2",
+          "phaseName": "P2 诸法消隐",
+          "counterAuthorityId": "AUTH-01",
+          "counterActive": false,
+          "mitigationApplied": "未启用对应权能/锚点，承受全额阶段压制"
+        },
+        {
+          "phaseId": "CB05_P3",
+          "phaseName": "P3 命运吞噬",
+          "counterAuthorityId": "AUTH-02",
+          "counterActive": false,
+          "mitigationApplied": "未启用对应权能/锚点，承受全额阶段压制"
+        },
+        {
+          "phaseId": "CB05_P4",
+          "phaseName": "P4 诸世隔绝",
+          "counterAuthorityId": "ANCHOR-03",
+          "counterActive": true,
+          "mitigationApplied": "ANCHOR-03存在锚点与AUTH-05离世打破诸世隔绝护壁"
+        },
+        {
+          "phaseId": "CB05_P5",
+          "phaseName": "P5 不灭之证",
+          "counterAuthorityId": "AUTH-03",
+          "counterActive": false,
+          "mitigationApplied": "未启用对应权能/锚点，承受全额阶段压制"
+        }
+      ]
+    },
+    {
+      "cohort": "deep",
+      "durationSec": 126,
+      "averageDps": 22059.52,
+      "playerRemainingHp": 223451,
+      "phasesTriggered": [
+        "CB05_P1",
+        "CB05_P2",
+        "CB05_P3",
+        "CB05_P4",
+        "CB05_P5"
+      ],
+      "phaseCounterLog": [
+        {
+          "phaseId": "CB05_P1",
+          "phaseName": "P1 存在侵蚀",
+          "counterAuthorityId": "AUTH-05",
+          "counterActive": false,
+          "mitigationApplied": "未启用对应权能/锚点，承受全额阶段压制"
+        },
+        {
+          "phaseId": "CB05_P2",
+          "phaseName": "P2 诸法消隐",
+          "counterAuthorityId": "AUTH-01",
+          "counterActive": false,
+          "mitigationApplied": "未启用对应权能/锚点，承受全额阶段压制"
+        },
+        {
+          "phaseId": "CB05_P3",
+          "phaseName": "P3 命运吞噬",
+          "counterAuthorityId": "AUTH-02",
+          "counterActive": false,
+          "mitigationApplied": "未启用对应权能/锚点，承受全额阶段压制"
+        },
+        {
+          "phaseId": "CB05_P4",
+          "phaseName": "P4 诸世隔绝",
+          "counterAuthorityId": "ANCHOR-03",
+          "counterActive": true,
+          "mitigationApplied": "ANCHOR-03存在锚点与AUTH-05离世打破诸世隔绝护壁"
+        },
+        {
+          "phaseId": "CB05_P5",
+          "phaseName": "P5 不灭之证",
+          "counterAuthorityId": "AUTH-03",
+          "counterActive": false,
+          "mitigationApplied": "未启用对应权能/锚点，承受全额阶段压制"
+        }
+      ]
+    }
+  ],
+  "counterVsUncountered": {
+    "countered": {
+      "victory": true,
+      "durationSec": 93.8,
+      "remainingHp": 287675,
+      "activeCounters": 1
+    },
+    "uncountered": {
+      "victory": true,
+      "durationSec": 95.2,
+      "remainingHp": 287675,
+      "activeCounters": 0
+    },
+    "underpoweredFailurePath": {
+      "victory": false,
+      "durationSec": 29.4,
+      "remainingHp": 0
+    }
+  }
+}

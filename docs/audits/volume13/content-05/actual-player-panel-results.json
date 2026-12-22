@@ -1,0 +1,112 @@
+{
+  "cohorts": [
+    {
+      "cohort": "min",
+      "ch4Panel": {
+        "atk": 11508,
+        "def": 6283,
+        "maxHp": 142379
+      },
+      "ch5Panel": {
+        "atk": 20653,
+        "def": 11132,
+        "maxHp": 278300,
+        "existencePenaltyPct": 0
+      },
+      "ch5Bosses": {
+        "RB13": {
+          "durationSec": 37.8,
+          "dps": 17235.98,
+          "victory": true
+        },
+        "RB14": {
+          "durationSec": 45.5,
+          "dps": 21942.86,
+          "victory": true
+        },
+        "RB15": {
+          "durationSec": 53.2,
+          "dps": 20300.75,
+          "victory": true
+        },
+        "CB05": {
+          "durationSec": 137.2,
+          "dps": 20258.75,
+          "victory": true
+        }
+      }
+    },
+    {
+      "cohort": "std",
+      "ch4Panel": {
+        "atk": 11886,
+        "def": 6504,
+        "maxHp": 147193
+      },
+      "ch5Panel": {
+        "atk": 21328,
+        "def": 11523,
+        "maxHp": 287675,
+        "existencePenaltyPct": 0
+      },
+      "ch5Bosses": {
+        "RB13": {
+          "durationSec": 36.4,
+          "dps": 18215.38,
+          "victory": true
+        },
+        "RB14": {
+          "durationSec": 44.8,
+          "dps": 22285.71,
+          "victory": true
+        },
+        "RB15": {
+          "durationSec": 51.8,
+          "dps": 20849.42,
+          "victory": true
+        },
+        "CB05": {
+          "durationSec": 132.3,
+          "dps": 21009.07,
+          "victory": true
+        }
+      }
+    },
+    {
+      "cohort": "deep",
+      "ch4Panel": {
+        "atk": 12401,
+        "def": 6751,
+        "maxHp": 152421
+      },
+      "ch5Panel": {
+        "atk": 22249,
+        "def": 11958,
+        "maxHp": 297877,
+        "existencePenaltyPct": 0
+      },
+      "ch5Bosses": {
+        "RB13": {
+          "durationSec": 35,
+          "dps": 18944,
+          "victory": true
+        },
+        "RB14": {
+          "durationSec": 42.7,
+          "dps": 23381.73,
+          "victory": true
+        },
+        "RB15": {
+          "durationSec": 49.7,
+          "dps": 21730.38,
+          "victory": true
+        },
+        "CB05": {
+          "durationSec": 126,
+          "dps": 22059.52,
+          "victory": true
+        }
+      }
+    }
+  ]
+}

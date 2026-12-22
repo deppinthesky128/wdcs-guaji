@@ -159,6 +159,7 @@ export interface V13BreakthroughPrerequisiteSpec {
   readonly openInContent01?: boolean;
   readonly openInContent02?: boolean;
   readonly openInContent03?: boolean;
+  readonly openInContent05?: boolean;
   readonly description: string;
 }
 
@@ -176,8 +177,8 @@ export const V13_BREAKTHROUGH_PREREQUISITES: Readonly<
   T02: { stage: 'T02', requiredMapId: 'XIII-08', requiredTrialOrInvestigationId: 'TRIAL:XIII-08_TIME', openInImpl1: false, openInContent02: true, description: '第二篇XIII-08通关与岁月试炼完成' },
   T03: { stage: 'T03', requiredMapId: 'XIII-12', requiredTrialOrInvestigationId: 'TRIAL:XIII-12_CAUSAL', openInImpl1: false, openInContent03: true, description: '第三篇XIII-12通关与因果收束完成' },
   T04: { stage: 'T04', requiredMapId: 'XIII-12', requiredTrialOrInvestigationId: 'TRIAL:XIII-12_POST_REVERSE_TIME', requiredQuestOrPostVoucher: 'POST_GROWTH:T04_XIII12_AFTER', openInImpl1: false, openInContent03: true, description: 'XIII-12后置逆岁成长条件与试炼完成' },
-  T05: { stage: 'T05', requiredMapId: 'XIII-17', requiredTrialOrInvestigationId: 'TRIAL:XIII-16_DAO', openInImpl1: false, description: '第四篇XIII-17通关与XIII-16大道试炼完成' },
-  T06: { stage: 'T06', requiredMapId: 'XIII-20', requiredTrialOrInvestigationId: 'TRIAL:XIII-20_FATE', openInImpl1: false, description: '第五篇XIII-20通关与破命试炼完成' },
+  T05: { stage: 'T05', requiredMapId: 'XIII-17', requiredTrialOrInvestigationId: 'TRIAL:XIII-16_DAO', openInImpl1: false, openInContent05: true, description: '第五篇XIII-17前置通关与XIII-16大道试炼完成' },
+  T06: { stage: 'T06', requiredMapId: 'XIII-20', requiredTrialOrInvestigationId: 'TRIAL:XIII-20_FATE', openInImpl1: false, openInContent05: true, description: '第五篇XIII-20通关与破命试炼完成' },
   T07: { stage: 'T07', requiredMapId: 'XIII-21', requiredTrialOrInvestigationId: 'TRIAL:XIII-21_EXTINCTION', openInImpl1: false, description: '第五篇XIII-21通关与寂灭试炼完成' },
   T08: { stage: 'T08', requiredMapId: 'XIII-24', requiredTrialOrInvestigationId: 'TRIAL:XIII-24_TRUE_SELF', openInImpl1: false, description: '第六篇XIII-24通关与唯一真我试炼完成' },
   T09: { stage: 'T09', requiredMapId: 'XIII-27', requiredTrialOrInvestigationId: 'TRIAL:XIII-27_FORMLESS', openInImpl1: false, description: '第六篇XIII-27通关与无相试炼完成' },
@@ -213,8 +214,8 @@ export function validateV13BreakthroughPrerequisites(
     };
   }
 
-  // Unopened chapter content blocks formal player breakthrough (T01..T04 opened in CONTENT-01..03; T05..T12 remain closed)
-  if (!spec.openInImpl1 && !spec.openInContent01 && !spec.openInContent02 && !spec.openInContent03 && !hasValidSeal) {
+  // Unopened chapter content blocks formal player breakthrough (T01..T06 opened in CONTENT-01..05; T07..T12 remain closed)
+  if (!spec.openInImpl1 && !spec.openInContent01 && !spec.openInContent02 && !spec.openInContent03 && !spec.openInContent05 && !hasValidSeal) {
     return {
       ok: false,
       errorCode: 'ERR_V13_BREAKTHROUGH_CONTENT_NOT_OPEN',

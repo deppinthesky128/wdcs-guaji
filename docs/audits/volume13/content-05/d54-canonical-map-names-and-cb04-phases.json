@@ -1,0 +1,47 @@
+{
+  "totalCanonicalMaps": 40,
+  "ch4Names": [
+    {
+      "mapId": "XIII-13",
+      "canonicalName": "万道起源之海"
+    },
+    {
+      "mapId": "XIII-14",
+      "canonicalName": "三千大道天"
+    },
+    {
+      "mapId": "XIII-15",
+      "canonicalName": "无道之境"
+    },
+    {
+      "mapId": "XIII-16",
+      "canonicalName": "大道终焉"
+    }
+  ],
+  "ch5Names": [
+    {
+      "mapId": "XIII-17",
+      "canonicalName": "诸世边界"
+    },
+    {
+      "mapId": "XIII-18",
+      "canonicalName": "无量虚无海"
+    },
+    {
+      "mapId": "XIII-19",
+      "canonicalName": "被遗忘的诸世"
+    },
+    {
+      "mapId": "XIII-20",
+      "canonicalName": "永恒寂静之地"
+    }
+  ],
+  "cb04PhasesTriggered": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "cb04PhaseEventsCount": 0,
+  "cb04PhaseEvents": []
+}

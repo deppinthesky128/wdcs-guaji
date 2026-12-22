@@ -1,0 +1,72 @@
+{
+  "ch5Count": 5,
+  "cumulativeCount": 25,
+  "events": [
+    {
+      "eventId": "CH5_RE01",
+      "title": "边界裂隙巡弋",
+      "mapId": "XIII-17",
+      "requiredNodeId": "CH5_N12",
+      "maxCyclesPerDay": 3,
+      "rewards": {
+        "dao_origin": 40,
+        "void_essence": 4
+      },
+      "daoExpReward": "1600000",
+      "summary": "日常清扫诸世边界的裂隙渗漏。"
+    },
+    {
+      "eventId": "CH5_RE02",
+      "title": "虚无海灯塔补给",
+      "mapId": "XIII-18",
+      "requiredNodeId": "CH5_N24",
+      "maxCyclesPerDay": 3,
+      "rewards": {
+        "dao_origin": 45,
+        "void_essence": 5
+      },
+      "daoExpReward": "1800000",
+      "summary": "日常维护虚海安全锚点并采集虚无精粹。"
+    },
+    {
+      "eventId": "CH5_RE03",
+      "title": "遗世残影清剿",
+      "mapId": "XIII-19",
+      "requiredNodeId": "CH5_N37",
+      "maxCyclesPerDay": 3,
+      "rewards": {
+        "dao_origin": 50,
+        "karma_shard": 6
+      },
+      "daoExpReward": "2000000",
+      "summary": "日常驱散被遗忘诸世的游离残影。"
+    },
+    {
+      "eventId": "CH5_RE04",
+      "title": "寂静外围巡防",
+      "mapId": "XIII-20",
+      "requiredNodeId": "CH5_N53",
+      "maxCyclesPerDay": 3,
+      "rewards": {
+        "dao_origin": 55,
+        "karma_shard": 7
+      },
+      "daoExpReward": "2200000",
+      "summary": "日常巡防永恒寂静之地外围。"
+    },
+    {
+      "eventId": "CH5_RE05",
+      "title": "存在锚点校准演练",
+      "mapId": "XIII-17",
+      "requiredNodeId": "CH5_N07",
+      "maxCyclesPerDay": 3,
+      "rewards": {
+        "dao_origin": 50,
+        "primal_source": 2,
+        "void_essence": 4
+      },
+      "daoExpReward": "2000000",
+      "summary": "日常校准ANCHOR-03存在锚点稳定性。"
+    }
+  ]
+}

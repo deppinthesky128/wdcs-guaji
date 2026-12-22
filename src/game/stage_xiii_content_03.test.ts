@@ -498,14 +498,14 @@ test('C03-08 [WP-00/D43]: CONTENT-02 artifact-manifest.json exists and records 3
   assert.equal(parsed.files.length, 38);
 });
 
-test('C03-09 [WP-00]: CONTENT-01..04 are OPEN; CONTENT-05..08 remain strictly PENDING_CONTENT', () => {
-  for (const sid of ['CONTENT-01', 'CONTENT-02', 'CONTENT-03', 'CONTENT-04'] as const) {
+test('C03-09 [WP-00]: CONTENT-01..05 are OPEN; CONTENT-06..08 remain strictly PENDING_CONTENT', () => {
+  for (const sid of ['CONTENT-01', 'CONTENT-02', 'CONTENT-03', 'CONTENT-04', 'CONTENT-05'] as const) {
     const g = checkV13ContentStageGate(sid);
     assert.equal(g.allowed, true);
     assert.equal(g.status, 'OPEN');
     assert.equal(g.rewardMintingAllowed, true);
   }
-  for (const sid of ['CONTENT-05', 'CONTENT-06', 'CONTENT-07', 'CONTENT-08'] as const) {
+  for (const sid of ['CONTENT-06', 'CONTENT-07', 'CONTENT-08'] as const) {
     const g = checkV13ContentStageGate(sid);
     assert.equal(g.allowed, false);
     assert.equal(g.status, 'PENDING_CONTENT');
@@ -521,26 +521,28 @@ test('C03-10 [WP-00]: All 8 independent hidden maps XIII-H01..H08 remain strictl
   }
 });
 
-test('C03-11 [WP-00]: Growth events Q4/Q5, P02 S1/S2, DF_S03/DF_S04 are OPEN_IN_CONTENT_03 and Q6/Q7/DF_S05 in CONTENT_04 while Q8..Q12 & DF_S06.. stay PENDING_CONTENT', () => {
+test('C03-11 [WP-00]: Growth events Q4..Q8, P02/P04, DF_S03..DF_S06 are OPEN while Q9..Q12 & DF_S07.. stay PENDING_CONTENT', () => {
   assert.equal(V13_PERMISSION_EVENT_MAP.Q4.openStatus, 'OPEN_IN_CONTENT_03');
   assert.equal(V13_PERMISSION_EVENT_MAP.Q5.openStatus, 'OPEN_IN_CONTENT_03');
   assert.equal(V13_PERMISSION_EVENT_MAP.Q6.openStatus, 'OPEN_IN_CONTENT_04');
   assert.equal(V13_PERMISSION_EVENT_MAP.Q7.openStatus, 'OPEN_IN_CONTENT_04');
-  assert.equal(V13_PERMISSION_EVENT_MAP.Q8.openStatus, 'PENDING_CONTENT');
+  assert.equal(V13_PERMISSION_EVENT_MAP.Q8.openStatus, 'OPEN_IN_CONTENT_05');
+  assert.equal(V13_PERMISSION_EVENT_MAP.Q9.openStatus, 'PENDING_CONTENT');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S03.openStatus, 'OPEN_IN_CONTENT_03');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S04.openStatus, 'OPEN_IN_CONTENT_03');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S05.openStatus, 'OPEN_IN_CONTENT_04');
-  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S06.openStatus, 'PENDING_CONTENT');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S06.openStatus, 'OPEN_IN_CONTENT_05');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S07.openStatus, 'PENDING_CONTENT');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P02_S1.openStatus, 'OPEN_IN_CONTENT_03');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P02_S2.openStatus, 'OPEN_IN_CONTENT_03');
 });
 
-test('C03-12 [WP-00]: Official map contracts open XIII-09..16 and keep XIII-17..31 PENDING_CONTENT', () => {
+test('C03-12 [WP-00]: Official map contracts open XIII-09..20 and keep XIII-21..31 PENDING_CONTENT', () => {
   for (const id of ['XIII-09', 'XIII-10', 'XIII-11', 'XIII-12']) {
     const c = V13_OFFICIAL_MAP_CONTRACTS.find((m) => m.mapId === id)!;
     assert.equal(c.openStatus, 'OPEN');
   }
-  for (let i = 17; i <= 31; i += 1) {
+  for (let i = 21; i <= 31; i += 1) {
     const id = `XIII-${String(i).padStart(2, '0')}`;
     const c = V13_OFFICIAL_MAP_CONTRACTS.find((m) => m.mapId === id)!;
     assert.equal(c.openStatus, 'PENDING_CONTENT');
@@ -1210,11 +1212,11 @@ test('C03-78 [WP-12]: Save size with full Ch1+Ch2+Ch3 progress stays well within
   assert.ok(vm.saveSizeReport.serializedBytes < 256 * 1024);
 });
 
-test('C03-79 [WP-12]: After T04 breakthrough, CONTENT-05 (XIII-17) and all 8 hidden maps remain PENDING_CONTENT', () => {
+test('C03-79 [WP-12]: After T04 breakthrough, CONTENT-06 (XIII-21) and all 8 hidden maps remain PENDING_CONTENT', () => {
   const r = dispatchV13HostDomainAction(cachedRouteA.host, {
     type: 'ENTER_MAP',
-    mapId: 'XIII-17',
-    txId: 'tx_blk_xiii17',
+    mapId: 'XIII-21',
+    txId: 'tx_blk_xiii21',
     timestamp: 1762009700006,
   });
   assert.equal(r.ok, false);

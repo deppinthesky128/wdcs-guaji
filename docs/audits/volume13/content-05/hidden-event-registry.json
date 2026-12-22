@@ -1,0 +1,73 @@
+{
+  "ch5Count": 5,
+  "cumulativeCount": 25,
+  "events": [
+    {
+      "eventId": "CH5_HE01",
+      "title": "虚世古渡隐影",
+      "mapId": "XIII-17",
+      "requiredNodeId": "CH5_N11",
+      "requiredWorldState": "void",
+      "rewards": {
+        "dao_origin": 70,
+        "void_essence": 8
+      },
+      "daoExpReward": "3000000",
+      "summary": "于虚无世界态登上隐秘古渡，获得界外虚无精粹。"
+    },
+    {
+      "eventId": "CH5_HE02",
+      "title": "沉没灯塔残光",
+      "mapId": "XIII-18",
+      "requiredNodeId": "CH5_N23",
+      "requiredWorldState": "void",
+      "rewards": {
+        "dao_origin": 75,
+        "void_essence": 9,
+        "primal_source": 3
+      },
+      "daoExpReward": "3200000",
+      "summary": "重启沉没灯塔密室的核心锚晶。"
+    },
+    {
+      "eventId": "CH5_HE03",
+      "title": "纪元灰烬秘档",
+      "mapId": "XIII-19",
+      "requiredNodeId": "CH5_N36",
+      "requiredWorldState": "void",
+      "rewards": {
+        "dao_origin": 80,
+        "karma_shard": 10
+      },
+      "daoExpReward": "3400000",
+      "summary": "发现关于六大重构世界先期理论的尘封密卷（仅理论记载）。"
+    },
+    {
+      "eventId": "CH5_HE04",
+      "title": "命运断桥残丝",
+      "mapId": "XIII-20",
+      "requiredNodeId": "CH5_N46",
+      "requiredWorldState": "future",
+      "rewards": {
+        "dao_origin": 80,
+        "karma_shard": 12
+      },
+      "daoExpReward": "3500000",
+      "summary": "于未来世界态截获一道未成型的命运丝线。"
+    },
+    {
+      "eventId": "CH5_HE05",
+      "title": "寂静古印回响",
+      "mapId": "XIII-20",
+      "requiredNodeId": "CH5_N52",
+      "requiredWorldState": "void",
+      "rewards": {
+        "dao_origin": 90,
+        "primal_source": 4,
+        "karma_shard": 12
+      },
+      "daoExpReward": "3800000",
+      "summary": "于寂静藏印室触发不灭之证共鸣。"
+    }
+  ]
+}

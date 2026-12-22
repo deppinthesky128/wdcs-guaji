@@ -1,0 +1,41 @@
+{
+  "before": {
+    "qual": 4,
+    "level": 4,
+    "dao_origin": 3931,
+    "primal_source": 132,
+    "karma_shard": 132
+  },
+  "afterFirstReconcile": {
+    "ok": true,
+    "migrated": true,
+    "qual": 2,
+    "level": 3,
+    "refundedDelta": {
+      "dao_origin": 650,
+      "primal_source": 14,
+      "karma_shard": 10
+    },
+    "compensatedOverlevels": [
+      {
+        "authorityId": "AUTH-02",
+        "previousLevel": 4,
+        "reconciledLevel": 3,
+        "refundedCosts": {
+          "dao_origin": 650,
+          "primal_source": 14,
+          "karma_shard": 10
+        }
+      }
+    ]
+  },
+  "afterReplay": {
+    "ok": true,
+    "migrated": false,
+    "duplicateRefundDelta": {
+      "dao_origin": 0,
+      "primal_source": 0,
+      "karma_shard": 0
+    }
+  }
+}

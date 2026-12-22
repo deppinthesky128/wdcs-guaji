@@ -1,0 +1,40 @@
+{
+  "ch5DeterministicSupplySummary": {
+    "mainlineFixedSupply": {
+      "dao_origin": 5090,
+      "primal_source": 151,
+      "void_essence": 253,
+      "karma_shard": 357
+    },
+    "optionalOneTimeSupply": {
+      "dao_origin": 950,
+      "primal_source": 16,
+      "void_essence": 33,
+      "karma_shard": 72
+    },
+    "totalOneTimeSupply": {
+      "dao_origin": 6040,
+      "primal_source": 167,
+      "void_essence": 286,
+      "karma_shard": 429
+    },
+    "mandatoryDemand": {
+      "dao_origin": 1020,
+      "primal_source": 66,
+      "void_essence": 55,
+      "karma_shard": 80
+    },
+    "mainlineNetSurplus": {
+      "dao_origin": 4070,
+      "primal_source": 85,
+      "void_essence": 198,
+      "karma_shard": 277
+    }
+  },
+  "ch6PlusCurrenciesAtCh5End": {
+    "true_self_mark": 0,
+    "world_heart": 0,
+    "transcend_mark": 0
+  },
+  "allBalancesNonNegative": true
+}

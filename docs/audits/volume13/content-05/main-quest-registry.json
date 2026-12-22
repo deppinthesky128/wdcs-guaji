@@ -1,0 +1,173 @@
+{
+  "ch5Count": 8,
+  "cumulativeCount": 40,
+  "quests": [
+    {
+      "questId": "CH5_MQ01",
+      "order": 1,
+      "title": "踏入诸世边界",
+      "mapId": "XIII-17",
+      "requiredNodeIds": [
+        "CH5_N01",
+        "CH5_N05"
+      ],
+      "requiredBossIds": [],
+      "requiredPrevQuestId": null,
+      "rewards": {
+        "dao_origin": 70,
+        "void_essence": 8,
+        "primal_source": 4
+      },
+      "daoExpReward": "3500000",
+      "summary": "以T04/Q7修为踏入诸世边界前段，完成虚界潮汐观测。"
+    },
+    {
+      "questId": "CH5_MQ02",
+      "order": 2,
+      "title": "界壁清剿与离世之阶",
+      "mapId": "XIII-17",
+      "requiredNodeIds": [
+        "CH5_N06"
+      ],
+      "requiredBossIds": [
+        "RB13"
+      ],
+      "requiredPrevQuestId": "CH5_MQ01",
+      "rewards": {
+        "dao_origin": 90,
+        "void_essence": 10,
+        "primal_source": 6
+      },
+      "daoExpReward": "4500000",
+      "summary": "击败边界裂隙守卫RB13，打通XIII-17前置并满足T05突破前提。"
+    },
+    {
+      "questId": "CH5_MQ03",
+      "order": 3,
+      "title": "存在锚点与边界试炼",
+      "mapId": "XIII-17",
+      "requiredNodeIds": [
+        "CH5_N07",
+        "CH5_N08",
+        "CH5_N09"
+      ],
+      "requiredBossIds": [],
+      "requiredPrevQuestId": "CH5_MQ02",
+      "rewards": {
+        "dao_origin": 100,
+        "void_essence": 10,
+        "primal_source": 5
+      },
+      "daoExpReward": "5000000",
+      "summary": "突破T05后完成边界试炼取得Q8、点亮ANCHOR-03并觉醒离世权能AUTH-05。"
+    },
+    {
+      "questId": "CH5_MQ04",
+      "order": 4,
+      "title": "横渡无量虚无海",
+      "mapId": "XIII-18",
+      "requiredNodeIds": [
+        "CH5_N13",
+        "CH5_N16",
+        "CH5_N20"
+      ],
+      "requiredBossIds": [],
+      "requiredPrevQuestId": "CH5_MQ03",
+      "rewards": {
+        "dao_origin": 95,
+        "void_essence": 10,
+        "karma_shard": 10
+      },
+      "daoExpReward": "5000000",
+      "summary": "驾驭局部存在稳定度穿越无量虚无海危险潮汐。"
+    },
+    {
+      "questId": "CH5_MQ05",
+      "order": 5,
+      "title": "离世深化与潮主镇压",
+      "mapId": "XIII-18",
+      "requiredNodeIds": [
+        "CH5_N22",
+        "CH5_N25",
+        "CH5_N26"
+      ],
+      "requiredBossIds": [
+        "RB14"
+      ],
+      "requiredPrevQuestId": "CH5_MQ04",
+      "rewards": {
+        "dao_origin": 110,
+        "primal_source": 6,
+        "karma_shard": 12
+      },
+      "daoExpReward": "6000000",
+      "summary": "取得AUTH-05 A2资格并击败区域首领RB14虚无潮主。"
+    },
+    {
+      "questId": "CH5_MQ06",
+      "order": 6,
+      "title": "被遗忘诸世的理论遗录",
+      "mapId": "XIII-19",
+      "requiredNodeIds": [
+        "CH5_N28",
+        "CH5_N33",
+        "CH5_N39",
+        "CH5_N40"
+      ],
+      "requiredBossIds": [
+        "RB15"
+      ],
+      "requiredPrevQuestId": "CH5_MQ05",
+      "rewards": {
+        "dao_origin": 120,
+        "primal_source": 6,
+        "karma_shard": 16
+      },
+      "daoExpReward": "6500000",
+      "summary": "整理世界重构理论档案（不激活RW01..RW06）并击败RB15。"
+    },
+    {
+      "questId": "CH5_MQ07",
+      "order": 7,
+      "title": "永恒寂静与存在吞噬者",
+      "mapId": "XIII-20",
+      "requiredNodeIds": [
+        "CH5_N45",
+        "CH5_N48",
+        "CH5_N51",
+        "CH5_N55"
+      ],
+      "requiredBossIds": [
+        "CB05"
+      ],
+      "requiredPrevQuestId": "CH5_MQ06",
+      "rewards": {
+        "dao_origin": 140,
+        "primal_source": 8,
+        "karma_shard": 20
+      },
+      "daoExpReward": "8000000",
+      "summary": "集齐AUTH-02 A4、AUTH-04 A2与AUTH-05 A4资格，击败五阶段CB05存在吞噬者。"
+    },
+    {
+      "questId": "CH5_MQ08",
+      "order": 8,
+      "title": "命运超脱与破命收束",
+      "mapId": "XIII-20",
+      "requiredNodeIds": [
+        "CH5_N56"
+      ],
+      "requiredBossIds": [
+        "CB05"
+      ],
+      "requiredPrevQuestId": "CH5_MQ07",
+      "rewards": {
+        "dao_origin": 160,
+        "primal_source": 10,
+        "karma_shard": 24
+      },
+      "daoExpReward": "9000000",
+      "summary": "完成P04命运超脱证明S2、领取DF_S06(+28)并突破T06，收束第五篇。"
+    }
+  ]
+}

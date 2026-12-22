@@ -1,0 +1,193 @@
+{
+  "verifiedAt": "2026-12-22T11:47:43.618Z",
+  "stage": "XIII-CONTENT-05",
+  "distServedOverHttp": true,
+  "seededFromGenuineV12TrueEnding": true,
+  "allPassed": true,
+  "desktop1440x900": {
+    "viewport": "desktop_1440x900",
+    "width": 1440,
+    "height": 900,
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh1Done": "T01 · Q1",
+    "badgeCh2Done": "T02 · Q3",
+    "badgeCh3Done": "T04 · Q5",
+    "badgeCh4Done": "T04 · Q7",
+    "badgeAfterT05": "T05 · Q7",
+    "badgeAfterQ8": "T05 · Q8",
+    "badgeCh5Done": "T06 · Q8",
+    "badgeCh5Reload": "T06 · Q8",
+    "ch5ClosedInUi": true,
+    "ch5ClosedAfterReload": true,
+    "daoFruit154AfterReload": false,
+    "t07RemainsBlockedConfirmed": true,
+    "persistedStorageKeyCount": 6,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "responsiveChecks": [
+      {
+        "viewport": "vp_1920x1080",
+        "width": 1920,
+        "height": 1080,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_1920x1080.png"
+      },
+      {
+        "viewport": "vp_1024x768",
+        "width": 1024,
+        "height": 768,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_1024x768.png"
+      },
+      {
+        "viewport": "vp_768x1024",
+        "width": 768,
+        "height": 1024,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_768x1024.png"
+      }
+    ],
+    "ch5Passed": true,
+    "timelineSteps": 11,
+    "timeline": [
+      {
+        "step": "BOOT_GENUINE_V12_SAVE",
+        "ts": "2026-12-22T11:41:49.345Z",
+        "detail": "1440x900"
+      },
+      {
+        "step": "OPEN_V13_TAB",
+        "ts": "2026-12-22T11:41:52.468Z"
+      },
+      {
+        "step": "FORMAL_MANUAL_ENTRY_DONE",
+        "ts": "2026-12-22T11:41:53.096Z",
+        "detail": "T00 · Q0"
+      },
+      {
+        "step": "CH1_COMPLETE",
+        "ts": "2026-12-22T11:42:20.145Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CH2_COMPLETE",
+        "ts": "2026-12-22T11:44:11.314Z",
+        "detail": "T02 · Q3"
+      },
+      {
+        "step": "CH3_COMPLETE",
+        "ts": "2026-12-22T11:45:41.311Z",
+        "detail": "T04 · Q5"
+      },
+      {
+        "step": "CH4_COMPLETE",
+        "ts": "2026-12-22T11:46:42.767Z",
+        "detail": "T04 · Q7"
+      },
+      {
+        "step": "CH5_T05_BREAKTHROUGH",
+        "ts": "2026-12-22T11:46:48.281Z",
+        "detail": "T05 · Q7"
+      },
+      {
+        "step": "CH5_Q8_ANCHOR03_AUTH05_DONE",
+        "ts": "2026-12-22T11:46:56.482Z",
+        "detail": "T05 · Q8"
+      },
+      {
+        "step": "CH5_COMPLETE",
+        "ts": "2026-12-22T11:47:37.261Z",
+        "detail": "T06 · Q8"
+      },
+      {
+        "step": "CH5_RELOAD_VERIFIED",
+        "ts": "2026-12-22T11:47:40.128Z",
+        "detail": "T06 · Q8"
+      }
+    ]
+  },
+  "mobile390x844": {
+    "viewport": "mobile_390x844",
+    "width": 390,
+    "height": 844,
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh1Done": "T01 · Q1",
+    "badgeCh2Done": "T02 · Q3",
+    "badgeCh3Done": "T04 · Q5",
+    "badgeCh4Done": "T04 · Q7",
+    "badgeAfterT05": "T05 · Q7",
+    "badgeAfterQ8": "T05 · Q8",
+    "badgeCh5Done": "T06 · Q8",
+    "badgeCh5Reload": "T06 · Q8",
+    "ch5ClosedInUi": true,
+    "ch5ClosedAfterReload": true,
+    "daoFruit154AfterReload": false,
+    "t07RemainsBlockedConfirmed": true,
+    "persistedStorageKeyCount": 6,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "responsiveChecks": [],
+    "ch5Passed": true,
+    "timelineSteps": 11,
+    "timeline": [
+      {
+        "step": "BOOT_GENUINE_V12_SAVE",
+        "ts": "2026-12-22T11:41:49.565Z",
+        "detail": "390x844"
+      },
+      {
+        "step": "OPEN_V13_TAB",
+        "ts": "2026-12-22T11:41:52.588Z"
+      },
+      {
+        "step": "FORMAL_MANUAL_ENTRY_DONE",
+        "ts": "2026-12-22T11:41:53.087Z",
+        "detail": "T00 · Q0"
+      },
+      {
+        "step": "CH1_COMPLETE",
+        "ts": "2026-12-22T11:42:20.762Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CH2_COMPLETE",
+        "ts": "2026-12-22T11:44:12.327Z",
+        "detail": "T02 · Q3"
+      },
+      {
+        "step": "CH3_COMPLETE",
+        "ts": "2026-12-22T11:45:42.826Z",
+        "detail": "T04 · Q5"
+      },
+      {
+        "step": "CH4_COMPLETE",
+        "ts": "2026-12-22T11:46:45.534Z",
+        "detail": "T04 · Q7"
+      },
+      {
+        "step": "CH5_T05_BREAKTHROUGH",
+        "ts": "2026-12-22T11:46:51.083Z",
+        "detail": "T05 · Q7"
+      },
+      {
+        "step": "CH5_Q8_ANCHOR03_AUTH05_DONE",
+        "ts": "2026-12-22T11:46:59.379Z",
+        "detail": "T05 · Q8"
+      },
+      {
+        "step": "CH5_COMPLETE",
+        "ts": "2026-12-22T11:47:40.494Z",
+        "detail": "T06 · Q8"
+      },
+      {
+        "step": "CH5_RELOAD_VERIFIED",
+        "ts": "2026-12-22T11:47:43.560Z",
+        "detail": "T06 · Q8"
+      }
+    ]
+  }
+}

@@ -25,6 +25,7 @@ import {
   V13_UNIFICATION_CERT_TRANSCEND_MARK_COST,
   V13_UNIFICATION_CERT_TX_EVENT_ID,
 } from './authorityRegistry';
+import { checkV13MapContentGate } from '../../host/v13ContentIntegrationContract';
 
 export interface V13AuthorityOpResult {
   ok: boolean;
@@ -167,6 +168,16 @@ export function grantV13AuthorityQualificationTier(
     return { ok: false, errorCode: 'ERR_V13_UNKNOWN_AUTHORITY', errorDetail: `Unknown authority ${req.authorityId}`, state };
   }
   const sched = V13_AUTHORITY_QUALIFICATION_SCHEDULE[def.authorityId];
+  const reqMapId = req.tier === 1 ? sched.a1MapId : req.tier === 2 ? sched.a2MapId : sched.a4MapId;
+  const mapGate = checkV13MapContentGate(reqMapId);
+  if (!mapGate.allowed) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_AUTHORITY_QUALIFICATION_MAP_NOT_OPEN',
+      errorDetail: `Authority ${req.authorityId} A${req.tier} qualification map ${reqMapId} is not yet open (${mapGate.stageId ?? mapGate.status})`,
+      state,
+    };
+  }
   const reqPerm = req.tier === 1 ? sched.a1Permission : req.tier === 2 ? sched.a2Permission : sched.a4Permission;
   if (V13_PERMISSION_LEVELS.indexOf(state.authorityTier) < V13_PERMISSION_LEVELS.indexOf(reqPerm)) {
     return {

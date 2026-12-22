@@ -1,0 +1,531 @@
+{
+  "totalNodes": 56,
+  "byMap": [
+    {
+      "mapId": "XIII-17",
+      "name": "诸世边界",
+      "count": 12
+    },
+    {
+      "mapId": "XIII-18",
+      "name": "无量虚无海",
+      "count": 14
+    },
+    {
+      "mapId": "XIII-19",
+      "name": "被遗忘的诸世",
+      "count": 14
+    },
+    {
+      "mapId": "XIII-20",
+      "name": "永恒寂静之地",
+      "count": 16
+    }
+  ],
+  "nodes": [
+    {
+      "nodeId": "CH5_N01",
+      "mapId": "XIII-17",
+      "name": "界壁初临栈",
+      "requiredStage": "T04",
+      "requiredPermission": "Q7",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N02",
+      "mapId": "XIII-17",
+      "name": "裂界余波廊",
+      "requiredStage": "T04",
+      "requiredPermission": "Q7",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N03",
+      "mapId": "XIII-17",
+      "name": "万界界碑残柱",
+      "requiredStage": "T04",
+      "requiredPermission": "Q7",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N04",
+      "mapId": "XIII-17",
+      "name": "离世道韵石阶",
+      "requiredStage": "T04",
+      "requiredPermission": "Q7",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N05",
+      "mapId": "XIII-17",
+      "name": "虚界潮汐观测台",
+      "requiredStage": "T04",
+      "requiredPermission": "Q7",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N06",
+      "mapId": "XIII-17",
+      "name": "诸世边界渡口",
+      "requiredStage": "T04",
+      "requiredPermission": "Q7",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N07",
+      "mapId": "XIII-17",
+      "name": "存在锚点基座",
+      "requiredStage": "T05",
+      "requiredPermission": "Q7",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N08",
+      "mapId": "XIII-17",
+      "name": "诸世边界试炼庭",
+      "requiredStage": "T05",
+      "requiredPermission": "Q7",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N09",
+      "mapId": "XIII-17",
+      "name": "虚世初映镜面",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N10",
+      "mapId": "XIII-17",
+      "name": "异界漂流残骸",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N11",
+      "mapId": "XIII-17",
+      "name": "界外隐秘渡船",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N12",
+      "mapId": "XIII-17",
+      "name": "边界巡弋哨站",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N13",
+      "mapId": "XIII-18",
+      "name": "虚无海灯塔港",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "safe"
+    },
+    {
+      "nodeId": "CH5_N14",
+      "mapId": "XIII-18",
+      "name": "静海常规测绘点",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "normal"
+    },
+    {
+      "nodeId": "CH5_N15",
+      "mapId": "XIII-18",
+      "name": "虚潮暗涌浅滩",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "hazard"
+    },
+    {
+      "nodeId": "CH5_N16",
+      "mapId": "XIII-18",
+      "name": "锚影庇护礁",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "safe"
+    },
+    {
+      "nodeId": "CH5_N17",
+      "mapId": "XIII-18",
+      "name": "无名纪元漂浮碑",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "normal"
+    },
+    {
+      "nodeId": "CH5_N18",
+      "mapId": "XIII-18",
+      "name": "归墟裂流深沟",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "hazard"
+    },
+    {
+      "nodeId": "CH5_N19",
+      "mapId": "XIII-18",
+      "name": "虚海星图测算台",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "normal"
+    },
+    {
+      "nodeId": "CH5_N20",
+      "mapId": "XIII-18",
+      "name": "断潮稳固浮岛",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "safe"
+    },
+    {
+      "nodeId": "CH5_N21",
+      "mapId": "XIII-18",
+      "name": "噬存漩涡外环",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "hazard"
+    },
+    {
+      "nodeId": "CH5_N22",
+      "mapId": "XIII-18",
+      "name": "离世权能深海坛",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "normal"
+    },
+    {
+      "nodeId": "CH5_N23",
+      "mapId": "XIII-18",
+      "name": "沉没灯塔密室",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "safe"
+    },
+    {
+      "nodeId": "CH5_N24",
+      "mapId": "XIII-18",
+      "name": "虚海常驻补给坞",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "safe"
+    },
+    {
+      "nodeId": "CH5_N25",
+      "mapId": "XIII-18",
+      "name": "虚潮核心航标",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "normal"
+    },
+    {
+      "nodeId": "CH5_N26",
+      "mapId": "XIII-18",
+      "name": "虚无潮主王座海域",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "hazard"
+    },
+    {
+      "nodeId": "CH5_N27",
+      "mapId": "XIII-19",
+      "name": "遗世残垣入口",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N28",
+      "mapId": "XIII-19",
+      "name": "古世星核遗址",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N29",
+      "mapId": "XIII-19",
+      "name": "湮灭文明藏书阁",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N30",
+      "mapId": "XIII-19",
+      "name": "残缺法则祭坛",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N31",
+      "mapId": "XIII-19",
+      "name": "失落因果长廊",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N32",
+      "mapId": "XIII-19",
+      "name": "虚世遗民石像群",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N33",
+      "mapId": "XIII-19",
+      "name": "重构推演沙盘台",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N34",
+      "mapId": "XIII-19",
+      "name": "遗世古钟残塔",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N35",
+      "mapId": "XIII-19",
+      "name": "未来投影裂隙",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N36",
+      "mapId": "XIII-19",
+      "name": "纪元灰烬档案馆",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N37",
+      "mapId": "XIII-19",
+      "name": "残界巡察营地",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N38",
+      "mapId": "XIII-19",
+      "name": "世界树枯根遗迹",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N39",
+      "mapId": "XIII-19",
+      "name": "遗世理论汇总碑",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N40",
+      "mapId": "XIII-19",
+      "name": "遗世守望终台",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N41",
+      "mapId": "XIII-20",
+      "name": "寂静门廊前庭",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N42",
+      "mapId": "XIII-20",
+      "name": "无声星尘长道",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N43",
+      "mapId": "XIII-20",
+      "name": "断因终阶碑林",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N44",
+      "mapId": "XIII-20",
+      "name": "寂静法理析台",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N45",
+      "mapId": "XIII-20",
+      "name": "断因极境证道坛",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N46",
+      "mapId": "XIII-20",
+      "name": "命运丝线断桥",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N47",
+      "mapId": "XIII-20",
+      "name": "虚寂深渊观台",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N48",
+      "mapId": "XIII-20",
+      "name": "破命权能进阶台",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N49",
+      "mapId": "XIII-20",
+      "name": "寂静回响密廊",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N50",
+      "mapId": "XIII-20",
+      "name": "诸世隔绝断层",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N51",
+      "mapId": "XIII-20",
+      "name": "离世极境证道坛",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N52",
+      "mapId": "XIII-20",
+      "name": "寂静隐秘藏印室",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N53",
+      "mapId": "XIII-20",
+      "name": "寂静外围巡防台",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": false,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N54",
+      "mapId": "XIII-20",
+      "name": "不灭之证预备阵",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N55",
+      "mapId": "XIII-20",
+      "name": "永恒寂静核心祭台",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    },
+    {
+      "nodeId": "CH5_N56",
+      "mapId": "XIII-20",
+      "name": "命运超脱石碑",
+      "requiredStage": "T05",
+      "requiredPermission": "Q8",
+      "onlineOnly": true,
+      "hazardKind": "none"
+    }
+  ]
+}

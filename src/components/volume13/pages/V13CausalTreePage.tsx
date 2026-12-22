@@ -21,9 +21,9 @@ export const V13CausalTreePage: React.FC<Props> = ({ state, readOnlyPreview, onD
   return (
     <div className="v13-grid" data-testid="v13-page-causal-tree">
       <div className="v13-card" style={{ gridColumn: '1 / -1' }}>
-        <h3>因果树与世界态（第四篇正式开放 5 分支含 CT-B04 · 2 分支待后续章节解锁）</h3>
+        <h3>因果树与世界态（含虚无界态与 ANCHOR-03 · CT-B06/07 仍待后续章节解锁）</h3>
         <div style={{ fontSize: '0.86rem', lineHeight: 1.7 }}>
-          <div>当前世界态：{state.worldExploration.currentWorldState} · 岁月锚点 ANCHOR-01：L{state.worldExploration.anchorLevels?.['ANCHOR-01'] ?? 0} · 因果锚点 ANCHOR-02：L{state.worldExploration.anchorLevels?.['ANCHOR-02'] ?? 0}</div>
+          <div>当前世界态：{state.worldExploration.currentWorldState} · 岁月锚点 ANCHOR-01：L{state.worldExploration.anchorLevels?.['ANCHOR-01'] ?? 0} · 因果锚点 ANCHOR-02：L{state.worldExploration.anchorLevels?.['ANCHOR-02'] ?? 0} · 虚无锚点 ANCHOR-03：L{state.worldExploration.anchorLevels?.['ANCHOR-03'] ?? 0}</div>
           <div>已解锁因果节点：{unlockedNodes.length} / 84 · 正式因果抉择：{Object.keys(formalChoices).length} · 已观替代投影：{projections.length} · 已领因果传承：{state.causalTree.claimedInheritances?.length ?? 0}</div>
           <div style={{ opacity: 0.82 }}>说明：因果树 84 个逻辑节点独立计入因果树进度，不计入正式探索节点预算；正式抉择仅限在线手动确认，首次抉择不可撤销，替代投影零重复永久奖励。</div>
           {readOnlyPreview && <div style={{ opacity: 0.78 }}>（只读预览：执行写入操作将由领域权限机校验）</div>}
@@ -74,6 +74,21 @@ export const V13CausalTreePage: React.FC<Props> = ({ state, readOnlyPreview, onD
             }
           >
             强化因果锚点 ANCHOR-02 (Q4 · 80道源+3因果碎片)
+          </button>
+          <button
+            type="button"
+            className="v13-btn"
+            data-testid="v13-btn-grow-anchor-03"
+            onClick={() =>
+              onDispatchAction({
+                type: 'GROW_ANCHOR',
+                anchorId: 'ANCHOR-03',
+                txId: `tx_ui_anchor03_${Date.now()}`,
+                timestamp: Date.now(),
+              })
+            }
+          >
+            强化虚无锚点 ANCHOR-03 (Q8 · 120道源+5虚无精华)
           </button>
           <button
             type="button"

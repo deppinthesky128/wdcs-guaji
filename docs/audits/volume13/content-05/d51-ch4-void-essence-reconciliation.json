@@ -1,0 +1,56 @@
+{
+  "t05RequiredVoidEssence": 50,
+  "cohortsInheritedFromCh4": [
+    {
+      "cohort": "min",
+      "ch4ClosedVoidEssence": 181,
+      "ch4ClosedDaoOrigin": 3931,
+      "ch4ClosedPrimalSource": 132,
+      "meetsT05WithoutFabrication": true,
+      "ch5EndCurrencies": {
+        "dao_origin": 8001,
+        "primal_source": 217,
+        "time_crystal": 38,
+        "karma_shard": 409,
+        "void_essence": 379,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      }
+    },
+    {
+      "cohort": "std",
+      "ch4ClosedVoidEssence": 181,
+      "ch4ClosedDaoOrigin": 3931,
+      "ch4ClosedPrimalSource": 132,
+      "meetsT05WithoutFabrication": true,
+      "ch5EndCurrencies": {
+        "dao_origin": 8001,
+        "primal_source": 217,
+        "time_crystal": 38,
+        "karma_shard": 409,
+        "void_essence": 379,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      }
+    },
+    {
+      "cohort": "deep",
+      "ch4ClosedVoidEssence": 181,
+      "ch4ClosedDaoOrigin": 3931,
+      "ch4ClosedPrimalSource": 132,
+      "meetsT05WithoutFabrication": true,
+      "ch5EndCurrencies": {
+        "dao_origin": 8001,
+        "primal_source": 217,
+        "time_crystal": 38,
+        "karma_shard": 409,
+        "void_essence": 379,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      }
+    }
+  ]
+}

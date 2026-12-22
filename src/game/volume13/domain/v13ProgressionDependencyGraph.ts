@@ -77,7 +77,7 @@ export const V13_PROGRESSION_DEPENDENCY_NODES: readonly V13DepNode[] = Object.fr
   { id: 'DF_S04', kind: 'dao_fruit', label: 'DF_S04 (+20)', chapter: 3, prerequisites: ['T03', 'Q5'] },
   { id: 'T04', kind: 'stage', label: 'T04 超脱三重·逆岁', chapter: 3, prerequisites: ['T03', 'Q5', 'DF_S04'] },
 
-  // Chapter 4: 大道尽头 (XIII-13..16 reachable at T04 + Q5 -> Q6, Q7, P01, DF_S05 -> T05)
+  // Chapter 4: 大道尽头 (XIII-13..16 reachable at T04 + Q5 -> Q6, Q7, P01, DF_S05)
   { id: 'XIII-13', kind: 'map', label: 'XIII-13 万道起源之海', chapter: 4, prerequisites: ['T04', 'Q5'] },
   { id: 'Q6', kind: 'permission', label: 'Q6 XIII-13大道构筑', chapter: 4, prerequisites: ['XIII-13'] },
   { id: 'XIII-14', kind: 'map', label: 'XIII-14 三千大道天', chapter: 4, prerequisites: ['XIII-13', 'Q6'] },
@@ -86,18 +86,18 @@ export const V13_PROGRESSION_DEPENDENCY_NODES: readonly V13DepNode[] = Object.fr
   { id: 'Q7', kind: 'permission', label: 'Q7 XIII-16大道试炼', chapter: 4, prerequisites: ['XIII-16'] },
   { id: 'P01', kind: 'proof', label: 'P01 大道证明', chapter: 4, prerequisites: ['XIII-16', 'Q6'] },
   { id: 'DF_S05', kind: 'dao_fruit', label: 'DF_S05 (+28)', chapter: 4, prerequisites: ['XIII-16', 'Q7'] },
-  { id: 'T05', kind: 'stage', label: 'T05 超脱四重·破界', chapter: 4, prerequisites: ['T04', 'Q7', 'DF_S05', 'XIII-16'] },
 
-  // Chapter 5: 诸世之外 (XIII-17..20 reachable at T05 + Q7 -> Q8, P04, DF_S06 -> T06 -> T07)
-  { id: 'XIII-17', kind: 'map', label: 'XIII-17 诸世边界', chapter: 5, prerequisites: ['T05', 'Q7'] },
-  { id: 'Q8', kind: 'permission', label: 'Q8 XIII-17诸世边界试炼', chapter: 5, prerequisites: ['XIII-17'] },
-  { id: 'T06', kind: 'stage', label: 'T06 超脱五重·踏虚', chapter: 5, prerequisites: ['T05', 'Q8', 'XIII-17'] },
-  { id: 'XIII-18', kind: 'map', label: 'XIII-18 无量虚无海', chapter: 5, prerequisites: ['T06', 'Q8'] },
+  // Chapter 5: 诸世之外 (XIII-17 pre-breakthrough reachable at T04 + Q7 -> T05 -> Q8 -> XIII-18..20 -> P04, DF_S06 -> T06 -> T07)
+  { id: 'XIII-17', kind: 'map', label: 'XIII-17 诸世边界', chapter: 5, prerequisites: ['T04', 'Q7'] },
+  { id: 'T05', kind: 'stage', label: 'T05 超脱四重·离世', chapter: 5, prerequisites: ['T04', 'Q7', 'DF_S05', 'XIII-17'] },
+  { id: 'Q8', kind: 'permission', label: 'Q8 XIII-17诸世边界试炼', chapter: 5, prerequisites: ['T05', 'XIII-17'] },
+  { id: 'XIII-18', kind: 'map', label: 'XIII-18 无量虚无海', chapter: 5, prerequisites: ['T05', 'Q8'] },
   { id: 'XIII-19', kind: 'map', label: 'XIII-19 被遗忘的诸世', chapter: 5, prerequisites: ['XIII-18'] },
   { id: 'XIII-20', kind: 'map', label: 'XIII-20 永恒寂静之地', chapter: 5, prerequisites: ['XIII-19'] },
-  { id: 'P04', kind: 'proof', label: 'P04 虚无证明', chapter: 5, prerequisites: ['XIII-20', 'Q8'] },
-  { id: 'DF_S06', kind: 'dao_fruit', label: 'DF_S06 (+28)', chapter: 5, prerequisites: ['XIII-20', 'Q8'] },
-  { id: 'T07', kind: 'stage', label: 'T07 超脱六重·照真', chapter: 5, prerequisites: ['T06', 'Q8', 'DF_S06', 'XIII-20'] },
+  { id: 'P04', kind: 'proof', label: 'P04 命运超脱证明', chapter: 5, prerequisites: ['XIII-20', 'Q8', 'T05'] },
+  { id: 'DF_S06', kind: 'dao_fruit', label: 'DF_S06 (+28)', chapter: 5, prerequisites: ['XIII-20', 'Q8', 'T05'] },
+  { id: 'T06', kind: 'stage', label: 'T06 超脱五重·破命', chapter: 5, prerequisites: ['T05', 'Q8', 'DF_S06', 'XIII-20'] },
+  { id: 'T07', kind: 'stage', label: 'T07 超脱六重·寂灭', chapter: 6, prerequisites: ['T06', 'Q8', 'XIII-20'] },
 
   // Chapter 6: 真我唯一 (XIII-21..24 reachable at T07 + Q8 -> DF_S07, DF_S08, Q9, P06 -> T08)
   { id: 'XIII-21', kind: 'map', label: 'XIII-21 万世真我镜海', chapter: 6, prerequisites: ['T07', 'Q8'] },

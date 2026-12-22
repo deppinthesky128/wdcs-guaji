@@ -1,0 +1,56 @@
+{
+  "scope": "XIII-18_LOCAL_ONLY",
+  "bands": [
+    {
+      "stability": 100,
+      "value": 100,
+      "band": "STABLE",
+      "label": "稳固（80~100）",
+      "combatPenaltyPct": 0,
+      "hazardExplorationPaused": false
+    },
+    {
+      "stability": 79,
+      "value": 79,
+      "band": "MILD_EROSION",
+      "label": "轻度侵蚀（60~79）",
+      "combatPenaltyPct": 5,
+      "hazardExplorationPaused": false
+    },
+    {
+      "stability": 59,
+      "value": 59,
+      "band": "MODERATE_EROSION",
+      "label": "中度侵蚀（40~59）",
+      "combatPenaltyPct": 10,
+      "hazardExplorationPaused": false
+    },
+    {
+      "stability": 39,
+      "value": 39,
+      "band": "SEVERE_EROSION",
+      "label": "重度侵蚀（20~39）",
+      "combatPenaltyPct": 20,
+      "hazardExplorationPaused": false
+    },
+    {
+      "stability": 19,
+      "value": 19,
+      "band": "CRITICAL_EVACUATION",
+      "label": "临界撤离（0~19）",
+      "combatPenaltyPct": 20,
+      "hazardExplorationPaused": true
+    }
+  ],
+  "evacuationTest": {
+    "before": 15,
+    "evacuationTriggered": false,
+    "after": 15
+  },
+  "offline72hSafeFloor": {
+    "elapsedHours": 72,
+    "cappedHours": 24,
+    "stabilityAfter": 40,
+    "meetsFloor40": true
+  }
+}

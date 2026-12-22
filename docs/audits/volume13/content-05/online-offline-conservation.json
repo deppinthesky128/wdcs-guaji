@@ -1,0 +1,8 @@
+{
+  "offlineCapHours": 24,
+  "testedElapsedHours": 72,
+  "existenceStabilitySafeFloor": 40,
+  "offlineStabilityAfter": 40,
+  "autoBreakthroughForbidden": true,
+  "onlineOnlyNodesRejectOffline": true
+}
