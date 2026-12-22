@@ -1,0 +1,356 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "presetAvailabilities": [
+    {
+      "presetId": "BP-01",
+      "name": "独断万古",
+      "primaryDaoId": "DAO-01",
+      "secondaryDaoIds": [
+        "DAO-03",
+        "DAO-05"
+      ],
+      "availability": {
+        "presetId": "BP-01",
+        "name": "独断万古",
+        "primaryDaoId": "DAO-01",
+        "secondaryDaoIds": [
+          "DAO-03",
+          "DAO-05"
+        ],
+        "recommendedFusionId": "FUS-B02",
+        "requiredAuthorityId": null,
+        "status": "BLOCKED_BY_DAO_LEVEL",
+        "reason": "需先修习 DAO-01、DAO-03、DAO-05 至 D1"
+      }
+    },
+    {
+      "presetId": "BP-02",
+      "name": "万古长生",
+      "primaryDaoId": "DAO-02",
+      "secondaryDaoIds": [
+        "DAO-07",
+        "DAO-04"
+      ],
+      "availability": {
+        "presetId": "BP-02",
+        "name": "万古长生",
+        "primaryDaoId": "DAO-02",
+        "secondaryDaoIds": [
+          "DAO-07",
+          "DAO-04"
+        ],
+        "recommendedFusionId": "FUS-B13",
+        "requiredAuthorityId": null,
+        "status": "BLOCKED_BY_DAO_LEVEL",
+        "reason": "需先修习 DAO-02、DAO-07、DAO-04 至 D1"
+      }
+    },
+    {
+      "presetId": "BP-03",
+      "name": "诸世归墟",
+      "primaryDaoId": "DAO-08",
+      "secondaryDaoIds": [
+        "DAO-03",
+        "DAO-06"
+      ],
+      "availability": {
+        "presetId": "BP-03",
+        "name": "诸世归墟",
+        "primaryDaoId": "DAO-08",
+        "secondaryDaoIds": [
+          "DAO-03",
+          "DAO-06"
+        ],
+        "recommendedFusionId": "FUS-B20",
+        "requiredAuthorityId": null,
+        "status": "BLOCKED_BY_DAO_LEVEL",
+        "reason": "需先修习 DAO-08、DAO-03、DAO-06 至 D1"
+      }
+    },
+    {
+      "presetId": "BP-04",
+      "name": "古今无界",
+      "primaryDaoId": "DAO-04",
+      "secondaryDaoIds": [
+        "DAO-05",
+        "DAO-06"
+      ],
+      "availability": {
+        "presetId": "BP-04",
+        "name": "古今无界",
+        "primaryDaoId": "DAO-04",
+        "secondaryDaoIds": [
+          "DAO-05",
+          "DAO-06"
+        ],
+        "recommendedFusionId": "FUS-B22",
+        "requiredAuthorityId": null,
+        "status": "BLOCKED_BY_DAO_LEVEL",
+        "reason": "需先修习 DAO-04、DAO-05、DAO-06 至 D1"
+      }
+    },
+    {
+      "presetId": "BP-05",
+      "name": "真我永恒",
+      "primaryDaoId": "DAO-06",
+      "secondaryDaoIds": [
+        "DAO-02",
+        "DAO-07"
+      ],
+      "availability": {
+        "presetId": "BP-05",
+        "name": "真我永恒",
+        "primaryDaoId": "DAO-06",
+        "secondaryDaoIds": [
+          "DAO-02",
+          "DAO-07"
+        ],
+        "recommendedFusionId": "FUS-B12",
+        "requiredAuthorityId": "AUTH-05",
+        "status": "BLOCKED_BY_DAO_LEVEL",
+        "reason": "需先修习 DAO-06、DAO-02、DAO-07 至 D1"
+      }
+    },
+    {
+      "presetId": "BP-06",
+      "name": "万道归一",
+      "primaryDaoId": "DAO-09",
+      "secondaryDaoIds": [
+        "DAO-08",
+        "DAO-07"
+      ],
+      "availability": {
+        "presetId": "BP-06",
+        "name": "万道归一",
+        "primaryDaoId": "DAO-09",
+        "secondaryDaoIds": [
+          "DAO-08",
+          "DAO-07"
+        ],
+        "recommendedFusionId": "FUS-B36",
+        "requiredAuthorityId": "AUTH-07",
+        "status": "BLOCKED_BY_DAO_LEVEL",
+        "reason": "需先修习 DAO-09、DAO-08、DAO-07 至 D1"
+      }
+    }
+  ],
+  "comparison": [
+    {
+      "presetId": "BP-01",
+      "name": "独断万古",
+      "primaryDaoId": "DAO-01",
+      "secondaryDaoIds": [
+        "DAO-03",
+        "DAO-05"
+      ],
+      "recommendedFusionId": "FUS-B02",
+      "availabilityStatus": "BLOCKED_BY_DAO_LEVEL",
+      "availabilityReason": "需先修习 DAO-01、DAO-03、DAO-05 至 D1",
+      "panel": {
+        "atk": 12522,
+        "def": 5743,
+        "maxHp": 130735,
+        "effectiveAttackIntervalSec": 0.56,
+        "overflowDamageBonusPct": 0,
+        "dmgReductionPct": 0.1
+      },
+      "combat": {
+        "targetId": "CB04",
+        "victory": true,
+        "durationSec": 77.84,
+        "averageDps": 25596.74,
+        "playerRemainingHp": 130443.32,
+        "dao02TotalHealed": 0,
+        "dao03LowHpBonusTriggers": 34,
+        "dao03HealSuppressedTotal": 61050,
+        "phasesTriggered": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      }
+    },
+    {
+      "presetId": "BP-02",
+      "name": "万古长生",
+      "primaryDaoId": "DAO-02",
+      "secondaryDaoIds": [
+        "DAO-07",
+        "DAO-04"
+      ],
+      "recommendedFusionId": "FUS-B13",
+      "availabilityStatus": "BLOCKED_BY_DAO_LEVEL",
+      "availabilityReason": "需先修习 DAO-02、DAO-07、DAO-04 至 D1",
+      "panel": {
+        "atk": 10984,
+        "def": 6546,
+        "maxHp": 171838,
+        "effectiveAttackIntervalSec": 0.56,
+        "overflowDamageBonusPct": 0,
+        "dmgReductionPct": 0.2
+      },
+      "combat": {
+        "targetId": "CB04",
+        "victory": true,
+        "durationSec": 117.6,
+        "averageDps": 19270.83,
+        "playerRemainingHp": 171838,
+        "dao02TotalHealed": 43733.23,
+        "dao03LowHpBonusTriggers": 0,
+        "dao03HealSuppressedTotal": 0,
+        "phasesTriggered": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      }
+    },
+    {
+      "presetId": "BP-03",
+      "name": "诸世归墟",
+      "primaryDaoId": "DAO-08",
+      "secondaryDaoIds": [
+        "DAO-03",
+        "DAO-06"
+      ],
+      "recommendedFusionId": "FUS-B20",
+      "availabilityStatus": "BLOCKED_BY_DAO_LEVEL",
+      "availabilityReason": "需先修习 DAO-08、DAO-03、DAO-06 至 D1",
+      "panel": {
+        "atk": 11863,
+        "def": 5743,
+        "maxHp": 130735,
+        "effectiveAttackIntervalSec": 0.72,
+        "overflowDamageBonusPct": 0,
+        "dmgReductionPct": 0.1
+      },
+      "combat": {
+        "targetId": "CB04",
+        "victory": true,
+        "durationSec": 113.76,
+        "averageDps": 18140.6,
+        "playerRemainingHp": 130735,
+        "dao02TotalHealed": 0,
+        "dao03LowHpBonusTriggers": 40,
+        "dao03HealSuppressedTotal": 91575,
+        "phasesTriggered": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      }
+    },
+    {
+      "presetId": "BP-04",
+      "name": "古今无界",
+      "primaryDaoId": "DAO-04",
+      "secondaryDaoIds": [
+        "DAO-05",
+        "DAO-06"
+      ],
+      "recommendedFusionId": "FUS-B22",
+      "availabilityStatus": "BLOCKED_BY_DAO_LEVEL",
+      "availabilityReason": "需先修习 DAO-04、DAO-05、DAO-06 至 D1",
+      "panel": {
+        "atk": 10984,
+        "def": 5743,
+        "maxHp": 130735,
+        "effectiveAttackIntervalSec": 0.35,
+        "overflowDamageBonusPct": 0.125,
+        "dmgReductionPct": 0.1
+      },
+      "combat": {
+        "targetId": "CB04",
+        "victory": true,
+        "durationSec": 60.9,
+        "averageDps": 36149.43,
+        "playerRemainingHp": 130735,
+        "dao02TotalHealed": 0,
+        "dao03LowHpBonusTriggers": 0,
+        "dao03HealSuppressedTotal": 0,
+        "phasesTriggered": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      }
+    },
+    {
+      "presetId": "BP-05",
+      "name": "真我永恒",
+      "primaryDaoId": "DAO-06",
+      "secondaryDaoIds": [
+        "DAO-02",
+        "DAO-07"
+      ],
+      "recommendedFusionId": "FUS-B12",
+      "availabilityStatus": "BLOCKED_BY_DAO_LEVEL",
+      "availabilityReason": "需先修习 DAO-06、DAO-02、DAO-07 至 D1",
+      "panel": {
+        "atk": 10984,
+        "def": 6432,
+        "maxHp": 155208,
+        "effectiveAttackIntervalSec": 0.72,
+        "overflowDamageBonusPct": 0,
+        "dmgReductionPct": 0.18
+      },
+      "combat": {
+        "targetId": "CB04",
+        "victory": true,
+        "durationSec": 151.2,
+        "averageDps": 14988.43,
+        "playerRemainingHp": 155208,
+        "dao02TotalHealed": 45826.71,
+        "dao03LowHpBonusTriggers": 0,
+        "dao03HealSuppressedTotal": 0,
+        "phasesTriggered": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      }
+    },
+    {
+      "presetId": "BP-06",
+      "name": "万道归一",
+      "primaryDaoId": "DAO-09",
+      "secondaryDaoIds": [
+        "DAO-08",
+        "DAO-07"
+      ],
+      "recommendedFusionId": "FUS-B36",
+      "availabilityStatus": "BLOCKED_BY_DAO_LEVEL",
+      "availabilityReason": "需先修习 DAO-09、DAO-08、DAO-07 至 D1",
+      "panel": {
+        "atk": 12082,
+        "def": 6202,
+        "maxHp": 152436,
+        "effectiveAttackIntervalSec": 0.72,
+        "overflowDamageBonusPct": 0,
+        "dmgReductionPct": 0.1
+      },
+      "combat": {
+        "targetId": "CB04",
+        "victory": true,
+        "durationSec": 125.28,
+        "averageDps": 17572.64,
+        "playerRemainingHp": 152436,
+        "dao02TotalHealed": 0,
+        "dao03LowHpBonusTriggers": 0,
+        "dao03HealSuppressedTotal": 0,
+        "phasesTriggered": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      }
+    }
+  ]
+}

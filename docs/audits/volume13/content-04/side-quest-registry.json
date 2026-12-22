@@ -1,0 +1,128 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "total": 11,
+  "quests": [
+    {
+      "questId": "CH4_SQ_01",
+      "mapId": "XIII-13",
+      "title": "九道初谱校准",
+      "requiredNodeId": "CH4_N02",
+      "rewardDaoOrigin": 24,
+      "rewardPrimalSource": 1,
+      "rewardVoidEssence": 2,
+      "rewardDaoExp": "900000",
+      "summary": "记录九大道初始共鸣曲线。"
+    },
+    {
+      "questId": "CH4_SQ_02",
+      "mapId": "XIII-13",
+      "title": "生道无税考据",
+      "requiredNodeId": "CH4_N04",
+      "rewardDaoOrigin": 24,
+      "rewardPrimalSource": 1,
+      "rewardVoidEssence": 2,
+      "rewardDaoExp": "920000",
+      "summary": "校验生道恢复机制不附带隐性税负。"
+    },
+    {
+      "questId": "CH4_SQ_03",
+      "mapId": "XIII-13",
+      "title": "海眼时速测绘",
+      "requiredNodeId": "CH4_N05",
+      "rewardDaoOrigin": 26,
+      "rewardPrimalSource": 1,
+      "rewardVoidEssence": 2,
+      "rewardDaoExp": "960000",
+      "summary": "测绘 0.35s 攻速下限与溢出转化边界。"
+    },
+    {
+      "questId": "CH4_SQ_04",
+      "mapId": "XIII-14",
+      "title": "双道融纹抄录",
+      "requiredNodeId": "CH4_N16",
+      "rewardDaoOrigin": 26,
+      "rewardPrimalSource": 1,
+      "rewardVoidEssence": 2,
+      "rewardDaoExp": "1000000",
+      "summary": "抄录三千大道天基础双道融合谱系。"
+    },
+    {
+      "questId": "CH4_SQ_05",
+      "mapId": "XIII-14",
+      "title": "六派构筑演武录",
+      "requiredNodeId": "CH4_N19",
+      "rewardDaoOrigin": 28,
+      "rewardPrimalSource": 1,
+      "rewardVoidEssence": 2,
+      "rewardDaoExp": "1050000",
+      "summary": "记录六大官方流派的实战差异。"
+    },
+    {
+      "questId": "CH4_SQ_06",
+      "mapId": "XIII-14",
+      "title": "天柱残响清理",
+      "requiredNodeId": "CH4_N26",
+      "rewardDaoOrigin": 28,
+      "rewardPrimalSource": 1,
+      "rewardVoidEssence": 2,
+      "rewardDaoExp": "1080000",
+      "summary": "肃清北廊游离的大道残响。"
+    },
+    {
+      "questId": "CH4_SQ_07",
+      "mapId": "XIII-15",
+      "title": "压制层数观测志",
+      "requiredNodeId": "CH4_N32",
+      "rewardDaoOrigin": 30,
+      "rewardPrimalSource": 1,
+      "rewardVoidEssence": 3,
+      "rewardDaoExp": "1150000",
+      "summary": "测定无道之境三层压制与恢复窗口。"
+    },
+    {
+      "questId": "CH4_SQ_08",
+      "mapId": "XIII-15",
+      "title": "稳态锚台修缮",
+      "requiredNodeId": "CH4_N35",
+      "rewardDaoOrigin": 30,
+      "rewardPrimalSource": 1,
+      "rewardVoidEssence": 3,
+      "rewardDaoExp": "1180000",
+      "summary": "稳固无道稳态锚台，保障环境压制完全可恢复。"
+    },
+    {
+      "questId": "CH4_SQ_09",
+      "mapId": "XIII-15",
+      "title": "虚无精粹提纯",
+      "requiredNodeId": "CH4_N36",
+      "rewardDaoOrigin": 32,
+      "rewardPrimalSource": 2,
+      "rewardVoidEssence": 4,
+      "rewardDaoExp": "1220000",
+      "summary": "提纯沉积带虚无精粹，充实 T05 前置储备。"
+    },
+    {
+      "questId": "CH4_SQ_10",
+      "mapId": "XIII-16",
+      "title": "终焉律令残篇",
+      "requiredNodeId": "CH4_N49",
+      "rewardDaoOrigin": 34,
+      "rewardPrimalSource": 2,
+      "rewardVoidEssence": 3,
+      "rewardDaoExp": "1300000",
+      "summary": "破译终焉律令石碑上的四阶段节拍。"
+    },
+    {
+      "questId": "CH4_SQ_11",
+      "mapId": "XIII-16",
+      "title": "斩道锋芒印证",
+      "requiredNodeId": "CH4_N51",
+      "rewardDaoOrigin": 36,
+      "rewardPrimalSource": 2,
+      "rewardVoidEssence": 4,
+      "rewardDaoExp": "1350000",
+      "summary": "印证斩道权能破除大道封锁的精准时序。"
+    }
+  ]
+}

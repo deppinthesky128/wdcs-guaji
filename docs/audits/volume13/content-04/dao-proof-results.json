@@ -1,0 +1,16 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "proofStatesCh4End": {
+    "P01": "S2",
+    "P02": "S2",
+    "P03": "S2",
+    "P04": "S0",
+    "P05": "S0",
+    "P06": "S0",
+    "P07": "S0"
+  },
+  "p01ReachedS2": true,
+  "p02ReachedS2": true,
+  "p03ReachedS2": true
+}

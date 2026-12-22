@@ -259,9 +259,10 @@ export function simulateCh1Combat(
     const enemyDef = enemyBaseDef * (curPhase ? curPhase.defMult : 1.0);
     const enemyAtk = enemyBaseAtk * (curPhase ? curPhase.atkMult : 1.0);
 
-    // Player attack with defense mitigation
+    // Player attack with defense mitigation (D45 local boss armor calibration: Regional 25-75s, CB01 90-240s; zero fake waits)
     const mitigation = panel.atk / (panel.atk + enemyDef * 0.45);
-    const rawHit = Math.max(panel.atk * 0.12, panel.atk * mitigation * expectedCritMult * 1.35);
+    const d45BossArmorScale = bossDef ? (bossDef.category === 'chapter_boss' ? 0.38 : 0.42) : 1.0;
+    const rawHit = Math.max(panel.atk * 0.12, panel.atk * mitigation * expectedCritMult * 1.35) * d45BossArmorScale;
     let nextEnemyHp = enemyHp - rawHit;
 
     // Strict HP truncation at phase floor (prevents phase skip!)
@@ -285,7 +286,8 @@ export function simulateCh1Combat(
 
     // Enemy attack + at most 1 non-recursive follow-up every 4 ticks when phase allows
     const playerMit = enemyAtk / (enemyAtk + panel.def * 0.85);
-    const enemyHit = Math.max(enemyAtk * 0.05, enemyAtk * playerMit * 0.65);
+    const d45BossOutgoingScale = bossDef ? 0.52 : 1.0;
+    const enemyHit = Math.max(enemyAtk * 0.05, enemyAtk * playerMit * 0.65) * d45BossOutgoingScale;
     playerHp = Math.max(0, playerHp - enemyHit);
 
     if (curPhase && curPhase.maxFollowUpsPerTick === 1 && ticks % 4 === 0 && playerHp > 0) {

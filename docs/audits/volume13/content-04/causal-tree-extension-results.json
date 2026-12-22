@@ -1,0 +1,25 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "openCausalBranchIds": [
+    "CT-B01",
+    "CT-B02",
+    "CT-B03",
+    "CT-B04",
+    "CT-B05"
+  ],
+  "lockedCausalBranchIds": [
+    "CT-B06",
+    "CT-B07"
+  ],
+  "ctB04UnlockedInStdRun": false,
+  "branchStages": {
+    "CT-B01": 6,
+    "CT-B02": 0,
+    "CT-B03": 0,
+    "CT-B04": 0,
+    "CT-B05": 0,
+    "CT-B06": 0,
+    "CT-B07": 0
+  }
+}

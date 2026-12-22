@@ -90,8 +90,8 @@ const CH3_BOSSES_LIST: V13Ch3BossDef[] = [
     name: '因果潮汐使',
     isChapterBoss: false,
     requiredPermission: 'Q4',
-    hp: 96000,
-    atk: 3450,
+    hp: 275000,
+    atk: 2600,
     def: 1950,
     attackIntervalSec: 1.45,
     phases: Object.freeze([
@@ -111,8 +111,8 @@ const CH3_BOSSES_LIST: V13Ch3BossDef[] = [
     name: '命运织主',
     isChapterBoss: false,
     requiredPermission: 'Q4',
-    hp: 108000,
-    atk: 3580,
+    hp: 280000,
+    atk: 2700,
     def: 2050,
     attackIntervalSec: 1.4,
     phases: Object.freeze([
@@ -132,8 +132,8 @@ const CH3_BOSSES_LIST: V13Ch3BossDef[] = [
     name: '轮回引渡者',
     isChapterBoss: false,
     requiredPermission: 'Q4',
-    hp: 118000,
-    atk: 3680,
+    hp: 310000,
+    atk: 2800,
     def: 2120,
     attackIntervalSec: 1.4,
     phases: Object.freeze([
@@ -153,8 +153,8 @@ const CH3_BOSSES_LIST: V13Ch3BossDef[] = [
     name: '因果执掌者',
     isChapterBoss: true,
     requiredPermission: 'Q5',
-    hp: 142000,
-    atk: 3820,
+    hp: 1050000,
+    atk: 2450,
     def: 2220,
     attackIntervalSec: 1.35,
     phases: Object.freeze([

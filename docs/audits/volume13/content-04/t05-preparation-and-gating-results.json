@@ -1,0 +1,126 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "requiredCostR2": {
+    "dao_origin": 400,
+    "primal_source": 30,
+    "void_essence": 50,
+    "copperFee": 6000,
+    "daoFruitRequired": 120,
+    "requiredPermission": "Q7"
+  },
+  "stdPreparation": {
+    "currentRealmStage": "T04",
+    "targetFutureStage": "T05",
+    "breakthroughAllowedInContent04": false,
+    "blockedReasonCode": "ERR_CH4_T05_BLOCKED_UNTIL_CONTENT_05",
+    "required": {
+      "dao_origin": 400,
+      "primal_source": 30,
+      "void_essence": 50,
+      "copperFee": 6000,
+      "daoFruitRequired": 120,
+      "requiredPermission": "Q7"
+    },
+    "actual": {
+      "dao_origin": 4608,
+      "primal_source": 163,
+      "void_essence": 251,
+      "copper": 500000,
+      "daoFruitCount": 126,
+      "authorityTier": "Q7",
+      "proofs": {
+        "P01": "S2",
+        "P02": "S2",
+        "P03": "S2"
+      }
+    },
+    "checks": {
+      "daoOriginReady": true,
+      "primalReady": true,
+      "voidReady": true,
+      "copperReady": true,
+      "daoFruitReady": true,
+      "permissionReady": true,
+      "proofsReady": true
+    },
+    "prefixReadyForContent05": true
+  },
+  "minPreparation": {
+    "currentRealmStage": "T04",
+    "targetFutureStage": "T05",
+    "breakthroughAllowedInContent04": false,
+    "blockedReasonCode": "ERR_CH4_T05_BLOCKED_UNTIL_CONTENT_05",
+    "required": {
+      "dao_origin": 400,
+      "primal_source": 30,
+      "void_essence": 50,
+      "copperFee": 6000,
+      "daoFruitRequired": 120,
+      "requiredPermission": "Q7"
+    },
+    "actual": {
+      "dao_origin": 3931,
+      "primal_source": 132,
+      "void_essence": 181,
+      "copper": 120000,
+      "daoFruitCount": 126,
+      "authorityTier": "Q7",
+      "proofs": {
+        "P01": "S2",
+        "P02": "S2",
+        "P03": "S2"
+      }
+    },
+    "checks": {
+      "daoOriginReady": true,
+      "primalReady": true,
+      "voidReady": true,
+      "copperReady": true,
+      "daoFruitReady": true,
+      "permissionReady": true,
+      "proofsReady": true
+    },
+    "prefixReadyForContent05": true
+  },
+  "deepPreparation": {
+    "currentRealmStage": "T04",
+    "targetFutureStage": "T05",
+    "breakthroughAllowedInContent04": false,
+    "blockedReasonCode": "ERR_CH4_T05_BLOCKED_UNTIL_CONTENT_05",
+    "required": {
+      "dao_origin": 400,
+      "primal_source": 30,
+      "void_essence": 50,
+      "copperFee": 6000,
+      "daoFruitRequired": 120,
+      "requiredPermission": "Q7"
+    },
+    "actual": {
+      "dao_origin": 4298,
+      "primal_source": 153,
+      "void_essence": 243,
+      "copper": 1200000,
+      "daoFruitCount": 126,
+      "authorityTier": "Q7",
+      "proofs": {
+        "P01": "S2",
+        "P02": "S2",
+        "P03": "S2"
+      }
+    },
+    "checks": {
+      "daoOriginReady": true,
+      "primalReady": true,
+      "voidReady": true,
+      "copperReady": true,
+      "daoFruitReady": true,
+      "permissionReady": true,
+      "proofsReady": true
+    },
+    "prefixReadyForContent05": true
+  },
+  "t05AttemptBlocked": true,
+  "t05ErrorCode": "ERR_CH4_T05_BLOCKED_UNTIL_CONTENT_05",
+  "realmStageRemainsT04": true
+}

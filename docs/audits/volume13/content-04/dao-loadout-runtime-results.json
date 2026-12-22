@@ -1,0 +1,50 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "primaryWeightPct": 100,
+  "secondaryWeightPct": 35,
+  "maxSecondarySlots": 2,
+  "maxActiveFusions": 1,
+  "nonCombatSwitchOk": true,
+  "previewEffects": {
+    "activeSlotsCount": 3,
+    "fullNineStackingProhibited": true,
+    "primaryEffect": {
+      "daoId": "DAO-01",
+      "slotRole": "primary",
+      "effectivenessRatio": 1,
+      "level": 1,
+      "primaryStatBonusPct": 4,
+      "specialRuleParams": {}
+    },
+    "secondaryEffects": [
+      {
+        "daoId": "DAO-03",
+        "slotRole": "secondary",
+        "effectivenessRatio": 0.35,
+        "level": 1,
+        "primaryStatBonusPct": 1.4,
+        "specialRuleParams": {
+          "lowHpThresholdPct": 25,
+          "lowHpDamageBonusPct": 8.75,
+          "healSuppressionCapPct": 30,
+          "canSkipBossPhase": false
+        }
+      },
+      {
+        "daoId": "DAO-05",
+        "slotRole": "secondary",
+        "effectivenessRatio": 0.35,
+        "level": 1,
+        "primaryStatBonusPct": 1.4,
+        "specialRuleParams": {}
+      }
+    ],
+    "fusionEffect": null,
+    "totalPrimaryStatBonusPct": 6.8
+  },
+  "inCombatSwitchBlocked": true,
+  "inCombatErrorCode": "ERR_V13_BUILD_SWITCH_LOCKED_IN_COMBAT",
+  "threeSecondaryBlocked": true,
+  "threeSecondaryErrorCode": "ERR_V13_BUILD_MAX_TWO_SECONDARY"
+}

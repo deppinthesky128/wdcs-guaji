@@ -1,0 +1,13 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "ch4EndQualifications": {
+    "AUTH-03": 4,
+    "AUTH-01": 4,
+    "AUTH-02": 2,
+    "AUTH-04": 1
+  },
+  "auth01UpgradeAfterCh4Ok": false,
+  "auth01LevelAfterUpgrade": 0,
+  "auth05PrematureGrantBlocked": true
+}

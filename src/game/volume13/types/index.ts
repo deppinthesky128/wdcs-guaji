@@ -333,6 +333,30 @@ export interface V13Ch3ContentState {
   recentLogs: string[];
 }
 
+export interface V13Ch4ContentState {
+  unlockedMapIds: ('XIII-13' | 'XIII-14' | 'XIII-15' | 'XIII-16')[];
+  activeMapId: 'XIII-13' | 'XIII-14' | 'XIII-15' | 'XIII-16';
+  completedNodeIds: string[];
+  completedMainQuestIds: string[];
+  completedSideQuestIds: string[];
+  triggeredHiddenEventIds: string[];
+  repeatableEventCounts: Record<string, number>;
+  defeatedMonsterCounts: Record<string, number>;
+  defeatedBossCounts: Record<string, number>;
+  optionalSinkPurchases: Record<string, number>;
+  daoConstructInitialized: boolean;
+  fusionSystemUnlockedInCh4: boolean;
+  suppressionStackCount: number;
+  suppressionRecoveredCount: number;
+  daoEndTrialCompleted: boolean;
+  dfS05SubItemsCompleted: string[];
+  t05PrepChecked: boolean;
+  chapterClosed: boolean;
+  lastOfflineSettledAt: number;
+  lastAutoExploreStrategy: V13AutoExploreStrategyId;
+  recentLogs: string[];
+}
+
 export interface V13QuarantineRecord {
   quarantined: boolean;
   reason: string | null;
@@ -441,6 +465,7 @@ export interface Volume13State {
   ch1Content?: V13Ch1ContentState;
   ch2Content?: V13Ch2ContentState;
   ch3Content?: V13Ch3ContentState;
+  ch4Content?: V13Ch4ContentState;
   quarantine?: V13QuarantineRecord;
 }
 

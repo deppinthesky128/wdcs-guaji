@@ -757,7 +757,7 @@ export function completeCh3CausalConvergeAndGrantQ5(
         applyStateMutation: (draft) => {
           const c = ensureCh3Draft(draft);
           c.causalConvergeTrialCompleted = true;
-          appendLog(c, '完成 XIII-12 因果收束试炼，正式取得 Q5 权限与断因 A2/A4 资格。');
+          appendLog(c, '完成 XIII-12 因果收束试炼，正式取得 Q5 权限与断因 A2 资格（断因 A4 资格须至第五篇 XIII-20 取得）。');
         },
       },
       req.persistenceAdapter,
@@ -769,23 +769,23 @@ export function completeCh3CausalConvergeAndGrantQ5(
     cur = trialTx.state;
   }
 
-  // D41: XIII-12 grants AUTH-02 (断因) A2 & A4 qualification (zero free levels)
-  const qAuth02A4 = grantV13AuthorityQualificationTier(cur, {
+  // D44: XIII-12 legally grants AUTH-02 (断因) A2 qualification ONLY (A4 is strictly at XIII-20 / Q8)
+  const qAuth02A2 = grantV13AuthorityQualificationTier(cur, {
     authorityId: 'AUTH-02',
-    tier: 4,
+    tier: 2,
     sourceEventId: 'EVT_V13_Q5_XIII12_CAUSAL_CONVERGE',
-    txId: `${req.txPrefix}_AUTH02_A4_QUAL`,
+    txId: `${req.txPrefix}_AUTH02_A2_QUAL`,
     timestamp: req.timestamp + 3,
     persistenceAdapter: req.persistenceAdapter,
   });
-  if (qAuth02A4.ok) cur = qAuth02A4.state;
+  if (qAuth02A2.ok) cur = qAuth02A2.state;
 
   return {
     ok: true,
     errorCode: null,
     errorDetail: null,
     state: cur,
-    summary: '完成 XIII-12 因果收束试炼，取得 Q5 权限与断因 A2/A4 研究资格',
+    summary: '完成 XIII-12 因果收束试炼，取得 Q5 权限与断因 A2 研究资格',
   };
 }
 

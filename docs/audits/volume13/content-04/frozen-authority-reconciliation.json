@@ -1,0 +1,791 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "totalCanonicalMaps": 40,
+  "officialMapContracts": 32,
+  "hiddenMapEntries": 8,
+  "reconstructedWorlds": 6,
+  "nineDaosCount": 9,
+  "basicFusionsCount": 36,
+  "advancedFusionsCount": 12,
+  "officialBuildPresetsCount": 6,
+  "ch4OpenMaps": [
+    {
+      "mapId": "XIII-13",
+      "canonicalName": "万道起源之海",
+      "gate": {
+        "allowed": true,
+        "status": "OPEN",
+        "stageId": "CONTENT-04",
+        "mapKind": "official",
+        "rewardMintingAllowed": true,
+        "reason": "OPEN"
+      }
+    },
+    {
+      "mapId": "XIII-14",
+      "canonicalName": "三千大道天",
+      "gate": {
+        "allowed": true,
+        "status": "OPEN",
+        "stageId": "CONTENT-04",
+        "mapKind": "official",
+        "rewardMintingAllowed": true,
+        "reason": "OPEN"
+      }
+    },
+    {
+      "mapId": "XIII-15",
+      "canonicalName": "无道之境",
+      "gate": {
+        "allowed": true,
+        "status": "OPEN",
+        "stageId": "CONTENT-04",
+        "mapKind": "official",
+        "rewardMintingAllowed": true,
+        "reason": "OPEN"
+      }
+    },
+    {
+      "mapId": "XIII-16",
+      "canonicalName": "大道终焉",
+      "gate": {
+        "allowed": true,
+        "status": "OPEN",
+        "stageId": "CONTENT-04",
+        "mapKind": "official",
+        "rewardMintingAllowed": true,
+        "reason": "OPEN"
+      }
+    }
+  ],
+  "ch5To8Locked": [
+    {
+      "stageId": "CONTENT-05",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-05",
+        "mapKind": "official",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "CONTENT-05 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章节内容或发放章节奖励。"
+      }
+    },
+    {
+      "stageId": "CONTENT-06",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-06",
+        "mapKind": "official",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "CONTENT-06 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章节内容或发放章节奖励。"
+      }
+    },
+    {
+      "stageId": "CONTENT-07",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-07",
+        "mapKind": "official",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "CONTENT-07 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章节内容或发放章节奖励。"
+      }
+    },
+    {
+      "stageId": "CONTENT-08",
+      "gate": {
+        "allowed": false,
+        "status": "PENDING_CONTENT",
+        "stageId": "CONTENT-08",
+        "mapKind": "official",
+        "rewardMintingAllowed": false,
+        "errorCode": "ERR_CONTENT_PENDING",
+        "reason": "CONTENT-08 处于 PENDING_CONTENT 状态，当前阶段禁止提前开放章节内容或发放章节奖励。"
+      }
+    }
+  ],
+  "contentIntegrationContracts": [
+    {
+      "chapterNumber": 1,
+      "stageId": "CONTENT-01",
+      "title": "第一篇·高原余烬",
+      "officialMaps": [
+        {
+          "mapId": "XIII-01",
+          "name": "高原寂灭之墟",
+          "unlockStage": "T00"
+        },
+        {
+          "mapId": "XIII-02",
+          "name": "黑暗祭坛残界",
+          "unlockStage": "T00"
+        },
+        {
+          "mapId": "XIII-03",
+          "name": "万古无声之地",
+          "unlockStage": "T00"
+        },
+        {
+          "mapId": "XIII-04",
+          "name": "铜棺遗迹",
+          "unlockStage": "T00"
+        }
+      ],
+      "mapIds": [
+        "XIII-01",
+        "XIII-02",
+        "XIII-03",
+        "XIII-04"
+      ],
+      "associatedHiddenMapIds": [],
+      "explorationNodeBudget": 48,
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 9,
+      "hiddenEventBudget": 4,
+      "repeatableEventBudget": 5,
+      "regularMonsterBudget": 15,
+      "bossIds": [
+        "RB01",
+        "RB02",
+        "RB03",
+        "CB01"
+      ],
+      "fb01LocatedHere": false,
+      "rb24OptionalTrialHere": false,
+      "permissionEvents": [
+        "V13_FORMAL_ENTRY(Q0)",
+        "EVT_V13_Q1_CH1_CORE_RESEARCH(Q1)"
+      ],
+      "proofEvents": [],
+      "daoFruitSources": [
+        "DF_S01(+26)"
+      ],
+      "resourceSources": [
+        "dao_origin",
+        "primal_source"
+      ],
+      "realmPrerequisite": "T00",
+      "permissionPrerequisite": "Q0",
+      "nextChapterUnlockCondition": "完成第一篇核心研究(Q1)、突破T01并击败章节首领CB01原初残念",
+      "formalDataSources": [
+        "FROZEN-01/content-registry.json",
+        "FROZEN-01/permission-matrix.json",
+        "FROZEN-01/boss-registry.json"
+      ],
+      "targetSystems": [
+        "entry_ritual",
+        "overview_q0",
+        "worlds_atlas_q0",
+        "ch1_core_research_q1",
+        "dao_exp_curve"
+      ],
+      "status": "OPEN",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": true,
+      "rewardMintingAllowed": true
+    },
+    {
+      "chapterNumber": 2,
+      "stageId": "CONTENT-02",
+      "title": "第二篇·万古岁月",
+      "officialMaps": [
+        {
+          "mapId": "XIII-05",
+          "name": "岁月长河彼岸",
+          "unlockStage": "T01"
+        },
+        {
+          "mapId": "XIII-06",
+          "name": "太古纪元源头",
+          "unlockStage": "T01"
+        },
+        {
+          "mapId": "XIII-07",
+          "name": "当世诸天投影",
+          "unlockStage": "T01"
+        },
+        {
+          "mapId": "XIII-08",
+          "name": "未至之世",
+          "unlockStage": "T01"
+        }
+      ],
+      "mapIds": [
+        "XIII-05",
+        "XIII-06",
+        "XIII-07",
+        "XIII-08"
+      ],
+      "associatedHiddenMapIds": [
+        "XIII-H01"
+      ],
+      "explorationNodeBudget": 56,
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 10,
+      "hiddenEventBudget": 5,
+      "repeatableEventBudget": 5,
+      "regularMonsterBudget": 15,
+      "bossIds": [
+        "RB04",
+        "RB05",
+        "RB06",
+        "CB02"
+      ],
+      "fb01LocatedHere": false,
+      "rb24OptionalTrialHere": false,
+      "permissionEvents": [
+        "EVT_V13_Q2_XIII05_TIME_ANCHOR(Q2)",
+        "EVT_V13_Q3_XIII08_TIME_TRIAL(Q3)"
+      ],
+      "proofEvents": [
+        "EVT_PROOF_P03_S1",
+        "EVT_PROOF_P03_S2"
+      ],
+      "daoFruitSources": [
+        "DF_S02(+26)"
+      ],
+      "resourceSources": [
+        "dao_origin",
+        "time_crystal"
+      ],
+      "realmPrerequisite": "T01",
+      "permissionPrerequisite": "Q1",
+      "nextChapterUnlockCondition": "完成XIII-05岁月锚点(Q2)、XIII-08岁月试炼(Q3)并突破T02",
+      "formalDataSources": [
+        "FROZEN-01/content-registry.json",
+        "FROZEN-01/world-exploration.json",
+        "FROZEN-01/proof-registry.json"
+      ],
+      "targetSystems": [
+        "world_state_branch",
+        "anchor_growth",
+        "dao_hall"
+      ],
+      "status": "OPEN",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": true,
+      "rewardMintingAllowed": true
+    },
+    {
+      "chapterNumber": 3,
+      "stageId": "CONTENT-03",
+      "title": "第三篇·诸世因果",
+      "officialMaps": [
+        {
+          "mapId": "XIII-09",
+          "name": "万界因果海",
+          "unlockStage": "T02"
+        },
+        {
+          "mapId": "XIII-10",
+          "name": "命运交汇之地",
+          "unlockStage": "T02"
+        },
+        {
+          "mapId": "XIII-11",
+          "name": "无尽轮回天",
+          "unlockStage": "T02"
+        },
+        {
+          "mapId": "XIII-12",
+          "name": "因果尽头",
+          "unlockStage": "T02"
+        }
+      ],
+      "mapIds": [
+        "XIII-09",
+        "XIII-10",
+        "XIII-11",
+        "XIII-12"
+      ],
+      "associatedHiddenMapIds": [
+        "XIII-H02"
+      ],
+      "explorationNodeBudget": 64,
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 12,
+      "hiddenEventBudget": 6,
+      "repeatableEventBudget": 5,
+      "regularMonsterBudget": 15,
+      "bossIds": [
+        "RB07",
+        "RB08",
+        "RB09",
+        "CB03"
+      ],
+      "fb01LocatedHere": false,
+      "rb24OptionalTrialHere": false,
+      "permissionEvents": [
+        "EVT_V13_Q4_XIII09_CAUSAL_TREE(Q4)",
+        "EVT_V13_Q5_XIII12_CAUSAL_CONVERGE(Q5)"
+      ],
+      "proofEvents": [
+        "EVT_PROOF_P02_S1",
+        "EVT_PROOF_P02_S2"
+      ],
+      "daoFruitSources": [
+        "DF_S03(+26)",
+        "DF_S04(+20)"
+      ],
+      "resourceSources": [
+        "dao_origin",
+        "karma_shard",
+        "time_crystal"
+      ],
+      "realmPrerequisite": "T02",
+      "permissionPrerequisite": "Q3",
+      "nextChapterUnlockCondition": "完成XIII-09因果树(Q4)、XIII-12因果收束(Q5)并突破T04",
+      "formalDataSources": [
+        "FROZEN-01/content-registry.json",
+        "FROZEN-01/causal-tree.json",
+        "FROZEN-01/proof-registry.json"
+      ],
+      "targetSystems": [
+        "causal_tree",
+        "authority_hall",
+        "auto_authority"
+      ],
+      "status": "OPEN",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": true,
+      "rewardMintingAllowed": true
+    },
+    {
+      "chapterNumber": 4,
+      "stageId": "CONTENT-04",
+      "title": "第四篇·大道尽头",
+      "officialMaps": [
+        {
+          "mapId": "XIII-13",
+          "name": "万道起源之海",
+          "unlockStage": "T04"
+        },
+        {
+          "mapId": "XIII-14",
+          "name": "三千大道天",
+          "unlockStage": "T04"
+        },
+        {
+          "mapId": "XIII-15",
+          "name": "无道之境",
+          "unlockStage": "T04"
+        },
+        {
+          "mapId": "XIII-16",
+          "name": "大道终焉",
+          "unlockStage": "T04"
+        }
+      ],
+      "mapIds": [
+        "XIII-13",
+        "XIII-14",
+        "XIII-15",
+        "XIII-16"
+      ],
+      "associatedHiddenMapIds": [
+        "XIII-H03"
+      ],
+      "explorationNodeBudget": 64,
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 11,
+      "hiddenEventBudget": 5,
+      "repeatableEventBudget": 5,
+      "regularMonsterBudget": 15,
+      "bossIds": [
+        "RB10",
+        "RB11",
+        "RB12",
+        "CB04"
+      ],
+      "fb01LocatedHere": false,
+      "rb24OptionalTrialHere": false,
+      "permissionEvents": [
+        "EVT_V13_Q6_XIII13_DAO_CONSTRUCT(Q6)",
+        "EVT_V13_Q7_XIII16_DAO_TRIAL(Q7)"
+      ],
+      "proofEvents": [
+        "EVT_PROOF_P01_S1",
+        "EVT_PROOF_P01_S2"
+      ],
+      "daoFruitSources": [
+        "DF_S05(+28)"
+      ],
+      "resourceSources": [
+        "dao_origin",
+        "void_essence",
+        "primal_source"
+      ],
+      "realmPrerequisite": "T04",
+      "permissionPrerequisite": "Q5",
+      "nextChapterUnlockCondition": "完成XIII-13大道构筑(Q6)、XIII-16大道试炼(Q7)并准备T05突破前置（T05正式突破于第五篇开放）",
+      "formalDataSources": [
+        "FROZEN-01/content-registry.json",
+        "FROZEN-01/dao-registry.json",
+        "FROZEN-01/fusion-registry.json"
+      ],
+      "targetSystems": [
+        "dao_hall",
+        "fusion_research",
+        "build_presets",
+        "true_self_hall"
+      ],
+      "status": "OPEN",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": true,
+      "rewardMintingAllowed": true
+    },
+    {
+      "chapterNumber": 5,
+      "stageId": "CONTENT-05",
+      "title": "第五篇·诸世之外",
+      "officialMaps": [
+        {
+          "mapId": "XIII-17",
+          "name": "诸世边界",
+          "unlockStage": "T05"
+        },
+        {
+          "mapId": "XIII-18",
+          "name": "无量虚无海",
+          "unlockStage": "T06"
+        },
+        {
+          "mapId": "XIII-19",
+          "name": "被遗忘的诸世",
+          "unlockStage": "T06"
+        },
+        {
+          "mapId": "XIII-20",
+          "name": "永恒寂静之地",
+          "unlockStage": "T06"
+        }
+      ],
+      "mapIds": [
+        "XIII-17",
+        "XIII-18",
+        "XIII-19",
+        "XIII-20"
+      ],
+      "associatedHiddenMapIds": [
+        "XIII-H05"
+      ],
+      "explorationNodeBudget": 56,
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 10,
+      "hiddenEventBudget": 5,
+      "repeatableEventBudget": 5,
+      "regularMonsterBudget": 15,
+      "bossIds": [
+        "RB13",
+        "RB14",
+        "RB15",
+        "CB05"
+      ],
+      "fb01LocatedHere": false,
+      "rb24OptionalTrialHere": false,
+      "permissionEvents": [
+        "EVT_V13_Q8_XIII17_REALM_BORDER_TRIAL(Q8)"
+      ],
+      "proofEvents": [
+        "EVT_PROOF_P04_S1",
+        "EVT_PROOF_P04_S2"
+      ],
+      "daoFruitSources": [
+        "DF_S06(+28)"
+      ],
+      "resourceSources": [
+        "dao_origin",
+        "void_essence",
+        "world_heart"
+      ],
+      "realmPrerequisite": "T05",
+      "permissionPrerequisite": "Q7",
+      "nextChapterUnlockCondition": "完成XIII-17诸世边界试炼(Q8)并突破T07",
+      "formalDataSources": [
+        "FROZEN-01/content-registry.json",
+        "FROZEN-01/authority-registry.json",
+        "FROZEN-01/domain-registry.json"
+      ],
+      "targetSystems": [
+        "world_state_void",
+        "transcend_domains",
+        "world_hub"
+      ],
+      "status": "PENDING_CONTENT",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": false,
+      "rewardMintingAllowed": false
+    },
+    {
+      "chapterNumber": 6,
+      "stageId": "CONTENT-06",
+      "title": "第六篇·真我唯一",
+      "officialMaps": [
+        {
+          "mapId": "XIII-21",
+          "name": "万世真我镜海",
+          "unlockStage": "T07"
+        },
+        {
+          "mapId": "XIII-22",
+          "name": "昔日之我",
+          "unlockStage": "T07"
+        },
+        {
+          "mapId": "XIII-23",
+          "name": "未来之我",
+          "unlockStage": "T07"
+        },
+        {
+          "mapId": "XIII-24",
+          "name": "唯一真我之境",
+          "unlockStage": "T07"
+        }
+      ],
+      "mapIds": [
+        "XIII-21",
+        "XIII-22",
+        "XIII-23",
+        "XIII-24"
+      ],
+      "associatedHiddenMapIds": [
+        "XIII-H06"
+      ],
+      "explorationNodeBudget": 64,
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 10,
+      "hiddenEventBudget": 6,
+      "repeatableEventBudget": 5,
+      "regularMonsterBudget": 15,
+      "bossIds": [
+        "RB16",
+        "RB17",
+        "RB18",
+        "CB06"
+      ],
+      "fb01LocatedHere": false,
+      "rb24OptionalTrialHere": false,
+      "permissionEvents": [
+        "EVT_V13_Q9_XIII24_TRUE_SELF_CONVERGE(Q9)"
+      ],
+      "proofEvents": [
+        "EVT_PROOF_P06_S1",
+        "EVT_PROOF_P06_S2"
+      ],
+      "daoFruitSources": [
+        "DF_S07(+22)",
+        "DF_S08(+28)"
+      ],
+      "resourceSources": [
+        "dao_origin",
+        "true_self_mark"
+      ],
+      "realmPrerequisite": "T07",
+      "permissionPrerequisite": "Q8",
+      "nextChapterUnlockCondition": "完成XIII-24唯一真我收束(Q9)并突破T08",
+      "formalDataSources": [
+        "FROZEN-01/content-registry.json",
+        "FROZEN-01/true-self-trials.json",
+        "FROZEN-01/legacy-stele-registry.json"
+      ],
+      "targetSystems": [
+        "true_self_hall",
+        "legacy_steles",
+        "legacy_ascension"
+      ],
+      "status": "PENDING_CONTENT",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": false,
+      "rewardMintingAllowed": false
+    },
+    {
+      "chapterNumber": 7,
+      "stageId": "CONTENT-07",
+      "title": "第七篇·原初之地",
+      "officialMaps": [
+        {
+          "mapId": "XIII-25",
+          "name": "原初物质之海",
+          "unlockStage": "T08"
+        },
+        {
+          "mapId": "XIII-26",
+          "name": "铜棺葬世之地",
+          "unlockStage": "T08"
+        },
+        {
+          "mapId": "XIII-27",
+          "name": "无名病者旧居",
+          "unlockStage": "T08"
+        },
+        {
+          "mapId": "XIII-28",
+          "name": "一切起始之地",
+          "unlockStage": "T09"
+        }
+      ],
+      "mapIds": [
+        "XIII-25",
+        "XIII-26",
+        "XIII-27",
+        "XIII-28"
+      ],
+      "associatedHiddenMapIds": [
+        "XIII-H04",
+        "XIII-H07"
+      ],
+      "explorationNodeBudget": 64,
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 10,
+      "hiddenEventBudget": 7,
+      "repeatableEventBudget": 5,
+      "regularMonsterBudget": 15,
+      "bossIds": [
+        "RB19",
+        "RB20",
+        "RB21",
+        "CB07"
+      ],
+      "fb01LocatedHere": false,
+      "rb24OptionalTrialHere": false,
+      "permissionEvents": [
+        "EVT_V13_Q10_XIII28_PRIMAL_PROOF(Q10)"
+      ],
+      "proofEvents": [
+        "EVT_PROOF_P07_S1",
+        "EVT_PROOF_P07_S2"
+      ],
+      "daoFruitSources": [
+        "DF_S09(+26)",
+        "DF_S10(+25)"
+      ],
+      "resourceSources": [
+        "dao_origin",
+        "primal_source",
+        "transcend_mark"
+      ],
+      "realmPrerequisite": "T08",
+      "permissionPrerequisite": "Q9",
+      "nextChapterUnlockCondition": "完成XIII-28原初证明(Q10)并突破T10",
+      "formalDataSources": [
+        "FROZEN-01/content-registry.json",
+        "FROZEN-01/proof-registry.json",
+        "FROZEN-01/world-reconstruction.json"
+      ],
+      "targetSystems": [
+        "authority_unification_cert",
+        "world_hub",
+        "world_offline_72h"
+      ],
+      "status": "PENDING_CONTENT",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": false,
+      "rewardMintingAllowed": false
+    },
+    {
+      "chapterNumber": 8,
+      "stageId": "CONTENT-08",
+      "title": "第八篇·超脱诸世",
+      "officialMaps": [
+        {
+          "mapId": "XIII-29",
+          "name": "生死之外",
+          "unlockStage": "T10"
+        },
+        {
+          "mapId": "XIII-30",
+          "name": "永恒无相之境",
+          "unlockStage": "T11"
+        },
+        {
+          "mapId": "XIII-31",
+          "name": "三世铜棺终极之地",
+          "unlockStage": "T12",
+          "specialRole": "FB01_ULTIMATE_TRIAL"
+        },
+        {
+          "mapId": "XIII-32",
+          "name": "超脱彼岸",
+          "unlockStage": "T11",
+          "specialRole": "XIII32_HUB_AND_RB24_OPTIONAL"
+        }
+      ],
+      "mapIds": [
+        "XIII-29",
+        "XIII-30",
+        "XIII-31",
+        "XIII-32"
+      ],
+      "associatedHiddenMapIds": [
+        "XIII-H08"
+      ],
+      "explorationNodeBudget": 48,
+      "mainQuestBudget": 8,
+      "sideQuestBudget": 8,
+      "hiddenEventBudget": 4,
+      "repeatableEventBudget": 5,
+      "regularMonsterBudget": 15,
+      "bossIds": [
+        "RB22",
+        "RB23",
+        "FB01@XIII-31",
+        "RB24@XIII-32(OPTIONAL)"
+      ],
+      "fb01LocatedHere": true,
+      "rb24OptionalTrialHere": true,
+      "permissionEvents": [
+        "C_BT_T12(Q11)",
+        "EVT_V13_FB01_FIRST_CLEAR(Q12)"
+      ],
+      "proofEvents": [
+        "EVT_PROOF_P05_S1",
+        "EVT_PROOF_P05_S2"
+      ],
+      "daoFruitSources": [
+        "DF_S11(+25)",
+        "DF_S12_PRE(+5)",
+        "T12_BREAKTHROUGH(+15)"
+      ],
+      "resourceSources": [
+        "dao_origin",
+        "primal_source",
+        "world_heart",
+        "transcend_mark",
+        "true_self_mark"
+      ],
+      "realmPrerequisite": "T10",
+      "permissionPrerequisite": "Q10",
+      "nextChapterUnlockCondition": "完成T11后可合法经安全通道入XIII-32达成万古守望者结局；或完成T12原子突破(Q11)、于XIII-31击败FB01获Q12/D14/E072并在XIII-32抉择终局（RB24为独立可选挑战）",
+      "formalDataSources": [
+        "FROZEN-01/content-registry.json",
+        "FROZEN-01/final-trial-contract.json",
+        "FROZEN-01/ending-registry.json"
+      ],
+      "targetSystems": [
+        "fb01_hud",
+        "q12_atomic_commit",
+        "e072_zero_cost",
+        "hub_xiii_32",
+        "endings_panel",
+        "rb24_optional_trial"
+      ],
+      "status": "PENDING_CONTENT",
+      "hostWiringReady": true,
+      "uiSlotReady": true,
+      "contentDelivered": false,
+      "rewardMintingAllowed": false
+    }
+  ]
+}

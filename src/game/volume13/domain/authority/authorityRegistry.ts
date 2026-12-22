@@ -162,11 +162,21 @@ export interface V13AuthorityQualificationScheduleEntry {
 export const V13_AUTHORITY_QUALIFICATION_SCHEDULE: Readonly<
   Record<V13AuthorityContract['authorityId'], V13AuthorityQualificationScheduleEntry>
 > = Object.freeze({
-  'AUTH-01': Object.freeze({ authorityId: 'AUTH-01', name: '斩道', a1MapId: 'XIII-08', a1Permission: 'Q3', a2MapId: 'XIII-15', a2Permission: 'Q7', a4MapId: 'XIII-16', a4Permission: 'Q7' }),
-  'AUTH-02': Object.freeze({ authorityId: 'AUTH-02', name: '断因', a1MapId: 'XIII-09', a1Permission: 'Q4', a2MapId: 'XIII-12', a2Permission: 'Q5', a4MapId: 'XIII-12', a4Permission: 'Q5' }),
+  // D44 Authoritative Qualification Schedule (reconciled across all 7 authorities; fixes 8 map-timing drifts)
+  'AUTH-01': Object.freeze({ authorityId: 'AUTH-01', name: '斩道', a1MapId: 'XIII-08', a1Permission: 'Q3', a2MapId: 'XIII-15', a2Permission: 'Q6', a4MapId: 'XIII-16', a4Permission: 'Q7' }),
+  'AUTH-02': Object.freeze({ authorityId: 'AUTH-02', name: '断因', a1MapId: 'XIII-09', a1Permission: 'Q4', a2MapId: 'XIII-12', a2Permission: 'Q5', a4MapId: 'XIII-20', a4Permission: 'Q8' }),
   'AUTH-03': Object.freeze({ authorityId: 'AUTH-03', name: '逆岁', a1MapId: 'XIII-05', a1Permission: 'Q2', a2MapId: 'XIII-08', a2Permission: 'Q3', a4MapId: 'XIII-12', a4Permission: 'Q5' }),
-  'AUTH-04': Object.freeze({ authorityId: 'AUTH-04', name: '破命', a1MapId: 'XIII-10', a1Permission: 'Q4', a2MapId: 'XIII-18', a2Permission: 'Q8', a4MapId: 'XIII-20', a4Permission: 'Q8' }),
-  'AUTH-05': Object.freeze({ authorityId: 'AUTH-05', name: '离世', a1MapId: 'XIII-17', a1Permission: 'Q8', a2MapId: 'XIII-19', a2Permission: 'Q8', a4MapId: 'XIII-20', a4Permission: 'Q8' }),
-  'AUTH-06': Object.freeze({ authorityId: 'AUTH-06', name: '寂灭', a1MapId: 'XIII-21', a1Permission: 'Q8', a2MapId: 'XIII-26', a2Permission: 'Q9', a4MapId: 'XIII-29', a4Permission: 'Q10' }),
-  'AUTH-07': Object.freeze({ authorityId: 'AUTH-07', name: '归真', a1MapId: 'XIII-24', a1Permission: 'Q9', a2MapId: 'XIII-27', a2Permission: 'Q9', a4MapId: 'XIII-28', a4Permission: 'Q10' }),
+  'AUTH-04': Object.freeze({ authorityId: 'AUTH-04', name: '破命', a1MapId: 'XIII-10', a1Permission: 'Q4', a2MapId: 'XIII-20', a2Permission: 'Q8', a4MapId: 'XIII-28', a4Permission: 'Q10' }),
+  'AUTH-05': Object.freeze({ authorityId: 'AUTH-05', name: '离世', a1MapId: 'XIII-17', a1Permission: 'Q8', a2MapId: 'XIII-18', a2Permission: 'Q8', a4MapId: 'XIII-20', a4Permission: 'Q8' }),
+  'AUTH-06': Object.freeze({ authorityId: 'AUTH-06', name: '寂灭', a1MapId: 'XIII-21', a1Permission: 'Q8', a2MapId: 'XIII-29', a2Permission: 'Q10', a4MapId: 'XIII-29', a4Permission: 'Q10' }),
+  'AUTH-07': Object.freeze({ authorityId: 'AUTH-07', name: '归真', a1MapId: 'XIII-21', a1Permission: 'Q8', a2MapId: 'XIII-24', a2Permission: 'Q9', a4MapId: 'XIII-30', a4Permission: 'Q10' }),
+});
+
+/** D44 Authoritative end-of-chapter maximum legal qualification tiers */
+export const V13_D44_END_OF_CHAPTER_MAX_QUAL: Readonly<{
+  readonly ch3: Readonly<Record<V13AuthorityContract['authorityId'], 0 | 1 | 2 | 4>>;
+  readonly ch4: Readonly<Record<V13AuthorityContract['authorityId'], 0 | 1 | 2 | 4>>;
+}> = Object.freeze({
+  ch3: Object.freeze({ 'AUTH-01': 1, 'AUTH-02': 2, 'AUTH-03': 4, 'AUTH-04': 1, 'AUTH-05': 0, 'AUTH-06': 0, 'AUTH-07': 0 }),
+  ch4: Object.freeze({ 'AUTH-01': 4, 'AUTH-02': 2, 'AUTH-03': 4, 'AUTH-04': 1, 'AUTH-05': 0, 'AUTH-06': 0, 'AUTH-07': 0 }),
 });

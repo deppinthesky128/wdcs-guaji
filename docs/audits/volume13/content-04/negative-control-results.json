@@ -1,0 +1,44 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "checks": [
+    {
+      "id": "NC_01_T05_BLOCKED",
+      "passed": true,
+      "errorCode": "ERR_CH4_T05_BLOCKED_UNTIL_CONTENT_05"
+    },
+    {
+      "id": "NC_02_BP05_BLOCKED_BY_AUTHORITY",
+      "passed": true,
+      "errorCode": "ERR_V13_BUILD_DAO_NOT_UNLOCKED"
+    },
+    {
+      "id": "NC_03_BP06_BLOCKED_BY_AUTHORITY",
+      "passed": true,
+      "errorCode": "ERR_V13_BUILD_DAO_NOT_UNLOCKED"
+    },
+    {
+      "id": "NC_04_CONTENT05_MAP_XIII17_LOCKED",
+      "passed": true,
+      "reason": "PENDING_CONTENT"
+    },
+    {
+      "id": "NC_05_HIDDEN_MAP_XIIIH01_LOCKED",
+      "passed": true,
+      "reason": "PENDING_CONTENT"
+    },
+    {
+      "id": "NC_06_RECONSTRUCTED_WORLDS_INACTIVE",
+      "passed": true
+    },
+    {
+      "id": "NC_07_DF_S05_NO_DOUBLE_CLAIM",
+      "passed": true
+    },
+    {
+      "id": "NC_08_IN_COMBAT_BUILD_SWITCH_BLOCKED",
+      "passed": true
+    }
+  ],
+  "allPassed": true
+}

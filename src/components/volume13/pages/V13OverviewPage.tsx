@@ -88,12 +88,18 @@ export const V13OverviewPage: React.FC<Props> = ({
                             txId: `tx_ui_ch3_bt_T04_${Date.now()}`,
                             timestamp: Date.now(),
                           })
-                        : onDispatchAction({
-                            type: 'REALM_BREAKTHROUGH',
-                            targetStage: nextStage,
-                            txId: `tx_ui_bt_${nextStage}_${Date.now()}`,
-                            timestamp: Date.now(),
-                          })
+                        : vm.realmStage === 'T04'
+                          ? onDispatchAction({
+                              type: 'CH4_ATTEMPT_T05_BREAKTHROUGH',
+                              txId: `tx_ui_ch4_bt_T05_${Date.now()}`,
+                              timestamp: Date.now(),
+                            })
+                          : onDispatchAction({
+                              type: 'REALM_BREAKTHROUGH',
+                              targetStage: nextStage,
+                              txId: `tx_ui_bt_${nextStage}_${Date.now()}`,
+                              timestamp: Date.now(),
+                            })
               }
             >
               手动突破至 {nextStage}
@@ -109,6 +115,16 @@ export const V13OverviewPage: React.FC<Props> = ({
           >
             自动探索：{automationConfig.enabled ? '已开启' : '已关闭'}
           </button>
+        </div>
+      </div>
+
+      <div className="v13-card" data-testid="v13-ch4-overview-card">
+        <h3>第四篇「大道尽头」进度总览（OPEN）</h3>
+        <div style={{ fontSize: '0.85rem', lineHeight: 1.7 }}>
+          <div>当前所在地图：{vm.ch4Content.activeMapId}（已解锁 {vm.ch4Content.unlockedMapIds.length} / 4 张正式地图）</div>
+          <div>大道证明 P01：{vm.proofStates.P01 ?? 'S0'} · DF_S05 印记：{vm.ch4Content.dfS05SubItemsCompleted.length} / 4 · 无道压制：{vm.ch4Content.suppressionStackCount}/3（已恢复 {vm.ch4Content.suppressionRecoveredCount} 次）</div>
+          <div>探索节点：{vm.ch4Content.completedNodeIds.length} / 64 · 主线：{vm.ch4Content.completedMainQuestIds.length} / 8 · 支线：{vm.ch4Content.completedSideQuestIds.length} / 11 · 隐藏事件：{vm.ch4Content.triggeredHiddenEventIds.length} / 5</div>
+          <div>T05 突破状态：保持封锁（需第五篇开放） · 第四篇收束：{vm.ch4Content.chapterClosed ? '已收束' : '进行中'}</div>
         </div>
       </div>
 

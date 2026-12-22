@@ -1,0 +1,62 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "total": 5,
+  "events": [
+    {
+      "eventId": "CH4_HE_01",
+      "mapId": "XIII-13",
+      "requiredHiddenNodeId": "CH4_N09",
+      "title": "沉海古道碑启示",
+      "rewardDaoOrigin": 36,
+      "rewardPrimalSource": 2,
+      "rewardVoidEssence": 3,
+      "rewardDaoExp": "1400000",
+      "summary": "解读沉海古道碑，获得大道原初感悟。"
+    },
+    {
+      "eventId": "CH4_HE_02",
+      "mapId": "XIII-14",
+      "requiredHiddenNodeId": "CH4_N24",
+      "title": "三道衍化残卷",
+      "rewardDaoOrigin": 40,
+      "rewardPrimalSource": 2,
+      "rewardVoidEssence": 3,
+      "rewardDaoExp": "1500000",
+      "summary": "在秘阁参悟三道进阶融合残卷。"
+    },
+    {
+      "eventId": "CH4_HE_03",
+      "mapId": "XIII-15",
+      "requiredHiddenNodeId": "CH4_N39",
+      "title": "斩道旧器共鸣",
+      "rewardDaoOrigin": 42,
+      "rewardPrimalSource": 2,
+      "rewardVoidEssence": 4,
+      "rewardDaoExp": "1600000",
+      "summary": "与隐寂深井中的斩道旧器产生共鸣。"
+    },
+    {
+      "eventId": "CH4_HE_04",
+      "mapId": "XIII-16",
+      "requiredHiddenNodeId": "CH4_N55",
+      "title": "暗星虚无矿脉",
+      "rewardDaoOrigin": 45,
+      "rewardPrimalSource": 2,
+      "rewardVoidEssence": 5,
+      "rewardDaoExp": "1700000",
+      "summary": "开采终焉暗星之下隐藏的虚无精粹矿脉。"
+    },
+    {
+      "eventId": "CH4_HE_05",
+      "mapId": "XIII-16",
+      "requiredHiddenNodeId": "CH4_N60",
+      "title": "九道镜壁全映",
+      "rewardDaoOrigin": 48,
+      "rewardPrimalSource": 3,
+      "rewardVoidEssence": 5,
+      "rewardDaoExp": "1850000",
+      "summary": "在镜壁秘藏中映照九大道完整谱系。"
+    }
+  ]
+}

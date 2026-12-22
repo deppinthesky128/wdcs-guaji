@@ -13,6 +13,7 @@ import {
   V13Ch1ContentState,
   V13Ch2ContentState,
   V13Ch3ContentState,
+  V13Ch4ContentState,
   V13WorldStateMode,
   V13AnchorLevel,
   V13ProofState,
@@ -22,6 +23,7 @@ import {
 import { getCh1ContentState } from '../content/ch1/ch1Engine';
 import { getCh2ContentState } from '../content/ch2/ch2Engine';
 import { getCh3ContentState } from '../content/ch3/ch3Engine';
+import { ensureCh4ContentState } from '../content/ch4/ch4Engine';
 import { V13_STAGE_CONFIG_MAP } from '../domain/realmConfig';
 import {
   evaluateV13EntryEligibility,
@@ -176,6 +178,7 @@ export interface V13UiViewModel {
   readonly ch1Content: V13Ch1ContentState;
   readonly ch2Content: V13Ch2ContentState;
   readonly ch3Content: V13Ch3ContentState;
+  readonly ch4Content: V13Ch4ContentState;
   readonly currentWorldState: V13WorldStateMode;
   readonly anchorLevels: Readonly<Record<string, V13AnchorLevel>>;
   readonly proofStates: Readonly<Record<string, V13ProofState>>;
@@ -289,6 +292,7 @@ export function buildV13UiViewModel(
     ch1Content: getCh1ContentState(state),
     ch2Content: getCh2ContentState(state),
     ch3Content: getCh3ContentState(state),
+    ch4Content: ensureCh4ContentState(state),
     currentWorldState: state.worldExploration.currentWorldState,
     anchorLevels: { ...(state.worldExploration.anchorLevels ?? {}) },
     proofStates: { ...(state.authoritiesAndProofs.proofStates ?? {}) },

@@ -1,0 +1,53 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "ch4": {
+    "maps": 4,
+    "nodesPerMap": [
+      {
+        "mapId": "XIII-13",
+        "name": "万道起源之海",
+        "budget": 14,
+        "actual": 14
+      },
+      {
+        "mapId": "XIII-14",
+        "name": "三千大道天",
+        "budget": 16,
+        "actual": 16
+      },
+      {
+        "mapId": "XIII-15",
+        "name": "无道之境",
+        "budget": 16,
+        "actual": 16
+      },
+      {
+        "mapId": "XIII-16",
+        "name": "大道终焉",
+        "budget": 18,
+        "actual": 18
+      }
+    ],
+    "totalNodes": 64,
+    "mainQuests": 8,
+    "sideQuests": 11,
+    "hiddenEvents": 5,
+    "repeatableEvents": 5,
+    "regularMonsters": 15,
+    "bosses": 4,
+    "daoFruitGain": 28
+  },
+  "cumulativeCh1ToCh4": {
+    "maps": 16,
+    "nodes": 232,
+    "mainQuests": 32,
+    "sideQuests": 42,
+    "hiddenEvents": 20,
+    "repeatableEvents": 20,
+    "regularMonsters": 60,
+    "bosses": 16,
+    "daoFruitCumulative": 126
+  },
+  "allBudgetsMatched": true
+}

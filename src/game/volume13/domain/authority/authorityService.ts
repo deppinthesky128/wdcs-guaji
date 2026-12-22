@@ -364,3 +364,135 @@ export function certifyV13AuthorityUnification(
   );
   return { ok: txRes.ok, errorCode: txRes.errorCode, errorDetail: txRes.errorDetail, state: txRes.state };
 }
+
+export interface V13D44LegacyMigrationResult extends V13AuthorityOpResult {
+  readonly migrated: boolean;
+  readonly downgradedQualifications: readonly string[];
+  readonly compensatedOverlevels: readonly {
+    readonly authorityId: string;
+    readonly previousLevel: number;
+    readonly reconciledLevel: number;
+    readonly refundedCosts: Partial<Record<string, number>>;
+  }[];
+}
+
+/**
+ * WP-00A (D44): Atomic, idempotent legacy save migration for premature AUTH-02 A4 qualification / over-level.
+ * - If a legacy Ch3 save holds premature AUTH-02 A4 qualification before Q8 (XIII-20), clamps qualification tier to A2
+ *   and removes AUTH-02 from a4QualifiedAuthorities.
+ * - If a legacy save had already paid for AUTH-02 A4 before Q8, NEVER silently deletes player resources:
+ *   atomically reconciles level to legal A3 cap and refunds exact frozen A4 research cost ONCE ONLY via permanent claim.
+ * - Strictly idempotent: repeated calls return migrated=false with zero duplicate compensation.
+ */
+export function reconcileD44LegacyAuthorityQualificationsAndLevels(
+  state: Volume13State,
+  req: {
+    txId: string;
+    timestamp: number;
+    persistenceAdapter?: V13PersistenceAdapter;
+  }
+): V13D44LegacyMigrationResult {
+  if (!state.unlocked) {
+    return {
+      ok: true,
+      errorCode: null,
+      errorDetail: null,
+      state,
+      migrated: false,
+      downgradedQualifications: [],
+      compensatedOverlevels: [],
+    };
+  }
+  const curPermIdx = V13_PERMISSION_LEVELS.indexOf(state.authorityTier);
+  const q8Idx = V13_PERMISSION_LEVELS.indexOf('Q8');
+  if (curPermIdx >= q8Idx) {
+    return {
+      ok: true,
+      errorCode: null,
+      errorDetail: null,
+      state,
+      migrated: false,
+      downgradedQualifications: [],
+      compensatedOverlevels: [],
+    };
+  }
+
+  const curQual = state.authoritiesAndProofs.qualifiedAuthorityTiers?.['AUTH-02'] ?? 0;
+  const inA4List = (state.authoritiesAndProofs.a4QualifiedAuthorities ?? []).includes('AUTH-02');
+  const curLevel = state.authoritiesAndProofs.authorityLevels['AUTH-02'] ?? 0;
+  const hasPrematureQual = curQual > 2 || inA4List;
+  const hasPrematureLevel = curLevel > 3;
+
+  if (!hasPrematureQual && !hasPrematureLevel) {
+    return {
+      ok: true,
+      errorCode: null,
+      errorDetail: null,
+      state,
+      migrated: false,
+      downgradedQualifications: [],
+      compensatedOverlevels: [],
+    };
+  }
+
+  const alreadyCompensated = state.permanentClaims.questOneTime.includes('D44_AUTH02_A4_COMPENSATED');
+  const auth02Def = V13_AUTHORITY_MAP['AUTH-02'];
+  const refundCosts = hasPrematureLevel && !alreadyCompensated ? auth02Def.upgradeCostsByTargetLevel[4] : undefined;
+  const claimId = hasPrematureLevel
+    ? 'D44_AUTH02_A4_COMPENSATED'
+    : 'D44_AUTH02_QUAL_RECONCILED';
+
+  const seal = mintV13DomainAuthSeal('authorityService', 'V13_D44_LEGACY_AUTH_MIGRATION', false);
+  const txRes = executeV13Transaction(
+    state,
+    {
+      txId: req.txId,
+      actionType: 'V13_D44_LEGACY_AUTH_MIGRATION',
+      timestamp: req.timestamp,
+      callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
+      authorizations: ['GRANT_AUTHORITY_ADVANCE'],
+      rewards: refundCosts,
+      permanentClaim: state.permanentClaims.questOneTime.includes(claimId)
+        ? undefined
+        : { category: 'questOneTime', claimId },
+      applyStateMutation: (draft) => {
+        if (!draft.authoritiesAndProofs.qualifiedAuthorityTiers) {
+          draft.authoritiesAndProofs.qualifiedAuthorityTiers = {};
+        }
+        if ((draft.authoritiesAndProofs.qualifiedAuthorityTiers['AUTH-02'] ?? 0) > 2) {
+          draft.authoritiesAndProofs.qualifiedAuthorityTiers['AUTH-02'] =
+            V13_PERMISSION_LEVELS.indexOf(draft.authorityTier) >= V13_PERMISSION_LEVELS.indexOf('Q5') ? 2 : 1;
+        }
+        if (draft.authoritiesAndProofs.a4QualifiedAuthorities) {
+          draft.authoritiesAndProofs.a4QualifiedAuthorities = draft.authoritiesAndProofs.a4QualifiedAuthorities.filter(
+            (id) => id !== 'AUTH-02'
+          );
+        }
+        if (hasPrematureLevel) {
+          draft.authoritiesAndProofs.authorityLevels['AUTH-02'] = 3;
+        }
+      },
+    },
+    req.persistenceAdapter,
+    seal
+  );
+
+  return {
+    ok: txRes.ok,
+    errorCode: txRes.errorCode,
+    errorDetail: txRes.errorDetail,
+    state: txRes.state,
+    migrated: txRes.ok,
+    downgradedQualifications: hasPrematureQual ? ['AUTH-02:A4->A2'] : [],
+    compensatedOverlevels: hasPrematureLevel
+      ? [
+          {
+            authorityId: 'AUTH-02',
+            previousLevel: curLevel,
+            reconciledLevel: 3,
+            refundedCosts: refundCosts ? { ...refundCosts } : {},
+          },
+        ]
+      : [],
+  };
+}

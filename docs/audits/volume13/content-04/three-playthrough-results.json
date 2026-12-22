@@ -1,0 +1,97 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "allPassed": true,
+  "cohorts": [
+    {
+      "cohort": "min",
+      "realmStage": "T04",
+      "authorityTier": "Q7",
+      "daoFruitCount": 126,
+      "proofStates": {
+        "P01": "S2",
+        "P02": "S2",
+        "P03": "S2",
+        "P04": "S0",
+        "P05": "S0",
+        "P06": "S0",
+        "P07": "S0"
+      },
+      "ch4CompletedNodes": 54,
+      "ch4CompletedMainQuests": 8,
+      "ch4CompletedSideQuests": 0,
+      "ch4TriggeredHiddenEvents": 0,
+      "ch4Closed": true,
+      "resources": {
+        "dao_origin": 3931,
+        "primal_source": 132,
+        "time_crystal": 38,
+        "karma_shard": 132,
+        "void_essence": 181,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      }
+    },
+    {
+      "cohort": "std",
+      "realmStage": "T04",
+      "authorityTier": "Q7",
+      "daoFruitCount": 126,
+      "proofStates": {
+        "P01": "S2",
+        "P02": "S2",
+        "P03": "S2",
+        "P04": "S0",
+        "P05": "S0",
+        "P06": "S0",
+        "P07": "S0"
+      },
+      "ch4CompletedNodes": 64,
+      "ch4CompletedMainQuests": 8,
+      "ch4CompletedSideQuests": 11,
+      "ch4TriggeredHiddenEvents": 5,
+      "ch4Closed": true,
+      "resources": {
+        "dao_origin": 4608,
+        "primal_source": 163,
+        "time_crystal": 38,
+        "karma_shard": 132,
+        "void_essence": 251,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      }
+    },
+    {
+      "cohort": "deep",
+      "realmStage": "T04",
+      "authorityTier": "Q7",
+      "daoFruitCount": 126,
+      "proofStates": {
+        "P01": "S2",
+        "P02": "S2",
+        "P03": "S2",
+        "P04": "S0",
+        "P05": "S0",
+        "P06": "S0",
+        "P07": "S0"
+      },
+      "ch4CompletedNodes": 64,
+      "ch4CompletedMainQuests": 8,
+      "ch4CompletedSideQuests": 11,
+      "ch4TriggeredHiddenEvents": 5,
+      "ch4Closed": true,
+      "resources": {
+        "dao_origin": 4298,
+        "primal_source": 153,
+        "time_crystal": 38,
+        "karma_shard": 132,
+        "void_essence": 243,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      }
+    }
+  ]
+}

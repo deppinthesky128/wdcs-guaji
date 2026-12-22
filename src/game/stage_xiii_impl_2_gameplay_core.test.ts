@@ -330,7 +330,7 @@ test('IMPL-2 [11] WP-01: safe hub XIII-32 is always enterable and returnToV13Saf
 
 test('IMPL-2 [12] WP-01: blocks entering PENDING_CONTENT map without isolated fixture seal', () => {
   const state = makeUnlockedState();
-  const denied = enterV13Map(state, { mapId: 'XIII-13', txId: 'tx-impl2-12', timestamp: NOW + 110 });
+  const denied = enterV13Map(state, { mapId: 'XIII-17', txId: 'tx-impl2-12', timestamp: NOW + 110 });
   assert.equal(denied.ok, false);
 });
 

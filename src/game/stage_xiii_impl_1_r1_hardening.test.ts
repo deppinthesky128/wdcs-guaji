@@ -125,11 +125,11 @@ test('NC-I1R1-02: Uncompleted event (missing completion voucher) cannot grant Da
 
 test('NC-I1R1-03: Unopened (PENDING_CONTENT) event cannot grant DaoFruit to formal player', () => {
   const g = buildUnlockedV13Host();
-  g.volume13!.authorityTier = 'Q6';
+  g.volume13!.authorityTier = 'Q8';
   const res = grantV13DaoFruit(g.volume13!, {
-    sourceId: 'DF_S05',
-    amount: 26,
-    completionVoucher: 'VOUCHER:DF_S05:XIII-13~16',
+    sourceId: 'DF_S06',
+    amount: 28,
+    completionVoucher: 'VOUCHER:DF_S06:XIII-18~20',
     txId: 'r1_03',
     timestamp: NOW + 3,
   });

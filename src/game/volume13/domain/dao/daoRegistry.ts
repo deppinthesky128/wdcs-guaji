@@ -53,8 +53,8 @@ function buildDaoUpgradeCosts(daoId: string): Readonly<Record<Exclude<V13DaoLeve
   for (let lv = 1; lv <= 10; lv++) {
     const cost: Partial<V13Currencies> = { dao_origin: baseOrigin[lv] };
     if (baseSec[lv] > 0) {
-      // Life Dao true_self_mark per frozen R2 rule is capped gently (1..2)
-      cost[sec] = sec === 'true_self_mark' ? Math.max(1, Math.floor(baseSec[lv] / 4)) : baseSec[lv];
+      // Life Dao true_self_mark per frozen R2 rule: ceil(x/5) (zero extra dao_origin tax)
+      cost[sec] = sec === 'true_self_mark' ? Math.max(1, Math.ceil(baseSec[lv] / 5)) : baseSec[lv];
     }
     out[lv] = Object.freeze(cost);
   }

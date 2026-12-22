@@ -1,0 +1,44 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "baselineParentCommit": "aff970fbebd5fb6a5293c4d3865b496c5a2938be",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "tscErrors": {
+    "baseline": 147,
+    "current": 147,
+    "newErrors": 0
+  },
+  "v13Gates": {
+    "pass": 936,
+    "fail": 0,
+    "newStageTests": 105
+  },
+  "saveSafety": {
+    "pass": 17,
+    "fail": 0
+  },
+  "historicalBaselinesGate": {
+    "pass": 1,
+    "fail": 0
+  },
+  "v12ClosurePrecheck": {
+    "pass": 6,
+    "fail": 0
+  },
+  "currentGates": {
+    "pass": 281,
+    "fail": 19,
+    "historicalFail": 19,
+    "newFail": 0
+  },
+  "fullSuite": {
+    "pass": 368,
+    "fail": 37,
+    "historicalFail": 37,
+    "newFail": 0
+  },
+  "viteBuild": {
+    "passed": true,
+    "modulesTransformed": 1979
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "d46ClosureGrant": {
+    "dao_origin": 120,
+    "primal_source": 6,
+    "karma_shard": 8,
+    "time_crystal": 10
+  },
+  "d46FormalProvenance": {
+    "exportAlias": "CH3_CLOSURE_R2_ALIGNMENT_GRANT",
+    "formalEventId": "EVT_V13_CH3_CLOSURE_CONVERGENCE",
+    "boundQuestId": "CH3_MQ_08",
+    "permanentClaimId": "MQ:CH3_MQ_08",
+    "disbursementChannel": "completeCh3MainQuest (single atomic transaction)",
+    "isFreeSubsidy": false,
+    "duplicateGrantAllowed": false,
+    "legacySaveCompatible": true,
+    "rewards": {
+      "dao_origin": 120,
+      "primal_source": 6,
+      "karma_shard": 8,
+      "time_crystal": 10
+    }
+  },
+  "ch4DeterministicSupply": {
+    "dao_origin": 2296,
+    "primal_source": 113,
+    "void_essence": 251
+  },
+  "hiddenSubsidyDetected": false
+}

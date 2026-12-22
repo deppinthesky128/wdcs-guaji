@@ -4,7 +4,7 @@ import {
   V13HostDomainAction,
   V13_CAUSAL_BRANCHES,
   V13_CAUSAL_ALL_NODES,
-  CH3_OPEN_CAUSAL_BRANCH_IDS,
+  CH4_OPEN_CAUSAL_BRANCH_IDS,
 } from '../../../game/volume13';
 
 interface Props {
@@ -21,7 +21,7 @@ export const V13CausalTreePage: React.FC<Props> = ({ state, readOnlyPreview, onD
   return (
     <div className="v13-grid" data-testid="v13-page-causal-tree">
       <div className="v13-card" style={{ gridColumn: '1 / -1' }}>
-        <h3>因果树与世界态（第三篇正式开放 4 分支 · 3 分支待后续章节解锁）</h3>
+        <h3>因果树与世界态（第四篇正式开放 5 分支含 CT-B04 · 2 分支待后续章节解锁）</h3>
         <div style={{ fontSize: '0.86rem', lineHeight: 1.7 }}>
           <div>当前世界态：{state.worldExploration.currentWorldState} · 岁月锚点 ANCHOR-01：L{state.worldExploration.anchorLevels?.['ANCHOR-01'] ?? 0} · 因果锚点 ANCHOR-02：L{state.worldExploration.anchorLevels?.['ANCHOR-02'] ?? 0}</div>
           <div>已解锁因果节点：{unlockedNodes.length} / 84 · 正式因果抉择：{Object.keys(formalChoices).length} · 已观替代投影：{projections.length} · 已领因果传承：{state.causalTree.claimedInheritances?.length ?? 0}</div>
@@ -95,7 +95,7 @@ export const V13CausalTreePage: React.FC<Props> = ({ state, readOnlyPreview, onD
       </div>
 
       {V13_CAUSAL_BRANCHES.map((branch) => {
-        const isOpenInCh3 = (CH3_OPEN_CAUSAL_BRANCH_IDS as readonly string[]).includes(branch.branchId);
+        const isOpenInCh4 = (CH4_OPEN_CAUSAL_BRANCH_IDS as readonly string[]).includes(branch.branchId);
         const branchNodes = V13_CAUSAL_ALL_NODES.filter((n) => n.branchId === branch.branchId);
         const doneCount = branchNodes.filter((n) => unlockedNodes.includes(n.nodeId)).length;
         const chosenId = formalChoices[branch.branchId];
@@ -117,7 +117,7 @@ export const V13CausalTreePage: React.FC<Props> = ({ state, readOnlyPreview, onD
             data-testid={`v13-causal-branch-${branch.branchId}`}
           >
             <h4>
-              {branch.branchId} · {branch.name} [{isOpenInCh3 ? `开放(${branch.requiredPermission})` : `待后续解锁(${branch.requiredPermission})`}]
+              {branch.branchId} · {branch.name} [{isOpenInCh4 ? `开放(${branch.requiredPermission})` : `待后续解锁(${branch.requiredPermission})`}]
             </h4>
             <div style={{ fontSize: '0.82rem', lineHeight: 1.6 }}>
               <div>节点进度：{doneCount} / {branchNodes.length}</div>

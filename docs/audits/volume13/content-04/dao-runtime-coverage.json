@@ -1,0 +1,258 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "totalDaos": 9,
+  "dao02NoExtraTax": true,
+  "dao02Formula": "ceil(x/5) with Ch4 early 2:1 primal_source substitute",
+  "daos": [
+    {
+      "daoId": "DAO-01",
+      "name": "力之大道",
+      "d1Params": {
+        "daoId": "DAO-01",
+        "effectivenessRatio": 0.35,
+        "level": 1,
+        "primaryStatBonusPct": 1.4,
+        "specialRuleParams": {}
+      },
+      "d5Params": {
+        "daoId": "DAO-01",
+        "effectivenessRatio": 0.35,
+        "level": 5,
+        "primaryStatBonusPct": 7,
+        "specialRuleParams": {}
+      },
+      "d10Params": {
+        "daoId": "DAO-01",
+        "effectivenessRatio": 0.35,
+        "level": 10,
+        "primaryStatBonusPct": 14,
+        "specialRuleParams": {}
+      }
+    },
+    {
+      "daoId": "DAO-02",
+      "name": "生之大道",
+      "d1Params": {
+        "daoId": "DAO-02",
+        "effectivenessRatio": 0.35,
+        "level": 1,
+        "primaryStatBonusPct": 1.4,
+        "specialRuleParams": {
+          "extraDaoOriginTaxRemoved": true,
+          "regenBonusPct": 0.7
+        }
+      },
+      "d5Params": {
+        "daoId": "DAO-02",
+        "effectivenessRatio": 0.35,
+        "level": 5,
+        "primaryStatBonusPct": 7,
+        "specialRuleParams": {
+          "extraDaoOriginTaxRemoved": true,
+          "regenBonusPct": 3.5
+        }
+      },
+      "d10Params": {
+        "daoId": "DAO-02",
+        "effectivenessRatio": 0.35,
+        "level": 10,
+        "primaryStatBonusPct": 14,
+        "specialRuleParams": {
+          "extraDaoOriginTaxRemoved": true,
+          "regenBonusPct": 7
+        }
+      }
+    },
+    {
+      "daoId": "DAO-03",
+      "name": "死之大道",
+      "d1Params": {
+        "daoId": "DAO-03",
+        "effectivenessRatio": 0.35,
+        "level": 1,
+        "primaryStatBonusPct": 1.4,
+        "specialRuleParams": {
+          "lowHpThresholdPct": 25,
+          "lowHpDamageBonusPct": 8.75,
+          "healSuppressionCapPct": 30,
+          "canSkipBossPhase": false
+        }
+      },
+      "d5Params": {
+        "daoId": "DAO-03",
+        "effectivenessRatio": 0.35,
+        "level": 5,
+        "primaryStatBonusPct": 7,
+        "specialRuleParams": {
+          "lowHpThresholdPct": 25,
+          "lowHpDamageBonusPct": 8.75,
+          "healSuppressionCapPct": 30,
+          "canSkipBossPhase": false
+        }
+      },
+      "d10Params": {
+        "daoId": "DAO-03",
+        "effectivenessRatio": 0.35,
+        "level": 10,
+        "primaryStatBonusPct": 14,
+        "specialRuleParams": {
+          "lowHpThresholdPct": 25,
+          "lowHpDamageBonusPct": 8.75,
+          "healSuppressionCapPct": 30,
+          "canSkipBossPhase": false
+        }
+      }
+    },
+    {
+      "daoId": "DAO-04",
+      "name": "岁月大道",
+      "d1Params": {
+        "daoId": "DAO-04",
+        "effectivenessRatio": 0.35,
+        "level": 1,
+        "primaryStatBonusPct": 1.4,
+        "specialRuleParams": {}
+      },
+      "d5Params": {
+        "daoId": "DAO-04",
+        "effectivenessRatio": 0.35,
+        "level": 5,
+        "primaryStatBonusPct": 7,
+        "specialRuleParams": {}
+      },
+      "d10Params": {
+        "daoId": "DAO-04",
+        "effectivenessRatio": 0.35,
+        "level": 10,
+        "primaryStatBonusPct": 14,
+        "specialRuleParams": {}
+      }
+    },
+    {
+      "daoId": "DAO-05",
+      "name": "空间大道",
+      "d1Params": {
+        "daoId": "DAO-05",
+        "effectivenessRatio": 0.35,
+        "level": 1,
+        "primaryStatBonusPct": 1.4,
+        "specialRuleParams": {}
+      },
+      "d5Params": {
+        "daoId": "DAO-05",
+        "effectivenessRatio": 0.35,
+        "level": 5,
+        "primaryStatBonusPct": 7,
+        "specialRuleParams": {}
+      },
+      "d10Params": {
+        "daoId": "DAO-05",
+        "effectivenessRatio": 0.35,
+        "level": 10,
+        "primaryStatBonusPct": 14,
+        "specialRuleParams": {}
+      }
+    },
+    {
+      "daoId": "DAO-06",
+      "name": "因果大道",
+      "d1Params": {
+        "daoId": "DAO-06",
+        "effectivenessRatio": 0.35,
+        "level": 1,
+        "primaryStatBonusPct": 1.4,
+        "specialRuleParams": {}
+      },
+      "d5Params": {
+        "daoId": "DAO-06",
+        "effectivenessRatio": 0.35,
+        "level": 5,
+        "primaryStatBonusPct": 7,
+        "specialRuleParams": {}
+      },
+      "d10Params": {
+        "daoId": "DAO-06",
+        "effectivenessRatio": 0.35,
+        "level": 10,
+        "primaryStatBonusPct": 14,
+        "specialRuleParams": {}
+      }
+    },
+    {
+      "daoId": "DAO-07",
+      "name": "轮回大道",
+      "d1Params": {
+        "daoId": "DAO-07",
+        "effectivenessRatio": 0.35,
+        "level": 1,
+        "primaryStatBonusPct": 1.4,
+        "specialRuleParams": {}
+      },
+      "d5Params": {
+        "daoId": "DAO-07",
+        "effectivenessRatio": 0.35,
+        "level": 5,
+        "primaryStatBonusPct": 7,
+        "specialRuleParams": {}
+      },
+      "d10Params": {
+        "daoId": "DAO-07",
+        "effectivenessRatio": 0.35,
+        "level": 10,
+        "primaryStatBonusPct": 14,
+        "specialRuleParams": {}
+      }
+    },
+    {
+      "daoId": "DAO-08",
+      "name": "虚无大道",
+      "d1Params": {
+        "daoId": "DAO-08",
+        "effectivenessRatio": 0.35,
+        "level": 1,
+        "primaryStatBonusPct": 1.4,
+        "specialRuleParams": {}
+      },
+      "d5Params": {
+        "daoId": "DAO-08",
+        "effectivenessRatio": 0.35,
+        "level": 5,
+        "primaryStatBonusPct": 7,
+        "specialRuleParams": {}
+      },
+      "d10Params": {
+        "daoId": "DAO-08",
+        "effectivenessRatio": 0.35,
+        "level": 10,
+        "primaryStatBonusPct": 14,
+        "specialRuleParams": {}
+      }
+    },
+    {
+      "daoId": "DAO-09",
+      "name": "原初大道",
+      "d1Params": {
+        "daoId": "DAO-09",
+        "effectivenessRatio": 0.35,
+        "level": 1,
+        "primaryStatBonusPct": 1.4,
+        "specialRuleParams": {}
+      },
+      "d5Params": {
+        "daoId": "DAO-09",
+        "effectivenessRatio": 0.35,
+        "level": 5,
+        "primaryStatBonusPct": 7,
+        "specialRuleParams": {}
+      },
+      "d10Params": {
+        "daoId": "DAO-09",
+        "effectivenessRatio": 0.35,
+        "level": 10,
+        "primaryStatBonusPct": 14,
+        "specialRuleParams": {}
+      }
+    }
+  ]
+}

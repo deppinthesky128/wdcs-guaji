@@ -162,7 +162,24 @@ export function upgradeV13DaoLevel(
     };
   }
 
-  const costs = def.upgradeCostsByTargetLevel[nextLevel];
+  let costs: Partial<Record<keyof Volume13State['currencies'], number>> = {
+    ...def.upgradeCostsByTargetLevel[nextLevel],
+  };
+  // Chapter 4 early-stage deferral/alternative for DAO-02 (生道):
+  // Before true_self_mark opens in later chapters (authorityTier < Q8), D3..D5 may substitute primal_source
+  // at 2:1 when true_self_mark is insufficient so Life Dao builds (BP-02 / BP-05) are never hard-blocked in Ch4.
+  if (
+    req.daoId === 'DAO-02' &&
+    nextLevel >= 3 &&
+    nextLevel <= 5 &&
+    (costs.true_self_mark ?? 0) > 0 &&
+    state.currencies.true_self_mark < (costs.true_self_mark ?? 0) &&
+    V13_PERMISSION_LEVELS.indexOf(state.authorityTier) < V13_PERMISSION_LEVELS.indexOf('Q8')
+  ) {
+    const subPrimal = (costs.true_self_mark ?? 1) * 2;
+    delete costs.true_self_mark;
+    costs.primal_source = (costs.primal_source ?? 0) + subPrimal;
+  }
   const authSeal = mintV13DomainAuthSeal('daoService', `V13_DAO_UPGRADE:${req.daoId}:D${nextLevel}`, false);
   const txRes = executeV13Transaction(
     state,

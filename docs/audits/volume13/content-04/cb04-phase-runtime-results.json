@@ -1,0 +1,127 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "bossId": "CB04",
+  "name": "大道尽头执律者",
+  "phaseCount": 4,
+  "phases": [
+    {
+      "phaseId": "P1",
+      "name": "万道归流",
+      "triggerHpRatio": 1,
+      "atkMult": 1,
+      "defMult": 1,
+      "damageTakenMult": 1,
+      "mechanicTag": "cb04_p1_myriad_flow"
+    },
+    {
+      "phaseId": "P2",
+      "name": "融合崩解",
+      "triggerHpRatio": 0.75,
+      "atkMult": 1.08,
+      "defMult": 1.05,
+      "damageTakenMult": 0.94,
+      "mechanicTag": "cb04_p2_fusion_shatter",
+      "healPulseRatio": 0.03
+    },
+    {
+      "phaseId": "P3",
+      "name": "无道封锁",
+      "triggerHpRatio": 0.5,
+      "atkMult": 1.14,
+      "defMult": 1.08,
+      "damageTakenMult": 0.9,
+      "mechanicTag": "cb04_p3_dao_seal",
+      "transientDaoSuppression": true
+    },
+    {
+      "phaseId": "P4",
+      "name": "终焉问律",
+      "triggerHpRatio": 0.25,
+      "atkMult": 1.2,
+      "defMult": 1.1,
+      "damageTakenMult": 0.92,
+      "mechanicTag": "cb04_p4_final_law",
+      "healPulseRatio": 0.025
+    }
+  ],
+  "apsMinIntervalSec": 0.35,
+  "maxCombatTicks": 900,
+  "cohortResults": {
+    "min": {
+      "targetId": "CB04",
+      "targetName": "大道尽头执律者",
+      "isBoss": true,
+      "victory": true,
+      "ticks": 276,
+      "durationSec": 198.72,
+      "playerRemainingHp": 117743.13,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.72,
+      "overflowDamageBonusPct": 0,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "truncatedPhaseTransitions": 3,
+      "dao02TotalHealed": 0,
+      "dao03LowHpBonusTriggers": 0,
+      "dao03HealSuppressedTotal": 0,
+      "transientDaoSuppressionTicks": 60,
+      "averageDps": 12381.74,
+      "buildSignature": "NONE||NO_FUSION"
+    },
+    "std": {
+      "targetId": "CB04",
+      "targetName": "大道尽头执律者",
+      "isBoss": true,
+      "victory": true,
+      "ticks": 276,
+      "durationSec": 198.72,
+      "playerRemainingHp": 117743.13,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.72,
+      "overflowDamageBonusPct": 0,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "truncatedPhaseTransitions": 3,
+      "dao02TotalHealed": 0,
+      "dao03LowHpBonusTriggers": 0,
+      "dao03HealSuppressedTotal": 0,
+      "transientDaoSuppressionTicks": 60,
+      "averageDps": 12381.74,
+      "buildSignature": "NONE||NO_FUSION"
+    },
+    "deep": {
+      "targetId": "CB04",
+      "targetName": "大道尽头执律者",
+      "isBoss": true,
+      "victory": true,
+      "ticks": 276,
+      "durationSec": 198.72,
+      "playerRemainingHp": 117743.13,
+      "targetRemainingHp": 0,
+      "effectiveAttackIntervalSec": 0.72,
+      "overflowDamageBonusPct": 0,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "truncatedPhaseTransitions": 3,
+      "dao02TotalHealed": 0,
+      "dao03LowHpBonusTriggers": 0,
+      "dao03HealSuppressedTotal": 0,
+      "transientDaoSuppressionTicks": 60,
+      "averageDps": 12381.74,
+      "buildSignature": "NONE||NO_FUSION"
+    }
+  }
+}

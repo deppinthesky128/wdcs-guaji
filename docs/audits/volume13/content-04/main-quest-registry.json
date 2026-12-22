@@ -1,0 +1,153 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "total": 8,
+  "quests": [
+    {
+      "questId": "CH4_MQ_01",
+      "order": 1,
+      "mapId": "XIII-13",
+      "title": "万道海启程",
+      "prerequisiteQuestId": null,
+      "requiredNodeIds": [
+        "CH4_N01",
+        "CH4_N06"
+      ],
+      "requiredPermission": "Q6",
+      "rewardDaoOrigin": 45,
+      "rewardPrimalSource": 3,
+      "rewardVoidEssence": 4,
+      "rewardDaoExp": "2200000",
+      "summary": "踏入万道起源之海并完成大道构筑仪坛，正式取得 Q6 权限。"
+    },
+    {
+      "questId": "CH4_MQ_02",
+      "order": 2,
+      "mapId": "XIII-13",
+      "title": "镇压万道潮主",
+      "prerequisiteQuestId": "CH4_MQ_01",
+      "requiredNodeIds": [
+        "CH4_N13",
+        "CH4_N14"
+      ],
+      "requiredBossId": "RB10",
+      "requiredPermission": "Q6",
+      "unlocksMapId": "XIII-14",
+      "rewardDaoOrigin": 55,
+      "rewardPrimalSource": 3,
+      "rewardVoidEssence": 5,
+      "rewardDaoExp": "2800000",
+      "summary": "铭刻万道海心印记并击败 RB10，开启三千大道天(XIII-14)。"
+    },
+    {
+      "questId": "CH4_MQ_03",
+      "order": 3,
+      "mapId": "XIII-14",
+      "title": "三千大道融合",
+      "prerequisiteQuestId": "CH4_MQ_02",
+      "requiredNodeIds": [
+        "CH4_N15",
+        "CH4_N22"
+      ],
+      "requiredPermission": "Q6",
+      "rewardDaoOrigin": 50,
+      "rewardPrimalSource": 3,
+      "rewardVoidEssence": 5,
+      "rewardDaoExp": "2600000",
+      "summary": "激活三千大道融合台，演练基础融合与六大构筑预设。"
+    },
+    {
+      "questId": "CH4_MQ_04",
+      "order": 4,
+      "mapId": "XIII-14",
+      "title": "破阵万象道尊影",
+      "prerequisiteQuestId": "CH4_MQ_03",
+      "requiredNodeIds": [
+        "CH4_N29",
+        "CH4_N30"
+      ],
+      "requiredBossId": "RB11",
+      "requiredPermission": "Q6",
+      "unlocksMapId": "XIII-15",
+      "rewardDaoOrigin": 60,
+      "rewardPrimalSource": 4,
+      "rewardVoidEssence": 6,
+      "rewardDaoExp": "3200000",
+      "summary": "铭刻三千天心印记并击败 RB11，开启无道之境(XIII-15)。"
+    },
+    {
+      "questId": "CH4_MQ_05",
+      "order": 5,
+      "mapId": "XIII-15",
+      "title": "无道压制与斩道再悟",
+      "prerequisiteQuestId": "CH4_MQ_04",
+      "requiredNodeIds": [
+        "CH4_N31",
+        "CH4_N38"
+      ],
+      "requiredPermission": "Q6",
+      "rewardDaoOrigin": 55,
+      "rewardPrimalSource": 3,
+      "rewardVoidEssence": 6,
+      "rewardDaoExp": "3000000",
+      "summary": "穿越无道压制环境并完成试炼坛，取得斩道(AUTH-01) A2 资格。"
+    },
+    {
+      "questId": "CH4_MQ_06",
+      "order": 6,
+      "mapId": "XIII-15",
+      "title": "斩破无道寂主",
+      "prerequisiteQuestId": "CH4_MQ_05",
+      "requiredNodeIds": [
+        "CH4_N45",
+        "CH4_N46"
+      ],
+      "requiredBossId": "RB12",
+      "requiredPermission": "Q6",
+      "unlocksMapId": "XIII-16",
+      "rewardDaoOrigin": 65,
+      "rewardPrimalSource": 4,
+      "rewardVoidEssence": 7,
+      "rewardDaoExp": "3600000",
+      "summary": "铭刻无道境心印记并击败 RB12，开启大道终焉(XIII-16)。"
+    },
+    {
+      "questId": "CH4_MQ_07",
+      "order": 7,
+      "mapId": "XIII-16",
+      "title": "大道终焉与证明 P01",
+      "prerequisiteQuestId": "CH4_MQ_06",
+      "requiredNodeIds": [
+        "CH4_N54",
+        "CH4_N62",
+        "CH4_N63"
+      ],
+      "requiredBossId": "CB04",
+      "requiredPermission": "Q7",
+      "requiredProofP01State": "S2",
+      "rewardDaoOrigin": 85,
+      "rewardPrimalSource": 5,
+      "rewardVoidEssence": 8,
+      "rewardDaoExp": "4800000",
+      "summary": "取得 Q7 权限、推进 P01 至 S2 并击败四阶段章节首领 CB04。"
+    },
+    {
+      "questId": "CH4_MQ_08",
+      "order": 8,
+      "mapId": "XIII-16",
+      "title": "第四篇收束·T05前夜",
+      "prerequisiteQuestId": "CH4_MQ_07",
+      "requiredNodeIds": [
+        "CH4_N64"
+      ],
+      "requiredPermission": "Q7",
+      "requiredProofP01State": "S2",
+      "requiredDaoFruit": 126,
+      "rewardDaoOrigin": 95,
+      "rewardPrimalSource": 6,
+      "rewardVoidEssence": 10,
+      "rewardDaoExp": "5500000",
+      "summary": "领取 DF_S05(+28 -> 126道果)并收束第四篇，完成 T05 突破前夜准备（T05 突破与第五篇保持封锁）。"
+    }
+  ]
+}

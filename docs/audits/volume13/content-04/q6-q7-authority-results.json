@@ -1,0 +1,44 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "permissionEventMap": {
+    "Q6": {
+      "permission": "Q6",
+      "eventId": "EVT_V13_Q6_XIII13_DAO_CONSTRUCT",
+      "mapId": "XIII-13",
+      "taskOrTrialId": "SYSTEM_XIII13_DAO_CONSTRUCT",
+      "requiredCompletionVoucher": "VOUCHER:Q6:XIII13_DAO_CONSTRUCT",
+      "sourceKind": "dao_construct",
+      "openStatus": "OPEN_IN_CONTENT_04",
+      "openInImpl1": false,
+      "requiresHiddenContent": false,
+      "description": "XIII-13大道构筑"
+    },
+    "Q7": {
+      "permission": "Q7",
+      "eventId": "EVT_V13_Q7_XIII16_DAO_TRIAL",
+      "mapId": "XIII-16",
+      "taskOrTrialId": "TRIAL_XIII16_DAO",
+      "requiredCompletionVoucher": "VOUCHER:Q7:XIII16_DAO_TRIAL",
+      "sourceKind": "trial",
+      "openStatus": "OPEN_IN_CONTENT_04",
+      "openInImpl1": false,
+      "requiresHiddenContent": false,
+      "description": "XIII-16大道试炼"
+    },
+    "Q8": {
+      "permission": "Q8",
+      "eventId": "EVT_V13_Q8_XIII17_REALM_BORDER_TRIAL",
+      "mapId": "XIII-17",
+      "taskOrTrialId": "TRIAL_XIII17_REALM_BORDER",
+      "requiredCompletionVoucher": "VOUCHER:Q8:XIII17_REALM_BORDER_TRIAL",
+      "sourceKind": "trial",
+      "openStatus": "PENDING_CONTENT",
+      "openInImpl1": false,
+      "requiresHiddenContent": false,
+      "description": "XIII-17诸世边界试炼"
+    }
+  },
+  "stdFinalAuthorityTier": "Q7",
+  "q8Blocked": true
+}

@@ -1,0 +1,280 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-22T02:14:18.729Z",
+  "totalPreviousBossesChecked": 12,
+  "allStandardCohortInBand": true,
+  "mechanisms": [
+    {
+      "chapter": 1,
+      "bossId": "RB01",
+      "name": "高原余烬之主",
+      "category": "regional_boss",
+      "victory": true,
+      "ttkSeconds": 62,
+      "activeCombatSec": 62,
+      "mechanismWaitSec": 0,
+      "phaseTransitionSec": 0,
+      "targetBandSec": [
+        25,
+        75
+      ],
+      "inTargetBand": true,
+      "phasesTriggered": [
+        "P1",
+        "P2"
+      ],
+      "ticks": 62,
+      "artificialInvulnerabilityUsed": false
+    },
+    {
+      "chapter": 1,
+      "bossId": "RB02",
+      "name": "祭坛残魂聚合体",
+      "category": "regional_boss",
+      "victory": true,
+      "ttkSeconds": 62,
+      "activeCombatSec": 62,
+      "mechanismWaitSec": 0,
+      "phaseTransitionSec": 0,
+      "targetBandSec": [
+        25,
+        75
+      ],
+      "inTargetBand": true,
+      "phasesTriggered": [
+        "P1",
+        "P2"
+      ],
+      "ticks": 62,
+      "artificialInvulnerabilityUsed": false
+    },
+    {
+      "chapter": 1,
+      "bossId": "RB03",
+      "name": "万古沉寂守灵",
+      "category": "regional_boss",
+      "victory": true,
+      "ttkSeconds": 62,
+      "activeCombatSec": 62,
+      "mechanismWaitSec": 0,
+      "phaseTransitionSec": 0,
+      "targetBandSec": [
+        25,
+        75
+      ],
+      "inTargetBand": true,
+      "phasesTriggered": [
+        "P1",
+        "P2"
+      ],
+      "ticks": 62,
+      "artificialInvulnerabilityUsed": false
+    },
+    {
+      "chapter": 1,
+      "bossId": "CB01",
+      "name": "原初残念",
+      "category": "chapter_boss",
+      "victory": true,
+      "ttkSeconds": 223,
+      "activeCombatSec": 223,
+      "mechanismWaitSec": 0,
+      "phaseTransitionSec": 0,
+      "targetBandSec": [
+        90,
+        240
+      ],
+      "inTargetBand": true,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "ticks": 223,
+      "artificialInvulnerabilityUsed": false
+    },
+    {
+      "chapter": 2,
+      "bossId": "RB04",
+      "name": "岁月长河守灵",
+      "category": "regional_boss",
+      "victory": true,
+      "ttkSeconds": 40.3,
+      "activeCombatSec": 40.3,
+      "mechanismWaitSec": 0,
+      "phaseTransitionSec": 0,
+      "targetBandSec": [
+        25,
+        75
+      ],
+      "inTargetBand": true,
+      "phasesTriggered": [
+        "P1",
+        "P2"
+      ],
+      "ticks": 65,
+      "artificialInvulnerabilityUsed": false
+    },
+    {
+      "chapter": 2,
+      "bossId": "RB05",
+      "name": "太古纪元战皇残影",
+      "category": "regional_boss",
+      "victory": true,
+      "ttkSeconds": 39.06,
+      "activeCombatSec": 39.06,
+      "mechanismWaitSec": 0,
+      "phaseTransitionSec": 0,
+      "targetBandSec": [
+        25,
+        75
+      ],
+      "inTargetBand": true,
+      "phasesTriggered": [
+        "P1",
+        "P2"
+      ],
+      "ticks": 63,
+      "artificialInvulnerabilityUsed": false
+    },
+    {
+      "chapter": 2,
+      "bossId": "RB06",
+      "name": "未来命影",
+      "category": "regional_boss",
+      "victory": true,
+      "ttkSeconds": 42.78,
+      "activeCombatSec": 42.78,
+      "mechanismWaitSec": 0,
+      "phaseTransitionSec": 0,
+      "targetBandSec": [
+        25,
+        75
+      ],
+      "inTargetBand": true,
+      "phasesTriggered": [
+        "P1",
+        "P2"
+      ],
+      "ticks": 69,
+      "artificialInvulnerabilityUsed": false
+    },
+    {
+      "chapter": 2,
+      "bossId": "CB02",
+      "name": "岁月守望者",
+      "category": "chapter_boss",
+      "victory": true,
+      "ttkSeconds": 153.14,
+      "activeCombatSec": 153.14,
+      "mechanismWaitSec": 0,
+      "phaseTransitionSec": 0,
+      "targetBandSec": [
+        90,
+        240
+      ],
+      "inTargetBand": true,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "ticks": 247,
+      "artificialInvulnerabilityUsed": false
+    },
+    {
+      "chapter": 3,
+      "bossId": "RB07",
+      "name": "因果潮汐使",
+      "category": "regional_boss",
+      "victory": true,
+      "ttkSeconds": 37.44,
+      "activeCombatSec": 37.44,
+      "mechanismWaitSec": 0,
+      "phaseTransitionSec": 0,
+      "targetBandSec": [
+        25,
+        75
+      ],
+      "inTargetBand": true,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "ticks": 77,
+      "artificialInvulnerabilityUsed": false
+    },
+    {
+      "chapter": 3,
+      "bossId": "RB08",
+      "name": "命运织主",
+      "category": "regional_boss",
+      "victory": true,
+      "ttkSeconds": 40.32,
+      "activeCombatSec": 40.32,
+      "mechanismWaitSec": 0,
+      "phaseTransitionSec": 0,
+      "targetBandSec": [
+        25,
+        75
+      ],
+      "inTargetBand": true,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "ticks": 84,
+      "artificialInvulnerabilityUsed": false
+    },
+    {
+      "chapter": 3,
+      "bossId": "RB09",
+      "name": "轮回引渡者",
+      "category": "regional_boss",
+      "victory": true,
+      "ttkSeconds": 43.92,
+      "activeCombatSec": 43.92,
+      "mechanismWaitSec": 0,
+      "phaseTransitionSec": 0,
+      "targetBandSec": [
+        25,
+        75
+      ],
+      "inTargetBand": true,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "ticks": 92,
+      "artificialInvulnerabilityUsed": false
+    },
+    {
+      "chapter": 3,
+      "bossId": "CB03",
+      "name": "因果执掌者",
+      "category": "chapter_boss",
+      "victory": true,
+      "ttkSeconds": 152.64,
+      "activeCombatSec": 152.64,
+      "mechanismWaitSec": 0,
+      "phaseTransitionSec": 0,
+      "targetBandSec": [
+        90,
+        240
+      ],
+      "inTargetBand": true,
+      "phasesTriggered": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "ticks": 325,
+      "artificialInvulnerabilityUsed": false
+    }
+  ]
+}

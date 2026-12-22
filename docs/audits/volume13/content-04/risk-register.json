@@ -1,0 +1,27 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "risks": [
+    {
+      "riskId": "R-C04-01",
+      "severity": "LOW",
+      "status": "MITIGATED",
+      "description": "DAO-02 early Ch4 upgrade requires primal_source substitute before Ch5+ void_essence abundance.",
+      "mitigation": "Implemented 2:1 primal_source substitute rule for DAO-02 without adding extra tax; verified in stage_xiii_content_04.test.ts."
+    },
+    {
+      "riskId": "R-C04-02",
+      "severity": "LOW",
+      "status": "MITIGATED",
+      "description": "Legacy saves from pre-D44 builds might carry early AUTH-02 A4 qualification or level.",
+      "mitigation": "reconcileD44LegacyAuthorityQualificationsAndLevels handles both qualification-only rollback and over-level preservation/refund atomically and idempotently."
+    },
+    {
+      "riskId": "R-C04-03",
+      "severity": "INFO",
+      "status": "OPEN_BY_DESIGN",
+      "description": "CONTENT-05..08, 8 hidden maps, 6 reconstructed worlds, T05 breakthrough, and Q8 remain locked until authorized in subsequent stages.",
+      "mitigation": "fourLayerClosedLoopPassed=false and v13RuntimeVerified=false remain honestly false."
+    }
+  ]
+}

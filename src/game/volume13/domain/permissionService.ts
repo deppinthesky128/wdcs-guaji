@@ -19,7 +19,7 @@ export interface V13PermissionGrantEventDef {
   readonly taskOrTrialId: string;
   readonly requiredCompletionVoucher: string;
   readonly sourceKind: 'entry' | 'research' | 'anchor' | 'trial' | 'causal_tree' | 'converge' | 'dao_construct' | 'proof' | 't12_breakthrough' | 'fb01_first_clear';
-  readonly openStatus: 'OPEN_IN_IMPL1' | 'OPEN_IN_CONTENT_01' | 'OPEN_IN_CONTENT_02' | 'OPEN_IN_CONTENT_03' | 'PENDING_CONTENT';
+  readonly openStatus: 'OPEN_IN_IMPL1' | 'OPEN_IN_CONTENT_01' | 'OPEN_IN_CONTENT_02' | 'OPEN_IN_CONTENT_03' | 'OPEN_IN_CONTENT_04' | 'PENDING_CONTENT';
   readonly openInImpl1: boolean;
   readonly requiresHiddenContent: false;
   readonly description: string;
@@ -49,8 +49,8 @@ export const V13_PERMISSION_EVENT_REGISTRY: readonly V13PermissionGrantEventDef[
   { permission: 'Q3', eventId: 'EVT_V13_Q3_XIII08_TIME_TRIAL', mapId: 'XIII-08', taskOrTrialId: 'TRIAL_XIII08_TIME', requiredCompletionVoucher: 'VOUCHER:Q3:XIII08_TIME_TRIAL', sourceKind: 'trial', openStatus: 'OPEN_IN_CONTENT_02', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-08岁月试炼' },
   { permission: 'Q4', eventId: 'EVT_V13_Q4_XIII09_CAUSAL_TREE', mapId: 'XIII-09', taskOrTrialId: 'SYSTEM_XIII09_CAUSAL_TREE', requiredCompletionVoucher: 'VOUCHER:Q4:XIII09_CAUSAL_TREE', sourceKind: 'causal_tree', openStatus: 'OPEN_IN_CONTENT_03', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-09因果树' },
   { permission: 'Q5', eventId: 'EVT_V13_Q5_XIII12_CAUSAL_CONVERGE', mapId: 'XIII-12', taskOrTrialId: 'TRIAL_XIII12_CAUSAL_CONVERGE', requiredCompletionVoucher: 'VOUCHER:Q5:XIII12_CAUSAL_CONVERGE', sourceKind: 'converge', openStatus: 'OPEN_IN_CONTENT_03', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-12因果收束' },
-  { permission: 'Q6', eventId: 'EVT_V13_Q6_XIII13_DAO_CONSTRUCT', mapId: 'XIII-13', taskOrTrialId: 'SYSTEM_XIII13_DAO_CONSTRUCT', requiredCompletionVoucher: 'VOUCHER:Q6:XIII13_DAO_CONSTRUCT', sourceKind: 'dao_construct', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-13大道构筑' },
-  { permission: 'Q7', eventId: 'EVT_V13_Q7_XIII16_DAO_TRIAL', mapId: 'XIII-16', taskOrTrialId: 'TRIAL_XIII16_DAO', requiredCompletionVoucher: 'VOUCHER:Q7:XIII16_DAO_TRIAL', sourceKind: 'trial', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-16大道试炼' },
+  { permission: 'Q6', eventId: 'EVT_V13_Q6_XIII13_DAO_CONSTRUCT', mapId: 'XIII-13', taskOrTrialId: 'SYSTEM_XIII13_DAO_CONSTRUCT', requiredCompletionVoucher: 'VOUCHER:Q6:XIII13_DAO_CONSTRUCT', sourceKind: 'dao_construct', openStatus: 'OPEN_IN_CONTENT_04', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-13大道构筑' },
+  { permission: 'Q7', eventId: 'EVT_V13_Q7_XIII16_DAO_TRIAL', mapId: 'XIII-16', taskOrTrialId: 'TRIAL_XIII16_DAO', requiredCompletionVoucher: 'VOUCHER:Q7:XIII16_DAO_TRIAL', sourceKind: 'trial', openStatus: 'OPEN_IN_CONTENT_04', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-16大道试炼' },
   { permission: 'Q8', eventId: 'EVT_V13_Q8_XIII17_REALM_BORDER_TRIAL', mapId: 'XIII-17', taskOrTrialId: 'TRIAL_XIII17_REALM_BORDER', requiredCompletionVoucher: 'VOUCHER:Q8:XIII17_REALM_BORDER_TRIAL', sourceKind: 'trial', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-17诸世边界试炼' },
   { permission: 'Q9', eventId: 'EVT_V13_Q9_XIII24_TRUE_SELF_CONVERGE', mapId: 'XIII-24', taskOrTrialId: 'TRIAL_XIII24_TRUE_SELF_CONVERGE', requiredCompletionVoucher: 'VOUCHER:Q9:XIII24_TRUE_SELF_CONVERGE', sourceKind: 'converge', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-24唯一真我收束' },
   { permission: 'Q10', eventId: 'EVT_V13_Q10_XIII28_PRIMAL_PROOF', mapId: 'XIII-28', taskOrTrialId: 'PROOF_XIII28_PRIMAL', requiredCompletionVoucher: 'VOUCHER:Q10:XIII28_PRIMAL_PROOF', sourceKind: 'proof', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-28原初证明' },
@@ -183,7 +183,8 @@ export function grantV13Permission(
     eventDef.openStatus === 'OPEN_IN_IMPL1' ||
     eventDef.openStatus === 'OPEN_IN_CONTENT_01' ||
     eventDef.openStatus === 'OPEN_IN_CONTENT_02' ||
-    eventDef.openStatus === 'OPEN_IN_CONTENT_03';
+    eventDef.openStatus === 'OPEN_IN_CONTENT_03' ||
+    eventDef.openStatus === 'OPEN_IN_CONTENT_04';
   if (!isOpenFormalPermission && !hasValidSeal) {
     return {
       ok: false,

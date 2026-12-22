@@ -1,0 +1,36 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "maxSuppressionStacks": 3,
+  "perStackPenalty": 0.12,
+  "maxTotalPenaltyPct": 36,
+  "stackTrace": [
+    {
+      "step": "apply_1",
+      "ok": true,
+      "stacks": 3
+    },
+    {
+      "step": "apply_2",
+      "ok": true,
+      "stacks": 3
+    },
+    {
+      "step": "apply_3",
+      "ok": true,
+      "stacks": 3
+    },
+    {
+      "step": "apply_4",
+      "ok": true,
+      "stacks": 3
+    },
+    {
+      "step": "apply_5",
+      "ok": true,
+      "stacks": 3
+    }
+  ],
+  "recoveryOk": true,
+  "stacksAfterRecovery": 0
+}

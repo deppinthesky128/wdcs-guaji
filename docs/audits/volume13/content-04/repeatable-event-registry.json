@@ -1,0 +1,57 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "total": 5,
+  "events": [
+    {
+      "eventId": "CH4_RE_01",
+      "mapId": "XIII-13",
+      "requiredRepeatableNodeId": "CH4_N10",
+      "title": "万道潮汐周采",
+      "rewardDaoOrigin": 18,
+      "rewardVoidEssence": 2,
+      "rewardDaoExp": "620000",
+      "summary": "周期采集万道潮汐微尘。"
+    },
+    {
+      "eventId": "CH4_RE_02",
+      "mapId": "XIII-14",
+      "requiredRepeatableNodeId": "CH4_N25",
+      "title": "天穹道火淬炼",
+      "rewardDaoOrigin": 20,
+      "rewardVoidEssence": 2,
+      "rewardDaoExp": "680000",
+      "summary": "周期淬炼三千大道天道火。"
+    },
+    {
+      "eventId": "CH4_RE_03",
+      "mapId": "XIII-15",
+      "requiredRepeatableNodeId": "CH4_N40",
+      "title": "无道虚无巡采",
+      "rewardDaoOrigin": 22,
+      "rewardVoidEssence": 3,
+      "rewardDaoExp": "740000",
+      "summary": "周期巡采无道之境虚无精粹。"
+    },
+    {
+      "eventId": "CH4_RE_04",
+      "mapId": "XIII-16",
+      "requiredRepeatableNodeId": "CH4_N56",
+      "title": "终焉律令校准",
+      "rewardDaoOrigin": 24,
+      "rewardVoidEssence": 3,
+      "rewardDaoExp": "800000",
+      "summary": "周期校准终焉律令碑文。"
+    },
+    {
+      "eventId": "CH4_RE_05",
+      "mapId": "XIII-16",
+      "requiredRepeatableNodeId": "CH4_N61",
+      "title": "终焉余烬巡礼",
+      "rewardDaoOrigin": 26,
+      "rewardVoidEssence": 3,
+      "rewardDaoExp": "860000",
+      "summary": "周期巡礼大道终焉余烬。"
+    }
+  ]
+}

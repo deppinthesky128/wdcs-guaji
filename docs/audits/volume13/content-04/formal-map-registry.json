@@ -1,0 +1,46 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "maps": [
+    {
+      "mapId": "XIII-13",
+      "name": "万道起源之海",
+      "nodeBudget": 14,
+      "requiredStage": "T04",
+      "requiredPermission": "Q5",
+      "prerequisiteBossId": null,
+      "hasDaoSuppressionEnv": false,
+      "coreTheme": "开启大道构筑(Q6)、演练九大道主副位、解锁因果树大道分支 CT-B04 并迎战 RB10。"
+    },
+    {
+      "mapId": "XIII-14",
+      "name": "三千大道天",
+      "nodeBudget": 16,
+      "requiredStage": "T04",
+      "requiredPermission": "Q6",
+      "prerequisiteBossId": "RB10",
+      "hasDaoSuppressionEnv": false,
+      "coreTheme": "推演 36 基础融合与 12 进阶融合、实测六大流派构筑预设并迎战 RB11。"
+    },
+    {
+      "mapId": "XIII-15",
+      "name": "无道之境",
+      "nodeBudget": 16,
+      "requiredStage": "T04",
+      "requiredPermission": "Q6",
+      "prerequisiteBossId": "RB11",
+      "hasDaoSuppressionEnv": true,
+      "coreTheme": "体验有界可恢复的无道压制环境、取得斩道(AUTH-01) A2 资格并迎战 RB12。"
+    },
+    {
+      "mapId": "XIII-16",
+      "name": "大道终焉",
+      "nodeBudget": 18,
+      "requiredStage": "T04",
+      "requiredPermission": "Q6",
+      "prerequisiteBossId": "RB12",
+      "hasDaoSuppressionEnv": false,
+      "coreTheme": "完成大道终焉试炼(Q7)、推进大道证明 P01 至 S2、取得斩道 A4 资格、击败四阶段 CB04 并领取 DF_S05(+28)。"
+    }
+  ]
+}

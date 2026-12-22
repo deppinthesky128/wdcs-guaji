@@ -1,0 +1,221 @@
+{
+  "verifiedAt": "2026-12-22T02:12:47.823Z",
+  "stage": "XIII-CONTENT-04",
+  "distServedOverHttp": true,
+  "seededFromGenuineV12TrueEnding": true,
+  "allPassed": true,
+  "desktop1440x900": {
+    "viewport": "desktop_1440x900",
+    "width": 1440,
+    "height": 900,
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh1Done": "T01 · Q1",
+    "badgeCh2Done": "T02 · Q3",
+    "badgeCh3Done": "T04 · Q5",
+    "badgeAfterQ6": "T04 · Q6",
+    "badgeCh4Done": "T04 · Q7",
+    "badgeCh4Reload": "T04 · Q7",
+    "ch4ClosedInUi": true,
+    "ch4ClosedAfterReload": true,
+    "daoFruit126AfterReload": true,
+    "bp05BlockedInUi": true,
+    "t05RemainsBlockedConfirmed": true,
+    "persistedStorageKeyCount": 4,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "responsiveChecks": [
+      {
+        "viewport": "vp_1920x1080",
+        "width": 1920,
+        "height": 1080,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_1920x1080.png"
+      },
+      {
+        "viewport": "vp_1024x768",
+        "width": 1024,
+        "height": 768,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_1024x768.png"
+      },
+      {
+        "viewport": "vp_768x1024",
+        "width": 768,
+        "height": 1024,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_768x1024.png"
+      }
+    ],
+    "ch4Passed": true,
+    "timelineSteps": 15,
+    "timeline": [
+      {
+        "step": "BOOT_GENUINE_V12_SAVE",
+        "ts": "2026-12-22T02:04:55.595Z",
+        "detail": "1440x900"
+      },
+      {
+        "step": "OPEN_V13_TAB",
+        "ts": "2026-12-22T02:04:59.481Z"
+      },
+      {
+        "step": "FORMAL_MANUAL_ENTRY_DONE",
+        "ts": "2026-12-22T02:05:01.850Z",
+        "detail": "T00 · Q0"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-01",
+        "ts": "2026-12-22T02:05:22.529Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-02",
+        "ts": "2026-12-22T02:05:41.331Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-03",
+        "ts": "2026-12-22T02:06:03.392Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-04",
+        "ts": "2026-12-22T02:06:29.636Z"
+      },
+      {
+        "step": "CH1_COMPLETE",
+        "ts": "2026-12-22T02:06:29.641Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CH2_COMPLETE",
+        "ts": "2026-12-22T02:08:41.739Z",
+        "detail": "T02 · Q3"
+      },
+      {
+        "step": "CH3_COMPLETE",
+        "ts": "2026-12-22T02:11:11.938Z",
+        "detail": "T04 · Q5"
+      },
+      {
+        "step": "CH4_Q6_GRANTED",
+        "ts": "2026-12-22T02:11:20.795Z",
+        "detail": "T04 · Q6"
+      },
+      {
+        "step": "CH4_DAO_HALL_VERIFIED",
+        "ts": "2026-12-22T02:11:53.646Z",
+        "detail": "BP01_ACTIVE_BP05_BLOCKED"
+      },
+      {
+        "step": "CH4_XIII15_SUPPRESSION_AND_AUTH01_A2_DONE",
+        "ts": "2026-12-22T02:12:15.134Z"
+      },
+      {
+        "step": "CH4_COMPLETE",
+        "ts": "2026-12-22T02:12:40.839Z",
+        "detail": "T04 · Q7"
+      },
+      {
+        "step": "CH4_RELOAD_VERIFIED",
+        "ts": "2026-12-22T02:12:46.602Z",
+        "detail": "T04 · Q7"
+      }
+    ]
+  },
+  "mobile390x844": {
+    "viewport": "mobile_390x844",
+    "width": 390,
+    "height": 844,
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh1Done": "T01 · Q1",
+    "badgeCh2Done": "T02 · Q3",
+    "badgeCh3Done": "T04 · Q5",
+    "badgeAfterQ6": "T04 · Q6",
+    "badgeCh4Done": "T04 · Q7",
+    "badgeCh4Reload": "T04 · Q7",
+    "ch4ClosedInUi": true,
+    "ch4ClosedAfterReload": true,
+    "daoFruit126AfterReload": true,
+    "bp05BlockedInUi": true,
+    "t05RemainsBlockedConfirmed": true,
+    "persistedStorageKeyCount": 4,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "responsiveChecks": [],
+    "ch4Passed": true,
+    "timelineSteps": 15,
+    "timeline": [
+      {
+        "step": "BOOT_GENUINE_V12_SAVE",
+        "ts": "2026-12-22T02:04:55.590Z",
+        "detail": "390x844"
+      },
+      {
+        "step": "OPEN_V13_TAB",
+        "ts": "2026-12-22T02:04:59.287Z"
+      },
+      {
+        "step": "FORMAL_MANUAL_ENTRY_DONE",
+        "ts": "2026-12-22T02:05:01.676Z",
+        "detail": "T00 · Q0"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-01",
+        "ts": "2026-12-22T02:05:22.658Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-02",
+        "ts": "2026-12-22T02:05:44.226Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-03",
+        "ts": "2026-12-22T02:06:04.525Z"
+      },
+      {
+        "step": "CH1_MAP_DONE_XIII-04",
+        "ts": "2026-12-22T02:06:30.415Z"
+      },
+      {
+        "step": "CH1_COMPLETE",
+        "ts": "2026-12-22T02:06:30.416Z",
+        "detail": "T01 · Q1"
+      },
+      {
+        "step": "CH2_COMPLETE",
+        "ts": "2026-12-22T02:08:42.719Z",
+        "detail": "T02 · Q3"
+      },
+      {
+        "step": "CH3_COMPLETE",
+        "ts": "2026-12-22T02:11:11.798Z",
+        "detail": "T04 · Q5"
+      },
+      {
+        "step": "CH4_Q6_GRANTED",
+        "ts": "2026-12-22T02:11:20.687Z",
+        "detail": "T04 · Q6"
+      },
+      {
+        "step": "CH4_DAO_HALL_VERIFIED",
+        "ts": "2026-12-22T02:11:53.665Z",
+        "detail": "BP01_ACTIVE_BP05_BLOCKED"
+      },
+      {
+        "step": "CH4_XIII15_SUPPRESSION_AND_AUTH01_A2_DONE",
+        "ts": "2026-12-22T02:12:15.044Z"
+      },
+      {
+        "step": "CH4_COMPLETE",
+        "ts": "2026-12-22T02:12:41.241Z",
+        "detail": "T04 · Q7"
+      },
+      {
+        "step": "CH4_RELOAD_VERIFIED",
+        "ts": "2026-12-22T02:12:47.011Z",
+        "detail": "T04 · Q7"
+      }
+    ]
+  }
+}

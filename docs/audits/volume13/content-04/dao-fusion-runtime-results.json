@@ -1,0 +1,10 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "totalBasicFusionsRegistered": 36,
+  "totalAdvancedFusionsRegistered": 12,
+  "sampleBasicResearchOk": false,
+  "unlockedBasicFusions": [],
+  "advancedFusionGatedWhenPrereqsUnmet": true,
+  "advancedFusionGateErrorCode": "ERR_V13_UNKNOWN_ADVANCED_FUSION"
+}

@@ -1,0 +1,9 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "offlineSettlementOk": false,
+  "elapsedSec": 3600,
+  "offlineDeltaDaoOrigin": 0,
+  "idempotentReplayNoDoubleGrant": true,
+  "cannotGrantPermanentMainlineOrBossOrProof": true
+}

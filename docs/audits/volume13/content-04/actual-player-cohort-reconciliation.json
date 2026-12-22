@@ -1,0 +1,252 @@
+{
+  "stage": "XIII-CONTENT-04",
+  "verifiedAt": "2026-12-21T20:32:55.123Z",
+  "cohorts": [
+    {
+      "cohort": "min",
+      "v12EntryRealmIndex": 29,
+      "finalRealmStage": "T04",
+      "finalAuthorityTier": "Q7",
+      "finalDaoFruit": 126,
+      "finalResources": {
+        "dao_origin": 3931,
+        "primal_source": 132,
+        "time_crystal": 38,
+        "karma_shard": 132,
+        "void_essence": 181,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "t05Prep": {
+        "currentRealmStage": "T04",
+        "targetFutureStage": "T05",
+        "breakthroughAllowedInContent04": false,
+        "blockedReasonCode": "ERR_CH4_T05_BLOCKED_UNTIL_CONTENT_05",
+        "required": {
+          "dao_origin": 400,
+          "primal_source": 30,
+          "void_essence": 50,
+          "copperFee": 6000,
+          "daoFruitRequired": 120,
+          "requiredPermission": "Q7"
+        },
+        "actual": {
+          "dao_origin": 3931,
+          "primal_source": 132,
+          "void_essence": 181,
+          "copper": 120000,
+          "daoFruitCount": 126,
+          "authorityTier": "Q7",
+          "proofs": {
+            "P01": "S2",
+            "P02": "S2",
+            "P03": "S2"
+          }
+        },
+        "checks": {
+          "daoOriginReady": true,
+          "primalReady": true,
+          "voidReady": true,
+          "copperReady": true,
+          "daoFruitReady": true,
+          "permissionReady": true,
+          "proofsReady": true
+        },
+        "prefixReadyForContent05": true
+      },
+      "panelCh4": {
+        "stage": "T04",
+        "atk": 9881,
+        "def": 5275,
+        "maxHp": 118000,
+        "attackIntervalSec": 0.72,
+        "critRate": 0.24,
+        "critMult": 1.72,
+        "dmgReductionPct": 0.1,
+        "regenPctPerTick": 0.006,
+        "primaryDaoId": null,
+        "secondaryDaoIds": [],
+        "fusionId": null,
+        "fusionSynergyPct": 0,
+        "daoLevels": {
+          "DAO-01": 0,
+          "DAO-02": 0,
+          "DAO-03": 0,
+          "DAO-04": 0,
+          "DAO-05": 0,
+          "DAO-06": 0,
+          "DAO-07": 0,
+          "DAO-08": 0,
+          "DAO-09": 0
+        },
+        "suppressionStacks": 2,
+        "authorityIds": []
+      }
+    },
+    {
+      "cohort": "std",
+      "v12EntryRealmIndex": 29,
+      "finalRealmStage": "T04",
+      "finalAuthorityTier": "Q7",
+      "finalDaoFruit": 126,
+      "finalResources": {
+        "dao_origin": 4608,
+        "primal_source": 163,
+        "time_crystal": 38,
+        "karma_shard": 132,
+        "void_essence": 251,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "t05Prep": {
+        "currentRealmStage": "T04",
+        "targetFutureStage": "T05",
+        "breakthroughAllowedInContent04": false,
+        "blockedReasonCode": "ERR_CH4_T05_BLOCKED_UNTIL_CONTENT_05",
+        "required": {
+          "dao_origin": 400,
+          "primal_source": 30,
+          "void_essence": 50,
+          "copperFee": 6000,
+          "daoFruitRequired": 120,
+          "requiredPermission": "Q7"
+        },
+        "actual": {
+          "dao_origin": 4608,
+          "primal_source": 163,
+          "void_essence": 251,
+          "copper": 500000,
+          "daoFruitCount": 126,
+          "authorityTier": "Q7",
+          "proofs": {
+            "P01": "S2",
+            "P02": "S2",
+            "P03": "S2"
+          }
+        },
+        "checks": {
+          "daoOriginReady": true,
+          "primalReady": true,
+          "voidReady": true,
+          "copperReady": true,
+          "daoFruitReady": true,
+          "permissionReady": true,
+          "proofsReady": true
+        },
+        "prefixReadyForContent05": true
+      },
+      "panelCh4": {
+        "stage": "T04",
+        "atk": 9881,
+        "def": 5275,
+        "maxHp": 118000,
+        "attackIntervalSec": 0.72,
+        "critRate": 0.24,
+        "critMult": 1.72,
+        "dmgReductionPct": 0.1,
+        "regenPctPerTick": 0.006,
+        "primaryDaoId": null,
+        "secondaryDaoIds": [],
+        "fusionId": null,
+        "fusionSynergyPct": 0,
+        "daoLevels": {
+          "DAO-01": 0,
+          "DAO-02": 0,
+          "DAO-03": 0,
+          "DAO-04": 0,
+          "DAO-05": 0,
+          "DAO-06": 0,
+          "DAO-07": 0,
+          "DAO-08": 0,
+          "DAO-09": 0
+        },
+        "suppressionStacks": 2,
+        "authorityIds": []
+      }
+    },
+    {
+      "cohort": "deep",
+      "v12EntryRealmIndex": 29,
+      "finalRealmStage": "T04",
+      "finalAuthorityTier": "Q7",
+      "finalDaoFruit": 126,
+      "finalResources": {
+        "dao_origin": 4298,
+        "primal_source": 153,
+        "time_crystal": 38,
+        "karma_shard": 132,
+        "void_essence": 243,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "t05Prep": {
+        "currentRealmStage": "T04",
+        "targetFutureStage": "T05",
+        "breakthroughAllowedInContent04": false,
+        "blockedReasonCode": "ERR_CH4_T05_BLOCKED_UNTIL_CONTENT_05",
+        "required": {
+          "dao_origin": 400,
+          "primal_source": 30,
+          "void_essence": 50,
+          "copperFee": 6000,
+          "daoFruitRequired": 120,
+          "requiredPermission": "Q7"
+        },
+        "actual": {
+          "dao_origin": 4298,
+          "primal_source": 153,
+          "void_essence": 243,
+          "copper": 1200000,
+          "daoFruitCount": 126,
+          "authorityTier": "Q7",
+          "proofs": {
+            "P01": "S2",
+            "P02": "S2",
+            "P03": "S2"
+          }
+        },
+        "checks": {
+          "daoOriginReady": true,
+          "primalReady": true,
+          "voidReady": true,
+          "copperReady": true,
+          "daoFruitReady": true,
+          "permissionReady": true,
+          "proofsReady": true
+        },
+        "prefixReadyForContent05": true
+      },
+      "panelCh4": {
+        "stage": "T04",
+        "atk": 9881,
+        "def": 5275,
+        "maxHp": 118000,
+        "attackIntervalSec": 0.72,
+        "critRate": 0.24,
+        "critMult": 1.72,
+        "dmgReductionPct": 0.1,
+        "regenPctPerTick": 0.006,
+        "primaryDaoId": null,
+        "secondaryDaoIds": [],
+        "fusionId": null,
+        "fusionSynergyPct": 0,
+        "daoLevels": {
+          "DAO-01": 0,
+          "DAO-02": 0,
+          "DAO-03": 0,
+          "DAO-04": 0,
+          "DAO-05": 0,
+          "DAO-06": 0,
+          "DAO-07": 0,
+          "DAO-08": 0,
+          "DAO-09": 0
+        },
+        "suppressionStacks": 2,
+        "authorityIds": []
+      }
+    }
+  ]
+}

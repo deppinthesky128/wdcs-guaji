@@ -30,12 +30,27 @@ export const CH3_CARRYOVER_FROM_CH2_STANDARD = Object.freeze({
   karma_shard: 0,
 });
 
-/** R2 alignment grant paid ONCE inside CH3_MQ_08 closure transaction (never a free cheat grant) */
+/**
+ * D46 Provenance-Audited Chapter 3 Closure Formal Event Reward (bound 1-to-1 to CH3_MQ_08 / permanent claim MQ:CH3_MQ_08).
+ * Retained under exported name CH3_CLOSURE_R2_ALIGNMENT_GRANT for full backward compatibility; zero duplicate disbursement.
+ */
 export const CH3_CLOSURE_R2_ALIGNMENT_GRANT = Object.freeze({
   dao_origin: 120,
   primal_source: 6,
   karma_shard: 8,
   time_crystal: 10,
+});
+
+export const CH3_CLOSURE_FORMAL_REWARD_PROVENANCE = Object.freeze({
+  exportAlias: 'CH3_CLOSURE_R2_ALIGNMENT_GRANT',
+  formalEventId: 'EVT_V13_CH3_CLOSURE_CONVERGENCE',
+  boundQuestId: 'CH3_MQ_08',
+  permanentClaimId: 'MQ:CH3_MQ_08',
+  disbursementChannel: 'completeCh3MainQuest (single atomic transaction)',
+  isFreeSubsidy: false as const,
+  duplicateGrantAllowed: false as const,
+  legacySaveCompatible: true as const,
+  rewards: CH3_CLOSURE_R2_ALIGNMENT_GRANT,
 });
 
 export const CH3_OPTIONAL_SINKS: readonly V13Ch3OptionalSinkDef[] = Object.freeze([
