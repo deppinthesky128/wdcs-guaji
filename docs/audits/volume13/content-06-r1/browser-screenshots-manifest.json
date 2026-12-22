@@ -1,0 +1,143 @@
+{
+  "verifiedAt": "2026-12-22T20:30:36.013Z",
+  "stage": "XIII-CONTENT-06-R1",
+  "screenshotDir": "docs/audits/volume13/content-06-r1/screenshots",
+  "totalScreenshots": 15,
+  "screenshots": [
+    {
+      "filename": "desktop_1440x900_01_v13_overview_t08_q9.png",
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "step": "01_v13_overview_t08_q9",
+      "bytes": 450370,
+      "sha256": "6406b1c7bf19b2c5003f82f3b3b93af5a965b9b1da5fee484e8959d088683d89"
+    },
+    {
+      "filename": "desktop_1440x900_02_ch6_atlas_4maps_64nodes.png",
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "step": "02_ch6_atlas_4maps_64nodes",
+      "bytes": 430927,
+      "sha256": "9bdac5e724218f82d8dc17fa9885f5dcaf007ea170be45b577c9005f8f537561"
+    },
+    {
+      "filename": "desktop_1440x900_03_true_self_hall_and_steles.png",
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "step": "03_true_self_hall_and_steles",
+      "bytes": 293007,
+      "sha256": "c4467c70c4a89e396b91c133a319268d4ae79011310788a4212e33cf0f7ec86f"
+    },
+    {
+      "filename": "desktop_1440x900_04_after_trial_and_stele_ui_actions.png",
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "step": "04_after_trial_and_stele_ui_actions",
+      "bytes": 301676,
+      "sha256": "a0447286a0e5d293e012ddc3ec7f3b8c996f28e1bf29f5eb4ddb12cda0a00ee1"
+    },
+    {
+      "filename": "desktop_1440x900_05_after_reload_t08_q9_204.png",
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "step": "05_after_reload_t08_q9_204",
+      "bytes": 430800,
+      "sha256": "3889147856d7aaba25edf351fa01802d25f2cec12effec56f3323815c48f8d82"
+    },
+    {
+      "filename": "desktop_1440x900_vp_1920x1080.png",
+      "viewport": "desktop_1440x900",
+      "width": 1920,
+      "height": 1080,
+      "step": "vp_1920x1080",
+      "bytes": 589755,
+      "sha256": "71d777fd93ecc268682818eddced8be7fada06c71d92f0952064a19ada9fbb4f"
+    },
+    {
+      "filename": "desktop_1440x900_vp_1280x800.png",
+      "viewport": "desktop_1440x900",
+      "width": 1280,
+      "height": 800,
+      "step": "vp_1280x800",
+      "bytes": 320204,
+      "sha256": "3651d3cbbbcd2fbff596d3ffa0112b5e18c8d196336ca447138720a296c1f2e1"
+    },
+    {
+      "filename": "desktop_1440x900_vp_1024x768.png",
+      "viewport": "desktop_1440x900",
+      "width": 1024,
+      "height": 768,
+      "step": "vp_1024x768",
+      "bytes": 248311,
+      "sha256": "47900091a6e58029c9b1da0edb59d44332fedd62eb812821c5ccb224b7fcbb7b"
+    },
+    {
+      "filename": "desktop_1440x900_vp_768x1024.png",
+      "viewport": "desktop_1440x900",
+      "width": 768,
+      "height": 1024,
+      "step": "vp_768x1024",
+      "bytes": 259576,
+      "sha256": "e06b1e86120bab63266301dbb74dbbd895c5689878d15c53b50cd93de13691a1"
+    },
+    {
+      "filename": "desktop_1440x900_vp_390x844.png",
+      "viewport": "desktop_1440x900",
+      "width": 390,
+      "height": 844,
+      "step": "vp_390x844",
+      "bytes": 137363,
+      "sha256": "e135b48bc7ca0d1c7f2571e35375a9a1072cea6f0fd96ef6db35e7d7984b6ac3"
+    },
+    {
+      "filename": "mobile_390x844_01_v13_overview_t08_q9.png",
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "step": "01_v13_overview_t08_q9",
+      "bytes": 140516,
+      "sha256": "e443a76edf10d5e9162a2a39b8688751aa3e2e2c68c55799a8ecc254672f4600"
+    },
+    {
+      "filename": "mobile_390x844_02_ch6_atlas_4maps_64nodes.png",
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "step": "02_ch6_atlas_4maps_64nodes",
+      "bytes": 137488,
+      "sha256": "13871ffd3c6327e8adff375a6a89ab5353dde7f216c9b5c4b9d569f37c65d10a"
+    },
+    {
+      "filename": "mobile_390x844_03_true_self_hall_and_steles.png",
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "step": "03_true_self_hall_and_steles",
+      "bytes": 129224,
+      "sha256": "a733c8051b83dd48a25bb48221af5fdf2c92fe89444bd0dc39017cf9092da662"
+    },
+    {
+      "filename": "mobile_390x844_04_after_trial_and_stele_ui_actions.png",
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "step": "04_after_trial_and_stele_ui_actions",
+      "bytes": 135930,
+      "sha256": "26196a11010d40a2b4c69e6be935dd9373e61576e6314eb902ee915e9c44ea00"
+    },
+    {
+      "filename": "mobile_390x844_05_after_reload_t08_q9_204.png",
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "step": "05_after_reload_t08_q9_204",
+      "bytes": 137488,
+      "sha256": "13871ffd3c6327e8adff375a6a89ab5353dde7f216c9b5c4b9d569f37c65d10a"
+    }
+  ]
+}

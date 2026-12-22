@@ -1,0 +1,47 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "defectId": "D63",
+  "checks": [
+    {
+      "check": "HIST_LIVE_BUFF_SYNC_DISABLED",
+      "passed": true
+    },
+    {
+      "check": "HIST_MAX_REFLECTION_CHAIN_DEPTH_1",
+      "passed": true
+    },
+    {
+      "check": "HIST_OVERWRITES_PLAYER_HISTORY_FALSE",
+      "passed": true
+    },
+    {
+      "check": "HIST_MINTS_HISTORICAL_UNIQUE_REWARDS_FALSE",
+      "passed": true
+    },
+    {
+      "check": "FUT_GRANTS_FUTURE_REALM_OR_GEAR_FALSE",
+      "passed": true
+    },
+    {
+      "check": "FUT_COPIES_PERMANENT_GROWTH_FALSE",
+      "passed": true
+    },
+    {
+      "check": "FUT_ISOLATED_FROM_PERSISTENT_SAVE_TRUE",
+      "passed": true
+    },
+    {
+      "check": "TRANSIENT_SESSION_TERMINATED_ON_RELOAD",
+      "passed": true
+    },
+    {
+      "check": "TRANSIENT_SESSION_TERMINATED_ON_SLOT_SWITCH",
+      "passed": true
+    },
+    {
+      "check": "NO_PROJECTION_SNAPSHOT_LEAKED_INTO_SAVE",
+      "passed": true
+    }
+  ],
+  "allPassed": true
+}

@@ -909,8 +909,8 @@ test('C06-012 [D55]: Stability scope is explicitly XIII-18_LOCAL_EXPLORATION_ONL
 // WP-00B: D56 Dao Cost Curve Reconciliation & Legal Fusion Loop (12 tests)
 // ============================================================================
 
-test('C06-013 [D56]: Frozen Dao origin cost curve matches [0,40,70,100,130,180,230,350,500,750,1200]', () => {
-  assert.deepEqual([...V13_DAO_FROZEN_ORIGIN_CURVE], [0, 40, 70, 100, 130, 180, 230, 350, 500, 750, 1200]);
+test('C06-013 [D56]: Frozen Dao origin cost curve matches [0,40,60,90,130,180,250,350,500,750,1200]', () => {
+  assert.deepEqual([...V13_DAO_FROZEN_ORIGIN_CURVE], [0, 40, 60, 90, 130, 180, 250, 350, 500, 750, 1200]);
   const sum = (n: number) => V13_DAO_FROZEN_ORIGIN_CURVE.slice(1, n + 1).reduce((a, b) => a + b, 0);
   assert.equal(sum(1), 40);
   assert.equal(sum(6), 750);
@@ -943,17 +943,17 @@ test('C06-016 [D56]: Legacy overcharge reconciliation refunds exact (legacy - fr
     ...Object.fromEntries(V13_NINE_DAOS.map((d) => [d.daoId, 0])),
     'DAO-01': 1,
     'DAO-02': 2,
-  }; // legacy: 80 + (80+110)=270; frozen: 40 + (40+70)=150; diff=120
+  }; // legacy: 80 + (80+110)=270; frozen: 40 + (40+60)=140; diff=130
   const before = s.currencies.dao_origin;
   const r1 = reconcileV13LegacyDaoOvercharge(s, { txId: 'tx_d56_rec1', timestamp: NOW + 901_010, legacyCurveConfirmed: true });
   assert.equal(r1.ok, true, r1.errorDetail ?? '');
-  assert.equal(r1.refundedDaoOrigin, 120);
-  assert.equal(r1.state.currencies.dao_origin, before + 120);
+  assert.equal(r1.refundedDaoOrigin, 130);
+  assert.equal(r1.state.currencies.dao_origin, before + 130);
   const r2 = reconcileV13LegacyDaoOvercharge(r1.state, { txId: 'tx_d56_rec2', timestamp: NOW + 901_011, legacyCurveConfirmed: true });
   assert.equal(r2.ok, true);
   assert.equal(r2.alreadyReconciled, true);
   assert.equal(r2.refundedDaoOrigin, 0);
-  assert.equal(r2.state.currencies.dao_origin, before + 120);
+  assert.equal(r2.state.currencies.dao_origin, before + 130);
 });
 
 test('C06-017 [D56]: Full legal fusion loop: unlock 2 Daos -> pay frozen fusion cost -> unlock & activate -> combat -> reload -> switch fusion', () => {

@@ -1,0 +1,50 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "baseFusionsRegistered": 36,
+  "advancedFusionsRegistered": 12,
+  "bp06BlockedInContent06R1": true,
+  "presets": [
+    {
+      "presetId": "BP-01",
+      "name": "独断万古",
+      "appliedOk": false,
+      "status": "BLOCKED_BY_DAO_OR_FUSION_LEVEL",
+      "errorDetail": "Dao DAO-05 is at D0 and cannot be equipped (presets never auto-unlock Daos)"
+    },
+    {
+      "presetId": "BP-02",
+      "name": "万古长生",
+      "appliedOk": false,
+      "status": "BLOCKED_BY_DAO_OR_FUSION_LEVEL",
+      "errorDetail": "Dao DAO-04 is at D0 and cannot be equipped (presets never auto-unlock Daos)"
+    },
+    {
+      "presetId": "BP-03",
+      "name": "诸世归墟",
+      "appliedOk": false,
+      "status": "BLOCKED_BY_DAO_OR_FUSION_LEVEL",
+      "errorDetail": "Dao DAO-08 is at D0 and cannot be equipped (presets never auto-unlock Daos)"
+    },
+    {
+      "presetId": "BP-04",
+      "name": "古今无界",
+      "appliedOk": false,
+      "status": "BLOCKED_BY_DAO_OR_FUSION_LEVEL",
+      "errorDetail": "Dao DAO-04 is at D0 and cannot be equipped (presets never auto-unlock Daos)"
+    },
+    {
+      "presetId": "BP-05",
+      "name": "真我永恒",
+      "appliedOk": true,
+      "status": "LEGAL_RUNTIME_TESTED",
+      "errorDetail": null
+    },
+    {
+      "presetId": "BP-06",
+      "name": "万道归一",
+      "appliedOk": false,
+      "status": "BLOCKED_BY_AUTHORITY_Q10_PLUS",
+      "errorDetail": "Dao DAO-09 is at D0 and cannot be equipped (presets never auto-unlock Daos)"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "routes": [
+    {
+      "routeId": "ROUTE_A_STANDARD",
+      "cohortId": "std",
+      "realmStage": "T08",
+      "authorityTier": "Q9",
+      "proofP06Stage": "S2",
+      "chapter6Closed": true,
+      "finalCurrencies": {
+        "dao_origin": 14511,
+        "primal_source": 317,
+        "time_crystal": 163,
+        "karma_shard": 497,
+        "void_essence": 356,
+        "true_self_mark": 31,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "ledgerRowCount": 955,
+      "stateValid": true
+    },
+    {
+      "routeId": "ROUTE_B_DEEP_LEGAL_BUILD",
+      "cohortId": "deep",
+      "realmStage": "T08",
+      "authorityTier": "Q9",
+      "proofP06Stage": "S2",
+      "chapter6Closed": true,
+      "finalCurrencies": {
+        "dao_origin": 14921,
+        "primal_source": 340,
+        "time_crystal": 168,
+        "karma_shard": 521,
+        "void_essence": 374,
+        "true_self_mark": 35,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "ledgerRowCount": 1013,
+      "stateValid": true
+    },
+    {
+      "routeId": "ROUTE_C_OPTIONAL_SINK_STRESS",
+      "cohortId": "min",
+      "realmStage": "T08",
+      "authorityTier": "Q9",
+      "proofP06Stage": "S2",
+      "chapter6Closed": true,
+      "finalCurrencies": {
+        "dao_origin": 14251,
+        "primal_source": 317,
+        "time_crystal": 159,
+        "karma_shard": 497,
+        "void_essence": 348,
+        "true_self_mark": 31,
+        "world_heart": 0,
+        "transcend_mark": 0
+      },
+      "ledgerRowCount": 959,
+      "stateValid": true
+    }
+  ]
+}

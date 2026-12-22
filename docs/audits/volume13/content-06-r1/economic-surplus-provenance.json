@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "defectId": "D64",
+  "ch5EndDaoOrigin": 8001,
+  "ch6EndDaoOrigin": 14511,
+  "ch6ActualDeltaDaoOrigin": 6510,
+  "ch6DeterministicSupplyDaoOrigin": 7140,
+  "ch6MandatoryBreakthroughSinksDaoOrigin": 1350,
+  "ch6MandatoryNetDeltaDaoOrigin": 5790,
+  "ch6TrialFirstClearSurplusDaoOrigin": 720,
+  "ch6TrialFirstClearSurplusTrueSelfMark": 6,
+  "exactConservationEquation": "8001 (Ch5 end) + 7140 (Ch6 deterministic supply) - 1350 (T07+T08 sinks) + 720 (6x True Self Trial wendao first-clear) = 14511",
+  "unexplainedSurplusDaoOrigin": 0,
+  "zeroUnexplainedSurplusVerified": true
+}

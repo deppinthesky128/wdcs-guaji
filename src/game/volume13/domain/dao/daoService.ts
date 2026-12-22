@@ -205,17 +205,26 @@ export function upgradeV13DaoLevel(
   return { ok: txRes.ok, errorCode: txRes.errorCode, errorDetail: txRes.errorDetail, state: txRes.state };
 }
 
+export type V13DaoReconciliationMode =
+  | 'VERIFIED_REFUND'
+  | 'DETERMINISTIC_COMPAT_COMPENSATION'
+  | 'NO_OP';
+
 export interface V13DaoOverchargeReconcileResult extends V13DaoOpResult {
   readonly alreadyReconciled: boolean;
+  readonly reconciliationMode: V13DaoReconciliationMode;
+  readonly verifiedReceiptCount: number;
   readonly refundedDaoOrigin: number;
   readonly perDaoDiffs: Readonly<Record<string, { readonly level: number; readonly legacyPaid: number; readonly frozenCost: number; readonly refund: number }>>;
 }
 
 /**
- * D56 Idempotent & Auditable Legacy Dao Cost Overcharge Reconciliation:
- * Refunds exact positive difference (legacyCurve - frozenCurve) for legacy saves that researched
- * Daos under the pre-D56 curve (D1=80..D8=560) before CONTENT-06 alignment (D1=40..D10=1200, sum=3550).
- * Never deletes player Dao levels, never grants free levels, and enforces single-claim idempotency.
+ * D56 / D62 Idempotent & Auditable Legacy Dao Cost Overcharge Reconciliation:
+ * - Strictly requires either verified historical spend receipts (`verifiedHistoricalTxIds` matched in txReplayLog)
+ *   OR explicit legacy-version provenance (`legacyCurveConfirmed: true`, explicitly classified as
+ *   `DETERMINISTIC_COMPAT_COMPENSATION` rather than verified historical spend).
+ * - Never mints refunds solely from Dao levels when provenance is absent (`NO_OP`, refund = 0).
+ * - Never deletes player Dao levels, never grants free levels, and enforces single-claim idempotency.
  */
 export function reconcileV13LegacyDaoOvercharge(
   state: Volume13State,
@@ -223,6 +232,7 @@ export function reconcileV13LegacyDaoOvercharge(
     txId: string;
     timestamp: number;
     legacyCurveConfirmed: boolean;
+    verifiedHistoricalTxIds?: readonly string[];
     persistenceAdapter?: V13PersistenceAdapter;
   }
 ): V13DaoOverchargeReconcileResult {
@@ -234,15 +244,27 @@ export function reconcileV13LegacyDaoOvercharge(
       errorDetail: null,
       state,
       alreadyReconciled: true,
+      reconciliationMode: 'NO_OP',
+      verifiedReceiptCount: 0,
       refundedDaoOrigin: 0,
       perDaoDiffs: {},
     };
   }
 
+  const matchedReceipts = (req.verifiedHistoricalTxIds ?? []).filter((id) =>
+    state.txReplayLog.some((entry) => entry.txId === id && entry.outcome === 'COMMITTED')
+  );
+  const hasVerifiedReceipts = matchedReceipts.length > 0;
+  const mode: V13DaoReconciliationMode = hasVerifiedReceipts
+    ? 'VERIFIED_REFUND'
+    : req.legacyCurveConfirmed
+      ? 'DETERMINISTIC_COMPAT_COMPENSATION'
+      : 'NO_OP';
+
   const perDaoDiffs: Record<string, { level: number; legacyPaid: number; frozenCost: number; refund: number }> = {};
   let totalRefund = 0;
 
-  if (req.legacyCurveConfirmed) {
+  if (mode !== 'NO_OP') {
     for (const [daoId, lvRaw] of Object.entries(state.daosAndFusions.daoLevels ?? {})) {
       const lv = Math.max(0, Math.min(10, Number(lvRaw ?? 0)));
       if (lv <= 0 || !V13_DAO_MAP[daoId]) continue;
@@ -280,6 +302,8 @@ export function reconcileV13LegacyDaoOvercharge(
     errorDetail: txRes.errorDetail,
     state: txRes.state,
     alreadyReconciled: false,
+    reconciliationMode: txRes.ok ? mode : 'NO_OP',
+    verifiedReceiptCount: matchedReceipts.length,
     refundedDaoOrigin: txRes.ok ? totalRefund : 0,
     perDaoDiffs,
   };

@@ -1,0 +1,54 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "defectId": "D63",
+  "routeBSteleUpgrades": [
+    {
+      "steleId": "ST-01",
+      "targetLevel": 1,
+      "ok": true,
+      "originDelta": -40,
+      "markDelta": 0
+    },
+    {
+      "steleId": "ST-01",
+      "targetLevel": 2,
+      "ok": true,
+      "originDelta": -80,
+      "markDelta": 0
+    },
+    {
+      "steleId": "ST-02",
+      "targetLevel": 1,
+      "ok": true,
+      "originDelta": -40,
+      "markDelta": 0
+    },
+    {
+      "steleId": "ST-02",
+      "targetLevel": 2,
+      "ok": true,
+      "originDelta": -80,
+      "markDelta": 0
+    },
+    {
+      "steleId": "ST-03",
+      "targetLevel": 1,
+      "ok": true,
+      "originDelta": -40,
+      "markDelta": 0
+    },
+    {
+      "steleId": "ST-03",
+      "targetLevel": 2,
+      "ok": true,
+      "originDelta": -80,
+      "markDelta": 0
+    }
+  ],
+  "finalSteleLevelsRouteB": {
+    "ST-01": 2,
+    "ST-02": 2,
+    "ST-03": 2
+  },
+  "stateValidationPassed": true
+}

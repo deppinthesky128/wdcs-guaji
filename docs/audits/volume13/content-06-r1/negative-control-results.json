@@ -1,0 +1,132 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "allNegativeControlsBlocked": true,
+  "totalChecks": 25,
+  "checks": [
+    {
+      "checkId": "BLOCK_FUTURE_MAP_XIII-25",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FUTURE_MAP_XIII-26",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FUTURE_MAP_XIII-27",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FUTURE_MAP_XIII-28",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FUTURE_MAP_XIII-29",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FUTURE_MAP_XIII-30",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FUTURE_MAP_XIII-31",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FUTURE_MAP_XIII-32",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_HIDDEN_MAP_XIII-H01",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_HIDDEN_MAP_XIII-H02",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_HIDDEN_MAP_XIII-H03",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_HIDDEN_MAP_XIII-H04",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_HIDDEN_MAP_XIII-H05",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_HIDDEN_MAP_XIII-H06",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_HIDDEN_MAP_XIII-H07",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_HIDDEN_MAP_XIII-H08",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FORBIDDEN_MAP_XIII-33",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FORBIDDEN_MAP_XIII-34",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FORBIDDEN_MAP_XIII-35",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FORBIDDEN_MAP_XIII-36",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FORBIDDEN_MAP_XIII-37",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FORBIDDEN_MAP_XIII-38",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FORBIDDEN_MAP_XIII-39",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_FORBIDDEN_MAP_XIII-40",
+      "blocked": true,
+      "detail": "blocked"
+    },
+    {
+      "checkId": "BLOCK_RECONSTRUCTED_WORLD_RW01",
+      "blocked": true,
+      "detail": "blocked"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "defectId": "D63",
+  "targetBossId": "RB17",
+  "realHistoryRun": {
+    "snapshot": {
+      "attemptInstanceId": "att_r1_rb17_real",
+      "targetBossId": "RB17",
+      "kind": "HISTORICAL_PROJECTION",
+      "sourceMode": "REAL_HISTORY_REFERENCE",
+      "snapshotFrozenAt": 1766001300000,
+      "referencedHistorySignature": [
+        "stele:ST-01:L2",
+        "stele:ST-02:L2",
+        "stele:ST-03:L2"
+      ],
+      "boundedHpMult": 0.995,
+      "boundedAtkMult": 0.98,
+      "boundedDefMult": 0.98,
+      "effectiveHp": 2139250,
+      "effectiveAtk": 9996,
+      "effectiveDef": 7056,
+      "maxReflectionChainDepth": 1,
+      "liveBuffSyncDisabled": true,
+      "overwritesPlayerHistory": false,
+      "mintsHistoricalUniqueRewards": false,
+      "grantsFutureRealmOrGear": false,
+      "copiesPermanentGrowth": false,
+      "isolatedFromPersistentSave": true
+    },
+    "isFrozen": true,
+    "combatOutcome": {
+      "victory": true,
+      "ticks": 64
+    }
+  },
+  "fallbackTemplateRun": {
+    "snapshot": {
+      "attemptInstanceId": "att_r1_rb17_fallback",
+      "targetBossId": "RB17",
+      "kind": "HISTORICAL_PROJECTION",
+      "sourceMode": "STANDARD_RETROSPECTIVE_TEMPLATE",
+      "snapshotFrozenAt": 1766001300100,
+      "referencedHistorySignature": [
+        "TEMPLATE:V1_TO_V12_RETROSPECTIVE"
+      ],
+      "boundedHpMult": 1,
+      "boundedAtkMult": 1,
+      "boundedDefMult": 1,
+      "effectiveHp": 2150000,
+      "effectiveAtk": 10200,
+      "effectiveDef": 7200,
+      "maxReflectionChainDepth": 1,
+      "liveBuffSyncDisabled": true,
+      "overwritesPlayerHistory": false,
+      "mintsHistoricalUniqueRewards": false,
+      "grantsFutureRealmOrGear": false,
+      "copiesPermanentGrowth": false,
+      "isolatedFromPersistentSave": true
+    },
+    "isFrozen": true
+  }
+}

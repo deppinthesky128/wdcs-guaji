@@ -1,0 +1,33 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "defectId": "D62",
+  "scenarios": [
+    {
+      "scenario": "VERIFIED_RECEIPT_REFUND",
+      "mode": "NO_OP",
+      "verifiedReceiptCount": 0,
+      "refundedDaoOrigin": 0,
+      "deltaVerified": false
+    },
+    {
+      "scenario": "CONFIRMED_LEGACY_CURVE_DETERMINISTIC_COMPAT_COMPENSATION",
+      "daoLevels": {
+        "DAO-01": 1,
+        "DAO-02": 2
+      },
+      "legacyPaid": 270,
+      "frozenCost": 140,
+      "expectedRefund": 130,
+      "mode": "DETERMINISTIC_COMPAT_COMPENSATION",
+      "refundedDaoOrigin": 130,
+      "deltaVerified": true,
+      "idempotentSecondCallRefund": 0
+    },
+    {
+      "scenario": "UNCONFIRMED_LEVEL_ONLY_BLOCKED_NO_FREE_MINT",
+      "mode": "NO_OP",
+      "refundedDaoOrigin": 0,
+      "zeroFreeMintVerified": true
+    }
+  ]
+}

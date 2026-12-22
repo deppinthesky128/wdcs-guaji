@@ -42,13 +42,13 @@ const DAO_SHORT_AND_MAT: Record<string, { shortName: string; secondaryCurrency: 
 };
 
 /**
- * Frozen per-level Dao upgrade costs (D1..D10) reconciled under D56:
- * - D1 = 40 (fixes pre-D56 80 overcharge)
+ * Frozen per-level Dao upgrade costs (D1..D10) reconciled under D62:
+ * - Frozen GPT authority: [0, 40, 60, 90, 130, 180, 250, 350, 500, 750, 1200]
  * - D1..D6 = 750, D1..D8 = 1600, D1..D9 = 2350, D1..D10 = 3550 (9 Daos = 31950)
  * Note: Life Dao (DAO-02) uses the exact standard dao_origin curve (no removed extra tax).
  */
 export const V13_DAO_FROZEN_ORIGIN_CURVE: readonly number[] = Object.freeze([
-  0, 40, 70, 100, 130, 180, 230, 350, 500, 750, 1200,
+  0, 40, 60, 90, 130, 180, 250, 350, 500, 750, 1200,
 ]);
 
 /** Pre-D56 legacy curve preserved only for auditable overcharge refund reconciliation */

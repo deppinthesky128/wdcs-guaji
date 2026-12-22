@@ -1,0 +1,69 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "defectId": "D61",
+  "finding": "PRODUCTION_CODE_ALREADY_MATCHED_FROZEN_AUTHORITY_ONLY_C06_SUMMARY_DRIFTED",
+  "productionModified": false,
+  "reconciliationTable": [
+    {
+      "item": "XIII-21 Map Name",
+      "c06SummaryClaim": "真我原野",
+      "frozenAndProductionTruth": "万世真我镜海",
+      "matchedProduction": true
+    },
+    {
+      "item": "XIII-22 Map Name",
+      "c06SummaryClaim": "自我试炼场",
+      "frozenAndProductionTruth": "昔日之我",
+      "matchedProduction": true
+    },
+    {
+      "item": "XIII-23 Map Name",
+      "c06SummaryClaim": "旧世遗碑",
+      "frozenAndProductionTruth": "未来之我",
+      "matchedProduction": true
+    },
+    {
+      "item": "XIII-24 Map Name",
+      "c06SummaryClaim": "唯一王座",
+      "frozenAndProductionTruth": "唯一真我之境",
+      "matchedProduction": true
+    },
+    {
+      "item": "Ch6 Exploration Nodes",
+      "c06SummaryClaim": 58,
+      "frozenAndProductionTruth": 64,
+      "perMapBreakdown": [
+        {
+          "mapId": "XIII-21",
+          "nodes": 14
+        },
+        {
+          "mapId": "XIII-22",
+          "nodes": 16
+        },
+        {
+          "mapId": "XIII-23",
+          "nodes": 16
+        },
+        {
+          "mapId": "XIII-24",
+          "nodes": 18
+        }
+      ]
+    },
+    {
+      "item": "Ch6 Hidden Events",
+      "c06SummaryClaim": 5,
+      "frozenAndProductionTruth": 6,
+      "eventIds": [
+        "CH6_HE01",
+        "CH6_HE02",
+        "CH6_HE03",
+        "CH6_HE04",
+        "CH6_HE05",
+        "CH6_HE06"
+      ]
+    }
+  ],
+  "resolution": "Corrected delivery documentation in CONTENT-06-R1; zero duplicate nodes added and zero production content overwritten."
+}

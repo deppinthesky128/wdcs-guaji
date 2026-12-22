@@ -1,0 +1,22 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "stage": "XIII-CONTENT-06-R1",
+  "openP0Count": 0,
+  "openP1Count": 0,
+  "risks": [
+    {
+      "id": "R1-RISK-01",
+      "severity": "LOW",
+      "status": "MONITORED",
+      "title": "Pre-existing 155 tsc errors in historical V1-V12/Ch6 files (0 new in R1)",
+      "mitigation": "Tracked in historical-regression-diff.json; vite build passes cleanly (1992 modules)."
+    },
+    {
+      "id": "R1-RISK-02",
+      "severity": "LOW",
+      "status": "MITIGATED",
+      "title": "B34-PERF CPU timing jitter during parallel npm test runs",
+      "mitigation": "Verified 3/3 PASS standalone (247-318ms); zero functional regression."
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "defectId": "D65",
+  "readOnlyAuditOfDirectory": "docs/audits/volume13/content-06",
+  "historicalFilesModifiedCount": 0,
+  "totalTopLevelFiles": 48,
+  "totalScreenshotFiles": 17,
+  "mapping": [
+    {
+      "c06File": "acceptance-result.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "actual-player-cohort-reconciliation.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "actual-player-panel-results.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "artifact-manifest.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "authority-schedule-reconciliation.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "authority-unlock-and-growth-results.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "bp06-unlock-eligibility-audit.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "browser-playthrough-results.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "browser-screenshots-manifest.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "cb06-five-phase-counter-matrix.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "ch6-host-ui-action-coverage.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "ch6-optional-sinks-and-conservation.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "chapter-budget-reconciliation.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "combat-runtime-matrix.csv",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "content-05-artifact-hash-inventory.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "content-05-audit-evidence-mapping.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "d55-existence-critical-evacuation-results.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "d56-dao-cost-and-fusion-legal-loop.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "dao-research-cost-reconciliation.json"
+    },
+    {
+      "c06File": "d57-ch5-three-routes-revalidation.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "d58-economy-and-auth02-refund-audit.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "d59-cb05-counter-and-stability-scope.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "d60-c05-manifest-closure.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "dao-fruit-event-ledger.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "dual-stage-breakthrough-results.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "economic-reward-provenance.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "exploration-node-ledger.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "production-content-registry-audit.json"
+    },
+    {
+      "c06File": "formal-map-registry.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "production-content-registry-audit.json"
+    },
+    {
+      "c06File": "frozen-authority-reconciliation.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "hidden-event-registry.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "production-content-registry-audit.json"
+    },
+    {
+      "c06File": "historical-regression-diff.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "historical-regression-diff.json"
+    },
+    {
+      "c06File": "legacy-stele-runtime-results.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "main-quest-registry.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "monster-and-boss-registry.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "negative-control-results.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "online-offline-conservation.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "p06-proof-and-ctb06-results.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "q9-permission-and-boundary-results.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "repeatable-event-registry.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "risk-register.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "side-quest-registry.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "six-build-comparison.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "six-chapter-economy-event-ledger.csv",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "six-chapter-economy-prefix-results.csv",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "six-chapter-routes-summary.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "three-playthrough-results.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "true-self-trials-runtime-results.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "ui-domain-persistence-results.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    },
+    {
+      "c06File": "v13-runtime-verification-flags.json",
+      "statusInR1": "PRESERVED_READ_ONLY",
+      "supersededOrReconciledByR1": "content-06-artifact-hash-inventory.json"
+    }
+  ]
+}

@@ -81,6 +81,11 @@ import {
   type V13Ch6BossDef,
 } from './ch6CombatData';
 import { CH6_OPTIONAL_SINK_MAP } from './ch6EconomyLedger';
+import {
+  buildCh6FutureProjectionSnapshot,
+  buildCh6HistoricalProjectionSnapshot,
+  type Ch6ProjectionSnapshot,
+} from './ch6ProjectionEngine';
 
 export interface Ch6ActionResult {
   readonly ok: boolean;
@@ -150,6 +155,8 @@ export interface Ch6CombatSimulationResult {
   readonly dao03HealSuppressedTotal: number;
   readonly averageDps: number;
   readonly buildSignature: string;
+  readonly projectionSnapshot?: Ch6ProjectionSnapshot | null;
+  readonly maxReflectionChainDepth?: number;
 }
 
 export function createDefaultCh6ContentState(): V13Ch6ContentState {
@@ -765,7 +772,8 @@ export function deriveCh6CombatPanelFromHost(
 
 export function simulateCh6Combat(
   panel: Ch6CombatPlayerPanel,
-  targetId: string
+  targetId: string,
+  opts?: { readonly projectionSnapshot?: Ch6ProjectionSnapshot | null }
 ): Ch6CombatSimulationResult {
   const boss: V13Ch6BossDef | undefined = (CH6_BOSS_MAP as Record<string, V13Ch6BossDef>)[targetId];
   const monster = CH6_MONSTER_MAP[targetId];
@@ -773,9 +781,13 @@ export function simulateCh6Combat(
     throw new Error(`Unknown Chapter 6 combat target: ${targetId}`);
   }
 
+  const projSnap = opts?.projectionSnapshot ?? null;
   const targetName = boss ? boss.name : monster.name;
   const isBoss = Boolean(boss);
-  const maxTargetHp = boss ? boss.hp : monster.hp;
+  const baseTargetHp = projSnap ? projSnap.effectiveHp : (boss ? boss.hp : monster.hp);
+  const baseTargetAtk = projSnap ? projSnap.effectiveAtk : (boss ? boss.atk : monster.atk);
+  const baseTargetDef = projSnap ? projSnap.effectiveDef : (boss ? boss.def : monster.def);
+  const maxTargetHp = baseTargetHp;
   let targetHp = maxTargetHp;
   let playerHp = panel.maxHp;
 
@@ -918,7 +930,7 @@ export function simulateCh6Combat(
     const critStride = Math.max(2, Math.round(1 / Math.max(0.1, panel.critRate)));
     const isCrit = ticks % critStride === 0;
 
-    const enemyDef = (boss ? boss.def : monster.def) * (activePhase?.defMult ?? 1.0);
+    const enemyDef = baseTargetDef * (activePhase?.defMult ?? 1.0);
     const dmgTakenMult = activePhase?.damageTakenMult ?? 1.0;
     const phaseCounterDmgFactor = activeCounterEval ? 1 + activeCounterEval.damageDeltaPct / 100 : 1.0;
     const shieldPenalty =
@@ -975,7 +987,7 @@ export function simulateCh6Combat(
     // Enemy swing
     if (targetHp > 0 && enemySwingTimer >= enemyInterval) {
       enemySwingTimer -= enemyInterval;
-      const enemyAtk = (boss ? boss.atk : monster.atk) * (activePhase?.atkMult ?? 1.0);
+      const enemyAtk = baseTargetAtk * (activePhase?.atkMult ?? 1.0);
       const incoming = Math.max(enemyAtk * 0.16, enemyAtk - panel.def * 0.45) * (1 - panel.dmgReductionPct);
       playerHp = Math.max(0, playerHp - incoming);
     }
@@ -1018,6 +1030,8 @@ export function simulateCh6Combat(
     dao03HealSuppressedTotal: Number(dao03HealSuppressedTotal.toFixed(2)),
     averageDps,
     buildSignature: `${panel.primaryDaoId ?? 'NONE'}|${panel.secondaryDaoIds.join(',')}|${panel.fusionId ?? 'NO_FUSION'}`,
+    projectionSnapshot: projSnap,
+    maxReflectionChainDepth: 1,
   };
 }
 
@@ -1056,7 +1070,19 @@ export function fightCh6Target(
   }
 
   const panel = deriveCh6CombatPanelFromHost(hostState, state, req.panelOverride);
-  const sim = simulateCh6Combat(panel, req.targetId);
+  const projectionSnapshot: Ch6ProjectionSnapshot | null =
+    req.targetId === 'RB17'
+      ? buildCh6HistoricalProjectionSnapshot(hostState, state, {
+          attemptInstanceId: `hist_${req.txId}`,
+          timestamp: req.timestamp,
+        })
+      : req.targetId === 'RB18'
+        ? buildCh6FutureProjectionSnapshot(state, {
+            attemptInstanceId: `fut_${req.txId}`,
+            timestamp: req.timestamp,
+          })
+        : null;
+  const sim = simulateCh6Combat(panel, req.targetId, { projectionSnapshot });
   if (!sim.victory) {
     return {
       ok: false,

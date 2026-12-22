@@ -1,0 +1,150 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "defectId": "D62",
+  "authoritySourceFile": "src/game/volume13/domain/dao/daoRegistry.ts (V13_DAO_FROZEN_ORIGIN_CURVE)",
+  "priorUnAuthorizedDrift": [
+    0,
+    40,
+    70,
+    100,
+    130,
+    180,
+    230,
+    350,
+    500,
+    750,
+    1200
+  ],
+  "restoredFrozenCurve": [
+    0,
+    40,
+    60,
+    90,
+    130,
+    180,
+    250,
+    350,
+    500,
+    750,
+    1200
+  ],
+  "legacyPreD56Curve": [
+    0,
+    80,
+    110,
+    150,
+    200,
+    260,
+    340,
+    440,
+    560,
+    720,
+    960
+  ],
+  "singleDaoTotalD1ToD10": 3550,
+  "nineDaosTotalD1ToD10": 31950,
+  "exactNineDaosTarget31950": true,
+  "allLevelsMatchFrozenAuthority": true,
+  "levels": [
+    {
+      "level": "D1",
+      "frozenAuthorityCost": 40,
+      "productionConfigCost": 40,
+      "runtimeTransactionDeducted": 40,
+      "runtimeNote": "LIVE_DEDUCTED_IN_CH6_T08",
+      "cumulativeFrozen": 40,
+      "cumulativeProduction": 40,
+      "matched": true
+    },
+    {
+      "level": "D2",
+      "frozenAuthorityCost": 60,
+      "productionConfigCost": 60,
+      "runtimeTransactionDeducted": 60,
+      "runtimeNote": "LIVE_DEDUCTED_IN_CH6_T08",
+      "cumulativeFrozen": 100,
+      "cumulativeProduction": 100,
+      "matched": true
+    },
+    {
+      "level": "D3",
+      "frozenAuthorityCost": 90,
+      "productionConfigCost": 90,
+      "runtimeTransactionDeducted": 90,
+      "runtimeNote": "LIVE_DEDUCTED_IN_CH6_T08",
+      "cumulativeFrozen": 190,
+      "cumulativeProduction": 190,
+      "matched": true
+    },
+    {
+      "level": "D4",
+      "frozenAuthorityCost": 130,
+      "productionConfigCost": 130,
+      "runtimeTransactionDeducted": 130,
+      "runtimeNote": "LIVE_DEDUCTED_IN_CH6_T08",
+      "cumulativeFrozen": 320,
+      "cumulativeProduction": 320,
+      "matched": true
+    },
+    {
+      "level": "D5",
+      "frozenAuthorityCost": 180,
+      "productionConfigCost": 180,
+      "runtimeTransactionDeducted": 180,
+      "runtimeNote": "LIVE_DEDUCTED_IN_CH6_T08",
+      "cumulativeFrozen": 500,
+      "cumulativeProduction": 500,
+      "matched": true
+    },
+    {
+      "level": "D6",
+      "frozenAuthorityCost": 250,
+      "productionConfigCost": 250,
+      "runtimeTransactionDeducted": 250,
+      "runtimeNote": "LIVE_DEDUCTED_IN_CH6_T08",
+      "cumulativeFrozen": 750,
+      "cumulativeProduction": 750,
+      "matched": true
+    },
+    {
+      "level": "D7",
+      "frozenAuthorityCost": 350,
+      "productionConfigCost": 350,
+      "runtimeTransactionDeducted": null,
+      "runtimeNote": "REALM_LOCKED_BEYOND_T08_CONFIG_VERIFIED",
+      "cumulativeFrozen": 1100,
+      "cumulativeProduction": 1100,
+      "matched": true
+    },
+    {
+      "level": "D8",
+      "frozenAuthorityCost": 500,
+      "productionConfigCost": 500,
+      "runtimeTransactionDeducted": null,
+      "runtimeNote": "REALM_LOCKED_BEYOND_T08_CONFIG_VERIFIED",
+      "cumulativeFrozen": 1600,
+      "cumulativeProduction": 1600,
+      "matched": true
+    },
+    {
+      "level": "D9",
+      "frozenAuthorityCost": 750,
+      "productionConfigCost": 750,
+      "runtimeTransactionDeducted": null,
+      "runtimeNote": "REALM_LOCKED_BEYOND_T08_CONFIG_VERIFIED",
+      "cumulativeFrozen": 2350,
+      "cumulativeProduction": 2350,
+      "matched": true
+    },
+    {
+      "level": "D10",
+      "frozenAuthorityCost": 1200,
+      "productionConfigCost": 1200,
+      "runtimeTransactionDeducted": null,
+      "runtimeNote": "REALM_LOCKED_BEYOND_T08_CONFIG_VERIFIED",
+      "cumulativeFrozen": 3550,
+      "cumulativeProduction": 3550,
+      "matched": true
+    }
+  ]
+}

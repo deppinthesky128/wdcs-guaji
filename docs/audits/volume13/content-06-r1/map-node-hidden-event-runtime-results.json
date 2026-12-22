@@ -1,0 +1,67 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "ch6NodesTotal": 64,
+  "ch6NodesReachedAtRuntime": 64,
+  "all64NodesUniqueAndReachable": true,
+  "ch6HiddenEventsTotal": 6,
+  "ch6HiddenEventsTriggeredAtRuntime": 6,
+  "all6HiddenEventsLegallyTriggered": true,
+  "nodeBreakdownByMap": [
+    {
+      "mapId": "XIII-21",
+      "name": "万世真我镜海",
+      "declaredNodes": 14,
+      "reachedNodes": 14
+    },
+    {
+      "mapId": "XIII-22",
+      "name": "昔日之我",
+      "declaredNodes": 16,
+      "reachedNodes": 16
+    },
+    {
+      "mapId": "XIII-23",
+      "name": "未来之我",
+      "declaredNodes": 16,
+      "reachedNodes": 16
+    },
+    {
+      "mapId": "XIII-24",
+      "name": "唯一真我之境",
+      "declaredNodes": 18,
+      "reachedNodes": 18
+    }
+  ],
+  "hiddenEvents": [
+    {
+      "eventId": "CH6_HE01",
+      "mapId": "XIII-21",
+      "triggeredInRouteB": true
+    },
+    {
+      "eventId": "CH6_HE02",
+      "mapId": "XIII-22",
+      "triggeredInRouteB": true
+    },
+    {
+      "eventId": "CH6_HE03",
+      "mapId": "XIII-22",
+      "triggeredInRouteB": true
+    },
+    {
+      "eventId": "CH6_HE04",
+      "mapId": "XIII-23",
+      "triggeredInRouteB": true
+    },
+    {
+      "eventId": "CH6_HE05",
+      "mapId": "XIII-24",
+      "triggeredInRouteB": true
+    },
+    {
+      "eventId": "CH6_HE06",
+      "mapId": "XIII-24",
+      "triggeredInRouteB": true
+    }
+  ]
+}

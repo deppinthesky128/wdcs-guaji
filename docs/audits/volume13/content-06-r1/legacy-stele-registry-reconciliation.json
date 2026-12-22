@@ -1,0 +1,59 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "defectId": "D63",
+  "totalStelesRegistered": 13,
+  "steles": [
+    {
+      "steleId": "ST-01",
+      "name": "第1卷长生碑·凡武淬骨"
+    },
+    {
+      "steleId": "ST-02",
+      "name": "第2卷长生碑·宗师立意"
+    },
+    {
+      "steleId": "ST-03",
+      "name": "第3卷长生碑·大宗师破限"
+    },
+    {
+      "steleId": "ST-04",
+      "name": "第4卷长生碑·武圣御极"
+    },
+    {
+      "steleId": "ST-05",
+      "name": "第5卷长生碑·初涉仙途"
+    },
+    {
+      "steleId": "ST-06",
+      "name": "第6卷长生碑·法则初凝"
+    },
+    {
+      "steleId": "ST-07",
+      "name": "第7卷长生碑·界域纵横"
+    },
+    {
+      "steleId": "ST-08",
+      "name": "第8卷长生碑·仙王纪元"
+    },
+    {
+      "steleId": "ST-09",
+      "name": "第9卷长生碑·准帝问道"
+    },
+    {
+      "steleId": "ST-10",
+      "name": "第10卷长生碑·极道升华"
+    },
+    {
+      "steleId": "ST-11",
+      "name": "第11卷长生碑·荒古大帝"
+    },
+    {
+      "steleId": "ST-12",
+      "name": "第12卷长生碑·祭道之上"
+    },
+    {
+      "steleId": "ST-13",
+      "name": "第13卷长生碑·超脱诸世"
+    }
+  ]
+}

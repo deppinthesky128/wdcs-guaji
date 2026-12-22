@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-12-22T20:30:36.013Z",
+  "stage": "XIII-CONTENT-06-R1",
+  "authorizedScope": "CONTENT_06_R1_ONLY",
+  "verdict": "PASS",
+  "openP0Count": 0,
+  "openP1Count": 0,
+  "defectsClosed": {
+    "D61_officialContentConsistency": "CLOSED_VERIFIED",
+    "D62_daoCostFrozenCurveAndRefundAuthority": "CLOSED_VERIFIED",
+    "D63_projectionEngineTrialSteleAndCb06Runtime": "CLOSED_VERIFIED",
+    "D64_sixChapterEconomyConservationAndSurplusProvenance": "CLOSED_VERIFIED",
+    "D65_historicalBaselineIsolationAndC06HashInventory": "CLOSED_VERIFIED",
+    "D66_fullRegressionAndProductionDistBrowserE2E": "CLOSED_VERIFIED"
+  },
+  "runtimeVerificationFlags": {
+    "v13Content06RuntimeVerified": true,
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false
+  }
+}

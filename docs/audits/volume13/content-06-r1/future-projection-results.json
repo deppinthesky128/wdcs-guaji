@@ -1,0 +1,64 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "defectId": "D63",
+  "targetBossId": "RB18",
+  "deepBuildProjection": {
+    "snapshot": {
+      "attemptInstanceId": "att_r1_rb18_deep",
+      "targetBossId": "RB18",
+      "kind": "FUTURE_PROJECTION",
+      "sourceMode": "BOUNDED_FUTURE_PROJECTION",
+      "snapshotFrozenAt": 1766001310000,
+      "referencedHistorySignature": [
+        "future_build:NONE",
+        "future_fusion:NO_FUSION"
+      ],
+      "boundedHpMult": 0.984,
+      "boundedAtkMult": 0.9787,
+      "boundedDefMult": 0.9787,
+      "effectiveHp": 2410800,
+      "effectiveAtk": 10961,
+      "effectiveDef": 7732,
+      "maxReflectionChainDepth": 1,
+      "liveBuffSyncDisabled": true,
+      "overwritesPlayerHistory": false,
+      "mintsHistoricalUniqueRewards": false,
+      "grantsFutureRealmOrGear": false,
+      "copiesPermanentGrowth": false,
+      "isolatedFromPersistentSave": true
+    },
+    "isFrozen": true,
+    "combatOutcome": {
+      "victory": true,
+      "ticks": 78
+    }
+  },
+  "minBuildProjection": {
+    "snapshot": {
+      "attemptInstanceId": "att_r1_rb18_min",
+      "targetBossId": "RB18",
+      "kind": "FUTURE_PROJECTION",
+      "sourceMode": "BOUNDED_FUTURE_PROJECTION",
+      "snapshotFrozenAt": 1766001310100,
+      "referencedHistorySignature": [
+        "future_build:NONE",
+        "future_fusion:NO_FUSION"
+      ],
+      "boundedHpMult": 0.96,
+      "boundedAtkMult": 0.96,
+      "boundedDefMult": 0.96,
+      "effectiveHp": 2352000,
+      "effectiveAtk": 10752,
+      "effectiveDef": 7584,
+      "maxReflectionChainDepth": 1,
+      "liveBuffSyncDisabled": true,
+      "overwritesPlayerHistory": false,
+      "mintsHistoricalUniqueRewards": false,
+      "grantsFutureRealmOrGear": false,
+      "copiesPermanentGrowth": false,
+      "isolatedFromPersistentSave": true
+    },
+    "isFrozen": true
+  },
+  "distinctBranchDifferentiationVerified": true
+}

@@ -1,0 +1,53 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "ch6Maps": [
+    {
+      "mapId": "XIII-21",
+      "name": "万世真我镜海",
+      "contractName": "万世真我镜海",
+      "nodeCount": 14
+    },
+    {
+      "mapId": "XIII-22",
+      "name": "昔日之我",
+      "contractName": "昔日之我",
+      "nodeCount": 16
+    },
+    {
+      "mapId": "XIII-23",
+      "name": "未来之我",
+      "contractName": "未来之我",
+      "nodeCount": 16
+    },
+    {
+      "mapId": "XIII-24",
+      "name": "唯一真我之境",
+      "contractName": "唯一真我之境",
+      "nodeCount": 18
+    }
+  ],
+  "cumulativeTotals": {
+    "formalMaps": 24,
+    "explorationNodes": 352,
+    "mainQuests": 48,
+    "sideQuests": 62,
+    "hiddenEvents": 31,
+    "repeatableEvents": 30,
+    "regularMonsters": 90,
+    "regionalAndChapterBosses": 24,
+    "trueSelfTrialsIndependentCount": 6
+  },
+  "expectedTargets": {
+    "formalMaps": 24,
+    "explorationNodes": 352,
+    "mainQuests": 48,
+    "sideQuests": 62,
+    "hiddenEvents": 31,
+    "repeatableEvents": 30,
+    "regularMonsters": 90,
+    "regionalAndChapterBosses": 24,
+    "trueSelfTrialsIndependentCount": 6
+  },
+  "allUniqueIdsVerified": true,
+  "exactMatchAllTargets": true
+}

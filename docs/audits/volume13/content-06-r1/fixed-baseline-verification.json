@@ -1,0 +1,22 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "stage": "XIII-CONTENT-06-R1",
+  "authorizedScope": "CONTENT_06_R1_ONLY",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "branch": "test/xiii-content-06-r1",
+  "expectedParentBranch": "origin/test/xiii-content-06",
+  "expectedParentCommit": "5bc78e1bde5f32aba2fe7e124c3e9f545a91502e",
+  "actualParentCommit": "5bc78e1bde5f32aba2fe7e124c3e9f545a91502e",
+  "parentCommitMatched": true,
+  "expectedParentTree": "acb66365250d7e502a4b8c0fb2bf81bec227ff97",
+  "actualParentTree": "acb66365250d7e502a4b8c0fb2bf81bec227ff97",
+  "parentTreeMatched": true,
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "authorityPrecedence": [
+    "1. FROZEN-01 / FROZEN-01-R1 / NUMERIC-01-R2 frozen design specs",
+    "2. Formal GPT stage verdicts & design rulings",
+    "3. Production TypeScript registries & runtime engines",
+    "4. Stage audit artifacts & summary reports (must reconcile to 1-3, never override them)"
+  ],
+  "historicalAssetsUntouched": true
+}

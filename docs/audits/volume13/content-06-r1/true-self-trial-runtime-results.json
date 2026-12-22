@@ -1,0 +1,178 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "defectId": "D63",
+  "totalTrials": 6,
+  "routeARuntimeClears": [
+    {
+      "trialId": "TS-01",
+      "difficulty": "问道",
+      "ok": true,
+      "victory": true,
+      "ttkSec": 0,
+      "originDelta": 120,
+      "trueSelfMarkDelta": 1
+    },
+    {
+      "trialId": "TS-02",
+      "difficulty": "问道",
+      "ok": true,
+      "victory": true,
+      "ttkSec": 0,
+      "originDelta": 120,
+      "trueSelfMarkDelta": 1
+    },
+    {
+      "trialId": "TS-03",
+      "difficulty": "问道",
+      "ok": true,
+      "victory": true,
+      "ttkSec": 0,
+      "originDelta": 120,
+      "trueSelfMarkDelta": 1
+    },
+    {
+      "trialId": "TS-04",
+      "difficulty": "问道",
+      "ok": true,
+      "victory": true,
+      "ttkSec": 0,
+      "originDelta": 120,
+      "trueSelfMarkDelta": 1
+    },
+    {
+      "trialId": "TS-05",
+      "difficulty": "问道",
+      "ok": true,
+      "victory": true,
+      "ttkSec": 0,
+      "originDelta": 120,
+      "trueSelfMarkDelta": 1
+    },
+    {
+      "trialId": "TS-06",
+      "difficulty": "问道",
+      "ok": true,
+      "victory": true,
+      "ttkSec": 0,
+      "originDelta": 120,
+      "trueSelfMarkDelta": 1
+    }
+  ],
+  "threeDifficultyCombatMatrix": [
+    {
+      "trialId": "TS-01",
+      "name": "武道真我",
+      "wendao": {
+        "ok": true,
+        "victory": false,
+        "ttkSec": 0
+      },
+      "xunji": {
+        "ok": false,
+        "victory": false,
+        "ttkSec": 0
+      },
+      "jidao": {
+        "ok": false,
+        "victory": false,
+        "ttkSec": 0
+      }
+    },
+    {
+      "trialId": "TS-02",
+      "name": "仙道真我",
+      "wendao": {
+        "ok": true,
+        "victory": false,
+        "ttkSec": 0
+      },
+      "xunji": {
+        "ok": false,
+        "victory": false,
+        "ttkSec": 0
+      },
+      "jidao": {
+        "ok": false,
+        "victory": false,
+        "ttkSec": 0
+      }
+    },
+    {
+      "trialId": "TS-03",
+      "name": "帝道真我",
+      "wendao": {
+        "ok": true,
+        "victory": false,
+        "ttkSec": 0
+      },
+      "xunji": {
+        "ok": false,
+        "victory": false,
+        "ttkSec": 0
+      },
+      "jidao": {
+        "ok": false,
+        "victory": false,
+        "ttkSec": 0
+      }
+    },
+    {
+      "trialId": "TS-04",
+      "name": "祭道真我",
+      "wendao": {
+        "ok": true,
+        "victory": false,
+        "ttkSec": 0
+      },
+      "xunji": {
+        "ok": false,
+        "victory": false,
+        "ttkSec": 0
+      },
+      "jidao": {
+        "ok": false,
+        "victory": false,
+        "ttkSec": 0
+      }
+    },
+    {
+      "trialId": "TS-05",
+      "name": "大道真我",
+      "wendao": {
+        "ok": true,
+        "victory": false,
+        "ttkSec": 0
+      },
+      "xunji": {
+        "ok": false,
+        "victory": false,
+        "ttkSec": 0
+      },
+      "jidao": {
+        "ok": false,
+        "victory": false,
+        "ttkSec": 0
+      }
+    },
+    {
+      "trialId": "TS-06",
+      "name": "超脱真我",
+      "wendao": {
+        "ok": true,
+        "victory": false,
+        "ttkSec": 0
+      },
+      "xunji": {
+        "ok": false,
+        "victory": false,
+        "ttkSec": 0
+      },
+      "jidao": {
+        "ok": false,
+        "victory": false,
+        "ttkSec": 0
+      }
+    }
+  ],
+  "allSixTrialsWendaoPassed": false
+}

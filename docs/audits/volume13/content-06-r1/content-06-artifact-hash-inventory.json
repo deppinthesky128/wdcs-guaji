@@ -1,0 +1,334 @@
+{
+  "verifiedAt": "2026-12-22T19:16:56.036Z",
+  "defectId": "D65",
+  "directory": "docs/audits/volume13/content-06",
+  "topLevelFileCount": 48,
+  "screenshotCount": 17,
+  "files": [
+    {
+      "relativePath": "acceptance-result.json",
+      "bytes": 733,
+      "sha256": "81e6de9ac1be22f04ab23bc1c969cb115a1a24bb685d3f0b7c6c8af7b8a9be08"
+    },
+    {
+      "relativePath": "actual-player-cohort-reconciliation.json",
+      "bytes": 182,
+      "sha256": "e99aaa1f2eda4e45217045a8967c607b23650c92014494bcd3f28d0e613fab5d"
+    },
+    {
+      "relativePath": "actual-player-panel-results.json",
+      "bytes": 7091,
+      "sha256": "1f9156cc932c52e17e80295298d6e54af072ca00af394698112cbcf2cd12ccef"
+    },
+    {
+      "relativePath": "artifact-manifest.json",
+      "bytes": 12163,
+      "sha256": "2417a6beb9dad07f2a2fbdff7e99fd1a5cd496a33841a0b4d1e2ff3b59ebd4f3"
+    },
+    {
+      "relativePath": "authority-schedule-reconciliation.json",
+      "bytes": 2609,
+      "sha256": "26b347d60ba81453ba4715ca509b696fa413548ee7aceaf9540afaa7620127b8"
+    },
+    {
+      "relativePath": "authority-unlock-and-growth-results.json",
+      "bytes": 136,
+      "sha256": "08538fa83e7f1d9ff15b6141be43b5eb8276b96c6e9becc8dfbd905198a05460"
+    },
+    {
+      "relativePath": "bp06-unlock-eligibility-audit.json",
+      "bytes": 182,
+      "sha256": "28ddb27266ee2c2afad83972f55e3c9965001aaa18f6f8946d5f25aa00838a88"
+    },
+    {
+      "relativePath": "browser-playthrough-results.json",
+      "bytes": 6656,
+      "sha256": "419244774f45f6b9ba2e7b71e37193c76b0286e927d5458d6a8200db239ba923"
+    },
+    {
+      "relativePath": "browser-screenshots-manifest.json",
+      "bytes": 5126,
+      "sha256": "6ccff5a40f4eac66787b4f21ea289696409ca6abfb1134ed4532e083e1a19a3d"
+    },
+    {
+      "relativePath": "cb06-five-phase-counter-matrix.json",
+      "bytes": 13462,
+      "sha256": "3e9d160708f2ef255d5541dedd915d9700651aeab2b62cdd11cabe76f3e01d83"
+    },
+    {
+      "relativePath": "ch6-host-ui-action-coverage.json",
+      "bytes": 96,
+      "sha256": "89727adaa7bb8d29071dc00b9a44a31ecdf48431b9fe0b92dbe75148849b7134"
+    },
+    {
+      "relativePath": "ch6-optional-sinks-and-conservation.json",
+      "bytes": 808,
+      "sha256": "ba1f0fe2c9bad5a96ae3e7102e71b6ca6b8528c7444b0e8c6266010d3c28d370"
+    },
+    {
+      "relativePath": "chapter-budget-reconciliation.json",
+      "bytes": 1825,
+      "sha256": "83f3aa571ff6ce16c1fba304a8ed1ce3f7794a82a172c1afecec7e07eb5e87eb"
+    },
+    {
+      "relativePath": "combat-runtime-matrix.csv",
+      "bytes": 6817,
+      "sha256": "66a4a38576d9f988915155e85c8fe944358e42d7991cbd5886cb4372ae663239"
+    },
+    {
+      "relativePath": "content-05-artifact-hash-inventory.json",
+      "bytes": 11717,
+      "sha256": "3f4d706d67c4f45c63e3e3f63b943475eeda466c7e460059b302841883cb3a6d"
+    },
+    {
+      "relativePath": "content-05-audit-evidence-mapping.json",
+      "bytes": 10485,
+      "sha256": "5f6afc3712cbc4c5eb4ed611fd4b3b443bb167333bbc8e025e802ab6af9fc706"
+    },
+    {
+      "relativePath": "d55-existence-critical-evacuation-results.json",
+      "bytes": 4504,
+      "sha256": "7f9bac1897a29a91920a92a2a5d6f2082b833aeb39f9bba1e45b8f6bdffc49de"
+    },
+    {
+      "relativePath": "d56-dao-cost-and-fusion-legal-loop.json",
+      "bytes": 955,
+      "sha256": "82bb0d65611b1912493811ac8e19106596021a1ff893c854e82bf729b2a92216"
+    },
+    {
+      "relativePath": "d57-ch5-three-routes-revalidation.json",
+      "bytes": 2109,
+      "sha256": "1a644dc7fb85667a91a6f86c82608487a04d2e2e611ba9408142edf978732f49"
+    },
+    {
+      "relativePath": "d58-economy-and-auth02-refund-audit.json",
+      "bytes": 1417,
+      "sha256": "eb7df1fc890d63eebf92df64fac0bd8258b5021fba58c58bee0b71acb877f2b0"
+    },
+    {
+      "relativePath": "d59-cb05-counter-and-stability-scope.json",
+      "bytes": 13965,
+      "sha256": "a4ae1977b8f6c4c2635f96b071f7728988a60468dede34ac871468de71b92e03"
+    },
+    {
+      "relativePath": "d60-c05-manifest-closure.json",
+      "bytes": 172,
+      "sha256": "2cfcf781f2e5fc2090852cabc9fd6f39b2a2e1227dbf8a49f77dbeb5ebdaacef"
+    },
+    {
+      "relativePath": "dao-fruit-event-ledger.json",
+      "bytes": 1312,
+      "sha256": "37cf324d06f1392dd4dc47bd2f5777429b55daa73e3b5370eae2ba990836b191"
+    },
+    {
+      "relativePath": "dual-stage-breakthrough-results.json",
+      "bytes": 1290,
+      "sha256": "8ed6b5a404bf3615f9bda752e6312b219045cb7fa4af6f6942079a4c84f4f7f3"
+    },
+    {
+      "relativePath": "economic-reward-provenance.json",
+      "bytes": 270,
+      "sha256": "c539f17fbf1ef6926d448217e0adf93f35cab14c50bef6a311de79a629c39bf0"
+    },
+    {
+      "relativePath": "exploration-node-ledger.json",
+      "bytes": 35517,
+      "sha256": "a46a45b6adcb31aaad55bafaba851faaac7663998133b6e6ce145dad6bd4b781"
+    },
+    {
+      "relativePath": "formal-map-registry.json",
+      "bytes": 2372,
+      "sha256": "3275d95463b3d036e35dd7067ef1bce911532f9733485b44111eaed4bbdebeeb"
+    },
+    {
+      "relativePath": "frozen-authority-reconciliation.json",
+      "bytes": 995,
+      "sha256": "5d044f2fa4b3b666862e17b5886c7bb5e051a4d25c60118014108211a68e54eb"
+    },
+    {
+      "relativePath": "hidden-event-registry.json",
+      "bytes": 2335,
+      "sha256": "b76c545826b3af640dc4f5bc0a44321ef84da5d8ef674da7c9806484bb35c0c2"
+    },
+    {
+      "relativePath": "historical-regression-diff.json",
+      "bytes": 416,
+      "sha256": "c841a715c403ae205b6227043e003933d68395ac18cf685e9f4ac57d805a5d8b"
+    },
+    {
+      "relativePath": "legacy-stele-runtime-results.json",
+      "bytes": 177,
+      "sha256": "14bc89f9b4d67b526eae8962a29e4f70252e77dc7451c81eb3d8f871b7dae80a"
+    },
+    {
+      "relativePath": "main-quest-registry.json",
+      "bytes": 4556,
+      "sha256": "813dbf49aebc631d6cbb196c54257c8e95c92941c7af05924685153af0ad86d7"
+    },
+    {
+      "relativePath": "monster-and-boss-registry.json",
+      "bytes": 13880,
+      "sha256": "d11399e8063fde1a01b631fb7c5a87fe28d8f41819dd1ff9798679a649089f15"
+    },
+    {
+      "relativePath": "negative-control-results.json",
+      "bytes": 625,
+      "sha256": "39b244dd9df18e2ef93183108ce7e27d847c3c8fecbdd97eecbbdea93a7f3db9"
+    },
+    {
+      "relativePath": "online-offline-conservation.json",
+      "bytes": 287,
+      "sha256": "c2bc1b5f6f6ef97172bed29c5028e05526a194c7de80b838c14916fb8f489063"
+    },
+    {
+      "relativePath": "p06-proof-and-ctb06-results.json",
+      "bytes": 223,
+      "sha256": "4661a9408eadc7be6100bcc281eeefabb8f8eee85d551556d28caedae4a2e3ea"
+    },
+    {
+      "relativePath": "q9-permission-and-boundary-results.json",
+      "bytes": 136,
+      "sha256": "d46006f995597b9aec04da8c07fd87ecafb5f7a2bb0b9a37932f5cb89ae24b29"
+    },
+    {
+      "relativePath": "repeatable-event-registry.json",
+      "bytes": 1896,
+      "sha256": "2d13578ec418054700575da5360b7441b82ba754c20edf1e89e65bae49533011"
+    },
+    {
+      "relativePath": "risk-register.json",
+      "bytes": 575,
+      "sha256": "5c4eff3a165757a3b312591460d984cda672fb93d6faaf7ea099456de7d2f360"
+    },
+    {
+      "relativePath": "side-quest-registry.json",
+      "bytes": 3543,
+      "sha256": "660dac28cb075026b1dd6ea7fec77de00e914e50fa89d92bb9e7948d14720be7"
+    },
+    {
+      "relativePath": "six-build-comparison.json",
+      "bytes": 1658,
+      "sha256": "dd50680e3db61e4951db7d74868dd90bb9bb7efffb78548d77c3aa2f57cc2371"
+    },
+    {
+      "relativePath": "six-chapter-economy-event-ledger.csv",
+      "bytes": 201,
+      "sha256": "421ce2bd7385f6160157eea1c7304b53dc9b8acbdd800cd5ea255b792b8d50b8"
+    },
+    {
+      "relativePath": "six-chapter-economy-prefix-results.csv",
+      "bytes": 970,
+      "sha256": "82526b444086b638dd197de2f1e4f122270d217021915262329154081f22c4b0"
+    },
+    {
+      "relativePath": "six-chapter-routes-summary.json",
+      "bytes": 1927,
+      "sha256": "ae57b359728bc893afc759b8a73fcd2bda46298b4762c4e368b6ecbaee7d8982"
+    },
+    {
+      "relativePath": "three-playthrough-results.json",
+      "bytes": 8119,
+      "sha256": "4bd8864ab9121658d746d6f6c408800cd0773c37d7bb4c68ebaab1cb971f70c2"
+    },
+    {
+      "relativePath": "true-self-trials-runtime-results.json",
+      "bytes": 300,
+      "sha256": "9a6e289f4a4d87e42bcdc77160778b01017c53015da4d9eaecd7110e1d3ffe3d"
+    },
+    {
+      "relativePath": "ui-domain-persistence-results.json",
+      "bytes": 164,
+      "sha256": "acc8723c31bf6cdf2ef378b98ba684e4446fb160b1eb949a140f742e7d8d5bab"
+    },
+    {
+      "relativePath": "v13-runtime-verification-flags.json",
+      "bytes": 391,
+      "sha256": "2f3bb34cbf03e2587f98a95799317b846253951669910c4bccfe3a46a23866de"
+    },
+    {
+      "relativePath": "screenshots/desktop_1440x900_01_entry_t00_q0.png",
+      "bytes": 487257,
+      "sha256": "522fd5c69f26f4ff9d4651a6ceff02adff9549354330a171a158e359a8419077"
+    },
+    {
+      "relativePath": "screenshots/desktop_1440x900_02_ch6_entry.png",
+      "bytes": 411973,
+      "sha256": "2ea7f14ef674c91baf7ff6f77d3c741e2b34b404bbc6eabb788ffac691a2dfb3"
+    },
+    {
+      "relativePath": "screenshots/desktop_1440x900_03_ch6_t07_breakthrough.png",
+      "bytes": 388719,
+      "sha256": "18cd824329fa1cb34acbca28f70cdd1c496c4ccfa7773072d2a9ddfe27c60f50"
+    },
+    {
+      "relativePath": "screenshots/desktop_1440x900_04_ch6_q9_unlocked.png",
+      "bytes": 364016,
+      "sha256": "34d70e0f121f6b32797ab5b3b652b3ae54ae69396fae976e5d6be64777aa280e"
+    },
+    {
+      "relativePath": "screenshots/desktop_1440x900_05_ch6_complete_t08_q9.png",
+      "bytes": 364667,
+      "sha256": "6148235df428ecfe581329d670d32f15a89a3625596994a0c43ea3b1ad62e524"
+    },
+    {
+      "relativePath": "screenshots/desktop_1440x900_06_ch6_after_reload.png",
+      "bytes": 437908,
+      "sha256": "e97d08d22eba5439467948f58a527b131bd873e77848a65758221a5850bab5a6"
+    },
+    {
+      "relativePath": "screenshots/desktop_1440x900_vp_1024x768.png",
+      "bytes": 257499,
+      "sha256": "2186c7ccca28112399295e7b1358af02a77e38d9f65d87875d90077e8c406a9c"
+    },
+    {
+      "relativePath": "screenshots/desktop_1440x900_vp_1280x800.png",
+      "bytes": 330424,
+      "sha256": "58e13acec789178c236aa96a381242fe1b300b7d59f5dcf32a405f49437e7df8"
+    },
+    {
+      "relativePath": "screenshots/desktop_1440x900_vp_1920x1080.png",
+      "bytes": 607184,
+      "sha256": "7b185cb85349733442adf91949846e2bb742fe3aa86e69bdbc2239151335ed88"
+    },
+    {
+      "relativePath": "screenshots/desktop_1440x900_vp_390x844.png",
+      "bytes": 138154,
+      "sha256": "6c32784e483f5b0744724fc7bb9cdfb96283acb38d89971a5fe3d0b46bb01555"
+    },
+    {
+      "relativePath": "screenshots/desktop_1440x900_vp_768x1024.png",
+      "bytes": 260171,
+      "sha256": "9469eac6dfa6df8429dcd20f4c2f68e52c6928794acbf8e31548aa9fe2bb39e4"
+    },
+    {
+      "relativePath": "screenshots/mobile_390x844_01_entry_t00_q0.png",
+      "bytes": 142085,
+      "sha256": "e699ab687869dace896066ca234902cf096fad1689d9960eebd76bc8c892134a"
+    },
+    {
+      "relativePath": "screenshots/mobile_390x844_02_ch6_entry.png",
+      "bytes": 127263,
+      "sha256": "c857c900dc97c36783dc1ae9f65e757e5d6180c9ffc8628dfb6ad1fd98dfb429"
+    },
+    {
+      "relativePath": "screenshots/mobile_390x844_03_ch6_t07_breakthrough.png",
+      "bytes": 94306,
+      "sha256": "a9b1b74314c56758773773386f9aafc241f8f6a09530aa08fff5921265afe446"
+    },
+    {
+      "relativePath": "screenshots/mobile_390x844_04_ch6_q9_unlocked.png",
+      "bytes": 106033,
+      "sha256": "033eb10df1373716b7f7e97b70985346e6bcbd38d00b0f35567236705d1686d6"
+    },
+    {
+      "relativePath": "screenshots/mobile_390x844_05_ch6_complete_t08_q9.png",
+      "bytes": 91673,
+      "sha256": "8492bcde6ad01ef5a8796bb7b43c9264c0ddd6eded5ccb8f8d33c248c2fce76e"
+    },
+    {
+      "relativePath": "screenshots/mobile_390x844_06_ch6_after_reload.png",
+      "bytes": 137965,
+      "sha256": "035693c27e1f4fd2524646162c22064165036d63a022aa679c7182339417aa06"
+    }
+  ]
+}
