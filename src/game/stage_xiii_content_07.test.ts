@@ -652,7 +652,7 @@ test('C07-040 [WP-08]: All 15 Ch7 regular monsters are legally defeatable with f
 test('C07-041 [WP-09]: 5-phase CB07 executes all 5 phases cleanly with optimal counter and rejects APS < 0.35s', () => {
   const cb07State = structuredClone(routeA.v13);
   cb07State.realmStage = 'T09';
-  cb07State.ch7Content!.activeMapId = 'XIII-28';
+  cb07State.ch7Content!.currentMapId = 'XIII-28';
   const res = fightCh7Target(cb07State, {
     targetId: 'CB07',
     isBoss: true,
@@ -672,7 +672,7 @@ test('C07-041 [WP-09]: 5-phase CB07 executes all 5 phases cleanly with optimal c
 test('C07-042 [WP-09]: CB07 combat is sensitive to low-growth & uncountered/wrong-counter failure modes (not fake auto-win)', () => {
   const cb07Low = structuredClone(routeA.v13);
   cb07Low.realmStage = 'T09';
-  cb07Low.ch7Content!.activeMapId = 'XIII-28';
+  cb07Low.ch7Content!.currentMapId = 'XIII-28';
   const low = fightCh7Target(cb07Low, {
     targetId: 'CB07',
     isBoss: true,

@@ -1,0 +1,93 @@
+{
+  "verifiedAt": "2026-12-23T09:51:53.540Z",
+  "defectId": "D76",
+  "chapter7RuntimeEnumeration": {
+    "maps": [
+      {
+        "mapId": "XIII-25",
+        "name": "原初物质之海",
+        "canonicalName": "原初物质之海",
+        "nameMatchesCanonical": true,
+        "nodeCount": 16
+      },
+      {
+        "mapId": "XIII-26",
+        "name": "铜棺葬世之地",
+        "canonicalName": "铜棺葬世之地",
+        "nameMatchesCanonical": true,
+        "nodeCount": 16
+      },
+      {
+        "mapId": "XIII-27",
+        "name": "无名病者旧居",
+        "canonicalName": "无名病者旧居",
+        "nameMatchesCanonical": true,
+        "nodeCount": 16
+      },
+      {
+        "mapId": "XIII-28",
+        "name": "一切起始之地",
+        "canonicalName": "一切起始之地",
+        "nameMatchesCanonical": true,
+        "nodeCount": 16
+      }
+    ],
+    "mapCount": 4,
+    "nodeCount": 64,
+    "mainQuests": 8,
+    "sideQuests": 10,
+    "hiddenEvents": 7,
+    "repeatableEvents": 5,
+    "regularMonsters": 15,
+    "bosses": 4
+  },
+  "content07ReportSummaryCorrection": {
+    "reportTypoDetected": true,
+    "reportClaimed": {
+      "nodes": 66,
+      "hiddenEvents": 6,
+      "mapNames": [
+        "初原雾海",
+        "铜棺旧迹",
+        "原初道台",
+        "起点神坛"
+      ]
+    },
+    "productionDataActual": {
+      "nodes": 64,
+      "hiddenEvents": 7,
+      "mapNames": [
+        "原初物质之海",
+        "铜棺葬世之地",
+        "无名病者旧居",
+        "一切起始之地"
+      ]
+    },
+    "productionSourceRequiresModification": false,
+    "note": "生产数据与冻结正名、预算完全一致；仅 CONTENT-07 报告摘要存在笔误，本阶段以正式复验报告与结构化账本予以纠正。"
+  },
+  "cumulativeCh1ToCh7": {
+    "maps": 28,
+    "nodes": 416,
+    "mainQuests": 56,
+    "sideQuests": 72,
+    "hiddenEvents": 38,
+    "repeatableEvents": 35,
+    "regularMonsters": 105,
+    "bosses": 28
+  },
+  "officialBuildPresets": {
+    "count": 6,
+    "ids": [
+      "BP-01",
+      "BP-02",
+      "BP-03",
+      "BP-04",
+      "BP-05",
+      "BP-06"
+    ],
+    "bp07PresetExists": false,
+    "d77Clarification": "docs/audits/volume13/content-07/bp07-unlock-eligibility-audit.json 实为第七篇突破/推进门禁检查（Breakthrough/Progression 07），并非新增第 7 套官方流派预设；V13_OFFICIAL_BUILD_PRESETS 严格保持 BP-01..BP-06 共 6 套。"
+  },
+  "exactBudgetMatched": true
+}

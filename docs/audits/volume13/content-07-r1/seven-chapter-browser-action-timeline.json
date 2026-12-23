@@ -1,0 +1,238 @@
+{
+  "verifiedAt": "2026-12-23T09:47:43.066Z",
+  "stage": "XIII-CONTENT-07-R1",
+  "totalSteps": 22,
+  "allStepsPassed": true,
+  "steps": [
+    {
+      "viewport": "desktop_1440x900",
+      "stepId": "S01_V12_PRE_ENTRY",
+      "label": "V12真结局入卷前（volume13=undefined）",
+      "action": "点击侧栏【超脱诸世】",
+      "beforeBadge": "V12_PRE_ENTRY",
+      "afterBadge": "待手动入卷",
+      "expectedBadge": "待手动入卷",
+      "assertionPassed": true,
+      "screenshot": "desktop_1440x900_01_v12_pre_entry.png"
+    },
+    {
+      "viewport": "desktop_1440x900",
+      "stepId": "S02_MANUAL_ENTRY_T00_Q0",
+      "label": "真实玩家点击确认手动入卷",
+      "action": "勾选 WDCS1 备份确认框 -> 点击【确认踏入【超脱诸世】（T00 / Q0）】",
+      "beforeBadge": "待手动入卷",
+      "afterBadge": "T00 · Q0",
+      "expectedBadge": "T00 · Q0",
+      "assertionPassed": true,
+      "screenshot": "desktop_1440x900_02_manual_entry_t00_q0.png"
+    },
+    {
+      "viewport": "desktop_1440x900",
+      "stepId": "S03_CH1_T01_Q1",
+      "label": "第一篇终态 T01 / Q1",
+      "action": "加载阶段真实存档 -> 点击【超脱诸世】核验徽章",
+      "beforeBadge": "T00 · Q0",
+      "afterBadge": "T01 · Q1",
+      "expectedBadge": "T01 · Q1",
+      "assertionPassed": true
+    },
+    {
+      "viewport": "desktop_1440x900",
+      "stepId": "S04_CH2_T02_Q3",
+      "label": "第二篇终态 T02 / Q3",
+      "action": "加载阶段真实存档 -> 点击【超脱诸世】核验徽章",
+      "beforeBadge": "T01 · Q1",
+      "afterBadge": "T02 · Q3",
+      "expectedBadge": "T02 · Q3",
+      "assertionPassed": true
+    },
+    {
+      "viewport": "desktop_1440x900",
+      "stepId": "S05_CH3_T04_Q5",
+      "label": "第三篇终态 T04 / Q5",
+      "action": "加载阶段真实存档 -> 点击【超脱诸世】核验徽章",
+      "beforeBadge": "T02 · Q3",
+      "afterBadge": "T04 · Q5",
+      "expectedBadge": "T04 · Q5",
+      "assertionPassed": true
+    },
+    {
+      "viewport": "desktop_1440x900",
+      "stepId": "S06_CH4_T04_Q7",
+      "label": "第四篇终态 T04 / Q7",
+      "action": "加载阶段真实存档 -> 点击【超脱诸世】核验徽章",
+      "beforeBadge": "T04 · Q5",
+      "afterBadge": "T04 · Q7",
+      "expectedBadge": "T04 · Q7",
+      "assertionPassed": true
+    },
+    {
+      "viewport": "desktop_1440x900",
+      "stepId": "S07_CH5_T06_Q8",
+      "label": "第五篇终态 T06 / Q8",
+      "action": "加载阶段真实存档 -> 点击【超脱诸世】核验徽章",
+      "beforeBadge": "T04 · Q7",
+      "afterBadge": "T06 · Q8",
+      "expectedBadge": "T06 · Q8",
+      "assertionPassed": true
+    },
+    {
+      "viewport": "desktop_1440x900",
+      "stepId": "S08_CH6_T08_Q9",
+      "label": "第六篇终态 T08 / Q9",
+      "action": "加载阶段真实存档 -> 点击【超脱诸世】核验徽章",
+      "beforeBadge": "T06 · Q8",
+      "afterBadge": "T08 · Q9",
+      "expectedBadge": "T08 · Q9",
+      "assertionPassed": true
+    },
+    {
+      "viewport": "desktop_1440x900",
+      "stepId": "S09_CH7_T09_Q9",
+      "label": "第七篇中段 T09 / Q9",
+      "action": "进入第七篇完成 T09 突破并核验 UI 徽章",
+      "beforeBadge": "T08 · Q9",
+      "afterBadge": "T09 · Q9",
+      "expectedBadge": "T09 · Q9",
+      "assertionPassed": true,
+      "screenshot": "desktop_1440x900_03_ch7_t09_q9.png"
+    },
+    {
+      "viewport": "desktop_1440x900",
+      "stepId": "S10_CH7_END_T10_Q10",
+      "label": "第七篇终态 T10 / Q10 · 255道果 · P07=S2 · 4正名地图 · CONTENT-08封锁",
+      "action": "切换到【诸世图谱】->【第七篇】核验 4 张正式地图名与终态门禁",
+      "beforeBadge": "T09 · Q9",
+      "afterBadge": "T10 · Q10",
+      "expectedBadge": "T10 · Q10",
+      "assertionPassed": true,
+      "screenshot": "desktop_1440x900_04_ch7_end_t10_q10_atlas.png"
+    },
+    {
+      "viewport": "desktop_1440x900",
+      "stepId": "S11_RELOAD_RECOVERY",
+      "label": "真实刷新恢复（无重灌）与 CONTENT-08 持续封锁",
+      "action": "执行 page.reload() -> 重新通过真实导航进入【超脱诸世】核验状态持久化",
+      "beforeBadge": "T10 · Q10",
+      "afterBadge": "T10 · Q10",
+      "expectedBadge": "T10 · Q10",
+      "assertionPassed": true,
+      "screenshot": "desktop_1440x900_05_after_reload_t10_q10.png"
+    },
+    {
+      "viewport": "mobile_390x844",
+      "stepId": "S01_V12_PRE_ENTRY",
+      "label": "V12真结局入卷前（volume13=undefined）",
+      "action": "点击移动端底部【更多】-> 滚动抽屉点击【超脱诸世】",
+      "beforeBadge": "V12_PRE_ENTRY",
+      "afterBadge": "待手动入卷",
+      "expectedBadge": "待手动入卷",
+      "assertionPassed": true,
+      "screenshot": "mobile_390x844_01_v12_pre_entry.png"
+    },
+    {
+      "viewport": "mobile_390x844",
+      "stepId": "S02_MANUAL_ENTRY_T00_Q0",
+      "label": "真实玩家点击确认手动入卷",
+      "action": "勾选 WDCS1 备份确认框 -> 点击【确认踏入【超脱诸世】（T00 / Q0）】",
+      "beforeBadge": "待手动入卷",
+      "afterBadge": "T00 · Q0",
+      "expectedBadge": "T00 · Q0",
+      "assertionPassed": true,
+      "screenshot": "mobile_390x844_02_manual_entry_t00_q0.png"
+    },
+    {
+      "viewport": "mobile_390x844",
+      "stepId": "S03_CH1_T01_Q1",
+      "label": "第一篇终态 T01 / Q1",
+      "action": "加载阶段真实存档 -> 移动端【更多】->【超脱诸世】核验徽章",
+      "beforeBadge": "T00 · Q0",
+      "afterBadge": "T01 · Q1",
+      "expectedBadge": "T01 · Q1",
+      "assertionPassed": true
+    },
+    {
+      "viewport": "mobile_390x844",
+      "stepId": "S04_CH2_T02_Q3",
+      "label": "第二篇终态 T02 / Q3",
+      "action": "加载阶段真实存档 -> 移动端【更多】->【超脱诸世】核验徽章",
+      "beforeBadge": "T01 · Q1",
+      "afterBadge": "T02 · Q3",
+      "expectedBadge": "T02 · Q3",
+      "assertionPassed": true
+    },
+    {
+      "viewport": "mobile_390x844",
+      "stepId": "S05_CH3_T04_Q5",
+      "label": "第三篇终态 T04 / Q5",
+      "action": "加载阶段真实存档 -> 移动端【更多】->【超脱诸世】核验徽章",
+      "beforeBadge": "T02 · Q3",
+      "afterBadge": "T04 · Q5",
+      "expectedBadge": "T04 · Q5",
+      "assertionPassed": true
+    },
+    {
+      "viewport": "mobile_390x844",
+      "stepId": "S06_CH4_T04_Q7",
+      "label": "第四篇终态 T04 / Q7",
+      "action": "加载阶段真实存档 -> 移动端【更多】->【超脱诸世】核验徽章",
+      "beforeBadge": "T04 · Q5",
+      "afterBadge": "T04 · Q7",
+      "expectedBadge": "T04 · Q7",
+      "assertionPassed": true
+    },
+    {
+      "viewport": "mobile_390x844",
+      "stepId": "S07_CH5_T06_Q8",
+      "label": "第五篇终态 T06 / Q8",
+      "action": "加载阶段真实存档 -> 移动端【更多】->【超脱诸世】核验徽章",
+      "beforeBadge": "T04 · Q7",
+      "afterBadge": "T06 · Q8",
+      "expectedBadge": "T06 · Q8",
+      "assertionPassed": true
+    },
+    {
+      "viewport": "mobile_390x844",
+      "stepId": "S08_CH6_T08_Q9",
+      "label": "第六篇终态 T08 / Q9",
+      "action": "加载阶段真实存档 -> 移动端【更多】->【超脱诸世】核验徽章",
+      "beforeBadge": "T06 · Q8",
+      "afterBadge": "T08 · Q9",
+      "expectedBadge": "T08 · Q9",
+      "assertionPassed": true
+    },
+    {
+      "viewport": "mobile_390x844",
+      "stepId": "S09_CH7_T09_Q9",
+      "label": "第七篇中段 T09 / Q9",
+      "action": "进入第七篇完成 T09 突破并核验 UI 徽章",
+      "beforeBadge": "T08 · Q9",
+      "afterBadge": "T09 · Q9",
+      "expectedBadge": "T09 · Q9",
+      "assertionPassed": true,
+      "screenshot": "mobile_390x844_03_ch7_t09_q9.png"
+    },
+    {
+      "viewport": "mobile_390x844",
+      "stepId": "S10_CH7_END_T10_Q10",
+      "label": "第七篇终态 T10 / Q10 · 255道果 · P07=S2 · 4正名地图 · CONTENT-08封锁",
+      "action": "切换到【诸世图谱】->【第七篇】核验 4 张正式地图名与终态门禁",
+      "beforeBadge": "T09 · Q9",
+      "afterBadge": "T10 · Q10",
+      "expectedBadge": "T10 · Q10",
+      "assertionPassed": true,
+      "screenshot": "mobile_390x844_04_ch7_end_t10_q10_atlas.png"
+    },
+    {
+      "viewport": "mobile_390x844",
+      "stepId": "S11_RELOAD_RECOVERY",
+      "label": "真实刷新恢复（无重灌）与 CONTENT-08 持续封锁",
+      "action": "执行 page.reload() -> 重新通过真实导航进入【超脱诸世】核验状态持久化",
+      "beforeBadge": "T10 · Q10",
+      "afterBadge": "T10 · Q10",
+      "expectedBadge": "T10 · Q10",
+      "assertionPassed": true,
+      "screenshot": "mobile_390x844_05_after_reload_t10_q10.png"
+    }
+  ]
+}

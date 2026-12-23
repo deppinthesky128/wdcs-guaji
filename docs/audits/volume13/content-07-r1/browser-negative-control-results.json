@@ -1,0 +1,173 @@
+{
+  "verifiedAt": "2026-12-23T09:47:43.066Z",
+  "totalNegativeControls": 16,
+  "allCorrectlyRejected": true,
+  "cases": [
+    {
+      "caseId": "NC-01_C07_MOBILE_REPLAY",
+      "description": "重放 CONTENT-07 原始失败记录（mobile390x844 空终态/未入卷）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "mobile390x844:manual_entry_not_executed",
+        "mobile390x844:terminal_badge_empty",
+        "mobile390x844:terminal_realm_not_T10()",
+        "mobile390x844:terminal_permission_not_Q10()",
+        "mobile390x844:reload_recovery_failed()",
+        "mobile390x844:ch7_canonical_map_names_missing"
+      ]
+    },
+    {
+      "caseId": "NC-02_MOBILE_MISSING",
+      "description": "移动端结果缺失（null）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "mobile390x844:missing_viewport_result"
+      ]
+    },
+    {
+      "caseId": "NC-03_DESKTOP_MISSING",
+      "description": "桌面端结果缺失（null）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "desktop1440x900:missing_viewport_result",
+        "responsive:fewer_than_5_viewports(0)"
+      ]
+    },
+    {
+      "caseId": "NC-04_EMPTY_ENTRY_BADGE",
+      "description": "移动端入卷后徽章为空",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "mobile390x844:entry_badge_empty"
+      ]
+    },
+    {
+      "caseId": "NC-05_WRONG_TERMINAL_REALM",
+      "description": "终态境界非 T10（停在 T09）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "mobile390x844:terminal_realm_not_T10(T09 · Q10)"
+      ]
+    },
+    {
+      "caseId": "NC-06_WRONG_TERMINAL_PERMISSION",
+      "description": "终态权限非 Q10（停在 Q9）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "desktop1440x900:terminal_permission_not_Q10(T10 · Q9)"
+      ]
+    },
+    {
+      "caseId": "NC-07_RELOAD_RECOVERY_FAILED",
+      "description": "刷新后状态丢失（退回待手动入卷）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "mobile390x844:reload_recovery_failed(待手动入卷)"
+      ]
+    },
+    {
+      "caseId": "NC-08_MISSING_CANONICAL_NAMES",
+      "description": "第七篇 4 张正式地图名称缺失",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "mobile390x844:ch7_canonical_map_names_missing"
+      ]
+    },
+    {
+      "caseId": "NC-09_DAO_FRUIT_NOT_255",
+      "description": "终态道果不等于 255（254）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "desktop1440x900:dao_fruit_not_255(254)"
+      ]
+    },
+    {
+      "caseId": "NC-10_P07_NOT_S2",
+      "description": "P07 证道状态非 S2（S1）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "mobile390x844:p07_not_S2(S1)"
+      ]
+    },
+    {
+      "caseId": "NC-11_CH7_NOT_CLOSED",
+      "description": "第七篇未正式收束（ch7Closed=false）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "desktop1440x900:ch7_not_closed"
+      ]
+    },
+    {
+      "caseId": "NC-12_CH8_NOT_LOCKED",
+      "description": "CONTENT-08 封锁失效（ch8Locked=false）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "mobile390x844:ch8_not_locked"
+      ]
+    },
+    {
+      "caseId": "NC-13_CONSOLE_ERROR",
+      "description": "存在 console.error（1 条）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "desktop1440x900:console_errors(1)"
+      ]
+    },
+    {
+      "caseId": "NC-14_HORIZONTAL_OVERFLOW",
+      "description": "390×844 存在横向溢出（12px）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "responsive:horizontal_overflow(vp_390x844:12px)"
+      ]
+    },
+    {
+      "caseId": "NC-15_SCREENSHOTS_MISSING",
+      "description": "截图文件缺失（allScreenshotsExistOnDisk=false）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "artifact:screenshots_missing_on_disk"
+      ]
+    },
+    {
+      "caseId": "NC-16_EARLY_EXIT",
+      "description": "测试提前退出（earlyExit=true）",
+      "expectedAllPassed": false,
+      "actualAllPassed": false,
+      "correctlyRejected": true,
+      "failedChecks": [
+        "mobile390x844:test_early_exit"
+      ]
+    }
+  ]
+}

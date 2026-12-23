@@ -1,0 +1,113 @@
+{
+  "verifiedAt": "2026-12-23T09:47:43.066Z",
+  "screenshotDirectory": "docs/audits/volume13/content-07-r1/screenshots",
+  "totalScreenshots": 15,
+  "allExistOnDisk": true,
+  "screenshots": [
+    {
+      "filename": "desktop_1440x900_01_v12_pre_entry.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/desktop_1440x900_01_v12_pre_entry.png",
+      "exists": true,
+      "bytes": 267579,
+      "sha256": "60f0b5fb6a1a707b482e444dfb4f8e1b427bfabe6255faac4132e2c0cddb3c8c"
+    },
+    {
+      "filename": "desktop_1440x900_02_manual_entry_t00_q0.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/desktop_1440x900_02_manual_entry_t00_q0.png",
+      "exists": true,
+      "bytes": 433026,
+      "sha256": "c8ea822e19cd32c0c89b3d1570637d4be26fd2146d9014b7964ac96e2899e915"
+    },
+    {
+      "filename": "desktop_1440x900_03_ch7_t09_q9.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/desktop_1440x900_03_ch7_t09_q9.png",
+      "exists": true,
+      "bytes": 399882,
+      "sha256": "994430fafbccf60134723dfc9c38593d224ffb7eb7bdef0f089449356cd6dbb3"
+    },
+    {
+      "filename": "desktop_1440x900_04_ch7_end_t10_q10_atlas.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/desktop_1440x900_04_ch7_end_t10_q10_atlas.png",
+      "exists": true,
+      "bytes": 407825,
+      "sha256": "348e8eac1c1fb7912e430730db82429b16662ab06924dc24d111f42ad9d0bd03"
+    },
+    {
+      "filename": "desktop_1440x900_05_after_reload_t10_q10.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/desktop_1440x900_05_after_reload_t10_q10.png",
+      "exists": true,
+      "bytes": 404076,
+      "sha256": "0314fb178e0401822f1ab5da368f0e08ef15eebc1ad656817390920dd6243a55"
+    },
+    {
+      "filename": "responsive_1920x1080.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/responsive_1920x1080.png",
+      "exists": true,
+      "bytes": 537420,
+      "sha256": "f3556bc4c6b950e6c706feb54bfb2a4ed9e44fd016c77197672983cc375a6375"
+    },
+    {
+      "filename": "responsive_1280x800.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/responsive_1280x800.png",
+      "exists": true,
+      "bytes": 329287,
+      "sha256": "20b0fe05386bd176cf9deb39e9eaabc569d59604be5626049fbee6e84124307b"
+    },
+    {
+      "filename": "responsive_1024x768.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/responsive_1024x768.png",
+      "exists": true,
+      "bytes": 230504,
+      "sha256": "8d8e5b68928aab68a7782891c253131901ea9534ff5cee8f54fad730bf43ecdc"
+    },
+    {
+      "filename": "responsive_768x1024.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/responsive_768x1024.png",
+      "exists": true,
+      "bytes": 223186,
+      "sha256": "46d791feed4d15da60304d9d0b0074db27a796251954b9a18aa9346e3b4187af"
+    },
+    {
+      "filename": "responsive_390x844.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/responsive_390x844.png",
+      "exists": true,
+      "bytes": 119351,
+      "sha256": "bce8a949957bfdd25517d557861a8c50cdd3c5a85f350790f1af2c43dc4bcab6"
+    },
+    {
+      "filename": "mobile_390x844_01_v12_pre_entry.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/mobile_390x844_01_v12_pre_entry.png",
+      "exists": true,
+      "bytes": 99284,
+      "sha256": "ab276e8ff6069d8109124a1fa1ec8c0e7fb048b17471db9519297349e8a87d54"
+    },
+    {
+      "filename": "mobile_390x844_02_manual_entry_t00_q0.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/mobile_390x844_02_manual_entry_t00_q0.png",
+      "exists": true,
+      "bytes": 127279,
+      "sha256": "3a018dba976b876badf644b184bb46416d7c7f0b27ae8a0410480e6a63eba52c"
+    },
+    {
+      "filename": "mobile_390x844_03_ch7_t09_q9.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/mobile_390x844_03_ch7_t09_q9.png",
+      "exists": true,
+      "bytes": 120490,
+      "sha256": "5cfb58ef5f7460f3eefcbdb10f5c8b352a10d5cb7c11517f537a35c351ae0cf5"
+    },
+    {
+      "filename": "mobile_390x844_04_ch7_end_t10_q10_atlas.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/mobile_390x844_04_ch7_end_t10_q10_atlas.png",
+      "exists": true,
+      "bytes": 125247,
+      "sha256": "220e1e483a2a3bbcac3fab6e8bcfad845ee45952d6a64f23789d2a024e4e50e8"
+    },
+    {
+      "filename": "mobile_390x844_05_after_reload_t10_q10.png",
+      "relativePath": "docs/audits/volume13/content-07-r1/screenshots/mobile_390x844_05_after_reload_t10_q10.png",
+      "exists": true,
+      "bytes": 119748,
+      "sha256": "c8588da292326eb48b6a67b5550114e9008d2698bf28908e3a615a1b35bba4f2"
+    }
+  ]
+}

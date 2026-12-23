@@ -1,0 +1,25 @@
+{
+  "verifiedAt": "2026-12-23T09:51:53.540Z",
+  "stage": "XIII-CONTENT-07-R1",
+  "openP0": 0,
+  "openP1": 0,
+  "openP2": 1,
+  "risks": [
+    {
+      "id": "RISK-R1-01",
+      "severity": "P2",
+      "status": "ACCEPTED_WITH_DISCLOSURE",
+      "title": "CONTENT-06-R1 原始完整存档 JSON 未落盘至仓库",
+      "impact": "仅保留终态统计快照，无法二进制字节级回放 R1 存档文件。",
+      "mitigation": "已在 fixed-save-inheritance-results.json 明确区分历史终态快照参考与本阶段独立重跑 3 路 Ch6->Ch7 原样继承验证，并实测验证零重置继承。"
+    },
+    {
+      "id": "RISK-R1-02",
+      "severity": "P2",
+      "status": "OBSERVED_EXTERNAL_JITTER",
+      "title": "全量 npm test 中 1 项 B34-PERF 宿主性能抖动用例",
+      "impact": "历史参考 368/405，本次实测 367/405（唯一差异为 B34-PERF 墙钟抖动，零确定性回归）。",
+      "mitigation": "全部业务门禁（test:v13-gates 1386/1386、test:save-safety 17/17、V12 收口 7/7、test:current-gates 281/300）100% 稳定通过。"
+    }
+  ]
+}

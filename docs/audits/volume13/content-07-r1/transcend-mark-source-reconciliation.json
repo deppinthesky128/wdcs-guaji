@@ -1,0 +1,78 @@
+{
+  "verifiedAt": "2026-12-23T09:51:53.540Z",
+  "defectId": "D74",
+  "currency": "transcend_mark",
+  "historicalNumeric01R2BaselineSupply": 25,
+  "historicalMandatoryTotal": 34,
+  "historicalGapIdentifiedInEngAnchor02": -9,
+  "gptAuthorizedExpansionDelta": 15,
+  "frozenFormalTotalSupply": 0,
+  "ch7OpenAndClaimedTotal": 0,
+  "ch8ReservedTotal": 0,
+  "mandatoryCosts": {
+    "T11": 8,
+    "C_AUTH_UNIFY_CERT_7xA4": 14,
+    "T12": 12,
+    "totalMandatory": 34
+  },
+  "netSurplusAfterMandatory": -34,
+  "sources": [
+    {
+      "sourceId": "EVT_CH7_PR_03",
+      "mapId": "XIII-25",
+      "amount": 2,
+      "stage": "T08",
+      "openInContent07": true,
+      "note": "XIII-25 原初稳定验证（XIII-25~27 合计 6 枚之 2）。"
+    },
+    {
+      "sourceId": "EVT_CH7_PR_06",
+      "mapId": "XIII-26",
+      "amount": 2,
+      "stage": "T08",
+      "openInContent07": true,
+      "note": "XIII-26 原初物质残留比对（XIII-25~27 合计 6 枚之 2）。"
+    },
+    {
+      "sourceId": "EVT_CH7_PR_09",
+      "mapId": "XIII-27",
+      "amount": 2,
+      "stage": "T08",
+      "openInContent07": true,
+      "note": "XIII-27 存在消亡正史印证（XIII-25~27 合计 6 枚之 2）。"
+    },
+    {
+      "sourceId": "BOSS_FIRST_CLEAR:CB07",
+      "mapId": "XIII-28",
+      "amount": 4,
+      "stage": "T09",
+      "openInContent07": true,
+      "note": "XIII-28 CB07 首胜合法产出（XIII-28 合计 10 枚之 4）。"
+    },
+    {
+      "sourceId": "EVT_V13_Q10_XIII28_PRIMAL_PROOF",
+      "mapId": "XIII-28",
+      "amount": 3,
+      "stage": "T09",
+      "openInContent07": true,
+      "note": "XIII-28 Q10 原初证明权限达成产出（XIII-28 合计 10 枚之 3）。"
+    },
+    {
+      "sourceId": "EVT_PROOF_P07_S2_TRANSCEND_MARK",
+      "mapId": "XIII-28",
+      "amount": 3,
+      "stage": "T09",
+      "openInContent07": true,
+      "note": "XIII-28 P07=S2 圆满达成产出（XIII-28 合计 10 枚之 3）。"
+    },
+    {
+      "sourceId": "CH8_XIII29_30_AND_UNIFY_RESERVED",
+      "mapId": "XIII-29~30",
+      "amount": 24,
+      "stage": "T11~T12",
+      "openInContent07": false,
+      "note": "第八篇 XIII-29~30 与七权归一认证冻结保留（总计 40 枚）。"
+    }
+  ],
+  "reconciliationPassed": false
+}

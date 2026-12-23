@@ -1,0 +1,74 @@
+{
+  "verifiedAt": "2026-12-23T09:51:53.540Z",
+  "defectId": "D74",
+  "acyclic": true,
+  "zeroT12Q12CycleOnAuthUnifyCert": true,
+  "authorityA4Schedules": [
+    {
+      "authorityId": "AUTH-01",
+      "name": "斩道",
+      "a4MapId": "XIII-16",
+      "a4Permission": "Q7",
+      "requiresT12OrQ12": false
+    },
+    {
+      "authorityId": "AUTH-02",
+      "name": "断因",
+      "a4MapId": "XIII-20",
+      "a4Permission": "Q8",
+      "requiresT12OrQ12": false
+    },
+    {
+      "authorityId": "AUTH-03",
+      "name": "逆岁",
+      "a4MapId": "XIII-12",
+      "a4Permission": "Q5",
+      "requiresT12OrQ12": false
+    },
+    {
+      "authorityId": "AUTH-04",
+      "name": "破命",
+      "a4MapId": "XIII-28",
+      "a4Permission": "Q10",
+      "requiresT12OrQ12": false
+    },
+    {
+      "authorityId": "AUTH-05",
+      "name": "离世",
+      "a4MapId": "XIII-20",
+      "a4Permission": "Q8",
+      "requiresT12OrQ12": false
+    },
+    {
+      "authorityId": "AUTH-06",
+      "name": "寂灭",
+      "a4MapId": "XIII-29",
+      "a4Permission": "Q10",
+      "requiresT12OrQ12": false
+    },
+    {
+      "authorityId": "AUTH-07",
+      "name": "归真",
+      "a4MapId": "XIII-30",
+      "a4Permission": "Q10",
+      "requiresT12OrQ12": false
+    }
+  ],
+  "unifyCertContract": {
+    "eventId": "C_AUTH_UNIFY_CERT",
+    "bossId": "RB23",
+    "requiredAuthorityTier": "A4_ALL_7",
+    "requiredPermission": "Q10",
+    "requiredTranscendMark": 14,
+    "doesNotRequireT12": true,
+    "doesNotRequireQ12": true
+  },
+  "topologicalOrder": [
+    "CH7_END (T10/Q10, 255 DaoFruit, P07=S2, WH=8, TM=16)",
+    "T11_BREAKTHROUGH (WH -3 -> 5, TM -8 -> 8)",
+    "XIII-29_EXPLORATION & AUTH-06 A4 (WH +4 -> 9, TM +10 -> 18)",
+    "XIII-30_PRE_T12 & AUTH-07 A4 (WH +4 -> 13, TM +14 -> 32)",
+    "C_AUTH_UNIFY_CERT (RB23, 7xA4 + Q10, TM -14 -> 18)",
+    "T12_BREAKTHROUGH (WH -5 -> 8, TM -12 -> 6)"
+  ]
+}

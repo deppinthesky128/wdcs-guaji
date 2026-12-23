@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-12-23T09:51:53.540Z",
+  "stage": "XIII-CONTENT-07-R1",
+  "suites": [
+    "src/game/stage_xii_closure_precheck.test.ts",
+    "src/game/stage_xii_content_06_final_fix.test.ts"
+  ],
+  "passed": 7,
+  "failed": 0,
+  "total": 7,
+  "ok": true
+}

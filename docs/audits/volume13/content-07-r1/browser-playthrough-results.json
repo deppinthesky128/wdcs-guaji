@@ -1,0 +1,98 @@
+{
+  "verifiedAt": "2026-12-23T09:47:43.066Z",
+  "stage": "XIII-CONTENT-07-R1",
+  "distServedOverHttp": true,
+  "browserEngine": "chromium-headless-shell-1260",
+  "seededFromGenuineV12TrueEnding": true,
+  "allPassed": true,
+  "failedChecks": [],
+  "checkedRuleCount": 38,
+  "desktop1440x900": {
+    "viewport": "desktop_1440x900",
+    "width": 1440,
+    "height": 900,
+    "startedFromCleanV12TrueEnding": true,
+    "manualEntryExecuted": true,
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh6End": "T08 · Q9",
+    "badgeCh7T09": "T09 · Q9",
+    "badgeCh7End": "T10 · Q10",
+    "badgeAfterReload": "T10 · Q10",
+    "ch7CanonicalNamesPresent": true,
+    "daoFruitEnd": 255,
+    "p07StageEnd": "S2",
+    "ch7Closed": true,
+    "ch8Locked": true,
+    "persistedStorageKeyCount": 3,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "requiredActionsExecuted": 12,
+    "requiredActionsExpected": 12,
+    "requiredAssertionsExecuted": 14,
+    "requiredAssertionsExpected": 14,
+    "earlyExit": false,
+    "responsiveChecks": [
+      {
+        "viewport": "vp_1920x1080",
+        "width": 1920,
+        "height": 1080,
+        "horizontalOverflowPx": 0,
+        "shot": "responsive_1920x1080.png"
+      },
+      {
+        "viewport": "vp_1280x800",
+        "width": 1280,
+        "height": 800,
+        "horizontalOverflowPx": 0,
+        "shot": "responsive_1280x800.png"
+      },
+      {
+        "viewport": "vp_1024x768",
+        "width": 1024,
+        "height": 768,
+        "horizontalOverflowPx": 0,
+        "shot": "responsive_1024x768.png"
+      },
+      {
+        "viewport": "vp_768x1024",
+        "width": 768,
+        "height": 1024,
+        "horizontalOverflowPx": 0,
+        "shot": "responsive_768x1024.png"
+      },
+      {
+        "viewport": "vp_390x844",
+        "width": 390,
+        "height": 844,
+        "horizontalOverflowPx": 0,
+        "shot": "responsive_390x844.png"
+      }
+    ]
+  },
+  "mobile390x844": {
+    "viewport": "mobile_390x844",
+    "width": 390,
+    "height": 844,
+    "startedFromCleanV12TrueEnding": true,
+    "manualEntryExecuted": true,
+    "badgeAfterEntry": "T00 · Q0",
+    "badgeCh6End": "T08 · Q9",
+    "badgeCh7T09": "T09 · Q9",
+    "badgeCh7End": "T10 · Q10",
+    "badgeAfterReload": "T10 · Q10",
+    "ch7CanonicalNamesPresent": true,
+    "daoFruitEnd": 255,
+    "p07StageEnd": "S2",
+    "ch7Closed": true,
+    "ch8Locked": true,
+    "persistedStorageKeyCount": 3,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "requiredActionsExecuted": 12,
+    "requiredActionsExpected": 12,
+    "requiredAssertionsExecuted": 14,
+    "requiredAssertionsExpected": 14,
+    "earlyExit": false,
+    "responsiveChecks": []
+  }
+}

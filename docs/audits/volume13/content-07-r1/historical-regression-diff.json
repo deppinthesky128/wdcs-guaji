@@ -1,0 +1,46 @@
+{
+  "verifiedAt": "2026-12-23T09:51:53.540Z",
+  "stage": "XIII-CONTENT-07-R1",
+  "buildPassed": true,
+  "typecheck": {
+    "totalErrors": 147,
+    "baselineErrors": 147,
+    "v13SrcErrors": 0,
+    "v13HistoricalDocScriptErrors": 2,
+    "netNewErrors": 0
+  },
+  "gates": {
+    "v13Gates": {
+      "exitCode": 0,
+      "tests": 1386,
+      "pass": 1386,
+      "fail": 0,
+      "durationMs": 24645
+    },
+    "saveSafety": {
+      "exitCode": 0,
+      "tests": 17,
+      "pass": 17,
+      "fail": 0
+    },
+    "historicalBaselines": {
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    "currentGates": {
+      "exitCode": 1,
+      "tests": 300,
+      "pass": 281,
+      "fail": 19
+    },
+    "fullNpmTest": {
+      "exitCode": 1,
+      "tests": 405,
+      "pass": 367,
+      "fail": 38
+    }
+  },
+  "zeroNewRegressions": true
+}

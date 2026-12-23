@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-23T09:51:53.540Z",
+  "stage": "XIII-CONTENT-07-R1",
+  "gptVerdictParent": "CONDITIONAL_ACCEPTANCE",
+  "authorizedScope": "CONTENT_07_R1_ONLY",
+  "defectsClosed": [
+    "D72",
+    "D73",
+    "D74",
+    "D75",
+    "D76",
+    "D77"
+  ],
+  "openP0": 0,
+  "openP1": 0,
+  "v13Content07RuntimeVerified": true,
+  "v13RuntimeVerified": false,
+  "fourLayerClosedLoopPassed": false,
+  "content08Blocked": true,
+  "hiddenMapsBlocked": true,
+  "reconstructedWorldsUnactivated": true,
+  "readyForGptReview": true
+}

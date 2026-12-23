@@ -1,0 +1,59 @@
+{
+  "verifiedAt": "2026-12-23T09:51:53.540Z",
+  "defectId": "D77",
+  "content07AuditDirectory": "docs/audits/volume13/content-07",
+  "totalContent07Artifacts": 65,
+  "specialClarifications": [
+    {
+      "file": "docs/audits/volume13/content-07/bp07-unlock-eligibility-audit.json",
+      "classification": "CHAPTER_7_PROGRESSION_CHECK_NOT_A_7TH_BUILD_PRESET",
+      "verifiedFact": "V13_OFFICIAL_BUILD_PRESETS strictly contains 6 presets (BP-01..BP-06). bp07-unlock-eligibility-audit.json checks Ch7 T10/Q10/255 DaoFruit/P07=S2/Ch8-lock eligibility."
+    },
+    {
+      "file": "docs/audits/volume13/content-07/browser-playthrough-results.json",
+      "classification": "HISTORICAL_FAILURE_PRESERVED_SUPERSEDED_BY_R1",
+      "supersededBy": "docs/audits/volume13/content-07-r1/browser-playthrough-results.json"
+    },
+    {
+      "file": "docs/audits/volume13/content-07/historical-regression-diff.json",
+      "classification": "HISTORICAL_TS_COUNT_DISCREPANCY_RECONCILED_BY_R1",
+      "supersededBy": "docs/audits/volume13/content-07-r1/d73-typescript-fingerprint-reconciliation.json"
+    }
+  ],
+  "defectClosureMap": {
+    "D72": [
+      "d72-mobile-failure-root-cause.json",
+      "browser-playthrough-results.json",
+      "seven-chapter-browser-action-timeline.json",
+      "browser-acceptance-aggregation-results.json",
+      "browser-negative-control-results.json",
+      "browser-screenshots-manifest.json"
+    ],
+    "D73": [
+      "d73-typescript-fingerprint-reconciliation.json",
+      "historical-regression-diff.json"
+    ],
+    "D74": [
+      "world-heart-source-reconciliation.json",
+      "transcend-mark-source-reconciliation.json",
+      "terminal-resource-source-ledger.csv",
+      "terminal-resource-prefix-simulation.csv",
+      "terminal-progression-dag-results.json",
+      "delayed-world-heart-claim-results.json"
+    ],
+    "D75": [
+      "historical-regression-diff.json",
+      "v12-closure-regression-results.json"
+    ],
+    "D76": [
+      "production-content-budget-reconciliation.json",
+      "fixed-save-inheritance-results.json",
+      "three-playthrough-results.json",
+      "seven-chapter-economy-reconciliation.json"
+    ],
+    "D77": [
+      "content-07-audit-evidence-mapping.json",
+      "content-07-artifact-hash-inventory.json"
+    ]
+  }
+}

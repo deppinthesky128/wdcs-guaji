@@ -1,0 +1,214 @@
+{
+  "verifiedAt": "2026-12-23T09:53:52.508Z",
+  "stage": "XIII-CONTENT-07-R1",
+  "excludesSelfHash": true,
+  "canonicalAuditFileCountIncludingManifest": 25,
+  "totalHashedFiles": 41,
+  "files": [
+    {
+      "relativePath": "docs/reports/XIII-CONTENT-07-R1-REPORT.md",
+      "bytes": 7088,
+      "sha256": "978881d5bd764e17d385177222b79b849909b4a1d60de1fbf924d905666395f9"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\acceptance-result.json",
+      "bytes": 528,
+      "sha256": "e1b87d4dc36bb24bd584ab198926dfd26f3ede0ca7db620f37ebffca791bf444"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\artifact-manifest.json",
+      "bytes": 8902,
+      "sha256": "4ff210cb52af7798a8e477ee9cdcdcff8cf5971697daac84dc4adfe949446e30"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\browser-acceptance-aggregation-results.json",
+      "bytes": 436,
+      "sha256": "f7c91dceb5a98fa53d40d50aa7fbeb6adddccad7dcb35dc50dc0476d70997327"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\browser-negative-control-results.json",
+      "bytes": 5250,
+      "sha256": "9327d14ae36b959a7989accce8d64515ba4407e4510c7fc5ca7e621cc0c98a14"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\browser-playthrough-results.json",
+      "bytes": 2680,
+      "sha256": "9cb4ae6a8b8ea181f26b131d42d6a0e47e41344010e387a95ac2f528fe6c565e"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\browser-screenshots-manifest.json",
+      "bytes": 4758,
+      "sha256": "e3e2f348a9db5d774a06553f35fc8432ca46e484f89739621ebbfcc136f7744c"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\content-07-artifact-hash-inventory.json",
+      "bytes": 16785,
+      "sha256": "3af0f475702eabdd36af99623b1e823ace54648fad5dc20f0fb1561d582ec22f"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\content-07-audit-evidence-mapping.json",
+      "bytes": 2282,
+      "sha256": "81a1c2505be65cd7f2235246b8de4c08bafecd6338e2b74d271c1c428aa5d973"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\d72-mobile-failure-root-cause.json",
+      "bytes": 3376,
+      "sha256": "6b25f55fc4cfe54cef93dc14d572f4e4c1824704d599fa70c41c3c15ead76d0f"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\d73-typescript-fingerprint-reconciliation.json",
+      "bytes": 1867,
+      "sha256": "3159ddbde48cc530c457ea66dce77574688eed87f3abb6ccdd3c4f66fcdac924"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\delayed-world-heart-claim-results.json",
+      "bytes": 448,
+      "sha256": "87f604fc8aa01d44797fbe80deb19e8069c69861f70b538fa03f9c7c6aeed76e"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\fixed-baseline-verification.json",
+      "bytes": 1301,
+      "sha256": "0c789e762d605218d7f209a99d6d40d2e96f4605bb358238a71987483f3d2c64"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\fixed-save-inheritance-results.json",
+      "bytes": 2961,
+      "sha256": "4856e49b9e621a97e2d092173a317a160aae9790e93bb4c59ca506a3e15f3bd8"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\historical-regression-diff.json",
+      "bytes": 857,
+      "sha256": "6d13ef5b6f8d50b78b7a6781f3db6d3c7bf68a168bd210d56ee8d49c5604ef68"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\production-content-budget-reconciliation.json",
+      "bytes": 2497,
+      "sha256": "7672b336b1a028ee8d54fc5c5bd1aa26fa41faf37cf81660b870df4dbe4ec96b"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\risk-register.json",
+      "bytes": 1096,
+      "sha256": "3ab62e7db5f14bbd359dc51ea1805ff9162dd960df22ae6cad979bc76e339651"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\desktop_1440x900_01_v12_pre_entry.png",
+      "bytes": 267579,
+      "sha256": "60f0b5fb6a1a707b482e444dfb4f8e1b427bfabe6255faac4132e2c0cddb3c8c"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\desktop_1440x900_02_manual_entry_t00_q0.png",
+      "bytes": 433026,
+      "sha256": "c8ea822e19cd32c0c89b3d1570637d4be26fd2146d9014b7964ac96e2899e915"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\desktop_1440x900_03_ch7_t09_q9.png",
+      "bytes": 399882,
+      "sha256": "994430fafbccf60134723dfc9c38593d224ffb7eb7bdef0f089449356cd6dbb3"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\desktop_1440x900_04_ch7_end_t10_q10_atlas.png",
+      "bytes": 407825,
+      "sha256": "348e8eac1c1fb7912e430730db82429b16662ab06924dc24d111f42ad9d0bd03"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\desktop_1440x900_05_after_reload_t10_q10.png",
+      "bytes": 404076,
+      "sha256": "0314fb178e0401822f1ab5da368f0e08ef15eebc1ad656817390920dd6243a55"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\mobile_390x844_01_v12_pre_entry.png",
+      "bytes": 99284,
+      "sha256": "ab276e8ff6069d8109124a1fa1ec8c0e7fb048b17471db9519297349e8a87d54"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\mobile_390x844_02_manual_entry_t00_q0.png",
+      "bytes": 127279,
+      "sha256": "3a018dba976b876badf644b184bb46416d7c7f0b27ae8a0410480e6a63eba52c"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\mobile_390x844_03_ch7_t09_q9.png",
+      "bytes": 120490,
+      "sha256": "5cfb58ef5f7460f3eefcbdb10f5c8b352a10d5cb7c11517f537a35c351ae0cf5"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\mobile_390x844_04_ch7_end_t10_q10_atlas.png",
+      "bytes": 125247,
+      "sha256": "220e1e483a2a3bbcac3fab6e8bcfad845ee45952d6a64f23789d2a024e4e50e8"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\mobile_390x844_05_after_reload_t10_q10.png",
+      "bytes": 119748,
+      "sha256": "c8588da292326eb48b6a67b5550114e9008d2698bf28908e3a615a1b35bba4f2"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\responsive_1024x768.png",
+      "bytes": 230504,
+      "sha256": "8d8e5b68928aab68a7782891c253131901ea9534ff5cee8f54fad730bf43ecdc"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\responsive_1280x800.png",
+      "bytes": 329287,
+      "sha256": "20b0fe05386bd176cf9deb39e9eaabc569d59604be5626049fbee6e84124307b"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\responsive_1920x1080.png",
+      "bytes": 537420,
+      "sha256": "f3556bc4c6b950e6c706feb54bfb2a4ed9e44fd016c77197672983cc375a6375"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\responsive_390x844.png",
+      "bytes": 119351,
+      "sha256": "bce8a949957bfdd25517d557861a8c50cdd3c5a85f350790f1af2c43dc4bcab6"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\screenshots\\responsive_768x1024.png",
+      "bytes": 223186,
+      "sha256": "46d791feed4d15da60304d9d0b0074db27a796251954b9a18aa9346e3b4187af"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\seven-chapter-browser-action-timeline.json",
+      "bytes": 8905,
+      "sha256": "18b06598bd90bbaf2fab27214d5b5d0d6e8c1232380253fb123d1d9aff1f3eac"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\seven-chapter-economy-reconciliation.json",
+      "bytes": 415,
+      "sha256": "901714ae257a067f51d6cbd844d619bc6b6785f5d19353fbde15da7485d491d8"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\terminal-progression-dag-results.json",
+      "bytes": 1895,
+      "sha256": "460422ce158536f0e7ff549bf57392a6fe9574eb87bf233021654646e85c3566"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\terminal-resource-prefix-simulation.csv",
+      "bytes": 587,
+      "sha256": "7fc7ab65fba854e9bf83364717024eac9800bdf50f199c8c3275bbb21c9a41b9"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\terminal-resource-source-ledger.csv",
+      "bytes": 1802,
+      "sha256": "f4574b4823e690fea34873421cec37c09e3fad765bade783a26aa3d3c4dbed91"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\three-playthrough-results.json",
+      "bytes": 5761,
+      "sha256": "c81f85b085e3a26031d50108b74d7d4a0b85901ce10d53cb343d761f8cb32f10"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\transcend-mark-source-reconciliation.json",
+      "bytes": 2253,
+      "sha256": "22f389d62dbf6fc1dfb22cc132406a0b9ea1643304ea528d5280a16df2772e57"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\v12-closure-regression-results.json",
+      "bytes": 262,
+      "sha256": "fbea012291cfad0246c8da11d073f48a5d7e40711a235b12a30047072cf8ecb6"
+    },
+    {
+      "relativePath": "docs\\audits\\volume13\\content-07-r1\\world-heart-source-reconciliation.json",
+      "bytes": 2570,
+      "sha256": "2c9075130300f5836fc55f808a9690241ebb2398cf9eca29e8040511a8bef6be"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "verifiedAt": "2026-12-23T09:51:53.540Z",
+  "stage": "XIII-CONTENT-07-R1",
+  "gptVerdict": "CONDITIONAL_ACCEPTANCE",
+  "authorizedScope": "CONTENT_07_R1_ONLY",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "expectedParentBranch": "origin/test/xiii-content-07",
+  "expectedParentCommit": "0c83e3e585c175d7c8b564163847baf2f5fa733c",
+  "actualParentCommit": "0c83e3e585c175d7c8b564163847baf2f5fa733c",
+  "parentCommitMatched": true,
+  "expectedParentTree": "843a043596c596ee02af02b573157efa1b51e7b0",
+  "actualParentTree": "843a043596c596ee02af02b573157efa1b51e7b0",
+  "parentTreeMatched": true,
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "workingBranch": "test/xiii-content-07-r1",
+  "historicalFrozenAssetsModified": false,
+  "content07AuditFilesModified": false,
+  "scopeLocks": {
+    "content08Blocked": true,
+    "hiddenMapsBlocked": true,
+    "reconstructedWorldsUnactivated": true
+  },
+  "workingTreeStatusSnapshot": [
+    "M package.json",
+    " M src/App.tsx",
+    " M src/game/stage_xiii_content_07.test.ts",
+    " M src/index.css",
+    "?? docs/audits/volume13/content-07-r1/",
+    "?? docs/reports/XIII-CONTENT-07-R1-REPORT.md",
+    "?? src/game/stage_xiii_content_07_r1.test.ts",
+    "?? src/game/volume13/host/v13BrowserAcceptanceAggregator.ts"
+  ]
+}

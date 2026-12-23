@@ -1,0 +1,65 @@
+{
+  "verifiedAt": "2026-12-23T09:51:53.540Z",
+  "defectId": "D72",
+  "historicalEvidencePreserved": true,
+  "originalContent07Evidence": {
+    "sourceFile": "docs/audits/volume13/content-07/browser-playthrough-results.json",
+    "topLevelAllPassed": true,
+    "mobile390x844": {
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "badgeAfterEntry": "V12_PRE_ENTRY",
+      "badgeCh6End": "",
+      "badgeCh7T09": "",
+      "badgeCh7End": "",
+      "badgeAfterReload": "",
+      "ch7CanonicalNamesPresent": false,
+      "persistedStorageKeyCount": 3,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responsiveChecks": []
+    }
+  },
+  "rootCauses": [
+    {
+      "id": "RC-D72-01",
+      "category": "PRODUCTION_MOBILE_UI_DEFECT",
+      "file": "src/App.tsx",
+      "lines": [
+        3336,
+        5297,
+        5298,
+        5335
+      ],
+      "description": "390x844 移动端下存在两处真实生产 UI 缺陷：(a) 根布局容器与 html 缺少 overflow-x-hidden，加载 V12 真结局角色页时主内容区横向溢出至 454px，导致 fixed bottom-0 底部导航栏被推离 844px 视口且指针点击被 <main> 子树 <section> 拦截；(b) 移动端【更多】抽屉容器缺少 max-h-[82vh] overflow-y-auto，在 25+ 系统模块下存在裁切风险。",
+      "fixApplied": "在 src/index.css 为 html/body 统一约束 overflow-x: hidden; max-width: 100%，在 src/App.tsx 为根容器补齐 max-w-full overflow-x-hidden、为移动端【更多】抽屉补齐 max-h-[82vh] overflow-y-auto 并提升抽屉(z-50)/底部导航(z-40)层叠层级。"
+    },
+    {
+      "id": "RC-D72-02",
+      "category": "MOBILE_NAVIGATION_PATH_AND_TEST_HARNESS",
+      "file": "docs/audits/volume13/content-07/browser-playthrough-results.json",
+      "description": "小于 1024px 时桌面侧栏 hidden lg:flex，【超脱诸世】位于移动端底部导航【更多】抽屉内；CONTENT-07 浏览器脚本未打开【更多】抽屉即尝试访问侧栏，导致移动端停留在 V12_PRE_ENTRY 且后续终态字段全部为空。",
+      "fixApplied": "R1 复验脚本在 390x844 真实生产 dist 中完整执行点击【更多】→ 滚动抽屉 → 点击【超脱诸世】→ 真实勾选备份确认并点击手动入卷 → 全 7 篇里程碑 → 刷新恢复。"
+    },
+    {
+      "id": "RC-D72-03",
+      "category": "AGGREGATOR_FALSE_POSITIVE",
+      "file": "src/game/volume13/host/v13BrowserAcceptanceAggregator.ts",
+      "description": "CONTENT-07 验收聚合器仅凭 consoleErrorCount === 0 与桌面端状态判定 allPassed=true，忽略了 mobile390x844 空终态与 ch7CanonicalNamesPresent=false。",
+      "fixApplied": "新增独立生产级聚合函数 evaluateV13BrowserAcceptance（38 条必选规则），强制校验双端独立起步、真实手动入卷、终态 T10/Q10/255道果/P07=S2/ch7Closed/ch8Locked、刷新恢复、4 张正名地图、5 视口 0px 溢出、截图落盘与结果完整性。"
+    }
+  ],
+  "postFixVerification": {
+    "desktopAllPassed": true,
+    "mobileAllPassed": true,
+    "mobileSheetScrollable": true,
+    "mobileBadgeAfterEntry": "T00 · Q0",
+    "mobileBadgeCh7End": "T10 · Q10",
+    "mobileBadgeAfterReload": "T10 · Q10",
+    "mobileCh7CanonicalNamesPresent": true,
+    "overallAllPassed": true
+  }
+}

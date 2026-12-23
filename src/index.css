@@ -20,11 +20,12 @@
     --border-subtle: rgba(236, 230, 217, 0.08);
   }
 
-  body {
+  html, body {
     font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
     background-color: var(--ink-canvas);
     color: var(--text-primary);
     overflow-x: hidden;
+    max-width: 100%;
   }
 
   h1, h2, h3, .font-serif-title {

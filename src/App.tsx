@@ -3333,7 +3333,7 @@ export default function App() {
     : 0;
 
   return (
-    <div className="min-h-screen lg:h-screen w-full bg-[#0C0E12] text-[#ECE6D9] ink-grain flex flex-col lg:grid lg:grid-cols-[216px_1fr_312px] lg:overflow-hidden">
+    <div className="min-h-screen lg:h-screen w-full max-w-full overflow-x-hidden bg-[#0C0E12] text-[#ECE6D9] ink-grain flex flex-col lg:grid lg:grid-cols-[216px_1fr_312px] lg:overflow-hidden">
       {/* Mobile Top Compact Status Bar (<= 56px, well within 15% mobile cap) */}
       <div className="lg:hidden sticky top-0 z-30 h-13 px-3 bg-[#11141A] border-b border-[#C9A96E]/20 flex items-center justify-between gap-2">
         <div className="min-w-0">
@@ -5294,8 +5294,8 @@ export default function App() {
 
       {/* Mobile More Modules Sheet */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-40 bg-black/75 flex items-end">
-          <div className="w-full bg-[#14171D] border-t border-[#C9A96E]/30 p-4 space-y-3">
+        <div className="lg:hidden fixed inset-0 z-50 bg-black/75 flex items-end">
+          <div className="w-full max-h-[82vh] overflow-y-auto bg-[#14171D] border-t border-[#C9A96E]/30 p-4 space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-serif-title text-sm font-bold text-[#E2C896]">全部江湖系统</span>
               <button
@@ -5332,7 +5332,7 @@ export default function App() {
       {/* Mobile Bottom Navigation Bar (height 56px, touch targets >= 44px) */}
       <nav
         aria-label="移动端快捷导航"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 h-14 bg-[#11141A] border-t border-[#C9A96E]/20 grid grid-cols-5"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 h-14 bg-[#11141A] border-t border-[#C9A96E]/20 grid grid-cols-5"
       >
         {(
           [

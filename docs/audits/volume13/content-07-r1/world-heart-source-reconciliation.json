@@ -1,0 +1,86 @@
+{
+  "verifiedAt": "2026-12-23T09:51:53.540Z",
+  "defectId": "D74",
+  "currency": "world_heart",
+  "frozenTotalDeterministicSupply": 0,
+  "ch7OpenAndClaimedTotal": 0,
+  "ch8ReservedTotal": 0,
+  "mandatoryCosts": {
+    "T11": 3,
+    "T12": 5,
+    "totalMandatory": 8
+  },
+  "optionalEndingCosts": {
+    "E4_fourWorlds": 4
+  },
+  "theoreticalSurplusAfterMandatory": -8,
+  "surplusAfterMandatoryAndE4": -12,
+  "xiii30PreT12ReachableBeforeT12": true,
+  "sources": [
+    {
+      "sourceId": "EVT_V13_XIII24_WORLD_HEART_CLAIM",
+      "mapId": "XIII-24",
+      "amount": 1,
+      "stage": "T08",
+      "openInContent07": true,
+      "note": "XIII-24 冻结 1 枚世界之心（第六篇未发，第七篇入篇凭 XIII-24/CB06 可信完成记录合法补领，绝非无来源补偿）。"
+    },
+    {
+      "sourceId": "BOSS_FIRST_CLEAR:RB19",
+      "mapId": "XIII-25",
+      "amount": 1,
+      "stage": "T08",
+      "openInContent07": true,
+      "note": "XIII-25 原初源海巨灵首胜合法产出（XIII-25~27 合计 3 枚之 1）。"
+    },
+    {
+      "sourceId": "BOSS_FIRST_CLEAR:RB20",
+      "mapId": "XIII-26",
+      "amount": 1,
+      "stage": "T08",
+      "openInContent07": true,
+      "note": "XIII-26 葬世铜棺守灵首胜合法产出（XIII-25~27 合计 3 枚之 2）。"
+    },
+    {
+      "sourceId": "BOSS_FIRST_CLEAR:RB21",
+      "mapId": "XIII-27",
+      "amount": 1,
+      "stage": "T08",
+      "openInContent07": true,
+      "note": "XIII-27 原初记忆聚合体首胜合法产出（XIII-25~27 合计 3 枚之 3）。"
+    },
+    {
+      "sourceId": "BOSS_FIRST_CLEAR:CB07",
+      "mapId": "XIII-28",
+      "amount": 2,
+      "stage": "T09",
+      "openInContent07": true,
+      "note": "XIII-28 CB07 原初残响首胜合法产出（XIII-28 合计 4 枚之 2）。"
+    },
+    {
+      "sourceId": "EVT_PROOF_P07_S2_WORLD_HEART",
+      "mapId": "XIII-28",
+      "amount": 2,
+      "stage": "T09",
+      "openInContent07": true,
+      "note": "XIII-28 原初证道证明 P07=S2 圆满合法产出（XIII-28 合计 4 枚之 2）。"
+    },
+    {
+      "sourceId": "CH8_XIII29_RESERVED",
+      "mapId": "XIII-29",
+      "amount": 4,
+      "stage": "T11",
+      "openInContent07": false,
+      "note": "第八篇 XIII-29 冻结保留（本阶段严格封锁）。"
+    },
+    {
+      "sourceId": "CH8_XIII30_PRE_RESERVED",
+      "mapId": "XIII-30",
+      "amount": 4,
+      "stage": "T12",
+      "openInContent07": false,
+      "note": "第八篇 XIII-30 突破前冻结保留（本阶段严格封锁）。"
+    }
+  ],
+  "reconciliationPassed": false
+}

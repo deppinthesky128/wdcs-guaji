@@ -1,0 +1,40 @@
+{
+  "verifiedAt": "2026-12-23T09:51:53.540Z",
+  "defectId": "D73",
+  "baselineReferenceCommit": "b9cb86febc6db25d275d81dc36778e19cf12edf2",
+  "baselineTotalErrors": 147,
+  "content07ParentActualTotalErrors": 149,
+  "content07ParentReportedTotalErrors": 147,
+  "discrepancyRootCauses": [
+    {
+      "id": "RC-D73-01",
+      "file": "src/game/stage_xiii_content_07.test.ts",
+      "lines": [
+        655,
+        675
+      ],
+      "errorCode": "TS2339",
+      "message": "Property 'activeMapId' does not exist on type 'V13Ch7ContentState'.",
+      "resolution": "FIXED_IN_CONTENT_07_R1 (replaced activeMapId with currentMapId)"
+    },
+    {
+      "id": "RC-D73-02",
+      "file": "docs/audits/volume13/content-07/historical-regression-diff.json",
+      "description": "旧统计脚本按 /volume13/i 匹配导致将 CONTENT-05 冻结脚本中的 2 项既有历史错误（docs/audits/volume13/numeric-01/scripts/run_xiii_numeric_01.ts:80:31 与 numeric-01-r1/scripts/run_xiii_numeric_01_r1.ts:60:31）计入 v13Errors=2，与 d67 报告中 v13NewErrors=0 口径冲突。",
+      "resolution": "RECONCILED_AND_SEPARATED (strictly distinguish src/ V13 production+test errors vs frozen historical docs/audits/volume13/numeric-01* scripts)"
+    }
+  ],
+  "currentHeadVerification": {
+    "command": "npx tsc --noEmit",
+    "totalErrors": 147,
+    "v13SrcErrorsCount": 0,
+    "v13SrcErrors": [],
+    "v13HistoricalDocScriptErrorsCount": 2,
+    "v13HistoricalDocScriptErrors": [
+      "docs/audits/volume13/numeric-01-r1/scripts/run_xiii_numeric_01_r1.ts(60,31): error TS2339: Property 'name' does not exist on type 'RealmDefinition'.",
+      "docs/audits/volume13/numeric-01/scripts/run_xiii_numeric_01.ts(80,31): error TS2339: Property 'name' does not exist on type 'RealmDefinition'."
+    ],
+    "netNewErrorsVsContent05Baseline": 0,
+    "strictlyReconciled": true
+  }
+}

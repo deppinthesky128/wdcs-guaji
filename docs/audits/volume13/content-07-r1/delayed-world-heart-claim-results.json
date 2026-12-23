@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-12-23T09:51:53.540Z",
+  "eventId": "EVT_V13_XIII24_WORLD_HEART_CLAIM",
+  "mapId": "XIII-24",
+  "permanence": "PERMANENT_ONCE",
+  "whBeforeClaim": 0,
+  "firstClaimOk": true,
+  "whAfterFirstClaim": 1,
+  "deltaOnFirstClaim": 1,
+  "replaySameTxBlocked": true,
+  "replayNewTxBlocked": true,
+  "persistedAndReloadedWorldHeart": 1,
+  "afterReloadReplayBlocked": true,
+  "independentSlot2ClaimOk": true,
+  "allChecksPassed": true
+}

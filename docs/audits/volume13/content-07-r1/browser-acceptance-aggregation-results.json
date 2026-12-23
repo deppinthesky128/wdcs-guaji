@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-12-23T09:47:43.066Z",
+  "aggregatorModule": "src/game/volume13/host/v13BrowserAcceptanceAggregator.ts",
+  "aggregatorExport": "evaluateV13BrowserAcceptance",
+  "evaluation": {
+    "allPassed": true,
+    "failedChecks": [],
+    "desktopPassed": true,
+    "mobilePassed": true,
+    "responsivePassed": true,
+    "artifactPassed": true,
+    "checkedRuleCount": 38
+  },
+  "consoleErrorOnlyFallbackForbidden": true
+}
