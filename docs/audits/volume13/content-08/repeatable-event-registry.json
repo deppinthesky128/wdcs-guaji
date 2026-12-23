@@ -1,0 +1,62 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "ch8Count": 5,
+  "cumulativeCount": 40,
+  "events": [
+    {
+      "eventId": "CH8-RE-01",
+      "mapId": "XIII-29",
+      "name": "生死道韵巡检",
+      "reward": {
+        "dao_origin": 140,
+        "primal_source": 4
+      },
+      "forbidsMandatoryCertMaterials": true,
+      "description": "周期性巡检生死双态节点（绝不产出世界之心或超脱印记）。"
+    },
+    {
+      "eventId": "CH8-RE-02",
+      "mapId": "XIII-29",
+      "name": "寂灭余波收束",
+      "reward": {
+        "dao_origin": 150,
+        "void_essence": 5
+      },
+      "forbidsMandatoryCertMaterials": true,
+      "description": "周期性收束寂灭余波（绝不产出世界之心或超脱印记）。"
+    },
+    {
+      "eventId": "CH8-RE-03",
+      "mapId": "XIII-30",
+      "name": "无相锚点维护",
+      "reward": {
+        "dao_origin": 165,
+        "primal_source": 5
+      },
+      "forbidsMandatoryCertMaterials": true,
+      "description": "周期性维护 ANCHOR-04 超脱锚点（绝不产出强制认证材料）。"
+    },
+    {
+      "eventId": "CH8-RE-04",
+      "mapId": "XIII-31",
+      "name": "铜棺外域清理",
+      "reward": {
+        "dao_origin": 185,
+        "void_essence": 6
+      },
+      "forbidsMandatoryCertMaterials": true,
+      "description": "周期性清理铜棺外域灰幕游魂（绝不产出强制认证材料）。"
+    },
+    {
+      "eventId": "CH8-RE-05",
+      "mapId": "XIII-32",
+      "name": "彼岸演道切磋",
+      "reward": {
+        "dao_origin": 200,
+        "primal_source": 6
+      },
+      "forbidsMandatoryCertMaterials": true,
+      "description": "周期性于彼岸演道切磋（绝不产出强制认证材料）。"
+    }
+  ]
+}

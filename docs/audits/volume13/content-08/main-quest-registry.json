@@ -1,0 +1,113 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "ch8Count": 8,
+  "cumulativeCount": 64,
+  "quests": [
+    {
+      "questId": "CH8-MQ-01",
+      "order": 1,
+      "mapId": "XIII-29",
+      "name": "生死双态初探",
+      "theme": "生死探索",
+      "requiredFlag": "LIFE_DEATH_SYNC_DONE",
+      "reward": {
+        "dao_origin": 350,
+        "primal_source": 12
+      },
+      "description": "在 XIII-29 完成生死双态切换与存在连续性校验。"
+    },
+    {
+      "questId": "CH8-MQ-02",
+      "order": 2,
+      "mapId": "XIII-29",
+      "name": "生死证明圆满",
+      "theme": "生死证明",
+      "requiredFlag": "P05_S2_DONE",
+      "reward": {
+        "dao_origin": 400,
+        "primal_source": 14,
+        "true_self_mark": 1
+      },
+      "description": "完成 P05 生死证明 S0→S1→S2 并开放 AUTH-06 寂灭权能 A2/A4 资格。"
+    },
+    {
+      "questId": "CH8-MQ-03",
+      "order": 3,
+      "mapId": "XIII-29",
+      "name": "半步祭道之上",
+      "theme": "T11突破",
+      "requiredFlag": "T11_COMPLETED",
+      "reward": {
+        "dao_origin": 450,
+        "primal_source": 16
+      },
+      "description": "击败 RB22、领取 DF_S11(+25→280道果) 并完成 T11 正式突破（保持 Q10）。"
+    },
+    {
+      "questId": "CH8-MQ-04",
+      "order": 4,
+      "mapId": "XIII-30",
+      "name": "永恒无相定锚",
+      "theme": "无相研究",
+      "requiredFlag": "ANCHOR04_DONE",
+      "reward": {
+        "dao_origin": 480,
+        "primal_source": 18
+      },
+      "description": "于 XIII-30 完成无相本源推演与 ANCHOR-04 超脱锚点定锚。"
+    },
+    {
+      "questId": "CH8-MQ-05",
+      "order": 5,
+      "mapId": "XIII-30",
+      "name": "最终归真合道",
+      "theme": "归真研究",
+      "requiredFlag": "AUTH07_A4_QUAL_AND_ALL7_A4",
+      "reward": {
+        "dao_origin": 500,
+        "primal_source": 18,
+        "true_self_mark": 1
+      },
+      "description": "完成最终归真研究，开放 AUTH-07 A4 资格并将七大权能实际等级全部修至 A4。"
+    },
+    {
+      "questId": "CH8-MQ-06",
+      "order": 6,
+      "mapId": "XIII-30",
+      "name": "七权能归一认证",
+      "theme": "七权能归一",
+      "requiredFlag": "UNIFY_CERT_DONE",
+      "reward": {
+        "dao_origin": 550,
+        "primal_source": 20
+      },
+      "description": "击败 T12 前必选 Boss RB23 并原子提交 C_AUTH_UNIFY_CERT（实付 14 超脱印记）。"
+    },
+    {
+      "questId": "CH8-MQ-07",
+      "order": 7,
+      "mapId": "XIII-30",
+      "name": "祭道之上终极突破",
+      "theme": "T12突破",
+      "requiredFlag": "T12_COMPLETED",
+      "reward": {
+        "dao_origin": 650,
+        "primal_source": 24
+      },
+      "description": "通过四项稳定度校验与七阶段突破仪式，原子晋升 T12 / Q11 / 300道果 / 七证明S3。"
+    },
+    {
+      "questId": "CH8-MQ-08",
+      "order": 8,
+      "mapId": "XIII-32",
+      "name": "超脱彼岸抵达",
+      "theme": "超脱彼岸抵达",
+      "requiredFlag": "XIII32_ARRIVED",
+      "reward": {
+        "dao_origin": 700,
+        "primal_source": 24
+      },
+      "description": "抵达 XIII-32 超脱彼岸（守望者路线不强制 FB01；真结局需于 XIII-31 击败 FB01 获 Q12）。"
+    }
+  ]
+}

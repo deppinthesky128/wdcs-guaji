@@ -1,0 +1,40 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "bossTelemetries": {
+    "RB22": {
+      "targetId": "RB22",
+      "targetName": "生死轮回守墓者",
+      "isBoss": true,
+      "victory": true,
+      "ttkSec": 22.6,
+      "activeCombatSec": 5.6,
+      "mechanismSec": 14,
+      "phaseTransitionSec": 3,
+      "phasesTriggered": 3,
+      "phaseSkipDetected": false,
+      "maxAttackSpeedAps": 1.82,
+      "nonRecursiveChaseEnforced": true,
+      "allNumbersFinite": true,
+      "firstClearAwarded": true
+    },
+    "RB23": {
+      "targetId": "RB23",
+      "targetName": "无相归一裁定者",
+      "isBoss": true,
+      "victory": true,
+      "ttkSec": 20.4,
+      "activeCombatSec": 1.4,
+      "mechanismSec": 16,
+      "phaseTransitionSec": 3,
+      "phasesTriggered": 3,
+      "phaseSkipDetected": false,
+      "maxAttackSpeedAps": 1.82,
+      "nonRecursiveChaseEnforced": true,
+      "allNumbersFinite": true,
+      "firstClearAwarded": true
+    }
+  },
+  "regularMonsterCount": 0,
+  "sampleRegularMonsters": [],
+  "passed": false
+}

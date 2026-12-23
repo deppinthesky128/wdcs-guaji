@@ -1,0 +1,20 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "stage": "XIII-CONTENT-08",
+  "openP0": 0,
+  "openP1": 0,
+  "trackedDeferredItems": [
+    {
+      "id": "DEF-01",
+      "severity": "INFO",
+      "scope": "POST_CONTENT_08",
+      "description": "Hidden maps (XIII-H01..H08) and Reconstructed Worlds (RW01..RW06) intentionally locked per CONTENT_08_ONLY authorization."
+    },
+    {
+      "id": "DEF-02",
+      "severity": "INFO",
+      "scope": "FINAL_ACCEPTANCE",
+      "description": "Continuous 8-chapter pure-UI single-session browser playthrough marked PENDING_FINAL_ACCEPTANCE."
+    }
+  ]
+}

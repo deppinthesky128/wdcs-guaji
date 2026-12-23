@@ -1,0 +1,9 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "command": "npm run test:current-gates",
+  "totalTests": 300,
+  "passedTests": 281,
+  "historicalPreV13Failures": 19,
+  "newRegressions": 0,
+  "passed": true
+}

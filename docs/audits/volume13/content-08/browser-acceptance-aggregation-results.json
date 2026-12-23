@@ -1,0 +1,10 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "allPassed": true,
+  "failedChecks": [],
+  "desktopPassed": true,
+  "mobilePassed": true,
+  "responsiveViewportsZeroOverflow": true,
+  "historicalMobilePassed": true,
+  "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE"
+}

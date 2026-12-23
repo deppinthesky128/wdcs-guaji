@@ -1,0 +1,120 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "defectId": "D78",
+  "totalControls": 14,
+  "allPassed": true,
+  "cases": [
+    {
+      "id": "D78-NC-01",
+      "name": "empty_wh_array_zero_total",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 10,
+      "sampleReason": "world_heart: source array is empty",
+      "passed": true
+    },
+    {
+      "id": "D78-NC-02",
+      "name": "empty_tm_array_zero_total",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 10,
+      "sampleReason": "transcend_mark: source array is empty",
+      "passed": true
+    },
+    {
+      "id": "D78-NC-03",
+      "name": "missing_one_wh_source",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 2,
+      "sampleReason": "world_heart: totalSupply=15 !== expected 16",
+      "passed": true
+    },
+    {
+      "id": "D78-NC-04",
+      "name": "missing_one_tm_source",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 2,
+      "sampleReason": "transcend_mark: totalSupply=38 !== expected 40",
+      "passed": true
+    },
+    {
+      "id": "D78-NC-05",
+      "name": "duplicate_wh_source_id",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 3,
+      "sampleReason": "world_heart: totalSupply=17 !== expected 16",
+      "passed": true
+    },
+    {
+      "id": "D78-NC-06",
+      "name": "duplicate_tm_source_id",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 3,
+      "sampleReason": "transcend_mark: totalSupply=42 !== expected 40",
+      "passed": true
+    },
+    {
+      "id": "D78-NC-07",
+      "name": "wrong_wh_amount_negative",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 3,
+      "sampleReason": "world_heart: totalSupply=15 !== expected 16",
+      "passed": true
+    },
+    {
+      "id": "D78-NC-08",
+      "name": "wrong_tm_amount_zero",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 3,
+      "sampleReason": "transcend_mark: totalSupply=38 !== expected 40",
+      "passed": true
+    },
+    {
+      "id": "D78-NC-09",
+      "name": "wrong_currency_tag_in_wh",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 1,
+      "sampleReason": "world_heart: invalid entries: EVT_V13_XIII24_WORLD_HEART_CLAIM:WRONG_CURRENCY(transcend_mark)",
+      "passed": true
+    },
+    {
+      "id": "D78-NC-10",
+      "name": "unsplit_placeholder_source_id",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 1,
+      "sampleReason": "world_heart: invalid entries: RESERVED_PLACEHOLDER_WH:UNSPLIT_PLACEHOLDER_FORBIDDEN",
+      "passed": true
+    },
+    {
+      "id": "D78-NC-11",
+      "name": "xiii29_not_reachable_before_t11",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 1,
+      "sampleReason": "world_heart: invalid entries: EVT_PROOF_P05_S2_WORLD_HEART:XIII29_NOT_REACHABLE_BEFORE_T11,BOSS_FIRST_CLEAR:RB22:XIII29_NOT_REACHABLE_BEFORE_T11",
+      "passed": true
+    },
+    {
+      "id": "D78-NC-12",
+      "name": "xiii30_not_reachable_before_t12",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 1,
+      "sampleReason": "transcend_mark: invalid entries: EVT_CH8_XIII30_FORMLESS_STUDY:XIII30_NOT_REACHABLE_BEFORE_T12,EVT_CH8_XIII30_ANCHOR04_TM:XIII30_NOT_REACHABLE_BEFORE_T12,EVT_CH8_XIII30_AUTH07_A4_STUDY:XIII30_NOT_REACHABLE_BEFORE_T12,BOSS_FIRST_CLEAR:RB23:XIII30_NOT_REACHABLE_BEFORE_T12",
+      "passed": true
+    },
+    {
+      "id": "D78-NC-13",
+      "name": "negative_prefix_balance_order",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 1,
+      "sampleReason": "PREFIX_NEGATIVE_AT_STEP_1:EARLY_T12_COST(WH=-5,TM=-12)",
+      "passed": true
+    },
+    {
+      "id": "D78-NC-14",
+      "name": "child_reconciliation_failure_must_fail_overall",
+      "overallPassedWasFalse": true,
+      "failureReasonsCount": 2,
+      "sampleReason": "world_heart: forced child reconciliation failure",
+      "passed": true
+    }
+  ]
+}

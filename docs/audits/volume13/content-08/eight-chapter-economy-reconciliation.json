@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "worldHeart": {
+    "total": 16,
+    "mandatory": 8,
+    "surplus": 8
+  },
+  "transcendMark": {
+    "total": 40,
+    "mandatory": 34,
+    "surplus": 6
+  },
+  "daoFruit": {
+    "ch7End": 255,
+    "dfS11": 25,
+    "dfS12Pre": 5,
+    "t12Atomic": 15,
+    "finalCap": 300
+  },
+  "passed": true
+}

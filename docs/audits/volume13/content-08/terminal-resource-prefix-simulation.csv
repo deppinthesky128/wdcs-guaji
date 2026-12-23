@@ -1,0 +1,7 @@
+stepOrder,milestone,worldHeartDelta,worldHeartBalance,transcendMarkDelta,transcendMarkBalance,nonNegativeOk
+1,CH7_END_INHERITED,8,8,16,16,true
+2,XIII_29_PRE_T11_EXPLORATION,4,12,10,26,true
+3,T11_BREAKTHROUGH_COST,-3,9,-8,18,true
+4,XIII_30_PRE_T12_EXPLORATION,4,13,14,32,true
+5,C_AUTH_UNIFY_CERT_7xA4_COST,0,13,-14,18,true
+6,T12_BREAKTHROUGH_COST,-5,8,-12,6,true

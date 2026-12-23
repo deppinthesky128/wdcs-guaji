@@ -1,0 +1,28 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "defectId": "D79",
+  "authority": "GPT_CONTENT_08_RULING",
+  "worldHeart": {
+    "total": 16,
+    "xiii24": 1,
+    "xiii25_27": 3,
+    "xiii28": 4,
+    "xiii29": 4,
+    "xiii30PreBreakthrough": 4,
+    "mandatorySpend": 8,
+    "surplus": 8
+  },
+  "transcendMark": {
+    "total": 40,
+    "xiii25": 2,
+    "xiii26": 2,
+    "xiii27": 2,
+    "xiii28": 10,
+    "xiii29": 10,
+    "xiii30PreBreakthrough": 14,
+    "mandatorySpend": 34,
+    "surplus": 6,
+    "historical25PlusNew15DoubleCountForbidden": true
+  },
+  "passed": true
+}

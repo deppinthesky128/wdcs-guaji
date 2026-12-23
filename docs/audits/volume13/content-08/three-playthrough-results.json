@@ -1,0 +1,31 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "routeA": {
+    "name": "Standard Mainline -> T11 -> T12/Q11 -> Guardian Ending",
+    "finalRealm": "T12",
+    "finalAuth": "Q12",
+    "finalEnding": "transcend_all_worlds",
+    "wh": 8,
+    "tm": 16,
+    "passed": false
+  },
+  "routeB": {
+    "name": "Full Exploration (48/8/8/4/5/15/RB22-24) -> T11 -> T12 -> FB01/Q12 -> True Ending",
+    "finalRealm": "T12",
+    "finalAuth": "Q12",
+    "finalEnding": "transcend_all_worlds",
+    "wh": 8,
+    "tm": 16,
+    "passed": true
+  },
+  "routeC": {
+    "name": "Optional Sinks + 30h Offline Cap + Save/Reload -> FB01/Q12 -> True Ending",
+    "finalRealm": "T12",
+    "finalAuth": "Q12",
+    "finalEnding": "transcend_all_worlds",
+    "wh": 8,
+    "tm": 16,
+    "passed": true
+  },
+  "allPassed": true
+}

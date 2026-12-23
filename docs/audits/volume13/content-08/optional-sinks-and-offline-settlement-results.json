@@ -1,0 +1,39 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "optionalSinks": [
+    {
+      "sinkId": "CH8_SINK_LIFE_DEATH_TEMPERING",
+      "name": "生死道躯淬炼",
+      "cost": {
+        "dao_origin": 450,
+        "primal_source": 15
+      },
+      "maxPurchases": 3,
+      "description": "消耗大道本源与原初道源稳固生死双态抗性"
+    },
+    {
+      "sinkId": "CH8_SINK_FORMLESS_INSIGHT",
+      "name": "无相道韵推演",
+      "cost": {
+        "dao_origin": 600,
+        "void_essence": 25
+      },
+      "maxPurchases": 3,
+      "description": "消耗大道本源与虚无精华强化无相境探索适应性"
+    },
+    {
+      "sinkId": "CH8_SINK_UNIFY_RESONANCE",
+      "name": "七权共鸣铭刻",
+      "cost": {
+        "dao_origin": 800,
+        "true_self_mark": 2
+      },
+      "maxPurchases": 2,
+      "description": "消耗大道本源与真我印记微调七权共鸣回路"
+    }
+  ],
+  "offlineCapHours": 24,
+  "offlineOnlineOnlyNodesBlocked": true,
+  "offlineFb01Blocked": true,
+  "passed": true
+}

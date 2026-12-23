@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "routeCReloadVerified": true,
+  "browserDesktopReloadVerified": true,
+  "browserMobileReloadVerified": true,
+  "saveFilesGenerated": [
+    "save-ch7-closed-inherited.json",
+    "save-ch8-fb01-q12-true-ending.json",
+    "save-ch8-guardian-ending.json",
+    "save-ch8-route-c-sinks-reload.json",
+    "save-ch8-t11-reached.json",
+    "save-ch8-t12-q11-reached.json"
+  ],
+  "passed": true
+}

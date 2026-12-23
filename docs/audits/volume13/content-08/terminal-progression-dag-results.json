@@ -1,0 +1,63 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "stage": "XIII-CONTENT-08",
+  "overallPassed": true,
+  "allPrefixesNonNegative": true,
+  "prefixSteps": [
+    {
+      "stepOrder": 1,
+      "milestone": "CH7_END_INHERITED",
+      "worldHeartDelta": 8,
+      "worldHeartBalance": 8,
+      "transcendMarkDelta": 16,
+      "transcendMarkBalance": 16,
+      "nonNegativeOk": true
+    },
+    {
+      "stepOrder": 2,
+      "milestone": "XIII_29_PRE_T11_EXPLORATION",
+      "worldHeartDelta": 4,
+      "worldHeartBalance": 12,
+      "transcendMarkDelta": 10,
+      "transcendMarkBalance": 26,
+      "nonNegativeOk": true
+    },
+    {
+      "stepOrder": 3,
+      "milestone": "T11_BREAKTHROUGH_COST",
+      "worldHeartDelta": -3,
+      "worldHeartBalance": 9,
+      "transcendMarkDelta": -8,
+      "transcendMarkBalance": 18,
+      "nonNegativeOk": true
+    },
+    {
+      "stepOrder": 4,
+      "milestone": "XIII_30_PRE_T12_EXPLORATION",
+      "worldHeartDelta": 4,
+      "worldHeartBalance": 13,
+      "transcendMarkDelta": 14,
+      "transcendMarkBalance": 32,
+      "nonNegativeOk": true
+    },
+    {
+      "stepOrder": 5,
+      "milestone": "C_AUTH_UNIFY_CERT_7xA4_COST",
+      "worldHeartDelta": 0,
+      "worldHeartBalance": 13,
+      "transcendMarkDelta": -14,
+      "transcendMarkBalance": 18,
+      "nonNegativeOk": true
+    },
+    {
+      "stepOrder": 6,
+      "milestone": "T12_BREAKTHROUGH_COST",
+      "worldHeartDelta": -5,
+      "worldHeartBalance": 8,
+      "transcendMarkDelta": -12,
+      "transcendMarkBalance": 6,
+      "nonNegativeOk": true
+    }
+  ],
+  "failureReasons": []
+}

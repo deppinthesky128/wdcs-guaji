@@ -1,0 +1,8 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "file": "src/game/volume13/combat/fb01Engine.ts",
+  "line": 729,
+  "issue": "IMPL-3-R1 placeholder hardcoded expectedMapId = \"XIII-24\", rejecting XIII-31 FB01 battle with ERR_D14_ILLEGAL_MAP_CONTEXT.",
+  "fix": "Accepted XIII-31 (and XIII-24 for historical IMPL-3-R1 test compatibility) as valid FB01 map context.",
+  "verifiedByTests": true
+}

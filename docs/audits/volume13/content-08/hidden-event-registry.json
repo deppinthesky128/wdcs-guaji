@@ -1,0 +1,51 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "ch8Count": 4,
+  "cumulativeCount": 42,
+  "events": [
+    {
+      "eventId": "CH8-HE-01",
+      "mapId": "XIII-29",
+      "name": "生死逆镜奇遇",
+      "requiredNodeId": "NODE_XIII_29_09",
+      "reward": {
+        "dao_origin": 280,
+        "time_crystal": 8
+      },
+      "description": "于枯荣倒映渊触发隐藏生死逆镜共鸣。"
+    },
+    {
+      "eventId": "CH8-HE-02",
+      "mapId": "XIII-30",
+      "name": "无相之眼低语",
+      "requiredNodeId": "NODE_XIII_30_08",
+      "reward": {
+        "dao_origin": 300,
+        "karma_shard": 8
+      },
+      "description": "于万世印记回响处触发无相之眼隐藏印证。"
+    },
+    {
+      "eventId": "CH8-HE-03",
+      "mapId": "XIII-31",
+      "name": "铜棺旧主残念",
+      "requiredNodeId": "NODE_XIII_31_08",
+      "reward": {
+        "dao_origin": 340,
+        "true_self_mark": 1
+      },
+      "description": "在原初病者遗痕处捕捉一段未载入正史的残念。"
+    },
+    {
+      "eventId": "CH8-HE-04",
+      "mapId": "XIII-32",
+      "name": "彼岸长明灯影",
+      "requiredNodeId": "NODE_XIII_32_08",
+      "reward": {
+        "dao_origin": 360,
+        "primal_source": 12
+      },
+      "description": "于终局纪念碑林点亮长明灯影。"
+    }
+  ]
+}

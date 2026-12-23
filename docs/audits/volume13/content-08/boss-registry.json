@@ -1,0 +1,136 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "ch8RegionalBosses": [
+    {
+      "bossId": "RB22",
+      "mapId": "XIII-29",
+      "name": "生死轮回守墓者",
+      "requiredStage": "T10",
+      "requiredPermission": "Q10",
+      "optional": false,
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "name": "生机潮汐",
+          "hpThresholdRatio": 1,
+          "counterAuthorityId": "AUTH-05",
+          "mechanismSec": 4
+        },
+        {
+          "phaseIndex": 2,
+          "name": "寂灭轮回",
+          "hpThresholdRatio": 0.65,
+          "counterAuthorityId": "AUTH-06",
+          "mechanismSec": 5
+        },
+        {
+          "phaseIndex": 3,
+          "name": "生死同寂",
+          "hpThresholdRatio": 0.3,
+          "counterAuthorityId": "AUTH-07",
+          "mechanismSec": 5
+        }
+      ],
+      "hp": 12500000,
+      "atk": 12500,
+      "def": 5200,
+      "targetTtkMinSec": 25,
+      "targetTtkMaxSec": 75,
+      "firstClearReward": {
+        "dao_origin": 550,
+        "primal_source": 18,
+        "world_heart": 2,
+        "transcend_mark": 4
+      }
+    },
+    {
+      "bossId": "RB23",
+      "mapId": "XIII-30",
+      "name": "无相归一裁定者",
+      "requiredStage": "T11",
+      "requiredPermission": "Q10",
+      "optional": false,
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "name": "无相剥离",
+          "hpThresholdRatio": 1,
+          "counterAuthorityId": "AUTH-01",
+          "mechanismSec": 5
+        },
+        {
+          "phaseIndex": 2,
+          "name": "七权试衡",
+          "hpThresholdRatio": 0.65,
+          "counterAuthorityId": "AUTH-04",
+          "mechanismSec": 5
+        },
+        {
+          "phaseIndex": 3,
+          "name": "归一终裁",
+          "hpThresholdRatio": 0.3,
+          "counterAuthorityId": "AUTH-07",
+          "mechanismSec": 6
+        }
+      ],
+      "hp": 5600000,
+      "atk": 19800,
+      "def": 8400,
+      "targetTtkMinSec": 25,
+      "targetTtkMaxSec": 75,
+      "firstClearReward": {
+        "dao_origin": 700,
+        "primal_source": 24,
+        "world_heart": 2,
+        "transcend_mark": 3
+      }
+    },
+    {
+      "bossId": "RB24",
+      "mapId": "XIII-32",
+      "name": "彼岸守道者",
+      "requiredStage": "T12",
+      "requiredPermission": "Q11",
+      "optional": true,
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "name": "彼岸道域",
+          "hpThresholdRatio": 1,
+          "counterAuthorityId": "AUTH-02",
+          "mechanismSec": 5
+        },
+        {
+          "phaseIndex": 2,
+          "name": "诸世回响",
+          "hpThresholdRatio": 0.65,
+          "counterAuthorityId": "AUTH-03",
+          "mechanismSec": 5
+        },
+        {
+          "phaseIndex": 3,
+          "name": "超脱余韵",
+          "hpThresholdRatio": 0.3,
+          "counterAuthorityId": "AUTH-07",
+          "mechanismSec": 6
+        }
+      ],
+      "hp": 15200000,
+      "atk": 52000,
+      "def": 22000,
+      "targetTtkMinSec": 25,
+      "targetTtkMaxSec": 75,
+      "firstClearReward": {
+        "dao_origin": 900,
+        "primal_source": 30,
+        "true_self_mark": 2
+      }
+    }
+  ],
+  "cumulativeRegionalBossCount": 24,
+  "cumulativeChapterBossCount": 7,
+  "cb08Exists": false,
+  "finalBossId": "boss_v13_copper_coffin_master",
+  "finalBossCode": "FB01",
+  "finalBossMap": "XIII-31"
+}

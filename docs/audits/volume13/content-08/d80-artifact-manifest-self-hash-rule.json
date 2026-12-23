@@ -1,0 +1,7 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "defectId": "D80",
+  "rule": "artifact-manifest.json MUST exclude itself from its own file hash list; every non-manifest artifact hash is verified dynamically against disk.",
+  "selfHashExcluded": true,
+  "verified": true
+}

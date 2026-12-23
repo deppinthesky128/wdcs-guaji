@@ -1,0 +1,29 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "stage": "XIII-CONTENT-08",
+  "ch8Added": {
+    "maps": 4,
+    "nodes": 48,
+    "mainQuests": 8,
+    "sideQuests": 8,
+    "hiddenEvents": 4,
+    "repeatableEvents": 5,
+    "regularMonsters": 15,
+    "regionalBosses": 3,
+    "chapterBosses": 0,
+    "finalBoss": 1
+  },
+  "cumulativeFullMainline": {
+    "maps": 32,
+    "nodes": 464,
+    "mainQuests": 64,
+    "sideQuests": 80,
+    "hiddenEvents": 42,
+    "repeatableEvents": 40,
+    "regularMonsters": 120,
+    "regionalBosses": 24,
+    "chapterBosses": 7,
+    "finalBoss": 1
+  },
+  "allBudgetsExact": true
+}

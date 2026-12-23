@@ -1,0 +1,24 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "stage": "XIII-CONTENT-08",
+  "gptVerdictParent": "PASS_WITH_MANDATORY_PRE_IMPLEMENTATION_ANCHORS",
+  "authorizedScope": "CONTENT_08_ONLY",
+  "preAnchorsClosed": [
+    "D78",
+    "D79",
+    "D80",
+    "D81",
+    "D82"
+  ],
+  "openP0": 0,
+  "openP1": 0,
+  "v13Content08RuntimeVerified": true,
+  "v13MainStoryRuntimeVerified": true,
+  "v13RuntimeVerified": false,
+  "fourLayerClosedLoopPassed": false,
+  "hiddenMapsBlocked": true,
+  "reconstructedWorldsUnactivated": true,
+  "eternalLongevityBlocked": true,
+  "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE",
+  "readyForGptReview": true
+}

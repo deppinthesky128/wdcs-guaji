@@ -1,0 +1,50 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "stage": "XIII-CONTENT-08",
+  "ch8Maps": [
+    {
+      "mapId": "XIII-29",
+      "name": "生死之外",
+      "nodeCount": 14,
+      "requiredStage": "T10",
+      "requiredPermission": "Q10",
+      "bossId": "RB22",
+      "bossOptional": false,
+      "summary": "生死双态交界，存在连续性验证、P05生死证明圆满、AUTH-06寂灭权能A2/A4资格与T11半步祭道之上突破。"
+    },
+    {
+      "mapId": "XIII-30",
+      "name": "永恒无相之境",
+      "nodeCount": 16,
+      "requiredStage": "T11",
+      "requiredPermission": "Q10",
+      "bossId": "RB23",
+      "bossOptional": false,
+      "summary": "无相探索、ANCHOR-04超脱锚点、AUTH-07归真A4资格、七权能归一认证(RB23)与T12祭道之上七阶段突破仪式。"
+    },
+    {
+      "mapId": "XIII-31",
+      "name": "三世铜棺终极之地",
+      "nodeCount": 10,
+      "requiredStage": "T12",
+      "requiredPermission": "Q11",
+      "bossId": "FB01",
+      "bossOptional": false,
+      "summary": "三世铜棺终极试炼之地，仅限T12/Q11/300道果/七证明S3/七权能A4+在线迎战五阶段终极Boss FB01。"
+    },
+    {
+      "mapId": "XIII-32",
+      "name": "超脱彼岸",
+      "nodeCount": 8,
+      "requiredStage": "T12",
+      "requiredPermission": "Q11",
+      "bossId": "RB24",
+      "bossOptional": true,
+      "summary": "超脱彼岸终局枢纽，不强制FB01首通；承载万古守望者/超脱诸世结局抉择与可选挑战RB24。"
+    }
+  ],
+  "ch8MapCount": 4,
+  "cumulativeOfficialMapCount": 32,
+  "hiddenMapsCount": 0,
+  "reconstructedWorldsCount": 0
+}

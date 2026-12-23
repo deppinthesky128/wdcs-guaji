@@ -1,0 +1,7 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "file": "src/components/volume13/pages/V13AuthorityHallPage.tsx",
+  "issue": "Authority Hall UI only rendered AUTH-01..04 buttons via CH3 actions, blocking browser players from upgrading AUTH-05..07 to A4 before T12.",
+  "fix": "Rendered all 7 authorities (AUTH-01..07) and routed AUTH-05..07 through formal GROW_AUTHORITY domain action.",
+  "verifiedByRealChromiumE2E": true
+}

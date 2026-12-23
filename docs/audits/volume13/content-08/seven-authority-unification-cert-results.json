@@ -1,0 +1,9 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "certId": "C_AUTH_UNIFY_CERT",
+  "requiredAuthoritiesAtA4": 7,
+  "rb23PrerequisiteEnforced": true,
+  "transcendMarkCost": 14,
+  "routeBCompleted": true,
+  "passed": true
+}

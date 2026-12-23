@@ -1,0 +1,19 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "autoSelectForbidden": true,
+  "eternalGuardian": {
+    "eligibleWithoutFb01": true,
+    "verifiedInRouteA": false,
+    "authorityTier": "Q12"
+  },
+  "transcendAllWorlds": {
+    "requiresFb01Q12": true,
+    "verifiedInRouteB": true,
+    "authorityTier": "Q12"
+  },
+  "eternalLongevity": {
+    "blockedByUnmetHiddenMapsAndReconstructedWorlds": true,
+    "selectableInContent08": false
+  },
+  "passed": true
+}

@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "stage": "XIII-CONTENT-08",
+  "repo": "deppinthesky128/wdcs-guaji",
+  "parentBranch": "origin/test/xiii-content-07-r1",
+  "parentCommit": "91b4991c3ce8848c5eb149a6f572c775a033c6c0",
+  "parentTree": "571f3df4a6215392944057bdeea4dcc962ab1bd0",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "workingBranch": "test/xiii-content-08",
+  "historicalFrozenAssetsUntouched": true,
+  "historicalReportsUntouched": true
+}

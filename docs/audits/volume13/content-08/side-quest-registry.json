@@ -1,0 +1,95 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "ch8Count": 8,
+  "cumulativeCount": 80,
+  "quests": [
+    {
+      "questId": "CH8-SQ-01",
+      "mapId": "XIII-29",
+      "name": "生界枯荣录",
+      "requiredNodeId": "NODE_XIII_29_05",
+      "reward": {
+        "dao_origin": 220,
+        "primal_source": 6
+      },
+      "description": "记录生界边缘万灵生灭规律。"
+    },
+    {
+      "questId": "CH8-SQ-02",
+      "mapId": "XIII-29",
+      "name": "寂灭余烬勘察",
+      "requiredNodeId": "NODE_XIII_29_10",
+      "reward": {
+        "dao_origin": 240,
+        "void_essence": 10
+      },
+      "description": "勘察寂灭权能残留法则，辅助 A4 推演。"
+    },
+    {
+      "questId": "CH8-SQ-03",
+      "mapId": "XIII-30",
+      "name": "无相道纹拓印",
+      "requiredNodeId": "NODE_XIII_30_03",
+      "reward": {
+        "dao_origin": 250,
+        "void_essence": 10
+      },
+      "description": "拓印无形道纹以校准四态投影。"
+    },
+    {
+      "questId": "CH8-SQ-04",
+      "mapId": "XIII-30",
+      "name": "七证明共鸣纪要",
+      "requiredNodeId": "NODE_XIII_30_10",
+      "reward": {
+        "dao_origin": 260,
+        "true_self_mark": 1
+      },
+      "description": "整理七证明 S2 协同共鸣纪要。"
+    },
+    {
+      "questId": "CH8-SQ-05",
+      "mapId": "XIII-31",
+      "name": "古棺三世铭考",
+      "requiredNodeId": "NODE_XIII_31_04",
+      "reward": {
+        "dao_origin": 280,
+        "karma_shard": 10
+      },
+      "description": "考证三世铜棺当世与昔世铭文异同。"
+    },
+    {
+      "questId": "CH8-SQ-06",
+      "mapId": "XIII-31",
+      "name": "七权反制演练",
+      "requiredNodeId": "NODE_XIII_31_06",
+      "reward": {
+        "dao_origin": 300,
+        "primal_source": 10
+      },
+      "description": "演练面对 FB01 五阶段的七权能顺序反制。"
+    },
+    {
+      "questId": "CH8-SQ-07",
+      "mapId": "XIII-32",
+      "name": "彼岸守道者考",
+      "requiredNodeId": "NODE_XIII_32_06",
+      "reward": {
+        "dao_origin": 300,
+        "primal_source": 10
+      },
+      "description": "调研 RB24 彼岸守道者独立可选挑战规则。"
+    },
+    {
+      "questId": "CH8-SQ-08",
+      "mapId": "XIII-32",
+      "name": "A5 权能演道录",
+      "requiredNodeId": "NODE_XIII_32_07",
+      "reward": {
+        "dao_origin": 320,
+        "true_self_mark": 1
+      },
+      "description": "记录 T12 后七权能 A5 横向成长契约。"
+    }
+  ]
+}

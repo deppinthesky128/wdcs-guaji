@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "defectId": "D81",
+  "inheritedFromRealCh7Runner": true,
+  "fabricatedBalancesUsed": false,
+  "ch7EndState": {
+    "realmStage": "T10",
+    "authorityTier": "Q10",
+    "daoFruit": 255,
+    "worldHeart": 8,
+    "transcendMark": 16,
+    "p07State": "S2",
+    "ch7Closed": true
+  },
+  "passed": true
+}

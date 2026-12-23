@@ -1,0 +1,8 @@
+{
+  "verifiedAt": "2026-12-23T11:29:59.141Z",
+  "command": "npm run test:historical-baselines",
+  "totalTests": 1,
+  "passedTests": 1,
+  "failedTests": 0,
+  "passed": true
+}
