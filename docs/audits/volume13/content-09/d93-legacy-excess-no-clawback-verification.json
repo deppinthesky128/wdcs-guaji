@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "legacyExcessCase": "2 + 4 = 6 preserved with zero clawback and +0 future claims",
+  "passed": true,
+  "transitions": [
+    {
+      "label": "Legacy Excess (6) Preserved (+0, zero clawback)",
+      "deltaTranscendMark": 0,
+      "cumulativeAfter": 6,
+      "ok": true
+    }
+  ]
+}

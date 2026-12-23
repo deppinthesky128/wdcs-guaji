@@ -99,3 +99,7 @@ export * from './content/ch8';
 
 // Stage XIII-CONTENT-08-R1: Strict Global Acceptance Aggregator
 export * from './validation/v13Content08R1AcceptanceAggregator';
+
+// Stage XIII-CONTENT-09: Eight Independent Hidden Maps (XIII-H01..H08) & Strict Acceptance Aggregator
+export * from './content/ch9';
+export * from './validation/v13Content09AcceptanceAggregator';

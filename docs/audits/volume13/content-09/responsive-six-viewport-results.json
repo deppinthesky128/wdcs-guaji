@@ -1,0 +1,60 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "allPassed": true,
+  "viewports": [
+    {
+      "name": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "horizontalOverflowPx": 0,
+      "errorCount": 0,
+      "screenshot": "screenshots/viewport-1440x900.png",
+      "passed": true
+    },
+    {
+      "name": "laptop_1280x800",
+      "width": 1280,
+      "height": 800,
+      "horizontalOverflowPx": 0,
+      "errorCount": 0,
+      "screenshot": "screenshots/viewport-1280x800.png",
+      "passed": true
+    },
+    {
+      "name": "tablet_landscape_1024x768",
+      "width": 1024,
+      "height": 768,
+      "horizontalOverflowPx": 0,
+      "errorCount": 0,
+      "screenshot": "screenshots/viewport-1024x768.png",
+      "passed": true
+    },
+    {
+      "name": "tablet_portrait_768x1024",
+      "width": 768,
+      "height": 1024,
+      "horizontalOverflowPx": 0,
+      "errorCount": 0,
+      "screenshot": "screenshots/viewport-768x1024.png",
+      "passed": true
+    },
+    {
+      "name": "mobile_large_430x932",
+      "width": 430,
+      "height": 932,
+      "horizontalOverflowPx": 0,
+      "errorCount": 0,
+      "screenshot": "screenshots/viewport-430x932.png",
+      "passed": true
+    },
+    {
+      "name": "mobile_standard_390x844",
+      "width": 390,
+      "height": 844,
+      "horizontalOverflowPx": 0,
+      "errorCount": 0,
+      "screenshot": "screenshots/viewport-390x844.png",
+      "passed": true
+    }
+  ]
+}

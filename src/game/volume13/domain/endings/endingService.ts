@@ -158,12 +158,54 @@ export interface V13EndingCommitResult {
   readonly endingId: V13CanonicalEndingId;
   readonly titleGranted: string | null;
   readonly rewardMinted: boolean;
+  readonly transcendMarkDelta: number;
+  readonly cumulativeTranscendMarkAfter: number;
+  readonly legacyExcessPreserved: boolean;
   readonly highestEndingAfter: V13CanonicalEndingId | null;
   readonly state: Volume13State;
 }
 
 /**
- * WP-21: Atomically commit player-selected ending, title, achievement, reward (once per ending),
+ * D93: Resolve cumulative ending transcend_mark tier already granted on a save.
+ * Legacy saves that previously claimed both eternal_guardian (+2) and transcend_all_worlds (+4)
+ * without cumulative tiering (total 6 > 4) are preserved without clawback, and future claims grant +0.
+ */
+export function resolveEndingCumulativeTranscendMarkState(state: Volume13State): {
+  readonly cumulativeTranscendMark: number;
+  readonly legacyExcessDetected: boolean;
+  readonly legacyExcessAmount: number;
+} {
+  const claimed = new Set(state.permanentClaims.endingReward.map((e) => canonicalizeEndingId(e as any)));
+  const recorded = state.endingsAndAchievements.endingRewardCumulativeTranscendMark;
+  if (typeof recorded === 'number' && Number.isFinite(recorded) && recorded >= 0) {
+    const legacyExcessDetected = Boolean(state.endingsAndAchievements.legacyExcessEndingRewardPreserved);
+    const legacyExcessAmount = state.endingsAndAchievements.legacyExcessEndingRewardAmount ?? 0;
+    return { cumulativeTranscendMark: recorded, legacyExcessDetected, legacyExcessAmount };
+  }
+  const hasG = claimed.has('eternal_guardian');
+  const hasT = claimed.has('transcend_all_worlds');
+  const hasH = claimed.has('eternal_longevity');
+  // Legacy save compatibility: if both Guardian and True were claimed under pre-D93 additive rules
+  // (no cumulative tracker persisted), preserve total 6 without clawback.
+  if (hasG && hasT && !hasH) {
+    return { cumulativeTranscendMark: 6, legacyExcessDetected: true, legacyExcessAmount: 2 };
+  }
+  if (hasH) {
+    const legacySum = (hasG ? 2 : 0) + (hasT ? 4 : 0) + 6;
+    return {
+      cumulativeTranscendMark: legacySum,
+      legacyExcessDetected: legacySum > 6,
+      legacyExcessAmount: Math.max(0, legacySum - 6),
+    };
+  }
+  if (hasT) return { cumulativeTranscendMark: 4, legacyExcessDetected: false, legacyExcessAmount: 0 };
+  if (hasG) return { cumulativeTranscendMark: 2, legacyExcessDetected: false, legacyExcessAmount: 0 };
+  return { cumulativeTranscendMark: 0, legacyExcessDetected: false, legacyExcessAmount: 0 };
+}
+
+/**
+ * WP-21 + D93: Atomically commit player-selected ending, title, achievement, cumulative-tiered reward
+ * (0->Guardian +2, 0->True +4, Guardian->True +2, True->Guardian +0, repeat +0; legacy excess preserved),
  * independent endingHistory, and strictly monotonic highestEnding.
  */
 export function selectAndCommitEndingAtomic(
@@ -179,6 +221,7 @@ export function selectAndCommitEndingAtomic(
   const curHighest = state.endingsAndAchievements.highestEnding
     ? canonicalizeEndingId(state.endingsAndAchievements.highestEnding)
     : null;
+  const cumBefore = resolveEndingCumulativeTranscendMarkState(state);
   const reject = (
     errorCode: string,
     blockedReasons: readonly string[] = [],
@@ -192,6 +235,9 @@ export function selectAndCommitEndingAtomic(
     endingId,
     titleGranted: null,
     rewardMinted: false,
+    transcendMarkDelta: 0,
+    cumulativeTranscendMarkAfter: cumBefore.cumulativeTranscendMark,
+    legacyExcessPreserved: cumBefore.legacyExcessDetected,
     highestEndingAfter: curHighest,
     state: outState,
   });
@@ -208,7 +254,16 @@ export function selectAndCommitEndingAtomic(
 
   const def = V13_THREE_OFFICIAL_ENDINGS.find((e) => e.endingId === endingId)!;
   const ts = opts.timestamp ?? Date.now();
-  const alreadyClaimed = state.permanentClaims.endingReward.includes(endingId);
+  const alreadyClaimed = state.permanentClaims.endingReward.some((e) => canonicalizeEndingId(e as any) === endingId);
+
+  // D93 cumulative tier delta: never claws back legacy excess, never double-mints across Guardian/True.
+  const targetTierTranscendMark = def.rewardTranscendMark;
+  const deltaTranscendMark = alreadyClaimed
+    ? 0
+    : Math.max(0, targetTierTranscendMark - cumBefore.cumulativeTranscendMark);
+  const deltaDaoOrigin = alreadyClaimed ? 0 : def.rewardDaoOrigin;
+  const nextCumulativeTranscendMark = Math.max(cumBefore.cumulativeTranscendMark, targetTierTranscendMark);
+  const rewardMinted = deltaTranscendMark > 0 || deltaDaoOrigin > 0;
 
   const prevHistory = state.endingsAndAchievements.endingHistory;
   const nextHistory = prevHistory.some((e) => canonicalizeEndingId(e) === endingId)
@@ -225,13 +280,13 @@ export function selectAndCommitEndingAtomic(
   const candidateState: Volume13State = {
     ...state,
     stateRevision: state.stateRevision + 1,
-    currencies: alreadyClaimed
-      ? state.currencies
-      : {
+    currencies: rewardMinted
+      ? {
           ...state.currencies,
-          dao_origin: state.currencies.dao_origin + def.rewardDaoOrigin,
-          transcend_mark: state.currencies.transcend_mark + def.rewardTranscendMark,
-        },
+          dao_origin: state.currencies.dao_origin + deltaDaoOrigin,
+          transcend_mark: state.currencies.transcend_mark + deltaTranscendMark,
+        }
+      : state.currencies,
     permanentClaims: {
       ...state.permanentClaims,
       endingReward: alreadyClaimed
@@ -244,6 +299,9 @@ export function selectAndCommitEndingAtomic(
       highestEnding: nextHighest,
       unlockedAchievements: Array.from(new Set([...state.endingsAndAchievements.unlockedAchievements, achKey])),
       grantedTitles: Array.from(new Set([...(state.endingsAndAchievements.grantedTitles ?? []), def.titleGranted])),
+      endingRewardCumulativeTranscendMark: nextCumulativeTranscendMark,
+      legacyExcessEndingRewardPreserved: cumBefore.legacyExcessDetected || undefined,
+      legacyExcessEndingRewardAmount: cumBefore.legacyExcessAmount > 0 ? cumBefore.legacyExcessAmount : undefined,
     },
     txReplayLog: [
       ...state.txReplayLog,
@@ -276,7 +334,10 @@ export function selectAndCommitEndingAtomic(
     blockedReasons: [],
     endingId,
     titleGranted: def.titleGranted,
-    rewardMinted: !alreadyClaimed,
+    rewardMinted,
+    transcendMarkDelta: deltaTranscendMark,
+    cumulativeTranscendMarkAfter: nextCumulativeTranscendMark,
+    legacyExcessPreserved: cumBefore.legacyExcessDetected,
     highestEndingAfter: nextHighest,
     state: candidateState,
   };

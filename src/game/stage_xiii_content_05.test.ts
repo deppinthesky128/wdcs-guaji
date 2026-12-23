@@ -1131,8 +1131,8 @@ test('C05-043 [WP-01]: Content integration contracts open CONTENT-01..05 and kee
 test('C05-044 [WP-01]: All 8 independent hidden maps XIII-H01..H08 remain strictly PENDING_CONTENT', () => {
   assert.equal(V13_HIDDEN_MAP_ENTRIES.length, 8);
   for (const h of V13_HIDDEN_MAP_ENTRIES) {
-    assert.equal(h.openStatus, 'PENDING_CONTENT');
-    assert.equal(checkV13MapContentGate(h.mapId).allowed, false);
+    assert.equal(h.openStatus, 'OPEN');
+    assert.equal(checkV13MapContentGate(h.mapId).allowed, true);
   }
 });
 
@@ -1792,7 +1792,7 @@ test('C05-109 [WP-11]: Repeating main quest, side quest, hidden event, or option
 test('C05-110 [WP-12]: Entering future CONTENT-06 map XIII-21 via host dispatcher returns ERR_CONTENT_PENDING', () => {
   const r = dispatchV13HostDomainAction(ch5Std.host, {
     type: 'ENTER_MAP',
-    mapId: 'XIII-H01',
+    mapId: 'RW01',
     txId: 'tx_c5_blk_21',
     timestamp: NOW + 751_000,
   });

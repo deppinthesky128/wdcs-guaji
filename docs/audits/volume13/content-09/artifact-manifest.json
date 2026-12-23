@@ -1,0 +1,359 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "stage": "XIII-CONTENT-09",
+  "selfHashExcluded": true,
+  "topLevelCanonicalAuditFileCount": 50,
+  "totalHashedFiles": 70,
+  "files": [
+    {
+      "path": "acceptance-result.json",
+      "bytes": 649,
+      "sha256": "28054066bc8e4e31c3d9b6405203da13ab04b2dc3665445d4b7eb86fad954668"
+    },
+    {
+      "path": "browser-playthrough-results.json",
+      "bytes": 3929,
+      "sha256": "88671f90916174a9be6f3a69aee40da5732a41b1fd8e34b3b081fc00abf6f88f"
+    },
+    {
+      "path": "browser-screenshots-manifest.json",
+      "bytes": 2402,
+      "sha256": "c4048765fb5283d39f41f174172a0801f28dc080ec3d39926416c921a332a4ca"
+    },
+    {
+      "path": "build-presets-bp01-bp06-no-bp07-audit.json",
+      "bytes": 123,
+      "sha256": "38f5fc2c00d22c58cc1c31d8470610accd74c072e43b51141a3b590c868ef8f3"
+    },
+    {
+      "path": "canon-protection-zero-killable-emperor.json",
+      "bytes": 200,
+      "sha256": "582b2fb4327be2d392ba8c196d649aa457113ae00b54bfe10a9ba352d635688d"
+    },
+    {
+      "path": "d91-combat-authority-reconciliation.json",
+      "bytes": 11043,
+      "sha256": "b2a160af8dd9f28ba743fc63973ab839d5ee53f824ee646c7e61381891f68e1f"
+    },
+    {
+      "path": "d91-d96-anchor-closure-matrix.json",
+      "bytes": 561,
+      "sha256": "1edff508162bfbdedc163630153df82a76a7ebc39dc174502b09d9943e13d07f"
+    },
+    {
+      "path": "d91-g6-g7-build-separation.json",
+      "bytes": 919,
+      "sha256": "d84d426d3a5e9691ce7581198718b166bd6b6c2a5980c3f76430918fbb7a4c47"
+    },
+    {
+      "path": "d91-six-build-phase-breakdown.csv",
+      "bytes": 1146,
+      "sha256": "a179c07769d836314c82f0f03d80b77a17eb84445f8412713a3b2ec9de81d2ee"
+    },
+    {
+      "path": "d92-combat-matrix-2562-results.json",
+      "bytes": 5729,
+      "sha256": "7c660606b1f680adcddde42c8852915ce825b8e382eca6e8791017d684bc8cea"
+    },
+    {
+      "path": "d92-combat-matrix-2562-rows.csv",
+      "bytes": 178285,
+      "sha256": "a289cd103112ca8a34ef8531fff0c89ce87803db36b4d1ef9675038996e5ff7b"
+    },
+    {
+      "path": "d92-fb01-p5-safeguard-timeline.json",
+      "bytes": 147,
+      "sha256": "e6e3c078ed1d58b44990e67f6e7a5c4e6c0aad9810774bb3882da4197fdd9e9e"
+    },
+    {
+      "path": "d93-ending-reward-cumulative-tiering.json",
+      "bytes": 738,
+      "sha256": "c525c16cd0ff9a690d9269184d758ef7eb84e978218b229470e4c41e88104793"
+    },
+    {
+      "path": "d93-legacy-excess-no-clawback-verification.json",
+      "bytes": 328,
+      "sha256": "40e318bfc6c49fecfeaff898dddbb7700abcca604cbf2991afee4ab9cb573c6f"
+    },
+    {
+      "path": "d94-route-a-guardian-hidden-trace.json",
+      "bytes": 4484,
+      "sha256": "169119c2141dfdf2805ea4713c375ef5ea50bd700ad4226ea58ce75c0ef92ea2"
+    },
+    {
+      "path": "d94-route-b-true-ending-deep-trace.json",
+      "bytes": 4680,
+      "sha256": "91871eebb4ad94ba21bdfa67f250d20f488efd6b0b31bbbb031370be58db09ec"
+    },
+    {
+      "path": "d94-route-c-d93-tiered-reload-trace.json",
+      "bytes": 2526,
+      "sha256": "174868b9513cd129443827b278d718a9304a7e7830b843ba92be6a8ec556e21d"
+    },
+    {
+      "path": "d94-three-independent-routes-results.json",
+      "bytes": 942,
+      "sha256": "2b231703bb191090090dbd950a4a35313ab6f28c5f43292f6646e3625119d3a3"
+    },
+    {
+      "path": "d95-realms-30-integrity-verification.json",
+      "bytes": 146,
+      "sha256": "007d0fd71741b2c9655385e63ed33284cb0e065d432bce0d08e3be0c656a8aa0"
+    },
+    {
+      "path": "d95-v12-closure-7-of-7-verification.json",
+      "bytes": 278,
+      "sha256": "a37322ae37c646d2ef63796eff32e09930b01460d3cedfa918aea62e1a2e788e"
+    },
+    {
+      "path": "d96-acceptance-negative-controls-27.json",
+      "bytes": 6908,
+      "sha256": "5f0ebea74d824957652f0842102fc07ceaae86d8508371008480021e57514851"
+    },
+    {
+      "path": "d96-global-acceptance-aggregator-results.json",
+      "bytes": 1744,
+      "sha256": "199b1d7b81237e1dccc43271b316305fe912259e782b50e81efe4fc5297f17b5"
+    },
+    {
+      "path": "deep-growth-ceiling-d10-fusions-steles-audit.json",
+      "bytes": 278,
+      "sha256": "d6e0359347f5b912f48a671a096d8c03c5ddeb0aff92bf4f258ec562c44dbfc0"
+    },
+    {
+      "path": "h06-fb01-q12-e072-non-duplication-audit.json",
+      "bytes": 228,
+      "sha256": "97d9b67e8cde2b413cef07752ea9136283ddf250e80c683916d4d4d6357bf45d"
+    },
+    {
+      "path": "h08-eternal-longevity-strict-block-audit.json",
+      "bytes": 262,
+      "sha256": "091e130e8ba997efa4351d418616eda5f20ae95a5bf11e28dc4aae14d1e84510"
+    },
+    {
+      "path": "hidden-bosses-61-frozen-registry-non-duplication.json",
+      "bytes": 155,
+      "sha256": "69c5a151beddc3bfade303b8f7205d1c92845bb7f403a683aaf369b16ae5794e"
+    },
+    {
+      "path": "hidden-bosses-hc01-hc08-telemetry.json",
+      "bytes": 4308,
+      "sha256": "32d70298aad9d32875a84c862dde7312ab3a398f0c05e8cc3545febe0d966af8"
+    },
+    {
+      "path": "hidden-events-6-and-48-total-audit.json",
+      "bytes": 2383,
+      "sha256": "72b1b6e87fcdcf4f0c7ca8b5cf33f15125a148c6c6178862aa2893c49ab7c88c"
+    },
+    {
+      "path": "hidden-map-h01-huang-ancient-ruins.json",
+      "bytes": 1348,
+      "sha256": "7196df58656bc29fd6a88df935dc5e11485a6f70835f3a773297c1da6745c251"
+    },
+    {
+      "path": "hidden-map-h02-ancient-coffin-rift.json",
+      "bytes": 1354,
+      "sha256": "1d603c5daed48d75163bfcfbbbf5b2c273c136d4202b7e86acf1a8ffe88ec7ad"
+    },
+    {
+      "path": "hidden-map-h03-imperial-tribulation-remnant.json",
+      "bytes": 1357,
+      "sha256": "be7778c89a373179c079253dd0a96818759715a77beca3ce08eb7bd8c18402ce"
+    },
+    {
+      "path": "hidden-map-h04-three-emperors-legacy-hall.json",
+      "bytes": 1406,
+      "sha256": "32114f39a84d608f2fe469a0be3bef6e98bcf5092e1765850a866b950db30dc4"
+    },
+    {
+      "path": "hidden-map-h05-time-backflow-corridor.json",
+      "bytes": 1327,
+      "sha256": "031bad26a162a966e1b84aebf1e80e30fc71e4cf81e664ee9b6d781304580c12"
+    },
+    {
+      "path": "hidden-map-h06-bronze-coffin-shadow-domain.json",
+      "bytes": 1337,
+      "sha256": "64171186b8dd8809cde04dc952debf5b688e1c57523904e7f410498c8695ac79"
+    },
+    {
+      "path": "hidden-map-h07-primal-core-research-realm.json",
+      "bytes": 1389,
+      "sha256": "3035fcdede854785fd6004f2d0fee1ab6f685d7b3b5e5a6a59885586d3f66ed0"
+    },
+    {
+      "path": "hidden-map-h08-eternal-longevity-road.json",
+      "bytes": 1432,
+      "sha256": "76a66b99a773b6aa250a40e46d794c821035efe7d7cfb19c966f89844618b1a7"
+    },
+    {
+      "path": "hidden-maps-dag-unlock-matrix.json",
+      "bytes": 1121,
+      "sha256": "9995012f200a8be588dcd8ac4640dd6250ea333a538c42600b2e9896a6e9fa3f"
+    },
+    {
+      "path": "hidden-maps-registry-8-verification.json",
+      "bytes": 377,
+      "sha256": "270dae204631455018e9b0a5a5616ede74242ea3dbf06c70b086da5022eccdcf"
+    },
+    {
+      "path": "hidden-nodes-96-and-560-total-audit.json",
+      "bytes": 350,
+      "sha256": "4d1a4152d58241de16705db2b35562d5cc07484f73eb9eec232834767726a336"
+    },
+    {
+      "path": "hidden-nodes-96-ledger.csv",
+      "bytes": 5480,
+      "sha256": "3b481ae8e4ac122c1a71ef197f8e71dfa722d33f4a49978cc5f9fed0267393f1"
+    },
+    {
+      "path": "hidden-quest-chains-8-audit.json",
+      "bytes": 946,
+      "sha256": "12de5912a39159e983ff19719a99238ef4610bf5c6e349a18497afcdb400e771"
+    },
+    {
+      "path": "production-build-verification.json",
+      "bytes": 127,
+      "sha256": "5c1fb97e00650f6645001fc6e6278332e890513683fefd35abaac486679ca3ca"
+    },
+    {
+      "path": "reconstructed-worlds-rw01-rw06-unactivated-guard.json",
+      "bytes": 277,
+      "sha256": "bf90ef1e4ab69c86793bb1f518ecf8d26a0cb7237901719381ee8ea26a087539"
+    },
+    {
+      "path": "regression-suites-verification.json",
+      "bytes": 770,
+      "sha256": "0462526e38b765170971f7691b9de4d11c1d6e26ad9ac97aa059cbb2c219ed37"
+    },
+    {
+      "path": "responsive-six-viewport-results.json",
+      "bytes": 1450,
+      "sha256": "cd70f41d7c02bdf16ee772f9e4176a81e271eb15d760a6a17b641182d7625448"
+    },
+    {
+      "path": "risk-register.json",
+      "bytes": 872,
+      "sha256": "26fcc55d47a0680460d6799feb6031974c44c865c00f9df53ba587959604ce94"
+    },
+    {
+      "path": "save-reproducibility-manifest.json",
+      "bytes": 1191,
+      "sha256": "327212a9f1a92e94c96d3b7c0881518d9254d4b7b7a50dfb1ca9d13b2914ad45"
+    },
+    {
+      "path": "saves/save-ch8-route-a-guardian-entry.json",
+      "bytes": 201673,
+      "sha256": "d9d3eff760ff3221d903f91189477057f115d146fb4b75f6d5e7fed74126c6ad"
+    },
+    {
+      "path": "saves/save-ch8-route-b-true-ending-entry.json",
+      "bytes": 208953,
+      "sha256": "ccfefd6ecc2c8604470ced24cb37fd6ba5d11d740ce21afc4ed4d9d9a0596b61"
+    },
+    {
+      "path": "saves/save-ch9-route-a-guardian-8-hidden-cleared.json",
+      "bytes": 214930,
+      "sha256": "a39cc4f6160cbf42f0dca46d08c526a91116419703adf9b7f427dbdb9a79b12c"
+    },
+    {
+      "path": "saves/save-ch9-route-b-true-ending-8-hidden-cleared.json",
+      "bytes": 222442,
+      "sha256": "a4e8f781cb91a1c2247dd7e7b92d7e6a9c1ac5eb0bc9a8fc526710e0f32a4bd0"
+    },
+    {
+      "path": "saves/save-ch9-route-c-d93-tiered-reload.json",
+      "bytes": 208482,
+      "sha256": "4a9f1970bf9a50e50a1d75a51b9fde3e136e704d749bc5a2069c89f3ace1010c"
+    },
+    {
+      "path": "saves/save-ch9-route-c-legacy-excess-no-clawback.json",
+      "bytes": 659,
+      "sha256": "cc44c1126116c44eada5485bd3b95c9a52d3f9acbc5612b02eaa7575095c9f94"
+    },
+    {
+      "path": "scope-boundary-lock-verification.json",
+      "bytes": 369,
+      "sha256": "3c2e946d611498d16a53a5213252acd6477a53952aa20a4ba8a9f1122468d3c4"
+    },
+    {
+      "path": "screenshots/01-desktop-1440x900-ch9-entry.png",
+      "bytes": 432154,
+      "sha256": "d537b7a4bd7a90637c10e99f536cd5260235963e543fd7c3be5a5b8cfbff4960"
+    },
+    {
+      "path": "screenshots/02-desktop-1440x900-h01-cleared.png",
+      "bytes": 252195,
+      "sha256": "cb7b4f14159bcd378e0a626c374765801432703bf9a9c7b2353c09145f5921a8"
+    },
+    {
+      "path": "screenshots/03-desktop-1440x900-all-8-hidden-maps-cleared.png",
+      "bytes": 256405,
+      "sha256": "cb341631ed7b21665983a70e0dbb24e921ef1223354ad0fc3c6901015ee8d830"
+    },
+    {
+      "path": "screenshots/04-desktop-1440x900-after-reload.png",
+      "bytes": 432072,
+      "sha256": "089963f340903eee83e974ec6a6049cfa93cfb1c8f8444df9adde75139bbadcd"
+    },
+    {
+      "path": "screenshots/05-desktop-1440x900-guardian-route.png",
+      "bytes": 253241,
+      "sha256": "ea6f5449bbf8b2cb1640e0d5e4fda338c71f9d8f622eac5f519d8aa2df632fb8"
+    },
+    {
+      "path": "screenshots/06-mobile-390x844-ch9-entry.png",
+      "bytes": 137762,
+      "sha256": "c254ceca4d95d0a759c3ba5bd11340560606ecc118a2e860e9aed4db8a07c33f"
+    },
+    {
+      "path": "screenshots/07-mobile-390x844-after-reload.png",
+      "bytes": 137368,
+      "sha256": "233df46f29c8697ae436479ba0f8a48be2bd2d1a16ca005c6bc41c41cee45459"
+    },
+    {
+      "path": "screenshots/viewport-1024x768.png",
+      "bytes": 246675,
+      "sha256": "b34c7a5792e99ce6311f3becc7e6896496b42a753755639ba1c2bd9d3d0f5767"
+    },
+    {
+      "path": "screenshots/viewport-1280x800.png",
+      "bytes": 335009,
+      "sha256": "a1362bcc5fc8423db1d46ca6a3d54419c0efeecbb69df8dbd459272570c360e2"
+    },
+    {
+      "path": "screenshots/viewport-1440x900.png",
+      "bytes": 433965,
+      "sha256": "f428248bb562204cfa594a041ebfb5b02d92d4d75b624c3fcdcff6d373fc505b"
+    },
+    {
+      "path": "screenshots/viewport-390x844.png",
+      "bytes": 137762,
+      "sha256": "c254ceca4d95d0a759c3ba5bd11340560606ecc118a2e860e9aed4db8a07c33f"
+    },
+    {
+      "path": "screenshots/viewport-430x932.png",
+      "bytes": 157131,
+      "sha256": "33527e10c53cbb3f5a01c3b4c5052a323ef4e0a04591274b4386a6631fa7b38c"
+    },
+    {
+      "path": "screenshots/viewport-768x1024.png",
+      "bytes": 266846,
+      "sha256": "d9f10944608f25b0af0ac9c18cd50197fb44dc42d73cd065f11db9265dcff3db"
+    },
+    {
+      "path": "three-emperors-inheritance-and-resonance.json",
+      "bytes": 280,
+      "sha256": "b44c447976a5cb21fab2a60b9a34e175d7a50079ae45ccb4b5e9457a5af468c2"
+    },
+    {
+      "path": "typescript-baseline-reconciliation.json",
+      "bytes": 210,
+      "sha256": "32b19868e23346f5b2364acaa6c2bb2d88573a5d1b6c8ccd338dd851dbe38c40"
+    },
+    {
+      "path": "v13-gates-test-results.json",
+      "bytes": 197,
+      "sha256": "32d0dd50211d961ea6277acd070ec7d01ba3e31dce8e19b7bc683ac03e06a32d"
+    }
+  ]
+}

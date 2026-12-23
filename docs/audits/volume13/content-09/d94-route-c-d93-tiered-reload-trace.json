@@ -1,0 +1,96 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "routeId": "ROUTE_C_D93_TIERED_RELOAD",
+  "passed": true,
+  "clearedHiddenMapIds": [
+    "XIII-H01",
+    "XIII-H02",
+    "XIII-H03"
+  ],
+  "completedHiddenNodesCount": 30,
+  "completedHiddenQuestChainsCount": 3,
+  "triggeredHiddenEventsCount": 0,
+  "bossTelemetries": [
+    {
+      "mapId": "XIII-H01",
+      "bossId": "HC01",
+      "bossDisplayTitle": "独断万古·道意试炼",
+      "victory": true,
+      "ttkSec": 129,
+      "activeDamageTimeSec": 103,
+      "mechanismWaitTimeSec": 26,
+      "phaseTransitionTimeSec": 24,
+      "phasesTriggered": 3,
+      "phaseSkipDetected": false,
+      "minAttackIntervalObserved": 0.94,
+      "nonRecursiveChaseEnforced": true,
+      "finiteSafe": true,
+      "firstClearAwarded": true,
+      "killableEmperorBody": false
+    },
+    {
+      "mapId": "XIII-H02",
+      "bossId": "HC02",
+      "bossDisplayTitle": "万物母气·道意试炼",
+      "victory": true,
+      "ttkSec": 129,
+      "activeDamageTimeSec": 103,
+      "mechanismWaitTimeSec": 26,
+      "phaseTransitionTimeSec": 24,
+      "phasesTriggered": 3,
+      "phaseSkipDetected": false,
+      "minAttackIntervalObserved": 0.94,
+      "nonRecursiveChaseEnforced": true,
+      "finiteSafe": true,
+      "firstClearAwarded": true,
+      "killableEmperorBody": false
+    },
+    {
+      "mapId": "XIII-H03",
+      "bossId": "HC03",
+      "bossDisplayTitle": "万世轮回·道意试炼",
+      "victory": true,
+      "ttkSec": 129,
+      "activeDamageTimeSec": 103,
+      "mechanismWaitTimeSec": 26,
+      "phaseTransitionTimeSec": 24,
+      "phasesTriggered": 3,
+      "phaseSkipDetected": false,
+      "minAttackIntervalObserved": 0.94,
+      "nonRecursiveChaseEnforced": true,
+      "finiteSafe": true,
+      "firstClearAwarded": true,
+      "killableEmperorBody": false
+    }
+  ],
+  "eternalLongevityBlocked": true,
+  "reconstructedWorldsUnactivated": true,
+  "reloadValidated": true,
+  "d93Transitions": [
+    {
+      "label": "0 -> Guardian (+2)",
+      "deltaTranscendMark": 2,
+      "cumulativeAfter": 2,
+      "ok": true
+    },
+    {
+      "label": "Guardian(2) -> True (+2)",
+      "deltaTranscendMark": 2,
+      "cumulativeAfter": 4,
+      "ok": true
+    },
+    {
+      "label": "Repeat True (+0)",
+      "deltaTranscendMark": 0,
+      "cumulativeAfter": 4,
+      "ok": true
+    },
+    {
+      "label": "Legacy Excess (6) Preserved (+0, zero clawback)",
+      "deltaTranscendMark": 0,
+      "cumulativeAfter": 6,
+      "ok": true
+    }
+  ],
+  "failures": []
+}

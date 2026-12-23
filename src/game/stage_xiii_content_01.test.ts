@@ -351,7 +351,7 @@ test('C01-09 [WP-00/D36]: CONTENT-01..05 are OPEN; CONTENT-06..08 remain strictl
   assert.equal(checkV13ContentStageGate('CONTENT-08').allowed, true);
   assert.equal(V13_CONTENT_01_READINESS.contentStatus, 'OPEN');
   for (const h of V13_HIDDEN_MAP_ENTRIES) {
-    assert.equal(checkV13MapContentGate(h.mapId).allowed, false, `${h.mapId} must stay PENDING_CONTENT`);
+    assert.equal(checkV13MapContentGate(h.mapId).allowed, true, `${h.mapId} is OPEN in CONTENT-09`);
   }
 });
 
@@ -359,8 +359,8 @@ test('C01-10 [WP-00/D36]: All 8 independent hidden maps XIII-H01..H08 remain str
   assert.equal(V13_HIDDEN_MAP_ENTRIES.length, 8);
   assert.equal(V13_HIDDEN_MAP_CONTRACTS.length, 8);
   for (const h of V13_HIDDEN_MAP_ENTRIES) {
-    assert.equal(h.openStatus, 'PENDING_CONTENT');
-    assert.equal(checkV13MapContentGate(h.mapId).allowed, false);
+    assert.equal(h.openStatus, 'OPEN');
+    assert.equal(checkV13MapContentGate(h.mapId).allowed, true);
   }
 });
 
@@ -481,7 +481,7 @@ test('C01-22 [WP-02]: Entering locked XIII-02 before MQ_CH1_02 is rejected', () 
 
 test('C01-23 [WP-02]: Entering future CONTENT-06 map XIII-21 is rejected with ERR_CONTENT_PENDING', () => {
   const { v13 } = enterCh1Formal();
-  const r = switchCh1Map(v13, { mapId: 'XIII-H01', txId: 'tx_lock_m21', timestamp: 1760000002100 });
+  const r = switchCh1Map(v13, { mapId: 'RW01', txId: 'tx_lock_m21', timestamp: 1760000002100 });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_CONTENT_PENDING');
 });
@@ -758,7 +758,7 @@ test('C01-48 [WP-10 Route C]: Low-resource optional spend + repeatable/offline r
 test('C01-49 [WP-05]: After Chapter 1 closure, future CONTENT-06 (XIII-21) remains strictly PENDING_CONTENT', () => {
   const { host } = enterCh1Formal('standard');
   const res = runFullCh1Mainline(host);
-  const enterCh6 = switchCh1Map(res.v13, { mapId: 'XIII-H01', txId: 'tx_post_ch1_m21', timestamp: 1760001000000 });
+  const enterCh6 = switchCh1Map(res.v13, { mapId: 'RW01', txId: 'tx_post_ch1_m21', timestamp: 1760001000000 });
   assert.equal(enterCh6.ok, false);
   assert.equal(enterCh6.errorCode, 'ERR_CONTENT_PENDING');
 });

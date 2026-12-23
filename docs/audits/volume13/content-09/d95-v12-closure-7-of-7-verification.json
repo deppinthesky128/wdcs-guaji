@@ -1,0 +1,9 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "command": "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts",
+  "closurePrecheckTestsPassed": 6,
+  "closurePrecheckTestsTotal": 6,
+  "v12ClosureGatesPassed": 7,
+  "v12ClosureGatesTotal": 7,
+  "passed": true
+}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { V13Ch9HiddenMapsPanel } from './V13Ch9HiddenMapsPanel';
 import {
   V13UiViewModel,
   V13HostDomainAction,
@@ -85,10 +86,12 @@ import {
   CH8_REGIONAL_BOSSES,
   CH8_OPTIONAL_SINKS,
   type V13Ch8MapId,
+  type Volume13State,
 } from '../../../game/volume13';
 
 interface Props {
   readonly vm: V13UiViewModel;
+  readonly v13State?: Volume13State;
   readonly onDispatchAction: (action: V13HostDomainAction) => void;
 }
 
@@ -100,7 +103,7 @@ const AUTO_STRATEGIES: readonly { id: V13AutoExploreStrategyId; label: string }[
   { id: 'free_explore', label: '自由探索' },
 ];
 
-export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) => {
+export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, v13State, onDispatchAction }) => {
   const ch1 = vm.ch1Content;
   const ch2 = vm.ch2Content;
   const ch3 = vm.ch3Content;
@@ -3154,6 +3157,9 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
           </div>
         </div>
       ))}
+      {v13State && (
+        <V13Ch9HiddenMapsPanel v13={v13State} onDispatchAction={onDispatchAction} />
+      )}
     </div>
   );
 };

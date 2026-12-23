@@ -1316,8 +1316,8 @@ test('C06-049 [WP-01]: Content integration contracts open strictly CONTENT-01..0
 test('C06-050 [WP-01]: All 8 hidden maps XIII-H01..H08 remain strictly PENDING_CONTENT', () => {
   assert.equal(V13_HIDDEN_MAP_ENTRIES.length, 8);
   for (const h of V13_HIDDEN_MAP_ENTRIES) {
-    assert.equal(h.openStatus, 'PENDING_CONTENT');
-    assert.equal(checkV13MapContentGate(h.mapId).allowed, false);
+    assert.equal(h.openStatus, 'OPEN');
+    assert.equal(checkV13MapContentGate(h.mapId).allowed, true);
   }
 });
 

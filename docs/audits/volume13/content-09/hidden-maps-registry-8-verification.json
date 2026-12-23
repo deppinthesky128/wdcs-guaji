@@ -1,0 +1,25 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "count": 8,
+  "mapIds": [
+    "XIII-H01",
+    "XIII-H02",
+    "XIII-H03",
+    "XIII-H04",
+    "XIII-H05",
+    "XIII-H06",
+    "XIII-H07",
+    "XIII-H08"
+  ],
+  "forbiddenIdsRejected": [
+    "XIII-33",
+    "XIII-34",
+    "XIII-35",
+    "XIII-36",
+    "XIII-37",
+    "XIII-38",
+    "XIII-39",
+    "XIII-40"
+  ],
+  "passed": true
+}

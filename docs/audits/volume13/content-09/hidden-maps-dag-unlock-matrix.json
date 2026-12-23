@@ -1,0 +1,54 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "dagOrder": [
+    {
+      "mapId": "XIII-H01",
+      "name": "荒天帝道场",
+      "bossId": "HC01",
+      "questChainId": "HQ-H01"
+    },
+    {
+      "mapId": "XIII-H02",
+      "name": "天帝故土",
+      "bossId": "HC02",
+      "questChainId": "HQ-H02"
+    },
+    {
+      "mapId": "XIII-H03",
+      "name": "楚天帝轮回地",
+      "bossId": "HC03",
+      "questChainId": "HQ-H03"
+    },
+    {
+      "mapId": "XIII-H04",
+      "name": "三帝论道之地",
+      "bossId": "HC04",
+      "questChainId": "HQ-H04"
+    },
+    {
+      "mapId": "XIII-H05",
+      "name": "石罐原初秘境",
+      "bossId": "HC05",
+      "questChainId": "HQ-H05"
+    },
+    {
+      "mapId": "XIII-H06",
+      "name": "铜棺三世梦境",
+      "bossId": "HC06",
+      "questChainId": "HQ-H06"
+    },
+    {
+      "mapId": "XIII-H07",
+      "name": "无名者的故乡",
+      "bossId": "HC07",
+      "questChainId": "HQ-H07"
+    },
+    {
+      "mapId": "XIII-H08",
+      "name": "万古长生殿",
+      "bossId": "HC08",
+      "questChainId": "HQ-H08"
+    }
+  ],
+  "passed": true
+}

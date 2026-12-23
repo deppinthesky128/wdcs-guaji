@@ -36,7 +36,8 @@ export type V13DomainServiceId =
   | 'ch5Engine'
   | 'ch6Engine'
   | 'ch7Engine'
-  | 'ch8Engine';
+  | 'ch8Engine'
+  | 'ch9HiddenEngine';
 
 export interface V13DomainAuthSeal {
   readonly [V13_DOMAIN_SEAL_SYMBOL]: true;

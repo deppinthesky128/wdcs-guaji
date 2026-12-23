@@ -1,0 +1,31 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "passed": true,
+  "rule": "Tiered cumulative ceiling: Guardian=2, TrueEnding=4 (delta +2 if upgraded from Guardian), Repeat=+0",
+  "transitions": [
+    {
+      "label": "0 -> Guardian (+2)",
+      "deltaTranscendMark": 2,
+      "cumulativeAfter": 2,
+      "ok": true
+    },
+    {
+      "label": "Guardian(2) -> True (+2)",
+      "deltaTranscendMark": 2,
+      "cumulativeAfter": 4,
+      "ok": true
+    },
+    {
+      "label": "Repeat True (+0)",
+      "deltaTranscendMark": 0,
+      "cumulativeAfter": 4,
+      "ok": true
+    },
+    {
+      "label": "Legacy Excess (6) Preserved (+0, zero clawback)",
+      "deltaTranscendMark": 0,
+      "cumulativeAfter": 6,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "daoLevelCeiling": "D10",
+  "fusionsTotal": 48,
+  "authorityCeiling": "A5",
+  "domainsCount": 3,
+  "stelesCount": 13,
+  "trueSelfTrialsCount": 6,
+  "legacyAscensionsTotal": 10,
+  "legacyAscensionsMaxActive": 5,
+  "passed": true
+}

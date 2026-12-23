@@ -1,0 +1,82 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "mainlineHiddenEventsCh1ToCh8": 42,
+  "ch9HiddenEvents": 6,
+  "totalHiddenEvents": 48,
+  "expectedTotal": 48,
+  "events": [
+    {
+      "eventId": "HE-H01",
+      "mapId": "XIII-H01",
+      "name": "剑痕断万古·残碑低语",
+      "requiredNodeId": "HN-H01-05",
+      "reward": {
+        "dao_origin": 180,
+        "time_crystal": 4,
+        "true_self_mark": 2
+      },
+      "summary": "在荒天帝道场残碑处感应独断万古剑意余韵（道意投影，非真身）。"
+    },
+    {
+      "eventId": "HE-H02",
+      "mapId": "XIII-H02",
+      "name": "母气鼎鸣·红尘归响",
+      "requiredNodeId": "HN-H02-05",
+      "reward": {
+        "dao_origin": 180,
+        "karma_shard": 4,
+        "true_self_mark": 2
+      },
+      "summary": "在天帝故土古鼎印前共鸣红尘万世因果（道意投影，非真身）。"
+    },
+    {
+      "eventId": "HE-H03",
+      "mapId": "XIII-H03",
+      "name": "花粉旧途·轮回微光",
+      "requiredNodeId": "HN-H03-05",
+      "reward": {
+        "dao_origin": 180,
+        "karma_shard": 4,
+        "true_self_mark": 2
+      },
+      "summary": "在楚天帝轮回地识破轮回旧途微尘（道意投影，非真身）。"
+    },
+    {
+      "eventId": "HE-H04",
+      "mapId": "XIII-H05",
+      "name": "石罐密纹·原初花粉考",
+      "requiredNodeId": "HN-H05-06",
+      "reward": {
+        "dao_origin": 220,
+        "primal_source": 8,
+        "void_essence": 4
+      },
+      "summary": "在石罐原初秘境交叉比对花粉路与高原原初微尘。"
+    },
+    {
+      "eventId": "HE-H05",
+      "mapId": "XIII-H06",
+      "name": "铜棺旧梦·三世镜像",
+      "requiredNodeId": "HN-H06-06",
+      "reward": {
+        "dao_origin": 240,
+        "karma_shard": 6,
+        "true_self_mark": 3
+      },
+      "summary": "在铜棺三世梦境中观照旧梦残影，严守不复刻终极首通与装备之界。"
+    },
+    {
+      "eventId": "HE-H06",
+      "mapId": "XIII-H08",
+      "name": "长生殿铭·万古未启之门",
+      "requiredNodeId": "HN-H08-08",
+      "reward": {
+        "dao_origin": 300,
+        "primal_source": 10,
+        "true_self_mark": 4
+      },
+      "summary": "在万古长生殿铭刻隐藏结局前置印记，确认六大重构世界之门仍封存于下一阶段。"
+    }
+  ],
+  "passed": true
+}

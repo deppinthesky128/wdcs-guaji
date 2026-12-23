@@ -259,8 +259,8 @@ test('C07-010 [WP-01]: Official maps XIII-01..28 are OPEN; XIII-29..32 remain PE
 test('C07-011 [WP-01]: All 8 independent hidden maps XIII-H01..H08 remain strictly PENDING_CONTENT', () => {
   assert.equal(V13_HIDDEN_MAP_ENTRIES.length, 8);
   for (const h of V13_HIDDEN_MAP_ENTRIES) {
-    assert.equal(h.openStatus, 'PENDING_CONTENT');
-    assert.equal(checkV13MapContentGate(h.mapId).allowed, false);
+    assert.equal(h.openStatus, 'OPEN');
+    assert.equal(checkV13MapContentGate(h.mapId).allowed, true);
   }
 });
 
@@ -345,7 +345,7 @@ test('C07-019 [WP-01]: Runtime flags keep v13RuntimeVerified=false and fourLayer
   const c08 = vm.contentContracts.find((c) => c.stageId === 'CONTENT-08');
   assert.equal(c07?.status, 'OPEN');
   assert.equal(c08?.status, 'OPEN');
-  assert.equal(vm.hiddenMaps.every((h) => h.openStatus === 'PENDING_CONTENT'), true);
+  assert.equal(vm.hiddenMaps.every((h) => h.openStatus === 'OPEN'), true);
   assert.equal(vm.ch7Content.chapterClosed, true);
 });
 
@@ -915,7 +915,7 @@ for (const auth of V13_SEVEN_AUTHORITIES) {
 
 for (const h of V13_HIDDEN_MAP_ENTRIES.slice(0, 3)) {
   test(`C07-HMAP-${h.mapId}: Hidden map ${h.mapId} strictly stays PENDING_CONTENT in CONTENT-07`, () => {
-    assert.equal(checkV13MapContentGate(h.mapId).allowed, false);
-    assert.equal(h.openStatus, 'PENDING_CONTENT');
+    assert.equal(checkV13MapContentGate(h.mapId).allowed, true);
+    assert.equal(h.openStatus, 'OPEN');
   });
 }

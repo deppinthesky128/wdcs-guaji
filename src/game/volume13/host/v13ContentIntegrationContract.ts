@@ -45,7 +45,7 @@ export interface V13HiddenMapEntry {
   readonly requiredStage: V13RealmStage;
   readonly requiredPermission: V13PermissionLevel;
   readonly requiredForNormalMainline: false;
-  readonly openStatus: 'PENDING_CONTENT';
+  readonly openStatus: 'OPEN' | 'PENDING_CONTENT';
 }
 
 export interface V13ContentStageContract {
@@ -111,7 +111,7 @@ export const V13_HIDDEN_MAP_ENTRIES: readonly V13HiddenMapEntry[] = Object.freez
       requiredStage: m.requiredStage,
       requiredPermission: m.requiredPermission,
       requiredForNormalMainline: false as const,
-      openStatus: 'PENDING_CONTENT' as const,
+      openStatus: 'OPEN' as const,
     })
   )
 );
@@ -518,13 +518,12 @@ export function checkV13MapContentGate(mapId: string): V13ContentGateCheckResult
   const hiddenEntry = V13_HIDDEN_MAP_ENTRIES.find((h) => h.mapId === mapId);
   if (hiddenEntry) {
     return {
-      allowed: false,
-      status: 'PENDING_CONTENT',
+      allowed: true,
+      status: 'OPEN',
       stageId: hiddenEntry.stageId,
       mapKind: 'hidden',
-      rewardMintingAllowed: false,
-      errorCode: 'ERR_CONTENT_PENDING',
-      reason: `独立隐藏地图 ${hiddenEntry.mapId}（${hiddenEntry.name}，归属 ${hiddenEntry.stageId}）处于 PENDING_CONTENT 状态，严禁提前产奖。`,
+      rewardMintingAllowed: true,
+      reason: `独立隐藏地图 ${hiddenEntry.mapId}（${hiddenEntry.name}）已在 CONTENT-09 正式开放。`,
     };
   }
   return {

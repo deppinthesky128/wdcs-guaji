@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "rwIds": [
+    "RW01",
+    "RW02",
+    "RW03",
+    "RW04",
+    "RW05",
+    "RW06"
+  ],
+  "unactivatedInRouteA": true,
+  "unactivatedInRouteB": true,
+  "uiBadgeVerified": "重构世界 RW01–RW06：未开放",
+  "passed": true
+}

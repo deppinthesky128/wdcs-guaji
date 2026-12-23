@@ -1,0 +1,39 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "allPassed": true,
+  "routes": [
+    {
+      "routeId": "ROUTE_A_GUARDIAN_HIDDEN",
+      "passed": true,
+      "clearedMaps": 8,
+      "clearedNodes": 96,
+      "quests": 8,
+      "events": 6,
+      "reloadValidated": true,
+      "eternalLongevityBlocked": true,
+      "reconstructedWorldsUnactivated": true
+    },
+    {
+      "routeId": "ROUTE_B_TRUE_ENDING_HIDDEN_DEEP",
+      "passed": true,
+      "clearedMaps": 8,
+      "clearedNodes": 96,
+      "quests": 8,
+      "events": 6,
+      "reloadValidated": true,
+      "eternalLongevityBlocked": true,
+      "reconstructedWorldsUnactivated": true
+    },
+    {
+      "routeId": "ROUTE_C_D93_TIERED_RELOAD",
+      "passed": true,
+      "clearedMaps": 3,
+      "clearedNodes": 30,
+      "quests": 3,
+      "events": 0,
+      "reloadValidated": true,
+      "eternalLongevityBlocked": true,
+      "reconstructedWorldsUnactivated": true
+    }
+  ]
+}

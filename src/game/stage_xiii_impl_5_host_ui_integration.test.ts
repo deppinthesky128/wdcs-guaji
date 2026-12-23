@@ -971,7 +971,7 @@ test('IMPL5-063 [WP-12]: runAndCommitHostFb01Challenge produces OK feedback and 
 
 test('IMPL5-064 [WP-14]: startHostV13CombatOnMap blocks PENDING_CONTENT maps with zero rewards', () => {
   const st = makeUnlockedV13State();
-  const out = startHostV13CombatOnMap(st, 'XIII-H01');
+  const out = startHostV13CombatOnMap(st, 'RW01');
   assert.equal(out.allowed, false);
   assert.equal(out.rewardsMinted, 0);
   assert.equal(out.feedback.code, 'ERR_CONTENT_PENDING');
@@ -1082,7 +1082,7 @@ test('IMPL5-080 [WP-16]: Automation targeting PENDING_CONTENT map XIII-21 is blo
   const st = makeUnlockedV13State({ authorityTier: 'Q12' });
   const r = runV13AutomationTick(
     st,
-    { enabled: true, exploreStrategy: 'BALANCED_FARM', authorityStrategy: 'BURST_WINDOW_SYNC', targetMapId: 'XIII-H01' },
+    { enabled: true, exploreStrategy: 'BALANCED_FARM', authorityStrategy: 'BURST_WINDOW_SYNC', targetMapId: 'RW01' },
     { nowMs: 1000, isOnline: true, playerHpPct: 100, authorityEnergyPct: 100, bossCounterWindowActive: false, domainActive: false }
   );
   assert.equal(r.ok, false);
@@ -1111,7 +1111,7 @@ test('IMPL5-082 [WP-18]: Ordinary offline on PENDING_CONTENT map yields strictly
   const r = settleV13OrdinaryOfflineTrack(makeUnlockedV13State(), {
     lastActiveAtMs: t0,
     nowMs: t0 + 12 * 3600_000,
-    activeMapId: 'XIII-H01',
+    activeMapId: 'RW01',
     baseDaoOriginPerHour: 100,
   });
   assert.equal(r.pendingContentBlocked, true);
@@ -1271,7 +1271,7 @@ test('IMPL5-100 [Loop D]: Automation tick runs permitted strategy and blocks for
   assert.equal(okTick.authorityTriggered, true);
   const blockedTick = runV13AutomationTick(
     st,
-    { enabled: true, exploreStrategy: 'SAFE_LOW_RISK', authorityStrategy: 'SURVIVAL_FIRST', targetMapId: 'XIII-H01' },
+    { enabled: true, exploreStrategy: 'SAFE_LOW_RISK', authorityStrategy: 'SURVIVAL_FIRST', targetMapId: 'RW01' },
     { nowMs: 1000, isOnline: true, playerHpPct: 30, authorityEnergyPct: 80, bossCounterWindowActive: false, domainActive: false }
   );
   assert.equal(blockedTick.ok, false);

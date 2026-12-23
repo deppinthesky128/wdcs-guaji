@@ -1,0 +1,71 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "count": 13,
+  "screenshots": [
+    {
+      "file": "screenshots/01-desktop-1440x900-ch9-entry.png",
+      "bytes": 432154,
+      "sha256": "d537b7a4bd7a90637c10e99f536cd5260235963e543fd7c3be5a5b8cfbff4960"
+    },
+    {
+      "file": "screenshots/02-desktop-1440x900-h01-cleared.png",
+      "bytes": 252195,
+      "sha256": "cb7b4f14159bcd378e0a626c374765801432703bf9a9c7b2353c09145f5921a8"
+    },
+    {
+      "file": "screenshots/03-desktop-1440x900-all-8-hidden-maps-cleared.png",
+      "bytes": 256405,
+      "sha256": "cb341631ed7b21665983a70e0dbb24e921ef1223354ad0fc3c6901015ee8d830"
+    },
+    {
+      "file": "screenshots/04-desktop-1440x900-after-reload.png",
+      "bytes": 432072,
+      "sha256": "089963f340903eee83e974ec6a6049cfa93cfb1c8f8444df9adde75139bbadcd"
+    },
+    {
+      "file": "screenshots/05-desktop-1440x900-guardian-route.png",
+      "bytes": 253241,
+      "sha256": "ea6f5449bbf8b2cb1640e0d5e4fda338c71f9d8f622eac5f519d8aa2df632fb8"
+    },
+    {
+      "file": "screenshots/06-mobile-390x844-ch9-entry.png",
+      "bytes": 137762,
+      "sha256": "c254ceca4d95d0a759c3ba5bd11340560606ecc118a2e860e9aed4db8a07c33f"
+    },
+    {
+      "file": "screenshots/07-mobile-390x844-after-reload.png",
+      "bytes": 137368,
+      "sha256": "233df46f29c8697ae436479ba0f8a48be2bd2d1a16ca005c6bc41c41cee45459"
+    },
+    {
+      "file": "screenshots/viewport-1024x768.png",
+      "bytes": 246675,
+      "sha256": "b34c7a5792e99ce6311f3becc7e6896496b42a753755639ba1c2bd9d3d0f5767"
+    },
+    {
+      "file": "screenshots/viewport-1280x800.png",
+      "bytes": 335009,
+      "sha256": "a1362bcc5fc8423db1d46ca6a3d54419c0efeecbb69df8dbd459272570c360e2"
+    },
+    {
+      "file": "screenshots/viewport-1440x900.png",
+      "bytes": 433965,
+      "sha256": "f428248bb562204cfa594a041ebfb5b02d92d4d75b624c3fcdcff6d373fc505b"
+    },
+    {
+      "file": "screenshots/viewport-390x844.png",
+      "bytes": 137762,
+      "sha256": "c254ceca4d95d0a759c3ba5bd11340560606ecc118a2e860e9aed4db8a07c33f"
+    },
+    {
+      "file": "screenshots/viewport-430x932.png",
+      "bytes": 157131,
+      "sha256": "33527e10c53cbb3f5a01c3b4c5052a323ef4e0a04591274b4386a6631fa7b38c"
+    },
+    {
+      "file": "screenshots/viewport-768x1024.png",
+      "bytes": 266846,
+      "sha256": "d9f10944608f25b0af0ac9c18cd50197fb44dc42d73cd065f11db9265dcff3db"
+    }
+  ]
+}

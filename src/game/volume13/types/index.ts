@@ -528,6 +528,42 @@ export interface V13Ch8ContentState {
   recentLogs: string[];
 }
 
+export type V13HiddenMapId =
+  | 'XIII-H01'
+  | 'XIII-H02'
+  | 'XIII-H03'
+  | 'XIII-H04'
+  | 'XIII-H05'
+  | 'XIII-H06'
+  | 'XIII-H07'
+  | 'XIII-H08';
+
+export interface V13Ch9HiddenContentState {
+  initialized: boolean;
+  activeHiddenMapId: V13HiddenMapId | null;
+  unlockedHiddenMapIds: V13HiddenMapId[];
+  clearedHiddenMapIds: V13HiddenMapId[];
+  completedHiddenNodeIds: string[];
+  completedHiddenQuestChainIds: string[];
+  triggeredHiddenMapEventIds: string[];
+  clearedHiddenBossIds: string[];
+  emperorInheritances: {
+    huangCompleted: boolean;
+    yeCompleted: boolean;
+    chuCompleted: boolean;
+    triEmperorResonanceCompleted: boolean;
+  };
+  primordialHiddenResearch: {
+    stoneJarSecretCompleted: boolean;
+    copperCoffinDreamCompleted: boolean;
+    namelessHometownCompleted: boolean;
+  };
+  longevityHallPreconditionUnlocked: boolean;
+  optionalSinkClaims: Record<string, number>;
+  lastOfflineSettledAt: number | null;
+  recentLogs: string[];
+}
+
 export interface V13QuarantineRecord {
   quarantined: boolean;
   reason: string | null;
@@ -630,6 +666,10 @@ export interface Volume13State {
     unlockedAchievements: string[];
     grantedTitles?: string[];
     horizontalGrowth?: V13HorizontalGrowthMetrics;
+    /** D93: Cumulative transcend_mark tier granted across endings (Guardian=2, True=4, Longevity=6; never claws back legacy excess) */
+    endingRewardCumulativeTranscendMark?: number;
+    legacyExcessEndingRewardPreserved?: boolean;
+    legacyExcessEndingRewardAmount?: number;
   };
   combatTransient: V13CombatTransientState;
   uiPreferences: V13UiPreferencesState;
@@ -641,6 +681,7 @@ export interface Volume13State {
   ch6Content?: V13Ch6ContentState;
   ch7Content?: V13Ch7ContentState;
   ch8Content?: V13Ch8ContentState;
+  ch9HiddenContent?: V13Ch9HiddenContentState;
   quarantine?: V13QuarantineRecord;
 }
 

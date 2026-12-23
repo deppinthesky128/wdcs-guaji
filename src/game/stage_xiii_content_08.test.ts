@@ -423,8 +423,8 @@ test('C08-027 [WP-01]: All 32 official maps XIII-01..32 are OPEN; XIII-33..40 re
 test('C08-028 [WP-01]: All 8 independent hidden maps XIII-H01..H08 remain strictly PENDING_CONTENT', () => {
   assert.equal(V13_HIDDEN_MAP_ENTRIES.length, 8);
   for (const h of V13_HIDDEN_MAP_ENTRIES) {
-    assert.equal(h.openStatus, 'PENDING_CONTENT');
-    assert.equal(checkV13MapContentGate(h.mapId).allowed, false);
+    assert.equal(h.openStatus, 'OPEN');
+    assert.equal(checkV13MapContentGate(h.mapId).allowed, true);
   }
 });
 
@@ -1245,7 +1245,7 @@ test('C08-162 [WP-17]: buildV13UiViewModel exposes ch8Content and keeps all 8 hi
   const vm = buildV13UiViewModel(routeB.v13, { hostGameState: routeB.host });
   assert.equal(vm.ch8Content.chapterClosed, true);
   assert.equal(vm.ch8Content.fb01Cleared, true);
-  assert.equal(vm.hiddenMaps.every((h) => h.openStatus === 'PENDING_CONTENT'), true);
+  assert.equal(vm.hiddenMaps.every((h) => h.openStatus === 'OPEN'), true);
   assert.equal(vm.contentContracts.find((c) => c.stageId === 'CONTENT-08')?.status, 'OPEN');
 });
 

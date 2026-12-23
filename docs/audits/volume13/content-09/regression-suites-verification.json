@@ -1,0 +1,42 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "suites": {
+    "test:v13-gates": {
+      "pass": 1850,
+      "total": 1850,
+      "fail": 0,
+      "passed": true
+    },
+    "test:save-safety": {
+      "pass": 17,
+      "total": 17,
+      "fail": 0,
+      "passed": true
+    },
+    "test:historical-baselines": {
+      "pass": 1,
+      "total": 1,
+      "fail": 0,
+      "passed": true
+    },
+    "stage_xii_closure_precheck": {
+      "pass": 6,
+      "total": 6,
+      "fail": 0,
+      "passed": true
+    },
+    "test:current-gates": {
+      "pass": 281,
+      "total": 300,
+      "baselineMatch": true,
+      "passed": true
+    },
+    "npm test": {
+      "pass": 368,
+      "total": 405,
+      "baselineMatch": true,
+      "passed": true
+    }
+  },
+  "passed": true
+}

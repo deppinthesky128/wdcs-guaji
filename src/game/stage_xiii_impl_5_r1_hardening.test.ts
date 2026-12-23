@@ -558,14 +558,14 @@ test('R1-25 [WP-04/D30]: Actions 03 & 04 ENTER_MAP and EXPLORE_NODE strictly blo
   const beforeDaoOrigin = host.volume13!.currencies.dao_origin;
   const r3 = dispatchV13HostDomainAction(host, {
     type: 'ENTER_MAP',
-    mapId: 'XIII-H01',
+    mapId: 'RW01',
     txId: 'tx_act_03',
     timestamp: 1700000001002,
   });
   const r4 = dispatchV13HostDomainAction(host, {
     type: 'EXPLORE_NODE',
-    mapId: 'XIII-H01',
-    nodeId: 'N_XIII_H01_01',
+    mapId: 'RW01',
+    nodeId: 'N_RW01_01',
     isOnline: true,
     txId: 'tx_act_04',
     timestamp: 1700000001003,
@@ -772,7 +772,7 @@ test('R1-32 [WP-04/D30]: Actions 23/24/25 AUTOMATION, COMBAT_COUNTER_OR_FB01, RE
   const r24 = dispatchV13HostDomainAction(host, {
     type: 'COMBAT_COUNTER_OR_FB01',
     mode: 'enter_map_combat',
-    mapId: 'XIII-H01',
+    mapId: 'RW01',
   });
   assert.equal(r24.ok, false);
   assert.equal(r24.domainService, 'v13HostCombatAdapter.startHostV13CombatOnMap');
@@ -936,7 +936,7 @@ test('R1-38 [WP-05]: Automation tick on PENDING_CONTENT map is strictly blocked 
   const host = makeEnteredHost({ authorityTier: 'Q12' });
   const res = runV13AutomationTick(
     host.volume13!,
-    { enabled: true, exploreStrategy: 'SAFE_LOW_RISK', authorityStrategy: 'MANUAL_ONLY', targetMapId: 'XIII-H01' },
+    { enabled: true, exploreStrategy: 'SAFE_LOW_RISK', authorityStrategy: 'MANUAL_ONLY', targetMapId: 'RW01' },
     { nowMs: 1700000004000, isOnline: true, playerHpPct: 100, authorityEnergyPct: 100, bossCounterWindowActive: false, domainActive: false }
   );
   assert.equal(res.ok, false);
@@ -973,9 +973,9 @@ test('R1-40 [WP-02/D28]: quarantineReadOnly blocks all mutating domain actions t
 test('R1-41 [WP-01/D27]: Hidden maps XIII-H01..H08 return PENDING_CONTENT (not ERR_FORBIDDEN_MAP_ID) and zero rewards', () => {
   for (const h of V13_HIDDEN_MAP_ENTRIES) {
     const gate = checkV13MapContentGate(h.mapId);
-    assert.equal(gate.allowed, false);
-    assert.equal(gate.status, 'PENDING_CONTENT');
-    assert.equal(gate.rewardMintingAllowed, false);
+    assert.equal(gate.allowed, true);
+    assert.equal(gate.status, 'OPEN');
+    assert.equal(gate.rewardMintingAllowed, true);
   }
 });
 

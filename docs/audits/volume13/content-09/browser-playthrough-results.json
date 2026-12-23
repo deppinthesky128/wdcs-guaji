@@ -1,0 +1,144 @@
+{
+  "verifiedAt": "2026-12-23T14:38:00.980Z",
+  "stage": "XIII-CONTENT-09",
+  "distServedOverHttp": true,
+  "browserEngine": "chromium-161.0.8219.4",
+  "seededFromGenuineCh8TerminalSaves": true,
+  "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE",
+  "allPassed": true,
+  "failedChecks": [],
+  "desktopRouteB": {
+    "viewport": "1440x900",
+    "passed": true,
+    "clearedHiddenMaps": 8,
+    "clearedNodes": 96,
+    "emperorStatusAfter": "荒:✓ 叶:✓ 楚:✓ 共鸣:✓",
+    "emperorStatusReload": "荒:✓ 叶:✓ 楚:✓ 共鸣:✓",
+    "longevityPrereqAfter": "已铭刻前置成就",
+    "longevityPrereqReload": "已铭刻前置成就",
+    "rwBadgeAfter": "重构世界 RW01–RW06：未开放",
+    "elBadgeAfter": "万古长生结局：严格封锁",
+    "horizontalOverflowBeforeReloadPx": 0,
+    "horizontalOverflowAfterReloadPx": 0,
+    "persistedStorageKeyCount": 4,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "timeline": [
+      {
+        "step": "ch9_entry",
+        "rwBadge": "重构世界 RW01–RW06：未开放",
+        "elBadge": "万古长生结局：严格封锁"
+      },
+      {
+        "step": "cleared_XIII-H01"
+      },
+      {
+        "step": "cleared_XIII-H02"
+      },
+      {
+        "step": "cleared_XIII-H03"
+      },
+      {
+        "step": "cleared_XIII-H04"
+      },
+      {
+        "step": "cleared_XIII-H05"
+      },
+      {
+        "step": "cleared_XIII-H06"
+      },
+      {
+        "step": "cleared_XIII-H07"
+      },
+      {
+        "step": "cleared_XIII-H08"
+      }
+    ],
+    "screenshots": [
+      "screenshots/01-desktop-1440x900-ch9-entry.png",
+      "screenshots/02-desktop-1440x900-h01-cleared.png",
+      "screenshots/03-desktop-1440x900-all-8-hidden-maps-cleared.png",
+      "screenshots/04-desktop-1440x900-after-reload.png"
+    ]
+  },
+  "desktopRouteA": {
+    "viewport": "1440x900",
+    "passed": true,
+    "rwBadge": "重构世界 RW01–RW06：未开放",
+    "elBadge": "万古长生结局：严格封锁",
+    "horizontalOverflowPx": 0,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "screenshots": [
+      "screenshots/05-desktop-1440x900-guardian-route.png"
+    ]
+  },
+  "mobileRouteB": {
+    "viewport": "390x844",
+    "passed": true,
+    "horizontalOverflowBeforeReloadPx": 0,
+    "horizontalOverflowAfterReloadPx": 0,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "screenshots": [
+      "screenshots/06-mobile-390x844-ch9-entry.png",
+      "screenshots/07-mobile-390x844-after-reload.png"
+    ]
+  },
+  "responsiveViewports": [
+    {
+      "name": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "horizontalOverflowPx": 0,
+      "errorCount": 0,
+      "screenshot": "screenshots/viewport-1440x900.png",
+      "passed": true
+    },
+    {
+      "name": "laptop_1280x800",
+      "width": 1280,
+      "height": 800,
+      "horizontalOverflowPx": 0,
+      "errorCount": 0,
+      "screenshot": "screenshots/viewport-1280x800.png",
+      "passed": true
+    },
+    {
+      "name": "tablet_landscape_1024x768",
+      "width": 1024,
+      "height": 768,
+      "horizontalOverflowPx": 0,
+      "errorCount": 0,
+      "screenshot": "screenshots/viewport-1024x768.png",
+      "passed": true
+    },
+    {
+      "name": "tablet_portrait_768x1024",
+      "width": 768,
+      "height": 1024,
+      "horizontalOverflowPx": 0,
+      "errorCount": 0,
+      "screenshot": "screenshots/viewport-768x1024.png",
+      "passed": true
+    },
+    {
+      "name": "mobile_large_430x932",
+      "width": 430,
+      "height": 932,
+      "horizontalOverflowPx": 0,
+      "errorCount": 0,
+      "screenshot": "screenshots/viewport-430x932.png",
+      "passed": true
+    },
+    {
+      "name": "mobile_standard_390x844",
+      "width": 390,
+      "height": 844,
+      "horizontalOverflowPx": 0,
+      "errorCount": 0,
+      "screenshot": "screenshots/viewport-390x844.png",
+      "passed": true
+    }
+  ]
+}

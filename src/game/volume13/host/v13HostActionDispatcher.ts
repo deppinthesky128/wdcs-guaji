@@ -251,6 +251,14 @@ import {
 import type { V13WorldDevelopmentActionType } from '../domain/worldReconstruction/worldRegistry';
 import type { V13WorldId } from '../domain/worldReconstruction/worldRegistry';
 import { settlePassiveReconstructedWorlds } from '../domain/worldReconstruction/worldSettlementService';
+import {
+  unlockAndEnterHiddenMap,
+  exploreHiddenMapNode,
+  triggerCh9HiddenEvent,
+  challengeHiddenMapBoss,
+  completeHiddenQuestChain,
+} from '../content/ch9/ch9HiddenEngine';
+import type { V13HiddenMapId } from '../types';
 import { selectAndCommitEndingAtomic } from '../domain/endings/endingService';
 import type { V13CanonicalEndingId } from '../domain/endings/endingRegistry';
 import type { V13CombatPlayerProfile } from '../combat/types';
@@ -713,7 +721,12 @@ export type V13HostDomainAction =
   | { readonly type: 'CH8_TRIGGER_HIDDEN_EVENT'; readonly eventId: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'CH8_RUN_REPEATABLE_EVENT'; readonly eventId: string; readonly cycleKey: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'CH8_SPEND_OPTIONAL_SINK'; readonly sinkId: string; readonly txId: string; readonly timestamp: number }
-  | { readonly type: 'CH8_SETTLE_OFFLINE'; readonly elapsedMs: number; readonly strategy?: V13AutoExploreStrategyId; readonly txId: string; readonly timestamp: number };
+  | { readonly type: 'CH8_SETTLE_OFFLINE'; readonly elapsedMs: number; readonly strategy?: V13AutoExploreStrategyId; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH9_ENTER_HIDDEN_MAP'; readonly mapId: V13HiddenMapId; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH9_EXPLORE_NODE'; readonly nodeId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH9_TRIGGER_HIDDEN_EVENT'; readonly eventId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH9_CHALLENGE_BOSS'; readonly mapId: V13HiddenMapId; readonly presetId?: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH9_COMPLETE_QUEST_CHAIN'; readonly mapId: V13HiddenMapId; readonly txId: string; readonly timestamp: number };
 
 export interface V13HostDomainActionResult {
   readonly ok: boolean;
@@ -2756,6 +2769,31 @@ export function dispatchV13HostDomainAction(
       const r = settleCh8Offline(v13, { elapsedMs: action.elapsedMs, strategy: action.strategy, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.settleCh8Offline', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_OFFLINE', r.errorDetail ?? undefined) };
       return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.settleCh8Offline', buildV13UserFeedback('OK', r.summary ?? '第八篇离线结算完成'), opts.hostPersistenceAdapter, { effectiveMs: r.effectiveMs, cappedAt24h: r.cappedAt24h });
+    }
+    case 'CH9_ENTER_HIDDEN_MAP': {
+      const r = unlockAndEnterHiddenMap(v13, { mapId: action.mapId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch9HiddenEngine.unlockAndEnterHiddenMap', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH9_ENTER', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch9HiddenEngine.unlockAndEnterHiddenMap', buildV13UserFeedback('OK', r.summary ?? '已进入隐藏秘境'), opts.hostPersistenceAdapter);
+    }
+    case 'CH9_EXPLORE_NODE': {
+      const r = exploreHiddenMapNode(v13, { nodeId: action.nodeId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch9HiddenEngine.exploreHiddenMapNode', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH9_NODE', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch9HiddenEngine.exploreHiddenMapNode', buildV13UserFeedback('OK', r.summary ?? '已完成隐藏节点'), opts.hostPersistenceAdapter);
+    }
+    case 'CH9_TRIGGER_HIDDEN_EVENT': {
+      const r = triggerCh9HiddenEvent(v13, { eventId: action.eventId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch9HiddenEngine.triggerCh9HiddenEvent', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH9_HE', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch9HiddenEngine.triggerCh9HiddenEvent', buildV13UserFeedback('OK', r.summary ?? '已触发隐藏事件'), opts.hostPersistenceAdapter);
+    }
+    case 'CH9_CHALLENGE_BOSS': {
+      const r = challengeHiddenMapBoss(hostState, { mapId: action.mapId, presetId: action.presetId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch9HiddenEngine.challengeHiddenMapBoss', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH9_BOSS', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch9HiddenEngine.challengeHiddenMapBoss', buildV13UserFeedback('OK', r.summary ?? '击败秘境首领'), opts.hostPersistenceAdapter, { telemetry: r.telemetry });
+    }
+    case 'CH9_COMPLETE_QUEST_CHAIN': {
+      const r = completeHiddenQuestChain(v13, { mapId: action.mapId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch9HiddenEngine.completeHiddenQuestChain', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH9_HQ', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch9HiddenEngine.completeHiddenQuestChain', buildV13UserFeedback('OK', r.summary ?? '完成隐藏任务链'), opts.hostPersistenceAdapter);
     }
   }
 }

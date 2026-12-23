@@ -1,0 +1,22 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "stageId": "XIII-CONTENT-09",
+  "allPassed": true,
+  "passedSubGateCount": 27,
+  "totalSubGateCount": 27,
+  "failedSubGates": [],
+  "statusFlags": {
+    "v13Content09RuntimeVerified": true,
+    "v13HiddenMapsRuntimeVerified": true,
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "reconstructedWorldsUnactivated": true,
+    "eternalLongevityBlocked": true,
+    "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE"
+  },
+  "negativeControlsSummary": {
+    "totalControls": 27,
+    "passedControls": 27,
+    "allNegativeControlsPassed": true
+  }
+}

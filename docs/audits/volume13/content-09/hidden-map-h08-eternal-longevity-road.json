@@ -1,0 +1,48 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "map": {
+    "mapId": "XIII-H08",
+    "name": "万古长生殿",
+    "linkedChapter": 8,
+    "requiredStage": "T12",
+    "requiredPermission": "Q11",
+    "prerequisiteHiddenMapIds": [
+      "XIII-H04",
+      "XIII-H06",
+      "XIII-H07"
+    ],
+    "requiredForNormalMainline": false,
+    "nodeCount": 16,
+    "bossId": "HC08",
+    "bossDisplayTitle": "长生守望者",
+    "bossTargetTier": "G5",
+    "questChainId": "HQ-H08",
+    "questChainName": "万古长生殿·隐藏结局前置铭刻",
+    "canonRole": "LONGEVITY_PREREQ_ONLY",
+    "killableEmperorBody": false,
+    "duplicatesFb01OrQ12OrE072": false,
+    "unlocksEternalLongevityDirectly": false,
+    "themeSummary": "仅解锁万古长生隐藏结局前置成就铭刻；因六大重构世界未开放，eternal_longevity 结局仍严格封锁。"
+  },
+  "nodeCount": 16,
+  "bossTelemetry": {
+    "mapId": "XIII-H08",
+    "bossId": "HC08",
+    "bossDisplayTitle": "长生守望者",
+    "victory": true,
+    "ttkSec": 101,
+    "activeDamageTimeSec": 75,
+    "mechanismWaitTimeSec": 26,
+    "phaseTransitionTimeSec": 24,
+    "phasesTriggered": 3,
+    "phaseSkipDetected": false,
+    "minAttackIntervalObserved": 0.935,
+    "nonRecursiveChaseEnforced": true,
+    "finiteSafe": true,
+    "firstClearAwarded": true,
+    "killableEmperorBody": false
+  },
+  "clearedInRouteA": true,
+  "clearedInRouteB": true,
+  "passed": true
+}

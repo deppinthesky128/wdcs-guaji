@@ -1,0 +1,46 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "map": {
+    "mapId": "XIII-H07",
+    "name": "无名者的故乡",
+    "linkedChapter": 7,
+    "requiredStage": "T10",
+    "requiredPermission": "Q10",
+    "prerequisiteHiddenMapIds": [
+      "XIII-H05"
+    ],
+    "requiredForNormalMainline": false,
+    "nodeCount": 14,
+    "bossId": "HC07",
+    "bossDisplayTitle": "无名岁月残念",
+    "bossTargetTier": "G5",
+    "questChainId": "HQ-H07",
+    "questChainName": "无名故乡·原初核心终极考据",
+    "canonRole": "PRIMORDIAL_SECRET_RESEARCH",
+    "killableEmperorBody": false,
+    "duplicatesFb01OrQ12OrE072": false,
+    "unlocksEternalLongevityDirectly": false,
+    "themeSummary": "承接石罐实证，追索无名病者旧日岁月残念（非真身可击杀），完成原初核心研究。"
+  },
+  "nodeCount": 14,
+  "bossTelemetry": {
+    "mapId": "XIII-H07",
+    "bossId": "HC07",
+    "bossDisplayTitle": "无名岁月残念",
+    "victory": true,
+    "ttkSec": 101,
+    "activeDamageTimeSec": 75,
+    "mechanismWaitTimeSec": 26,
+    "phaseTransitionTimeSec": 24,
+    "phasesTriggered": 3,
+    "phaseSkipDetected": false,
+    "minAttackIntervalObserved": 0.935,
+    "nonRecursiveChaseEnforced": true,
+    "finiteSafe": true,
+    "firstClearAwarded": true,
+    "killableEmperorBody": false
+  },
+  "clearedInRouteA": true,
+  "clearedInRouteB": true,
+  "passed": true
+}

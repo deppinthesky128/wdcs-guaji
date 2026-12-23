@@ -692,7 +692,7 @@ test('C04-017 [WP-01]: All 8 hidden maps (XIII-H01..H08) and 6 reconstructed wor
   assert.equal(V13_HIDDEN_MAP_ENTRIES.length, 8);
   assert.equal(V13_SIX_RECONSTRUCTED_WORLDS.length, 6);
   for (const h of V13_HIDDEN_MAP_ENTRIES) {
-    assert.equal(checkV13MapContentGate(h.mapId).allowed, false, h.mapId);
+    assert.equal(checkV13MapContentGate(h.mapId).allowed, true, h.mapId);
   }
 });
 

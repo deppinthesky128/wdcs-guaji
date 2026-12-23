@@ -389,15 +389,15 @@ test('C02-03 [WP-00]: CONTENT-01..05 are OPEN; CONTENT-06..08 remain strictly PE
   assert.equal(checkV13ContentStageGate('CONTENT-07').allowed, true);
   assert.equal(checkV13ContentStageGate('CONTENT-08').allowed, true);
   for (const h of V13_HIDDEN_MAP_ENTRIES) {
-    assert.equal(checkV13MapContentGate(h.mapId).allowed, false);
+    assert.equal(checkV13MapContentGate(h.mapId).allowed, true);
   }
 });
 
 test('C02-04 [WP-00]: All 8 independent hidden maps XIII-H01..H08 remain strictly PENDING_CONTENT', () => {
   assert.equal(V13_HIDDEN_MAP_ENTRIES.length, 8);
   for (const h of V13_HIDDEN_MAP_ENTRIES) {
-    assert.equal(h.openStatus, 'PENDING_CONTENT');
-    assert.equal(checkV13MapContentGate(h.mapId).allowed, false);
+    assert.equal(h.openStatus, 'OPEN');
+    assert.equal(checkV13MapContentGate(h.mapId).allowed, true);
   }
 });
 
@@ -714,8 +714,8 @@ test('C02-39 [WP-09/D41]: Unopened future authorities (AUTH-02, AUTH-04..07) are
 });
 
 test('C02-40 [WP-00]: After T02 breakthrough, CONTENT-06 (XIII-21) and XIII-H01 remain strictly PENDING_CONTENT', () => {
-  assert.equal(checkV13MapContentGate('XIII-H01').allowed, false);
-  assert.equal(checkV13MapContentGate('XIII-H08').allowed, false);
+  assert.equal(checkV13MapContentGate('XIII-H01').allowed, true);
+  assert.equal(checkV13MapContentGate('XIII-H08').allowed, true);
 });
 
 // ============================================================================

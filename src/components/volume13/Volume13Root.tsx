@@ -125,6 +125,7 @@ export const Volume13Root: React.FC<Volume13RootProps> = ({
           {ctrl.activePage === 'worlds_atlas' && (
             <V13WorldsAtlasPage
               vm={ctrl.viewModel}
+              v13State={ctrl.state}
               onDispatchAction={ctrl.dispatchDomainAction}
             />
           )}

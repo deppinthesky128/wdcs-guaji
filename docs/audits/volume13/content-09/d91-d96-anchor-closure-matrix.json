@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "anchors": [
+    {
+      "id": "D91",
+      "status": "CLOSED",
+      "passed": true
+    },
+    {
+      "id": "D92",
+      "status": "CLOSED",
+      "passed": true
+    },
+    {
+      "id": "D93",
+      "status": "CLOSED",
+      "passed": true
+    },
+    {
+      "id": "D94",
+      "status": "CLOSED",
+      "passed": true
+    },
+    {
+      "id": "D95",
+      "status": "CLOSED",
+      "passed": true
+    },
+    {
+      "id": "D96",
+      "status": "CLOSED",
+      "passed": true
+    }
+  ],
+  "allClosed": true
+}

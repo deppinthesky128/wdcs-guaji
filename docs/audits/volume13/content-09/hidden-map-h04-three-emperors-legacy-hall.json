@@ -1,0 +1,48 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "map": {
+    "mapId": "XIII-H04",
+    "name": "三帝论道之地",
+    "linkedChapter": 7,
+    "requiredStage": "T09",
+    "requiredPermission": "Q10",
+    "prerequisiteHiddenMapIds": [
+      "XIII-H01",
+      "XIII-H02",
+      "XIII-H03"
+    ],
+    "requiredForNormalMainline": false,
+    "nodeCount": 12,
+    "bossId": "HC04",
+    "bossDisplayTitle": "三道共鸣",
+    "bossTargetTier": "G4",
+    "questChainId": "HQ-H04",
+    "questChainName": "三帝论道·三意合鸣之证",
+    "canonRole": "DAO_INTENT_TESTAMENT_ONLY",
+    "killableEmperorBody": false,
+    "duplicatesFb01OrQ12OrE072": false,
+    "unlocksEternalLongevityDirectly": false,
+    "themeSummary": "须集齐荒、叶、楚三帝道意传承方可开启，验证三道共鸣并签发三帝道意权威凭证。"
+  },
+  "nodeCount": 12,
+  "bossTelemetry": {
+    "mapId": "XIII-H04",
+    "bossId": "HC04",
+    "bossDisplayTitle": "三道共鸣",
+    "victory": true,
+    "ttkSec": 107,
+    "activeDamageTimeSec": 81,
+    "mechanismWaitTimeSec": 26,
+    "phaseTransitionTimeSec": 24,
+    "phasesTriggered": 3,
+    "phaseSkipDetected": false,
+    "minAttackIntervalObserved": 0.943,
+    "nonRecursiveChaseEnforced": true,
+    "finiteSafe": true,
+    "firstClearAwarded": true,
+    "killableEmperorBody": false
+  },
+  "clearedInRouteA": true,
+  "clearedInRouteB": true,
+  "passed": true
+}

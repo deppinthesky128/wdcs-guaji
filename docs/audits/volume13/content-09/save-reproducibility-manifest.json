@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "count": 6,
+  "saves": [
+    {
+      "file": "saves/save-ch8-route-a-guardian-entry.json",
+      "bytes": 201673,
+      "sha256": "d9d3eff760ff3221d903f91189477057f115d146fb4b75f6d5e7fed74126c6ad"
+    },
+    {
+      "file": "saves/save-ch8-route-b-true-ending-entry.json",
+      "bytes": 208953,
+      "sha256": "ccfefd6ecc2c8604470ced24cb37fd6ba5d11d740ce21afc4ed4d9d9a0596b61"
+    },
+    {
+      "file": "saves/save-ch9-route-a-guardian-8-hidden-cleared.json",
+      "bytes": 214930,
+      "sha256": "a39cc4f6160cbf42f0dca46d08c526a91116419703adf9b7f427dbdb9a79b12c"
+    },
+    {
+      "file": "saves/save-ch9-route-b-true-ending-8-hidden-cleared.json",
+      "bytes": 222442,
+      "sha256": "a4e8f781cb91a1c2247dd7e7b92d7e6a9c1ac5eb0bc9a8fc526710e0f32a4bd0"
+    },
+    {
+      "file": "saves/save-ch9-route-c-d93-tiered-reload.json",
+      "bytes": 208482,
+      "sha256": "4a9f1970bf9a50e50a1d75a51b9fde3e136e704d749bc5a2069c89f3ace1010c"
+    },
+    {
+      "file": "saves/save-ch9-route-c-legacy-excess-no-clawback.json",
+      "bytes": 659,
+      "sha256": "cc44c1126116c44eada5485bd3b95c9a52d3f9acbc5612b02eaa7575095c9f94"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "mediansByClass": {
+    "CURRENT_LEGAL_BUILD": 477,
+    "ISOLATED_FROZEN_G7": 188,
+    "POST_CONTENT09_LEGAL_BUILD": 201,
+    "POST_CONTENT10_PENDING": null
+  },
+  "g6TargetEnvelopeSec": [
+    420,
+    660
+  ],
+  "g7FrozenReferenceMedianSec": 188,
+  "rootCauseSummary": "CONTENT-08-R1中G7中位数566s并非战斗内核数值漂移，而是buildCh8Fb01CombatProfile将尚未开放D10/A5/T3融合研究/隐藏传承的Ch8现役合法构筑(CURRENT_LEGAL_BUILD)错误归类为G7；独立冻结G7基准(ISOLATED_FROZEN_G7)在正式fb01Engine下中位数严格为188.0s，与IMPL-3-R1(188s)完全一致。",
+  "historicalComparison": {
+    "r2G7MedianSec": 206.5,
+    "impl3R1G7MedianSec": 188,
+    "content09IsolatedFrozenG7MedianSec": 188,
+    "content09PostContent09LegalG7MedianSec": 201,
+    "content09CurrentLegalG6MedianSec": 477,
+    "speedupPost09VsG6": 2.37
+  }
+}

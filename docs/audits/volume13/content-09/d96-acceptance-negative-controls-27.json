@@ -1,0 +1,224 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "totalControls": 27,
+  "passedControls": 27,
+  "allNegativeControlsPassed": true,
+  "results": [
+    {
+      "id": "NC-C09-01",
+      "mutatedField": "d91CombatAuthorityVerified",
+      "description": "D91 combat authority verification fails",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-02",
+      "mutatedField": "d91G6WithinEnvelope",
+      "description": "D91 G6 median outside 420-660s envelope",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-03",
+      "mutatedField": "d91G7EvaluatedAgainstFrozenBenchmark",
+      "description": "D91 G7 conflated with G6 target instead of frozen benchmark",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-04",
+      "mutatedField": "d91FourBuildClassesSeparated",
+      "description": "D91 fails to separate 4 build classes",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-05",
+      "mutatedField": "d92Matrix2562Complete",
+      "description": "D92 matrix row count != 2562",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-06",
+      "mutatedField": "d92Fb01P5SafeguardVerified",
+      "description": "D92 FB01 P5 energy safeguard timeline missing",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-07",
+      "mutatedField": "d92ZeroFabricatedPassOnBlocked",
+      "description": "D92 fabricates official pass on blocked RW boss",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-08",
+      "mutatedField": "d93EndingCumulativeTieringVerified",
+      "description": "D93 ending reward cumulative tiering fails",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-09",
+      "mutatedField": "d93LegacyExcessPreservedNoClawback",
+      "description": "D93 legacy excess ending reward clawed back",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-10",
+      "mutatedField": "d94ThreeIndependentRoutesPassed",
+      "description": "D94 3-route hidden playthrough fails or cross-contaminates",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-11",
+      "mutatedField": "d95V12ClosureSevenOfSeven",
+      "description": "D95 V12 full closure < 7/7",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-12",
+      "mutatedField": "d95RealmsLengthExactly30",
+      "description": "D95 REALMS.length !== 30",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-13",
+      "mutatedField": "hiddenMapsCountExactly8",
+      "description": "Hidden maps count != 8",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-14",
+      "mutatedField": "hiddenNodesCountExactly96AndTotal560",
+      "description": "Hidden nodes != 96 or total != 560",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-15",
+      "mutatedField": "hiddenQuestChainsCountExactly8",
+      "description": "Hidden quest chains != 8",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-16",
+      "mutatedField": "hiddenEventsCountExactly6AndTotal48",
+      "description": "Hidden events != 6 or total != 48",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-17",
+      "mutatedField": "hiddenBossesCountExactly8WithinFrozen61",
+      "description": "Hidden bosses duplicated outside frozen 61 registry",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-18",
+      "mutatedField": "hiddenBossTtkAllWithin90To240",
+      "description": "Hidden boss TTK out of 90-240s target envelope",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-19",
+      "mutatedField": "hiddenBossZeroPhaseSkipAndFinite",
+      "description": "Hidden boss phase skip or non-finite value detected",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-20",
+      "mutatedField": "canonProtectionZeroKillableEmperor",
+      "description": "Canon violation: killable emperor body detected",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-21",
+      "mutatedField": "h06ZeroFb01Q12E072Duplication",
+      "description": "H06 duplicates FB01/Q12/E072/transcend scripture",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-22",
+      "mutatedField": "h08EternalLongevityStrictlyBlocked",
+      "description": "H08 prematurely unlocks eternal_longevity ending",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-23",
+      "mutatedField": "reconstructedWorldsRw01To06Unactivated",
+      "description": "RW01..RW06 prematurely activated in CONTENT-09",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-24",
+      "mutatedField": "officialBuildPresetsStrictly6NoBp07",
+      "description": "Forbidden BP-07 build preset detected",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-25",
+      "mutatedField": "browserDesktopAndMobilePassed",
+      "description": "Desktop or Mobile browser E2E fails",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-26",
+      "mutatedField": "browserZeroConsoleAndPageErrors",
+      "description": "Browser console or uncaught page error detected",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    },
+    {
+      "id": "NC-C09-27",
+      "mutatedField": "statusFlagsHonestNotPrematureFinal",
+      "description": "Prematurely sets v13RuntimeVerified=true or fourLayerClosedLoopPassed=true",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "inheritances": [
+    "huang_emperor_dao_intent",
+    "ye_emperor_dao_intent",
+    "chu_emperor_dao_intent"
+  ],
+  "resonanceVerifiedInRouteB": true,
+  "verifiedInBrowserUi": "荒:✓ 叶:✓ 楚:✓ 共鸣:✓",
+  "passed": true
+}

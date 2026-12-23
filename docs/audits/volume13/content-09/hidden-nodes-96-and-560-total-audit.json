@@ -1,0 +1,18 @@
+{
+  "verifiedAt": "2026-12-23T14:42:56.250Z",
+  "mainlineNodesCh1ToCh8": 464,
+  "hiddenNodesCh9": 96,
+  "totalNodes": 560,
+  "expectedTotal": 560,
+  "perMapCounts": {
+    "XIII-H01": 10,
+    "XIII-H02": 10,
+    "XIII-H03": 10,
+    "XIII-H04": 12,
+    "XIII-H05": 12,
+    "XIII-H06": 12,
+    "XIII-H07": 14,
+    "XIII-H08": 16
+  },
+  "passed": true
+}
