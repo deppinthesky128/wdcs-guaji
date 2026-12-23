@@ -399,11 +399,11 @@ export const V13_CONTENT_INTEGRATION_CONTRACTS: readonly V13ContentStageContract
     nextChapterUnlockCondition: '完成T11后可合法经安全通道入XIII-32达成万古守望者结局；或完成T12原子突破(Q11)、于XIII-31击败FB01获Q12/D14/E072并在XIII-32抉择终局（RB24为独立可选挑战）',
     formalDataSources: Object.freeze(['FROZEN-01/content-registry.json', 'FROZEN-01/final-trial-contract.json', 'FROZEN-01/ending-registry.json']),
     targetSystems: Object.freeze(['fb01_hud', 'q12_atomic_commit', 'e072_zero_cost', 'hub_xiii_32', 'endings_panel', 'rb24_optional_trial']),
-    status: 'PENDING_CONTENT',
+    status: 'OPEN',
     hostWiringReady: true,
     uiSlotReady: true,
-    contentDelivered: false,
-    rewardMintingAllowed: false,
+    contentDelivered: true,
+    rewardMintingAllowed: true,
   },
 ]);
 

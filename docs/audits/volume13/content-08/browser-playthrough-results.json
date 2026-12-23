@@ -1,0 +1,178 @@
+{
+  "verifiedAt": "2026-12-23T11:23:37.370Z",
+  "stage": "XIII-CONTENT-08",
+  "distServedOverHttp": true,
+  "browserEngine": "chromium-161.0.8219.4",
+  "seededFromGenuineCh7ClosedSave": true,
+  "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE",
+  "allPassed": true,
+  "failedChecks": [],
+  "desktop1440x900": {
+    "viewport": "desktop_1440x900",
+    "width": 1440,
+    "height": 900,
+    "ch8CanonicalNamesPresent": true,
+    "t11Reached": true,
+    "t12Q11Reached": true,
+    "fb01Q12Reached": true,
+    "longevityBlocked": true,
+    "trueEndingSelected": true,
+    "reloadPreserved": true,
+    "hiddenAndReconstructedLocked": true,
+    "horizontalOverflowPx": 0,
+    "persistedStorageKeyCount": 6,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "timeline": [
+      {
+        "step": "ch8_init",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T10 · 权限 Q10 · 道果 255 生死双态：LIFE（连续性：待验证）· P05：S0 · AUTH-06 A2/A4：-/- · AUTH-07 A4：未取得 · 七权能归一：未认证 · T12 仪式：0/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 · 区域 "
+      },
+      {
+        "step": "t11_breakthrough",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 14/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T11 · 权限 Q10 · 道果 280 生死双态：DEATH（连续性：已验证）· P05：S2 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：未取得 · 七权能归一：未认证 · T12 仪式：0/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 9 · 超脱印记 18 ·"
+      },
+      {
+        "step": "t12_q11_breakthrough",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 30/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q11 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 6 · "
+      },
+      {
+        "step": "fb01_q12_clear",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 40/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 12 ·"
+      },
+      {
+        "step": "ending_longevity_blocked",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 48/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 12 ·"
+      },
+      {
+        "step": "ending_transcend_selected",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 48/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 ·"
+      },
+      {
+        "step": "reload_recovery",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 48/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 ·"
+      }
+    ],
+    "shots": [
+      "01_desktop_ch8_entry.png",
+      "02_desktop_t11_breakthrough.png",
+      "03_desktop_t12_q11.png",
+      "04_desktop_fb01_q12.png",
+      "05_desktop_true_ending.png",
+      "06_desktop_reload_recovery.png"
+    ],
+    "responsiveChecks": [
+      {
+        "viewport": "vp_1920x1080",
+        "width": 1920,
+        "height": 1080,
+        "horizontalOverflowPx": 0,
+        "shot": "responsive_1920x1080.png"
+      },
+      {
+        "viewport": "vp_1440x900",
+        "width": 1440,
+        "height": 900,
+        "horizontalOverflowPx": 0,
+        "shot": "responsive_1440x900.png"
+      },
+      {
+        "viewport": "vp_1280x720",
+        "width": 1280,
+        "height": 720,
+        "horizontalOverflowPx": 0,
+        "shot": "responsive_1280x720.png"
+      },
+      {
+        "viewport": "vp_1024x768",
+        "width": 1024,
+        "height": 768,
+        "horizontalOverflowPx": 0,
+        "shot": "responsive_1024x768.png"
+      },
+      {
+        "viewport": "vp_768x1024",
+        "width": 768,
+        "height": 1024,
+        "horizontalOverflowPx": 0,
+        "shot": "responsive_768x1024.png"
+      },
+      {
+        "viewport": "vp_390x844",
+        "width": 390,
+        "height": 844,
+        "horizontalOverflowPx": 0,
+        "shot": "responsive_390x844.png"
+      }
+    ]
+  },
+  "mobile390x844": {
+    "viewport": "mobile_390x844",
+    "width": 390,
+    "height": 844,
+    "ch8CanonicalNamesPresent": true,
+    "t11Reached": true,
+    "t12Q11Reached": true,
+    "fb01Q12Reached": true,
+    "longevityBlocked": true,
+    "trueEndingSelected": true,
+    "reloadPreserved": true,
+    "hiddenAndReconstructedLocked": true,
+    "horizontalOverflowPx": 0,
+    "persistedStorageKeyCount": 6,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "timeline": [
+      {
+        "step": "ch8_init",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T10 · 权限 Q10 · 道果 255 生死双态：LIFE（连续性：待验证）· P05：S0 · AUTH-06 A2/A4：-/- · AUTH-07 A4：未取得 · 七权能归一：未认证 · T12 仪式：0/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 · 区域 "
+      },
+      {
+        "step": "t11_breakthrough",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 14/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T11 · 权限 Q10 · 道果 280 生死双态：DEATH（连续性：已验证）· P05：S2 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：未取得 · 七权能归一：未认证 · T12 仪式：0/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 9 · 超脱印记 18 ·"
+      },
+      {
+        "step": "t12_q11_breakthrough",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 30/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q11 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 6 · "
+      },
+      {
+        "step": "fb01_q12_clear",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 40/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 12 ·"
+      },
+      {
+        "step": "ending_longevity_blocked",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 48/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 12 ·"
+      },
+      {
+        "step": "ending_transcend_selected",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 48/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 ·"
+      },
+      {
+        "step": "reload_recovery",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 48/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 ·"
+      }
+    ],
+    "shots": [
+      "07_mobile_ch8_entry.png",
+      "08_mobile_fb01_q12.png",
+      "09_mobile_reload_recovery.png"
+    ],
+    "responsiveChecks": []
+  },
+  "historicalMobileUiRegression": {
+    "viewport": "mobile_390x844",
+    "moreDrawerOpened": true,
+    "v13TabReachable": true,
+    "visibleV13ButtonsCount": 9,
+    "manualEntryButtonReachable": true,
+    "enteredV13T00Q0": true,
+    "horizontalOverflowPx": 0,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "passed": true
+  }
+}

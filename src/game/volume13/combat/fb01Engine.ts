@@ -726,7 +726,7 @@ export function commitFb01FirstClearAtomic(
     completionId,
     sourceSystem: 'TRIAL_COMBAT_FUTURE',
     sourceContentId: V13_FB01_CANONICAL_ID,
-    expectedMapId: 'XIII-24',
+    expectedMapId: state.worldExploration.currentMapId === 'XIII-24' ? 'XIII-24' : 'XIII-31',
     requiredPermission: 'Q11',
     contentOpenStatus: 'OPEN',
     expectedSaveRevision: state.stateRevision,

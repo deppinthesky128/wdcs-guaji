@@ -173,6 +173,33 @@ import {
   closeCh7Chapter,
   settleCh7Offline,
 } from '../content/ch7/ch7Engine';
+import {
+  initCh8Content,
+  enterCh8Map,
+  toggleCh8LifeDeathState,
+  verifyCh8ExistenceContinuity,
+  exploreCh8Node,
+  advanceCh8P05Proof,
+  unlockCh8Auth06Qualification,
+  claimCh8DfS11,
+  performCh8T11Breakthrough,
+  completeCh8FormlessStudy,
+  completeCh8Anchor04Ritual,
+  unlockCh8Auth07A4Qualification,
+  claimCh8DfS12Pre,
+  certifyCh8SevenAuthorityUnification,
+  advanceCh8T12RitualStage,
+  performCh8T12Breakthrough,
+  fightCh8Target,
+  runCh8Fb01EncounterAndCommit,
+  chooseCh8Ending,
+  completeCh8MainQuest,
+  completeCh8SideQuest,
+  triggerCh8HiddenEvent,
+  runCh8RepeatableEvent,
+  spendCh8OptionalSink,
+  settleCh8Offline,
+} from '../content/ch8/ch8Engine';
 import type { V13PrimordialResearchStage } from '../types';
 import type { V13Ch6MapId } from '../content/ch6/ch6ExplorationData';
 import { reconcileV13LegacyDaoOvercharge } from '../domain/dao/daoService';
@@ -661,7 +688,32 @@ export type V13HostDomainAction =
   | { readonly type: 'CH7_CLAIM_DF_S10'; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'CH7_PERFORM_T10_BREAKTHROUGH'; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'CH7_CLOSE_CHAPTER'; readonly txId: string; readonly timestamp: number }
-  | { readonly type: 'CH7_SETTLE_OFFLINE'; readonly elapsedMs: number; readonly strategy?: V13AutoExploreStrategyId; readonly txId: string; readonly timestamp: number };
+  | { readonly type: 'CH7_SETTLE_OFFLINE'; readonly elapsedMs: number; readonly strategy?: V13AutoExploreStrategyId; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_INIT'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_ENTER_MAP'; readonly mapId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_TOGGLE_LIFE_DEATH'; readonly targetState: 'LIFE' | 'DEATH'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_VERIFY_CONTINUITY'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_EXPLORE_NODE'; readonly nodeId: string; readonly isOffline?: boolean; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_ADVANCE_P05_PROOF'; readonly targetState: 'S1' | 'S2'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_UNLOCK_AUTH06_QUAL'; readonly tier: 2 | 4; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_CLAIM_DF_S11'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_PERFORM_T11_BREAKTHROUGH'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_COMPLETE_FORMLESS_STUDY'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_COMPLETE_ANCHOR04'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_UNLOCK_AUTH07_A4_QUAL'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_CLAIM_DF_S12_PRE'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_CERTIFY_UNIFICATION'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_ADVANCE_T12_RITUAL'; readonly stageId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_PERFORM_T12_BREAKTHROUGH'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_FIGHT_TARGET'; readonly targetId: string; readonly isBoss: boolean; readonly counterMode?: 'auto' | 'optimal' | 'uncountered' | 'wrong_counter'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_RUN_FB01_ENCOUNTER'; readonly isOnlineRealRun?: boolean; readonly cohort?: 'min' | 'std' | 'deep'; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_CHOOSE_ENDING'; readonly endingId: 'eternal_guardian' | 'transcend_all_worlds' | 'eternal_longevity'; readonly playerConfirmedSelection: boolean; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_COMPLETE_MAIN_QUEST'; readonly questId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_COMPLETE_SIDE_QUEST'; readonly questId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_TRIGGER_HIDDEN_EVENT'; readonly eventId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_RUN_REPEATABLE_EVENT'; readonly eventId: string; readonly cycleKey: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_SPEND_OPTIONAL_SINK'; readonly sinkId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CH8_SETTLE_OFFLINE'; readonly elapsedMs: number; readonly strategy?: V13AutoExploreStrategyId; readonly txId: string; readonly timestamp: number };
 
 export interface V13HostDomainActionResult {
   readonly ok: boolean;
@@ -2578,6 +2630,132 @@ export function dispatchV13HostDomainAction(
       const r = settleCh7Offline(v13, { elapsedMs: action.elapsedMs, strategy: action.strategy, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch7Engine.settleCh7Offline', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH7_OFFLINE', r.errorDetail ?? undefined) };
       return finalizeHostMutation(hostState, r.state, action.type, 'ch7Engine.settleCh7Offline', buildV13UserFeedback('OK', '第七篇离线结算已完成'), opts.hostPersistenceAdapter, { effectiveElapsedMs: r.effectiveElapsedMs, cappedAt24h: r.cappedAt24h });
+    }
+
+    case 'CH8_INIT': {
+      const r = initCh8Content(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.initCh8Content', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_INIT', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.initCh8Content', buildV13UserFeedback('OK', r.summary ?? '第八篇初始化完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_ENTER_MAP': {
+      const r = enterCh8Map(v13, { mapId: action.mapId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.enterCh8Map', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_ENTER_MAP', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.enterCh8Map', buildV13UserFeedback('OK', r.summary ?? '已切换第八篇地图'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_TOGGLE_LIFE_DEATH': {
+      const r = toggleCh8LifeDeathState(v13, { targetState: action.targetState, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.toggleCh8LifeDeathState', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_LD', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.toggleCh8LifeDeathState', buildV13UserFeedback('OK', r.summary ?? '已切换生死双态'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_VERIFY_CONTINUITY': {
+      const r = verifyCh8ExistenceContinuity(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.verifyCh8ExistenceContinuity', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_CONT', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.verifyCh8ExistenceContinuity', buildV13UserFeedback('OK', r.summary ?? '存在连续性验证完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_EXPLORE_NODE': {
+      const r = exploreCh8Node(v13, { nodeId: action.nodeId, isOffline: action.isOffline, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.exploreCh8Node', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_NODE', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.exploreCh8Node', buildV13UserFeedback('OK', r.summary ?? '节点探索完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_ADVANCE_P05_PROOF': {
+      const r = advanceCh8P05Proof(v13, { targetState: action.targetState, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.advanceCh8P05Proof', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_P05', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.advanceCh8P05Proof', buildV13UserFeedback('OK', r.summary ?? 'P05 推进完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_UNLOCK_AUTH06_QUAL': {
+      const r = unlockCh8Auth06Qualification(v13, { tier: action.tier, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.unlockCh8Auth06Qualification', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_AUTH06', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.unlockCh8Auth06Qualification', buildV13UserFeedback('OK', r.summary ?? 'AUTH-06 资格开放'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_CLAIM_DF_S11': {
+      const r = claimCh8DfS11(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.claimCh8DfS11', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_DFS11', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.claimCh8DfS11', buildV13UserFeedback('OK', r.summary ?? 'DF_S11 已领取'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_PERFORM_T11_BREAKTHROUGH': {
+      const r = performCh8T11Breakthrough(hostState, { txId: action.txId, timestamp: action.timestamp, hostPersistenceAdapter: opts.hostPersistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.performCh8T11Breakthrough', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_T11', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.performCh8T11Breakthrough', buildV13UserFeedback('OK', r.summary ?? 'T11 突破完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_COMPLETE_FORMLESS_STUDY': {
+      const r = completeCh8FormlessStudy(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.completeCh8FormlessStudy', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_FORMLESS', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.completeCh8FormlessStudy', buildV13UserFeedback('OK', r.summary ?? '无相研究完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_COMPLETE_ANCHOR04': {
+      const r = completeCh8Anchor04Ritual(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.completeCh8Anchor04Ritual', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_A04', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.completeCh8Anchor04Ritual', buildV13UserFeedback('OK', r.summary ?? 'ANCHOR-04 定锚完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_UNLOCK_AUTH07_A4_QUAL': {
+      const r = unlockCh8Auth07A4Qualification(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.unlockCh8Auth07A4Qualification', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_AUTH07', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.unlockCh8Auth07A4Qualification', buildV13UserFeedback('OK', r.summary ?? 'AUTH-07 A4 资格开放'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_CLAIM_DF_S12_PRE': {
+      const r = claimCh8DfS12Pre(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.claimCh8DfS12Pre', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_DFS12', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.claimCh8DfS12Pre', buildV13UserFeedback('OK', r.summary ?? 'DF_S12 已领取'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_CERTIFY_UNIFICATION': {
+      const r = certifyCh8SevenAuthorityUnification(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.certifyCh8SevenAuthorityUnification', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_UNIFY', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.certifyCh8SevenAuthorityUnification', buildV13UserFeedback('OK', r.summary ?? '七权能归一认证完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_ADVANCE_T12_RITUAL': {
+      const r = advanceCh8T12RitualStage(v13, { stageId: action.stageId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.advanceCh8T12RitualStage', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_RITUAL', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.advanceCh8T12RitualStage', buildV13UserFeedback('OK', r.summary ?? 'T12 仪式阶段完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_PERFORM_T12_BREAKTHROUGH': {
+      const r = performCh8T12Breakthrough(hostState, { txId: action.txId, timestamp: action.timestamp, hostPersistenceAdapter: opts.hostPersistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.performCh8T12Breakthrough', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_T12', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.performCh8T12Breakthrough', buildV13UserFeedback('OK', r.summary ?? 'T12 祭道之上突破完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_FIGHT_TARGET': {
+      const r = fightCh8Target(hostState, { targetId: action.targetId, isBoss: action.isBoss, counterMode: action.counterMode, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.fightCh8Target', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_FIGHT', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.fightCh8Target', buildV13UserFeedback('OK', r.summary ?? '战斗胜利'), opts.hostPersistenceAdapter, { telemetry: r.telemetry });
+    }
+    case 'CH8_RUN_FB01_ENCOUNTER': {
+      const r = runCh8Fb01EncounterAndCommit(hostState, { isOnlineRealRun: action.isOnlineRealRun, cohort: action.cohort, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.runCh8Fb01EncounterAndCommit', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_FB01', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.runCh8Fb01EncounterAndCommit', buildV13UserFeedback('OK', r.summary ?? 'FB01 挑战完成'), opts.hostPersistenceAdapter, { runResult: r.runResult, commitResult: r.commitResult });
+    }
+    case 'CH8_CHOOSE_ENDING': {
+      const r = chooseCh8Ending(v13, { endingId: action.endingId, playerConfirmedSelection: action.playerConfirmedSelection, txId: action.txId, timestamp: action.timestamp });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.chooseCh8Ending', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_ENDING', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.chooseCh8Ending', buildV13UserFeedback('OK', r.summary ?? '正式结局已提交'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_COMPLETE_MAIN_QUEST': {
+      const r = completeCh8MainQuest(v13, { questId: action.questId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.completeCh8MainQuest', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_MQ', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.completeCh8MainQuest', buildV13UserFeedback('OK', r.summary ?? '主线任务完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_COMPLETE_SIDE_QUEST': {
+      const r = completeCh8SideQuest(v13, { questId: action.questId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.completeCh8SideQuest', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_SQ', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.completeCh8SideQuest', buildV13UserFeedback('OK', r.summary ?? '支线任务完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_TRIGGER_HIDDEN_EVENT': {
+      const r = triggerCh8HiddenEvent(v13, { eventId: action.eventId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.triggerCh8HiddenEvent', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_HE', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.triggerCh8HiddenEvent', buildV13UserFeedback('OK', r.summary ?? '隐藏事件完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_RUN_REPEATABLE_EVENT': {
+      const r = runCh8RepeatableEvent(v13, { eventId: action.eventId, cycleKey: action.cycleKey, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.runCh8RepeatableEvent', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_RE', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.runCh8RepeatableEvent', buildV13UserFeedback('OK', r.summary ?? '重复事件完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_SPEND_OPTIONAL_SINK': {
+      const r = spendCh8OptionalSink(v13, { sinkId: action.sinkId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.spendCh8OptionalSink', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_SINK', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.spendCh8OptionalSink', buildV13UserFeedback('OK', r.summary ?? '可选消费完成'), opts.hostPersistenceAdapter);
+    }
+    case 'CH8_SETTLE_OFFLINE': {
+      const r = settleCh8Offline(v13, { elapsedMs: action.elapsedMs, strategy: action.strategy, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.settleCh8Offline', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_OFFLINE', r.errorDetail ?? undefined) };
+      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.settleCh8Offline', buildV13UserFeedback('OK', r.summary ?? '第八篇离线结算完成'), opts.hostPersistenceAdapter, { effectiveMs: r.effectiveMs, cappedAt24h: r.cappedAt24h });
     }
   }
 }

@@ -162,6 +162,7 @@ export interface V13BreakthroughPrerequisiteSpec {
   readonly openInContent05?: boolean;
   readonly openInContent06?: boolean;
   readonly openInContent07?: boolean;
+  readonly openInContent08?: boolean;
   readonly description: string;
 }
 
@@ -185,8 +186,8 @@ export const V13_BREAKTHROUGH_PREREQUISITES: Readonly<
   T08: { stage: 'T08', requiredMapId: 'XIII-24', requiredTrialOrInvestigationId: 'TRIAL:XIII-24_TRUE_SELF', openInImpl1: false, openInContent06: true, description: '第六篇XIII-24通关与唯一真我试炼完成' },
   T09: { stage: 'T09', requiredMapId: 'XIII-27', requiredTrialOrInvestigationId: 'TRIAL:XIII-27_FORMLESS', openInImpl1: false, openInContent07: true, description: '第七篇XIII-27通关与无相试炼完成' },
   T10: { stage: 'T10', requiredMapId: 'XIII-28', requiredTrialOrInvestigationId: 'TRIAL:XIII-28_PRIMAL', openInImpl1: false, openInContent07: true, description: '第七篇XIII-28通关与原初证明试炼完成' },
-  T11: { stage: 'T11', requiredMapId: 'XIII-29', requiredTrialOrInvestigationId: 'TRIAL:XIII-29_LIFE_DEATH', openInImpl1: false, description: '第七篇XIII-29通关与生死超脱试炼完成' },
-  T12: { stage: 'T12', requiredMapId: 'XIII-30', requiredTrialOrInvestigationId: 'TRIAL:XIII-30_UNIFY', requiredBossFirstClearId: 'RB23', requiresAuthUnifyCert: true, openInImpl1: false, description: 'XIII-30通关、七权归一认证与RB23合法首胜' },
+  T11: { stage: 'T11', requiredMapId: 'XIII-29', requiredTrialOrInvestigationId: 'TRIAL:XIII-29_LIFE_DEATH', openInImpl1: false, openInContent08: true, description: '第八篇XIII-29通关与生死超脱试炼完成' },
+  T12: { stage: 'T12', requiredMapId: 'XIII-30', requiredTrialOrInvestigationId: 'TRIAL:XIII-30_UNIFY', requiredBossFirstClearId: 'RB23', requiresAuthUnifyCert: true, openInImpl1: false, openInContent08: true, description: 'XIII-30通关、七权归一认证与RB23合法首胜' },
 });
 
 export interface V13PrerequisiteCheckResult {
@@ -216,8 +217,8 @@ export function validateV13BreakthroughPrerequisites(
     };
   }
 
-  // Unopened chapter content blocks formal player breakthrough (T01..T10 opened in CONTENT-01..07; T11..T12 remain closed)
-  if (!spec.openInImpl1 && !spec.openInContent01 && !spec.openInContent02 && !spec.openInContent03 && !spec.openInContent05 && !spec.openInContent06 && !spec.openInContent07 && !hasValidSeal) {
+  // Unopened chapter content blocks formal player breakthrough (T01..T12 opened in CONTENT-01..08)
+  if (!spec.openInImpl1 && !spec.openInContent01 && !spec.openInContent02 && !spec.openInContent03 && !spec.openInContent05 && !spec.openInContent06 && !spec.openInContent07 && !spec.openInContent08 && !hasValidSeal) {
     return {
       ok: false,
       errorCode: 'ERR_V13_BREAKTHROUGH_CONTENT_NOT_OPEN',
@@ -262,7 +263,8 @@ export function validateV13BreakthroughPrerequisites(
   // Verify boss first-clear voucher if required (e.g. RB23 for T12)
   if (
     spec.requiredBossFirstClearId &&
-    !v13.permanentClaims.bossFirstClear.includes(spec.requiredBossFirstClearId)
+    !v13.permanentClaims.bossFirstClear.includes(spec.requiredBossFirstClearId) &&
+    !v13.permanentClaims.bossFirstClear.includes(`CH8_BOSS_FIRST:${spec.requiredBossFirstClearId}`)
   ) {
     return {
       ok: false,

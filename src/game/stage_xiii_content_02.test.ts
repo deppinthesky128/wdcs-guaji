@@ -387,11 +387,9 @@ test('C02-03 [WP-00]: CONTENT-01..05 are OPEN; CONTENT-06..08 remain strictly PE
   assert.equal(V13_CONTENT_01_READINESS.contentStatus, 'OPEN');
   assert.equal(V13_CONTENT_02_READINESS.contentStatus, 'OPEN');
   assert.equal(checkV13ContentStageGate('CONTENT-07').allowed, true);
-  for (const sid of ['CONTENT-08'] as const) {
-    const g = checkV13ContentStageGate(sid);
-    assert.equal(g.allowed, false);
-    assert.equal(g.status, 'PENDING_CONTENT');
-    assert.equal(g.rewardMintingAllowed, false);
+  assert.equal(checkV13ContentStageGate('CONTENT-08').allowed, true);
+  for (const h of V13_HIDDEN_MAP_ENTRIES) {
+    assert.equal(checkV13MapContentGate(h.mapId).allowed, false);
   }
 });
 
@@ -430,13 +428,13 @@ test('C02-06 [WP-00]: Permission Q2..Q8, Proof P03/P02/P01/P04 S1/S2, DaoFruit D
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S07.openStatus, 'OPEN_IN_CONTENT_06');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S08.openStatus, 'OPEN_IN_CONTENT_06');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S09.openStatus, 'OPEN_IN_CONTENT_07');
-  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S11.openStatus, 'PENDING_CONTENT');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S11.openStatus, 'OPEN_IN_CONTENT_08');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P03_S1.openStatus, 'OPEN_IN_CONTENT_02');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P03_S2.openStatus, 'OPEN_IN_CONTENT_02');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P02_S1.openStatus, 'OPEN_IN_CONTENT_03');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P01_S1.openStatus, 'OPEN_IN_CONTENT_04');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P04_S1.openStatus, 'OPEN_IN_CONTENT_05');
-  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P05_S1.openStatus, 'PENDING_CONTENT');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P05_S1.openStatus, 'OPEN_IN_CONTENT_08');
 });
 
 test('C02-07 [WP-00]: Official map contracts open XIII-05..20 and keep XIII-21..31 PENDING_CONTENT', () => {
@@ -716,8 +714,8 @@ test('C02-39 [WP-09/D41]: Unopened future authorities (AUTH-02, AUTH-04..07) are
 });
 
 test('C02-40 [WP-00]: After T02 breakthrough, CONTENT-06 (XIII-21) and XIII-H01 remain strictly PENDING_CONTENT', () => {
-  assert.equal(checkV13MapContentGate('XIII-29').allowed, false);
   assert.equal(checkV13MapContentGate('XIII-H01').allowed, false);
+  assert.equal(checkV13MapContentGate('XIII-H08').allowed, false);
 });
 
 // ============================================================================

@@ -93,3 +93,6 @@ export * from './content/ch6';
 
 // Stage XIII-CONTENT-07: Chapter 7「原初之地」Full Content
 export * from './content/ch7';
+
+// Stage XIII-CONTENT-08: Chapter 8「超脱诸世」Full Official Mainline Content
+export * from './content/ch8';

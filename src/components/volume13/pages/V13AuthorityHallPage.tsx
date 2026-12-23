@@ -59,7 +59,7 @@ export const V13AuthorityHallPage: React.FC<Props> = ({
         >
           解锁逆岁权能(AUTH-03)
         </button>
-        {(['AUTH-01', 'AUTH-02', 'AUTH-03', 'AUTH-04'] as const).map((authId) => {
+        {(['AUTH-01', 'AUTH-02', 'AUTH-03', 'AUTH-04', 'AUTH-05', 'AUTH-06', 'AUTH-07'] as const).map((authId) => {
           const unlocked = state.authoritiesAndProofs.unlockedAuthorities?.includes(authId);
           return (
             <button
@@ -68,12 +68,22 @@ export const V13AuthorityHallPage: React.FC<Props> = ({
               className="v13-btn"
               data-testid={`v13-btn-ch3-auth-${authId}`}
               onClick={() =>
-                onDispatchAction({
-                  type: unlocked ? 'CH3_UPGRADE_AUTHORITY' : 'CH3_UNLOCK_AUTHORITY',
-                  authorityId: authId,
-                  txId: `tx_ui_ch3_auth_${authId}_${Date.now()}`,
-                  timestamp: Date.now(),
-                })
+                onDispatchAction(
+                  authId === 'AUTH-05' || authId === 'AUTH-06' || authId === 'AUTH-07'
+                    ? {
+                        type: 'GROW_AUTHORITY',
+                        mode: unlocked ? 'upgrade' : 'unlock',
+                        authorityId: authId,
+                        txId: `tx_ui_grow_auth_${authId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      }
+                    : {
+                        type: unlocked ? 'CH3_UPGRADE_AUTHORITY' : 'CH3_UNLOCK_AUTHORITY',
+                        authorityId: authId,
+                        txId: `tx_ui_ch3_auth_${authId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      }
+                )
               }
             >
               {unlocked ? `升级 ${authId}` : `解锁 ${authId}`}

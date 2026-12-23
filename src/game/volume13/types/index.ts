@@ -481,6 +481,53 @@ export interface V13Ch7ContentState {
   recentLogs: string[];
 }
 
+export interface V13Ch8ContentState {
+  initialized: boolean;
+  currentMapId: 'XIII-29' | 'XIII-30' | 'XIII-31' | 'XIII-32';
+  unlockedMapIds: ('XIII-29' | 'XIII-30' | 'XIII-31' | 'XIII-32')[];
+  lifeDeathState: 'LIFE' | 'DEATH';
+  existenceContinuityVerified: boolean;
+  completedNodeIds: string[];
+  completedMainQuestIds: string[];
+  completedSideQuestIds: string[];
+  triggeredHiddenEventIds: string[];
+  repeatableEventCounts: Record<string, number>;
+  clearedMonsterIds: string[];
+  clearedBossIds: string[];
+  p05Completed: boolean;
+  auth06A2Qualified: boolean;
+  auth06A4Qualified: boolean;
+  dfS11Claimed: boolean;
+  t11Completed: boolean;
+  formlessStudyDone: boolean;
+  anchor04Completed: boolean;
+  auth07A4Qualified: boolean;
+  dfS12PreClaimed: boolean;
+  rb23Cleared: boolean;
+  unificationCertCompleted: boolean;
+  t12StabilityChecks: {
+    existenceStability: number;
+    causalStability: number;
+    anchorStability: number;
+    proofResonanceStability: number;
+  };
+  t12RitualCompletedStages: string[];
+  t12Completed: boolean;
+  a5EligibilityOpened: boolean;
+  fb01Cleared: boolean;
+  e072Granted: boolean;
+  transcendScriptureGranted: boolean;
+  rb24OptionalCleared: boolean;
+  xiii32Arrived: boolean;
+  selectedEndingId: V13EndingId | null;
+  chapterClosed: boolean;
+  chapterClosedAt: number | null;
+  optionalSinkClaims: Record<string, number>;
+  lastOfflineSettledAt: number | null;
+  lastAutoExploreStrategy: V13AutoExploreStrategyId;
+  recentLogs: string[];
+}
+
 export interface V13QuarantineRecord {
   quarantined: boolean;
   reason: string | null;
@@ -593,6 +640,7 @@ export interface Volume13State {
   ch5Content?: V13Ch5ContentState;
   ch6Content?: V13Ch6ContentState;
   ch7Content?: V13Ch7ContentState;
+  ch8Content?: V13Ch8ContentState;
   quarantine?: V13QuarantineRecord;
 }
 

@@ -74,6 +74,17 @@ import {
   CH7_REGULAR_MONSTERS,
   CH7_BOSSES,
   CH7_OPTIONAL_SINKS,
+  CH8_OFFICIAL_MAPS,
+  CH8_EXPLORATION_NODES,
+  CH8_T12_RITUAL_STAGES,
+  CH8_MAIN_QUESTS,
+  CH8_SIDE_QUESTS,
+  CH8_HIDDEN_EVENTS,
+  CH8_REPEATABLE_EVENTS,
+  CH8_REGULAR_MONSTERS,
+  CH8_REGIONAL_BOSSES,
+  CH8_OPTIONAL_SINKS,
+  type V13Ch8MapId,
 } from '../../../game/volume13';
 
 interface Props {
@@ -97,8 +108,9 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
   const ch5 = vm.ch5Content;
   const ch6 = vm.ch6Content;
   const ch7 = vm.ch7Content;
-  const [activeChapterTab, setActiveChapterTab] = useState<'ch1' | 'ch2' | 'ch3' | 'ch4' | 'ch5' | 'ch6' | 'ch7'>(
-    ch6.chapterClosed ? 'ch7' : ch5.chapterClosed ? 'ch6' : ch4.chapterClosed ? 'ch5' : ch3.chapterClosed ? 'ch4' : ch2.chapterClosed ? 'ch3' : vm.realmStage !== 'T00' && ch1.chapterClosed ? 'ch2' : 'ch1'
+  const ch8 = vm.ch8Content;
+  const [activeChapterTab, setActiveChapterTab] = useState<'ch1' | 'ch2' | 'ch3' | 'ch4' | 'ch5' | 'ch6' | 'ch7' | 'ch8'>(
+    ch7.chapterClosed ? 'ch8' : ch6.chapterClosed ? 'ch7' : ch5.chapterClosed ? 'ch6' : ch4.chapterClosed ? 'ch5' : ch3.chapterClosed ? 'ch4' : ch2.chapterClosed ? 'ch3' : vm.realmStage !== 'T00' && ch1.chapterClosed ? 'ch2' : 'ch1'
   );
   const activeMapId = ch1.activeMapId;
   const ch2ActiveMapId = ch2.activeMapId;
@@ -107,6 +119,7 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
   const ch5ActiveMapId = ch5.currentMapId;
   const ch6ActiveMapId = ch6.currentMapId;
   const ch7ActiveMapId = ch7.currentMapId;
+  const ch8ActiveMapId = ch8.currentMapId;
   const [selectedStrategy, setSelectedStrategy] = useState<V13AutoExploreStrategyId>(
     ch1.lastAutoExploreStrategy || 'mainline_first'
   );
@@ -235,12 +248,224 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
             >
               第七篇「原初之地」(XIII-25～28 · OPEN)
             </button>
+            <button
+              type="button"
+              className="v13-btn"
+              data-testid="v13-atlas-chapter-tab-8"
+              style={{ fontWeight: activeChapterTab === 'ch8' ? 700 : 400 }}
+              onClick={() => setActiveChapterTab('ch8')}
+            >
+              第八篇「超脱诸世」(XIII-29～32 · OPEN)
+            </button>
           </div>
           <div style={{ fontSize: '0.8rem', opacity: 0.85 }}>
-            全卷 8 篇 · 32 正式地图 / 464 正式节点 + 8 隐藏地图 / 96 节点 = 560 节点 · CONTENT-08、隐藏图与重构世界仍为 PENDING_CONTENT
+            全卷 8 篇 · 32 正式地图 / 464 正式节点均已开放 · 8 隐藏地图 (XIII-H01～H08) 与 6 重构世界 (RW01～RW06) 仍为 PENDING_CONTENT
           </div>
         </div>
       </div>
+
+      {activeChapterTab === 'ch8' && (
+        <>
+          <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-ch8-authority-summary">
+            <h3>第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN）</h3>
+            <div style={{ fontSize: '0.84rem', lineHeight: 1.65 }}>
+              <div>
+                进度：探索节点 {ch8.completedNodeIds.length}/{CH8_EXPLORATION_NODES.length} · 主线 {ch8.completedMainQuestIds.length}/{CH8_MAIN_QUESTS.length} · 支线 {ch8.completedSideQuestIds.length}/{CH8_SIDE_QUESTS.length} · 隐藏事件 {ch8.triggeredHiddenEventIds.length}/{CH8_HIDDEN_EVENTS.length} · 境界 {vm.realmStage} · 权限 {vm.authorityTier} · 道果 {vm.daoFruit}
+              </div>
+              <div>
+                生死双态：{ch8.lifeDeathState}（连续性：{ch8.existenceContinuityVerified ? '已验证' : '待验证'}）· P05：{vm.proofStates.P05 ?? 'S0'} · AUTH-06 A2/A4：{ch8.auth06A2Qualified ? 'A2' : '-'}/{ch8.auth06A4Qualified ? 'A4' : '-'} · AUTH-07 A4：{ch8.auth07A4Qualified ? '已取得' : '未取得'} · 七权能归一：{ch8.unificationCertCompleted ? '已认证' : '未认证'} · T12 仪式：{ch8.t12RitualCompletedStages.length}/{CH8_T12_RITUAL_STAGES.length} · 稳定性校验：{ch8.t12StabilityChecks.existenceStability}/{ch8.t12StabilityChecks.causalStability}/{ch8.t12StabilityChecks.anchorStability}/{ch8.t12StabilityChecks.proofResonanceStability}
+              </div>
+              <div style={{ opacity: 0.85 }}>
+                终局稀缺账本：世界之心 {vm.currencies.world_heart} · 超脱印记 {vm.currencies.transcend_mark} · 区域 Boss {ch8.clearedBossIds.filter((b) => b.startsWith('RB')).length}/{CH8_REGIONAL_BOSSES.length} · FB01 三世铜棺之主：{ch8.fb01Cleared ? '已首通（Q12 / E072 实付0 / 超脱真经）' : '待在线亲手挑战'} · 正式结局：{ch8.selectedEndingId ?? '未选择（绝不自动选）'} · 隐藏图/重构世界严密封锁
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+              {!ch8.initialized && (
+                <button
+                  type="button"
+                  className="v13-btn"
+                  data-testid="v13-btn-ch8-init"
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH8_INIT',
+                      txId: `tx_ui_ch8_init_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  开启第八篇「超脱诸世」
+                </button>
+              )}
+              {CH8_OFFICIAL_MAPS.map((m) => {
+                const unlocked = ch8.unlockedMapIds.includes(m.mapId);
+                const doneCount = ch8.completedNodeIds.filter((id) =>
+                  CH8_EXPLORATION_NODES.some((n) => n.nodeId === id && n.mapId === m.mapId)
+                ).length;
+                const isActive = ch8ActiveMapId === m.mapId;
+                return (
+                  <button
+                    key={m.mapId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch8-map-${m.mapId}`}
+                    style={{ fontWeight: isActive ? 700 : 400 }}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH8_ENTER_MAP',
+                        mapId: m.mapId as V13Ch8MapId,
+                        txId: `tx_ui_ch8_map_${m.mapId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {m.mapId}「{m.name}」({doneCount}/{m.nodeCount}){unlocked ? '' : ' [待前置]'}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-state-death" onClick={() => onDispatchAction({ type: 'CH8_TOGGLE_LIFE_DEATH', targetState: 'DEATH', txId: `tx_ui_ch8_ld_${Date.now()}`, timestamp: Date.now() })}>
+                切换死域态
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-continuity" onClick={() => onDispatchAction({ type: 'CH8_VERIFY_CONTINUITY', txId: `tx_ui_ch8_cont_${Date.now()}`, timestamp: Date.now() })}>
+                验证存在连续性 (+3超脱印记)
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-p05-s1" onClick={() => onDispatchAction({ type: 'CH8_ADVANCE_P05_PROOF', targetState: 'S1', txId: `tx_ui_ch8_p05s1_${Date.now()}`, timestamp: Date.now() })}>
+                推进 P05 → S1
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-p05-s2" onClick={() => onDispatchAction({ type: 'CH8_ADVANCE_P05_PROOF', targetState: 'S2', txId: `tx_ui_ch8_p05s2_${Date.now()}`, timestamp: Date.now() })}>
+                推进 P05 → S2 (+2心/+3印)
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-auth06-a2" onClick={() => onDispatchAction({ type: 'CH8_UNLOCK_AUTH06_QUAL', tier: 2, txId: `tx_ui_ch8_a06a2_${Date.now()}`, timestamp: Date.now() })}>
+                AUTH-06 A2 资格
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-auth06-a4" onClick={() => onDispatchAction({ type: 'CH8_UNLOCK_AUTH06_QUAL', tier: 4, txId: `tx_ui_ch8_a06a4_${Date.now()}`, timestamp: Date.now() })}>
+                AUTH-06 A4 资格
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-boss-RB22" onClick={() => onDispatchAction({ type: 'CH8_FIGHT_TARGET', targetId: 'RB22', isBoss: true, txId: `tx_ui_ch8_rb22_${Date.now()}`, timestamp: Date.now() })}>
+                挑战 RB22 彼岸生死主宰
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-dfs11" onClick={() => onDispatchAction({ type: 'CH8_CLAIM_DF_S11', txId: `tx_ui_ch8_dfs11_${Date.now()}`, timestamp: Date.now() })}>
+                领取 DF_S11 (+25道果→280)
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-t11" onClick={() => onDispatchAction({ type: 'CH8_PERFORM_T11_BREAKTHROUGH', txId: `tx_ui_ch8_t11_${Date.now()}`, timestamp: Date.now() })}>
+                突破 T11 半步祭道之上
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-formless" onClick={() => onDispatchAction({ type: 'CH8_COMPLETE_FORMLESS_STUDY', txId: `tx_ui_ch8_fl_${Date.now()}`, timestamp: Date.now() })}>
+                无相真境研习 (+4印)
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-anchor04" onClick={() => onDispatchAction({ type: 'CH8_COMPLETE_ANCHOR04', txId: `tx_ui_ch8_a04_${Date.now()}`, timestamp: Date.now() })}>
+                ANCHOR-04 定锚 (+2心/+4印)
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-auth07-a4" onClick={() => onDispatchAction({ type: 'CH8_UNLOCK_AUTH07_A4_QUAL', txId: `tx_ui_ch8_a07_${Date.now()}`, timestamp: Date.now() })}>
+                AUTH-07 A4 资格 (+3印)
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-dfs12" onClick={() => onDispatchAction({ type: 'CH8_CLAIM_DF_S12_PRE', txId: `tx_ui_ch8_dfs12_${Date.now()}`, timestamp: Date.now() })}>
+                领取 DF_S12 (+5道果→285)
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-boss-RB23" onClick={() => onDispatchAction({ type: 'CH8_FIGHT_TARGET', targetId: 'RB23', isBoss: true, txId: `tx_ui_ch8_rb23_${Date.now()}`, timestamp: Date.now() })}>
+                挑战 RB23 无相归源裁决者
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-unify" onClick={() => onDispatchAction({ type: 'CH8_CERTIFY_UNIFICATION', txId: `tx_ui_ch8_unify_${Date.now()}`, timestamp: Date.now() })}>
+                七权能归一认证 (-14超脱印记)
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-t12" onClick={() => onDispatchAction({ type: 'CH8_PERFORM_T12_BREAKTHROUGH', txId: `tx_ui_ch8_t12_${Date.now()}`, timestamp: Date.now() })}>
+                原子突破 T12 祭道之上 (Q11/300/7×S3)
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-fb01" onClick={() => onDispatchAction({ type: 'CH8_RUN_FB01_ENCOUNTER', isOnlineRealRun: true, txId: `tx_ui_ch8_fb01_${Date.now()}`, timestamp: Date.now() })}>
+                在线挑战 FB01 三世铜棺之主 (Q12/E072)
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-boss-RB24" onClick={() => onDispatchAction({ type: 'CH8_FIGHT_TARGET', targetId: 'RB24', isBoss: true, txId: `tx_ui_ch8_rb24_${Date.now()}`, timestamp: Date.now() })}>
+                可选试炼 RB24 彼岸真意守望者
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-ending-guardian" onClick={() => onDispatchAction({ type: 'CH8_CHOOSE_ENDING', endingId: 'eternal_guardian', playerConfirmedSelection: true, txId: `tx_ui_ch8_end_g_${Date.now()}`, timestamp: Date.now() })}>
+                选择结局：永恒守护者
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-ending-transcend" onClick={() => onDispatchAction({ type: 'CH8_CHOOSE_ENDING', endingId: 'transcend_all_worlds', playerConfirmedSelection: true, txId: `tx_ui_ch8_end_t_${Date.now()}`, timestamp: Date.now() })}>
+                选择结局：超脱诸世（真结局）
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-ending-longevity" onClick={() => onDispatchAction({ type: 'CH8_CHOOSE_ENDING', endingId: 'eternal_longevity', playerConfirmedSelection: true, txId: `tx_ui_ch8_end_l_${Date.now()}`, timestamp: Date.now() })}>
+                检验结局：武道长生（真·完美结局·封锁）
+              </button>
+              <button type="button" className="v13-btn" data-testid="v13-btn-ch8-offline-24h" onClick={() => onDispatchAction({ type: 'CH8_SETTLE_OFFLINE', elapsedMs: 24 * 3_600_000, txId: `tx_ui_ch8_off_${Date.now()}`, timestamp: Date.now() })}>
+                第八篇 24h 离线结算
+              </button>
+            </div>
+          </div>
+
+          <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-ch8-nodes-and-ritual">
+            <h4>{ch8ActiveMapId} 探索节点、七阶段 T12 仪式与稳定性校验</h4>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+              {CH8_EXPLORATION_NODES.filter((n) => n.mapId === ch8ActiveMapId).map((n) => {
+                const done = ch8.completedNodeIds.includes(n.nodeId);
+                return (
+                  <button
+                    key={n.nodeId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch8-node-${n.nodeId}`}
+                    onClick={() => onDispatchAction({ type: 'CH8_EXPLORE_NODE', nodeId: n.nodeId, txId: `tx_ui_ch8_n_${n.nodeId}_${Date.now()}`, timestamp: Date.now() })}
+                  >
+                    {done ? '✓ ' : ''}{n.nodeId} {n.name}
+                  </button>
+                );
+              })}
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+              {CH8_T12_RITUAL_STAGES.map((st) => {
+                const done = ch8.t12RitualCompletedStages.includes(st.stageId);
+                return (
+                  <button
+                    key={st.stageId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch8-ritual-${st.stageId}`}
+                    onClick={() => onDispatchAction({ type: 'CH8_ADVANCE_T12_RITUAL', stageId: st.stageId, txId: `tx_ui_ch8_rit_${st.stageId}_${Date.now()}`, timestamp: Date.now() })}
+                  >
+                    {done ? '✓ ' : ''}{st.stageIndex}.{st.name}
+                  </button>
+                );
+              })}
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+              {CH8_REGULAR_MONSTERS.filter((m) => m.mapId === ch8ActiveMapId).map((m) => (
+                <button
+                  key={m.monsterId}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch8-mob-${m.monsterId}`}
+                  onClick={() => onDispatchAction({ type: 'CH8_FIGHT_TARGET', targetId: m.monsterId, isBoss: false, txId: `tx_ui_ch8_mob_${m.monsterId}_${Date.now()}`, timestamp: Date.now() })}
+                >
+                  {ch8.clearedMonsterIds.includes(m.monsterId) ? '✓ ' : ''}{m.monsterId} {m.name}
+                </button>
+              ))}
+              {CH8_OPTIONAL_SINKS.map((s) => (
+                <button
+                  key={s.sinkId}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch8-sink-${s.sinkId}`}
+                  onClick={() => onDispatchAction({ type: 'CH8_SPEND_OPTIONAL_SINK', sinkId: s.sinkId, txId: `tx_ui_ch8_sink_${s.sinkId}_${Date.now()}`, timestamp: Date.now() })}
+                >
+                  {s.name} ({ch8.optionalSinkClaims[s.sinkId] ?? 0}/{s.maxPurchases})
+                </button>
+              ))}
+            </div>
+            {ch8.recentLogs.length > 0 && (
+              <div style={{ fontSize: '0.78rem', opacity: 0.85, marginTop: 8, maxHeight: 110, overflowY: 'auto' }}>
+                {ch8.recentLogs.slice(-6).reverse().map((log, i) => (
+                  <div key={i}>· {log}</div>
+                ))}
+              </div>
+            )}
+          </div>
+        </>
+      )}
 
       {activeChapterTab === 'ch7' && (
         <>
@@ -2887,6 +3112,14 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
                   onDispatchAction({
                     type: 'CH7_ENTER_MAP',
                     mapId: c.mapIds[0],
+                    txId: `tx_ui_enter_${c.mapIds[0]}_${Date.now()}`,
+                    timestamp: Date.now(),
+                  });
+                } else if (c.stageId === 'CONTENT-08') {
+                  setActiveChapterTab('ch8');
+                  onDispatchAction({
+                    type: 'CH8_ENTER_MAP',
+                    mapId: c.mapIds[0] as V13Ch8MapId,
                     txId: `tx_ui_enter_${c.mapIds[0]}_${Date.now()}`,
                     timestamp: Date.now(),
                   });
