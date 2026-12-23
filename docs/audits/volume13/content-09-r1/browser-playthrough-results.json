@@ -1,0 +1,162 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "executedAt": "2026-12-23T18:24:10.664Z",
+  "productionDistServedOverHttp": true,
+  "desktop": {
+    "viewport": "1440x900",
+    "clearedMaps": 8,
+    "clearedNodes": 96,
+    "clearedQuests": 8,
+    "clearedEvents": 6,
+    "clearedBosses": 8,
+    "beforeReload": {
+      "uiSummaryMatches8of8": true,
+      "emperorText": "荒:✓ 叶:✓ 楚:✓ 共鸣:✓",
+      "longevityText": "已铭刻前置成就",
+      "rwLockedVisible": true,
+      "eternalLongevityBlockedVisible": true,
+      "persistedCounts": {
+        "clearedMaps": 8,
+        "clearedNodes": 96,
+        "clearedQuests": 8,
+        "clearedEvents": 6,
+        "clearedBosses": 8,
+        "triEmperorResonanceCompleted": true,
+        "stoneJarSecretCompleted": true,
+        "copperCoffinDreamCompleted": true,
+        "namelessHometownCompleted": true,
+        "longevityHallPreconditionUnlocked": true
+      }
+    },
+    "afterReload": {
+      "uiSummaryMatches8of8": true,
+      "emperorText": "荒:✓ 叶:✓ 楚:✓ 共鸣:✓",
+      "longevityText": "已铭刻前置成就",
+      "rwLockedVisible": true,
+      "eternalLongevityBlockedVisible": true,
+      "persistedCounts": {
+        "clearedMaps": 8,
+        "clearedNodes": 96,
+        "clearedQuests": 8,
+        "clearedEvents": 6,
+        "clearedBosses": 8,
+        "triEmperorResonanceCompleted": true,
+        "stoneJarSecretCompleted": true,
+        "copperCoffinDreamCompleted": true,
+        "namelessHometownCompleted": true,
+        "longevityHallPreconditionUnlocked": true
+      }
+    },
+    "reloadStateVerified": true,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "horizontalOverflowPx": 0,
+    "passed": true
+  },
+  "mobile": {
+    "viewport": "390x844",
+    "clearedMaps": 8,
+    "clearedNodes": 96,
+    "clearedQuests": 8,
+    "clearedEvents": 6,
+    "clearedBosses": 8,
+    "beforeReload": {
+      "uiSummaryMatches8of8": true,
+      "emperorText": "荒:✓ 叶:✓ 楚:✓ 共鸣:✓",
+      "longevityText": "已铭刻前置成就",
+      "rwLockedVisible": true,
+      "eternalLongevityBlockedVisible": true,
+      "persistedCounts": {
+        "clearedMaps": 8,
+        "clearedNodes": 96,
+        "clearedQuests": 8,
+        "clearedEvents": 6,
+        "clearedBosses": 8,
+        "triEmperorResonanceCompleted": true,
+        "stoneJarSecretCompleted": true,
+        "copperCoffinDreamCompleted": true,
+        "namelessHometownCompleted": true,
+        "longevityHallPreconditionUnlocked": true
+      }
+    },
+    "afterReload": {
+      "uiSummaryMatches8of8": true,
+      "emperorText": "荒:✓ 叶:✓ 楚:✓ 共鸣:✓",
+      "longevityText": "已铭刻前置成就",
+      "rwLockedVisible": true,
+      "eternalLongevityBlockedVisible": true,
+      "persistedCounts": {
+        "clearedMaps": 8,
+        "clearedNodes": 96,
+        "clearedQuests": 8,
+        "clearedEvents": 6,
+        "clearedBosses": 8,
+        "triEmperorResonanceCompleted": true,
+        "stoneJarSecretCompleted": true,
+        "copperCoffinDreamCompleted": true,
+        "namelessHometownCompleted": true,
+        "longevityHallPreconditionUnlocked": true
+      }
+    },
+    "reloadStateVerified": true,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "horizontalOverflowPx": 0,
+    "passed": true
+  },
+  "guardianRouteA": {
+    "authorityTier": "Q11",
+    "hasQ12OrFb01": false,
+    "enteredH01": true,
+    "passed": true
+  },
+  "responsiveViewports": [
+    {
+      "viewport": "1440x900",
+      "horizontalOverflowPx": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "passed": true
+    },
+    {
+      "viewport": "1280x800",
+      "horizontalOverflowPx": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "passed": true
+    },
+    {
+      "viewport": "1024x768",
+      "horizontalOverflowPx": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "passed": true
+    },
+    {
+      "viewport": "768x1024",
+      "horizontalOverflowPx": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "passed": true
+    },
+    {
+      "viewport": "430x932",
+      "horizontalOverflowPx": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "passed": true
+    },
+    {
+      "viewport": "390x844",
+      "horizontalOverflowPx": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "passed": true
+    }
+  ],
+  "responsiveViewportsPassedCount": 6,
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "maxOverflowPx": 0,
+  "allPassed": true
+}

@@ -1,0 +1,69 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "historicalArtifactsChecked": 70,
+  "r1SupersedingMappings": [
+    {
+      "dId": "D97",
+      "historicalFile": "d91-six-build-phase-breakdown.csv",
+      "r1File": "d97-six-build-phase-breakdown.csv",
+      "reason": "Fixed undefined build_id and empty damage_multiplier"
+    },
+    {
+      "dId": "D97",
+      "historicalFile": "d91-four-class-build-comparison.json",
+      "r1File": "d97-fb01-runtime-six-build-results.json",
+      "reason": "Fixed POST_CONTENT10_PENDING -> CONTENT_BLOCKED and added 12 live FB01 runs"
+    },
+    {
+      "dId": "D98",
+      "historicalFile": "d92-combat-matrix-2562-rows.csv",
+      "r1File": "d98-combat-matrix-2562-rows.csv",
+      "reason": "Populated build_id/classification/passed, fixed G1 Q0 actualPermission & OFFICIAL_COMBAT_FAIL"
+    },
+    {
+      "dId": "D98",
+      "historicalFile": "d92-fb01-p5-safeguard-timeline.json",
+      "r1File": "d98-fb01-p5-energy-timeline.csv",
+      "reason": "Replaced empty [] with real step-by-step P5 energy & cooldown trajectory"
+    },
+    {
+      "dId": "D99",
+      "historicalFile": "hidden-bosses-audit.json",
+      "r1File": "d99-hidden-boss-runtime-matrix-144.csv",
+      "reason": "Added 8x3x6=144 hidden boss runtime matrix, counter deltas, and 8 first-unlock DAG checks"
+    },
+    {
+      "dId": "D100",
+      "historicalFile": "deep-growth-system-audit.json",
+      "r1File": "d100-hidden-economy-event-ledger.csv",
+      "reason": "Added real transaction ledger, prefix non-negativity, real deep growth spend, and 4 graduation budgets"
+    },
+    {
+      "dId": "D101",
+      "historicalFile": "three-hidden-playthrough-results.json",
+      "r1File": "d101-three-hidden-playthrough-results.json",
+      "reason": "Completed Route C full 8/8 maps with real shortage + defeat + legal recovery and separated D93 regression"
+    },
+    {
+      "dId": "D101",
+      "historicalFile": "browser-playthrough-results.json",
+      "r1File": "browser-playthrough-results.json",
+      "reason": "Completed Mobile 390x844 full 8/8 maps + reload persistence matching Desktop 1440x900"
+    },
+    {
+      "dId": "D102",
+      "historicalFile": "v12-closure-regression-results.json",
+      "r1File": "d102-v12-closure-regression-results.json",
+      "reason": "Executed full 7/7 V12 closure suite (precheck 6 + final_fix 1)"
+    },
+    {
+      "dId": "D103",
+      "historicalFile": "global-acceptance-aggregator-results.json",
+      "r1File": "d103-global-acceptance-aggregator-results.json",
+      "reason": "Upgraded to raw-evidence-driven 21-gate aggregator with 38 negative controls"
+    }
+  ],
+  "historicalFilesPreservedUntouched": true,
+  "passed": true
+}

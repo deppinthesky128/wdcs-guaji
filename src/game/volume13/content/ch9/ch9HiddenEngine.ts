@@ -752,16 +752,28 @@ export function evaluateCh9D91CombatAuthority(hostState: GameState): {
  * WP-00B / D92: Full 61 Boss × 7 Growth Cohorts × 6 Presets = 2,562 Matrix + FB01 P5 Timeline.
  */
 export interface Ch9MatrixRow {
+  readonly scenarioId: string;
   readonly bossId: string;
   readonly bossName: string;
   readonly category: string;
   readonly cohort: 'G1' | 'G2' | 'G3' | 'G4' | 'G5' | 'G6' | 'G7';
   readonly presetId: string;
   readonly requiredPermission: string;
+  readonly actualPermission: string;
   readonly contentOpenStatus: 'OPEN' | 'PENDING_CONTENT_10';
   readonly buildSource: 'CURRENT_LEGAL_BUILD' | 'ISOLATED_FROZEN_BENCHMARK';
-  readonly runClassification: 'OFFICIAL_PASS' | 'PERMISSION_BLOCKED' | 'CONTENT_BLOCKED' | 'ISOLATED_SIMULATION';
+  readonly runClassification:
+    | 'OFFICIAL_PASS'
+    | 'OFFICIAL_COMBAT_FAIL'
+    | 'PERMISSION_BLOCKED'
+    | 'CONTENT_BLOCKED'
+    | 'ISOLATED_SIMULATION';
   readonly victory: boolean | null;
+  readonly actualPanel: {
+    readonly effectiveDps: number;
+    readonly maxHp: number;
+    readonly def: number;
+  };
   readonly ttkSec: number | null;
   readonly phasesTriggered: number | null;
   readonly phaseSkipDetected: boolean;
@@ -783,6 +795,7 @@ export function runCh9Full2562BossMatrix(): {
     readonly maxCdAtP5EntrySec: number;
     readonly timelineLength: number;
     readonly sampleRows: readonly unknown[];
+    readonly fullP5Rows: readonly unknown[];
   };
 } {
   const cohorts = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] as const;
@@ -821,12 +834,23 @@ export function runCh9Full2562BossMatrix(): {
   const rows: Ch9MatrixRow[] = [];
   const counts: Record<string, number> = {
     OFFICIAL_PASS: 0,
+    OFFICIAL_COMBAT_FAIL: 0,
     PERMISSION_BLOCKED: 0,
     CONTENT_BLOCKED: 0,
     ISOLATED_SIMULATION: 0,
   };
   let nonFiniteCount = 0;
   let phaseSkipCount = 0;
+
+  const panelCache = new Map<string, { effectiveDps: number; maxHp: number; def: number }>();
+  for (const [k, prof] of profileCache.entries()) {
+    const snap = evaluateBuildCombatSnapshot(prof);
+    panelCache.set(k, {
+      effectiveDps: Number(snap.effectiveDps.toFixed(2)),
+      maxHp: Number(prof.maxHp.toFixed(2)),
+      def: Number(prof.def.toFixed(2)),
+    });
+  }
 
   for (const boss of V13_FROZEN_BOSSES) {
     const isReconstructedWorldBoss = boss.category === 'reconstructed_world_boss';
@@ -837,19 +861,24 @@ export function runCh9Full2562BossMatrix(): {
       const m = cohortMeta[c];
       const cohortPermRank = permRank(m.q);
       for (const p of presets) {
+        const scenarioId = `${boss.id}_${c}_${p}`;
+        const actualPanel = panelCache.get(`${c}:${p}`)!;
         if (isReconstructedWorldBoss) {
           counts.CONTENT_BLOCKED++;
           rows.push({
+            scenarioId,
             bossId: boss.id,
             bossName: boss.name,
             category: boss.category,
             cohort: c,
             presetId: p,
             requiredPermission: boss.reqQ,
+            actualPermission: m.q,
             contentOpenStatus,
             buildSource: 'ISOLATED_FROZEN_BENCHMARK',
             runClassification: 'CONTENT_BLOCKED',
             victory: null,
+            actualPanel,
             ttkSec: null,
             phasesTriggered: null,
             phaseSkipDetected: false,
@@ -861,16 +890,19 @@ export function runCh9Full2562BossMatrix(): {
         if (cohortPermRank < reqPermRank) {
           counts.PERMISSION_BLOCKED++;
           rows.push({
+            scenarioId,
             bossId: boss.id,
             bossName: boss.name,
             category: boss.category,
             cohort: c,
             presetId: p,
             requiredPermission: boss.reqQ,
+            actualPermission: m.q,
             contentOpenStatus,
             buildSource: 'ISOLATED_FROZEN_BENCHMARK',
             runClassification: 'PERMISSION_BLOCKED',
-            victory: null,
+            victory: false,
+            actualPanel,
             ttkSec: null,
             phasesTriggered: null,
             phaseSkipDetected: false,
@@ -885,19 +917,27 @@ export function runCh9Full2562BossMatrix(): {
           const fb = runV13Fb01Encounter(prof, { attemptId: `M2562-FB01-${c}-${p}`, isOnlineRealRun: true });
           const finite = Number.isFinite(fb.ttkSec);
           if (!finite) nonFiniteCount++;
-          const cls = c === 'G7' ? 'ISOLATED_SIMULATION' : 'OFFICIAL_PASS';
+          const cls =
+            c === 'G7'
+              ? 'ISOLATED_SIMULATION'
+              : fb.victory
+                ? 'OFFICIAL_PASS'
+                : 'OFFICIAL_COMBAT_FAIL';
           counts[cls]++;
           rows.push({
+            scenarioId,
             bossId: boss.id,
             bossName: boss.name,
             category: boss.category,
             cohort: c,
             presetId: p,
             requiredPermission: boss.reqQ,
+            actualPermission: m.q,
             contentOpenStatus,
             buildSource: c === 'G7' ? 'ISOLATED_FROZEN_BENCHMARK' : 'CURRENT_LEGAL_BUILD',
             runClassification: cls,
             victory: fb.victory,
+            actualPanel,
             ttkSec: Number(fb.ttkSec.toFixed(1)),
             phasesTriggered: 5,
             phaseSkipDetected: false,
@@ -908,19 +948,27 @@ export function runCh9Full2562BossMatrix(): {
           const sim = simulateV13BossEncounter(boss.id, prof, { playerTierOverride: c });
           const finite = sim.finiteSafe && Number.isFinite(sim.ttkSec);
           if (!finite) nonFiniteCount++;
-          const cls = c === 'G7' ? 'ISOLATED_SIMULATION' : 'OFFICIAL_PASS';
+          const cls =
+            c === 'G7'
+              ? 'ISOLATED_SIMULATION'
+              : sim.victory
+                ? 'OFFICIAL_PASS'
+                : 'OFFICIAL_COMBAT_FAIL';
           counts[cls]++;
           rows.push({
+            scenarioId,
             bossId: boss.id,
             bossName: boss.name,
             category: boss.category,
             cohort: c,
             presetId: p,
             requiredPermission: boss.reqQ,
+            actualPermission: m.q,
             contentOpenStatus,
             buildSource: c === 'G7' ? 'ISOLATED_FROZEN_BENCHMARK' : 'CURRENT_LEGAL_BUILD',
             runClassification: cls,
             victory: sim.victory,
+            actualPanel,
             ttkSec: Number(sim.ttkSec.toFixed(1)),
             phasesTriggered: sim.phasesTriggered,
             phaseSkipDetected: false,
@@ -957,6 +1005,7 @@ export function runCh9Full2562BossMatrix(): {
       maxCdAtP5EntrySec: p5Entry ? p5Entry.maxAuthorityCdSec : 0,
       timelineLength: fbSample.timeline.length,
       sampleRows: p5Rows.slice(0, 15),
+      fullP5Rows: p5Rows,
     },
   };
 }

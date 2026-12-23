@@ -1,0 +1,71 @@
+{
+  "canonicalBossCount": 61,
+  "authoritativePrefix": "HC",
+  "aliasMappings": [
+    {
+      "legacyAliasId": "HB01",
+      "canonicalProductionId": "HC01",
+      "mapId": "XIII-H01",
+      "bossDisplayTitle": "独断万古·道意试炼",
+      "presentInFrozen61Registry": true,
+      "archiveMigrationNeeded": false
+    },
+    {
+      "legacyAliasId": "HB02",
+      "canonicalProductionId": "HC02",
+      "mapId": "XIII-H02",
+      "bossDisplayTitle": "万物母气·道意试炼",
+      "presentInFrozen61Registry": true,
+      "archiveMigrationNeeded": false
+    },
+    {
+      "legacyAliasId": "HB03",
+      "canonicalProductionId": "HC03",
+      "mapId": "XIII-H03",
+      "bossDisplayTitle": "万世轮回·道意试炼",
+      "presentInFrozen61Registry": true,
+      "archiveMigrationNeeded": false
+    },
+    {
+      "legacyAliasId": "HB04",
+      "canonicalProductionId": "HC04",
+      "mapId": "XIII-H04",
+      "bossDisplayTitle": "三道共鸣",
+      "presentInFrozen61Registry": true,
+      "archiveMigrationNeeded": false
+    },
+    {
+      "legacyAliasId": "HB05",
+      "canonicalProductionId": "HC05",
+      "mapId": "XIII-H05",
+      "bossDisplayTitle": "石罐守秘之灵",
+      "presentInFrozen61Registry": true,
+      "archiveMigrationNeeded": false
+    },
+    {
+      "legacyAliasId": "HB06",
+      "canonicalProductionId": "HC06",
+      "mapId": "XIII-H06",
+      "bossDisplayTitle": "三世梦影",
+      "presentInFrozen61Registry": true,
+      "archiveMigrationNeeded": false
+    },
+    {
+      "legacyAliasId": "HB07",
+      "canonicalProductionId": "HC07",
+      "mapId": "XIII-H07",
+      "bossDisplayTitle": "无名岁月残念",
+      "presentInFrozen61Registry": true,
+      "archiveMigrationNeeded": false
+    },
+    {
+      "legacyAliasId": "HB08",
+      "canonicalProductionId": "HC08",
+      "mapId": "XIII-H08",
+      "bossDisplayTitle": "长生守望者",
+      "presentInFrozen61Registry": true,
+      "archiveMigrationNeeded": false
+    }
+  ],
+  "zeroKillableCanonicalEmperor": true
+}

@@ -1,0 +1,80 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "historicalContent09PreservedUntouched": true,
+  "defectsReproduced": [
+    {
+      "id": "WP00-01",
+      "defectRef": "D97",
+      "historicalArtifact": "docs/audits/volume13/content-09/d91-six-build-phase-breakdown.csv",
+      "observedSymptom": "build_id exported as literal \"undefined\", damage_multiplier column empty",
+      "rootCause": "CONTENT-09 CSV exporter read row.buildId / row.damageMultiplier instead of engine fields presetId / totalMultiplier",
+      "classification": "AUDIT_EXPORT_DEFECT",
+      "resolvedInR1Artifact": "d97-six-build-phase-breakdown.csv"
+    },
+    {
+      "id": "WP00-02",
+      "defectRef": "D97",
+      "historicalArtifact": "docs/audits/volume13/content-09/d91-four-class-build-comparison.json",
+      "observedSymptom": "POST_CONTENT10_PENDING marked VERIFIED instead of CONTENT_BLOCKED",
+      "rootCause": "CONTENT-09 JSON exporter defaulted row.status ?? \"VERIFIED\" instead of reading engine runStatus (\"CONTENT_BLOCKED\")",
+      "classification": "AUDIT_EXPORT_DEFECT",
+      "resolvedInR1Artifact": "d97-fb01-runtime-six-build-results.json"
+    },
+    {
+      "id": "WP00-03",
+      "defectRef": "D98",
+      "historicalArtifact": "docs/audits/volume13/content-09/d92-combat-matrix-2562-rows.csv",
+      "observedSymptom": "build_id/classification/passed empty; G1 recorded permission=Q12; combat defeats misclassified OFFICIAL_PASS",
+      "rootCause": "CSV exporter field mismatch + ch9HiddenEngine lacked actualPermission per cohort and misclassified open victory=false rows as OFFICIAL_PASS",
+      "classification": "PRODUCTION_DEFECT + AUDIT_EXPORT_DEFECT + CONTRACT_MISMATCH",
+      "resolvedInR1Artifact": "d98-combat-matrix-2562-rows.csv"
+    },
+    {
+      "id": "WP00-04",
+      "defectRef": "D98",
+      "historicalArtifact": "docs/audits/volume13/content-09/d92-fb01-p5-safeguard-timeline.json",
+      "observedSymptom": "timeline exported as empty array []",
+      "rootCause": "Exporter read d92.fb01P5Timeline ?? [] instead of d92.fb01P5SafeguardTimeline.sampleRows",
+      "classification": "AUDIT_EXPORT_DEFECT + INSUFFICIENT_RUNTIME_EVIDENCE",
+      "resolvedInR1Artifact": "d98-fb01-p5-energy-timeline.csv"
+    },
+    {
+      "id": "WP00-05",
+      "defectRef": "D102",
+      "historicalArtifact": "docs/audits/volume13/content-09/v12-closure-regression-results.json",
+      "observedSymptom": "Executed only 6 tests (stage_xii_closure_precheck.test.ts) while claiming 7/7 pass",
+      "rootCause": "Omitted src/game/stage_xii_content_06_final_fix.test.ts from V12 closure command",
+      "classification": "INSUFFICIENT_RUNTIME_EVIDENCE + CONTRACT_MISMATCH",
+      "resolvedInR1Artifact": "d102-v12-closure-regression-results.json"
+    },
+    {
+      "id": "WP00-06",
+      "defectRef": "D101",
+      "historicalArtifact": "docs/audits/volume13/content-09/three-hidden-playthrough-results.json",
+      "observedSymptom": "Route C only completed 3 hidden maps, 30 nodes, 3 quest chains",
+      "rootCause": "Route C stopped after XIII-H01..H03 and mixed D93 regression into Route C instead of completing full 8/8 low-resource recovery",
+      "classification": "INSUFFICIENT_RUNTIME_EVIDENCE",
+      "resolvedInR1Artifact": "d101-three-hidden-playthrough-results.json"
+    },
+    {
+      "id": "WP00-07",
+      "defectRef": "D101",
+      "historicalArtifact": "docs/audits/volume13/content-09/browser-playthrough-results.json",
+      "observedSymptom": "Mobile 390x844 only cleared 1/8 hidden map (XIII-H01) and omitted full 8/8 clear counts",
+      "rootCause": "Mobile Playwright script exited after XIII-H01 instead of executing all 8 maps + reload verification",
+      "classification": "INSUFFICIENT_RUNTIME_EVIDENCE",
+      "resolvedInR1Artifact": "browser-playthrough-results.json"
+    },
+    {
+      "id": "WP00-08",
+      "defectRef": "D100",
+      "historicalArtifact": "docs/audits/volume13/content-09/deep-growth-system-audit.json",
+      "observedSymptom": "Recorded static structural caps only without real resource payments or before/after panel deltas",
+      "rootCause": "Lacked formal executeV13Transaction deep-growth spend ledger and before/after combat panel comparison",
+      "classification": "INSUFFICIENT_RUNTIME_EVIDENCE",
+      "resolvedInR1Artifact": "d100-legal-deep-build-results.json"
+    }
+  ],
+  "allEightDefectsDiagnosed": true
+}

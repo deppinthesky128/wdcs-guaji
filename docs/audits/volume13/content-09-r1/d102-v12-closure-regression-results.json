@@ -1,0 +1,16 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "command": "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts src/game/stage_xii_content_06_final_fix.test.ts",
+  "testFiles": [
+    "src/game/stage_xii_closure_precheck.test.ts",
+    "src/game/stage_xii_content_06_final_fix.test.ts"
+  ],
+  "executedCount": 7,
+  "passedCount": 7,
+  "failedCount": 0,
+  "durationMs": 8119.4675,
+  "realmsLength": 30,
+  "logFile": "logs/v12-closure.log",
+  "passed": true
+}

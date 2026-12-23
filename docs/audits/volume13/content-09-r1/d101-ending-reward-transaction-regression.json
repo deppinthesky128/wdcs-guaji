@@ -1,0 +1,14 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "separatedFromRouteC": true,
+  "guardianCeiling": 2,
+  "trueEndingCeiling": 4,
+  "observedCumulativeAfterRouteB": 4,
+  "repeatDelta": 0,
+  "trueEndingDeltaWhenAlreadyClaimed": 0,
+  "legacyExcessObservedClaimed": 6,
+  "legacyExcessDeltaToGrant": 0,
+  "legacyExcessZeroClawback": true,
+  "passed": true
+}

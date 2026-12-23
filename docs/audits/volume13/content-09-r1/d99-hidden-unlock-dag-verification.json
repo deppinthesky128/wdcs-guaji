@@ -1,0 +1,14 @@
+{
+  "nodeCount": 8,
+  "dagAcyclic": true,
+  "h04Dependencies": [
+    "XIII-H01",
+    "XIII-H02",
+    "XIII-H03"
+  ],
+  "h08Dependencies": [
+    "XIII-H04",
+    "XIII-H06",
+    "XIII-H07"
+  ]
+}

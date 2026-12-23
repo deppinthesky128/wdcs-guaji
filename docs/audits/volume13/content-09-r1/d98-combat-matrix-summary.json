@@ -1,0 +1,21 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "totalRows": 2562,
+  "uniqueBossCount": 61,
+  "uniqueScenarioCount": 2562,
+  "countsByClassification": {
+    "OFFICIAL_PASS": 1158,
+    "OFFICIAL_COMBAT_FAIL": 672,
+    "PERMISSION_BLOCKED": 150,
+    "CONTENT_BLOCKED": 252,
+    "ISOLATED_SIMULATION": 330
+  },
+  "nonFiniteCount": 0,
+  "phaseSkipCount": 0,
+  "g1ActualPermissions": [
+    "Q0"
+  ],
+  "contentBlockedCount": 252,
+  "officialCombatFailCount": 672
+}

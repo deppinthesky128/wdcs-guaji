@@ -1,0 +1,393 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "totalControls": 38,
+  "passedControls": 38,
+  "allNegativeControlsPassed": true,
+  "results": [
+    {
+      "id": "NC-R1-01",
+      "description": "Empty FB01 P5 timeline array",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98Fb01P5NonEmptyTimelineAndContract"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-02",
+      "description": "Matrix row missing build_id (presetId)",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98Matrix2562UniqueAndSchemaValid"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-03",
+      "description": "Matrix row missing passed (victory=null)",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98Matrix2562UniqueAndSchemaValid"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-04",
+      "description": "Matrix row missing runClassification",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98Matrix2562UniqueAndSchemaValid",
+        "d98MatrixSummaryMatchesRowsExact"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-05",
+      "description": "Matrix row illegal runClassification",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98Matrix2562UniqueAndSchemaValid",
+        "d98MatrixSummaryMatchesRowsExact"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-06",
+      "description": "G1 actualPermission escalated to Q12",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98MatrixNoIllegalPassOrG1Escalation"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-07",
+      "description": "CONTENT_BLOCKED RW boss marked OFFICIAL_PASS",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98MatrixNoIllegalPassOrG1Escalation",
+        "d98MatrixSummaryMatchesRowsExact"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-08",
+      "description": "2562 rows with duplicate scenario combination",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98Matrix2562UniqueAndSchemaValid",
+        "d98MatrixSummaryMatchesRowsExact"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-09",
+      "description": "Matrix summary counts disagree with row counts",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98MatrixSummaryMatchesRowsExact"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-10",
+      "description": "Matrix nonFiniteDetected=true on a row",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98Matrix2562UniqueAndSchemaValid"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-11",
+      "description": "Matrix phaseSkipDetected=true on a row",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98Matrix2562UniqueAndSchemaValid"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-12",
+      "description": "OFFICIAL_PASS row with victory=false",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98MatrixNoIllegalPassOrG1Escalation"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-13",
+      "description": "POST_CONTENT10_PENDING marked VERIFIED",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d97FourBuildClassesAndLegalG7"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-14",
+      "description": "D97 G6 median outside 420-660s envelope",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d97FourBuildClassesAndLegalG7"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-15",
+      "description": "D97 FB01 online runs < 12",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d97Fb01TwelveOnlineRunsAndValidCsv"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-16",
+      "description": "D97 CSV contains undefined fields",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d97Fb01TwelveOnlineRunsAndValidCsv"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-17",
+      "description": "FB01 P5 entry energy < 50",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98Fb01P5NonEmptyTimelineAndContract"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-18",
+      "description": "FB01 P5 safeguard fired twice in one attempt",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98Fb01P5NonEmptyTimelineAndContract"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-19",
+      "description": "FB01 offline first clear allowed",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d98Fb01SessionLifecycleVerified"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-20",
+      "description": "Hidden boss matrix incomplete (< 144 rows)",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d99HiddenBoss144AndCounterDifferentiation"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-21",
+      "description": "Hidden boss missing counter differentiation",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d99HiddenBoss144AndCounterDifferentiation"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-22",
+      "description": "Canon violation: killable emperor body",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d99CanonProtectionAndFirstUnlockDag"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-23",
+      "description": "Hidden unlock DAG cycle detected",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d99CanonProtectionAndFirstUnlockDag"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-24",
+      "description": "Economic prefix balance negative",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d100EconomyPrefixNonNegativeAndNoDup"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-25",
+      "description": "Duplicate one-time reward claimed",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d100EconomyPrefixNonNegativeAndNoDup"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-26",
+      "description": "Zero real deep growth payments",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d100RealDeepGrowthPaymentsAndCaps"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-27",
+      "description": "Graduation budget missing (< 4 budgets)",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d100GraduationBudgetsReconciled"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-28",
+      "description": "Deep graduation TM cost altered from 97",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d100GraduationBudgetsReconciled"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-29",
+      "description": "Route C only completed 3 hidden maps",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d101RouteCLowResourceRecoveryComplete"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-30",
+      "description": "Route C missing real combat defeat",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d101RouteCLowResourceRecoveryComplete"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-31",
+      "description": "Mobile browser only opened page without 8/8 clear",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d101MobileFull8MapsReloadVerified"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-32",
+      "description": "Desktop browser reload state not verified",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d101DesktopFull8MapsReloadVerified"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-33",
+      "description": "V12 only executed 6 tests while claiming 7",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d102V12ClosureExact7Of7AndRealms30"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-34",
+      "description": "REALMS.length mutated away from 30",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d102V12ClosureExact7Of7AndRealms30"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-35",
+      "description": "Artifact SHA-256 hash mismatch detected",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d104AuditFiles40Mapping50AndHashesValid"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-36",
+      "description": "Canonical audit file missing (< 40)",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d104AuditFiles40Mapping50AndHashesValid"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-37",
+      "description": "Unexpected new historical regression failure ID",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "d104HistoricalRegressionCleanAnd1914Tests"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NC-R1-38",
+      "description": "Prematurely sets v13RuntimeVerified=true",
+      "expectedAllPassed": false,
+      "observedAllPassed": false,
+      "triggeredFailedSubGates": [
+        "boundaryHonestFlagsPreserved"
+      ],
+      "passed": true
+    }
+  ]
+}

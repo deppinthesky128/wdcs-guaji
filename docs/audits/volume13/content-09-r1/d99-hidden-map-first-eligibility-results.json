@@ -1,0 +1,105 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "checks": [
+    {
+      "mapId": "XIII-H01",
+      "name": "荒天帝道场",
+      "requiredStage": "T02",
+      "requiredPermission": "Q2",
+      "prerequisiteHiddenMapIds": [],
+      "blockedWhenBelowPrereq": true,
+      "openedAtExactPrereq": true,
+      "requiredForNormalMainline": false,
+      "passed": true
+    },
+    {
+      "mapId": "XIII-H02",
+      "name": "天帝故土",
+      "requiredStage": "T03",
+      "requiredPermission": "Q4",
+      "prerequisiteHiddenMapIds": [],
+      "blockedWhenBelowPrereq": true,
+      "openedAtExactPrereq": true,
+      "requiredForNormalMainline": false,
+      "passed": true
+    },
+    {
+      "mapId": "XIII-H03",
+      "name": "楚天帝轮回地",
+      "requiredStage": "T04",
+      "requiredPermission": "Q6",
+      "prerequisiteHiddenMapIds": [],
+      "blockedWhenBelowPrereq": true,
+      "openedAtExactPrereq": true,
+      "requiredForNormalMainline": false,
+      "passed": true
+    },
+    {
+      "mapId": "XIII-H04",
+      "name": "三帝论道之地",
+      "requiredStage": "T09",
+      "requiredPermission": "Q10",
+      "prerequisiteHiddenMapIds": [
+        "XIII-H01",
+        "XIII-H02",
+        "XIII-H03"
+      ],
+      "blockedWhenBelowPrereq": true,
+      "openedAtExactPrereq": true,
+      "requiredForNormalMainline": false,
+      "passed": true
+    },
+    {
+      "mapId": "XIII-H05",
+      "name": "石罐原初秘境",
+      "requiredStage": "T06",
+      "requiredPermission": "Q8",
+      "prerequisiteHiddenMapIds": [],
+      "blockedWhenBelowPrereq": true,
+      "openedAtExactPrereq": true,
+      "requiredForNormalMainline": false,
+      "passed": true
+    },
+    {
+      "mapId": "XIII-H06",
+      "name": "铜棺三世梦境",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "prerequisiteHiddenMapIds": [],
+      "blockedWhenBelowPrereq": true,
+      "openedAtExactPrereq": true,
+      "requiredForNormalMainline": false,
+      "passed": true
+    },
+    {
+      "mapId": "XIII-H07",
+      "name": "无名者的故乡",
+      "requiredStage": "T10",
+      "requiredPermission": "Q10",
+      "prerequisiteHiddenMapIds": [
+        "XIII-H05"
+      ],
+      "blockedWhenBelowPrereq": true,
+      "openedAtExactPrereq": true,
+      "requiredForNormalMainline": false,
+      "passed": true
+    },
+    {
+      "mapId": "XIII-H08",
+      "name": "万古长生殿",
+      "requiredStage": "T12",
+      "requiredPermission": "Q11",
+      "prerequisiteHiddenMapIds": [
+        "XIII-H04",
+        "XIII-H06",
+        "XIII-H07"
+      ],
+      "blockedWhenBelowPrereq": true,
+      "openedAtExactPrereq": true,
+      "requiredForNormalMainline": false,
+      "passed": true
+    }
+  ],
+  "allPassed": true
+}

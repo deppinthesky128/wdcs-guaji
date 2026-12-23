@@ -1,0 +1,14 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "capsVerified": {
+    "maxActiveFusions": 1,
+    "maxAuxiliaryDaos": 2,
+    "auxiliaryDaoWeight": 0.35,
+    "maxActiveLegacyAscensions": 5,
+    "officialBuildPresets": 6,
+    "bp07Present": false,
+    "worldExclusiveTechniquesLocked": true
+  },
+  "passed": true
+}

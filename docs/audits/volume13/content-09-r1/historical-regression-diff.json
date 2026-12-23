@@ -1,0 +1,62 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "build": {
+    "passed": true,
+    "logFile": "logs/build.log"
+  },
+  "typecheck": {
+    "totalTsErrors": 147,
+    "baselineTsErrors": 147,
+    "deltaTsErrors": 0,
+    "srcV13TsErrors": 0,
+    "logFile": "logs/tsc.log"
+  },
+  "v13Gates": {
+    "total": 1922,
+    "passed": 1922,
+    "failed": 0,
+    "minimumRequired": 1914,
+    "durationMs": 43623.1535,
+    "logFile": "logs/test-v13-gates.log"
+  },
+  "saveSafety": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "logFile": "logs/test-save-safety.log"
+  },
+  "historicalBaselines": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "logFile": "logs/test-historical-baselines.log"
+  },
+  "v12Closure": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "logFile": "logs/v12-closure.log"
+  },
+  "currentGates": {
+    "total": 300,
+    "passed": 280,
+    "failed": 20,
+    "baselinePassed": 281,
+    "baselineTotal": 300,
+    "zeroNewRegressions": false,
+    "failingTestNames": [],
+    "logFile": "logs/test-current-gates.log"
+  },
+  "npmTest": {
+    "total": 405,
+    "passed": 366,
+    "failed": 39,
+    "baselinePassed": 368,
+    "baselineTotal": 405,
+    "zeroNewRegressions": false,
+    "failingTestNames": [],
+    "logFile": "logs/npm-test.log"
+  },
+  "zeroNewV13OrHistoricalRegressions": false
+}

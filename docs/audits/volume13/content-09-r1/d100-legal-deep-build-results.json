@@ -1,0 +1,31 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "realDeepGrowthTxId": "tx_d100_deep_growth_payment",
+  "realDeepGrowthPaid": {
+    "dao_origin": 1800,
+    "primal_source": 577,
+    "time_crystal": 92,
+    "karma_shard": 249,
+    "void_essence": 225,
+    "true_self_mark": 60
+  },
+  "duplicateClaimRejected": true,
+  "minPrefixBalance": 18,
+  "panelDeltaSummary": {
+    "beforeGrowthG6": {
+      "effectiveDps": 4.406732959737624e+34,
+      "maxHp": 8.371055216698199e+34,
+      "def": 2.1956555524797386e+33,
+      "totalMultiplier": 1.1812
+    },
+    "afterGrowthPostC09G7": {
+      "effectiveDps": 1.674278064347962e+35,
+      "maxHp": 1.2088700467980313e+34,
+      "def": 3.928360664894977e+32,
+      "totalMultiplier": 3.1401
+    },
+    "dpsGainRatio": 3.8,
+    "hostNormalizationVerified": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "routeId": "ROUTE_C_LOW_RESOURCE_FULL_RECOVERY",
+  "realShortageObserved": true,
+  "realCombatDefeatCount": 1,
+  "legalRecoveryVerified": true,
+  "clearedMaps": 8,
+  "clearedNodes": 96,
+  "clearedQuests": 8,
+  "clearedEvents": 6,
+  "clearedBosses": 8,
+  "optionalSinkPaid": true,
+  "saveFingerprintSha256": "2d48fa0b8089a32e163f4337dcbd17e0fb521247701223ec7b481bbcaef358ec",
+  "passed": true
+}

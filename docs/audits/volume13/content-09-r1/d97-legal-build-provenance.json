@@ -1,0 +1,60 @@
+{
+  "sourceRoute": "ROUTE_B_TRUE_ENDING_HIDDEN_DEEP",
+  "saveFingerprintSha256": "1810d2e192dc78fabf667c3ac70e3010cf53740508217eec8d466f8422faf38e",
+  "clearedHiddenMaps": 8,
+  "growthTransactionId": "tx_d97_legal_g7_deep_growth_payment",
+  "actualResourceSpend": {
+    "dao_origin": 2000,
+    "primal_source": 361,
+    "time_crystal": 57,
+    "karma_shard": 156,
+    "void_essence": 140,
+    "true_self_mark": 60
+  },
+  "currenciesBefore": {
+    "dao_origin": 58065,
+    "primal_source": 1444,
+    "time_crystal": 230,
+    "karma_shard": 624,
+    "void_essence": 563,
+    "true_self_mark": 243,
+    "world_heart": 8,
+    "transcend_mark": 22
+  },
+  "currenciesAfter": {
+    "dao_origin": 56065,
+    "primal_source": 1083,
+    "time_crystal": 173,
+    "karma_shard": 468,
+    "void_essence": 423,
+    "true_self_mark": 183,
+    "world_heart": 8,
+    "transcend_mark": 22
+  },
+  "equipmentAndAscensionState": {
+    "totalOfficialEquipment": 72,
+    "legacyAscensionWhitelist": 10,
+    "activeLegacyAscensions": 5
+  },
+  "techniquesAndSkills": {
+    "totalTechniques": 36,
+    "totalSkills": 27,
+    "worldExclusiveStillLocked": true
+  },
+  "nineDaos": {
+    "ceiling": "D10",
+    "activePrimaryDao": "DAO-01",
+    "activeAuxiliaryDaos": [
+      "DAO-02",
+      "DAO-03"
+    ],
+    "auxWeightEach": 0.35
+  },
+  "fusionsDomainsAuthorities": {
+    "activeFusionId": "FUS-HIGH-01",
+    "maxActiveFusions": 1,
+    "domainsCount": 3,
+    "authorityCeiling": "A5"
+  },
+  "honestGapNote": "Full 97-TM deep graduation & 159-TM full collection require CONTENT-10 RW01..RW06 supply; POST_CONTENT09_LEGAL_BUILD uses only legally obtainable Ch1..Ch9 resources without RW supply."
+}

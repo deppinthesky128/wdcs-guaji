@@ -1,0 +1,96 @@
+{
+  "count": 13,
+  "screenshots": [
+    {
+      "file": "screenshots/01-desktop-1440x900-initial.png",
+      "viewport": "1440x900",
+      "bytes": 249054,
+      "sha256": "f513723cd61835bdfddf0a9450495790362ff04bb55cc334e710d208fd06368f",
+      "purpose": "Desktop initial hidden maps panel"
+    },
+    {
+      "file": "screenshots/02-desktop-1440x900-all-8-cleared.png",
+      "viewport": "1440x900",
+      "bytes": 254092,
+      "sha256": "dc57ea8f7f6e6fe43e0467f2bcdbb399efe28c245cfadeb33a5dc90fe1b0c76d",
+      "purpose": "Desktop all 8/8 hidden maps cleared"
+    },
+    {
+      "file": "screenshots/03-desktop-1440x900-after-reload.png",
+      "viewport": "1440x900",
+      "bytes": 253827,
+      "sha256": "b5224deb0c259934dc4abdebbf423c1a05aa56f44e09414970f84962083f5051",
+      "purpose": "Desktop after reload persistence verified"
+    },
+    {
+      "file": "screenshots/04-mobile-390x844-initial.png",
+      "viewport": "390x844",
+      "bytes": 75939,
+      "sha256": "d5002478f56cc4c48414820c148318ab789f8454bf957ddb2e6d990bd187d8f9",
+      "purpose": "Mobile initial hidden maps panel"
+    },
+    {
+      "file": "screenshots/05-mobile-390x844-all-8-cleared.png",
+      "viewport": "390x844",
+      "bytes": 84994,
+      "sha256": "19a07a4f410c53c09209efbb4e92778546b0758914388584ae4fc30f94024c8e",
+      "purpose": "Mobile all 8/8 hidden maps cleared"
+    },
+    {
+      "file": "screenshots/06-mobile-390x844-after-reload.png",
+      "viewport": "390x844",
+      "bytes": 86518,
+      "sha256": "f30f18d34cf45b08c5c4ba8aa5bde963bba828a75fc9fde22f5789c0314299a8",
+      "purpose": "Mobile after reload 8/8 persistence verified"
+    },
+    {
+      "file": "screenshots/07-desktop-guardian-route-a.png",
+      "viewport": "1440x900",
+      "bytes": 250057,
+      "sha256": "d34077cd90399f062b321e278e36f3e47c980b7da1dfa83051134c476563e110",
+      "purpose": "Guardian Q11 hidden map entry without Q12/FB01"
+    },
+    {
+      "file": "screenshots/08-vp-1440x900.png",
+      "viewport": "1440x900",
+      "bytes": 250908,
+      "sha256": "4132db66bf205a1fc683b821d9a87509eb3994802fb544028d89555f51542024",
+      "purpose": "Responsive viewport 1440x900 hidden maps panel"
+    },
+    {
+      "file": "screenshots/08-vp-1280x800.png",
+      "viewport": "1280x800",
+      "bytes": 191797,
+      "sha256": "ff09fcdfb0e60141b673f13c733d2417c903b4e895b12e53f91750dd98dde0ae",
+      "purpose": "Responsive viewport 1280x800 hidden maps panel"
+    },
+    {
+      "file": "screenshots/08-vp-1024x768.png",
+      "viewport": "1024x768",
+      "bytes": 187392,
+      "sha256": "7315c6ef69bf168cd2465c5e6fec029fe2f2238e5392cdb67d9f3e2941d49733",
+      "purpose": "Responsive viewport 1024x768 hidden maps panel"
+    },
+    {
+      "file": "screenshots/08-vp-768x1024.png",
+      "viewport": "768x1024",
+      "bytes": 137063,
+      "sha256": "d1a83d7bcecc60980f35b498b49cbad01d48c7fcbddedfead2b421b92fdd086e",
+      "purpose": "Responsive viewport 768x1024 hidden maps panel"
+    },
+    {
+      "file": "screenshots/08-vp-430x932.png",
+      "viewport": "430x932",
+      "bytes": 89550,
+      "sha256": "39e26ba0cdbc65371615523c3e692e8ba7dbf02a1bbb89600037108b56c91ae2",
+      "purpose": "Responsive viewport 430x932 hidden maps panel"
+    },
+    {
+      "file": "screenshots/08-vp-390x844.png",
+      "viewport": "390x844",
+      "bytes": 75939,
+      "sha256": "d5002478f56cc4c48414820c148318ab789f8454bf957ddb2e6d990bd187d8f9",
+      "purpose": "Responsive viewport 390x844 hidden maps panel"
+    }
+  ]
+}

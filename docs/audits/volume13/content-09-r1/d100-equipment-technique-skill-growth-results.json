@@ -1,0 +1,17 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "presetsVerified": [
+    "BP-01",
+    "BP-02",
+    "BP-03",
+    "BP-04",
+    "BP-05",
+    "BP-06"
+  ],
+  "noBp07": true,
+  "maxActiveLegacyAscensions": 5,
+  "realmsLength": 30,
+  "growthSpendTxId": "tx_d100_deep_growth_payment",
+  "passed": true
+}

@@ -382,6 +382,7 @@ test('C09-040 [D92]: Classification counts sum exactly to 2,562', () => {
   const c = d92Report.countsByClassification;
   assert.equal(
     (c.OFFICIAL_PASS ?? 0) +
+      (c.OFFICIAL_COMBAT_FAIL ?? 0) +
       (c.PERMISSION_BLOCKED ?? 0) +
       (c.CONTENT_BLOCKED ?? 0) +
       (c.ISOLATED_SIMULATION ?? 0),

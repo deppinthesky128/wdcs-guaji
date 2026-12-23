@@ -1,0 +1,55 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "stageId": "XIII-CONTENT-09-R1",
+  "allPassed": true,
+  "passedSubGateCount": 21,
+  "totalSubGateCount": 21,
+  "failedSubGates": [],
+  "subGates": {
+    "d97FourBuildClassesAndLegalG7": true,
+    "d97Fb01TwelveOnlineRunsAndValidCsv": true,
+    "d98Matrix2562UniqueAndSchemaValid": true,
+    "d98MatrixNoIllegalPassOrG1Escalation": true,
+    "d98MatrixSummaryMatchesRowsExact": true,
+    "d98Fb01P5NonEmptyTimelineAndContract": true,
+    "d98Fb01SessionLifecycleVerified": true,
+    "d99HiddenBoss144AndCounterDifferentiation": true,
+    "d99CanonProtectionAndFirstUnlockDag": true,
+    "d100EconomyPrefixNonNegativeAndNoDup": true,
+    "d100RealDeepGrowthPaymentsAndCaps": true,
+    "d100GraduationBudgetsReconciled": true,
+    "d101ThreeIndependentRoutesComplete": true,
+    "d101RouteCLowResourceRecoveryComplete": true,
+    "d101DesktopFull8MapsReloadVerified": true,
+    "d101MobileFull8MapsReloadVerified": true,
+    "d101BrowserZeroErrorsAndSixViewports": true,
+    "d102V12ClosureExact7Of7AndRealms30": true,
+    "d104HistoricalRegressionCleanAnd1914Tests": true,
+    "d104AuditFiles40Mapping50AndHashesValid": true,
+    "boundaryHonestFlagsPreserved": true
+  },
+  "computedMetrics": {
+    "matrixRowCount": 2562,
+    "matrixUniqueComboCount": 2562,
+    "matrixUniqueBossCount": 61,
+    "matrixComputedCounts": {
+      "OFFICIAL_COMBAT_FAIL": 672,
+      "OFFICIAL_PASS": 1158,
+      "ISOLATED_SIMULATION": 330,
+      "PERMISSION_BLOCKED": 150,
+      "CONTENT_BLOCKED": 252
+    },
+    "p5TimelineLength": 48,
+    "hiddenBossRowCount": 144
+  },
+  "statusFlags": {
+    "v13Content09RuntimeVerified": true,
+    "v13HiddenMapsRuntimeVerified": true,
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "reconstructedWorldsUnactivated": true,
+    "eternalLongevityBlocked": true,
+    "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "totalRows": 2562,
+  "expectedRows": 2562,
+  "uniqueCombos": 2562,
+  "missingBuildIdCount": 0,
+  "missingClassificationCount": 0,
+  "missingExecutedVictoryCount": 0,
+  "illegalOfficialPassOnDefeatCount": 0,
+  "g1EscalatedToQ12Count": 0,
+  "passed": true
+}

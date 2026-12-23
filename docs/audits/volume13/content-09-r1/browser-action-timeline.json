@@ -1,0 +1,101 @@
+{
+  "totalActions": 16,
+  "timeline": [
+    {
+      "step": "CLEAR_XIII-H01",
+      "device": "desktop_1440x900",
+      "ts": "2026-12-23T18:22:36.942Z",
+      "detail": "XIII-H01: 10 nodes + 1 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H02",
+      "device": "desktop_1440x900",
+      "ts": "2026-12-23T18:22:39.080Z",
+      "detail": "XIII-H02: 10 nodes + 1 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H03",
+      "device": "desktop_1440x900",
+      "ts": "2026-12-23T18:22:41.052Z",
+      "detail": "XIII-H03: 10 nodes + 1 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H04",
+      "device": "desktop_1440x900",
+      "ts": "2026-12-23T18:22:43.564Z",
+      "detail": "XIII-H04: 12 nodes + 0 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H05",
+      "device": "desktop_1440x900",
+      "ts": "2026-12-23T18:22:45.761Z",
+      "detail": "XIII-H05: 12 nodes + 1 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H06",
+      "device": "desktop_1440x900",
+      "ts": "2026-12-23T18:22:48.247Z",
+      "detail": "XIII-H06: 12 nodes + 1 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H07",
+      "device": "desktop_1440x900",
+      "ts": "2026-12-23T18:22:50.567Z",
+      "detail": "XIII-H07: 14 nodes + 0 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H08",
+      "device": "desktop_1440x900",
+      "ts": "2026-12-23T18:22:53.602Z",
+      "detail": "XIII-H08: 16 nodes + 1 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H01",
+      "device": "mobile_390x844",
+      "ts": "2026-12-23T18:23:05.129Z",
+      "detail": "XIII-H01: 10 nodes + 1 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H02",
+      "device": "mobile_390x844",
+      "ts": "2026-12-23T18:23:07.142Z",
+      "detail": "XIII-H02: 10 nodes + 1 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H03",
+      "device": "mobile_390x844",
+      "ts": "2026-12-23T18:23:09.126Z",
+      "detail": "XIII-H03: 10 nodes + 1 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H04",
+      "device": "mobile_390x844",
+      "ts": "2026-12-23T18:23:11.362Z",
+      "detail": "XIII-H04: 12 nodes + 0 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H05",
+      "device": "mobile_390x844",
+      "ts": "2026-12-23T18:23:13.763Z",
+      "detail": "XIII-H05: 12 nodes + 1 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H06",
+      "device": "mobile_390x844",
+      "ts": "2026-12-23T18:23:15.928Z",
+      "detail": "XIII-H06: 12 nodes + 1 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H07",
+      "device": "mobile_390x844",
+      "ts": "2026-12-23T18:23:18.388Z",
+      "detail": "XIII-H07: 14 nodes + 0 events + boss + quest chain cleared via real UI clicks"
+    },
+    {
+      "step": "CLEAR_XIII-H08",
+      "device": "mobile_390x844",
+      "ts": "2026-12-23T18:23:21.178Z",
+      "detail": "XIII-H08: 16 nodes + 1 events + boss + quest chain cleared via real UI clicks"
+    }
+  ]
+}

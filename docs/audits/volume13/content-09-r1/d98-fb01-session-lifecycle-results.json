@@ -1,0 +1,34 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "sessionId": "FB01-R1-P5-SESSION-001",
+  "safeguardContract": {
+    "minSpiritFloor": 50,
+    "maxCooldownCapSec": 8,
+    "naturalRegenPerSec": 1,
+    "counterRewardSpirit": 10,
+    "preKeyWindowReserveSpirit": 25,
+    "preKeyWindowHorizonSec": 10,
+    "oncePerAttempt": true,
+    "offlineAutoClearAllowed": false,
+    "hardFailAt660s": false
+  },
+  "p5SafeguardFired": true,
+  "timelineLength": 48,
+  "lifecycleChecks": {
+    "entryEnergyAtLeast50": true,
+    "entryCooldownAtMost8": true,
+    "naturalRegenPerSecVerified": true,
+    "counterReward10Verified": true,
+    "preWindowReserve25Verified": true,
+    "safeguardOncePerAttempt": true,
+    "sevenAuthorityOrderAligned": true,
+    "pauseNoTimeAdvance": true,
+    "resumeNoDuplicateSafeguard": true,
+    "reloadClearsTransientSession": true,
+    "slotSwitchIsolated": true,
+    "offlineFirstClearBlocked": true,
+    "atomicIdempotentCommit": true
+  },
+  "passed": true
+}

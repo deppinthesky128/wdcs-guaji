@@ -1,0 +1,17 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "authorizedScope": "CONTENT_09_R1_ONLY",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "expectedParentBranch": "origin/test/xiii-content-09",
+  "expectedParentCommit": "a564302b98c345bb08d105bc351f525c908934fd",
+  "observedParentCommit": "a564302b98c345bb08d105bc351f525c908934fd",
+  "expectedParentTree": "bdf11b4ad32b6f7fde669114a8c8aa154f71fea1",
+  "observedParentTree": "bdf11b4ad32b6f7fde669114a8c8aa154f71fea1",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "activeWorktreeBranch": "test/xiii-content-09-r1",
+  "parentMatchesExact": true,
+  "realmsLength": 30,
+  "historicalAssetsUntouched": true,
+  "passed": true
+}

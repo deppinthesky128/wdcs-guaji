@@ -1,0 +1,113 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "totalScenarios": 144,
+  "distinctMechanicCount": 8,
+  "bossSummaries": [
+    {
+      "bossId": "HC01",
+      "mapId": "XIII-H01",
+      "bossTitle": "独断万古·道意试炼",
+      "mechanicFocus": "攻伐、剑道与守御（独断万古剑意压制）",
+      "counterKey": "AUTH-01/剑意格挡",
+      "penaltyOnMiss": "剑意破防+35%承伤",
+      "scenariosCount": 18,
+      "victoryCount": 18,
+      "allCounterVerified": true,
+      "medianCorrectTtkSec": 32,
+      "medianMissedTtkSec": 32
+    },
+    {
+      "bossId": "HC02",
+      "mapId": "XIII-H02",
+      "bossTitle": "万物母气·道意试炼",
+      "mechanicFocus": "持续战斗、恢复与大道协同（万物母气镇压）",
+      "counterKey": "AUTH-02/母气净化",
+      "penaltyOnMiss": "持续压制-30%回复",
+      "scenariosCount": 18,
+      "victoryCount": 18,
+      "allCounterVerified": true,
+      "medianCorrectTtkSec": 32,
+      "medianMissedTtkSec": 32
+    },
+    {
+      "bossId": "HC03",
+      "mapId": "XIII-H03",
+      "bossTitle": "万世轮回·道意试炼",
+      "mechanicFocus": "轮回、因果及真我连续性（万世轮回印）",
+      "counterKey": "AUTH-03/真我锚定",
+      "penaltyOnMiss": "因果错位+28%延长时间",
+      "scenariosCount": 18,
+      "victoryCount": 18,
+      "allCounterVerified": true,
+      "medianCorrectTtkSec": 32,
+      "medianMissedTtkSec": 32
+    },
+    {
+      "bossId": "HC04",
+      "mapId": "XIII-H04",
+      "bossTitle": "三道共鸣",
+      "mechanicFocus": "三道共鸣与综合构筑（三帝意境轮转）",
+      "counterKey": "AUTH-04/三意合鸣",
+      "penaltyOnMiss": "三道失衡+40%承伤",
+      "scenariosCount": 18,
+      "victoryCount": 12,
+      "allCounterVerified": true,
+      "medianCorrectTtkSec": 49,
+      "medianMissedTtkSec": 59.5
+    },
+    {
+      "bossId": "HC05",
+      "mapId": "XIII-H05",
+      "bossTitle": "石罐守秘之灵",
+      "mechanicFocus": "原初物质研究机制（石罐混沌潮汐）",
+      "counterKey": "AUTH-05/原初解析",
+      "penaltyOnMiss": "混沌侵蚀-25%输出",
+      "scenariosCount": 18,
+      "victoryCount": 12,
+      "allCounterVerified": true,
+      "medianCorrectTtkSec": 49,
+      "medianMissedTtkSec": 59.5
+    },
+    {
+      "bossId": "HC06",
+      "mapId": "XIII-H06",
+      "bossTitle": "三世梦影",
+      "mechanicFocus": "三世投影与历史隔离（铜棺虚影回响）",
+      "counterKey": "AUTH-06/历史隔离",
+      "penaltyOnMiss": "虚影反噬+30%承伤",
+      "scenariosCount": 18,
+      "victoryCount": 12,
+      "allCounterVerified": true,
+      "medianCorrectTtkSec": 49,
+      "medianMissedTtkSec": 59.5
+    },
+    {
+      "bossId": "HC07",
+      "mapId": "XIII-H07",
+      "bossTitle": "无名岁月残念",
+      "mechanicFocus": "原初历史与存在机制（无名古史断层）",
+      "counterKey": "AUTH-07/存在续写",
+      "penaltyOnMiss": "古史坍缩-25%输出",
+      "scenariosCount": 18,
+      "victoryCount": 8,
+      "allCounterVerified": true,
+      "medianCorrectTtkSec": 66.5,
+      "medianMissedTtkSec": 87
+    },
+    {
+      "bossId": "HC08",
+      "mapId": "XIII-H08",
+      "bossTitle": "长生守望者",
+      "mechanicFocus": "长生道心与传承综合验证（万古长生试炼）",
+      "counterKey": "SEVEN_AUTHORITIES_RESONANCE",
+      "penaltyOnMiss": "道心震荡+35%TTK延长",
+      "scenariosCount": 18,
+      "victoryCount": 8,
+      "allCounterVerified": true,
+      "medianCorrectTtkSec": 66.5,
+      "medianMissedTtkSec": 87
+    }
+  ],
+  "allPassed": true
+}

@@ -1,0 +1,19 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "futureGapAnalysis": {
+    "frozenDeepGraduationTmCost": 97,
+    "frozenFullCollectionTmCost": 159,
+    "content09CumulativeTmSupply": 50,
+    "content09EndRemainingTm": 22,
+    "deepGraduationTmGapForContent10": 75,
+    "fullCollectionTmGapForContent10": 137,
+    "recommendedContent10Rw01ToRw06TmAllocation": {
+      "rw01ToRw06FirstClearsAndNodes": 75,
+      "rw01ToRw06RepeatableAndMasteryPool": 62,
+      "note": "Pending GPT freeze in Stage XIII-CONTENT-10; CONTENT-09-R1 does NOT alter 97/159 frozen costs or inject infinite rewards."
+    }
+  },
+  "futureRwIncomeUsedInContent09": 0,
+  "rw01ToRw06Unactivated": true
+}

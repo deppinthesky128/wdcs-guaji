@@ -1,0 +1,61 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "budgets": {
+    "mainlineGraduation": {
+      "label": "主线毕业预算（Ch1～Ch8 + T12/Q12）",
+      "transcendMarkMandatoryCost": 34,
+      "worldHeartMandatoryCost": 8,
+      "daoOriginBudget": 12000,
+      "primalSourceBudget": 6000,
+      "timeCrystalBudget": 2400,
+      "karmaShardBudget": 2400,
+      "voidEssenceBudget": 1800,
+      "trueSelfMarkBudget": 300,
+      "copperBudget": 50000000,
+      "coveredByContent08Supply": true
+    },
+    "hiddenContentGraduation": {
+      "label": "隐藏内容毕业预算（XIII-H01～XIII-H08 全部必选探索与传承）",
+      "transcendMarkCost": 0,
+      "worldHeartCost": 0,
+      "daoOriginBudget": 6000,
+      "primalSourceBudget": 3200,
+      "timeCrystalBudget": 1600,
+      "karmaShardBudget": 1600,
+      "voidEssenceBudget": 1200,
+      "trueSelfMarkBudget": 200,
+      "copperBudget": 30000000,
+      "coveredByContent09Supply": true
+    },
+    "deepGraduation": {
+      "label": "深度毕业预算（D10 + 12高阶融合 + A5 + 3领域 + 5升维旧装）",
+      "transcendMarkCost": 97,
+      "worldHeartCost": 16,
+      "daoOriginBudget": 48000,
+      "primalSourceBudget": 24000,
+      "timeCrystalBudget": 12000,
+      "karmaShardBudget": 12000,
+      "voidEssenceBudget": 9600,
+      "trueSelfMarkBudget": 1200,
+      "copperBudget": 250000000,
+      "coveredByContent09Alone": false
+    },
+    "fullCollection": {
+      "label": "全收集预算（全72装备/36功法/27技能/48融合/13碑文/6试炼/10旧装升维）",
+      "transcendMarkCost": 159,
+      "worldHeartCost": 28,
+      "daoOriginBudget": 96000,
+      "primalSourceBudget": 48000,
+      "timeCrystalBudget": 24000,
+      "karmaShardBudget": 24000,
+      "voidEssenceBudget": 19200,
+      "trueSelfMarkBudget": 2400,
+      "copperBudget": 500000000,
+      "coveredByContent09Alone": false
+    }
+  },
+  "frozenDeepGraduationTmPreserved": true,
+  "frozenFullCollectionTmPreserved": true,
+  "allFourBudgetsReconciled": true
+}

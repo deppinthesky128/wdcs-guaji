@@ -1,0 +1,48 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "distinctSaveFingerprintsCount": 3,
+  "routeA": {
+    "routeId": "ROUTE_A_GUARDIAN_HIDDEN",
+    "passed": true,
+    "clearedMaps": 8,
+    "clearedNodes": 96,
+    "clearedQuests": 8,
+    "clearedEvents": 6,
+    "authorityTier": "Q11",
+    "hasFb01OrQ12": false,
+    "saveFingerprintSha256": "1786890975bc84e5c30bab841b604a9e0e5ec21a4dc3f5fbae6356e3332ca758",
+    "saveFile": "saves/save-route-a-guardian-8of8.json"
+  },
+  "routeB": {
+    "routeId": "ROUTE_B_TRUE_ENDING_HIDDEN_DEEP",
+    "passed": true,
+    "clearedMaps": 8,
+    "clearedNodes": 96,
+    "clearedQuests": 8,
+    "clearedEvents": 6,
+    "clearedBosses": 8,
+    "saveFingerprintSha256": "1810d2e192dc78fabf667c3ac70e3010cf53740508217eec8d466f8422faf38e",
+    "saveFile": "saves/save-route-b-true-ending-8of8.json"
+  },
+  "routeC": {
+    "routeId": "ROUTE_C_LOW_RESOURCE_FULL_RECOVERY",
+    "passed": true,
+    "clearedMaps": 8,
+    "clearedNodes": 96,
+    "clearedQuests": 8,
+    "clearedEvents": 6,
+    "clearedBosses": 8,
+    "realShortageObserved": true,
+    "shortageErrorCode": "TX_ERR_INSUFFICIENT_CURRENCY",
+    "realCombatDefeatCount": 1,
+    "defeatDeathReason": "PLAYER_HP_DEPLETED",
+    "legalRecoveryVerified": true,
+    "offline24hCapHours": 24,
+    "offline24hVerified": true,
+    "reloadRecoveryVerified": true,
+    "saveFingerprintSha256": "2d48fa0b8089a32e163f4337dcbd17e0fb521247701223ec7b481bbcaef358ec",
+    "saveFile": "saves/save-route-c-low-resource-recovery-8of8.json"
+  },
+  "allPassed": true
+}

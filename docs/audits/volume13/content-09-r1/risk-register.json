@@ -1,0 +1,25 @@
+{
+  "stage": "XIII-CONTENT-09-R1",
+  "generatedAt": "2026-12-23T18:34:36.198Z",
+  "openBlockersCount": 0,
+  "trackedDeferredItems": [
+    {
+      "id": "RISK-C10-01",
+      "scope": "CONTENT-10",
+      "severity": "TRACKED_BOUNDARY",
+      "description": "Reconstructed Worlds RW01..RW06 (6 worlds, WB01..WB06) remain strictly unactivated (CONTENT_BLOCKED); deep graduation (97 TM) and full collection (159 TM) remaining TM gaps await CONTENT-10 RW supply."
+    },
+    {
+      "id": "RISK-C10-02",
+      "scope": "CONTENT-10 / FINAL",
+      "severity": "TRACKED_BOUNDARY",
+      "description": "eternal_longevity hidden ending remains strictly blocked until CONTENT-10 & FINAL acceptance; v13RuntimeVerified and fourLayerClosedLoopPassed remain honestly false."
+    },
+    {
+      "id": "RISK-FINAL-01",
+      "scope": "FINAL",
+      "severity": "TRACKED_BOUNDARY",
+      "description": "fullEightChapterContinuousPureUiPlaythroughStatus remains PENDING_FINAL_ACCEPTANCE."
+    }
+  ]
+}
