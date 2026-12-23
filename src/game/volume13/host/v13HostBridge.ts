@@ -216,6 +216,9 @@ export interface V13UiViewModel {
     readonly maxPassiveWorlds: 3;
     readonly worldOfflineCapHours: 72;
     readonly ordinaryOfflineCapHours: 24;
+    readonly worldStages: Readonly<Record<string, string>>;
+    readonly worldEvolutionLevels: Readonly<Record<string, number>>;
+    readonly warehousePending: Readonly<Record<string, number>>;
   };
   readonly endingsSummary: {
     readonly highestEnding: string | null;
@@ -223,6 +226,7 @@ export interface V13UiViewModel {
     readonly guardianEligible: boolean;
     readonly trueEndingEligible: boolean;
     readonly hiddenEndingEligible: boolean;
+    readonly eternalLongevityChecks: readonly { readonly code: string; readonly satisfied: boolean; readonly reason: string }[];
     readonly hubXiii32Tier: string;
     readonly autoEndingSelectionForbidden: true;
   };
@@ -334,6 +338,13 @@ export function buildV13UiViewModel(
       maxPassiveWorlds: 3,
       worldOfflineCapHours: 72,
       ordinaryOfflineCapHours: 24,
+      worldStages: Object.fromEntries(
+        V13_SIX_RECONSTRUCTED_WORLDS.map((w) => [w.worldId, state.reconstructedWorlds.worlds[w.worldId]?.completionStage ?? 'WS0'])
+      ),
+      worldEvolutionLevels: Object.fromEntries(
+        V13_SIX_RECONSTRUCTED_WORLDS.map((w) => [w.worldId, state.reconstructedWorlds.worlds[w.worldId]?.worldEvolutionLevel ?? 0])
+      ),
+      warehousePending: { ...(state.reconstructedWorlds.worldSettlementState?.pendingRewards ?? {}) },
     },
     endingsSummary: {
       highestEnding: state.endingsAndAchievements.highestEnding,
@@ -341,6 +352,7 @@ export function buildV13UiViewModel(
       guardianEligible: gElig.eligible,
       trueEndingEligible: tElig.eligible,
       hiddenEndingEligible: hElig.eligible,
+      eternalLongevityChecks: hElig.checks.map((c) => ({ code: c.code, satisfied: c.satisfied, reason: c.reason })),
       hubXiii32Tier: hubPerm.tier,
       autoEndingSelectionForbidden: true,
     },

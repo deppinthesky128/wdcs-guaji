@@ -1,0 +1,10 @@
+{
+  "desktopPassed": true,
+  "mobilePassed": true,
+  "responsiveAllPassed": true,
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "networkFailures": 0,
+  "screenshots": 12
+}
+

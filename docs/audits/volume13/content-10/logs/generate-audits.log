@@ -1,0 +1,21 @@
+
+node:internal/modules/esm/resolve:274
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'R:\wdcs\xiii-content-10\src\game\constants\realms' imported from R:\wdcs\xiii-content-10\scripts\generate_xiii_content_10_audits.ts
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:737:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:773:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///R:/wdcs/xiii-content-06/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:11610)
+    at resolveDirectorySync (file:///R:/wdcs/xiii-content-06/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:12916)
+    at resolveTsPathsSync (file:///R:/wdcs/xiii-content-06/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:14123)
+    at resolve (file:///R:/wdcs/xiii-content-06/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:17350) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///R:/wdcs/xiii-content-10/src/game/constants/realms'
+}
+
+Node.js v24.11.1

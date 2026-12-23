@@ -1,0 +1,55 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-23T19:52:35.353Z",
+  "distServerMode": "REAL_HTTP_PRODUCTION_DIST",
+  "desktop": {
+    "device": "desktop",
+    "viewport": "1440x900",
+    "visibleWorldCardsCount": 6,
+    "visibleWorldCards": [
+      "RW01",
+      "RW02",
+      "RW03",
+      "RW04",
+      "RW05",
+      "RW06"
+    ],
+    "allTenChecksSatisfied": true,
+    "notAutoSelectedBeforeClick": true,
+    "endingBtnEnabled": true,
+    "uiShowsEternalLongevity": true,
+    "reloadUiPersisted": true,
+    "persistedWorldsCompleted": 6,
+    "persistedHighestEnding": "eternal_longevity",
+    "persistedHiddenMaps": 8,
+    "horizontalOverflow": false,
+    "passed": true
+  },
+  "mobile": {
+    "device": "mobile",
+    "viewport": "390x844",
+    "visibleWorldCardsCount": 6,
+    "visibleWorldCards": [
+      "RW01",
+      "RW02",
+      "RW03",
+      "RW04",
+      "RW05",
+      "RW06"
+    ],
+    "allTenChecksSatisfied": true,
+    "notAutoSelectedBeforeClick": true,
+    "endingBtnEnabled": true,
+    "uiShowsEternalLongevity": true,
+    "reloadUiPersisted": true,
+    "persistedWorldsCompleted": 6,
+    "persistedHighestEnding": "eternal_longevity",
+    "persistedHiddenMaps": 8,
+    "horizontalOverflow": false,
+    "passed": true
+  },
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0,
+  "networkFailureCount": 0,
+  "passed": true
+}

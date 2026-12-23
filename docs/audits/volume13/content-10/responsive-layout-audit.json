@@ -1,0 +1,68 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-23T19:52:35.353Z",
+  "viewportCount": 6,
+  "allPassed": true,
+  "viewports": [
+    {
+      "name": "desktop-1440x900",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "horizontalOverflow": false,
+      "worldCardsRendered": 6,
+      "passed": true
+    },
+    {
+      "name": "laptop-1280x800",
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "horizontalOverflow": false,
+      "worldCardsRendered": 6,
+      "passed": true
+    },
+    {
+      "name": "tablet-landscape-1024x768",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "horizontalOverflow": false,
+      "worldCardsRendered": 6,
+      "passed": true
+    },
+    {
+      "name": "tablet-portrait-768x1024",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "horizontalOverflow": false,
+      "worldCardsRendered": 6,
+      "passed": true
+    },
+    {
+      "name": "mobile-large-430x932",
+      "width": 430,
+      "height": 932,
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "horizontalOverflow": false,
+      "worldCardsRendered": 6,
+      "passed": true
+    },
+    {
+      "name": "mobile-standard-390x844",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "horizontalOverflow": false,
+      "worldCardsRendered": 6,
+      "passed": true
+    }
+  ]
+}

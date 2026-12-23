@@ -293,6 +293,7 @@ export function challengeWorldBossAndCompleteWs5(
     permanentClaims: {
       ...working.permanentClaims,
       bossFirstClear: Array.from(new Set([...working.permanentClaims.bossFirstClear, worldId])),
+      firstClearClaims: Array.from(new Set([...(working.permanentClaims.firstClearClaims ?? []), worldId])),
       worldFirstReconstruct: ws5Completed
         ? Array.from(new Set([...working.permanentClaims.worldFirstReconstruct, worldId]))
         : working.permanentClaims.worldFirstReconstruct,

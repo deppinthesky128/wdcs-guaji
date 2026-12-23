@@ -1,0 +1,91 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-23T19:52:35.353Z",
+  "count": 12,
+  "screenshots": [
+    {
+      "file": "screenshots/desktop-world-hub-before-ending.png",
+      "label": "desktop World Hub before manual ending",
+      "viewport": "1440x900",
+      "sha256": "276f5cbacf3d0112448ed420e0012a371c77cba9cfcea3a1483c99fcc8d0799b",
+      "bytes": 399981
+    },
+    {
+      "file": "screenshots/desktop-world-hub-after-ending.png",
+      "label": "desktop World Hub after manual Eternal Longevity",
+      "viewport": "1440x900",
+      "sha256": "911f8d17b76d7290214ee5a086b29fd5ff210adb4631c25cdf34b160324d4c92",
+      "bytes": 383577
+    },
+    {
+      "file": "screenshots/desktop-world-hub-after-reload.png",
+      "label": "desktop World Hub after reload persistence",
+      "viewport": "1440x900",
+      "sha256": "38f2470b8a6a9c4c9893fc6a81259ef09ea6d40139f4765776c15e0b17b7a574",
+      "bytes": 400749
+    },
+    {
+      "file": "screenshots/mobile-world-hub-before-ending.png",
+      "label": "mobile World Hub before manual ending",
+      "viewport": "390x844",
+      "sha256": "daae861c4becb5591799bccaca0e061259a66979b97a222847117622ae0ddd85",
+      "bytes": 289186
+    },
+    {
+      "file": "screenshots/mobile-world-hub-after-ending.png",
+      "label": "mobile World Hub after manual Eternal Longevity",
+      "viewport": "390x844",
+      "sha256": "81bb4cf49128441d68fdc69370756470c6d4a7485b2a5f106bf56bd140ff5c92",
+      "bytes": 328499
+    },
+    {
+      "file": "screenshots/mobile-world-hub-after-reload.png",
+      "label": "mobile World Hub after reload persistence",
+      "viewport": "390x844",
+      "sha256": "fe537708ddfb419018bfe4ebde42c0ec66f0ed44d1278939f0ac169fb2611eeb",
+      "bytes": 289331
+    },
+    {
+      "file": "screenshots/viewport-1440x900.png",
+      "label": "Responsive desktop-1440x900",
+      "viewport": "1440x900",
+      "sha256": "f7f927ca00bc96f251ff96cd0fa506a0b1a857afb116fab3213982027f96c496",
+      "bytes": 400367
+    },
+    {
+      "file": "screenshots/viewport-1280x800.png",
+      "label": "Responsive laptop-1280x800",
+      "viewport": "1280x800",
+      "sha256": "bb76d93097edf5bc8d3979722e24253f98045b2b43f7af4afbbd33bcc1268b43",
+      "bytes": 357542
+    },
+    {
+      "file": "screenshots/viewport-1024x768.png",
+      "label": "Responsive tablet-landscape-1024x768",
+      "viewport": "1024x768",
+      "sha256": "559c913a9d9766e22b63afb9dd8d29e2be4e8f3de8be8764724780981c1952bf",
+      "bytes": 255381
+    },
+    {
+      "file": "screenshots/viewport-768x1024.png",
+      "label": "Responsive tablet-portrait-768x1024",
+      "viewport": "768x1024",
+      "sha256": "8ca0148796f4f47ee9d558391715d79ad46745c3abae90e06c4289c249c08e52",
+      "bytes": 319715
+    },
+    {
+      "file": "screenshots/viewport-430x932.png",
+      "label": "Responsive mobile-large-430x932",
+      "viewport": "430x932",
+      "sha256": "900aaeb89538510087ab80d204599574b9a3a589757e773d2b0ef1906f2ab3b6",
+      "bytes": 299772
+    },
+    {
+      "file": "screenshots/viewport-390x844.png",
+      "label": "Responsive mobile-standard-390x844",
+      "viewport": "390x844",
+      "sha256": "83822975894cacef90131d6618020e12fb1e362b88fd83642495597142c23a98",
+      "bytes": 289184
+    }
+  ]
+}

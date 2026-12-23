@@ -103,3 +103,7 @@ export * from './validation/v13Content08R1AcceptanceAggregator';
 // Stage XIII-CONTENT-09: Eight Independent Hidden Maps (XIII-H01..H08) & Strict Acceptance Aggregator
 export * from './content/ch9';
 export * from './validation/v13Content09AcceptanceAggregator';
+
+// Stage XIII-CONTENT-10: Six Reconstructed Worlds, Continuous Economy & Eternal Longevity
+export * from './content/ch10';
+export * from './validation/v13Content10AcceptanceAggregator';
