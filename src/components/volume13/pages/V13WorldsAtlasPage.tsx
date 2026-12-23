@@ -384,13 +384,13 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
                 可选试炼 RB24 彼岸真意守望者
               </button>
               <button type="button" className="v13-btn" data-testid="v13-btn-ch8-ending-guardian" onClick={() => onDispatchAction({ type: 'CH8_CHOOSE_ENDING', endingId: 'eternal_guardian', playerConfirmedSelection: true, txId: `tx_ui_ch8_end_g_${Date.now()}`, timestamp: Date.now() })}>
-                选择结局：永恒守护者
+                选择结局：万古守望者（不依赖 FB01）
               </button>
               <button type="button" className="v13-btn" data-testid="v13-btn-ch8-ending-transcend" onClick={() => onDispatchAction({ type: 'CH8_CHOOSE_ENDING', endingId: 'transcend_all_worlds', playerConfirmedSelection: true, txId: `tx_ui_ch8_end_t_${Date.now()}`, timestamp: Date.now() })}>
                 选择结局：超脱诸世（真结局）
               </button>
               <button type="button" className="v13-btn" data-testid="v13-btn-ch8-ending-longevity" onClick={() => onDispatchAction({ type: 'CH8_CHOOSE_ENDING', endingId: 'eternal_longevity', playerConfirmedSelection: true, txId: `tx_ui_ch8_end_l_${Date.now()}`, timestamp: Date.now() })}>
-                检验结局：武道长生（真·完美结局·封锁）
+                检验结局：万古长生（隐藏结局·封锁）
               </button>
               <button type="button" className="v13-btn" data-testid="v13-btn-ch8-offline-24h" onClick={() => onDispatchAction({ type: 'CH8_SETTLE_OFFLINE', elapsedMs: 24 * 3_600_000, txId: `tx_ui_ch8_off_${Date.now()}`, timestamp: Date.now() })}>
                 第八篇 24h 离线结算
@@ -428,6 +428,22 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
                     onClick={() => onDispatchAction({ type: 'CH8_ADVANCE_T12_RITUAL', stageId: st.stageId, txId: `tx_ui_ch8_rit_${st.stageId}_${Date.now()}`, timestamp: Date.now() })}
                   >
                     {done ? '✓ ' : ''}{st.stageIndex}.{st.name}
+                  </button>
+                );
+              })}
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }} data-testid="v13-ch8-main-quests">
+              {CH8_MAIN_QUESTS.map((q) => {
+                const done = ch8.completedMainQuestIds.includes(q.questId);
+                return (
+                  <button
+                    key={q.questId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch8-mq-${q.questId}`}
+                    onClick={() => onDispatchAction({ type: 'CH8_COMPLETE_MAIN_QUEST', questId: q.questId, txId: `tx_ui_ch8_mq_${q.questId}_${Date.now()}`, timestamp: Date.now() })}
+                  >
+                    {done ? '✓ ' : ''}{q.questId} {q.name}
                   </button>
                 );
               })}

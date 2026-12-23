@@ -1,0 +1,10 @@
+step,event,route,wh_delta,wh_balance,tm_delta,tm_balance,non_negative
+1,Ch7_Closed_Inherited,ALL,+8,8,+16,16,true
+2,XIII-29_Exploration,ALL,+4,12,+10,26,true
+3,T11_Breakthrough,ALL,-3,9,-8,18,true
+4,XIII-30_PreT12_Exploration,ALL,+4,13,+14,32,true
+5,Seven_Authorities_Unification,ALL,0,13,-14,18,true
+6,T12_Atomic_Breakthrough,ALL,-5,8,-12,6,true
+7A,Ending_Eternal_Guardian,A,0,8,+2,8,true
+7B,FB01_First_Clear,B,0,8,+6,12,true
+8B,Ending_Transcend_All_Worlds,B,0,8,+4,16,true

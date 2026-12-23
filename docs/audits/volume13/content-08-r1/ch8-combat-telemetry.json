@@ -1,0 +1,561 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "passed": true,
+  "bossCount": 3,
+  "regularMonsterCount": 15,
+  "totalSimulatedFights": 54,
+  "bossTtkWindowSec": [
+    25,
+    75
+  ],
+  "bossMinActiveCombatSec": 10,
+  "regularMonsterTtkWindowSec": [
+    2,
+    24
+  ],
+  "bossResults": [
+    {
+      "targetId": "RB22",
+      "name": "生死轮回守墓者",
+      "mapId": "XIII-29",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 29.4,
+      "activeCombatSec": 12.4,
+      "passed": true
+    },
+    {
+      "targetId": "RB22",
+      "name": "生死轮回守墓者",
+      "mapId": "XIII-29",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 30,
+      "activeCombatSec": 13,
+      "passed": true
+    },
+    {
+      "targetId": "RB22",
+      "name": "生死轮回守墓者",
+      "mapId": "XIII-29",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 29.7,
+      "activeCombatSec": 12.7,
+      "passed": true
+    },
+    {
+      "targetId": "RB23",
+      "name": "无相归一裁定者",
+      "mapId": "XIII-30",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 44.1,
+      "activeCombatSec": 25.1,
+      "passed": true
+    },
+    {
+      "targetId": "RB23",
+      "name": "无相归一裁定者",
+      "mapId": "XIII-30",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 45.2,
+      "activeCombatSec": 26.2,
+      "passed": true
+    },
+    {
+      "targetId": "RB23",
+      "name": "无相归一裁定者",
+      "mapId": "XIII-30",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 44.5,
+      "activeCombatSec": 25.5,
+      "passed": true
+    },
+    {
+      "targetId": "RB24",
+      "name": "彼岸守道者",
+      "mapId": "XIII-32",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 50.2,
+      "activeCombatSec": 31.2,
+      "passed": true
+    },
+    {
+      "targetId": "RB24",
+      "name": "彼岸守道者",
+      "mapId": "XIII-32",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 51.5,
+      "activeCombatSec": 32.5,
+      "passed": true
+    },
+    {
+      "targetId": "RB24",
+      "name": "彼岸守道者",
+      "mapId": "XIII-32",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 50.7,
+      "activeCombatSec": 31.7,
+      "passed": true
+    }
+  ],
+  "monsterResults": [
+    {
+      "targetId": "M106",
+      "name": "生界灵卫",
+      "mapId": "XIII-29",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 2,
+      "activeCombatSec": 2,
+      "passed": true
+    },
+    {
+      "targetId": "M106",
+      "name": "生界灵卫",
+      "mapId": "XIII-29",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 2,
+      "activeCombatSec": 2,
+      "passed": true
+    },
+    {
+      "targetId": "M106",
+      "name": "生界灵卫",
+      "mapId": "XIII-29",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 2,
+      "activeCombatSec": 2,
+      "passed": true
+    },
+    {
+      "targetId": "M107",
+      "name": "死寂游灵",
+      "mapId": "XIII-29",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 2,
+      "activeCombatSec": 2,
+      "passed": true
+    },
+    {
+      "targetId": "M107",
+      "name": "死寂游灵",
+      "mapId": "XIII-29",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 2,
+      "activeCombatSec": 2,
+      "passed": true
+    },
+    {
+      "targetId": "M107",
+      "name": "死寂游灵",
+      "mapId": "XIII-29",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 2,
+      "activeCombatSec": 2,
+      "passed": true
+    },
+    {
+      "targetId": "M108",
+      "name": "枯荣倒影兽",
+      "mapId": "XIII-29",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 2,
+      "activeCombatSec": 2,
+      "passed": true
+    },
+    {
+      "targetId": "M108",
+      "name": "枯荣倒影兽",
+      "mapId": "XIII-29",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 2,
+      "activeCombatSec": 2,
+      "passed": true
+    },
+    {
+      "targetId": "M108",
+      "name": "枯荣倒影兽",
+      "mapId": "XIII-29",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 2,
+      "activeCombatSec": 2,
+      "passed": true
+    },
+    {
+      "targetId": "M109",
+      "name": "轮回界卫",
+      "mapId": "XIII-29",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 2,
+      "activeCombatSec": 2,
+      "passed": true
+    },
+    {
+      "targetId": "M109",
+      "name": "轮回界卫",
+      "mapId": "XIII-29",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 2,
+      "activeCombatSec": 2,
+      "passed": true
+    },
+    {
+      "targetId": "M109",
+      "name": "轮回界卫",
+      "mapId": "XIII-29",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 2,
+      "activeCombatSec": 2,
+      "passed": true
+    },
+    {
+      "targetId": "M110",
+      "name": "无相行者",
+      "mapId": "XIII-30",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 2.6,
+      "activeCombatSec": 2.6,
+      "passed": true
+    },
+    {
+      "targetId": "M110",
+      "name": "无相行者",
+      "mapId": "XIII-30",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 2.7,
+      "activeCombatSec": 2.7,
+      "passed": true
+    },
+    {
+      "targetId": "M110",
+      "name": "无相行者",
+      "mapId": "XIII-30",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 2.6,
+      "activeCombatSec": 2.6,
+      "passed": true
+    },
+    {
+      "targetId": "M111",
+      "name": "虚形道傀",
+      "mapId": "XIII-30",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 2.8,
+      "activeCombatSec": 2.8,
+      "passed": true
+    },
+    {
+      "targetId": "M111",
+      "name": "虚形道傀",
+      "mapId": "XIII-30",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 2.9,
+      "activeCombatSec": 2.9,
+      "passed": true
+    },
+    {
+      "targetId": "M111",
+      "name": "虚形道傀",
+      "mapId": "XIII-30",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 2.8,
+      "activeCombatSec": 2.8,
+      "passed": true
+    },
+    {
+      "targetId": "M112",
+      "name": "归真试道灵",
+      "mapId": "XIII-30",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 3,
+      "activeCombatSec": 3,
+      "passed": true
+    },
+    {
+      "targetId": "M112",
+      "name": "归真试道灵",
+      "mapId": "XIII-30",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 3.1,
+      "activeCombatSec": 3.1,
+      "passed": true
+    },
+    {
+      "targetId": "M112",
+      "name": "归真试道灵",
+      "mapId": "XIII-30",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 3,
+      "activeCombatSec": 3,
+      "passed": true
+    },
+    {
+      "targetId": "M113",
+      "name": "七权校验傀儡",
+      "mapId": "XIII-30",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 3.2,
+      "activeCombatSec": 3.2,
+      "passed": true
+    },
+    {
+      "targetId": "M113",
+      "name": "七权校验傀儡",
+      "mapId": "XIII-30",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 3.3,
+      "activeCombatSec": 3.3,
+      "passed": true
+    },
+    {
+      "targetId": "M113",
+      "name": "七权校验傀儡",
+      "mapId": "XIII-30",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 3.2,
+      "activeCombatSec": 3.2,
+      "passed": true
+    },
+    {
+      "targetId": "M114",
+      "name": "铜棺灰幕守卫",
+      "mapId": "XIII-31",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 4.2,
+      "activeCombatSec": 4.2,
+      "passed": true
+    },
+    {
+      "targetId": "M114",
+      "name": "铜棺灰幕守卫",
+      "mapId": "XIII-31",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 4.4,
+      "activeCombatSec": 4.4,
+      "passed": true
+    },
+    {
+      "targetId": "M114",
+      "name": "铜棺灰幕守卫",
+      "mapId": "XIII-31",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 4.3,
+      "activeCombatSec": 4.3,
+      "passed": true
+    },
+    {
+      "targetId": "M115",
+      "name": "三世铭文卫",
+      "mapId": "XIII-31",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 4.5,
+      "activeCombatSec": 4.5,
+      "passed": true
+    },
+    {
+      "targetId": "M115",
+      "name": "三世铭文卫",
+      "mapId": "XIII-31",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 4.7,
+      "activeCombatSec": 4.7,
+      "passed": true
+    },
+    {
+      "targetId": "M115",
+      "name": "三世铭文卫",
+      "mapId": "XIII-31",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 4.6,
+      "activeCombatSec": 4.6,
+      "passed": true
+    },
+    {
+      "targetId": "M116",
+      "name": "古棺镇域使",
+      "mapId": "XIII-31",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 4.8,
+      "activeCombatSec": 4.8,
+      "passed": true
+    },
+    {
+      "targetId": "M116",
+      "name": "古棺镇域使",
+      "mapId": "XIII-31",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 5,
+      "activeCombatSec": 5,
+      "passed": true
+    },
+    {
+      "targetId": "M116",
+      "name": "古棺镇域使",
+      "mapId": "XIII-31",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 4.9,
+      "activeCombatSec": 4.9,
+      "passed": true
+    },
+    {
+      "targetId": "M117",
+      "name": "寂灭试审灵",
+      "mapId": "XIII-31",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 5.1,
+      "activeCombatSec": 5.1,
+      "passed": true
+    },
+    {
+      "targetId": "M117",
+      "name": "寂灭试审灵",
+      "mapId": "XIII-31",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 5.3,
+      "activeCombatSec": 5.3,
+      "passed": true
+    },
+    {
+      "targetId": "M117",
+      "name": "寂灭试审灵",
+      "mapId": "XIII-31",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 5.1,
+      "activeCombatSec": 5.1,
+      "passed": true
+    },
+    {
+      "targetId": "M118",
+      "name": "彼岸演道影",
+      "mapId": "XIII-32",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 4.5,
+      "activeCombatSec": 4.5,
+      "passed": true
+    },
+    {
+      "targetId": "M118",
+      "name": "彼岸演道影",
+      "mapId": "XIII-32",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 4.7,
+      "activeCombatSec": 4.7,
+      "passed": true
+    },
+    {
+      "targetId": "M118",
+      "name": "彼岸演道影",
+      "mapId": "XIII-32",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 4.6,
+      "activeCombatSec": 4.6,
+      "passed": true
+    },
+    {
+      "targetId": "M119",
+      "name": "超脱试炼投影",
+      "mapId": "XIII-32",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 4.8,
+      "activeCombatSec": 4.8,
+      "passed": true
+    },
+    {
+      "targetId": "M119",
+      "name": "超脱试炼投影",
+      "mapId": "XIII-32",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 5,
+      "activeCombatSec": 5,
+      "passed": true
+    },
+    {
+      "targetId": "M119",
+      "name": "超脱试炼投影",
+      "mapId": "XIII-32",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 4.9,
+      "activeCombatSec": 4.9,
+      "passed": true
+    },
+    {
+      "targetId": "M120",
+      "name": "诸世护道傀",
+      "mapId": "XIII-32",
+      "cohort": "min",
+      "won": true,
+      "ttkSec": 5.1,
+      "activeCombatSec": 5.1,
+      "passed": true
+    },
+    {
+      "targetId": "M120",
+      "name": "诸世护道傀",
+      "mapId": "XIII-32",
+      "cohort": "std",
+      "won": true,
+      "ttkSec": 5.4,
+      "activeCombatSec": 5.4,
+      "passed": true
+    },
+    {
+      "targetId": "M120",
+      "name": "诸世护道傀",
+      "mapId": "XIII-32",
+      "cohort": "deep",
+      "won": true,
+      "ttkSec": 5.2,
+      "activeCombatSec": 5.2,
+      "passed": true
+    }
+  ]
+}

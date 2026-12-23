@@ -1,0 +1,38 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "saveCount": 6,
+  "passed": true,
+  "saves": [
+    {
+      "file": "saves/save-ch7-closed-inherited.json",
+      "bytes": 191892,
+      "sha256": "31f4f2515893811cde029496352bf10abfb6b68b5811ba93fdc84e71eaf49ec3"
+    },
+    {
+      "file": "saves/save-ch8-t11-reached.json",
+      "bytes": 198150,
+      "sha256": "a638849caf16d51e9fca8d0f97902935f74943b4c20b2b6c354ccbed19b03c33"
+    },
+    {
+      "file": "saves/save-ch8-t12-q11-reached.json",
+      "bytes": 201867,
+      "sha256": "3330e41287f03ed5327fd44728f7d1e42ddfd8a0322f07e51a92b615b47f0465"
+    },
+    {
+      "file": "saves/save-ch8-route-a-guardian-ending.json",
+      "bytes": 202329,
+      "sha256": "e3e904313a79c95bd04c6e521c4eb08d313fbe694b1a6fffaeb9f2b8dcd6858e"
+    },
+    {
+      "file": "saves/save-ch8-route-b-fb01-true-ending.json",
+      "bytes": 209616,
+      "sha256": "b5ac961946a439e47151e7b0725eb1cf19e799d9daa9a8eaf6cd32cd7f0ca05c"
+    },
+    {
+      "file": "saves/save-ch8-route-c-sinks-reload.json",
+      "bytes": 203743,
+      "sha256": "c19205fd9c89ada252a4bab1447286bd45edc20e416f68d71c9d2d3a891bf813"
+    }
+  ]
+}

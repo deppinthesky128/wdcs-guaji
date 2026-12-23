@@ -1,0 +1,180 @@
+{
+  "verifiedAt": "2026-12-23T13:06:03.980Z",
+  "totalScreenshots": 29,
+  "screenshots": [
+    {
+      "file": "desktop_1440x900_guardian_01_ch8_init.png",
+      "viewport": "desktop_1440x900",
+      "route": "guardian",
+      "step": "ch8_init"
+    },
+    {
+      "file": "desktop_1440x900_guardian_02_t11.png",
+      "viewport": "desktop_1440x900",
+      "route": "guardian",
+      "step": "t11_breakthrough"
+    },
+    {
+      "file": "desktop_1440x900_guardian_03_t12_q11.png",
+      "viewport": "desktop_1440x900",
+      "route": "guardian",
+      "step": "t12_q11_breakthrough"
+    },
+    {
+      "file": "desktop_1440x900_guardian_04_guardian_ending.png",
+      "viewport": "desktop_1440x900",
+      "route": "guardian",
+      "step": "ending_guardian_selected"
+    },
+    {
+      "file": "desktop_1440x900_guardian_06_reload.png",
+      "viewport": "desktop_1440x900",
+      "route": "guardian",
+      "step": "reload_recovery"
+    },
+    {
+      "file": "desktop_1440x900_true_ending_01_ch8_init.png",
+      "viewport": "desktop_1440x900",
+      "route": "true_ending",
+      "step": "ch8_init"
+    },
+    {
+      "file": "desktop_1440x900_true_ending_02_t11.png",
+      "viewport": "desktop_1440x900",
+      "route": "true_ending",
+      "step": "t11_breakthrough"
+    },
+    {
+      "file": "desktop_1440x900_true_ending_03_t12_q11.png",
+      "viewport": "desktop_1440x900",
+      "route": "true_ending",
+      "step": "t12_q11_breakthrough"
+    },
+    {
+      "file": "desktop_1440x900_true_ending_04_fb01_q12.png",
+      "viewport": "desktop_1440x900",
+      "route": "true_ending",
+      "step": "fb01_q12_clear"
+    },
+    {
+      "file": "desktop_1440x900_true_ending_05_true_ending.png",
+      "viewport": "desktop_1440x900",
+      "route": "true_ending",
+      "step": "ending_transcend_selected"
+    },
+    {
+      "file": "desktop_1440x900_true_ending_06_reload.png",
+      "viewport": "desktop_1440x900",
+      "route": "true_ending",
+      "step": "reload_recovery"
+    },
+    {
+      "file": "mobile_390x844_guardian_01_ch8_init.png",
+      "viewport": "mobile_390x844",
+      "route": "guardian",
+      "step": "ch8_init"
+    },
+    {
+      "file": "mobile_390x844_guardian_02_t11.png",
+      "viewport": "mobile_390x844",
+      "route": "guardian",
+      "step": "t11_breakthrough"
+    },
+    {
+      "file": "mobile_390x844_guardian_03_t12_q11.png",
+      "viewport": "mobile_390x844",
+      "route": "guardian",
+      "step": "t12_q11_breakthrough"
+    },
+    {
+      "file": "mobile_390x844_guardian_04_guardian_ending.png",
+      "viewport": "mobile_390x844",
+      "route": "guardian",
+      "step": "ending_guardian_selected"
+    },
+    {
+      "file": "mobile_390x844_guardian_06_reload.png",
+      "viewport": "mobile_390x844",
+      "route": "guardian",
+      "step": "reload_recovery"
+    },
+    {
+      "file": "mobile_390x844_true_ending_01_ch8_init.png",
+      "viewport": "mobile_390x844",
+      "route": "true_ending",
+      "step": "ch8_init"
+    },
+    {
+      "file": "mobile_390x844_true_ending_02_t11.png",
+      "viewport": "mobile_390x844",
+      "route": "true_ending",
+      "step": "t11_breakthrough"
+    },
+    {
+      "file": "mobile_390x844_true_ending_03_t12_q11.png",
+      "viewport": "mobile_390x844",
+      "route": "true_ending",
+      "step": "t12_q11_breakthrough"
+    },
+    {
+      "file": "mobile_390x844_true_ending_04_fb01_q12.png",
+      "viewport": "mobile_390x844",
+      "route": "true_ending",
+      "step": "fb01_q12_clear"
+    },
+    {
+      "file": "mobile_390x844_true_ending_05_true_ending.png",
+      "viewport": "mobile_390x844",
+      "route": "true_ending",
+      "step": "ending_transcend_selected"
+    },
+    {
+      "file": "mobile_390x844_true_ending_06_reload.png",
+      "viewport": "mobile_390x844",
+      "route": "true_ending",
+      "step": "reload_recovery"
+    },
+    {
+      "file": "mobile_390x844_historical_tabs.png",
+      "viewport": "mobile_390x844",
+      "route": "historical_ui",
+      "step": "historical_tabs"
+    },
+    {
+      "file": "responsive_1920x1080.png",
+      "viewport": "vp_1920x1080",
+      "route": "responsive",
+      "step": "ch8_overview"
+    },
+    {
+      "file": "responsive_1440x900.png",
+      "viewport": "vp_1440x900",
+      "route": "responsive",
+      "step": "ch8_overview"
+    },
+    {
+      "file": "responsive_1280x720.png",
+      "viewport": "vp_1280x720",
+      "route": "responsive",
+      "step": "ch8_overview"
+    },
+    {
+      "file": "responsive_1024x768.png",
+      "viewport": "vp_1024x768",
+      "route": "responsive",
+      "step": "ch8_overview"
+    },
+    {
+      "file": "responsive_768x1024.png",
+      "viewport": "vp_768x1024",
+      "route": "responsive",
+      "step": "ch8_overview"
+    },
+    {
+      "file": "responsive_390x844.png",
+      "viewport": "vp_390x844",
+      "route": "responsive",
+      "step": "ch8_overview"
+    }
+  ]
+}

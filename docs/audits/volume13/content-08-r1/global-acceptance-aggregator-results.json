@@ -1,0 +1,111 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "liveEvaluation": {
+    "allPassed": true,
+    "passedCount": 16,
+    "totalCount": 16,
+    "failedChecks": [],
+    "subchecks": [
+      {
+        "id": "D83_ROUTE_A_PASSED",
+        "category": "D83_ROUTES_ENDINGS",
+        "passed": true,
+        "reason": "Route A (Guardian) must explicitly pass"
+      },
+      {
+        "id": "D83_ROUTE_A_GUARDIAN_NO_FB01_NO_Q12",
+        "category": "D83_ROUTES_ENDINGS",
+        "passed": true,
+        "reason": "Route A must reach T12/Q11 -> eternal_guardian without FB01, Q12, E072, or transcend scripture"
+      },
+      {
+        "id": "D83_ROUTE_B_TRUE_ENDING",
+        "category": "D83_ROUTES_ENDINGS",
+        "passed": true,
+        "reason": "Route B must complete all 48 nodes, FB01, Q12, and transcend_all_worlds"
+      },
+      {
+        "id": "D83_ROUTE_C_INDEPENDENT_RECOVERY",
+        "category": "D83_ROUTES_ENDINGS",
+        "passed": true,
+        "reason": "Route C must independently recover to T12 with distinct state from Route B"
+      },
+      {
+        "id": "D83_ENDING_ELIGIBILITY_GUARDIAN_VERIFIED",
+        "category": "D83_ROUTES_ENDINGS",
+        "passed": true,
+        "reason": "Ending eligibility must verify Guardian in Route A (Q11), True Ending in Route B (Q12), and Longevity blocked"
+      },
+      {
+        "id": "D84_ECONOMY_PRE_T12_CONSERVATION",
+        "category": "D84_ECONOMY",
+        "passed": true,
+        "reason": "Pre-T12 authority must strictly conserve WH 16-8=8 and TM 40-34=6"
+      },
+      {
+        "id": "D84_ECONOMY_FOUR_PHASES_AND_D15",
+        "category": "D84_ECONOMY",
+        "passed": true,
+        "reason": "All 4 economic phases (pre-T12, post-T12, post-FB01, post-ending) and D15 (97/159) must reconcile"
+      },
+      {
+        "id": "D85_T12_ATOMIC_COMMIT",
+        "category": "D85_T12_ATOMIC",
+        "passed": true,
+        "reason": "T12 atomic breakthrough must commit 7/7 ritual, T12/Q11/300/7xS3, WH=8, TM=6, REALMS=30"
+      },
+      {
+        "id": "D85_T12_NEGATIVE_CONTROLS",
+        "category": "D85_T12_ATOMIC",
+        "passed": true,
+        "reason": "T12 atomic breakthrough must pass >= 12 negative controls with zero failures"
+      },
+      {
+        "id": "D86_FB01_ONLINE_FIVE_PHASE_AND_BUILDS",
+        "category": "D86_FB01_MATRIX",
+        "passed": true,
+        "reason": "FB01 must pass 5-phase online combat in 420-660s across >= 12 formal build runs (BP-01..06 x G6/G7)"
+      },
+      {
+        "id": "D86_FB01_FAULT_CONTROLS_AND_2562_MATRIX",
+        "category": "D86_FB01_MATRIX",
+        "passed": true,
+        "reason": "FB01 atomic fault controls (>=16) and full 2562-scenario combat matrix must pass"
+      },
+      {
+        "id": "D87_CH8_REGIONAL_BOSSES_CALIBRATED",
+        "category": "D87_CH8_COMBAT",
+        "passed": true,
+        "reason": "RB22/RB23/RB24 must all pass real combat with TTK in 25-75s, activeCombatSec >= 10s, zero phase skip"
+      },
+      {
+        "id": "D87_CH8_15_REGULAR_MONSTERS_THREE_COHORTS",
+        "category": "D87_CH8_COMBAT",
+        "passed": true,
+        "reason": "All 15 Chapter 8 regular monsters must be verified across min/std/deep cohorts (>= 45 mob fights)"
+      },
+      {
+        "id": "D88_MAIN_QUESTS_8_OF_8",
+        "category": "D88_MAIN_QUESTS",
+        "passed": true,
+        "reason": "All 8 official Chapter 8 main quests must complete from trusted events on both Route A and Route B"
+      },
+      {
+        "id": "D90_BROWSER_E2E_BOTH_ROUTES_AND_MQ",
+        "category": "D90_BROWSER_E2E",
+        "passed": true,
+        "reason": "Real HTTP dist/ Chromium E2E must pass both Guardian and True Ending routes with 8/8 MQ on Desktop & Mobile"
+      },
+      {
+        "id": "D89_SCOPE_BOUNDARY_GUARD",
+        "category": "D89_FAULT_AND_SCOPE",
+        "passed": true,
+        "reason": "Scope guard must preserve v13RuntimeVerified=false, fourLayerClosedLoopPassed=false, hidden/RW/longevity locked"
+      }
+    ]
+  },
+  "negativeControlsCount": 21,
+  "negativeControlsPassed": 21,
+  "passed": true
+}

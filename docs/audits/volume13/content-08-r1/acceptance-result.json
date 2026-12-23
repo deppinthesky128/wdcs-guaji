@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "authorizedScope": "CONTENT_08_R1_ONLY",
+  "allPassed": true,
+  "passedCount": 16,
+  "totalCount": 16,
+  "failedChecks": [],
+  "v13RuntimeVerified": false,
+  "fourLayerClosedLoopPassed": false,
+  "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE"
+}

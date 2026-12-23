@@ -1,0 +1,41 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "passed": true,
+  "totalOfficialMainQuests": 8,
+  "routeA": [
+    "CH8-MQ-01",
+    "CH8-MQ-02",
+    "CH8-MQ-03",
+    "CH8-MQ-04",
+    "CH8-MQ-05",
+    "CH8-MQ-06",
+    "CH8-MQ-07",
+    "CH8-MQ-08"
+  ],
+  "routeB": [
+    "CH8-MQ-01",
+    "CH8-MQ-02",
+    "CH8-MQ-03",
+    "CH8-MQ-04",
+    "CH8-MQ-05",
+    "CH8-MQ-06",
+    "CH8-MQ-07",
+    "CH8-MQ-08"
+  ],
+  "routeC": [
+    "CH8-MQ-01",
+    "CH8-MQ-02",
+    "CH8-MQ-03",
+    "CH8-MQ-04",
+    "CH8-MQ-05",
+    "CH8-MQ-06",
+    "CH8-MQ-07",
+    "CH8-MQ-08"
+  ],
+  "browserDesktopGuardianCount": 8,
+  "browserDesktopTrueEndingCount": 8,
+  "browserMobileGuardianCount": 8,
+  "browserMobileTrueEndingCount": 8,
+  "preMilestoneRejectionVerified": true
+}

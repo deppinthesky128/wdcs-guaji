@@ -1,0 +1,60 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "historicalAssetsUntouched": true,
+  "reproducedConflicts": [
+    {
+      "defectId": "D83",
+      "sourceFile": "docs/audits/volume13/content-08/three-playthrough-results.json",
+      "observed": {
+        "routeAPassed": false,
+        "routeAFinalPermission": null,
+        "routeAEnding": "transcend_all_worlds",
+        "topLevelAllPassed": true
+      },
+      "rootCause": "Audit caller omitted 3rd route argument (\"A\"), falling through to else-branch (FB01 + transcend_all_worlds), while top-level allPassed was hardcoded true.",
+      "reproduced": true
+    },
+    {
+      "defectId": "D85",
+      "sourceFile": "docs/audits/volume13/content-08/t12-atomic-breakthrough-verification.json",
+      "observed": {
+        "passed": false,
+        "daoFruitAfter": null
+      },
+      "rootCause": "Audit script read undefined nested field path for daoFruitAfter instead of state.daoFruit.",
+      "reproduced": true
+    },
+    {
+      "defectId": "D86/D87",
+      "sourceFile": "docs/audits/volume13/content-08/ch8-combat-telemetry.json",
+      "observed": {
+        "passed": false,
+        "regularMonsterCount": 0
+      },
+      "rootCause": "RB22/RB23 HP too low (22.6s / 20.4s, activeCombatSec 1.4s), regular monsters omitted from telemetry, and FB01 hostAtkFactor 2.4 over-scaled DPS.",
+      "reproduced": true
+    },
+    {
+      "defectId": "D83/D89",
+      "sourceFile": "docs/audits/volume13/content-08/ending-eligibility-and-selection-results.json",
+      "observed": {
+        "eternalGuardianVerifiedInRouteA": false,
+        "topLevelPassed": true
+      },
+      "rootCause": "Route A failed to execute Guardian branch, yet top-level passed remained true without failing closed.",
+      "reproduced": true
+    },
+    {
+      "defectId": "D84/D88",
+      "sourceFile": "docs/audits/volume13/content-08/browser-playthrough-results.json",
+      "observed": {
+        "desktopFinalSnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 48/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 ·",
+        "mobileFinalSnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 48/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 ·"
+      },
+      "rootCause": "V13WorldsAtlasPage lacked CH8_MAIN_QUESTS UI controls (0/8), runner only ran MQ in Route B, and post-T12 TM 6->12->16 needed explicit four-phase conservation accounting.",
+      "reproduced": true
+    }
+  ],
+  "passed": true
+}

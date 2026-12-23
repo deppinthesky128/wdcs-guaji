@@ -1,0 +1,91 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "preT12SupplyTotal": 40,
+  "ch7Inherited": 16,
+  "ch8PreT12Added": 24,
+  "preT12MandatoryConsumed": 34,
+  "postT12Surplus": 6,
+  "postT12Rewards": [
+    {
+      "event": "FB01_FIRST_CLEAR",
+      "phase": "post_t12_fb01",
+      "route": "B",
+      "amount": 6
+    },
+    {
+      "event": "ENDING_ETERNAL_GUARDIAN",
+      "phase": "post_t12_ending",
+      "route": "A",
+      "amount": 2
+    },
+    {
+      "event": "ENDING_TRANSCEND_ALL_WORLDS",
+      "phase": "post_t12_ending",
+      "route": "B",
+      "amount": 4
+    }
+  ],
+  "routeAFinalTranscendMark": 8,
+  "routeBPostFb01TranscendMark": 12,
+  "routeBFinalTranscendMark": 16,
+  "sources": [
+    {
+      "map": "XIII-25",
+      "chapter": 7,
+      "phase": "ch7_open",
+      "amount": 2
+    },
+    {
+      "map": "XIII-26",
+      "chapter": 7,
+      "phase": "ch7_open",
+      "amount": 2
+    },
+    {
+      "map": "XIII-27",
+      "chapter": 7,
+      "phase": "ch7_open",
+      "amount": 2
+    },
+    {
+      "map": "XIII-28",
+      "chapter": 7,
+      "phase": "ch7_open",
+      "amount": 10
+    },
+    {
+      "map": "XIII-29",
+      "chapter": 8,
+      "phase": "ch8_pre_t12",
+      "amount": 10
+    },
+    {
+      "map": "XIII-30",
+      "chapter": 8,
+      "phase": "ch8_pre_t12",
+      "amount": 14
+    }
+  ],
+  "sinks": [
+    {
+      "event": "T11_BREAKTHROUGH",
+      "phase": "ch8_pre_t12",
+      "mandatory": true,
+      "amount": 8
+    },
+    {
+      "event": "SEVEN_AUTHORITIES_UNIFICATION",
+      "phase": "ch8_pre_t12",
+      "mandatory": true,
+      "amount": 14
+    },
+    {
+      "event": "T12_BREAKTHROUGH",
+      "phase": "ch8_pre_t12",
+      "mandatory": true,
+      "amount": 12
+    }
+  ],
+  "reconciliationPassed": true
+}

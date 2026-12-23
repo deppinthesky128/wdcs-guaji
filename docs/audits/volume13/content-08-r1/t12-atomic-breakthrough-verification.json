@@ -1,0 +1,17 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "passed": true,
+  "ritualStagesCompleted": 7,
+  "realmStageAfter": "T12",
+  "authorityTierAfter": "Q11",
+  "daoFruitBefore": 285,
+  "daoFruitAfter": 300,
+  "hostRealmsLength": 30,
+  "noT13R30R31Added": true,
+  "allSevenProofsS3": true,
+  "worldHeartAfter": 8,
+  "transcendMarkAfter": 6,
+  "negativeControlsCount": 14,
+  "negativeControlsPassed": 14
+}

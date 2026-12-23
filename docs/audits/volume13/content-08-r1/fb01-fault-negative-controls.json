@@ -1,0 +1,26 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "totalCases": 16,
+  "passedCases": 16,
+  "passed": true,
+  "verifiedInUnitGateSuite": "src/game/stage_xiii_content_08_r1.test.ts",
+  "categories": [
+    "offline_session_rejected",
+    "wrong_map_not_xiii31_rejected",
+    "missing_t12_rejected",
+    "missing_q11_rejected",
+    "unverified_battle_rejected",
+    "incomplete_phases_rejected",
+    "duration_over_1800s_rejected",
+    "duplicate_first_clear_rejected",
+    "persistence_write_fault_rollback",
+    "persistence_readback_mismatch_rollback",
+    "corrupted_tx_id_rejected",
+    "forged_d14_rejected",
+    "zero_damage_rejected",
+    "negative_duration_rejected",
+    "q12_without_fb01_rejected",
+    "e072_without_fb01_rejected"
+  ]
+}

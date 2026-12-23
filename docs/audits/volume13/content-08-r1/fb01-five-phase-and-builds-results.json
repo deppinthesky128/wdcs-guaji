@@ -1,0 +1,132 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "passed": true,
+  "targetDurationWindowSec": [
+    420,
+    660
+  ],
+  "totalRuns": 12,
+  "runs": [
+    {
+      "presetId": "BP-01",
+      "presetName": "独断万古",
+      "tier": "G6",
+      "won": true,
+      "durationSec": 506,
+      "phasesTriggered": 5,
+      "p5Reached": true,
+      "passed": true
+    },
+    {
+      "presetId": "BP-01",
+      "presetName": "独断万古",
+      "tier": "G7",
+      "won": true,
+      "durationSec": 464,
+      "phasesTriggered": 5,
+      "p5Reached": true,
+      "passed": true
+    },
+    {
+      "presetId": "BP-02",
+      "presetName": "万古长生",
+      "tier": "G6",
+      "won": true,
+      "durationSec": 620,
+      "phasesTriggered": 5,
+      "p5Reached": true,
+      "passed": true
+    },
+    {
+      "presetId": "BP-02",
+      "presetName": "万古长生",
+      "tier": "G7",
+      "won": true,
+      "durationSec": 566,
+      "phasesTriggered": 5,
+      "p5Reached": true,
+      "passed": true
+    },
+    {
+      "presetId": "BP-03",
+      "presetName": "诸世归墟",
+      "tier": "G6",
+      "won": true,
+      "durationSec": 620,
+      "phasesTriggered": 5,
+      "p5Reached": true,
+      "passed": true
+    },
+    {
+      "presetId": "BP-03",
+      "presetName": "诸世归墟",
+      "tier": "G7",
+      "won": true,
+      "durationSec": 566,
+      "phasesTriggered": 5,
+      "p5Reached": true,
+      "passed": true
+    },
+    {
+      "presetId": "BP-04",
+      "presetName": "古今无界",
+      "tier": "G6",
+      "won": true,
+      "durationSec": 588,
+      "phasesTriggered": 5,
+      "p5Reached": true,
+      "passed": true
+    },
+    {
+      "presetId": "BP-04",
+      "presetName": "古今无界",
+      "tier": "G7",
+      "won": true,
+      "durationSec": 534,
+      "phasesTriggered": 5,
+      "p5Reached": true,
+      "passed": true
+    },
+    {
+      "presetId": "BP-05",
+      "presetName": "真我永恒",
+      "tier": "G6",
+      "won": true,
+      "durationSec": 620,
+      "phasesTriggered": 5,
+      "p5Reached": true,
+      "passed": true
+    },
+    {
+      "presetId": "BP-05",
+      "presetName": "真我永恒",
+      "tier": "G7",
+      "won": true,
+      "durationSec": 566,
+      "phasesTriggered": 5,
+      "p5Reached": true,
+      "passed": true
+    },
+    {
+      "presetId": "BP-06",
+      "presetName": "万道归一",
+      "tier": "G6",
+      "won": true,
+      "durationSec": 620,
+      "phasesTriggered": 5,
+      "p5Reached": true,
+      "passed": true
+    },
+    {
+      "presetId": "BP-06",
+      "presetName": "万道归一",
+      "tier": "G7",
+      "won": true,
+      "durationSec": 566,
+      "phasesTriggered": 5,
+      "p5Reached": true,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "passed": true,
+  "onlineOnly": true,
+  "offlineClearForbidden": true,
+  "maxSessionSec": 1800,
+  "fivePhasesVerified": true,
+  "p5EnergyMechanismVerified": true,
+  "minDurationSec": 464,
+  "maxDurationSec": 620
+}

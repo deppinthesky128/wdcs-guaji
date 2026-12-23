@@ -96,3 +96,6 @@ export * from './content/ch7';
 
 // Stage XIII-CONTENT-08: Chapter 8「超脱诸世」Full Official Mainline Content
 export * from './content/ch8';
+
+// Stage XIII-CONTENT-08-R1: Strict Global Acceptance Aggregator
+export * from './validation/v13Content08R1AcceptanceAggregator';

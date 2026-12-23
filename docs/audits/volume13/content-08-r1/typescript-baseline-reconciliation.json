@@ -1,0 +1,9 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "command": "npx tsc --noEmit",
+  "totalErrors": 147,
+  "historicalBaselineErrors": 147,
+  "volume13SrcNewErrors": 0,
+  "passed": true
+}

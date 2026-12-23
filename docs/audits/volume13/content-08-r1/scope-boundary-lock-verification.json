@@ -1,0 +1,17 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "authorizedScope": "CONTENT_08_R1_ONLY",
+  "hiddenMapsCount": 8,
+  "hiddenMapsBlocked": true,
+  "reconstructedWorldsCount": 6,
+  "reconstructedWorldsUnactivated": true,
+  "eternalLongevityBlocked": true,
+  "content09Started": false,
+  "content10Started": false,
+  "finalStarted": false,
+  "v13RuntimeVerified": false,
+  "fourLayerClosedLoopPassed": false,
+  "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE",
+  "passed": true
+}

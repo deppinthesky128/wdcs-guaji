@@ -993,10 +993,11 @@ export function buildCh8Fb01CombatProfile(
   const v13 = hostState.volume13!;
   const panel = buildCh8CombatPlayerPanel(hostState);
   const g7 = V13_FROZEN_SEVEN_TIER_BENCHMARKS.find((x) => x.tier === 'G7') ?? V13_FROZEN_SEVEN_TIER_BENCHMARKS[V13_FROZEN_SEVEN_TIER_BENCHMARKS.length - 1];
-  const cohortScale = cohort === 'deep' ? 1.35 : cohort === 'min' ? 0.92 : 1.12;
+  const cohortScale = cohort === 'deep' ? 1.38 : cohort === 'min' ? 1.12 : 1.24;
   const hostAtkFactor = Math.max(0.85, Math.min(2.5, panel.atk / 1_200_000));
   const hostHpFactor = Math.max(0.85, Math.min(2.5, panel.maxHp / 2_000_000));
   const hostDefFactor = Math.max(0.85, Math.min(2.5, panel.def / 60_000));
+  const normalizedHostScale = Math.max(0.85, Math.min(1.12, 0.82 + (hostAtkFactor - 0.85) * 0.16));
   const activeBuild = v13.daosAndFusions.activeBuild;
   const primaryDaoId = activeBuild?.primaryDaoId ?? 'DAO-01';
   const sec0 = activeBuild?.secondaryDaoIds?.[0] ?? 'DAO-02';
@@ -1004,7 +1005,7 @@ export function buildCh8Fb01CombatProfile(
   const fusionId = activeBuild?.fusionId ?? 'FUS-B02';
   return {
     realmStage: panel.stage,
-    baseLegacyDps: Math.round(g7.rawDps * 2.4 * hostAtkFactor * cohortScale),
+    baseLegacyDps: Math.round(g7.rawDps * normalizedHostScale * cohortScale),
     maxHp: Math.round(g7.sheetHp * 2.8 * hostHpFactor * cohortScale),
     def: Math.round(g7.sheetDef * 2.4 * hostDefFactor * cohortScale),
     primaryDaoId,
@@ -1330,7 +1331,7 @@ export function completeCh8MainQuest(
   }
   const flagSatisfied =
     (q.requiredFlag === 'LIFE_DEATH_SYNC_DONE' && ch8.existenceContinuityVerified) ||
-    (q.requiredFlag === 'P05_S2_DONE' && state.authoritiesAndProofs.proofStates['P05'] === 'S2') ||
+    (q.requiredFlag === 'P05_S2_DONE' && (state.authoritiesAndProofs.proofStates['P05'] === 'S2' || state.authoritiesAndProofs.proofStates['P05'] === 'S3')) ||
     (q.requiredFlag === 'T11_COMPLETED' && stageRank(state.realmStage) >= stageRank('T11')) ||
     (q.requiredFlag === 'ANCHOR04_DONE' && ch8.anchor04Completed) ||
     (q.requiredFlag === 'AUTH07_A4_QUAL_AND_ALL7_A4' && ch8.auth07A4Qualified && V13_SEVEN_AUTHORITIES.every((a) => (state.authoritiesAndProofs.authorityLevels[a.authorityId] ?? 0) >= 4)) ||

@@ -1,0 +1,9 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "passed": true,
+  "totalScenarios": 2562,
+  "ch8BossFightsPassed": 9,
+  "ch8RegularMonsterFightsPassed": 45,
+  "fb01OfficialBuildRunsPassed": 12
+}

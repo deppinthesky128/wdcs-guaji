@@ -117,6 +117,9 @@ export function runThroughCh8(
   txPrefix: string,
   route: 'A' | 'B' | 'C'
 ): Ch8RouteRunResult {
+  if (route !== 'A' && route !== 'B' && route !== 'C') {
+    throw new Error(`[Ch8Runner] Invalid route: ${String(route)} (must be 'A' | 'B' | 'C')`);
+  }
   const ch7 = runThroughCh7(cohort, `${txPrefix}_ch7`, route);
   const host: GameState = structuredClone(ch7.host);
   let v13: Volume13State = structuredClone(ch7.v13);
@@ -186,16 +189,18 @@ export function runThroughCh8(
   if (rb22.telemetry) bossTelemetries['RB22'] = rb22.telemetry;
   pushTrace(trace, 'XIII29_RB22_CLEARED', v13);
 
-  // Optional Route B: XIII-29 regular monsters, MQ-01..02, SQ-01..02, HE-01
+  // Advance CH8-MQ-01 & CH8-MQ-02 on all routes from trusted XIII-29 milestones
+  v13 = assertOk(completeCh8MainQuest(v13, { questId: 'CH8-MQ-01', txId: nextTx('CH8-MQ-01'), timestamp: ts++ }), 'CH8-MQ-01').state;
+  v13 = assertOk(completeCh8MainQuest(v13, { questId: 'CH8-MQ-02', txId: nextTx('CH8-MQ-02'), timestamp: ts++ }), 'CH8-MQ-02').state;
+  host.volume13 = v13;
+
+  // Optional Route B: XIII-29 regular monsters, SQ-01..02, HE-01
   if (route === 'B') {
     for (const m of CH8_REGULAR_MONSTERS.filter((x) => x.mapId === 'XIII-29')) {
       const mr = assertOk(fightCh8Target(host, { targetId: m.monsterId, isBoss: false, txId: nextTx(m.monsterId), timestamp: ts++ }), m.monsterId);
       v13 = mr.state;
       host.volume13 = v13;
       if (mr.telemetry) mobTelemetries.push(mr.telemetry);
-    }
-    for (const q of CH8_MAIN_QUESTS.filter((x) => x.mapId === 'XIII-29' && x.questId !== 'CH8-MQ-03')) {
-      v13 = assertOk(completeCh8MainQuest(v13, { questId: q.questId, txId: nextTx(q.questId), timestamp: ts++ }), q.questId).state;
     }
     for (const q of CH8_SIDE_QUESTS.filter((x) => x.mapId === 'XIII-29')) {
       v13 = assertOk(completeCh8SideQuest(v13, { questId: q.questId, txId: nextTx(q.questId), timestamp: ts++ }), q.questId).state;
@@ -225,10 +230,9 @@ export function runThroughCh8(
   host.volume13 = v13;
   const t11Snapshot = structuredClone(v13);
   pushTrace(trace, 'T11_BREAKTHROUGH', v13);
-  if (route === 'B') {
-    v13 = assertOk(completeCh8MainQuest(v13, { questId: 'CH8-MQ-03', txId: nextTx('CH8-MQ-03'), timestamp: ts++ }), 'CH8-MQ-03').state;
-    host.volume13 = v13;
-  }
+  // Advance CH8-MQ-03 on all routes after T11 breakthrough
+  v13 = assertOk(completeCh8MainQuest(v13, { questId: 'CH8-MQ-03', txId: nextTx('CH8-MQ-03'), timestamp: ts++ }), 'CH8-MQ-03').state;
+  host.volume13 = v13;
 
   // 9. Enter XIII-30
   v13 = assertOk(enterCh8Map(v13, { mapId: 'XIII-30', txId: nextTx('enter_30'), timestamp: ts++ }), 'enter_XIII-30').state;
@@ -322,16 +326,19 @@ export function runThroughCh8(
   const t12Snapshot = structuredClone(v13);
   pushTrace(trace, 'T12_BREAKTHROUGH_ATOMIC', v13);
 
-  // Route B: XIII-30 mobs, MQ, SQ, HE
+  // Advance CH8-MQ-04..07 on all routes from trusted XIII-30 & T12 milestones
+  for (const q of CH8_MAIN_QUESTS.filter((x) => x.mapId === 'XIII-30')) {
+    v13 = assertOk(completeCh8MainQuest(v13, { questId: q.questId, txId: nextTx(q.questId), timestamp: ts++ }), q.questId).state;
+  }
+  host.volume13 = v13;
+
+  // Route B: XIII-30 mobs, SQ, HE
   if (route === 'B') {
     for (const m of CH8_REGULAR_MONSTERS.filter((x) => x.mapId === 'XIII-30')) {
       const mr = assertOk(fightCh8Target(host, { targetId: m.monsterId, isBoss: false, txId: nextTx(m.monsterId), timestamp: ts++ }), m.monsterId);
       v13 = mr.state;
       host.volume13 = v13;
       if (mr.telemetry) mobTelemetries.push(mr.telemetry);
-    }
-    for (const q of CH8_MAIN_QUESTS.filter((x) => x.mapId === 'XIII-30')) {
-      v13 = assertOk(completeCh8MainQuest(v13, { questId: q.questId, txId: nextTx(q.questId), timestamp: ts++ }), q.questId).state;
     }
     for (const q of CH8_SIDE_QUESTS.filter((x) => x.mapId === 'XIII-30')) {
       v13 = assertOk(completeCh8SideQuest(v13, { questId: q.questId, txId: nextTx(q.questId), timestamp: ts++ }), q.questId).state;
@@ -346,8 +353,9 @@ export function runThroughCh8(
   let fb01CommitResult: V13Fb01FirstClearCommitResult | null = null;
 
   if (route === 'A') {
-    // Route A: Go directly to XIII-32 WITHOUT FB01 and choose Guardian Ending (`eternal_guardian`)
+    // Route A: Go directly to XIII-32 WITHOUT FB01, complete CH8-MQ-08 (8/8), and choose Guardian Ending (`eternal_guardian`)
     v13 = assertOk(enterCh8Map(v13, { mapId: 'XIII-32', txId: nextTx('enter_32'), timestamp: ts++ }), 'enter_XIII-32').state;
+    v13 = assertOk(completeCh8MainQuest(v13, { questId: 'CH8-MQ-08', txId: nextTx('CH8-MQ-08'), timestamp: ts++ }), 'CH8-MQ-08').state;
     host.volume13 = v13;
     v13 = assertOk(
       chooseCh8Ending(v13, {
@@ -406,8 +414,9 @@ export function runThroughCh8(
       host.volume13 = v13;
     }
 
-    // Enter XIII-32
+    // Enter XIII-32 and complete CH8-MQ-08 (8/8) on both Routes B & C
     v13 = assertOk(enterCh8Map(v13, { mapId: 'XIII-32', txId: nextTx('enter_32'), timestamp: ts++ }), 'enter_XIII-32').state;
+    v13 = assertOk(completeCh8MainQuest(v13, { questId: 'CH8-MQ-08', txId: nextTx('CH8-MQ-08'), timestamp: ts++ }), 'CH8-MQ-08').state;
     host.volume13 = v13;
 
     if (route === 'B') {
@@ -428,9 +437,6 @@ export function runThroughCh8(
       v13 = rb24.state;
       host.volume13 = v13;
       if (rb24.telemetry) bossTelemetries['RB24'] = rb24.telemetry;
-      for (const q of CH8_MAIN_QUESTS.filter((x) => x.mapId === 'XIII-32')) {
-        v13 = assertOk(completeCh8MainQuest(v13, { questId: q.questId, txId: nextTx(q.questId), timestamp: ts++ }), q.questId).state;
-      }
       for (const q of CH8_SIDE_QUESTS.filter((x) => x.mapId === 'XIII-32')) {
         v13 = assertOk(completeCh8SideQuest(v13, { questId: q.questId, txId: nextTx(q.questId), timestamp: ts++ }), q.questId).state;
       }

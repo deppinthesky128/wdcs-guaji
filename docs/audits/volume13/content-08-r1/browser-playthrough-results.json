@@ -1,0 +1,194 @@
+{
+  "verifiedAt": "2026-12-23T13:06:03.974Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "distServedOverHttp": true,
+  "browserEngine": "chromium-161.0.8219.4",
+  "seededFromGenuineCh7ClosedSave": true,
+  "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE",
+  "allPassed": true,
+  "failedChecks": [],
+  "desktopGuardian": {
+    "viewport": "desktop_1440x900",
+    "route": "guardian",
+    "width": 1440,
+    "height": 900,
+    "passed": true,
+    "mainQuestsCompleted": 8,
+    "horizontalOverflowPx": 0,
+    "persistedStorageKeyCount": 7,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "timeline": [
+      {
+        "step": "ch8_init",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T10 · 权限 Q10 · 道果 255 生死双态：LIFE（连续性：待验证）· P05：S0 · AUTH-06 A2/A4：-/- · AUTH-07 A4：未取得 · 七权能归一：未认证 · T12 仪式：0/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 · 区域 Boss 0/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：未选择（绝不自动选） · 隐藏图/重构世界严"
+      },
+      {
+        "step": "t11_breakthrough",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 3/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T11 · 权限 Q10 · 道果 280 生死双态：DEATH（连续性：已验证）· P05：S2 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：未取得 · 七权能归一：未认证 · T12 仪式：0/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 9 · 超脱印记 18 · 区域 Boss 1/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：未选择（绝不自动选） · 隐藏图/重构"
+      },
+      {
+        "step": "t12_q11_breakthrough",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 7/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q11 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 6 · 区域 Boss 2/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：未选择（绝不自动选） · 隐藏图/重构世"
+      },
+      {
+        "step": "ending_guardian_selected",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 8/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q11 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 8 · 区域 Boss 2/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：eternal_guardian · 隐"
+      },
+      {
+        "step": "reload_recovery",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 8/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q11 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 8 · 区域 Boss 2/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：eternal_guardian · 隐"
+      }
+    ],
+    "shots": [
+      "desktop_1440x900_guardian_01_ch8_init.png",
+      "desktop_1440x900_guardian_02_t11.png",
+      "desktop_1440x900_guardian_03_t12_q11.png",
+      "desktop_1440x900_guardian_04_guardian_ending.png",
+      "desktop_1440x900_guardian_06_reload.png"
+    ]
+  },
+  "desktopTrueEnding": {
+    "viewport": "desktop_1440x900",
+    "route": "true_ending",
+    "width": 1440,
+    "height": 900,
+    "passed": true,
+    "mainQuestsCompleted": 8,
+    "horizontalOverflowPx": 0,
+    "persistedStorageKeyCount": 7,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "timeline": [
+      {
+        "step": "ch8_init",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T10 · 权限 Q10 · 道果 255 生死双态：LIFE（连续性：待验证）· P05：S0 · AUTH-06 A2/A4：-/- · AUTH-07 A4：未取得 · 七权能归一：未认证 · T12 仪式：0/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 · 区域 Boss 0/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：未选择（绝不自动选） · 隐藏图/重构世界严"
+      },
+      {
+        "step": "t11_breakthrough",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 3/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T11 · 权限 Q10 · 道果 280 生死双态：DEATH（连续性：已验证）· P05：S2 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：未取得 · 七权能归一：未认证 · T12 仪式：0/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 9 · 超脱印记 18 · 区域 Boss 1/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：未选择（绝不自动选） · 隐藏图/重构"
+      },
+      {
+        "step": "t12_q11_breakthrough",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 7/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q11 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 6 · 区域 Boss 2/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：未选择（绝不自动选） · 隐藏图/重构世"
+      },
+      {
+        "step": "fb01_q12_clear",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 7/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 12 · 区域 Boss 2/3 · FB01 三世铜棺之主：已首通（Q12 / E072 实付0 / 超脱真经） · 正式结局："
+      },
+      {
+        "step": "ending_transcend_selected",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 8/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 · 区域 Boss 2/3 · FB01 三世铜棺之主：已首通（Q12 / E072 实付0 / 超脱真经） · 正式结局："
+      },
+      {
+        "step": "reload_recovery",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 8/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 · 区域 Boss 2/3 · FB01 三世铜棺之主：已首通（Q12 / E072 实付0 / 超脱真经） · 正式结局："
+      }
+    ],
+    "shots": [
+      "desktop_1440x900_true_ending_01_ch8_init.png",
+      "desktop_1440x900_true_ending_02_t11.png",
+      "desktop_1440x900_true_ending_03_t12_q11.png",
+      "desktop_1440x900_true_ending_04_fb01_q12.png",
+      "desktop_1440x900_true_ending_05_true_ending.png",
+      "desktop_1440x900_true_ending_06_reload.png"
+    ]
+  },
+  "mobileGuardian": {
+    "viewport": "mobile_390x844",
+    "route": "guardian",
+    "width": 390,
+    "height": 844,
+    "passed": true,
+    "mainQuestsCompleted": 8,
+    "horizontalOverflowPx": 0,
+    "persistedStorageKeyCount": 7,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "timeline": [
+      {
+        "step": "ch8_init",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T10 · 权限 Q10 · 道果 255 生死双态：LIFE（连续性：待验证）· P05：S0 · AUTH-06 A2/A4：-/- · AUTH-07 A4：未取得 · 七权能归一：未认证 · T12 仪式：0/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 · 区域 Boss 0/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：未选择（绝不自动选） · 隐藏图/重构世界严"
+      },
+      {
+        "step": "t11_breakthrough",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 3/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T11 · 权限 Q10 · 道果 280 生死双态：DEATH（连续性：已验证）· P05：S2 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：未取得 · 七权能归一：未认证 · T12 仪式：0/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 9 · 超脱印记 18 · 区域 Boss 1/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：未选择（绝不自动选） · 隐藏图/重构"
+      },
+      {
+        "step": "t12_q11_breakthrough",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 7/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q11 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 6 · 区域 Boss 2/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：未选择（绝不自动选） · 隐藏图/重构世"
+      },
+      {
+        "step": "ending_guardian_selected",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 8/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q11 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 8 · 区域 Boss 2/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：eternal_guardian · 隐"
+      },
+      {
+        "step": "reload_recovery",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 8/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q11 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 8 · 区域 Boss 2/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：eternal_guardian · 隐"
+      }
+    ],
+    "shots": [
+      "mobile_390x844_guardian_01_ch8_init.png",
+      "mobile_390x844_guardian_02_t11.png",
+      "mobile_390x844_guardian_03_t12_q11.png",
+      "mobile_390x844_guardian_04_guardian_ending.png",
+      "mobile_390x844_guardian_06_reload.png"
+    ]
+  },
+  "mobileTrueEnding": {
+    "viewport": "mobile_390x844",
+    "route": "true_ending",
+    "width": 390,
+    "height": 844,
+    "passed": true,
+    "mainQuestsCompleted": 8,
+    "horizontalOverflowPx": 0,
+    "persistedStorageKeyCount": 7,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "timeline": [
+      {
+        "step": "ch8_init",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 0/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T10 · 权限 Q10 · 道果 255 生死双态：LIFE（连续性：待验证）· P05：S0 · AUTH-06 A2/A4：-/- · AUTH-07 A4：未取得 · 七权能归一：未认证 · T12 仪式：0/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 · 区域 Boss 0/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：未选择（绝不自动选） · 隐藏图/重构世界严"
+      },
+      {
+        "step": "t11_breakthrough",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 3/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T11 · 权限 Q10 · 道果 280 生死双态：DEATH（连续性：已验证）· P05：S2 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：未取得 · 七权能归一：未认证 · T12 仪式：0/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 9 · 超脱印记 18 · 区域 Boss 1/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：未选择（绝不自动选） · 隐藏图/重构"
+      },
+      {
+        "step": "t12_q11_breakthrough",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 7/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q11 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 6 · 区域 Boss 2/3 · FB01 三世铜棺之主：待在线亲手挑战 · 正式结局：未选择（绝不自动选） · 隐藏图/重构世"
+      },
+      {
+        "step": "fb01_q12_clear",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 7/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 12 · 区域 Boss 2/3 · FB01 三世铜棺之主：已首通（Q12 / E072 实付0 / 超脱真经） · 正式结局："
+      },
+      {
+        "step": "ending_transcend_selected",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 8/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 · 区域 Boss 2/3 · FB01 三世铜棺之主：已首通（Q12 / E072 实付0 / 超脱真经） · 正式结局："
+      },
+      {
+        "step": "reload_recovery",
+        "summarySnippet": "第八篇「超脱诸世」终局主线、七权能归一与 FB01 工作台（CONTENT-08 · OPEN） 进度：探索节点 0/48 · 主线 8/8 · 支线 0/8 · 隐藏事件 0/4 · 境界 T12 · 权限 Q12 · 道果 300 生死双态：DEATH（连续性：已验证）· P05：S3 · AUTH-06 A2/A4：A2/A4 · AUTH-07 A4：已取得 · 七权能归一：已认证 · T12 仪式：7/7 · 稳定性校验：100/100/100/100 终局稀缺账本：世界之心 8 · 超脱印记 16 · 区域 Boss 2/3 · FB01 三世铜棺之主：已首通（Q12 / E072 实付0 / 超脱真经） · 正式结局："
+      }
+    ],
+    "shots": [
+      "mobile_390x844_true_ending_01_ch8_init.png",
+      "mobile_390x844_true_ending_02_t11.png",
+      "mobile_390x844_true_ending_03_t12_q11.png",
+      "mobile_390x844_true_ending_04_fb01_q12.png",
+      "mobile_390x844_true_ending_05_true_ending.png",
+      "mobile_390x844_true_ending_06_reload.png"
+    ]
+  },
+  "totalConsoleErrors": 0,
+  "totalPageErrors": 0
+}

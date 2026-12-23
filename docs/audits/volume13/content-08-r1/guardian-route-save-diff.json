@@ -1,0 +1,43 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "passed": true,
+  "routeAPostT12VsPostGuardian": {
+    "permission": {
+      "before": "Q11",
+      "after": "Q11"
+    },
+    "worldHeart": {
+      "before": 8,
+      "after": 8
+    },
+    "transcendMark": {
+      "before": 6,
+      "after": 8,
+      "delta": 2
+    },
+    "selectedEnding": {
+      "before": null,
+      "after": "eternal_guardian"
+    }
+  },
+  "routeAVsRouteB": {
+    "authorityTier": {
+      "routeA": "Q11",
+      "routeB": "Q12"
+    },
+    "fb01Cleared": {
+      "routeA": false,
+      "routeB": true
+    },
+    "selectedEnding": {
+      "routeA": "eternal_guardian",
+      "routeB": "transcend_all_worlds"
+    },
+    "transcendMarkFinal": {
+      "routeA": 8,
+      "routeB": 16
+    },
+    "zeroFb01LeakageInRouteA": true
+  }
+}

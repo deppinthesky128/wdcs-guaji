@@ -1,0 +1,42 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "passed": true,
+  "phases": {
+    "phase1_ch7_closed": {
+      "worldHeart": 8,
+      "transcendMark": 16
+    },
+    "phase2_pre_t12_authority": {
+      "worldHeartSupply": 16,
+      "worldHeartMandatory": 8,
+      "transcendMarkSupply": 40,
+      "transcendMarkMandatory": 34
+    },
+    "phase3_post_t12_snapshot": {
+      "worldHeart": 8,
+      "transcendMark": 6
+    },
+    "phase4_post_t12_terminal": {
+      "routeA_guardian": {
+        "worldHeart": 8,
+        "transcendMark": 8,
+        "deltaFromPostT12": "+2 TM (eternal_guardian)"
+      },
+      "routeB_post_fb01": {
+        "worldHeart": 8,
+        "transcendMark": 12,
+        "deltaFromPostT12": "+6 TM (FB01 first clear)"
+      },
+      "routeB_true_ending": {
+        "worldHeart": 8,
+        "transcendMark": 16,
+        "deltaFromPostFb01": "+4 TM (transcend_all_worlds)"
+      }
+    }
+  },
+  "d15OptionalSinkReference": {
+    "deepGraduationCost": 97,
+    "fullCollectionCost": 159
+  }
+}

@@ -55,24 +55,24 @@ export interface V13Ch8BossDef {
 
 export const CH8_REGULAR_MONSTERS: readonly V13Ch8MonsterDef[] = Object.freeze([
   // XIII-29 (4 monsters: M106..M109)
-  Object.freeze({ monsterId: 'M106', mapId: 'XIII-29', name: '生界灵卫', stage: 'T10', hp: 185000, atk: 5200, def: 2600, reward: Object.freeze({ dao_origin: 65, primal_source: 2 }) }),
-  Object.freeze({ monsterId: 'M107', mapId: 'XIII-29', name: '死寂游灵', stage: 'T10', hp: 198000, atk: 5450, def: 2700, reward: Object.freeze({ dao_origin: 68, void_essence: 2 }) }),
-  Object.freeze({ monsterId: 'M108', mapId: 'XIII-29', name: '枯荣倒影兽', stage: 'T10', hp: 212000, atk: 5700, def: 2850, reward: Object.freeze({ dao_origin: 72, primal_source: 2 }) }),
-  Object.freeze({ monsterId: 'M109', mapId: 'XIII-29', name: '轮回界卫', stage: 'T10', hp: 228000, atk: 5950, def: 2950, reward: Object.freeze({ dao_origin: 75, void_essence: 3 }) }),
+  Object.freeze({ monsterId: 'M106', mapId: 'XIII-29', name: '生界灵卫', stage: 'T10', hp: 6_800_000, atk: 5200, def: 2600, reward: Object.freeze({ dao_origin: 65, primal_source: 2 }) }),
+  Object.freeze({ monsterId: 'M107', mapId: 'XIII-29', name: '死寂游灵', stage: 'T10', hp: 7_400_000, atk: 5450, def: 2700, reward: Object.freeze({ dao_origin: 68, void_essence: 2 }) }),
+  Object.freeze({ monsterId: 'M108', mapId: 'XIII-29', name: '枯荣倒影兽', stage: 'T10', hp: 8_000_000, atk: 5700, def: 2850, reward: Object.freeze({ dao_origin: 72, primal_source: 2 }) }),
+  Object.freeze({ monsterId: 'M109', mapId: 'XIII-29', name: '轮回界卫', stage: 'T10', hp: 8_600_000, atk: 5950, def: 2950, reward: Object.freeze({ dao_origin: 75, void_essence: 3 }) }),
   // XIII-30 (4 monsters: M110..M113)
-  Object.freeze({ monsterId: 'M110', mapId: 'XIII-30', name: '无相行者', stage: 'T11', hp: 310000, atk: 8400, def: 4200, reward: Object.freeze({ dao_origin: 85, primal_source: 3 }) }),
-  Object.freeze({ monsterId: 'M111', mapId: 'XIII-30', name: '虚形道傀', stage: 'T11', hp: 332000, atk: 8800, def: 4400, reward: Object.freeze({ dao_origin: 88, void_essence: 3 }) }),
-  Object.freeze({ monsterId: 'M112', mapId: 'XIII-30', name: '归真试道灵', stage: 'T11', hp: 355000, atk: 9200, def: 4600, reward: Object.freeze({ dao_origin: 92, primal_source: 3 }) }),
-  Object.freeze({ monsterId: 'M113', mapId: 'XIII-30', name: '七权校验傀儡', stage: 'T11', hp: 378000, atk: 9600, def: 4800, reward: Object.freeze({ dao_origin: 96, primal_source: 3 }) }),
+  Object.freeze({ monsterId: 'M110', mapId: 'XIII-30', name: '无相行者', stage: 'T11', hp: 12_800_000, atk: 8400, def: 4200, reward: Object.freeze({ dao_origin: 85, primal_source: 3 }) }),
+  Object.freeze({ monsterId: 'M111', mapId: 'XIII-30', name: '虚形道傀', stage: 'T11', hp: 13_800_000, atk: 8800, def: 4400, reward: Object.freeze({ dao_origin: 88, void_essence: 3 }) }),
+  Object.freeze({ monsterId: 'M112', mapId: 'XIII-30', name: '归真试道灵', stage: 'T11', hp: 14_800_000, atk: 9200, def: 4600, reward: Object.freeze({ dao_origin: 92, primal_source: 3 }) }),
+  Object.freeze({ monsterId: 'M113', mapId: 'XIII-30', name: '七权校验傀儡', stage: 'T11', hp: 15_800_000, atk: 9600, def: 4800, reward: Object.freeze({ dao_origin: 96, primal_source: 3 }) }),
   // XIII-31 (4 monsters: M114..M117)
-  Object.freeze({ monsterId: 'M114', mapId: 'XIII-31', name: '铜棺灰幕守卫', stage: 'T12', hp: 840000, atk: 21000, def: 10500, reward: Object.freeze({ dao_origin: 110, primal_source: 4 }) }),
-  Object.freeze({ monsterId: 'M115', mapId: 'XIII-31', name: '三世铭文卫', stage: 'T12', hp: 890000, atk: 22200, def: 11100, reward: Object.freeze({ dao_origin: 115, karma_shard: 4 }) }),
-  Object.freeze({ monsterId: 'M116', mapId: 'XIII-31', name: '古棺镇域使', stage: 'T12', hp: 940000, atk: 23500, def: 11700, reward: Object.freeze({ dao_origin: 120, void_essence: 4 }) }),
-  Object.freeze({ monsterId: 'M117', mapId: 'XIII-31', name: '寂灭试审灵', stage: 'T12', hp: 995000, atk: 24800, def: 12400, reward: Object.freeze({ dao_origin: 125, primal_source: 4 }) }),
+  Object.freeze({ monsterId: 'M114', mapId: 'XIII-31', name: '铜棺灰幕守卫', stage: 'T12', hp: 21_000_000, atk: 21000, def: 10500, reward: Object.freeze({ dao_origin: 110, primal_source: 4 }) }),
+  Object.freeze({ monsterId: 'M115', mapId: 'XIII-31', name: '三世铭文卫', stage: 'T12', hp: 22_400_000, atk: 22200, def: 11100, reward: Object.freeze({ dao_origin: 115, karma_shard: 4 }) }),
+  Object.freeze({ monsterId: 'M116', mapId: 'XIII-31', name: '古棺镇域使', stage: 'T12', hp: 23_800_000, atk: 23500, def: 11700, reward: Object.freeze({ dao_origin: 120, void_essence: 4 }) }),
+  Object.freeze({ monsterId: 'M117', mapId: 'XIII-31', name: '寂灭试审灵', stage: 'T12', hp: 25_200_000, atk: 24800, def: 12400, reward: Object.freeze({ dao_origin: 125, primal_source: 4 }) }),
   // XIII-32 (3 monsters: M118..M120)
-  Object.freeze({ monsterId: 'M118', mapId: 'XIII-32', name: '彼岸演道影', stage: 'T12', hp: 910000, atk: 22800, def: 11400, reward: Object.freeze({ dao_origin: 118, primal_source: 4 }) }),
-  Object.freeze({ monsterId: 'M119', mapId: 'XIII-32', name: '超脱试炼投影', stage: 'T12', hp: 960000, atk: 24000, def: 12000, reward: Object.freeze({ dao_origin: 122, primal_source: 4 }) }),
-  Object.freeze({ monsterId: 'M120', mapId: 'XIII-32', name: '诸世护道傀', stage: 'T12', hp: 1020000, atk: 25200, def: 12600, reward: Object.freeze({ dao_origin: 128, primal_source: 5 }) }),
+  Object.freeze({ monsterId: 'M118', mapId: 'XIII-32', name: '彼岸演道影', stage: 'T12', hp: 22_600_000, atk: 22800, def: 11400, reward: Object.freeze({ dao_origin: 118, primal_source: 4 }) }),
+  Object.freeze({ monsterId: 'M119', mapId: 'XIII-32', name: '超脱试炼投影', stage: 'T12', hp: 24_000_000, atk: 24000, def: 12000, reward: Object.freeze({ dao_origin: 122, primal_source: 4 }) }),
+  Object.freeze({ monsterId: 'M120', mapId: 'XIII-32', name: '诸世护道傀', stage: 'T12', hp: 25_600_000, atk: 25200, def: 12600, reward: Object.freeze({ dao_origin: 128, primal_source: 5 }) }),
 ]);
 
 export const CH8_REGIONAL_BOSSES: readonly V13Ch8BossDef[] = Object.freeze([
@@ -88,7 +88,7 @@ export const CH8_REGIONAL_BOSSES: readonly V13Ch8BossDef[] = Object.freeze([
       Object.freeze({ phaseIndex: 2, name: '寂灭轮回', hpThresholdRatio: 0.65, counterAuthorityId: 'AUTH-06', mechanismSec: 5 }),
       Object.freeze({ phaseIndex: 3, name: '生死同寂', hpThresholdRatio: 0.30, counterAuthorityId: 'AUTH-07', mechanismSec: 5 }),
     ]),
-    hp: 12_500_000,
+    hp: 62_000_000,
     atk: 12_500,
     def: 5_200,
     targetTtkMinSec: 25,
@@ -112,7 +112,7 @@ export const CH8_REGIONAL_BOSSES: readonly V13Ch8BossDef[] = Object.freeze([
       Object.freeze({ phaseIndex: 2, name: '七权试衡', hpThresholdRatio: 0.65, counterAuthorityId: 'AUTH-04', mechanismSec: 5 }),
       Object.freeze({ phaseIndex: 3, name: '归一终裁', hpThresholdRatio: 0.30, counterAuthorityId: 'AUTH-07', mechanismSec: 6 }),
     ]),
-    hp: 5_600_000,
+    hp: 125_000_000,
     atk: 19_800,
     def: 8_400,
     targetTtkMinSec: 25,
@@ -136,7 +136,7 @@ export const CH8_REGIONAL_BOSSES: readonly V13Ch8BossDef[] = Object.freeze([
       Object.freeze({ phaseIndex: 2, name: '诸世回响', hpThresholdRatio: 0.65, counterAuthorityId: 'AUTH-03', mechanismSec: 5 }),
       Object.freeze({ phaseIndex: 3, name: '超脱余韵', hpThresholdRatio: 0.30, counterAuthorityId: 'AUTH-07', mechanismSec: 6 }),
     ]),
-    hp: 15_200_000,
+    hp: 155_000_000,
     atk: 52_000,
     def: 22_000,
     targetTtkMinSec: 25,

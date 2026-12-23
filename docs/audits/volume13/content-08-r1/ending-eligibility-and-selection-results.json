@@ -1,0 +1,33 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "passed": true,
+  "eternalGuardian": {
+    "endingId": "eternal_guardian",
+    "canonicalName": "万古守望者",
+    "verifiedInRouteA": true,
+    "requiresFb01": false,
+    "requiresQ12": false,
+    "authorityTier": "Q11",
+    "fb01Cleared": false,
+    "postEndingTranscendMark": 8
+  },
+  "transcendAllWorlds": {
+    "endingId": "transcend_all_worlds",
+    "canonicalName": "超脱诸世",
+    "verifiedInRouteB": true,
+    "requiresFb01": true,
+    "requiresQ12": true,
+    "authorityTier": "Q12",
+    "fb01Cleared": true,
+    "postEndingTranscendMark": 16
+  },
+  "eternalLongevity": {
+    "endingId": "eternal_longevity",
+    "canonicalName": "万古长生",
+    "blockedInContent08R1": true,
+    "unlockedInRouteA": false,
+    "unlockedInRouteB": false
+  },
+  "autoSelectionForbidden": true
+}

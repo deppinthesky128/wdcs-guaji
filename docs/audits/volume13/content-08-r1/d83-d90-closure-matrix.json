@@ -1,0 +1,47 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "allClosed": true,
+  "items": [
+    {
+      "id": "D83",
+      "title": "万古守望者独立路线与双结局闭环",
+      "closed": true
+    },
+    {
+      "id": "D84",
+      "title": "四阶段经济守恒与超脱印记6->12->16账本",
+      "closed": true
+    },
+    {
+      "id": "D85",
+      "title": "T12原子突破与300道果/14负向对照",
+      "closed": true
+    },
+    {
+      "id": "D86",
+      "title": "FB01五阶段6官方流派420..660s与16故障对照",
+      "closed": true
+    },
+    {
+      "id": "D87",
+      "title": "RB22/RB23/RB24与15常规怪54场战斗遥测",
+      "closed": true
+    },
+    {
+      "id": "D88",
+      "title": "第八篇主线8/8真实推进（三路线+桌面/移动端）",
+      "closed": true
+    },
+    {
+      "id": "D89",
+      "title": "全局验收聚合器严格失败闭环与21负向对照",
+      "closed": true
+    },
+    {
+      "id": "D90",
+      "title": "构建/TS/全量回归/移动端历史UI/范围边界锁定",
+      "closed": true
+    }
+  ]
+}

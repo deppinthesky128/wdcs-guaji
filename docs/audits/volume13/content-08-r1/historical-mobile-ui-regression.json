@@ -1,0 +1,45 @@
+{
+  "verifiedAt": "2026-12-23T13:06:03.978Z",
+  "viewport": "390x844",
+  "passed": true,
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0,
+  "pages": [
+    {
+      "tab": "修炼",
+      "visible": true,
+      "horizontalOverflowPx": 0,
+      "passed": true
+    },
+    {
+      "tab": "战斗",
+      "visible": true,
+      "horizontalOverflowPx": 0,
+      "passed": true
+    },
+    {
+      "tab": "地图",
+      "visible": true,
+      "horizontalOverflowPx": 0,
+      "passed": true
+    },
+    {
+      "tab": "装备",
+      "visible": true,
+      "horizontalOverflowPx": 0,
+      "passed": true
+    },
+    {
+      "tab": "仓库",
+      "visible": true,
+      "horizontalOverflowPx": 0,
+      "passed": true
+    },
+    {
+      "tab": "设置",
+      "visible": true,
+      "horizontalOverflowPx": 0,
+      "passed": true
+    }
+  ]
+}

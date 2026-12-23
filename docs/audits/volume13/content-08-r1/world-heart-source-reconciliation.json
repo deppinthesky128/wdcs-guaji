@@ -1,0 +1,56 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "supplyTotal": 16,
+  "ch7Inherited": 8,
+  "ch8PreT12Added": 8,
+  "mandatoryConsumed": 8,
+  "surplusAfterT12": 8,
+  "sources": [
+    {
+      "map": "XIII-24",
+      "chapter": 7,
+      "phase": "ch7_open",
+      "amount": 1
+    },
+    {
+      "map": "XIII-25..27",
+      "chapter": 7,
+      "phase": "ch7_open",
+      "amount": 3
+    },
+    {
+      "map": "XIII-28",
+      "chapter": 7,
+      "phase": "ch7_open",
+      "amount": 4
+    },
+    {
+      "map": "XIII-29",
+      "chapter": 8,
+      "phase": "ch8_pre_t12",
+      "amount": 4
+    },
+    {
+      "map": "XIII-30",
+      "chapter": 8,
+      "phase": "ch8_pre_t12",
+      "amount": 4
+    }
+  ],
+  "sinks": [
+    {
+      "event": "T11_BREAKTHROUGH",
+      "phase": "ch8_pre_t12",
+      "mandatory": true,
+      "amount": 3
+    },
+    {
+      "event": "T12_BREAKTHROUGH",
+      "phase": "ch8_pre_t12",
+      "mandatory": true,
+      "amount": 5
+    }
+  ],
+  "reconciliationPassed": true
+}

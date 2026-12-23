@@ -1,0 +1,53 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "allPassed": true,
+  "routeA": {
+    "route": "A",
+    "cohort": "std",
+    "finalRealm": "T12",
+    "finalAuthority": "Q11",
+    "daoFruit": 300,
+    "finalEnding": "eternal_guardian",
+    "fb01Cleared": false,
+    "e072Granted": false,
+    "transcendScriptureGranted": false,
+    "mainQuestsCompleted": 8,
+    "worldHeartPostT12": 8,
+    "transcendMarkPostT12": 6,
+    "worldHeartFinal": 8,
+    "transcendMarkFinal": 8,
+    "passed": true
+  },
+  "routeB": {
+    "route": "B",
+    "cohort": "std",
+    "finalRealm": "T12",
+    "finalAuthority": "Q12",
+    "daoFruit": 300,
+    "finalEnding": "transcend_all_worlds",
+    "fb01Cleared": true,
+    "mainQuestsCompleted": 8,
+    "nodesCompleted": 48,
+    "worldHeartPostT12": 8,
+    "transcendMarkPostT12": 6,
+    "worldHeartPostFb01": 8,
+    "transcendMarkPostFb01": 12,
+    "worldHeartFinal": 8,
+    "transcendMarkFinal": 16,
+    "passed": true
+  },
+  "routeC": {
+    "route": "C",
+    "cohort": "deep",
+    "finalRealm": "T12",
+    "finalAuthority": "Q12",
+    "daoFruit": 300,
+    "finalEnding": "transcend_all_worlds",
+    "mainQuestsCompleted": 8,
+    "independentFromB": true,
+    "worldHeartFinal": 8,
+    "transcendMarkFinal": 16,
+    "passed": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "totalCases": 12,
+  "passedCases": 12,
+  "passed": true,
+  "cases": [
+    "zero_wh_supply_rejected",
+    "zero_tm_supply_rejected",
+    "missing_ch7_source_rejected",
+    "duplicate_xiii29_event_rejected",
+    "wrong_t11_cost_rejected",
+    "wrong_unification_cost_rejected",
+    "wrong_t12_cost_rejected",
+    "negative_prefix_balance_rejected",
+    "reconciliation_false_fails_aggregator",
+    "post_t12_reward_mixed_into_pre_t12_pool_rejected",
+    "double_fb01_tm_reward_rejected",
+    "double_ending_tm_reward_rejected"
+  ]
+}

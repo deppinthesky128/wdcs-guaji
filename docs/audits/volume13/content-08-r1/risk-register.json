@@ -1,0 +1,22 @@
+{
+  "verifiedAt": "2026-12-23T13:14:05.874Z",
+  "stage": "XIII-CONTENT-08-R1",
+  "openBlockingRisks": 0,
+  "deferredRisks": [
+    {
+      "id": "R-C09",
+      "severity": "deferred",
+      "description": "八张独立隐藏地图（XIII-H01..H08）完整内容建设待 CONTENT-09 授权启动。"
+    },
+    {
+      "id": "R-C10",
+      "severity": "deferred",
+      "description": "六个重构世界（RW01..RW06）激活态与万古长生隐藏结局待 CONTENT-10 授权启动。"
+    },
+    {
+      "id": "R-FINAL",
+      "severity": "deferred",
+      "description": "八篇全连续纯 UI 浏览器通关与四层闭环总验保持 PENDING_FINAL_ACCEPTANCE，待 FINAL 阶段执行。"
+    }
+  ]
+}
