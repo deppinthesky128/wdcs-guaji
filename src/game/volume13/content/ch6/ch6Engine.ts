@@ -1203,9 +1203,9 @@ export function runCh6TrueSelfTrial(
     ] as const,
     daoLevels: { ...panel.daoLevels } as Readonly<Record<string, V13DaoLevel>>,
     equippedFusionIds: panel.fusionId ? [panel.fusionId] : [],
-    fusionResearchTiers: { ...(state.daosAndFusions.fusionResearchTiers ?? {}) },
+    fusionResearchTiers: { ...(state.daosAndFusions.basicFusionLevels ?? {}) },
     authorityLevels: { ...panel.authorityLevels } as Readonly<Record<string, V13AuthorityLevel>>,
-    autoAuthorityStrategyId: 'STRAT-02',
+    autoAuthorityStrategyId: 'SMART_BALANCED',
     activeDomainId: null,
   };
   const res = runTrueSelfTrialChallenge(state, req.trialId, req.difficulty, profile, {

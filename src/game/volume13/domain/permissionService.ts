@@ -19,7 +19,7 @@ export interface V13PermissionGrantEventDef {
   readonly taskOrTrialId: string;
   readonly requiredCompletionVoucher: string;
   readonly sourceKind: 'entry' | 'research' | 'anchor' | 'trial' | 'causal_tree' | 'converge' | 'dao_construct' | 'proof' | 't12_breakthrough' | 'fb01_first_clear';
-  readonly openStatus: 'OPEN_IN_IMPL1' | 'OPEN_IN_CONTENT_01' | 'OPEN_IN_CONTENT_02' | 'OPEN_IN_CONTENT_03' | 'OPEN_IN_CONTENT_04' | 'OPEN_IN_CONTENT_05' | 'OPEN_IN_CONTENT_06' | 'PENDING_CONTENT';
+  readonly openStatus: 'OPEN_IN_IMPL1' | 'OPEN_IN_CONTENT_01' | 'OPEN_IN_CONTENT_02' | 'OPEN_IN_CONTENT_03' | 'OPEN_IN_CONTENT_04' | 'OPEN_IN_CONTENT_05' | 'OPEN_IN_CONTENT_06' | 'OPEN_IN_CONTENT_07' | 'PENDING_CONTENT';
   readonly openInImpl1: boolean;
   readonly requiresHiddenContent: false;
   readonly description: string;
@@ -53,7 +53,7 @@ export const V13_PERMISSION_EVENT_REGISTRY: readonly V13PermissionGrantEventDef[
   { permission: 'Q7', eventId: 'EVT_V13_Q7_XIII16_DAO_TRIAL', mapId: 'XIII-16', taskOrTrialId: 'TRIAL_XIII16_DAO', requiredCompletionVoucher: 'VOUCHER:Q7:XIII16_DAO_TRIAL', sourceKind: 'trial', openStatus: 'OPEN_IN_CONTENT_04', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-16大道试炼' },
   { permission: 'Q8', eventId: 'EVT_V13_Q8_XIII17_REALM_BORDER_TRIAL', mapId: 'XIII-17', taskOrTrialId: 'TRIAL_XIII17_REALM_BORDER', requiredCompletionVoucher: 'VOUCHER:Q8:XIII17_REALM_BORDER_TRIAL', sourceKind: 'trial', openStatus: 'OPEN_IN_CONTENT_05', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-17诸世边界试炼' },
   { permission: 'Q9', eventId: 'EVT_V13_Q9_XIII24_TRUE_SELF_CONVERGE', mapId: 'XIII-24', taskOrTrialId: 'TRIAL_XIII24_TRUE_SELF_CONVERGE', requiredCompletionVoucher: 'VOUCHER:Q9:XIII24_TRUE_SELF_CONVERGE', sourceKind: 'converge', openStatus: 'OPEN_IN_CONTENT_06', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-24唯一真我收束' },
-  { permission: 'Q10', eventId: 'EVT_V13_Q10_XIII28_PRIMAL_PROOF', mapId: 'XIII-28', taskOrTrialId: 'PROOF_XIII28_PRIMAL', requiredCompletionVoucher: 'VOUCHER:Q10:XIII28_PRIMAL_PROOF', sourceKind: 'proof', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-28原初证明' },
+  { permission: 'Q10', eventId: 'EVT_V13_Q10_XIII28_PRIMAL_PROOF', mapId: 'XIII-28', taskOrTrialId: 'PROOF_XIII28_PRIMAL', requiredCompletionVoucher: 'VOUCHER:Q10:XIII28_PRIMAL_PROOF', sourceKind: 'proof', openStatus: 'OPEN_IN_CONTENT_07', openInImpl1: false, requiresHiddenContent: false, description: 'XIII-28原初证明' },
   { permission: 'Q11', eventId: 'C_BT_T12', mapId: 'XIII-30', taskOrTrialId: 'BREAKTHROUGH_T12_ATOMIC', requiredCompletionVoucher: 'VOUCHER:Q11:C_BT_T12', sourceKind: 't12_breakthrough', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'T12原子突破' },
   { permission: 'Q12', eventId: 'EVT_V13_FB01_FIRST_CLEAR', mapId: 'XIII-31', taskOrTrialId: 'BOSS_FB01_FIRST_CLEAR', requiredCompletionVoucher: 'VOUCHER:Q12:FB01_FIRST_CLEAR', sourceKind: 'fb01_first_clear', openStatus: 'PENDING_CONTENT', openInImpl1: false, requiresHiddenContent: false, description: 'FB01合法首胜' },
 ] as const;
@@ -186,7 +186,8 @@ export function grantV13Permission(
     eventDef.openStatus === 'OPEN_IN_CONTENT_03' ||
     eventDef.openStatus === 'OPEN_IN_CONTENT_04' ||
     eventDef.openStatus === 'OPEN_IN_CONTENT_05' ||
-    eventDef.openStatus === 'OPEN_IN_CONTENT_06';
+    eventDef.openStatus === 'OPEN_IN_CONTENT_06' ||
+    eventDef.openStatus === 'OPEN_IN_CONTENT_07';
   if (!isOpenFormalPermission && !hasValidSeal) {
     return {
       ok: false,

@@ -1,0 +1,127 @@
+{
+  "verifiedAt": "2026-12-23T07:49:56.222Z",
+  "stage": "XIII-CONTENT-07",
+  "totalScreenshots": 15,
+  "screenshots": [
+    {
+      "filename": "desktop_1440x900_01_v12_pre_entry.png",
+      "path": "docs/audits/volume13/content-07/screenshots/desktop_1440x900_01_v12_pre_entry.png",
+      "viewport": "1440x900",
+      "description": "V12 True Ending pre-entry state",
+      "bytes": 271698,
+      "sha256": "43ffef2a950e68256b1ed38fccc9568cc007f13a8714a81a0e52b9a89a28bed8"
+    },
+    {
+      "filename": "desktop_1440x900_02_ch6_end_t08_q9.png",
+      "path": "docs/audits/volume13/content-07/screenshots/desktop_1440x900_02_ch6_end_t08_q9.png",
+      "viewport": "1440x900",
+      "description": "Ch6 end checkpoint (T08 · Q9)",
+      "bytes": 401942,
+      "sha256": "e0be9b837ec0b549703644aa029f86d3f9410c5d5fcb703b4e07eb9a6aff159a"
+    },
+    {
+      "filename": "desktop_1440x900_03_ch7_overview_t10_q10.png",
+      "path": "docs/audits/volume13/content-07/screenshots/desktop_1440x900_03_ch7_overview_t10_q10.png",
+      "viewport": "1440x900",
+      "description": "Ch7 complete overview (T10 · Q10)",
+      "bytes": 401465,
+      "sha256": "2831b7769f9b0ccf318605870c16d48bc7612f79cbffc8bc43932d25ea4d943a"
+    },
+    {
+      "filename": "desktop_1440x900_04_ch7_atlas_maps.png",
+      "path": "docs/audits/volume13/content-07/screenshots/desktop_1440x900_04_ch7_atlas_maps.png",
+      "viewport": "1440x900",
+      "description": "Ch7 Worlds Atlas (XIII-25..28)",
+      "bytes": 409550,
+      "sha256": "798b28f16bc2550cec8ef4924a0342099edebc554b7b1c67046b7f57990d7372"
+    },
+    {
+      "filename": "desktop_1440x900_05_ch7_after_reload.png",
+      "path": "docs/audits/volume13/content-07/screenshots/desktop_1440x900_05_ch7_after_reload.png",
+      "viewport": "1440x900",
+      "description": "Ch7 state after page.reload()",
+      "bytes": 403287,
+      "sha256": "e47dd00cb36c20e45acaa462615f34ab95c992073ecbb87db9d13fe1f61875d6"
+    },
+    {
+      "filename": "desktop_1440x900_vp_1920x1080.png",
+      "path": "docs/audits/volume13/content-07/screenshots/desktop_1440x900_vp_1920x1080.png",
+      "viewport": "1920x1080",
+      "description": "Responsive check vp_1920x1080",
+      "bytes": 536934,
+      "sha256": "d5a5e612b7ca2a44831269d9ffcfa8683765d36f0ca76c380a113338147917cb"
+    },
+    {
+      "filename": "desktop_1440x900_vp_1280x800.png",
+      "path": "docs/audits/volume13/content-07/screenshots/desktop_1440x900_vp_1280x800.png",
+      "viewport": "1280x800",
+      "description": "Responsive check vp_1280x800",
+      "bytes": 328639,
+      "sha256": "05bc2b0098041f7d6d645feccae867ffce2bff37b0d0034ceb4e9f4b10dd3006"
+    },
+    {
+      "filename": "desktop_1440x900_vp_1024x768.png",
+      "path": "docs/audits/volume13/content-07/screenshots/desktop_1440x900_vp_1024x768.png",
+      "viewport": "1024x768",
+      "description": "Responsive check vp_1024x768",
+      "bytes": 234354,
+      "sha256": "9672eacd2075e763f992281fb28e792b31073f882dedc354c72368fc5227c81a"
+    },
+    {
+      "filename": "desktop_1440x900_vp_768x1024.png",
+      "path": "docs/audits/volume13/content-07/screenshots/desktop_1440x900_vp_768x1024.png",
+      "viewport": "768x1024",
+      "description": "Responsive check vp_768x1024",
+      "bytes": 222800,
+      "sha256": "dfdc41fbb1f328df32cc6c3580e6c6454f048cd554fa6e2c6052f70c9c7406da"
+    },
+    {
+      "filename": "desktop_1440x900_vp_390x844.png",
+      "path": "docs/audits/volume13/content-07/screenshots/desktop_1440x900_vp_390x844.png",
+      "viewport": "390x844",
+      "description": "Responsive check vp_390x844",
+      "bytes": 119463,
+      "sha256": "70a9db72302ffd5c839cd5da101f1fa49bf930a2f43174d20e136e9f68028269"
+    },
+    {
+      "filename": "mobile_390x844_01_v12_pre_entry.png",
+      "path": "docs/audits/volume13/content-07/screenshots/mobile_390x844_01_v12_pre_entry.png",
+      "viewport": "390x844",
+      "description": "V12 True Ending pre-entry state",
+      "bytes": 64578,
+      "sha256": "c2c670fc6a799d2744614f479784b37027267fae042380b541ce4ace5ca1e55a"
+    },
+    {
+      "filename": "mobile_390x844_02_ch6_end_t08_q9.png",
+      "path": "docs/audits/volume13/content-07/screenshots/mobile_390x844_02_ch6_end_t08_q9.png",
+      "viewport": "390x844",
+      "description": "Ch6 end checkpoint (T08 · Q9)",
+      "bytes": 64001,
+      "sha256": "67cb94005edc59a56a2598dfb24cfaec7939174cb3b8d81fae4ced9832ac698c"
+    },
+    {
+      "filename": "mobile_390x844_03_ch7_overview_t10_q10.png",
+      "path": "docs/audits/volume13/content-07/screenshots/mobile_390x844_03_ch7_overview_t10_q10.png",
+      "viewport": "390x844",
+      "description": "Ch7 complete overview (T10 · Q10)",
+      "bytes": 64438,
+      "sha256": "5866cd95892daa8693dfb75c9b6905549829a4a7afaf653e43c42916ee2a21ad"
+    },
+    {
+      "filename": "mobile_390x844_04_ch7_atlas_maps.png",
+      "path": "docs/audits/volume13/content-07/screenshots/mobile_390x844_04_ch7_atlas_maps.png",
+      "viewport": "390x844",
+      "description": "Ch7 Worlds Atlas (XIII-25..28)",
+      "bytes": 64438,
+      "sha256": "5866cd95892daa8693dfb75c9b6905549829a4a7afaf653e43c42916ee2a21ad"
+    },
+    {
+      "filename": "mobile_390x844_05_ch7_after_reload.png",
+      "path": "docs/audits/volume13/content-07/screenshots/mobile_390x844_05_ch7_after_reload.png",
+      "viewport": "390x844",
+      "description": "Ch7 state after page.reload()",
+      "bytes": 64294,
+      "sha256": "ba88f1103eb6c3ced5e5ac06cca88561c2a9934710cbaf7814db3817461e8199"
+    }
+  ]
+}

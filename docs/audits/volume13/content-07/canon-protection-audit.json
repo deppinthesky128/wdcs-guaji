@@ -1,0 +1,11 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "protectedCanonEntities": [
+    "CANON_NAMELESS_PATIENT",
+    "CANON_COPPER_COFFIN_MASTER",
+    "UNIQUE_ARTIFACT_THREE_ERA_COFFIN"
+  ],
+  "rb21IsCanonEntityBody": false,
+  "allBossesNonCanonBody": true,
+  "ctB07CanonMutationBlocked": true
+}

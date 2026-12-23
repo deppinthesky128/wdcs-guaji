@@ -1,0 +1,32 @@
+{
+  "verifiedAt": "2026-12-23T07:49:56.222Z",
+  "stage": "XIII-CONTENT-07",
+  "authorizedScope": "CONTENT_07_ONLY",
+  "parentCommit": "1ffb3c06200eaf027fcc68c3dec5374019871eea",
+  "parentTree": "0e07abe214299a652d7fef8ef49b3dc121d7ae96",
+  "productionBaseline": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "verdict": "PASS",
+  "anchors": {
+    "D67": "CLOSED",
+    "D68": "CLOSED",
+    "D69": "CLOSED",
+    "D70": "CLOSED",
+    "D71": "COMPLETED_NO_REGRESSION"
+  },
+  "tests": {
+    "newContent07": 130,
+    "cumulativeV13Gates": 1342,
+    "v13GateFailures": 0,
+    "v13TscErrors": 0,
+    "totalTscErrors": 147
+  },
+  "runtimeFlags": {
+    "v13Content07RuntimeVerified": true,
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "content08Blocked": true,
+    "hiddenMapsBlocked": true,
+    "reconstructedWorldsUnactivated": true
+  },
+  "browserAllPassed": true
+}

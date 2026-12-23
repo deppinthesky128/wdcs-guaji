@@ -1,0 +1,34 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "blockedContent08Maps": [
+    "XIII-29",
+    "XIII-30",
+    "XIII-31",
+    "XIII-32"
+  ],
+  "blockedHiddenMaps": [
+    "XIII-H01",
+    "XIII-H02",
+    "XIII-H03",
+    "XIII-H04",
+    "XIII-H05",
+    "XIII-H06",
+    "XIII-H07",
+    "XIII-H08"
+  ],
+  "blockedFutureAuthorities": [
+    "AUTH-06:A2",
+    "AUTH-06:A4",
+    "AUTH-07:A4",
+    "ANY:A5"
+  ],
+  "blockedPermissions": [
+    "Q11",
+    "Q12"
+  ],
+  "blockedStages": [
+    "T11",
+    "T12"
+  ],
+  "allNegativeControlsPassed": true
+}

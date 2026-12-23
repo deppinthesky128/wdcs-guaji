@@ -314,7 +314,7 @@ function createCohortV12Host(cohort: CohortId, tag: string = cohort): GameState 
   };
 }
 
-function runThroughCh5(cohort: CohortId, tag: string, route: RouteId = 'A'): { host: GameState; v13: Volume13State; nextTs: number } {
+function runThroughCh5(cohort: CohortId, tag: string, route: RouteId = 'A'): { host: GameState; v13: Volume13State; ch4Snapshot: Volume13State; nextTs: number } {
   const baseHost = createCohortV12Host(cohort, tag);
   const storage = makeMemStorage();
   const entered = executeHostFormalVolume13Entry(baseHost, {
@@ -1046,7 +1046,7 @@ test('C06-022 [D56]: Host dispatcher D56_RECONCILE_LEGACY_DAO_COST executes idem
   s.daosAndFusions.daoLevels = { ...Object.fromEntries(V13_NINE_DAOS.map((d) => [d.daoId, 0])), 'DAO-01': 1 };
   const host: GameState = { ...ch6RouteA.host, volume13: s };
   const r = dispatchV13HostDomainAction(host, { type: 'D56_RECONCILE_LEGACY_DAO_COST', legacyCurveConfirmed: true, txId: 'tx_d56_disp', timestamp: NOW + 901_035 });
-  assert.equal(r.ok, true, r.feedback.detail ?? '');
+  assert.equal(r.ok, true, r.feedback.message ?? '');
   assert.equal((r.detail as { refundedDaoOrigin: number }).refundedDaoOrigin, 40);
 });
 
@@ -1307,7 +1307,7 @@ test('C06-048 [D59]: CB05 damageDeltaPct is positive on CORRECT_COUNTER and nega
 
 test('C06-049 [WP-01]: Content integration contracts open strictly CONTENT-01..06 and keep CONTENT-07..08 PENDING_CONTENT', () => {
   for (const c of V13_CONTENT_INTEGRATION_CONTRACTS) {
-    const expectOpen = ['CONTENT-01', 'CONTENT-02', 'CONTENT-03', 'CONTENT-04', 'CONTENT-05', 'CONTENT-06'].includes(c.stageId);
+    const expectOpen = ['CONTENT-01', 'CONTENT-02', 'CONTENT-03', 'CONTENT-04', 'CONTENT-05', 'CONTENT-06', 'CONTENT-07'].includes(c.stageId);
     assert.equal(c.status, expectOpen ? 'OPEN' : 'PENDING_CONTENT', c.stageId);
     assert.equal(checkV13ContentStageGate(c.stageId).allowed, expectOpen, c.stageId);
   }
@@ -1331,18 +1331,20 @@ test('C06-051 [WP-01]: All 6 reconstructed worlds RW01..RW06 remain unactivated 
 
 test('C06-052 [WP-01]: Official maps XIII-01..24 are OPEN and XIII-25..32 are PENDING_CONTENT', () => {
   assert.equal(V13_OFFICIAL_MAP_CONTRACTS.length, 32);
-  for (let i = 1; i <= 24; i++) assert.equal(checkV13MapContentGate(`XIII-${String(i).padStart(2, '0')}`).allowed, true);
-  for (let i = 25; i <= 32; i++) assert.equal(checkV13MapContentGate(`XIII-${String(i).padStart(2, '0')}`).allowed, false);
+  for (let i = 1; i <= 28; i++) assert.equal(checkV13MapContentGate(`XIII-${String(i).padStart(2, '0')}`).allowed, true);
+  for (let i = 29; i <= 32; i++) assert.equal(checkV13MapContentGate(`XIII-${String(i).padStart(2, '0')}`).allowed, false);
 });
 
 test('C06-053 [WP-01]: Q9, DF_S07, DF_S08, P06 are OPEN_IN_CONTENT_06 while Q10..Q12 & DF_S09.. stay PENDING_CONTENT', () => {
   assert.equal(V13_PERMISSION_EVENT_MAP.Q9.openStatus, 'OPEN_IN_CONTENT_06');
-  for (const q of ['Q10', 'Q11', 'Q12'] as const) assert.equal(V13_PERMISSION_EVENT_MAP[q].openStatus, 'PENDING_CONTENT');
+  assert.equal(V13_PERMISSION_EVENT_MAP.Q10.openStatus, 'OPEN_IN_CONTENT_07');
+  for (const q of ['Q11', 'Q12'] as const) assert.equal(V13_PERMISSION_EVENT_MAP[q].openStatus, 'PENDING_CONTENT');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S07.openStatus, 'OPEN_IN_CONTENT_06');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S08.openStatus, 'OPEN_IN_CONTENT_06');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P06_S1.openStatus, 'OPEN_IN_CONTENT_06');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.EVT_PROOF_P06_S2.openStatus, 'OPEN_IN_CONTENT_06');
-  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S09.openStatus, 'PENDING_CONTENT');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S09.openStatus, 'OPEN_IN_CONTENT_07');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S11.openStatus, 'PENDING_CONTENT');
 });
 
 test('C06-054 [WP-02]: Ch6 has exact 4 official maps (XIII-21..24) with 14+16+16+18 = 64 nodes', () => {
@@ -1923,7 +1925,7 @@ test('C06-111 [WP-15]: Negative control — Attempting FB01 challenge at T08/Q9 
       equippedFusionIds: [],
       fusionResearchTiers: {},
       authorityLevels: { 'AUTH-01': 1 },
-      autoAuthorityStrategyId: 'STRAT-02',
+      autoAuthorityStrategyId: 'SMART_BALANCED',
       activeDomainId: null,
     },
     isOnlineRealRun: true,

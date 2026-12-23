@@ -1,0 +1,31 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "bossId": "CB07",
+  "bossName": "原初残响",
+  "phaseCount": 5,
+  "apsMinIntervalSec": 0.35,
+  "scenarios": {
+    "optimalWithApsProbe": {
+      "ok": true,
+      "victory": true,
+      "phases": 5,
+      "apsClamped": true,
+      "effectiveIntervalSec": 0.35,
+      "totalDamageDealt": 76000000,
+      "totalDamageTaken": 895120
+    },
+    "uncountered": {
+      "ok": true,
+      "victory": true,
+      "totalDamageDealt": 76000000,
+      "totalDamageTaken": 4671607
+    },
+    "wrongCounterLowGrowth": {
+      "ok": true,
+      "victory": false,
+      "firstClearGranted": false,
+      "totalDamageDealt": 1354146,
+      "totalDamageTaken": 500058
+    }
+  }
+}

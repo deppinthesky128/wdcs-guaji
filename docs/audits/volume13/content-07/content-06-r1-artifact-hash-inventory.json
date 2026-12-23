@@ -1,0 +1,159 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "parentCommit": "1ffb3c06200eaf027fcc68c3dec5374019871eea",
+  "directory": "docs/audits/volume13/content-06-r1",
+  "totalFiles": 30,
+  "historicalFilesModified": 0,
+  "files": [
+    {
+      "filename": "acceptance-result.json",
+      "bytes": 783,
+      "sha256": "dea950ae0383812756bc211e51510d039b1dc8c3a2ca82b62af53966eceb5305"
+    },
+    {
+      "filename": "artifact-manifest.json",
+      "bytes": 8423,
+      "sha256": "806df8a6118e797c2cc12a346e3659b8241285f13300d6692f4e5282a3c26ef1"
+    },
+    {
+      "filename": "authority-refund-revalidation.json",
+      "bytes": 430,
+      "sha256": "e06387c502219bb6bf78ce82bffe0fe3ac18343c744a50ed00d3f94a95505514"
+    },
+    {
+      "filename": "browser-playthrough-results.json",
+      "bytes": 2624,
+      "sha256": "a876ab12a3137f0643b897701cd050ccf4409943660d0515daec4eae478c17a7"
+    },
+    {
+      "filename": "browser-screenshots-manifest.json",
+      "bytes": 4731,
+      "sha256": "d61b99311b4bdade2a2268082696d28e9f62f8ae528f5068df70c0545fbca55b"
+    },
+    {
+      "filename": "cb06-counter-and-failure-results.json",
+      "bytes": 566,
+      "sha256": "29f2f006675218ce5ce162ad1cd241cc35490de8b338d3b3cda2ca57d60d3dba"
+    },
+    {
+      "filename": "content-06-artifact-hash-inventory.json",
+      "bytes": 11885,
+      "sha256": "f81d9a522ef3a385b50653b1ae271cedda8900789a267d52152dbccb6a85c191"
+    },
+    {
+      "filename": "content-06-audit-evidence-mapping.json",
+      "bytes": 9239,
+      "sha256": "50ad6fe18e3b5311b6f4d78e6c308aa58ae969f8f3519fc30685844b6879c6e1"
+    },
+    {
+      "filename": "content-06-delivery-reconciliation.json",
+      "bytes": 1758,
+      "sha256": "4de70d014f37c8821d84918c5e461667e3bc74c32c8f7b6f63153352018ac90c"
+    },
+    {
+      "filename": "dao-legacy-refund-authority-results.json",
+      "bytes": 819,
+      "sha256": "a9d5dd9b823780ae107fdcaff1f7db21ffdb5f940d24ca5d56a41d8264abbeed"
+    },
+    {
+      "filename": "dao-research-cost-reconciliation.json",
+      "bytes": 3586,
+      "sha256": "b55d9f5a16755c1ed16237356faf894f5958b937e377d806dd08688819ff8a78"
+    },
+    {
+      "filename": "economic-surplus-provenance.json",
+      "bytes": 621,
+      "sha256": "e40a9e807f420e3a2a7f15ad517db0f8ba50a100584233845cd01f26ccde1ca1"
+    },
+    {
+      "filename": "fixed-baseline-verification.json",
+      "bytes": 1013,
+      "sha256": "64939a335b41fca8bcec1da020634ca24bc57f01a6530fdc60ea35e7d534dc83"
+    },
+    {
+      "filename": "future-projection-results.json",
+      "bytes": 1901,
+      "sha256": "8b74205b7aca5cb1b6e03e533ad96be71e1a684246d7250e2ed5430d294a2daf"
+    },
+    {
+      "filename": "historical-projection-results.json",
+      "bytes": 1844,
+      "sha256": "5e98a6f18501b0262a964262966c9d2a73153136b98cc49e2c9800d9c61e3ebb"
+    },
+    {
+      "filename": "historical-regression-diff.json",
+      "bytes": 8394,
+      "sha256": "fdfb16610909038547279fda6deee13daf5776bbc09fecc1eecdd93f5738e3b4"
+    },
+    {
+      "filename": "legacy-stele-growth-results.json",
+      "bytes": 982,
+      "sha256": "c58026186498c08a23e1445face8a8199e9547d8067bc376b8f10abe9d05b166"
+    },
+    {
+      "filename": "legacy-stele-registry-reconciliation.json",
+      "bytes": 1242,
+      "sha256": "21b6452e2f62ba601c902b025450fa7b363c20cc7012b3a99ec8e88c770f10eb"
+    },
+    {
+      "filename": "legal-build-runtime-results.json",
+      "bytes": 1553,
+      "sha256": "4199adbdc1bf738fd11f332e745cd28a75d625c3a9ace9f3aaef2e210116433e"
+    },
+    {
+      "filename": "map-node-hidden-event-runtime-results.json",
+      "bytes": 1409,
+      "sha256": "a217506ae4540c87d2dff8efdea5b6d3c1d7b18545c86f63959bc332b9822a7a"
+    },
+    {
+      "filename": "negative-control-results.json",
+      "bytes": 2837,
+      "sha256": "84723ea1e77bcde858775f5ee9d552b44c73b773ff16fa61565a8e7f8e587b75"
+    },
+    {
+      "filename": "production-content-registry-audit.json",
+      "bytes": 1227,
+      "sha256": "6c6cfb5e7425a4124f17e0aaf910c260e983e526cf48eb7829daa8829ed16ade"
+    },
+    {
+      "filename": "projection-negative-control-results.json",
+      "bytes": 1004,
+      "sha256": "7ee35df264d49610fa7ebb8cba6794d2e05bff3b5988481430f450da28fd7246"
+    },
+    {
+      "filename": "risk-register.json",
+      "bytes": 689,
+      "sha256": "742ebae6f3b6a3e02c77f47a4a76e67c4ab142e9c496236bb56133ecdb199294"
+    },
+    {
+      "filename": "six-chapter-economy-event-ledger.csv",
+      "bytes": 445534,
+      "sha256": "02f7737bcae7bd3e192edb90b4d4c3c91dfce9972f4ebc4a871b5a5c344671ae"
+    },
+    {
+      "filename": "six-chapter-economy-prefix-results.csv",
+      "bytes": 1075,
+      "sha256": "7ac95e9181ca98d5a8df4b59daf5eaed6942e5dbf768227f0f61aa6c043cf752"
+    },
+    {
+      "filename": "three-playthrough-results.json",
+      "bytes": 1614,
+      "sha256": "02b58e21bea52e05e0937e1f2855b4a9c26b1ca724efde41ff186e19e2c1c2bc"
+    },
+    {
+      "filename": "trial-stele-resonance-closed-loop.json",
+      "bytes": 412,
+      "sha256": "6fba5d0c4b3d6349028c91bd47f2cd54fbbc27846e40e5c7dd932d22535cd0bd"
+    },
+    {
+      "filename": "true-self-trial-failure-recovery-results.json",
+      "bytes": 316,
+      "sha256": "2237878641184dbe942e1eb4b7d1d339cc70a1cc86c9bacbc3f866a239d13709"
+    },
+    {
+      "filename": "true-self-trial-runtime-results.json",
+      "bytes": 3381,
+      "sha256": "f3e761bf8d2b00bbd3fbb4e3525cb31a9f744903d1a8939f1174e52fa13c3b77"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "verifiedAt": "2026-12-23T07:49:56.222Z",
+  "stage": "XIII-CONTENT-07",
+  "distServedOverHttp": true,
+  "seededFromGenuineV12TrueEnding": true,
+  "allPassed": true,
+  "desktop1440x900": {
+    "viewport": "desktop_1440x900",
+    "width": 1440,
+    "height": 900,
+    "badgeAfterEntry": "待手动入卷",
+    "badgeCh6End": "T08 · Q9",
+    "badgeCh7T09": "T09 · Q9",
+    "badgeCh7End": "T10 · Q10",
+    "badgeAfterReload": "T10 · Q10",
+    "ch7CanonicalNamesPresent": true,
+    "persistedStorageKeyCount": 3,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "responsiveChecks": [
+      {
+        "viewport": "vp_1920x1080",
+        "width": 1920,
+        "height": 1080,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_1920x1080.png"
+      },
+      {
+        "viewport": "vp_1280x800",
+        "width": 1280,
+        "height": 800,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_1280x800.png"
+      },
+      {
+        "viewport": "vp_1024x768",
+        "width": 1024,
+        "height": 768,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_1024x768.png"
+      },
+      {
+        "viewport": "vp_768x1024",
+        "width": 768,
+        "height": 1024,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_768x1024.png"
+      },
+      {
+        "viewport": "vp_390x844",
+        "width": 390,
+        "height": 844,
+        "horizontalOverflowPx": 0,
+        "shot": "desktop_1440x900_vp_390x844.png"
+      }
+    ]
+  },
+  "mobile390x844": {
+    "viewport": "mobile_390x844",
+    "width": 390,
+    "height": 844,
+    "badgeAfterEntry": "V12_PRE_ENTRY",
+    "badgeCh6End": "",
+    "badgeCh7T09": "",
+    "badgeCh7End": "",
+    "badgeAfterReload": "",
+    "ch7CanonicalNamesPresent": false,
+    "persistedStorageKeyCount": 3,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "responsiveChecks": []
+  }
+}

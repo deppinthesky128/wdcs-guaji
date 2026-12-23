@@ -1,0 +1,167 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "ch7Count": 8,
+  "cumulativeCount": 56,
+  "quests": [
+    {
+      "questId": "CH7_MQ_01",
+      "mapId": "XIII-25",
+      "name": "初识原初物质",
+      "requiredNodeIds": [
+        "CH7_N02",
+        "CH7_N08"
+      ],
+      "requiredBossIds": [],
+      "requiredResearchIds": [
+        "PR-01",
+        "PR-02"
+      ],
+      "reward": {
+        "dao_origin": 180,
+        "primal_source": 8
+      },
+      "summary": "识别原初物质并解析存在晶格，确认其区别于第十二卷侵蚀终局机制。"
+    },
+    {
+      "questId": "CH7_MQ_02",
+      "mapId": "XIII-25",
+      "name": "镇海稳态与世界之心",
+      "requiredNodeIds": [
+        "CH7_N14",
+        "CH7_N16"
+      ],
+      "requiredBossIds": [
+        "RB19"
+      ],
+      "requiredResearchIds": [
+        "PR-03"
+      ],
+      "reward": {
+        "dao_origin": 220,
+        "primal_source": 10
+      },
+      "summary": "完成原初稳定验证并击败原初源海巨灵（RB19），打通通往铜棺葬世之地航路。"
+    },
+    {
+      "questId": "CH7_MQ_03",
+      "mapId": "XIII-26",
+      "name": "葬世残响辨伪",
+      "requiredNodeIds": [
+        "CH7_N20",
+        "CH7_N26"
+      ],
+      "requiredBossIds": [],
+      "requiredResearchIds": [
+        "PR-04",
+        "PR-05"
+      ],
+      "reward": {
+        "dao_origin": 200,
+        "primal_source": 10
+      },
+      "summary": "交叉验证四类史证，在不篡改历史与不复制唯一器物前提下解析铜棺道痕。"
+    },
+    {
+      "questId": "CH7_MQ_04",
+      "mapId": "XIII-26",
+      "name": "守灵古殿与原初残留",
+      "requiredNodeIds": [
+        "CH7_N30",
+        "CH7_N32"
+      ],
+      "requiredBossIds": [
+        "RB20"
+      ],
+      "requiredResearchIds": [
+        "PR-06"
+      ],
+      "reward": {
+        "dao_origin": 240,
+        "primal_source": 10
+      },
+      "summary": "击败葬世铜棺守灵（RB20）并完成原初物质残留比对。"
+    },
+    {
+      "questId": "CH7_MQ_05",
+      "mapId": "XIII-27",
+      "name": "无名旧居遗韵",
+      "requiredNodeIds": [
+        "CH7_N36",
+        "CH7_N42"
+      ],
+      "requiredBossIds": [],
+      "requiredResearchIds": [
+        "PR-07",
+        "PR-08"
+      ],
+      "reward": {
+        "dao_origin": 220,
+        "primal_source": 10,
+        "true_self_mark": 2
+      },
+      "summary": "借环境、器物与记忆投影体悟无名病者存在与消亡之史，严守正史护持原则。"
+    },
+    {
+      "questId": "CH7_MQ_06",
+      "mapId": "XIII-27",
+      "name": "记忆聚合与无相破境",
+      "requiredNodeIds": [
+        "CH7_N46",
+        "CH7_N48"
+      ],
+      "requiredBossIds": [
+        "RB21"
+      ],
+      "requiredResearchIds": [
+        "PR-09"
+      ],
+      "reward": {
+        "dao_origin": 260,
+        "primal_source": 12,
+        "true_self_mark": 2
+      },
+      "summary": "击败合法守御投影 RB21 原初记忆聚合体，推进 DF_S09 与 T09 正式突破前置。"
+    },
+    {
+      "questId": "CH7_MQ_07",
+      "mapId": "XIII-28",
+      "name": "起始之地与原初支脉",
+      "requiredNodeIds": [
+        "CH7_N52",
+        "CH7_N58"
+      ],
+      "requiredBossIds": [],
+      "requiredResearchIds": [
+        "PR-10",
+        "PR-11"
+      ],
+      "reward": {
+        "dao_origin": 280,
+        "primal_source": 12,
+        "true_self_mark": 2
+      },
+      "summary": "以 T09 踏入一切起始之地，完成原初存在验证与 CT-B07 原初支脉选择。"
+    },
+    {
+      "questId": "CH7_MQ_08",
+      "mapId": "XIII-28",
+      "name": "原初残响与唯一证道",
+      "requiredNodeIds": [
+        "CH7_N60",
+        "CH7_N63"
+      ],
+      "requiredBossIds": [
+        "CB07"
+      ],
+      "requiredResearchIds": [
+        "PR-12"
+      ],
+      "reward": {
+        "dao_origin": 320,
+        "primal_source": 16,
+        "true_self_mark": 2
+      },
+      "summary": "击败五阶段 CB07 原初残响，取得 Q10、P07=S2 与 DF_S10，准备 T10 突破与第七篇收束。"
+    }
+  ]
+}

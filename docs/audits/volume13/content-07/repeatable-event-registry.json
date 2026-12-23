@@ -1,0 +1,80 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "ch7Count": 5,
+  "cumulativeCount": 35,
+  "events": [
+    {
+      "eventId": "CH7_RE_01",
+      "mapId": "XIII-25",
+      "name": "原初潮汐常规采收",
+      "requiredNodeId": "CH7_N06",
+      "classification": "repeatable_event_mutually_exclusive",
+      "grantsPermanentProgression": false,
+      "grantsScarceEndgameCurrency": false,
+      "reward": {
+        "dao_origin": 55,
+        "primal_source": 2,
+        "void_essence": 4
+      },
+      "summary": "可重复常规采集，仅产出常规成长资源，严禁产出世界之心/超脱印记/道果。"
+    },
+    {
+      "eventId": "CH7_RE_02",
+      "mapId": "XIII-26",
+      "name": "葬世残响日常巡检",
+      "requiredNodeId": "CH7_N24",
+      "classification": "repeatable_event_mutually_exclusive",
+      "grantsPermanentProgression": false,
+      "grantsScarceEndgameCurrency": false,
+      "reward": {
+        "dao_origin": 60,
+        "primal_source": 2,
+        "void_essence": 4
+      },
+      "summary": "可重复常规巡检，仅产出常规成长资源。"
+    },
+    {
+      "eventId": "CH7_RE_03",
+      "mapId": "XIII-27",
+      "name": "旧居清尘静修",
+      "requiredNodeId": "CH7_N39",
+      "classification": "repeatable_event_mutually_exclusive",
+      "grantsPermanentProgression": false,
+      "grantsScarceEndgameCurrency": false,
+      "reward": {
+        "dao_origin": 65,
+        "primal_source": 3
+      },
+      "summary": "可重复静修事件，仅产出常规成长资源。"
+    },
+    {
+      "eventId": "CH7_RE_04",
+      "mapId": "XIII-28",
+      "name": "起始光廊日常悟道",
+      "requiredNodeId": "CH7_N53",
+      "classification": "repeatable_event_mutually_exclusive",
+      "grantsPermanentProgression": false,
+      "grantsScarceEndgameCurrency": false,
+      "reward": {
+        "dao_origin": 70,
+        "primal_source": 3
+      },
+      "summary": "可重复悟道事件，仅产出常规成长资源。"
+    },
+    {
+      "eventId": "CH7_RE_05",
+      "mapId": "XIII-28",
+      "name": "奇点外环原初演武",
+      "requiredNodeId": "CH7_N59",
+      "classification": "repeatable_event_mutually_exclusive",
+      "grantsPermanentProgression": false,
+      "grantsScarceEndgameCurrency": false,
+      "reward": {
+        "dao_origin": 75,
+        "primal_source": 3,
+        "void_essence": 5
+      },
+      "summary": "可重复演武事件，仅产出常规成长资源，严禁刷取终局稀缺资源。"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "input72hEffectiveMs": 86400000,
+  "cappedAt24h": true,
+  "negativeClockRejected": true,
+  "negativeClockErrorCode": "ERR_CH7_OFFLINE_CLOCK_ROLLBACK",
+  "zeroScarceOfflineMinting": true
+}

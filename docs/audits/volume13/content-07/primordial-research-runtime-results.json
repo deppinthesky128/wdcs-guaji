@@ -1,0 +1,300 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "totalRecords": 12,
+  "verifiedCountRouteA": 12,
+  "verifiedCountRouteB": 12,
+  "verifiedCountRouteC": 12,
+  "records": [
+    {
+      "researchId": "PR-01",
+      "mapId": "XIII-25",
+      "name": "原初物质识别",
+      "domainTrack": "primordial_matter",
+      "requiredNodeIds": [
+        "CH7_N02",
+        "CH7_N04"
+      ],
+      "requiredEvidenceIds": [
+        "EV_PR01_MICRO",
+        "EV_PR01_NON_EROSION"
+      ],
+      "classification": "real_history_record",
+      "requiresCrossVerification": false,
+      "eventId": "EVT_CH7_PR_01",
+      "completionKey": "COMP:CH7:PR_01",
+      "reward": {
+        "dao_origin": 120,
+        "primal_source": 6
+      },
+      "canonProtectedEntityId": null,
+      "summary": "确认原初物质为先于诸世的本源基质，彻底区别于第十二卷黑暗侵蚀机制。"
+    },
+    {
+      "researchId": "PR-02",
+      "mapId": "XIII-25",
+      "name": "存在结构解析",
+      "domainTrack": "primordial_matter",
+      "requiredNodeIds": [
+        "CH7_N06",
+        "CH7_N08"
+      ],
+      "requiredEvidenceIds": [
+        "EV_PR02_LATTICE",
+        "EV_PR02_ENTROPY"
+      ],
+      "classification": "real_history_record",
+      "requiresCrossVerification": true,
+      "eventId": "EVT_CH7_PR_02",
+      "completionKey": "COMP:CH7:PR_02",
+      "reward": {
+        "dao_origin": 130,
+        "primal_source": 6
+      },
+      "canonProtectedEntityId": null,
+      "summary": "解析原初物质构筑存在晶格的底层结构与相变规律。"
+    },
+    {
+      "researchId": "PR-03",
+      "mapId": "XIII-25",
+      "name": "原初稳定验证",
+      "domainTrack": "primordial_matter",
+      "requiredNodeIds": [
+        "CH7_N10",
+        "CH7_N14"
+      ],
+      "requiredEvidenceIds": [
+        "EV_PR03_HARMONIC",
+        "EV_PR03_ANCHOR"
+      ],
+      "classification": "real_history_record",
+      "requiresCrossVerification": true,
+      "eventId": "EVT_CH7_PR_03",
+      "completionKey": "COMP:CH7:PR_03",
+      "reward": {
+        "dao_origin": 140,
+        "primal_source": 8,
+        "transcend_mark": 2
+      },
+      "canonProtectedEntityId": null,
+      "summary": "验证原初稳态锚定，开放 XIII-25 合法世界之心与原初超脱印记来源。"
+    },
+    {
+      "researchId": "PR-04",
+      "mapId": "XIII-26",
+      "name": "葬世残响交叉考证",
+      "domainTrack": "coffin_history",
+      "requiredNodeIds": [
+        "CH7_N18",
+        "CH7_N26"
+      ],
+      "requiredEvidenceIds": [
+        "EV_PR04_ECHO_REAL",
+        "EV_PR04_FALSE_FILTER"
+      ],
+      "classification": "historical_echo",
+      "requiresCrossVerification": true,
+      "eventId": "EVT_CH7_PR_04",
+      "completionKey": "COMP:CH7:PR_04",
+      "reward": {
+        "dao_origin": 140,
+        "primal_source": 8
+      },
+      "canonProtectedEntityId": "CANON_COPPER_COFFIN_MASTER",
+      "summary": "通过多证据交叉验证区分真实历史记录、历史残响、记忆投影与虚假回声。"
+    },
+    {
+      "researchId": "PR-05",
+      "mapId": "XIII-26",
+      "name": "铜棺历史道痕解析",
+      "domainTrack": "coffin_history",
+      "requiredNodeIds": [
+        "CH7_N20",
+        "CH7_N22"
+      ],
+      "requiredEvidenceIds": [
+        "EV_PR05_RUNE",
+        "EV_PR05_TRAIL"
+      ],
+      "classification": "real_history_record",
+      "requiresCrossVerification": true,
+      "eventId": "EVT_CH7_PR_05",
+      "completionKey": "COMP:CH7:PR_05",
+      "reward": {
+        "dao_origin": 150,
+        "primal_source": 8
+      },
+      "canonProtectedEntityId": "CANON_COPPER_COFFIN_MASTER",
+      "summary": "解析三世铜棺留痕而不篡改历史、不复制唯一器物、不提前触发 FB01。"
+    },
+    {
+      "researchId": "PR-06",
+      "mapId": "XIII-26",
+      "name": "原初物质残留比对",
+      "domainTrack": "coffin_history",
+      "requiredNodeIds": [
+        "CH7_N24",
+        "CH7_N30"
+      ],
+      "requiredEvidenceIds": [
+        "EV_PR06_RESIDUE",
+        "EV_PR06_CROSS_SEA"
+      ],
+      "classification": "real_history_record",
+      "requiresCrossVerification": true,
+      "eventId": "EVT_CH7_PR_06",
+      "completionKey": "COMP:CH7:PR_06",
+      "reward": {
+        "dao_origin": 160,
+        "primal_source": 8,
+        "transcend_mark": 2
+      },
+      "canonProtectedEntityId": "CANON_COPPER_COFFIN_MASTER",
+      "summary": "将铜棺残留样本与原初海数据交叉印证，推进原初证明前置阶段。"
+    },
+    {
+      "researchId": "PR-07",
+      "mapId": "XIII-27",
+      "name": "旧居遗留器物勘察",
+      "domainTrack": "nameless_patient_memory",
+      "requiredNodeIds": [
+        "CH7_N34",
+        "CH7_N36"
+      ],
+      "requiredEvidenceIds": [
+        "EV_PR07_BOWL",
+        "EV_PR07_NOTES"
+      ],
+      "classification": "real_history_record",
+      "requiresCrossVerification": false,
+      "eventId": "EVT_CH7_PR_07",
+      "completionKey": "COMP:CH7:PR_07",
+      "reward": {
+        "dao_origin": 150,
+        "primal_source": 8
+      },
+      "canonProtectedEntityId": "CANON_NAMELESS_PATIENT",
+      "summary": "借旧居器物与手札还原无名病者曾于此观察诸世的真实历史。"
+    },
+    {
+      "researchId": "PR-08",
+      "mapId": "XIII-27",
+      "name": "孤灯记忆投影复原",
+      "domainTrack": "nameless_patient_memory",
+      "requiredNodeIds": [
+        "CH7_N38",
+        "CH7_N40"
+      ],
+      "requiredEvidenceIds": [
+        "EV_PR08_PROJECTION",
+        "EV_PR08_HOURGLASS"
+      ],
+      "classification": "memory_projection",
+      "requiresCrossVerification": true,
+      "eventId": "EVT_CH7_PR_08",
+      "completionKey": "COMP:CH7:PR_08",
+      "reward": {
+        "dao_origin": 160,
+        "primal_source": 8
+      },
+      "canonProtectedEntityId": "CANON_NAMELESS_PATIENT",
+      "summary": "以记忆投影呈现无名病者的存在与消亡，绝不将其本体实体化为可击杀Boss。"
+    },
+    {
+      "researchId": "PR-09",
+      "mapId": "XIII-27",
+      "name": "存在消亡正史印证",
+      "domainTrack": "nameless_patient_memory",
+      "requiredNodeIds": [
+        "CH7_N42",
+        "CH7_N44"
+      ],
+      "requiredEvidenceIds": [
+        "EV_PR09_CANON_STELE",
+        "EV_PR09_ECHO_GUARD"
+      ],
+      "classification": "real_history_record",
+      "requiresCrossVerification": true,
+      "eventId": "EVT_CH7_PR_09",
+      "completionKey": "COMP:CH7:PR_09",
+      "reward": {
+        "dao_origin": 170,
+        "primal_source": 10,
+        "transcend_mark": 2
+      },
+      "canonProtectedEntityId": "CANON_NAMELESS_PATIENT",
+      "summary": "确认 RB21 为无主记忆聚合体投影而非病者本体，完成无相前置印证。"
+    },
+    {
+      "researchId": "PR-10",
+      "mapId": "XIII-28",
+      "name": "原初存在验证",
+      "domainTrack": "origin_verification",
+      "requiredNodeIds": [
+        "CH7_N50",
+        "CH7_N52"
+      ],
+      "requiredEvidenceIds": [
+        "EV_PR10_EXISTENCE",
+        "EV_PR10_CT_B07"
+      ],
+      "classification": "real_history_record",
+      "requiresCrossVerification": true,
+      "eventId": "EVT_CH7_PR_10",
+      "completionKey": "COMP:CH7:PR_10",
+      "reward": {
+        "dao_origin": 180,
+        "primal_source": 10
+      },
+      "canonProtectedEntityId": null,
+      "summary": "于一切起始之地完成原初存在验证并贯通 CT-B07 原初因果支脉。"
+    },
+    {
+      "researchId": "PR-11",
+      "mapId": "XIII-28",
+      "name": "原初证道矩阵解析",
+      "domainTrack": "origin_verification",
+      "requiredNodeIds": [
+        "CH7_N56",
+        "CH7_N58"
+      ],
+      "requiredEvidenceIds": [
+        "EV_PR11_P07_S1",
+        "EV_PR11_CB07_RHYTHM"
+      ],
+      "classification": "historical_echo",
+      "requiresCrossVerification": true,
+      "eventId": "EVT_CH7_PR_11",
+      "completionKey": "COMP:CH7:PR_11",
+      "reward": {
+        "dao_origin": 190,
+        "primal_source": 10
+      },
+      "canonProtectedEntityId": null,
+      "summary": "解析五阶段 CB07 原初残响共鸣结构，推进 P07 原初证道证明。"
+    },
+    {
+      "researchId": "PR-12",
+      "mapId": "XIII-28",
+      "name": "原初归一终验",
+      "domainTrack": "origin_verification",
+      "requiredNodeIds": [
+        "CH7_N61",
+        "CH7_N62"
+      ],
+      "requiredEvidenceIds": [
+        "EV_PR12_Q10",
+        "EV_PR12_P07_S2"
+      ],
+      "classification": "real_history_record",
+      "requiresCrossVerification": true,
+      "eventId": "EVT_CH7_PR_12",
+      "completionKey": "COMP:CH7:PR_12",
+      "reward": {
+        "dao_origin": 210,
+        "primal_source": 12
+      },
+      "canonProtectedEntityId": null,
+      "summary": "完成第七篇原初研究终验（不提前授予重构世界激活权限或正式结局）。"
+    }
+  ]
+}

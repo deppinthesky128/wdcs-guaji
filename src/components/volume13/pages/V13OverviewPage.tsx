@@ -224,6 +224,15 @@ export const V13OverviewPage: React.FC<Props> = ({
         </div>
       </div>
 
+      <div className="v13-card" data-testid="v13-overview-ch7-card">
+        <h3>第七篇「原初之地」进度摘要（CONTENT-07）</h3>
+        <div style={{ fontSize: '0.84rem', lineHeight: 1.7 }}>
+          <div>探索节点：{vm.ch7Content.completedNodeIds.length}/64 · 主线：{vm.ch7Content.completedMainQuestIds.length}/8 · Boss：{vm.ch7Content.clearedBossIds.length}/4</div>
+          <div>原初证明 P07：{vm.proofStates.P07 ?? 'S0'} · 权限：{vm.authorityTier} · 道果：{vm.daoFruit}/255</div>
+          <div>世界之心：{vm.currencies.world_heart} · 超脱印记：{vm.currencies.transcend_mark} · 收束：{vm.ch7Content.chapterClosed ? '已收束' : '进行中'}</div>
+        </div>
+      </div>
+
       <div className="v13-card">
         <h3>第十三卷资源与存档健康</h3>
         <div style={{ fontSize: '0.86rem', lineHeight: 1.7 }}>

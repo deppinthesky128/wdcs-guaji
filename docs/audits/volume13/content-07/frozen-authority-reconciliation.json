@@ -1,0 +1,20 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "stage": "XIII-CONTENT-07",
+  "ch7OfficialMaps": 4,
+  "ch7Nodes": 64,
+  "ch7MainQuests": 8,
+  "ch7SideQuests": 10,
+  "ch7HiddenEvents": 7,
+  "ch7RepeatableEvents": 5,
+  "ch7RegularMonsters": 15,
+  "ch7Bosses": 4,
+  "cumulativeOfficialMaps": 28,
+  "cumulativeNodes": 416,
+  "cumulativeMainQuests": 56,
+  "cumulativeSideQuests": 72,
+  "cumulativeHiddenEvents": 38,
+  "cumulativeRepeatableEvents": 35,
+  "cumulativeRegularMonsters": 105,
+  "cumulativeBosses": 28
+}

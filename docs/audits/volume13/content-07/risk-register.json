@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "risks": [
+    {
+      "id": "R-D71-01",
+      "severity": "LOW",
+      "category": "historical_perf_jitter",
+      "description": "B34-PERF exhibits host-timing jitter on both parent 1ffb3c0 (1/3 PASS, mean 2637.7ms) and test/xiii-content-07 (1/3 PASS, mean 2109.7ms); zero regression introduced by CONTENT-07."
+    },
+    {
+      "id": "R-HIST-02",
+      "severity": "INFO",
+      "category": "historical_non_v13_tsc",
+      "description": "147 pre-existing non-V13 TypeScript errors in legacy V1..V12 & numeric audit scripts preserved untouched; 0 V13 errors."
+    },
+    {
+      "id": "R-HIST-03",
+      "severity": "INFO",
+      "category": "historical_v12_current_gates",
+      "description": "19 pre-existing V12 end_quasidi_1 failures in test:current-gates unchanged from parent commit 1ffb3c0."
+    }
+  ]
+}

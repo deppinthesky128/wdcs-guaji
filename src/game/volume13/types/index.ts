@@ -427,6 +427,60 @@ export interface V13Ch6ContentState {
   recentLogs: string[];
 }
 
+export type V13PrimordialResearchStage =
+  | 'undiscovered'
+  | 'evidence_collected'
+  | 'analyzed'
+  | 'verified';
+
+export type V13PrimordialEchoClassification =
+  | 'real_history_record'
+  | 'historical_echo'
+  | 'memory_projection'
+  | 'false_echo';
+
+export interface V13PrimordialResearchEntryState {
+  researchId: string;
+  stage: V13PrimordialResearchStage;
+  evidenceIds: string[];
+  crossVerified: boolean;
+  classification: V13PrimordialEchoClassification;
+  rewardClaimed: boolean;
+  completionId: string | null;
+  updatedAt: number | null;
+}
+
+export interface V13Ch7ContentState {
+  initialized: boolean;
+  currentMapId: 'XIII-25' | 'XIII-26' | 'XIII-27' | 'XIII-28';
+  unlockedMapIds: ('XIII-25' | 'XIII-26' | 'XIII-27' | 'XIII-28')[];
+  completedNodeIds: string[];
+  completedMainQuestIds: string[];
+  completedSideQuestIds: string[];
+  triggeredHiddenEventIds: string[];
+  repeatableEventCounts: Record<string, number>;
+  primordialResearch: Record<string, V13PrimordialResearchEntryState>;
+  crossVerifiedEvidenceIds: string[];
+  clearedMonsterIds: string[];
+  clearedBossIds: string[];
+  xiii24DeferredWorldHeartClaimed: boolean;
+  auth04A4Qualified: boolean;
+  ctB07FormalChoiceId: string | null;
+  ctB07ProjectionExploredIds: string[];
+  dfS09Claimed: boolean;
+  dfS10Claimed: boolean;
+  t09Completed: boolean;
+  t10Completed: boolean;
+  q10Unlocked: boolean;
+  p07Completed: boolean;
+  chapterClosed: boolean;
+  chapterClosedAt: number | null;
+  optionalSinkClaims: Record<string, number>;
+  lastOfflineSettledAt: number | null;
+  lastAutoExploreStrategy: V13AutoExploreStrategyId;
+  recentLogs: string[];
+}
+
 export interface V13QuarantineRecord {
   quarantined: boolean;
   reason: string | null;
@@ -538,6 +592,7 @@ export interface Volume13State {
   ch4Content?: V13Ch4ContentState;
   ch5Content?: V13Ch5ContentState;
   ch6Content?: V13Ch6ContentState;
+  ch7Content?: V13Ch7ContentState;
   quarantine?: V13QuarantineRecord;
 }
 

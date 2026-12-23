@@ -1,0 +1,29 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "anchorId": "D70",
+  "status": "PLANNED_AND_EXECUTED",
+  "startCondition": "Real V12 True Ending save (T00/Q0 pre-entry, unlocked=false)",
+  "prohibitedShortcuts": [
+    "No pre-cleared T08/Q9 injection",
+    "No direct localStorage T10 skip"
+  ],
+  "targetViewports": [
+    "1920x1080",
+    "1440x900",
+    "1280x800",
+    "1024x768",
+    "768x1024",
+    "390x844"
+  ],
+  "chaptersCovered": [
+    "V12->V13 Entry",
+    "Ch1",
+    "Ch2",
+    "Ch3",
+    "Ch4",
+    "Ch5",
+    "Ch6",
+    "Ch7 (XIII-25..28 -> T10/Q10/255/P07=S2/chapterClosed)"
+  ],
+  "reloadPersistenceChecked": true
+}

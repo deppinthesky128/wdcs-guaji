@@ -1,0 +1,621 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "ch7RegularMonsterCount": 15,
+  "ch7RegularMonsterTierBreakdown": {
+    "normal": 9,
+    "trait": 4,
+    "elite": 2,
+    "rare": 0
+  },
+  "ch7BossCount": 4,
+  "cumulativeRegularMonsters": 105,
+  "cumulativeBosses": 28,
+  "remainingForCh8": {
+    "regularMonsters": 15,
+    "tierBreakdown": {
+      "normal": 9,
+      "trait": 4,
+      "elite": 2,
+      "rare": 0
+    }
+  },
+  "monsters": [
+    {
+      "monsterId": "CH7_M01",
+      "mapId": "XIII-25",
+      "name": "原初浮沫灵",
+      "tier": "normal",
+      "theme": "primordial_instability",
+      "hp": 1950000,
+      "atk": 12800,
+      "def": 4800,
+      "attackIntervalSec": 1.4,
+      "targetTtkSec": [
+        3,
+        12
+      ],
+      "firstClearReward": {
+        "dao_origin": 35,
+        "primal_source": 1
+      },
+      "repeatReward": {
+        "dao_origin": 12
+      },
+      "summary": "原初物质潮汐凝结的不稳定浮沫体。"
+    },
+    {
+      "monsterId": "CH7_M02",
+      "mapId": "XIII-25",
+      "name": "相变晶格兽",
+      "tier": "normal",
+      "theme": "primordial_instability",
+      "hp": 2150000,
+      "atk": 13400,
+      "def": 5100,
+      "attackIntervalSec": 1.35,
+      "targetTtkSec": [
+        3,
+        12
+      ],
+      "firstClearReward": {
+        "dao_origin": 35,
+        "primal_source": 1
+      },
+      "repeatReward": {
+        "dao_origin": 12
+      },
+      "summary": "在存在基质断层游走的晶格畸变体。"
+    },
+    {
+      "monsterId": "CH7_M03",
+      "mapId": "XIII-25",
+      "name": "源海熵潮体",
+      "tier": "trait",
+      "theme": "primordial_instability",
+      "hp": 3600000,
+      "atk": 16200,
+      "def": 6400,
+      "attackIntervalSec": 1.25,
+      "targetTtkSec": [
+        8,
+        22
+      ],
+      "firstClearReward": {
+        "dao_origin": 50,
+        "primal_source": 2
+      },
+      "repeatReward": {
+        "dao_origin": 16
+      },
+      "summary": "携带周期性原初熵震的特性源海体。"
+    },
+    {
+      "monsterId": "CH7_M04",
+      "mapId": "XIII-25",
+      "name": "胎膜裂浪统领",
+      "tier": "elite",
+      "theme": "primordial_instability",
+      "hp": 6200000,
+      "atk": 20500,
+      "def": 8200,
+      "attackIntervalSec": 1.2,
+      "targetTtkSec": [
+        16,
+        40
+      ],
+      "firstClearReward": {
+        "dao_origin": 75,
+        "primal_source": 3,
+        "void_essence": 4
+      },
+      "repeatReward": {
+        "dao_origin": 22
+      },
+      "summary": "镇守万界胎膜浅层的精英原初巨兽。"
+    },
+    {
+      "monsterId": "CH7_M05",
+      "mapId": "XIII-26",
+      "name": "葬世残响傀",
+      "tier": "normal",
+      "theme": "burial_echo",
+      "hp": 2300000,
+      "atk": 14000,
+      "def": 5400,
+      "attackIntervalSec": 1.35,
+      "targetTtkSec": [
+        3,
+        12
+      ],
+      "firstClearReward": {
+        "dao_origin": 38,
+        "primal_source": 1
+      },
+      "repeatReward": {
+        "dao_origin": 12
+      },
+      "summary": "受葬世残响驱动的青铜石傀。"
+    },
+    {
+      "monsterId": "CH7_M06",
+      "mapId": "XIII-26",
+      "name": "伪声惑影",
+      "tier": "normal",
+      "theme": "burial_echo",
+      "hp": 2450000,
+      "atk": 14600,
+      "def": 5600,
+      "attackIntervalSec": 1.3,
+      "targetTtkSec": [
+        3,
+        12
+      ],
+      "firstClearReward": {
+        "dao_origin": 38,
+        "primal_source": 1
+      },
+      "repeatReward": {
+        "dao_origin": 12
+      },
+      "summary": "模仿旧纪元回声扰乱心神的虚影。"
+    },
+    {
+      "monsterId": "CH7_M07",
+      "mapId": "XIII-26",
+      "name": "铜纹剥蚀灵",
+      "tier": "normal",
+      "theme": "burial_echo",
+      "hp": 2600000,
+      "atk": 15200,
+      "def": 5900,
+      "attackIntervalSec": 1.3,
+      "targetTtkSec": [
+        3,
+        12
+      ],
+      "firstClearReward": {
+        "dao_origin": 40,
+        "primal_source": 1
+      },
+      "repeatReward": {
+        "dao_origin": 12
+      },
+      "summary": "沿铜棺拖痕滋生的残纹灵体。"
+    },
+    {
+      "monsterId": "CH7_M08",
+      "mapId": "XIII-26",
+      "name": "纪元坟冢守卫",
+      "tier": "trait",
+      "theme": "burial_echo",
+      "hp": 4100000,
+      "atk": 17800,
+      "def": 7000,
+      "attackIntervalSec": 1.2,
+      "targetTtkSec": [
+        8,
+        22
+      ],
+      "firstClearReward": {
+        "dao_origin": 55,
+        "primal_source": 2
+      },
+      "repeatReward": {
+        "dao_origin": 16
+      },
+      "summary": "拥有葬世回声护盾的特性守卫。"
+    },
+    {
+      "monsterId": "CH7_M09",
+      "mapId": "XIII-27",
+      "name": "错位记忆片",
+      "tier": "normal",
+      "theme": "memory_misalignment",
+      "hp": 2750000,
+      "atk": 15800,
+      "def": 6200,
+      "attackIntervalSec": 1.3,
+      "targetTtkSec": [
+        3,
+        12
+      ],
+      "firstClearReward": {
+        "dao_origin": 42,
+        "primal_source": 1
+      },
+      "repeatReward": {
+        "dao_origin": 14
+      },
+      "summary": "旧居外围漂浮的无主错位记忆碎片。"
+    },
+    {
+      "monsterId": "CH7_M10",
+      "mapId": "XIII-27",
+      "name": "孤灯残影卫",
+      "tier": "normal",
+      "theme": "memory_misalignment",
+      "hp": 2900000,
+      "atk": 16400,
+      "def": 6400,
+      "attackIntervalSec": 1.25,
+      "targetTtkSec": [
+        3,
+        12
+      ],
+      "firstClearReward": {
+        "dao_origin": 42,
+        "primal_source": 1
+      },
+      "repeatReward": {
+        "dao_origin": 14
+      },
+      "summary": "在旧居走廊徘徊的记忆防卫投影。"
+    },
+    {
+      "monsterId": "CH7_M11",
+      "mapId": "XIII-27",
+      "name": "沙漏逆流影",
+      "tier": "trait",
+      "theme": "memory_misalignment",
+      "hp": 4500000,
+      "atk": 18800,
+      "def": 7500,
+      "attackIntervalSec": 1.2,
+      "targetTtkSec": [
+        8,
+        24
+      ],
+      "firstClearReward": {
+        "dao_origin": 60,
+        "primal_source": 2
+      },
+      "repeatReward": {
+        "dao_origin": 18
+      },
+      "summary": "会短暂错位攻防节律的特性记忆体。"
+    },
+    {
+      "monsterId": "CH7_M12",
+      "mapId": "XIII-27",
+      "name": "消散回廊执律影",
+      "tier": "elite",
+      "theme": "existence_dissipation",
+      "hp": 7200000,
+      "atk": 22800,
+      "def": 9000,
+      "attackIntervalSec": 1.15,
+      "targetTtkSec": [
+        18,
+        42
+      ],
+      "firstClearReward": {
+        "dao_origin": 85,
+        "primal_source": 3,
+        "void_essence": 4
+      },
+      "repeatReward": {
+        "dao_origin": 24
+      },
+      "summary": "由失衡记忆聚拢而成的精英守御投影。"
+    },
+    {
+      "monsterId": "CH7_M13",
+      "mapId": "XIII-28",
+      "name": "初生光痕灵",
+      "tier": "normal",
+      "theme": "existence_dissipation",
+      "hp": 3300000,
+      "atk": 18200,
+      "def": 7200,
+      "attackIntervalSec": 1.25,
+      "targetTtkSec": [
+        3,
+        14
+      ],
+      "firstClearReward": {
+        "dao_origin": 48,
+        "primal_source": 2
+      },
+      "repeatReward": {
+        "dao_origin": 15
+      },
+      "summary": "在起始光廊凝成的法则微灵。"
+    },
+    {
+      "monsterId": "CH7_M14",
+      "mapId": "XIII-28",
+      "name": "无名消散体",
+      "tier": "normal",
+      "theme": "existence_dissipation",
+      "hp": 3500000,
+      "atk": 19000,
+      "def": 7600,
+      "attackIntervalSec": 1.2,
+      "targetTtkSec": [
+        3,
+        14
+      ],
+      "firstClearReward": {
+        "dao_origin": 48,
+        "primal_source": 2
+      },
+      "repeatReward": {
+        "dao_origin": 15
+      },
+      "summary": "不断于存在与消散间震荡的原初体。"
+    },
+    {
+      "monsterId": "CH7_M15",
+      "mapId": "XIII-28",
+      "name": "奇点归源卫",
+      "tier": "trait",
+      "theme": "existence_dissipation",
+      "hp": 5400000,
+      "atk": 21500,
+      "def": 8600,
+      "attackIntervalSec": 1.15,
+      "targetTtkSec": [
+        10,
+        26
+      ],
+      "firstClearReward": {
+        "dao_origin": 68,
+        "primal_source": 3
+      },
+      "repeatReward": {
+        "dao_origin": 20
+      },
+      "summary": "拱卫原初残响终战殿的特性归源卫。"
+    }
+  ],
+  "bosses": [
+    {
+      "bossId": "RB19",
+      "frozenStableId": "RB19",
+      "mapId": "XIII-25",
+      "name": "原初源海巨灵",
+      "kind": "regional_boss",
+      "requiredStage": "T08",
+      "requiredNodeId": "CH7_N15",
+      "hp": 19500000,
+      "atk": 31000,
+      "def": 11500,
+      "attackIntervalSec": 1.25,
+      "targetTtkSec": [
+        25,
+        75
+      ],
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "phaseId": "P1",
+          "name": "源海涌动",
+          "hpThresholdEndRatio": 0.5,
+          "hpShare": 0.5,
+          "dmgTakenMult": 1,
+          "bossAtkMult": 1,
+          "counterAuthorityId": "AUTH-01",
+          "uncounteredDamageReduction": 0.35,
+          "wrongCounterPenaltyMult": 1.25,
+          "description": "原初物质高能涌动，以时序权能稳住相变节律。"
+        },
+        {
+          "phaseIndex": 2,
+          "phaseId": "P2",
+          "name": "母核镇海",
+          "hpThresholdEndRatio": 0,
+          "hpShare": 0.5,
+          "dmgTakenMult": 0.92,
+          "bossAtkMult": 1.18,
+          "counterAuthorityId": "AUTH-05",
+          "uncounteredDamageReduction": 0.4,
+          "wrongCounterPenaltyMult": 1.3,
+          "description": "源海母核震荡，以离世权能隔离原初潮压。"
+        }
+      ],
+      "firstClearReward": {
+        "dao_origin": 260,
+        "primal_source": 12,
+        "world_heart": 1
+      },
+      "isCanonEntityBody": false,
+      "summary": "XIII-25 区域 Boss：首胜合法产出 1 枚世界之心（XIII-25~27 冻结 3 枚之一）。"
+    },
+    {
+      "bossId": "RB20",
+      "frozenStableId": "RB20",
+      "mapId": "XIII-26",
+      "name": "葬世铜棺守灵",
+      "kind": "regional_boss",
+      "requiredStage": "T08",
+      "requiredNodeId": "CH7_N31",
+      "hp": 21500000,
+      "atk": 33500,
+      "def": 12500,
+      "attackIntervalSec": 1.2,
+      "targetTtkSec": [
+        25,
+        75
+      ],
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "phaseId": "P1",
+          "name": "葬世回声壁",
+          "hpThresholdEndRatio": 0.5,
+          "hpShare": 0.5,
+          "dmgTakenMult": 0.96,
+          "bossAtkMult": 1.05,
+          "counterAuthorityId": "AUTH-02",
+          "uncounteredDamageReduction": 0.38,
+          "wrongCounterPenaltyMult": 1.28,
+          "description": "以因果权能斩断虚假回声护壁。"
+        },
+        {
+          "phaseIndex": 2,
+          "phaseId": "P2",
+          "name": "青铜镇棺印",
+          "hpThresholdEndRatio": 0,
+          "hpShare": 0.5,
+          "dmgTakenMult": 0.9,
+          "bossAtkMult": 1.22,
+          "counterAuthorityId": "AUTH-04",
+          "uncounteredDamageReduction": 0.42,
+          "wrongCounterPenaltyMult": 1.32,
+          "description": "以破命权能瓦解守灵镇印，绝不触及铜棺之主本体。"
+        }
+      ],
+      "firstClearReward": {
+        "dao_origin": 280,
+        "primal_source": 14,
+        "world_heart": 1
+      },
+      "isCanonEntityBody": false,
+      "summary": "XIII-26 区域 Boss：首胜合法产出 1 枚世界之心（XIII-25~27 冻结 3 枚之一）。"
+    },
+    {
+      "bossId": "RB21",
+      "frozenStableId": "RB21",
+      "mapId": "XIII-27",
+      "name": "原初记忆聚合体",
+      "kind": "regional_boss",
+      "requiredStage": "T08",
+      "requiredNodeId": "CH7_N46",
+      "hp": 23500000,
+      "atk": 35500,
+      "def": 13200,
+      "attackIntervalSec": 1.18,
+      "targetTtkSec": [
+        25,
+        75
+      ],
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "phaseId": "P1",
+          "name": "错位记忆潮",
+          "hpThresholdEndRatio": 0.5,
+          "hpShare": 0.5,
+          "dmgTakenMult": 0.95,
+          "bossAtkMult": 1.08,
+          "counterAuthorityId": "AUTH-03",
+          "uncounteredDamageReduction": 0.38,
+          "wrongCounterPenaltyMult": 1.28,
+          "description": "以轮回权能理顺错位记忆潮汐。"
+        },
+        {
+          "phaseIndex": 2,
+          "phaseId": "P2",
+          "name": "消散守御影",
+          "hpThresholdEndRatio": 0,
+          "hpShare": 0.5,
+          "dmgTakenMult": 0.88,
+          "bossAtkMult": 1.24,
+          "counterAuthorityId": "AUTH-07",
+          "uncounteredDamageReduction": 0.44,
+          "wrongCounterPenaltyMult": 1.35,
+          "description": "以归真权能安抚记忆聚合体（绝非无名病者本体）。"
+        }
+      ],
+      "firstClearReward": {
+        "dao_origin": 300,
+        "primal_source": 15,
+        "world_heart": 1
+      },
+      "isCanonEntityBody": false,
+      "summary": "XIII-27 区域 Boss（合法守御投影，非无名病者本体）：首胜合法产出 1 枚世界之心（XIII-25~27 冻结 3 枚之一）。"
+    },
+    {
+      "bossId": "CB07",
+      "frozenStableId": "CB07",
+      "mapId": "XIII-28",
+      "name": "原初残响",
+      "kind": "chapter_boss",
+      "requiredStage": "T09",
+      "requiredNodeId": "CH7_N60",
+      "hp": 76000000,
+      "atk": 46000,
+      "def": 17500,
+      "attackIntervalSec": 1.1,
+      "targetTtkSec": [
+        90,
+        240
+      ],
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "phaseId": "P1",
+          "name": "原初显化",
+          "hpThresholdEndRatio": 0.8,
+          "hpShare": 0.2,
+          "dmgTakenMult": 1,
+          "bossAtkMult": 1,
+          "counterAuthorityId": "AUTH-01",
+          "uncounteredDamageReduction": 0.42,
+          "wrongCounterPenaltyMult": 1.35,
+          "description": "原初残响显化万象初态，以时序权能校准初生节律。"
+        },
+        {
+          "phaseIndex": 2,
+          "phaseId": "P2",
+          "name": "万象初生",
+          "hpThresholdEndRatio": 0.6,
+          "hpShare": 0.2,
+          "dmgTakenMult": 0.94,
+          "bossAtkMult": 1.12,
+          "counterAuthorityId": "AUTH-02",
+          "uncounteredDamageReduction": 0.45,
+          "wrongCounterPenaltyMult": 1.38,
+          "description": "万象因果初生共振，以因果权能截断衍生反噬。"
+        },
+        {
+          "phaseIndex": 3,
+          "phaseId": "P3",
+          "name": "诸世归源",
+          "hpThresholdEndRatio": 0.4,
+          "hpShare": 0.2,
+          "dmgTakenMult": 0.9,
+          "bossAtkMult": 1.22,
+          "counterAuthorityId": "AUTH-05",
+          "uncounteredDamageReduction": 0.48,
+          "wrongCounterPenaltyMult": 1.42,
+          "description": "诸世回流奇点，以离世权能稳固自身独立界域。"
+        },
+        {
+          "phaseIndex": 4,
+          "phaseId": "P4",
+          "name": "无相无名",
+          "hpThresholdEndRatio": 0.2,
+          "hpShare": 0.2,
+          "dmgTakenMult": 0.85,
+          "bossAtkMult": 1.32,
+          "counterAuthorityId": "AUTH-06",
+          "uncounteredDamageReduction": 0.5,
+          "wrongCounterPenaltyMult": 1.48,
+          "description": "无相消散领域展开，以寂灭权能（A1合法获得）寂止虚妄干扰。"
+        },
+        {
+          "phaseIndex": 5,
+          "phaseId": "P5",
+          "name": "原初归一",
+          "hpThresholdEndRatio": 0,
+          "hpShare": 0.2,
+          "dmgTakenMult": 0.82,
+          "bossAtkMult": 1.42,
+          "counterAuthorityId": "AUTH-07",
+          "uncounteredDamageReduction": 0.52,
+          "wrongCounterPenaltyMult": 1.52,
+          "description": "原初归一终段爆发，以归真权能（A2合法获得）照见唯一真源。"
+        }
+      ],
+      "firstClearReward": {
+        "dao_origin": 480,
+        "primal_source": 24,
+        "world_heart": 2,
+        "transcend_mark": 4
+      },
+      "isCanonEntityBody": false,
+      "summary": "XIII-28 五阶段章节 Boss（保留冻结稳定ID CB07，对账四段数值骨架与五段叙事机制）；首次挑战仅需合法 T09 玩家，不要求 T10 或七权全 A4。"
+    }
+  ]
+}

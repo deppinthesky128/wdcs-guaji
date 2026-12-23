@@ -1,0 +1,54 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "allThreeRoutesClosedCh7": true,
+  "routes": {
+    "A_std": {
+      "stage": "T10",
+      "permission": "Q10",
+      "daoFruit": 255,
+      "p07": "S2",
+      "currencies": {
+        "dao_origin": 23901,
+        "primal_source": 743,
+        "time_crystal": 163,
+        "karma_shard": 497,
+        "void_essence": 388,
+        "true_self_mark": 35,
+        "world_heart": 8,
+        "transcend_mark": 16
+      }
+    },
+    "B_deep": {
+      "stage": "T10",
+      "permission": "Q10",
+      "daoFruit": 255,
+      "p07": "S2",
+      "currencies": {
+        "dao_origin": 26361,
+        "primal_source": 859,
+        "time_crystal": 161,
+        "karma_shard": 509,
+        "void_essence": 470,
+        "true_self_mark": 41,
+        "world_heart": 8,
+        "transcend_mark": 16
+      }
+    },
+    "C_min": {
+      "stage": "T10",
+      "permission": "Q10",
+      "daoFruit": 255,
+      "p07": "S2",
+      "currencies": {
+        "dao_origin": 23673,
+        "primal_source": 757,
+        "time_crystal": 159,
+        "karma_shard": 507,
+        "void_essence": 392,
+        "true_self_mark": 35,
+        "world_heart": 8,
+        "transcend_mark": 16
+      }
+    }
+  }
+}

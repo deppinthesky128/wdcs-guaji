@@ -1,0 +1,51 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "anchorId": "D68",
+  "status": "CLOSED",
+  "sixTrialsClearedIds": [
+    "TS-01",
+    "TS-02",
+    "TS-03",
+    "TS-04",
+    "TS-05",
+    "TS-06"
+  ],
+  "sixTrialsFirstClearTotals": {
+    "dao_origin": 720,
+    "true_self_mark": 6
+  },
+  "replayDedupVerified": {
+    "trialId": "TS-01",
+    "repeatDaoOriginDelta": 25,
+    "repeatTrueSelfMarkDelta": 0,
+    "firstClearNotDoubleGranted": true
+  },
+  "steleUpgradeChain": {
+    "steleId": "ST-01",
+    "l1Ok": true,
+    "l2Ok": true,
+    "beforeCurrencies": {
+      "dao_origin": 14511,
+      "true_self_mark": 31
+    },
+    "afterL1Currencies": {
+      "dao_origin": 14471,
+      "true_self_mark": 31
+    },
+    "afterL2Currencies": {
+      "dao_origin": 14391,
+      "true_self_mark": 31
+    },
+    "persistedLevelAfterReload": 2,
+    "combatPanelBefore": {
+      "atk": 603850,
+      "def": 27994,
+      "maxHp": 1262255
+    },
+    "combatPanelAfter": {
+      "atk": 621524,
+      "def": 28813,
+      "maxHp": 1299199
+    }
+  }
+}

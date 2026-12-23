@@ -1,0 +1,132 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "ch7Count": 10,
+  "cumulativeCount": 72,
+  "quests": [
+    {
+      "questId": "CH7_SQ_01",
+      "mapId": "XIII-25",
+      "name": "潮汐微粒编目",
+      "requiredNodeId": "CH7_N03",
+      "blockingMainline": false,
+      "reward": {
+        "dao_origin": 95,
+        "primal_source": 4
+      },
+      "summary": "非阻塞支线：整理原初物质之海浅层微粒样本。"
+    },
+    {
+      "questId": "CH7_SQ_02",
+      "mapId": "XIII-25",
+      "name": "珊瑚法则测绘",
+      "requiredNodeId": "CH7_N05",
+      "blockingMainline": false,
+      "reward": {
+        "dao_origin": 100,
+        "primal_source": 4
+      },
+      "summary": "非阻塞支线：测绘未定型法则珊瑚的生长周期。"
+    },
+    {
+      "questId": "CH7_SQ_03",
+      "mapId": "XIII-25",
+      "name": "双相漩涡稳态志",
+      "requiredNodeId": "CH7_N09",
+      "blockingMainline": false,
+      "reward": {
+        "dao_origin": 105,
+        "primal_source": 4,
+        "void_essence": 8
+      },
+      "summary": "非阻塞支线：记录虚空与现世双相交界的稳定阈值。"
+    },
+    {
+      "questId": "CH7_SQ_04",
+      "mapId": "XIII-26",
+      "name": "青铜裂谷断碑录",
+      "requiredNodeId": "CH7_N19",
+      "blockingMainline": false,
+      "reward": {
+        "dao_origin": 105,
+        "primal_source": 4
+      },
+      "summary": "非阻塞支线：收集青铜裂谷外围风化断碑铭文。"
+    },
+    {
+      "questId": "CH7_SQ_05",
+      "mapId": "XIII-26",
+      "name": "灰雾叹息清音",
+      "requiredNodeId": "CH7_N23",
+      "blockingMainline": false,
+      "reward": {
+        "dao_origin": 110,
+        "primal_source": 5,
+        "void_essence": 8
+      },
+      "summary": "非阻塞支线：安抚葬世灰雾中的无主残响。"
+    },
+    {
+      "questId": "CH7_SQ_06",
+      "mapId": "XIII-26",
+      "name": "棺轨遗迹尺量",
+      "requiredNodeId": "CH7_N25",
+      "blockingMainline": false,
+      "reward": {
+        "dao_origin": 115,
+        "primal_source": 5
+      },
+      "summary": "非阻塞支线：复核旧纪元铜棺轨痕的时空斜率。"
+    },
+    {
+      "questId": "CH7_SQ_07",
+      "mapId": "XIII-27",
+      "name": "落灰药架拾遗",
+      "requiredNodeId": "CH7_N35",
+      "blockingMainline": false,
+      "reward": {
+        "dao_origin": 115,
+        "primal_source": 5,
+        "true_self_mark": 1
+      },
+      "summary": "非阻塞支线：拂去药草廊旧物尘埃，还原生活轨迹。"
+    },
+    {
+      "questId": "CH7_SQ_08",
+      "mapId": "XIII-27",
+      "name": "微尘窗台星录",
+      "requiredNodeId": "CH7_N37",
+      "blockingMainline": false,
+      "reward": {
+        "dao_origin": 120,
+        "primal_source": 5,
+        "true_self_mark": 1
+      },
+      "summary": "非阻塞支线：对照无名病者窗台留下的原初星图。"
+    },
+    {
+      "questId": "CH7_SQ_09",
+      "mapId": "XIII-28",
+      "name": "初生光廊刻痕",
+      "requiredNodeId": "CH7_N51",
+      "blockingMainline": false,
+      "reward": {
+        "dao_origin": 130,
+        "primal_source": 6
+      },
+      "summary": "非阻塞支线：录下万象初生光廊的第一缕法则折射。"
+    },
+    {
+      "questId": "CH7_SQ_10",
+      "mapId": "XIII-28",
+      "name": "起始星环巡礼",
+      "requiredNodeId": "CH7_N57",
+      "blockingMainline": false,
+      "reward": {
+        "dao_origin": 140,
+        "primal_source": 6,
+        "true_self_mark": 1
+      },
+      "summary": "非阻塞支线：沿诸世起始星环补全原初坐标图谱。"
+    }
+  ]
+}

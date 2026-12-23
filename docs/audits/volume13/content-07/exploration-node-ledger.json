@@ -1,0 +1,1320 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "ch7NodeCount": 64,
+  "perMapCounts": {
+    "XIII-25": 16,
+    "XIII-26": 16,
+    "XIII-27": 16,
+    "XIII-28": 16
+  },
+  "cumulativeCount": 416,
+  "nodes": [
+    {
+      "nodeId": "CH7_N01",
+      "mapId": "XIII-25",
+      "indexInMap": 1,
+      "name": "原初潮汐外滩",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 65,
+        "primal_source": 2
+      },
+      "daoExpReward": "16000000",
+      "description": "初临原初物质之海边缘，观测非侵蚀态的原初潮汐。"
+    },
+    {
+      "nodeId": "CH7_N02",
+      "mapId": "XIII-25",
+      "indexInMap": 2,
+      "name": "未命名微粒带",
+      "category": "primordial_analysis",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N01"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 65,
+        "primal_source": 2,
+        "void_essence": 8
+      },
+      "daoExpReward": "16000000",
+      "description": "采集原初微粒样本，确认其并非十二卷黑暗侵蚀残留。"
+    },
+    {
+      "nodeId": "CH7_N03",
+      "mapId": "XIII-25",
+      "indexInMap": 3,
+      "name": "存在基质浅湾",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N02"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 70,
+        "primal_source": 2
+      },
+      "daoExpReward": "17000000",
+      "description": "原初物质在浅湾凝成半透明存在基底。"
+    },
+    {
+      "nodeId": "CH7_N04",
+      "mapId": "XIII-25",
+      "indexInMap": 4,
+      "name": "质能相变断层",
+      "category": "primordial_analysis",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "void",
+      "prerequisiteNodeIds": [
+        "CH7_N03"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 70,
+        "primal_source": 3,
+        "void_essence": 10
+      },
+      "daoExpReward": "17000000",
+      "description": "记录原初物质在虚空态下的结构跃迁。"
+    },
+    {
+      "nodeId": "CH7_N05",
+      "mapId": "XIII-25",
+      "indexInMap": 5,
+      "name": "初生法则珊瑚",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N04"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 70,
+        "primal_source": 3
+      },
+      "daoExpReward": "18000000",
+      "description": "尚未定型的法则脉络如珊瑚般缓慢生长。"
+    },
+    {
+      "nodeId": "CH7_N06",
+      "mapId": "XIII-25",
+      "indexInMap": 6,
+      "name": "源海晶格裂隙",
+      "category": "primordial_analysis",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N05"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 75,
+        "primal_source": 3,
+        "void_essence": 10
+      },
+      "daoExpReward": "18000000",
+      "description": "解析存在结构晶格，建立原初物质谱系。"
+    },
+    {
+      "nodeId": "CH7_N07",
+      "mapId": "XIII-25",
+      "indexInMap": 7,
+      "name": "旧世灰烬沉淀床",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH7_N06"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 75,
+        "primal_source": 3
+      },
+      "daoExpReward": "19000000",
+      "description": "历代纪元沉没于此的基底沉淀。"
+    },
+    {
+      "nodeId": "CH7_N08",
+      "mapId": "XIII-25",
+      "indexInMap": 8,
+      "name": "原初熵流观测塔",
+      "category": "primordial_analysis",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N07"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 80,
+        "primal_source": 3,
+        "void_essence": 12
+      },
+      "daoExpReward": "19000000",
+      "description": "校准原初物质流向与存在稳定度曲线。"
+    },
+    {
+      "nodeId": "CH7_N09",
+      "mapId": "XIII-25",
+      "indexInMap": 9,
+      "name": "双相原初漩涡",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "void",
+      "prerequisiteNodeIds": [
+        "CH7_N08"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 80,
+        "primal_source": 3
+      },
+      "daoExpReward": "20000000",
+      "description": "在双重相态漩涡中稳住真我印记。"
+    },
+    {
+      "nodeId": "CH7_N10",
+      "mapId": "XIII-25",
+      "indexInMap": 10,
+      "name": "存在稳定谐振礁",
+      "category": "primordial_analysis",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N09"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 80,
+        "primal_source": 4,
+        "void_essence": 12
+      },
+      "daoExpReward": "20000000",
+      "description": "完成原初稳定谐振实验，确认可控界域。"
+    },
+    {
+      "nodeId": "CH7_N11",
+      "mapId": "XIII-25",
+      "indexInMap": 11,
+      "name": "万界胎膜浅层",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N10"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 85,
+        "primal_source": 4
+      },
+      "daoExpReward": "21000000",
+      "description": "诸多未诞世界的胎膜在海面明灭。"
+    },
+    {
+      "nodeId": "CH7_N12",
+      "mapId": "XIII-25",
+      "indexInMap": 12,
+      "name": "原初母核前哨",
+      "category": "primordial_analysis",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N11"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 85,
+        "primal_source": 4,
+        "void_essence": 14
+      },
+      "daoExpReward": "21000000",
+      "description": "测定原初母核能量守恒与世界之心凝结条件。"
+    },
+    {
+      "nodeId": "CH7_N13",
+      "mapId": "XIII-25",
+      "indexInMap": 13,
+      "name": "源海巨浪回廊",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "void",
+      "prerequisiteNodeIds": [
+        "CH7_N12"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 85,
+        "primal_source": 4
+      },
+      "daoExpReward": "22000000",
+      "description": "穿越原初物质高密度回廊。"
+    },
+    {
+      "nodeId": "CH7_N14",
+      "mapId": "XIII-25",
+      "indexInMap": 14,
+      "name": "原初稳态锚台",
+      "category": "primordial_analysis",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N13"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 90,
+        "primal_source": 4,
+        "void_essence": 14
+      },
+      "daoExpReward": "22000000",
+      "description": "在线完成原初稳定验证锚定。"
+    },
+    {
+      "nodeId": "CH7_N15",
+      "mapId": "XIII-25",
+      "indexInMap": 15,
+      "name": "源海巨灵觉醒渊",
+      "category": "boss_gate",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N14"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 95,
+        "primal_source": 5
+      },
+      "daoExpReward": "23000000",
+      "description": "直面原初源海巨灵（RB19）的镇海裂渊。"
+    },
+    {
+      "nodeId": "CH7_N16",
+      "mapId": "XIII-25",
+      "indexInMap": 16,
+      "name": "原初海渡口·葬世航标",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N15"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 100,
+        "primal_source": 5
+      },
+      "daoExpReward": "24000000",
+      "description": "开启通往 XIII-26 铜棺葬世之地的稳定航路。"
+    },
+    {
+      "nodeId": "CH7_N17",
+      "mapId": "XIII-26",
+      "indexInMap": 1,
+      "name": "葬世外环荒原",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N16"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 75,
+        "primal_source": 3
+      },
+      "daoExpReward": "20000000",
+      "description": "踏入铜棺葬世之地外环，远望沉寂的纪元坟冢。"
+    },
+    {
+      "nodeId": "CH7_N18",
+      "mapId": "XIII-26",
+      "indexInMap": 2,
+      "name": "残响石林入口",
+      "category": "coffin_trace",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH7_N17"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 75,
+        "primal_source": 3,
+        "void_essence": 10
+      },
+      "daoExpReward": "20000000",
+      "description": "甄别真实历史残响与虚假回声的第一道石林。"
+    },
+    {
+      "nodeId": "CH7_N19",
+      "mapId": "XIII-26",
+      "indexInMap": 3,
+      "name": "青铜碎纹裂谷",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N18"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 80,
+        "primal_source": 3
+      },
+      "daoExpReward": "21000000",
+      "description": "布满铜棺拖痕的古老裂谷。"
+    },
+    {
+      "nodeId": "CH7_N20",
+      "mapId": "XIII-26",
+      "indexInMap": 4,
+      "name": "纪元碑刻残廊",
+      "category": "coffin_trace",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH7_N19"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 80,
+        "primal_source": 3,
+        "void_essence": 10
+      },
+      "daoExpReward": "21000000",
+      "description": "拓印铜棺历史道痕，保持历史不可篡改。"
+    },
+    {
+      "nodeId": "CH7_N21",
+      "mapId": "XIII-26",
+      "indexInMap": 5,
+      "name": "失声回廊",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "void",
+      "prerequisiteNodeIds": [
+        "CH7_N20"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 80,
+        "primal_source": 4
+      },
+      "daoExpReward": "22000000",
+      "description": "虚假回声在此不断试图诱导旅者偏离真史。"
+    },
+    {
+      "nodeId": "CH7_N22",
+      "mapId": "XIII-26",
+      "indexInMap": 6,
+      "name": "三世铜影折射壁",
+      "category": "coffin_trace",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH7_N21"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 85,
+        "primal_source": 4,
+        "void_essence": 12
+      },
+      "daoExpReward": "22000000",
+      "description": "观测铜棺投影，仅允许考证记录，严禁复制唯一历史器物。"
+    },
+    {
+      "nodeId": "CH7_N23",
+      "mapId": "XIII-26",
+      "indexInMap": 7,
+      "name": "葬世灰雾洼地",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N22"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 85,
+        "primal_source": 4
+      },
+      "daoExpReward": "23000000",
+      "description": "沉积着无数世界终末叹息的洼地。"
+    },
+    {
+      "nodeId": "CH7_N24",
+      "mapId": "XIII-26",
+      "indexInMap": 8,
+      "name": "原初残留采样坑",
+      "category": "coffin_trace",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N23"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 85,
+        "primal_source": 4,
+        "void_essence": 12
+      },
+      "daoExpReward": "23000000",
+      "description": "比对铜棺周边原初物质残留与 XIII-25 样本。"
+    },
+    {
+      "nodeId": "CH7_N25",
+      "mapId": "XIII-26",
+      "indexInMap": 9,
+      "name": "旧纪元棺轨遗迹",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH7_N24"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 90,
+        "primal_source": 4
+      },
+      "daoExpReward": "24000000",
+      "description": "确认铜棺驶离诸世后的真实轨迹。"
+    },
+    {
+      "nodeId": "CH7_N26",
+      "mapId": "XIII-26",
+      "indexInMap": 10,
+      "name": "交叉证据校准坛",
+      "category": "coffin_trace",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N25"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 90,
+        "primal_source": 4,
+        "void_essence": 14
+      },
+      "daoExpReward": "24000000",
+      "description": "将真实历史记录、历史残响、记忆投影与虚假回声四类分档。"
+    },
+    {
+      "nodeId": "CH7_N27",
+      "mapId": "XIII-26",
+      "indexInMap": 11,
+      "name": "无声守棺阶梯",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N26"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 90,
+        "primal_source": 5
+      },
+      "daoExpReward": "25000000",
+      "description": "通往葬世铜棺守灵镇守之所的长阶。"
+    },
+    {
+      "nodeId": "CH7_N28",
+      "mapId": "XIII-26",
+      "indexInMap": 12,
+      "name": "伪声剥离石门",
+      "category": "coffin_trace",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "void",
+      "prerequisiteNodeIds": [
+        "CH7_N27"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 95,
+        "primal_source": 5,
+        "void_essence": 14
+      },
+      "daoExpReward": "25000000",
+      "description": "剥离干扰性的虚假回声，确保历史证据链纯净。"
+    },
+    {
+      "nodeId": "CH7_N29",
+      "mapId": "XIII-26",
+      "indexInMap": 13,
+      "name": "铜棺外契印台",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N28"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 95,
+        "primal_source": 5
+      },
+      "daoExpReward": "26000000",
+      "description": "铭刻着不可逾越的终极界碑（FB01 严禁提前触发）。"
+    },
+    {
+      "nodeId": "CH7_N30",
+      "mapId": "XIII-26",
+      "indexInMap": 14,
+      "name": "原初证明前置碑",
+      "category": "coffin_trace",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N29"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 100,
+        "primal_source": 5
+      },
+      "daoExpReward": "26000000",
+      "description": "推进原初证明（P07）前置研究阶段。"
+    },
+    {
+      "nodeId": "CH7_N31",
+      "mapId": "XIII-26",
+      "indexInMap": 15,
+      "name": "葬世守灵古殿",
+      "category": "boss_gate",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N30"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 105,
+        "primal_source": 5
+      },
+      "daoExpReward": "27000000",
+      "description": "迎战葬世铜棺守灵（RB20），验证铜棺外围史证。"
+    },
+    {
+      "nodeId": "CH7_N32",
+      "mapId": "XIII-26",
+      "indexInMap": 16,
+      "name": "旧居引路铜灯",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N31"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 110,
+        "primal_source": 5
+      },
+      "daoExpReward": "28000000",
+      "description": "循微弱灯火指向 XIII-27 无名病者旧居。"
+    },
+    {
+      "nodeId": "CH7_N33",
+      "mapId": "XIII-27",
+      "indexInMap": 1,
+      "name": "旧居石阶与枯井",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N32"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 85,
+        "primal_source": 4
+      },
+      "daoExpReward": "24000000",
+      "description": "寂静无声的旧居庭院，残留着遥远纪元的孤寂气息。"
+    },
+    {
+      "nodeId": "CH7_N34",
+      "mapId": "XIII-27",
+      "indexInMap": 2,
+      "name": "药钵与残卷木案",
+      "category": "patient_memory",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH7_N33"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 85,
+        "primal_source": 4,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "24000000",
+      "description": "通过遗留药钵与残卷感知无名病者的存在印记。"
+    },
+    {
+      "nodeId": "CH7_N35",
+      "mapId": "XIII-27",
+      "indexInMap": 3,
+      "name": "落灰药草廊",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N34"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 90,
+        "primal_source": 4
+      },
+      "daoExpReward": "25000000",
+      "description": "风化的药架见证了漫长岁月的病痛与坚持。"
+    },
+    {
+      "nodeId": "CH7_N36",
+      "mapId": "XIII-27",
+      "indexInMap": 4,
+      "name": "无名手札残页",
+      "category": "patient_memory",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH7_N35"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 90,
+        "primal_source": 4,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "25000000",
+      "description": "解读手札中关于诸世源起与自我消亡的冷静记录。"
+    },
+    {
+      "nodeId": "CH7_N37",
+      "mapId": "XIII-27",
+      "indexInMap": 5,
+      "name": "静室微尘窗台",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N36"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 90,
+        "primal_source": 4
+      },
+      "daoExpReward": "26000000",
+      "description": "窗外原初星光穿过旧居静室。"
+    },
+    {
+      "nodeId": "CH7_N38",
+      "mapId": "XIII-27",
+      "indexInMap": 6,
+      "name": "孤灯记忆投影室",
+      "category": "patient_memory",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH7_N37"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 95,
+        "primal_source": 5,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "26000000",
+      "description": "仅以记忆投影重现无名病者曾在此推演诸世的场景。"
+    },
+    {
+      "nodeId": "CH7_N39",
+      "mapId": "XIII-27",
+      "indexInMap": 7,
+      "name": "铜器余温壁龛",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N38"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 95,
+        "primal_source": 5
+      },
+      "daoExpReward": "27000000",
+      "description": "壁龛中留有与铜棺同源的细微道纹。"
+    },
+    {
+      "nodeId": "CH7_N40",
+      "mapId": "XIII-27",
+      "indexInMap": 8,
+      "name": "消亡时刻沙漏",
+      "category": "patient_memory",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "past",
+      "prerequisiteNodeIds": [
+        "CH7_N39"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 100,
+        "primal_source": 5,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "27000000",
+      "description": "见证无名病者选择自我消散以保全历史余脉的记忆片段。"
+    },
+    {
+      "nodeId": "CH7_N41",
+      "mapId": "XIII-27",
+      "indexInMap": 9,
+      "name": "空榻与折扇",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N40"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 100,
+        "primal_source": 5
+      },
+      "daoExpReward": "28000000",
+      "description": "空榻之上唯有历史静默，绝无本体现世。"
+    },
+    {
+      "nodeId": "CH7_N42",
+      "mapId": "XIII-27",
+      "indexInMap": 10,
+      "name": "无名正史护持碑",
+      "category": "patient_memory",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N41"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 100,
+        "primal_source": 5,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "28000000",
+      "description": "确认正史不可改写：无名病者本体不可被作为战斗目标击杀。"
+    },
+    {
+      "nodeId": "CH7_N43",
+      "mapId": "XIII-27",
+      "indexInMap": 11,
+      "name": "失衡记忆回流廊",
+      "category": "regular",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "void",
+      "prerequisiteNodeIds": [
+        "CH7_N42"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 105,
+        "primal_source": 5
+      },
+      "daoExpReward": "29000000",
+      "description": "失控记忆片段汇聚成的防卫回廊。"
+    },
+    {
+      "nodeId": "CH7_N44",
+      "mapId": "XIII-27",
+      "indexInMap": 12,
+      "name": "记忆聚合体临界厅",
+      "category": "patient_memory",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N43"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 105,
+        "primal_source": 5,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "29000000",
+      "description": "锁定由无主记忆凝聚而成的守御投影（RB21）。"
+    },
+    {
+      "nodeId": "CH7_N45",
+      "mapId": "XIII-27",
+      "indexInMap": 13,
+      "name": "无相试炼前庭",
+      "category": "origin_trial",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N44"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 110,
+        "primal_source": 6
+      },
+      "daoExpReward": "30000000",
+      "description": "以无相心境面对无名病者遗留的记忆聚合体。"
+    },
+    {
+      "nodeId": "CH7_N46",
+      "mapId": "XIII-27",
+      "indexInMap": 14,
+      "name": "原初记忆聚合殿",
+      "category": "boss_gate",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N45"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 115,
+        "primal_source": 6
+      },
+      "daoExpReward": "31000000",
+      "description": "击败合法守御投影 RB21 原初记忆聚合体（非无名病者本体）。"
+    },
+    {
+      "nodeId": "CH7_N47",
+      "mapId": "XIII-27",
+      "indexInMap": 15,
+      "name": "无相道果祭台",
+      "category": "origin_trial",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N46"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 120,
+        "primal_source": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "32000000",
+      "description": "完成 DF_S09 正式道果事件（+26 道果，累计 230）前置印证。"
+    },
+    {
+      "nodeId": "CH7_N48",
+      "mapId": "XIII-27",
+      "indexInMap": 16,
+      "name": "无相突破观星坪",
+      "category": "origin_trial",
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N47"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 125,
+        "primal_source": 6
+      },
+      "daoExpReward": "33000000",
+      "description": "满足 T09 超脱八重·无相正式突破前置，通往 XIII-28 一切起始之地。"
+    },
+    {
+      "nodeId": "CH7_N49",
+      "mapId": "XIII-28",
+      "indexInMap": 1,
+      "name": "起始界门初阶",
+      "category": "regular",
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N48"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 100,
+        "primal_source": 5
+      },
+      "daoExpReward": "32000000",
+      "description": "以 T09 无相之境踏入一切起始之地。"
+    },
+    {
+      "nodeId": "CH7_N50",
+      "mapId": "XIII-28",
+      "indexInMap": 2,
+      "name": "原初存在验证阵",
+      "category": "origin_trial",
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N49"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 105,
+        "primal_source": 5,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "33000000",
+      "description": "启动原初存在验证，检验自身是否立于万象之先。"
+    },
+    {
+      "nodeId": "CH7_N51",
+      "mapId": "XIII-28",
+      "indexInMap": 3,
+      "name": "万象初生光廊",
+      "category": "regular",
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N50"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 105,
+        "primal_source": 5
+      },
+      "daoExpReward": "34000000",
+      "description": "诸世法则第一次分化时的光痕长廊。"
+    },
+    {
+      "nodeId": "CH7_N52",
+      "mapId": "XIII-28",
+      "indexInMap": 4,
+      "name": "原初因果支脉台",
+      "category": "origin_trial",
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N51"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 110,
+        "primal_source": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "35000000",
+      "description": "开放 CT-B07 原初因果支脉正式选择与替代投影。"
+    },
+    {
+      "nodeId": "CH7_N53",
+      "mapId": "XIII-28",
+      "indexInMap": 5,
+      "name": "归源法则穹顶",
+      "category": "regular",
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "void",
+      "prerequisiteNodeIds": [
+        "CH7_N52"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 110,
+        "primal_source": 6
+      },
+      "daoExpReward": "36000000",
+      "description": "诸世法则向起始奇点回流的穹顶。"
+    },
+    {
+      "nodeId": "CH7_N54",
+      "mapId": "XIII-28",
+      "indexInMap": 6,
+      "name": "破命终极鉴证碑",
+      "category": "origin_trial",
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N53"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 115,
+        "primal_source": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "37000000",
+      "description": "完成破命权能（AUTH-04）A4 合法资格鉴证（待 Q10 生效）。"
+    },
+    {
+      "nodeId": "CH7_N55",
+      "mapId": "XIII-28",
+      "indexInMap": 7,
+      "name": "无相无名深渊",
+      "category": "regular",
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "void",
+      "prerequisiteNodeIds": [
+        "CH7_N54"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 115,
+        "primal_source": 6
+      },
+      "daoExpReward": "38000000",
+      "description": "超越一切名称与形相的原初深渊。"
+    },
+    {
+      "nodeId": "CH7_N56",
+      "mapId": "XIII-28",
+      "indexInMap": 8,
+      "name": "原初证道初阶坛",
+      "category": "origin_trial",
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N55"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 120,
+        "primal_source": 6,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "39000000",
+      "description": "凝结原初证道证明（P07）S1 初阶证印。"
+    },
+    {
+      "nodeId": "CH7_N57",
+      "mapId": "XIII-28",
+      "indexInMap": 9,
+      "name": "诸世起始星环",
+      "category": "regular",
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N56"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 120,
+        "primal_source": 7
+      },
+      "daoExpReward": "40000000",
+      "description": "环绕起始奇点的原初星环。"
+    },
+    {
+      "nodeId": "CH7_N58",
+      "mapId": "XIII-28",
+      "indexInMap": 10,
+      "name": "原初残响共鸣阶",
+      "category": "origin_trial",
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N57"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 125,
+        "primal_source": 7,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "41000000",
+      "description": "推演五阶段 CB07 原初残响的反制节律。"
+    },
+    {
+      "nodeId": "CH7_N59",
+      "mapId": "XIII-28",
+      "indexInMap": 11,
+      "name": "原初奇点外环",
+      "category": "regular",
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N58"
+      ],
+      "onlineOnly": false,
+      "reward": {
+        "dao_origin": 125,
+        "primal_source": 7
+      },
+      "daoExpReward": "42000000",
+      "description": "步入原初残响盘踞的奇点外环。"
+    },
+    {
+      "nodeId": "CH7_N60",
+      "mapId": "XIII-28",
+      "indexInMap": 12,
+      "name": "原初残响终战殿",
+      "category": "boss_gate",
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N59"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 130,
+        "primal_source": 7,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "44000000",
+      "description": "迎战五阶段章节 Boss CB07 原初残响。"
+    },
+    {
+      "nodeId": "CH7_N61",
+      "mapId": "XIII-28",
+      "indexInMap": 13,
+      "name": "原初权限见证台",
+      "category": "origin_trial",
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N60"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 135,
+        "primal_source": 7,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "45000000",
+      "description": "证得 Q10 XIII-28 原初证明正式权限。"
+    },
+    {
+      "nodeId": "CH7_N62",
+      "mapId": "XIII-28",
+      "indexInMap": 14,
+      "name": "原初证道圆满碑",
+      "category": "origin_trial",
+      "requiredStage": "T09",
+      "requiredPermission": "Q10",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N61"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 140,
+        "primal_source": 8,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "46000000",
+      "description": "推进 P07 原初证道证明至 S2 圆满，并解锁破命 A4。"
+    },
+    {
+      "nodeId": "CH7_N63",
+      "mapId": "XIII-28",
+      "indexInMap": 15,
+      "name": "唯一道果起始坛",
+      "category": "origin_trial",
+      "requiredStage": "T09",
+      "requiredPermission": "Q10",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N62"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 145,
+        "primal_source": 8,
+        "true_self_mark": 1
+      },
+      "daoExpReward": "48000000",
+      "description": "领取 DF_S10 正式道果（+25 道果，累计 255）并开放 T10 突破。"
+    },
+    {
+      "nodeId": "CH7_N64",
+      "mapId": "XIII-28",
+      "indexInMap": 16,
+      "name": "生死界门前哨·第七篇收束",
+      "category": "closure_altar",
+      "requiredStage": "T10",
+      "requiredPermission": "Q10",
+      "requiredWorldState": "present",
+      "prerequisiteNodeIds": [
+        "CH7_N63"
+      ],
+      "onlineOnly": true,
+      "reward": {
+        "dao_origin": 150,
+        "primal_source": 8
+      },
+      "daoExpReward": "50000000",
+      "description": "第七篇「原初之地」正式收束（第八篇 XIII-29 仅展示坐标预告，保持严格锁定）。"
+    }
+  ]
+}

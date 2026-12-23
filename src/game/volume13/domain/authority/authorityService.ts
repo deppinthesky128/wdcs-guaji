@@ -168,6 +168,14 @@ export function grantV13AuthorityQualificationTier(
     return { ok: false, errorCode: 'ERR_V13_UNKNOWN_AUTHORITY', errorDetail: `Unknown authority ${req.authorityId}`, state };
   }
   const sched = V13_AUTHORITY_QUALIFICATION_SCHEDULE[def.authorityId];
+  if (req.tier !== 1 && req.tier !== 2 && req.tier !== 4) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_INVALID_AUTHORITY_QUALIFICATION_TIER',
+      errorDetail: `Qualification tier A${String(req.tier)} is not legal in CONTENT-07 (only A1/A2/A4 allowed; A5 strictly blocked)`,
+      state,
+    };
+  }
   const reqMapId = req.tier === 1 ? sched.a1MapId : req.tier === 2 ? sched.a2MapId : sched.a4MapId;
   const mapGate = checkV13MapContentGate(reqMapId);
   if (!mapGate.allowed) {

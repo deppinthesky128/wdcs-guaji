@@ -1,0 +1,26 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "routes": [
+    {
+      "route": "A_std",
+      "t09Stage": "T09",
+      "t09DaoFruit": 230,
+      "t10Stage": "T10",
+      "t10DaoFruit": 255
+    },
+    {
+      "route": "B_deep",
+      "t09Stage": "T09",
+      "t09DaoFruit": 230,
+      "t10Stage": "T10",
+      "t10DaoFruit": 255
+    },
+    {
+      "route": "C_min",
+      "t09Stage": "T09",
+      "t09DaoFruit": 230,
+      "t10Stage": "T10",
+      "t10DaoFruit": 255
+    }
+  ]
+}

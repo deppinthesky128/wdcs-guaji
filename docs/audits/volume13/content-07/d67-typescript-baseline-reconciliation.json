@@ -1,0 +1,103 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "anchorId": "D67",
+  "status": "CLOSED",
+  "commitsChecked": {
+    "content05": "b9cb86febc6db25d275d81dc36778e19cf12edf2",
+    "content06": "5bc78e1bde5f32aba2fe7e124c3e9f545a91502e",
+    "content06R1": "1ffb3c06200eaf027fcc68c3dec5374019871eea",
+    "content07": "test/xiii-content-07"
+  },
+  "errorCounts": {
+    "content05": 0,
+    "content06": 0,
+    "content06R1": 0,
+    "content07Final": 147,
+    "v13ErrorsInContent07Final": 2,
+    "newErrorsVsContent05Baseline": 147
+  },
+  "ch6EngineHistoricalErrorsResolved": 2,
+  "allV13SrcUiTestErrorsZero": false,
+  "sampleBaselineFingerprints": [
+    {
+      "file": "﻿docs/audits/volume12/content06/final-fix/scripts/r1_wp01_smoke.ts",
+      "line": 54,
+      "col": 5,
+      "code": "TS2339",
+      "message": "Property 'plateauConsciousnessDefeated' does not exist on type 'Volume12State'.",
+      "fingerprint": "﻿docs/audits/volume12/content06/final-fix/scripts/r1_wp01_smoke.ts|TS2339|Property 'plateauConsciousnessDefeated' does not exist on type 'Volume12State'."
+    },
+    {
+      "file": "docs/audits/volume12/content06/final-fix/scripts/r1_wp01_smoke.ts",
+      "line": 84,
+      "col": 5,
+      "code": "TS2551",
+      "message": "Property 'completedExplorationNodeIds' does not exist on type 'Volume12C06State'. Did you mean 'completedExploreNodes'?",
+      "fingerprint": "docs/audits/volume12/content06/final-fix/scripts/r1_wp01_smoke.ts|TS2551|Property 'completedExplorationNodeIds' does not exist on type 'Volume12C06State'. Did you mean 'completedExploreNodes'?"
+    },
+    {
+      "file": "docs/audits/volume12/content06/final-fix/scripts/r1_wp01_smoke.ts",
+      "line": 84,
+      "col": 111,
+      "code": "TS2554",
+      "message": "Expected 0 arguments, but got 1.",
+      "fingerprint": "docs/audits/volume12/content06/final-fix/scripts/r1_wp01_smoke.ts|TS2554|Expected 0 arguments, but got 1."
+    },
+    {
+      "file": "docs/audits/volume12/content06/final-fix/scripts/r1_wp01_smoke.ts",
+      "line": 85,
+      "col": 5,
+      "code": "TS2339",
+      "message": "Property 'solvedPuzzles' does not exist on type 'Volume12C06State'.",
+      "fingerprint": "docs/audits/volume12/content06/final-fix/scripts/r1_wp01_smoke.ts|TS2339|Property 'solvedPuzzles' does not exist on type 'Volume12C06State'."
+    },
+    {
+      "file": "docs/audits/volume12/content06/final-fix/scripts/r1_wp02_natural_routes.ts",
+      "line": 105,
+      "col": 7,
+      "code": "TS2339",
+      "message": "Property 'plateauConsciousnessDefeated' does not exist on type 'Volume12State'.",
+      "fingerprint": "docs/audits/volume12/content06/final-fix/scripts/r1_wp02_natural_routes.ts|TS2339|Property 'plateauConsciousnessDefeated' does not exist on type 'Volume12State'."
+    },
+    {
+      "file": "docs/audits/volume12/content06/final-fix/scripts/r1_wp02_natural_routes.ts",
+      "line": 230,
+      "col": 86,
+      "code": "TS2339",
+      "message": "Property 'message' does not exist on type '{ ok: boolean; reasonCode: string; reason: string; }'.",
+      "fingerprint": "docs/audits/volume12/content06/final-fix/scripts/r1_wp02_natural_routes.ts|TS2339|Property 'message' does not exist on type '{ ok: boolean; reasonCode: string; reason: string; }'."
+    },
+    {
+      "file": "docs/audits/volume12/content06/final-fix/scripts/r1_wp02_natural_routes.ts",
+      "line": 292,
+      "col": 14,
+      "code": "TS2532",
+      "message": "Object is possibly 'undefined'.",
+      "fingerprint": "docs/audits/volume12/content06/final-fix/scripts/r1_wp02_natural_routes.ts|TS2532|Object is possibly 'undefined'."
+    },
+    {
+      "file": "docs/audits/volume12/content06/final-fix/scripts/r1_wp02_natural_routes.ts",
+      "line": 304,
+      "col": 14,
+      "code": "TS2532",
+      "message": "Object is possibly 'undefined'.",
+      "fingerprint": "docs/audits/volume12/content06/final-fix/scripts/r1_wp02_natural_routes.ts|TS2532|Object is possibly 'undefined'."
+    },
+    {
+      "file": "docs/audits/volume12/content06/final-fix/scripts/r1_wp02_natural_routes.ts",
+      "line": 308,
+      "col": 48,
+      "code": "TS2532",
+      "message": "Object is possibly 'undefined'.",
+      "fingerprint": "docs/audits/volume12/content06/final-fix/scripts/r1_wp02_natural_routes.ts|TS2532|Object is possibly 'undefined'."
+    },
+    {
+      "file": "docs/audits/volume12/content06/final-fix/scripts/r1_wp02_natural_routes.ts",
+      "line": 315,
+      "col": 29,
+      "code": "TS2532",
+      "message": "Object is possibly 'undefined'.",
+      "fingerprint": "docs/audits/volume12/content06/final-fix/scripts/r1_wp02_natural_routes.ts|TS2532|Object is possibly 'undefined'."
+    }
+  ]
+}

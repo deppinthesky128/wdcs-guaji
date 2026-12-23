@@ -1,0 +1,202 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "independentSaves": true,
+  "routeA": {
+    "ch6End": {
+      "dao_origin": 14511,
+      "primal_source": 317,
+      "time_crystal": 163,
+      "karma_shard": 497,
+      "void_essence": 356,
+      "true_self_mark": 31,
+      "world_heart": 0,
+      "transcend_mark": 0
+    },
+    "t09": {
+      "stage": "T09",
+      "daoFruit": 230,
+      "currencies": {
+        "dao_origin": 21391,
+        "primal_source": 627,
+        "time_crystal": 163,
+        "karma_shard": 497,
+        "void_essence": 388,
+        "true_self_mark": 42,
+        "world_heart": 4,
+        "transcend_mark": 6
+      }
+    },
+    "ch7End": {
+      "stage": "T10",
+      "permission": "Q10",
+      "daoFruit": 255,
+      "currencies": {
+        "dao_origin": 23901,
+        "primal_source": 743,
+        "time_crystal": 163,
+        "karma_shard": 497,
+        "void_essence": 388,
+        "true_self_mark": 35,
+        "world_heart": 8,
+        "transcend_mark": 16
+      },
+      "ch7Progress": {
+        "initialized": true,
+        "currentMapId": "XIII-28",
+        "unlockedMapCount": 4,
+        "completedNodes": 64,
+        "totalNodes": 64,
+        "completedMainQuests": 8,
+        "totalMainQuests": 8,
+        "completedSideQuests": 0,
+        "triggeredHiddenEvents": 0,
+        "verifiedResearchCount": 12,
+        "totalResearchCount": 12,
+        "clearedMonsters": 0,
+        "clearedBosses": 4,
+        "xiii24DeferredWorldHeartClaimed": true,
+        "auth04A4Qualified": true,
+        "ctB07FormalChoiceId": "CT-B07-N05",
+        "dfS09Claimed": true,
+        "dfS10Claimed": true,
+        "t09Completed": true,
+        "t10Completed": true,
+        "q10Unlocked": true,
+        "p07Completed": true,
+        "chapterClosed": true
+      }
+    }
+  },
+  "routeB": {
+    "ch6End": {
+      "dao_origin": 14556,
+      "primal_source": 327,
+      "time_crystal": 161,
+      "karma_shard": 509,
+      "void_essence": 385,
+      "true_self_mark": 31,
+      "world_heart": 0,
+      "transcend_mark": 0
+    },
+    "t09": {
+      "stage": "T09",
+      "daoFruit": 230,
+      "currencies": {
+        "dao_origin": 21436,
+        "primal_source": 637,
+        "time_crystal": 161,
+        "karma_shard": 509,
+        "void_essence": 417,
+        "true_self_mark": 42,
+        "world_heart": 4,
+        "transcend_mark": 6
+      }
+    },
+    "ch7End": {
+      "stage": "T10",
+      "permission": "Q10",
+      "daoFruit": 255,
+      "currencies": {
+        "dao_origin": 26361,
+        "primal_source": 859,
+        "time_crystal": 161,
+        "karma_shard": 509,
+        "void_essence": 470,
+        "true_self_mark": 41,
+        "world_heart": 8,
+        "transcend_mark": 16
+      },
+      "ch7Progress": {
+        "initialized": true,
+        "currentMapId": "XIII-28",
+        "unlockedMapCount": 4,
+        "completedNodes": 64,
+        "totalNodes": 64,
+        "completedMainQuests": 8,
+        "totalMainQuests": 8,
+        "completedSideQuests": 10,
+        "triggeredHiddenEvents": 7,
+        "verifiedResearchCount": 12,
+        "totalResearchCount": 12,
+        "clearedMonsters": 0,
+        "clearedBosses": 4,
+        "xiii24DeferredWorldHeartClaimed": true,
+        "auth04A4Qualified": true,
+        "ctB07FormalChoiceId": "CT-B07-N05",
+        "dfS09Claimed": true,
+        "dfS10Claimed": true,
+        "t09Completed": true,
+        "t10Completed": true,
+        "q10Unlocked": true,
+        "p07Completed": true,
+        "chapterClosed": true
+      }
+    }
+  },
+  "routeC": {
+    "ch6End": {
+      "dao_origin": 14279,
+      "primal_source": 317,
+      "time_crystal": 159,
+      "karma_shard": 507,
+      "void_essence": 360,
+      "true_self_mark": 31,
+      "world_heart": 0,
+      "transcend_mark": 0
+    },
+    "t09": {
+      "stage": "T09",
+      "daoFruit": 230,
+      "currencies": {
+        "dao_origin": 21159,
+        "primal_source": 627,
+        "time_crystal": 159,
+        "karma_shard": 507,
+        "void_essence": 392,
+        "true_self_mark": 42,
+        "world_heart": 4,
+        "transcend_mark": 6
+      }
+    },
+    "ch7End": {
+      "stage": "T10",
+      "permission": "Q10",
+      "daoFruit": 255,
+      "currencies": {
+        "dao_origin": 23673,
+        "primal_source": 757,
+        "time_crystal": 159,
+        "karma_shard": 507,
+        "void_essence": 392,
+        "true_self_mark": 35,
+        "world_heart": 8,
+        "transcend_mark": 16
+      },
+      "ch7Progress": {
+        "initialized": true,
+        "currentMapId": "XIII-28",
+        "unlockedMapCount": 4,
+        "completedNodes": 64,
+        "totalNodes": 64,
+        "completedMainQuests": 8,
+        "totalMainQuests": 8,
+        "completedSideQuests": 0,
+        "triggeredHiddenEvents": 0,
+        "verifiedResearchCount": 12,
+        "totalResearchCount": 12,
+        "clearedMonsters": 0,
+        "clearedBosses": 4,
+        "xiii24DeferredWorldHeartClaimed": true,
+        "auth04A4Qualified": true,
+        "ctB07FormalChoiceId": "CT-B07-N05",
+        "dfS09Claimed": true,
+        "dfS10Claimed": true,
+        "t09Completed": true,
+        "t10Completed": true,
+        "q10Unlocked": true,
+        "p07Completed": true,
+        "chapterClosed": true
+      }
+    }
+  }
+}

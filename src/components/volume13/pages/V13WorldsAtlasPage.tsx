@@ -64,6 +64,16 @@ import {
   CH6_OPTIONAL_SINKS,
   type V13Ch6MapId,
   V13_SIX_TRUE_SELF_TRIALS,
+  CH7_OFFICIAL_MAPS,
+  CH7_EXPLORATION_NODES,
+  CH7_PRIMORDIAL_RESEARCH,
+  CH7_MAIN_QUESTS,
+  CH7_SIDE_QUESTS,
+  CH7_HIDDEN_EVENTS,
+  CH7_REPEATABLE_EVENTS,
+  CH7_REGULAR_MONSTERS,
+  CH7_BOSSES,
+  CH7_OPTIONAL_SINKS,
 } from '../../../game/volume13';
 
 interface Props {
@@ -86,8 +96,9 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
   const ch4 = vm.ch4Content;
   const ch5 = vm.ch5Content;
   const ch6 = vm.ch6Content;
-  const [activeChapterTab, setActiveChapterTab] = useState<'ch1' | 'ch2' | 'ch3' | 'ch4' | 'ch5' | 'ch6'>(
-    ch5.chapterClosed ? 'ch6' : ch4.chapterClosed ? 'ch5' : ch3.chapterClosed ? 'ch4' : ch2.chapterClosed ? 'ch3' : vm.realmStage !== 'T00' && ch1.chapterClosed ? 'ch2' : 'ch1'
+  const ch7 = vm.ch7Content;
+  const [activeChapterTab, setActiveChapterTab] = useState<'ch1' | 'ch2' | 'ch3' | 'ch4' | 'ch5' | 'ch6' | 'ch7'>(
+    ch6.chapterClosed ? 'ch7' : ch5.chapterClosed ? 'ch6' : ch4.chapterClosed ? 'ch5' : ch3.chapterClosed ? 'ch4' : ch2.chapterClosed ? 'ch3' : vm.realmStage !== 'T00' && ch1.chapterClosed ? 'ch2' : 'ch1'
   );
   const activeMapId = ch1.activeMapId;
   const ch2ActiveMapId = ch2.activeMapId;
@@ -95,6 +106,7 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
   const ch4ActiveMapId = ch4.activeMapId;
   const ch5ActiveMapId = ch5.currentMapId;
   const ch6ActiveMapId = ch6.currentMapId;
+  const ch7ActiveMapId = ch7.currentMapId;
   const [selectedStrategy, setSelectedStrategy] = useState<V13AutoExploreStrategyId>(
     ch1.lastAutoExploreStrategy || 'mainline_first'
   );
@@ -214,12 +226,213 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
             >
               第六篇「真我唯一」(XIII-21～24 · OPEN)
             </button>
+            <button
+              type="button"
+              className="v13-btn"
+              data-testid="v13-atlas-chapter-tab-7"
+              style={{ fontWeight: activeChapterTab === 'ch7' ? 700 : 400 }}
+              onClick={() => setActiveChapterTab('ch7')}
+            >
+              第七篇「原初之地」(XIII-25～28 · OPEN)
+            </button>
           </div>
           <div style={{ fontSize: '0.8rem', opacity: 0.85 }}>
-            全卷 8 篇 · 32 正式地图 / 464 正式节点 + 8 隐藏地图 / 96 节点 = 560 节点 · CONTENT-07～08、隐藏图与重构世界仍为 PENDING_CONTENT
+            全卷 8 篇 · 32 正式地图 / 464 正式节点 + 8 隐藏地图 / 96 节点 = 560 节点 · CONTENT-08、隐藏图与重构世界仍为 PENDING_CONTENT
           </div>
         </div>
       </div>
+
+      {activeChapterTab === 'ch7' && (
+        <>
+          <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-ch7-authority-summary">
+            <h3>第七篇「原初之地」实战探索与原初研究工作台（CONTENT-07 · OPEN）</h3>
+            <div style={{ fontSize: '0.84rem', lineHeight: 1.65 }}>
+              <div>
+                进度：探索节点 {ch7.completedNodeIds.length}/{CH7_EXPLORATION_NODES.length} · 主线 {ch7.completedMainQuestIds.length}/{CH7_MAIN_QUESTS.length} · 支线 {ch7.completedSideQuestIds.length}/{CH7_SIDE_QUESTS.length} · 隐藏事件 {ch7.triggeredHiddenEventIds.length}/{CH7_HIDDEN_EVENTS.length} · 权限 {vm.authorityTier} · 境界 {vm.realmStage} · 道果 {vm.daoFruit}
+              </div>
+              <div>
+                原初研究印证：{Object.values(ch7.primordialResearch).filter((r) => r.stage === 'verified').length}/{CH7_PRIMORDIAL_RESEARCH.length} · 原初证明 P07：{vm.proofStates.P07 ?? 'S0'} · 破命A4资格：{ch7.auth04A4Qualified ? '已取得' : '未取得'} · DF_S09：{ch7.dfS09Claimed ? '已领(+26)' : '未领'} · DF_S10：{ch7.dfS10Claimed ? '已领(+25)' : '未领'} · 第七篇收束：{ch7.chapterClosed ? '已收束' : '进行中'}
+              </div>
+              <div style={{ opacity: 0.85 }}>
+                稀缺终局账本：世界之心 {vm.currencies.world_heart}（XIII-24 补领：{ch7.xiii24DeferredWorldHeartClaimed ? '已领' : '待领'}）· 超脱印记 {vm.currencies.transcend_mark} · 普通怪 {ch7.clearedMonsterIds.length}/{CH7_REGULAR_MONSTERS.length} · Boss {ch7.clearedBossIds.length}/{CH7_BOSSES.length} · 第八篇/重构世界/FB01 仍严密封锁
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+              {CH7_OFFICIAL_MAPS.map((m) => {
+                const unlocked = ch7.unlockedMapIds.includes(m.mapId);
+                const doneCount = ch7.completedNodeIds.filter((id) =>
+                  CH7_EXPLORATION_NODES.some((n) => n.nodeId === id && n.mapId === m.mapId)
+                ).length;
+                const isActive = ch7ActiveMapId === m.mapId;
+                return (
+                  <button
+                    key={m.mapId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch7-map-${m.mapId}`}
+                    style={{ fontWeight: isActive ? 700 : 400 }}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH7_ENTER_MAP',
+                        mapId: m.mapId,
+                        txId: `tx_ui_ch7_map_${m.mapId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {m.mapId}「{m.name}」({doneCount}/{m.nodeCount}){unlocked ? '' : ' [待前置]'}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch7-xiii24-wh"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH7_CLAIM_XIII24_WORLD_HEART',
+                    txId: `tx_ui_ch7_wh_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                补领 XIII-24 冻结世界之心 (+1)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch7-dfs09"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH7_CLAIM_DF_S09',
+                    txId: `tx_ui_ch7_dfs09_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                领取 DF_S09 (+26道果 → 230)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch7-t09"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH7_PERFORM_T09_BREAKTHROUGH',
+                    txId: `tx_ui_ch7_t09_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                突破 T09 无相超脱
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch7-q10"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH7_GRANT_Q10_PERMISSION',
+                    txId: `tx_ui_ch7_q10_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                晋升 Q10 原初证明权限
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch7-dfs10"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH7_CLAIM_DF_S10',
+                    txId: `tx_ui_ch7_dfs10_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                领取 DF_S10 (+25道果 → 255)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch7-t10"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH7_PERFORM_T10_BREAKTHROUGH',
+                    txId: `tx_ui_ch7_t10_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                突破 T10 原初超脱
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch7-close"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH7_CLOSE_CHAPTER',
+                    txId: `tx_ui_ch7_close_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                收束第七篇闭环
+              </button>
+            </div>
+          </div>
+
+          <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-ch7-optional-sinks">
+            <h4>第七篇可选消费与重复事件（绝不锁死 T09/T10 突破 · 重复事件零稀缺产出）</h4>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+              {CH7_OPTIONAL_SINKS.map((s) => (
+                <button
+                  key={s.sinkId}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch7-sink-${s.sinkId}`}
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH7_SPEND_OPTIONAL_SINK',
+                      sinkId: s.sinkId,
+                      txId: `tx_ui_ch7_sink_${s.sinkId}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  {s.name} ({ch7.optionalSinkClaims[s.sinkId] ?? 0}/{s.maxClaims})
+                </button>
+              ))}
+              {CH7_REPEATABLE_EVENTS.map((re) => (
+                <button
+                  key={re.eventId}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch7-re-${re.eventId}`}
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH7_RUN_REPEATABLE_EVENT',
+                      eventId: re.eventId,
+                      cycleKey: `ui_${Date.now()}`,
+                      txId: `tx_ui_ch7_re_${re.eventId}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  {re.name} (已巡游 {ch7.repeatableEventCounts[re.eventId] ?? 0})
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
 
       {activeChapterTab === 'ch6' && (
         <>
@@ -257,7 +470,7 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
                       })
                     }
                   >
-                    {m.mapId}「{m.name}」({doneCount}/{m.nodeBudget}){unlocked ? '' : ' [待前置]'}
+                    {m.mapId}「{m.name}」({doneCount}/{m.nodeCount}){unlocked ? '' : ' [待前置]'}
                   </button>
                 );
               })}
@@ -2658,6 +2871,22 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, onDispatchAction }) =>
                   onDispatchAction({
                     type: 'CH5_ENTER_MAP',
                     mapId: c.mapIds[0] as V13Ch5MapId,
+                    txId: `tx_ui_enter_${c.mapIds[0]}_${Date.now()}`,
+                    timestamp: Date.now(),
+                  });
+                } else if (c.stageId === 'CONTENT-06') {
+                  setActiveChapterTab('ch6');
+                  onDispatchAction({
+                    type: 'CH6_ENTER_MAP',
+                    mapId: c.mapIds[0] as V13Ch6MapId,
+                    txId: `tx_ui_enter_${c.mapIds[0]}_${Date.now()}`,
+                    timestamp: Date.now(),
+                  });
+                } else if (c.stageId === 'CONTENT-07') {
+                  setActiveChapterTab('ch7');
+                  onDispatchAction({
+                    type: 'CH7_ENTER_MAP',
+                    mapId: c.mapIds[0],
                     txId: `tx_ui_enter_${c.mapIds[0]}_${Date.now()}`,
                     timestamp: Date.now(),
                   });

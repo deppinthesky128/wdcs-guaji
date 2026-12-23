@@ -347,8 +347,9 @@ test('C01-09 [WP-00/D36]: CONTENT-01..05 are OPEN; CONTENT-06..08 remain strictl
   assert.equal(checkV13ContentStageGate('CONTENT-04').allowed, true);
   assert.equal(checkV13ContentStageGate('CONTENT-05').allowed, true);
   assert.equal(checkV13ContentStageGate('CONTENT-06').allowed, true);
+  assert.equal(checkV13ContentStageGate('CONTENT-07').allowed, true);
   assert.equal(V13_CONTENT_01_READINESS.contentStatus, 'OPEN');
-  for (const sid of ['CONTENT-07', 'CONTENT-08'] as const) {
+  for (const sid of ['CONTENT-08'] as const) {
     const g = checkV13ContentStageGate(sid);
     assert.equal(g.allowed, false, `${sid} must stay PENDING_CONTENT`);
     assert.equal(g.status, 'PENDING_CONTENT');
@@ -383,7 +384,8 @@ test('C01-12 [WP-00/D36]: Permission Q1..Q8 and DaoFruit DF_S01..DF_S06 are OPEN
   assert.equal(V13_PERMISSION_EVENT_MAP.Q7.openStatus, 'OPEN_IN_CONTENT_04');
   assert.equal(V13_PERMISSION_EVENT_MAP.Q8.openStatus, 'OPEN_IN_CONTENT_05');
   assert.equal(V13_PERMISSION_EVENT_MAP.Q9.openStatus, 'OPEN_IN_CONTENT_06');
-  assert.equal(V13_PERMISSION_EVENT_MAP.Q10.openStatus, 'PENDING_CONTENT');
+  assert.equal(V13_PERMISSION_EVENT_MAP.Q10.openStatus, 'OPEN_IN_CONTENT_07');
+  assert.equal(V13_PERMISSION_EVENT_MAP.Q11.openStatus, 'PENDING_CONTENT');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S01.openStatus, 'OPEN_IN_CONTENT_01');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S02.openStatus, 'OPEN_IN_CONTENT_02');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S03.openStatus, 'OPEN_IN_CONTENT_03');
@@ -392,7 +394,8 @@ test('C01-12 [WP-00/D36]: Permission Q1..Q8 and DaoFruit DF_S01..DF_S06 are OPEN
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S06.openStatus, 'OPEN_IN_CONTENT_05');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S07.openStatus, 'OPEN_IN_CONTENT_06');
   assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S08.openStatus, 'OPEN_IN_CONTENT_06');
-  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S09.openStatus, 'PENDING_CONTENT');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S09.openStatus, 'OPEN_IN_CONTENT_07');
+  assert.equal(V13_FORMAL_GROWTH_EVENT_MAP.DF_S11.openStatus, 'PENDING_CONTENT');
 });
 
 // ============================================================================
@@ -480,7 +483,7 @@ test('C01-22 [WP-02]: Entering locked XIII-02 before MQ_CH1_02 is rejected', () 
 
 test('C01-23 [WP-02]: Entering future CONTENT-06 map XIII-21 is rejected with ERR_CONTENT_PENDING', () => {
   const { v13 } = enterCh1Formal();
-  const r = switchCh1Map(v13, { mapId: 'XIII-25', txId: 'tx_lock_m21', timestamp: 1760000002100 });
+  const r = switchCh1Map(v13, { mapId: 'XIII-29', txId: 'tx_lock_m21', timestamp: 1760000002100 });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_CONTENT_PENDING');
 });
@@ -757,7 +760,7 @@ test('C01-48 [WP-10 Route C]: Low-resource optional spend + repeatable/offline r
 test('C01-49 [WP-05]: After Chapter 1 closure, future CONTENT-06 (XIII-21) remains strictly PENDING_CONTENT', () => {
   const { host } = enterCh1Formal('standard');
   const res = runFullCh1Mainline(host);
-  const enterCh6 = switchCh1Map(res.v13, { mapId: 'XIII-25', txId: 'tx_post_ch1_m21', timestamp: 1760001000000 });
+  const enterCh6 = switchCh1Map(res.v13, { mapId: 'XIII-29', txId: 'tx_post_ch1_m21', timestamp: 1760001000000 });
   assert.equal(enterCh6.ok, false);
   assert.equal(enterCh6.errorCode, 'ERR_CONTENT_PENDING');
 });

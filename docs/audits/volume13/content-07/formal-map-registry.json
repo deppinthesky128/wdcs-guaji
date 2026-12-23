@@ -1,0 +1,48 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "ch7Maps": [
+    {
+      "mapId": "XIII-25",
+      "name": "原初物质之海",
+      "nodeCount": 16,
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "bossId": "RB19",
+      "summary": "原初物质初现之域：识别原初物质、解析存在结构、验证原初稳定性，绝不复用十二卷黑暗侵蚀机制。"
+    },
+    {
+      "mapId": "XIII-26",
+      "name": "铜棺葬世之地",
+      "nodeCount": 16,
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "bossId": "RB20",
+      "summary": "葬世残响与铜棺道痕交错之境：交叉验证真实历史、历史残响、记忆投影与虚假回声，严禁篡改历史或提前挑战铜棺之主。"
+    },
+    {
+      "mapId": "XIII-27",
+      "name": "无名病者旧居",
+      "nodeCount": 16,
+      "requiredStage": "T08",
+      "requiredPermission": "Q9",
+      "bossId": "RB21",
+      "summary": "第七篇叙事核心：以环境、遗物与记忆投影呈现无名病者存在与消亡之史，严禁将无名病者本体注册为可击杀Boss；完成DF_S09(+26->230)并开放T09突破。"
+    },
+    {
+      "mapId": "XIII-28",
+      "name": "一切起始之地",
+      "nodeCount": 16,
+      "requiredStage": "T09",
+      "requiredPermission": "Q9",
+      "bossId": "CB07",
+      "summary": "一切起始之境：开放CT-B07原初支脉与破命A4资格，迎战五阶段CB07原初残响，证得Q10、P07=S2与DF_S10(+25->255)，开放T10并完成第七篇正式收束。"
+    }
+  ],
+  "canonicalNames": {
+    "XIII-25": "原初物质之海",
+    "XIII-26": "铜棺葬世之地",
+    "XIII-27": "无名病者旧居",
+    "XIII-28": "一切起始之地"
+  },
+  "cumulativeCount": 28
+}

@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "auth04A4QualifiedInXiii28": true,
+  "auth04QualifiedTier": 4,
+  "auth04ActualLevelNotAutoUpgraded": true,
+  "futureTiersBlocked": [
+    "AUTH-06:A2",
+    "AUTH-06:A4",
+    "AUTH-07:A4",
+    "ALL:A5"
+  ]
+}

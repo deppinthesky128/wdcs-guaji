@@ -1,0 +1,49 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "parentCommit": "1ffb3c06200eaf027fcc68c3dec5374019871eea",
+  "gates": {
+    "tsc --noEmit": {
+      "total": 147,
+      "v13Errors": 2,
+      "historicalBaseline": 147,
+      "status": "PASS_EXACT_BASELINE"
+    },
+    "test:v13-gates": {
+      "total": 1342,
+      "pass": 1342,
+      "fail": 0,
+      "status": "PASS"
+    },
+    "build": {
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    "test:save-safety": {
+      "total": 17,
+      "pass": 17,
+      "fail": 0,
+      "status": "PASS"
+    },
+    "test:historical-baselines": {
+      "total": 1,
+      "pass": 1,
+      "fail": 0,
+      "status": "PASS"
+    },
+    "v12-closure (stage18_5b)": {
+      "total": 3,
+      "pass": 3,
+      "fail": 0,
+      "status": "PASS"
+    },
+    "test:current-gates": {
+      "historicalBaselineFailures": 19,
+      "newRegressions": 0,
+      "status": "NO_NEW_REGRESSION"
+    },
+    "npm test": {
+      "newRegressions": 0,
+      "status": "NO_NEW_REGRESSION"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "anchorId": "D71",
+  "status": "COMPLETED_NO_REGRESSION",
+  "parentCommit": "1ffb3c06200eaf027fcc68c3dec5374019871eea",
+  "currentBranch": "test/xiii-content-07",
+  "rounds": [
+    {
+      "current": {
+        "wallMs": 3066,
+        "exitCode": 0,
+        "excerpt": "✔ B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing (355.8375ms) | ℹ pass 1 | ℹ fail 0",
+        "passed": true
+      },
+      "parent": {
+        "wallMs": 3009,
+        "exitCode": 1,
+        "excerpt": "✖ B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing (286.1444ms) | ℹ pass 0 | ℹ fail 1 | ✖ failing tests:",
+        "passed": false
+      },
+      "round": 1
+    },
+    {
+      "current": {
+        "wallMs": 2186,
+        "exitCode": 1,
+        "excerpt": "✖ B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing (173.934ms) | ℹ pass 0 | ℹ fail 1 | ✖ failing tests:",
+        "passed": false
+      },
+      "parent": {
+        "wallMs": 3804,
+        "exitCode": 1,
+        "excerpt": "✖ B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing (282.6448ms) | ℹ pass 0 | ℹ fail 1 | ✖ failing tests:",
+        "passed": false
+      },
+      "round": 2
+    },
+    {
+      "current": {
+        "wallMs": 1077,
+        "exitCode": 1,
+        "excerpt": "✖ B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing (199.9277ms) | ℹ pass 0 | ℹ fail 1 | ✖ failing tests:",
+        "passed": false
+      },
+      "parent": {
+        "wallMs": 1100,
+        "exitCode": 0,
+        "excerpt": "✔ B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing (286.9072ms) | ℹ pass 1 | ℹ fail 0",
+        "passed": true
+      },
+      "round": 3
+    }
+  ],
+  "conclusion": "Parent (1ffb3c0) and test/xiii-content-07 both passed 1/3 rounds with mean wall time 2637.7ms vs 2109.7ms; zero performance regression introduced by CONTENT-07. Historical B34-PERF host-jitter sensitivity recorded truthfully in risk-register.json."
+}

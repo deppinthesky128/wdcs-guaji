@@ -1,0 +1,103 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "ch7Count": 7,
+  "cumulativeCount": 38,
+  "events": [
+    {
+      "eventId": "CH7_HE_01",
+      "mapId": "XIII-25",
+      "name": "非侵蚀原初静泡",
+      "requiredNodeId": "CH7_N04",
+      "requiredWorldState": "void",
+      "classification": "hidden_event_mutually_exclusive",
+      "reward": {
+        "dao_origin": 120,
+        "primal_source": 6,
+        "void_essence": 12
+      },
+      "summary": "虚空态下发现纯净原初静泡，印证其与黑暗侵蚀本质不同。"
+    },
+    {
+      "eventId": "CH7_HE_02",
+      "mapId": "XIII-25",
+      "name": "未诞世界胎音",
+      "requiredNodeId": "CH7_N11",
+      "requiredWorldState": "present",
+      "classification": "hidden_event_mutually_exclusive",
+      "reward": {
+        "dao_origin": 125,
+        "primal_source": 6
+      },
+      "summary": "在万界胎膜浅层聆听尚未开启的纪元初音。"
+    },
+    {
+      "eventId": "CH7_HE_03",
+      "mapId": "XIII-26",
+      "name": "伪声破妄镜影",
+      "requiredNodeId": "CH7_N21",
+      "requiredWorldState": "void",
+      "classification": "hidden_event_mutually_exclusive",
+      "reward": {
+        "dao_origin": 130,
+        "primal_source": 6,
+        "void_essence": 12
+      },
+      "summary": "于失声回廊识破伪装成铜棺之主的虚假回声。"
+    },
+    {
+      "eventId": "CH7_HE_04",
+      "mapId": "XIII-26",
+      "name": "三世铜纹瞬影",
+      "requiredNodeId": "CH7_N22",
+      "requiredWorldState": "past",
+      "classification": "hidden_event_mutually_exclusive",
+      "reward": {
+        "dao_origin": 135,
+        "primal_source": 6
+      },
+      "summary": "过去态下短暂映出铜棺途经诸世的不可复制历史光影。"
+    },
+    {
+      "eventId": "CH7_HE_05",
+      "mapId": "XIII-27",
+      "name": "旧居枯井星倒影",
+      "requiredNodeId": "CH7_N33",
+      "requiredWorldState": "past",
+      "classification": "hidden_event_mutually_exclusive",
+      "reward": {
+        "dao_origin": 140,
+        "primal_source": 6,
+        "true_self_mark": 1
+      },
+      "summary": "枯井倒影映出无名病者曾凝望诸世起始之地的背影。"
+    },
+    {
+      "eventId": "CH7_HE_06",
+      "mapId": "XIII-27",
+      "name": "残卷末页留白",
+      "requiredNodeId": "CH7_N40",
+      "requiredWorldState": "past",
+      "classification": "hidden_event_mutually_exclusive",
+      "reward": {
+        "dao_origin": 145,
+        "primal_source": 7,
+        "true_self_mark": 1
+      },
+      "summary": "沙漏将尽处发现未署名的留白寄语，致敬后来超脱者。"
+    },
+    {
+      "eventId": "CH7_HE_07",
+      "mapId": "XIII-28",
+      "name": "起始奇点微光",
+      "requiredNodeId": "CH7_N55",
+      "requiredWorldState": "void",
+      "classification": "hidden_event_mutually_exclusive",
+      "reward": {
+        "dao_origin": 160,
+        "primal_source": 8,
+        "true_self_mark": 1
+      },
+      "summary": "于无相无名深渊捕捉到通往第八篇生死之外的遥远坐标微光。"
+    }
+  ]
+}

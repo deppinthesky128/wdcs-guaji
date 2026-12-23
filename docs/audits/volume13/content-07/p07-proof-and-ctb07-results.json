@@ -1,0 +1,11 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "p07StateRouteA": "S2",
+  "p07StateRouteB": "S2",
+  "p07StateRouteC": "S2",
+  "ctB07FormalChoiceRouteA": "CT-B07-N05",
+  "ctB07FormalChoiceRouteB": "CT-B07-N05",
+  "ctB07RouteBProjectionsExplored": [
+    "CT-B07-N06"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "verifiedAt": "2026-12-23T07:21:39.321Z",
+  "sinks": [
+    {
+      "sinkId": "CH7_SINK_PRIMORDIAL_CALIBRATION",
+      "name": "原初观测仪校准",
+      "maxClaims": 2,
+      "cost": {
+        "dao_origin": 180,
+        "primal_source": 6
+      },
+      "benefitDescription": "提升原初研究解析记录清晰度（纯可选消费，绝不锁死 T09/T10 突破）。",
+      "cannotSoftlockBreakthrough": true
+    },
+    {
+      "sinkId": "CH7_SINK_COFFIN_ECHO_FILTER",
+      "name": "葬世伪声滤网调谐",
+      "maxClaims": 2,
+      "cost": {
+        "dao_origin": 200,
+        "primal_source": 8
+      },
+      "benefitDescription": "强化虚假回声剥离效率（纯可选消费）。",
+      "cannotSoftlockBreakthrough": true
+    },
+    {
+      "sinkId": "CH7_SINK_PATIENT_MEMORIAL_LAMP",
+      "name": "无名旧居守灯添油",
+      "maxClaims": 2,
+      "cost": {
+        "dao_origin": 220,
+        "primal_source": 8
+      },
+      "benefitDescription": "延长记忆投影观测稳态（纯可选消费）。",
+      "cannotSoftlockBreakthrough": true
+    },
+    {
+      "sinkId": "CH7_SINK_ORIGIN_RESONANCE_SEAL",
+      "name": "起始奇点共鸣拓印",
+      "maxClaims": 2,
+      "cost": {
+        "dao_origin": 240,
+        "primal_source": 10
+      },
+      "benefitDescription": "留存原初归一共鸣拓本（纯可选消费）。",
+      "cannotSoftlockBreakthrough": true
+    }
+  ],
+  "routeCSinksUsed": 0,
+  "nonBlockingForMainline": true
+}
