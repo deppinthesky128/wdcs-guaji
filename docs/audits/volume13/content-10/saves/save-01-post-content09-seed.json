@@ -1,0 +1,377 @@
+{
+  "description": "Valid CONTENT-09-R1 legal end state before RW01",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "volume13": {
+    "schemaVersion": 1,
+    "stateRevision": 0,
+    "unlocked": true,
+    "realmStage": "T12",
+    "authorityTier": "Q12",
+    "daoExp": "0",
+    "daoExpReserve": "0",
+    "daoFruit": 300,
+    "breakthroughHistory": [],
+    "currencies": {
+      "dao_origin": 400000,
+      "primal_source": 8000,
+      "time_crystal": 2500,
+      "karma_shard": 2500,
+      "void_essence": 4500,
+      "true_self_mark": 800,
+      "world_heart": 120,
+      "transcend_mark": 260
+    },
+    "permanentClaims": {
+      "uniqueExplore": [],
+      "questOneTime": [
+        "EV_THREE_EMPERORS_LEGACY",
+        "EV_PRIMAL_CORE_RESEARCH"
+      ],
+      "proofReward": [],
+      "breakthroughReward": [],
+      "bossFirstClear": [
+        "FB01"
+      ],
+      "steleReward": [],
+      "endingReward": [],
+      "worldFirstReconstruct": [],
+      "authUnifyCert": false,
+      "firstClearClaims": [
+        "FB01"
+      ]
+    },
+    "repeatableReplayGuard": {
+      "monotonicSeqBySource": {},
+      "settledCyclesBySource": {},
+      "settledTimeBoundaryBySource": {},
+      "completedTaskInstances": {}
+    },
+    "completionRecords": {
+      "EV_XIII_30_INVESTIGATION": {
+        "eventId": "EV_XIII_30_INVESTIGATION",
+        "verifiedAt": 1760000000000,
+        "source": "TEST_FIXTURE"
+      },
+      "EV_FB01_FIRST_CLEAR": {
+        "eventId": "EV_FB01_FIRST_CLEAR",
+        "verifiedAt": 1760000000000,
+        "source": "TEST_FIXTURE"
+      },
+      "EV_THREE_EMPERORS_LEGACY": {
+        "eventId": "EV_THREE_EMPERORS_LEGACY",
+        "verifiedAt": 1760000000000,
+        "source": "TEST_FIXTURE"
+      },
+      "EV_PRIMAL_CORE_RESEARCH": {
+        "eventId": "EV_PRIMAL_CORE_RESEARCH",
+        "verifiedAt": 1760000000000,
+        "source": "TEST_FIXTURE"
+      }
+    },
+    "pendingCommitGuard": null,
+    "txReplayLog": [],
+    "daosAndFusions": {
+      "daoLevels": {
+        "DAO-01": 10,
+        "DAO-02": 10,
+        "DAO-03": 10,
+        "DAO-04": 10,
+        "DAO-05": 10,
+        "DAO-06": 10,
+        "DAO-07": 10,
+        "DAO-08": 10,
+        "DAO-09": 10
+      },
+      "daoExpMap": {},
+      "daoInsights": {},
+      "clearedDaoTrials": [
+        "DAO-01",
+        "DAO-02",
+        "DAO-03",
+        "DAO-04",
+        "DAO-05",
+        "DAO-06",
+        "DAO-07",
+        "DAO-08",
+        "DAO-09"
+      ],
+      "unlockedBasicFusions": [],
+      "basicFusionLevels": {},
+      "unlockedAdvancedFusions": [],
+      "activeBuild": {
+        "primaryDaoId": null,
+        "secondaryDaoIds": [],
+        "fusionId": null
+      },
+      "buildPresets": []
+    },
+    "authoritiesAndProofs": {
+      "authorityLevels": {
+        "AUTH-01": 0,
+        "AUTH-02": 0,
+        "AUTH-03": 0,
+        "AUTH-04": 0,
+        "AUTH-05": 0,
+        "AUTH-06": 0,
+        "AUTH-07": 0
+      },
+      "unlockedAuthorities": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07"
+      ],
+      "a4QualifiedAuthorities": [],
+      "proofStates": {
+        "P01": "S3",
+        "P02": "S3",
+        "P03": "S3",
+        "P04": "S3",
+        "P05": "S3",
+        "P06": "S3",
+        "P07": "S3"
+      },
+      "unificationCertCompleted": false
+    },
+    "domainsState": {
+      "domainLevels": {
+        "DOM-01": 0,
+        "DOM-02": 0,
+        "DOM-03": 0
+      },
+      "activeDomainId": null
+    },
+    "worldExploration": {
+      "currentMapId": "XIII-32",
+      "currentWorldState": "present",
+      "unlockedAnchors": [],
+      "anchorLevels": {
+        "ANCHOR-01": 0,
+        "ANCHOR-02": 0,
+        "ANCHOR-03": 0,
+        "ANCHOR-04": 0
+      },
+      "clearedOfficialMaps": [
+        "XIII-01",
+        "XIII-02",
+        "XIII-03",
+        "XIII-04",
+        "XIII-05",
+        "XIII-06",
+        "XIII-07",
+        "XIII-08",
+        "XIII-09",
+        "XIII-10",
+        "XIII-11",
+        "XIII-12",
+        "XIII-13",
+        "XIII-14",
+        "XIII-15",
+        "XIII-16",
+        "XIII-17",
+        "XIII-18",
+        "XIII-19",
+        "XIII-20",
+        "XIII-21",
+        "XIII-22",
+        "XIII-23",
+        "XIII-24",
+        "XIII-25",
+        "XIII-26",
+        "XIII-27",
+        "XIII-28",
+        "XIII-29",
+        "XIII-30",
+        "XIII-31",
+        "XIII-32"
+      ],
+      "clearedHiddenMaps": [
+        "XIII-H01",
+        "XIII-H02",
+        "XIII-H03",
+        "XIII-H04",
+        "XIII-H05",
+        "XIII-H06",
+        "XIII-H07",
+        "XIII-H08"
+      ],
+      "exploredNodeIds": [],
+      "discoveredHiddenNodeIds": [],
+      "repeatableNodeCounts": {},
+      "automationStatus": "IDLE",
+      "pendingOnlineEventId": null
+    },
+    "causalTree": {
+      "unlockedNodeIds": [],
+      "branchStages": {
+        "CT-B01": 3,
+        "CT-B02": 3,
+        "CT-B03": 3,
+        "CT-B04": 3,
+        "CT-B05": 3,
+        "CT-B06": 3,
+        "CT-B07": 3
+      },
+      "formalChoices": {},
+      "projectionExploredChoices": {},
+      "claimedInheritances": []
+    },
+    "trueSelfAndSteles": {
+      "clearedTrialIds": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06"
+      ],
+      "unlockedResonances": {
+        "ST-01": 0,
+        "ST-02": 0,
+        "ST-03": 0,
+        "ST-04": 0,
+        "ST-05": 0,
+        "ST-06": 0,
+        "ST-07": 0,
+        "ST-08": 0,
+        "ST-09": 0,
+        "ST-10": 0,
+        "ST-11": 0,
+        "ST-12": 0,
+        "ST-13": 0
+      },
+      "steleLevels": {
+        "ST-01": 3,
+        "ST-02": 3,
+        "ST-03": 3,
+        "ST-04": 3,
+        "ST-05": 3,
+        "ST-06": 3,
+        "ST-07": 3,
+        "ST-08": 3,
+        "ST-09": 3,
+        "ST-10": 3,
+        "ST-11": 3,
+        "ST-12": 3,
+        "ST-13": 3
+      }
+    },
+    "reconstructedWorlds": {
+      "worlds": {
+        "RW01": {
+          "worldId": "RW01",
+          "completionStage": "WS0",
+          "worldEvolutionLevel": 0,
+          "role": "inactive",
+          "fiveDimMetrics": {
+            "spiritDensity": 0,
+            "lawStability": 0,
+            "timeFlow": 0,
+            "karmaHarmony": 0,
+            "originResonance": 0
+          }
+        },
+        "RW02": {
+          "worldId": "RW02",
+          "completionStage": "WS0",
+          "worldEvolutionLevel": 0,
+          "role": "inactive",
+          "fiveDimMetrics": {
+            "spiritDensity": 0,
+            "lawStability": 0,
+            "timeFlow": 0,
+            "karmaHarmony": 0,
+            "originResonance": 0
+          }
+        },
+        "RW03": {
+          "worldId": "RW03",
+          "completionStage": "WS0",
+          "worldEvolutionLevel": 0,
+          "role": "inactive",
+          "fiveDimMetrics": {
+            "spiritDensity": 0,
+            "lawStability": 0,
+            "timeFlow": 0,
+            "karmaHarmony": 0,
+            "originResonance": 0
+          }
+        },
+        "RW04": {
+          "worldId": "RW04",
+          "completionStage": "WS0",
+          "worldEvolutionLevel": 0,
+          "role": "inactive",
+          "fiveDimMetrics": {
+            "spiritDensity": 0,
+            "lawStability": 0,
+            "timeFlow": 0,
+            "karmaHarmony": 0,
+            "originResonance": 0
+          }
+        },
+        "RW05": {
+          "worldId": "RW05",
+          "completionStage": "WS0",
+          "worldEvolutionLevel": 0,
+          "role": "inactive",
+          "fiveDimMetrics": {
+            "spiritDensity": 0,
+            "lawStability": 0,
+            "timeFlow": 0,
+            "karmaHarmony": 0,
+            "originResonance": 0
+          }
+        },
+        "RW06": {
+          "worldId": "RW06",
+          "completionStage": "WS0",
+          "worldEvolutionLevel": 0,
+          "role": "inactive",
+          "fiveDimMetrics": {
+            "spiritDensity": 0,
+            "lawStability": 0,
+            "timeFlow": 0,
+            "karmaHarmony": 0,
+            "originResonance": 0
+          }
+        }
+      },
+      "worldSettlementState": {
+        "warehouseCapHours": 72,
+        "accumulatedHours": 0,
+        "lastSettledAt": null,
+        "pendingRewards": {}
+      }
+    },
+    "ringPolicyAndLegacyAscension": {
+      "activeV13PrimaryRingSlots": [],
+      "ascendedLegacyIds": [],
+      "activeLegacyAscensionIds": []
+    },
+    "endingsAndAchievements": {
+      "endingHistory": [
+        "transcend_all_worlds"
+      ],
+      "highestEnding": "transcend_all_worlds",
+      "unlockedAchievements": []
+    },
+    "combatTransient": {
+      "activeBossId": null,
+      "fb01AttemptInstanceId": null,
+      "fb01Phase": null,
+      "fb01Paused": false,
+      "tempClearedAuthorityCount": 0,
+      "activeDomainAuraTicks": 0
+    },
+    "uiPreferences": {
+      "selectedAutoExploreStrategy": "balanced",
+      "activePanelTab": "overview",
+      "selectedPresetId": null,
+      "collapsedSections": []
+    }
+  }
+}

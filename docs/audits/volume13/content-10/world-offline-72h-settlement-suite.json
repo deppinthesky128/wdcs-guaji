@@ -1,0 +1,125 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "passed": true,
+  "worldOfflineCapHours": 72,
+  "ordinaryOfflineCapHours": 24,
+  "maxPassiveWorlds": 3,
+  "cases": [
+    {
+      "caseId": "OFFLINE_0H",
+      "description": "0h elapsed yields 0 without error",
+      "passed": true,
+      "details": {
+        "elapsed": {
+          "RW01": 0,
+          "RW02": 0,
+          "RW06": 0
+        },
+        "minted": {}
+      }
+    },
+    {
+      "caseId": "OFFLINE_1S_REMAINDER",
+      "description": "1s elapsed preserves exact remainderMs without rounding loss",
+      "passed": true,
+      "details": {
+        "hasRemainder": true
+      }
+    },
+    {
+      "caseId": "OFFLINE_1H",
+      "description": "1h elapsed produces proportional yield + remainder",
+      "passed": true,
+      "details": {
+        "minted": {
+          "dao_origin": 7,
+          "void_essence": 1
+        }
+      }
+    },
+    {
+      "caseId": "OFFLINE_24H",
+      "description": "24h elapsed produces exact 1-day yield",
+      "passed": true,
+      "details": {
+        "expectedDao24h": 180,
+        "actualDao": 180,
+        "minted": {
+          "dao_origin": 180,
+          "void_essence": 30,
+          "world_heart": 1,
+          "transcend_mark": 1
+        }
+      }
+    },
+    {
+      "caseId": "OFFLINE_48H",
+      "description": "48h elapsed produces exact 2-day yield",
+      "passed": true,
+      "details": {
+        "actualDao": 360
+      }
+    },
+    {
+      "caseId": "OFFLINE_72H_CAP",
+      "description": "72h elapsed produces exact 3-day cap yield",
+      "passed": true,
+      "details": {
+        "actualDao": 540
+      }
+    },
+    {
+      "caseId": "OFFLINE_OVER_72H_CLAMPED",
+      "description": "96h elapsed strictly clamped to 72h cap",
+      "passed": true,
+      "details": {
+        "elapsed": 72,
+        "actualDao": 540
+      }
+    },
+    {
+      "caseId": "OFFLINE_CLOCK_ROLLBACK_GUARD",
+      "description": "Backward system clock rejected with rollback guard",
+      "passed": true,
+      "details": {
+        "errorCode": "ERR_CLOCK_ROLLBACK_DETECTED"
+      }
+    },
+    {
+      "caseId": "OFFLINE_DUPLICATE_CLAIM_GUARD",
+      "description": "Duplicate settlement txId rejected idempotently",
+      "passed": true,
+      "details": {
+        "errorCode": "ERR_DUPLICATE_TX_ID"
+      }
+    },
+    {
+      "caseId": "OFFLINE_MAX_3_PASSIVE_SLOTS",
+      "description": "More than 3 passive worlds rejected",
+      "passed": true,
+      "details": {
+        "errorCode": "ERR_WORLD_PASSIVE_MAX_3_EXCEEDED"
+      }
+    },
+    {
+      "caseId": "MAINLINE_24H_CAP_ISOLATION",
+      "description": "Ordinary mainline offline cap remains 24h while world cap is 72h",
+      "passed": true,
+      "details": {
+        "ordinaryOfflineCapHours": 24,
+        "worldOfflineCapHours": 72,
+        "maxPassiveWorlds": 3
+      }
+    },
+    {
+      "caseId": "OFFLINE_SPLIT_24X1H_CONSERVATION",
+      "description": "24 consecutive 1h settlements conserve exact integer total of single 24h settlement",
+      "passed": true,
+      "details": {
+        "splitDaoTotal": 180,
+        "expectedDao24h": 180
+      }
+    }
+  ]
+}

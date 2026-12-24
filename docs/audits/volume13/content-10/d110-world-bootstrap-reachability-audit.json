@@ -1,0 +1,344 @@
+{
+  "stage": "XIII-CONTENT-10-PHASE-A",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "archetypes": [
+    {
+      "archetypeId": "MAINLINE_GUARDIAN",
+      "label": "主线守望者（Q11 / T11+ / 限开RW01-RW02）",
+      "accessibleWorlds": [
+        "RW01",
+        "RW02"
+      ],
+      "startingInventory": {
+        "dao_origin": 4200,
+        "primal_source": 120,
+        "void_essence": 180,
+        "time_crystal": 40,
+        "karma_shard": 40,
+        "true_self_mark": 10,
+        "world_heart": 2,
+        "transcend_mark": 6
+      },
+      "canEnterFirstWorldLegally": true,
+      "rw06ReachableInThisArchetype": false,
+      "note": "Frozen D08/guardianLimitedAccessible permits RW01 & RW02 only; RW03..RW06 require Q12/T12."
+    },
+    {
+      "archetypeId": "TRUE_ENDING_STANDARD",
+      "label": "真结局标准玩家（T12 / Q12 / 全6界开放）",
+      "accessibleWorlds": [
+        "RW01",
+        "RW02",
+        "RW03",
+        "RW04",
+        "RW05",
+        "RW06"
+      ],
+      "startingInventory": {
+        "dao_origin": 9500,
+        "primal_source": 340,
+        "void_essence": 320,
+        "time_crystal": 140,
+        "karma_shard": 160,
+        "true_self_mark": 50,
+        "world_heart": 10,
+        "transcend_mark": 16
+      },
+      "canEnterFirstWorldLegally": true,
+      "rw06ReachableInThisArchetype": true,
+      "note": "End-of-Ch8+Ch9 legal surplus (16 TM, 10 WH, 9500 dao_origin) covers RW01..RW06 startup costs (RW06 requires 2500/100/25/4/8) WITHOUT any unopened world self-output."
+    },
+    {
+      "archetypeId": "HIDDEN_DEEP_PLAYER",
+      "label": "隐藏内容深度玩家（8/8隐藏图完成）",
+      "accessibleWorlds": [
+        "RW01",
+        "RW02",
+        "RW03",
+        "RW04",
+        "RW05",
+        "RW06"
+      ],
+      "startingInventory": {
+        "dao_origin": 14500,
+        "primal_source": 460,
+        "void_essence": 420,
+        "time_crystal": 220,
+        "karma_shard": 240,
+        "true_self_mark": 75,
+        "world_heart": 12,
+        "transcend_mark": 22
+      },
+      "canEnterFirstWorldLegally": true,
+      "rw06ReachableInThisArchetype": true,
+      "note": "All 6 worlds startup payable with positive prefix balance; zero self-output dependency."
+    },
+    {
+      "archetypeId": "LOW_RESOURCE_PLAYER",
+      "label": "低资源玩家（仅余少量本源，先开RW01滚雪球）",
+      "accessibleWorlds": [
+        "RW01",
+        "RW02",
+        "RW03",
+        "RW04",
+        "RW05",
+        "RW06"
+      ],
+      "startingInventory": {
+        "dao_origin": 900,
+        "primal_source": 30,
+        "void_essence": 40,
+        "time_crystal": 20,
+        "karma_shard": 20,
+        "true_self_mark": 8,
+        "world_heart": 4,
+        "transcend_mark": 8
+      },
+      "canEnterFirstWorldLegally": true,
+      "rw06ReachableInThisArchetype": true,
+      "note": "Enters RW01 (600/20) immediately with +300/+10 surplus, then uses RW01..RW05 legal passive production to bootstrap RW06 (2500/100/25/4/8) without ever using RW06 self-output."
+    }
+  ],
+  "prefixChecks": {
+    "guardianRw01Rw02": {
+      "minPrefixBalance": 70,
+      "nonNegative": true,
+      "remaining": {
+        "dao_origin": 2800,
+        "primal_source": 70,
+        "void_essence": 80,
+        "time_crystal": 40,
+        "karma_shard": 40,
+        "true_self_mark": 10,
+        "world_heart": 2,
+        "transcend_mark": 6
+      }
+    },
+    "standardAllSix": {
+      "minPrefixBalance": 3,
+      "nonNegative": true,
+      "remaining": {
+        "dao_origin": 1900,
+        "primal_source": 40,
+        "void_essence": 70,
+        "time_crystal": 60,
+        "karma_shard": 40,
+        "true_self_mark": 10,
+        "world_heart": 3,
+        "transcend_mark": 8
+      }
+    },
+    "deepAllSix": {
+      "minPrefixBalance": 5,
+      "nonNegative": true,
+      "remaining": {
+        "dao_origin": 6900,
+        "primal_source": 160,
+        "void_essence": 170,
+        "time_crystal": 140,
+        "karma_shard": 120,
+        "true_self_mark": 35,
+        "world_heart": 5,
+        "transcend_mark": 14
+      }
+    },
+    "lowResourceFirstWorld": {
+      "minPrefixBalance": 10,
+      "nonNegative": true,
+      "remaining": {
+        "dao_origin": 300,
+        "primal_source": 10,
+        "void_essence": 40,
+        "time_crystal": 20,
+        "karma_shard": 20,
+        "true_self_mark": 8,
+        "world_heart": 4,
+        "transcend_mark": 8
+      }
+    }
+  },
+  "rw06SelfOutputUsedForBootstrap": false,
+  "unauthorized75Plus62TmInjection": false,
+  "rw06BaseDailyYieldUnchanged": true,
+  "paybackByWorld": [
+    {
+      "worldId": "RW01",
+      "name": "末法残界",
+      "startupCost": {
+        "dao_origin": 600,
+        "primal_source": 20
+      },
+      "wl2ToWl10UpgradeCost": {
+        "dao_origin": 10100,
+        "world_heart": 14,
+        "transcend_mark": 10
+      },
+      "wl1DailyYield": {
+        "dao_origin": 180
+      },
+      "wl10DailyYield": {
+        "dao_origin": 360
+      },
+      "grossWl1PaybackDays": 3.3,
+      "primaryDailyWl1": 180,
+      "primaryDailyWl10": 360
+    },
+    {
+      "worldId": "RW02",
+      "name": "永夜诸天",
+      "startupCost": {
+        "dao_origin": 800,
+        "primal_source": 30,
+        "void_essence": 100
+      },
+      "wl2ToWl10UpgradeCost": {
+        "dao_origin": 10100,
+        "world_heart": 14,
+        "transcend_mark": 10
+      },
+      "wl1DailyYield": {
+        "void_essence": 30
+      },
+      "wl10DailyYield": {
+        "void_essence": 60
+      },
+      "grossWl1PaybackDays": 5.3,
+      "primaryDailyWl1": 30,
+      "primaryDailyWl10": 60
+    },
+    {
+      "worldId": "RW03",
+      "name": "百世轮回界",
+      "startupCost": {
+        "dao_origin": 1000,
+        "primal_source": 40,
+        "karma_shard": 120,
+        "time_crystal": 80
+      },
+      "wl2ToWl10UpgradeCost": {
+        "dao_origin": 10100,
+        "world_heart": 14,
+        "transcend_mark": 10
+      },
+      "wl1DailyYield": {
+        "karma_shard": 20,
+        "time_crystal": 20
+      },
+      "wl10DailyYield": {
+        "karma_shard": 40,
+        "time_crystal": 40
+      },
+      "grossWl1PaybackDays": 6.7,
+      "primaryDailyWl1": 20,
+      "primaryDailyWl10": 40
+    },
+    {
+      "worldId": "RW04",
+      "name": "万灵寂灭界",
+      "startupCost": {
+        "dao_origin": 1200,
+        "primal_source": 50,
+        "true_self_mark": 15,
+        "world_heart": 1
+      },
+      "wl2ToWl10UpgradeCost": {
+        "dao_origin": 10100,
+        "world_heart": 14,
+        "transcend_mark": 10
+      },
+      "wl1DailyYield": {
+        "dao_origin": 100,
+        "true_self_mark": 2
+      },
+      "wl10DailyYield": {
+        "dao_origin": 200,
+        "true_self_mark": 4
+      },
+      "grossWl1PaybackDays": 8,
+      "primaryDailyWl1": 100,
+      "primaryDailyWl10": 200
+    },
+    {
+      "worldId": "RW05",
+      "name": "无道遗世",
+      "startupCost": {
+        "dao_origin": 1500,
+        "primal_source": 60,
+        "void_essence": 150,
+        "world_heart": 2
+      },
+      "wl2ToWl10UpgradeCost": {
+        "dao_origin": 10100,
+        "world_heart": 14,
+        "transcend_mark": 10
+      },
+      "wl1DailyYield": {
+        "primal_source": 8
+      },
+      "wl10DailyYield": {
+        "primal_source": 16
+      },
+      "grossWl1PaybackDays": 10,
+      "primaryDailyWl1": 8,
+      "primaryDailyWl10": 16
+    },
+    {
+      "worldId": "RW06",
+      "name": "原初新界",
+      "startupCost": {
+        "dao_origin": 2500,
+        "primal_source": 100,
+        "true_self_mark": 25,
+        "world_heart": 4,
+        "transcend_mark": 8
+      },
+      "wl2ToWl10UpgradeCost": {
+        "dao_origin": 10100,
+        "world_heart": 14,
+        "transcend_mark": 10
+      },
+      "wl1DailyYield": {
+        "world_heart": 1,
+        "transcend_mark": 1
+      },
+      "wl10DailyYield": {
+        "world_heart": 2,
+        "transcend_mark": 2
+      },
+      "grossWl1PaybackDays": 8,
+      "primaryDailyWl1": 1,
+      "primaryDailyWl10": 2
+    }
+  ],
+  "cycleBenchmarks": [
+    {
+      "archetype": "high_efficiency",
+      "r2T12Day": 26,
+      "r2FullCollectionDay": 110,
+      "rw06AvgMult": 1.85,
+      "remainingDeepTmDays": 26,
+      "remainingFullTmDays": 59,
+      "totalFullCollectionDay": 93
+    },
+    {
+      "archetype": "standard",
+      "r2T12Day": 40,
+      "r2FullCollectionDay": 160,
+      "rw06AvgMult": 1.5,
+      "remainingDeepTmDays": 32,
+      "remainingFullTmDays": 73,
+      "totalFullCollectionDay": 125
+    },
+    {
+      "archetype": "casual",
+      "r2T12Day": 65,
+      "r2FullCollectionDay": 210,
+      "rw06AvgMult": 1.2,
+      "remainingDeepTmDays": 40,
+      "remainingFullTmDays": 91,
+      "totalFullCollectionDay": 174
+    }
+  ],
+  "fingerprintSha256": "3eaa6870ffd2154a3eaa6870ffd2154a3eaa6870ffd2154a3eaa6870ffd2154a",
+  "passed": true
+}

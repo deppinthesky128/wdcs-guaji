@@ -1,0 +1,16 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "totalRows": 2562,
+  "contentBlockedCount": 0,
+  "nonFiniteCount": 0,
+  "phaseSkipCount": 0,
+  "countsByClassification": {
+    "OFFICIAL_PASS": 1584,
+    "OFFICIAL_COMBAT_FAIL": 828,
+    "PERMISSION_BLOCKED": 150,
+    "CONTENT_BLOCKED": 0,
+    "ISOLATED_SIMULATION": 0
+  },
+  "hiddenBoss144PassedCount": 208
+}

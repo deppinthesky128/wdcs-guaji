@@ -1,0 +1,13 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "routeAHighestEnding": "eternal_guardian",
+  "routeBHighestEnding": "eternal_longevity",
+  "routeCHighestEnding": "eternal_longevity",
+  "routeCEndingHistory": [
+    "transcend_all_worlds",
+    "eternal_guardian",
+    "eternal_longevity"
+  ],
+  "allThreeCompatible": true
+}

@@ -1,0 +1,17 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "authorizedScope": "CONTENT_10_ONLY",
+  "allowedFlags": {
+    "v13Content10RuntimeVerified": true,
+    "v13ReconstructedWorldsRuntimeVerified": true,
+    "v13AllEndingsRuntimeVerified": true,
+    "reconstructedWorldsUnactivated": false,
+    "eternalLongevityBlocked": false
+  },
+  "prohibitedFinalFlagsPreserved": {
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "count": 6,
+  "saves": [
+    {
+      "file": "saves/save-01-post-content09-seed.json",
+      "description": "Valid CONTENT-09-R1 legal end state before RW01",
+      "sha256": "72d6c2605fd80e35cd203e80f451f8772af425df7c0de01a685c94e530840bea",
+      "bytes": 8936
+    },
+    {
+      "file": "saves/save-02-all-six-worlds-ws5.json",
+      "description": "All 6 Reconstructed Worlds completed to WS5",
+      "sha256": "245955fb576dbfb6892c12b85a15f0954ac21b7ec93b4a16ff2ff5881def6d0b",
+      "bytes": 47481
+    },
+    {
+      "file": "saves/save-03-all-six-worlds-wl10.json",
+      "description": "All 6 Reconstructed Worlds evolved to WL10 (2.00x)",
+      "sha256": "efccbbe699532e9944b5fd3fe367032616d3b3dfb279e60bf281344d49055465",
+      "bytes": 56685
+    },
+    {
+      "file": "saves/save-04-route-a-guardian.json",
+      "description": "Route A Eternal Guardian limited RW01..RW02 state",
+      "sha256": "4e1b56e470cb35359212f2eb6ce63c5ce343a1d294aab7353dc377e9ce6aea04",
+      "bytes": 457
+    },
+    {
+      "file": "saves/save-05-route-b-transcend-to-longevity.json",
+      "description": "Route B Transcend -> 6 Worlds -> Eternal Longevity",
+      "sha256": "7f023702bac50c21b64c458fc33c31ec3046967476e30137f62013e1412f2207",
+      "bytes": 468
+    },
+    {
+      "file": "saves/save-06-route-c-full-closure.json",
+      "description": "Route C Full 8 Hidden + 6 Worlds + 3 Endings closure",
+      "sha256": "38178bba3a555c7710e9a79945f34da3d14598ac26ef43fbbafd65829483b798",
+      "bytes": 55967
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "multipliers": {
+    "0": 0,
+    "1": 1,
+    "2": 1.1,
+    "3": 1.2,
+    "4": 1.3,
+    "5": 1.4,
+    "6": 1.5,
+    "7": 1.6,
+    "8": 1.7,
+    "9": 1.85,
+    "10": 2
+  },
+  "upgradeCosts": [
+    {
+      "targetWl": 2,
+      "daoOrigin": 350,
+      "worldHeart": 0,
+      "transcendMark": 0
+    },
+    {
+      "targetWl": 3,
+      "daoOrigin": 450,
+      "worldHeart": 0,
+      "transcendMark": 0
+    },
+    {
+      "targetWl": 4,
+      "daoOrigin": 600,
+      "worldHeart": 1,
+      "transcendMark": 0
+    },
+    {
+      "targetWl": 5,
+      "daoOrigin": 750,
+      "worldHeart": 1,
+      "transcendMark": 1
+    },
+    {
+      "targetWl": 6,
+      "daoOrigin": 950,
+      "worldHeart": 1,
+      "transcendMark": 1
+    },
+    {
+      "targetWl": 7,
+      "daoOrigin": 1200,
+      "worldHeart": 2,
+      "transcendMark": 1
+    },
+    {
+      "targetWl": 8,
+      "daoOrigin": 1500,
+      "worldHeart": 2,
+      "transcendMark": 2
+    },
+    {
+      "targetWl": 9,
+      "daoOrigin": 1900,
+      "worldHeart": 3,
+      "transcendMark": 2
+    },
+    {
+      "targetWl": 10,
+      "daoOrigin": 2400,
+      "worldHeart": 4,
+      "transcendMark": 3
+    }
+  ],
+  "passed": true,
+  "worldsUpgradedToWl10": 6,
+  "wl11Rejected": true,
+  "oldMultiplierSettledBeforeUpgrade": true,
+  "perWorldReport": [
+    {
+      "worldId": "RW01",
+      "startWl": 1,
+      "endWl": 10,
+      "multiplierAtWl10": 2,
+      "totalDaoOriginSpent": 0
+    },
+    {
+      "worldId": "RW02",
+      "startWl": 1,
+      "endWl": 10,
+      "multiplierAtWl10": 2,
+      "totalDaoOriginSpent": 0
+    },
+    {
+      "worldId": "RW03",
+      "startWl": 1,
+      "endWl": 10,
+      "multiplierAtWl10": 2,
+      "totalDaoOriginSpent": 0
+    },
+    {
+      "worldId": "RW04",
+      "startWl": 1,
+      "endWl": 10,
+      "multiplierAtWl10": 2,
+      "totalDaoOriginSpent": 0
+    },
+    {
+      "worldId": "RW05",
+      "startWl": 1,
+      "endWl": 10,
+      "multiplierAtWl10": 2,
+      "totalDaoOriginSpent": 0
+    },
+    {
+      "worldId": "RW06",
+      "startWl": 1,
+      "endWl": 10,
+      "multiplierAtWl10": 2,
+      "totalDaoOriginSpent": 0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Route A Eternal Guardian limited RW01..RW02 state",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "volume13": {
+    "name": "Route A: 永恒守望者独立路线（限权 RW01..RW02）",
+    "endingSelected": "eternal_guardian",
+    "accessibleWorlds": [
+      "RW01",
+      "RW02"
+    ],
+    "blockedWorlds": [
+      "RW03",
+      "RW04",
+      "RW05",
+      "RW06"
+    ],
+    "eternalLongevityBlocked": true,
+    "passed": true
+  }
+}

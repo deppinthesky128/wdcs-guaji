@@ -1,0 +1,100 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "count": 6,
+  "worlds": [
+    {
+      "worldId": "RW01",
+      "name": "末法残界",
+      "theme": "末法重燃·大道本源回流",
+      "bossId": "WB01",
+      "countedInOfficial40MapBudget": false,
+      "guardianLimitedAccessible": true,
+      "baseDailyYield": {
+        "dao_origin": 180
+      },
+      "exclusiveTechniqueId": "TECH-04",
+      "exclusiveTechniqueAlias": "末法长生诀",
+      "includedIn36FormalTechniques": true,
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW02",
+      "name": "永夜诸天",
+      "theme": "破夜长明·虚无精华凝炼",
+      "bossId": "WB02",
+      "countedInOfficial40MapBudget": false,
+      "guardianLimitedAccessible": true,
+      "baseDailyYield": {
+        "void_essence": 30
+      },
+      "exclusiveTechniqueId": "TECH-08",
+      "exclusiveTechniqueAlias": "永夜长明诀",
+      "includedIn36FormalTechniques": true,
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW03",
+      "name": "百世轮回界",
+      "theme": "轮回归一·因果岁月双蕴",
+      "bossId": "WB03",
+      "countedInOfficial40MapBudget": false,
+      "guardianLimitedAccessible": false,
+      "baseDailyYield": {
+        "karma_shard": 20,
+        "time_crystal": 20
+      },
+      "exclusiveTechniqueId": "TECH-12",
+      "exclusiveTechniqueAlias": "百世归一诀",
+      "includedIn36FormalTechniques": true,
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW04",
+      "name": "万灵寂灭界",
+      "theme": "万灵复苏·本源真我共鸣",
+      "bossId": "WB04",
+      "countedInOfficial40MapBudget": false,
+      "guardianLimitedAccessible": false,
+      "baseDailyYield": {
+        "dao_origin": 100,
+        "true_self_mark": 2
+      },
+      "exclusiveTechniqueId": "TECH-16",
+      "exclusiveTechniqueAlias": "万灵复苏诀",
+      "includedIn36FormalTechniques": true,
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW05",
+      "name": "无道遗世",
+      "theme": "无道归元·原初道源涌现",
+      "bossId": "WB05",
+      "countedInOfficial40MapBudget": false,
+      "guardianLimitedAccessible": false,
+      "baseDailyYield": {
+        "primal_source": 8
+      },
+      "exclusiveTechniqueId": "TECH-20",
+      "exclusiveTechniqueAlias": "无道归元诀",
+      "includedIn36FormalTechniques": true,
+      "firstReconstructDaoOriginBudget": 2000
+    },
+    {
+      "worldId": "RW06",
+      "name": "原初新界",
+      "theme": "原初演世·世界之心与超脱印记",
+      "bossId": "WB06",
+      "countedInOfficial40MapBudget": false,
+      "guardianLimitedAccessible": false,
+      "baseDailyYield": {
+        "world_heart": 1,
+        "transcend_mark": 1
+      },
+      "exclusiveTechniqueId": "TECH-24",
+      "exclusiveTechniqueAlias": "原初演世经",
+      "includedIn36FormalTechniques": true,
+      "firstReconstructDaoOriginBudget": 2000
+    }
+  ]
+}

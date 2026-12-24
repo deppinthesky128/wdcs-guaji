@@ -1,0 +1,16 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "buildSource": "POST_CONTENT10_LEGAL_BUILD",
+  "sixBuildTtkSec": {
+    "BP-01": 197,
+    "BP-02": 204,
+    "BP-03": 190,
+    "BP-04": 183,
+    "BP-05": 183,
+    "BP-06": 186
+  },
+  "medianTtkSec": 188,
+  "allVictory": true,
+  "p5SafeguardVerified": true
+}

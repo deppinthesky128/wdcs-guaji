@@ -1,0 +1,41 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "allPassed": true,
+  "routeA": {
+    "name": "Route A: 永恒守望者独立路线（限权 RW01..RW02）",
+    "endingSelected": "eternal_guardian",
+    "accessibleWorlds": [
+      "RW01",
+      "RW02"
+    ],
+    "blockedWorlds": [
+      "RW03",
+      "RW04",
+      "RW05",
+      "RW06"
+    ],
+    "eternalLongevityBlocked": true,
+    "passed": true
+  },
+  "routeB": {
+    "name": "Route B: 超脱诸世 -> 六界重构 -> 升级万古长生",
+    "initialEnding": "transcend_all_worlds",
+    "reconstructedWorldsCount": 6,
+    "worldsAtWl10": 6,
+    "upgradedToEternalLongevity": true,
+    "highestEnding": "eternal_longevity",
+    "hubXiii32Tier": "HIDDEN_ENDING_LEGACY_HUB",
+    "passed": true
+  },
+  "routeC": {
+    "name": "Route C: 全隐藏秘境 + 六界重构 WL10 + 万古长生全满贯",
+    "hiddenMapsCleared": 8,
+    "reconstructedWorldsCount": 6,
+    "worldsAtWl10": 6,
+    "allE01ToE10Satisfied": true,
+    "highestEnding": "eternal_longevity",
+    "hubXiii32Tier": "HIDDEN_ENDING_LEGACY_HUB",
+    "passed": true
+  }
+}

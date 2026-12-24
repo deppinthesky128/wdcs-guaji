@@ -1,0 +1,442 @@
+{
+  "stage": "XIII-CONTENT-10-PHASE-A",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "authorityRegistry": [
+    {
+      "id": "AUTH-R2-LEDGER",
+      "path": "docs/audits/volume13/numeric-01-r2/graduation-cost-ledger-r2.csv",
+      "role": "PRIMARY_CUMULATIVE_4TIER_COSTS"
+    },
+    {
+      "id": "AUTH-FROZEN-01",
+      "path": "docs/design/volume13/frozen-01/world-reconstruction.json",
+      "role": "WORLD_COSTS_AND_WL_MULTIPLIERS"
+    },
+    {
+      "id": "AUTH-D15",
+      "path": "docs/design/volume13/frozen-01/design-decision-overlay.json",
+      "role": "D15_DEEP_97_FULL_159_AMENDMENT"
+    },
+    {
+      "id": "AUTH-C09-R1",
+      "path": "docs/audits/volume13/content-09-r1/d100-hidden-economy-event-ledger.csv",
+      "role": "C09_END_INVENTORY_OBSERVATION"
+    }
+  ],
+  "rejectedUnapprovedC09R1Placeholders": {
+    "rejectedValues": {
+      "daoOriginBudget": 12000,
+      "primalSourceBudget": 6000,
+      "timeCrystalBudget": 2400
+    },
+    "reason": "CONTENT-09-R1 hand-entered placeholder budgets were NOT derived from NUMERIC-01-R2; formally superseded by D105 frozen authority."
+  },
+  "cumulativeVsEndBalanceRule": "Strictly separates cumulative due cost, actual paid cost, unpaid remainder, and current inventory. Prohibits treating 97-22=75 or 159-22=137 as direct world reward injection.",
+  "frozenTiers": [
+    {
+      "tierId": "normal_graduation",
+      "label": "主线毕业（Ch1~Ch8 + T12/Q12）",
+      "authoritySource": "NUMERIC-01-R2/graduation-cost-ledger-r2.csv + FROZEN-01/D03",
+      "currencies": {
+        "dao_origin": 26680,
+        "primal_source": 738,
+        "time_crystal": 208,
+        "karma_shard": 238,
+        "void_essence": 420,
+        "true_self_mark": 63,
+        "world_heart": 12,
+        "transcend_mark": 34
+      },
+      "copperFee": 185000,
+      "copperUnitNote": "Frozen R2 ledger unit = copper_fee (base copper coins, 1:1 with host GameState.gold/copper)",
+      "includesD15Amendment": false
+    },
+    {
+      "tierId": "hidden_ending",
+      "label": "隐藏内容毕业（八大秘境 + 碑文 + 试炼 + 1重构世界）",
+      "authoritySource": "NUMERIC-01-R2/graduation-cost-ledger-r2.csv + FROZEN-01",
+      "currencies": {
+        "dao_origin": 38450,
+        "primal_source": 866,
+        "time_crystal": 268,
+        "karma_shard": 298,
+        "void_essence": 510,
+        "true_self_mark": 87,
+        "world_heart": 16,
+        "transcend_mark": 42
+      },
+      "copperFee": 285000,
+      "copperUnitNote": "Frozen R2 ledger unit = copper_fee (base copper coins)",
+      "includesD15Amendment": false
+    },
+    {
+      "tierId": "deep_graduation",
+      "label": "深度毕业（D10 + 12高阶融合 + A5 + 3领域 + 5升维旧装 + D15修订）",
+      "authoritySource": "NUMERIC-01-R2/graduation-cost-ledger-r2.csv + D15 (+7 transcend_mark)",
+      "currencies": {
+        "dao_origin": 76780,
+        "primal_source": 1486,
+        "time_crystal": 398,
+        "karma_shard": 428,
+        "void_essence": 890,
+        "true_self_mark": 166,
+        "world_heart": 39,
+        "transcend_mark": 97
+      },
+      "copperFee": 637000,
+      "copperUnitNote": "Frozen R2 ledger unit = copper_fee (base copper coins)",
+      "includesD15Amendment": true
+    },
+    {
+      "tierId": "full_collection",
+      "label": "全收集（全72装备/36功法/27技能/48融合/13碑文/6试炼/10旧装升维 + D15修订）",
+      "authoritySource": "NUMERIC-01-R2/graduation-cost-ledger-r2.csv + D15 (+7 transcend_mark); E072 actual paid 0",
+      "currencies": {
+        "dao_origin": 272540,
+        "primal_source": 4479,
+        "time_crystal": 1068,
+        "karma_shard": 1178,
+        "void_essence": 2292,
+        "true_self_mark": 456,
+        "world_heart": 75,
+        "transcend_mark": 159
+      },
+      "copperFee": 1840000,
+      "copperUnitNote": "Frozen R2 ledger unit = copper_fee (base copper coins); E072 first clear paid = 0 (valuation 1180)",
+      "includesD15Amendment": true
+    }
+  ],
+  "c09EndInventory": {
+    "dao_origin": 0,
+    "primal_source": 0,
+    "time_crystal": 0,
+    "karma_shard": 0,
+    "void_essence": 0,
+    "true_self_mark": 0,
+    "world_heart": 0,
+    "transcend_mark": 0
+  },
+  "ledgerRows": [
+    {
+      "tierId": "normal_graduation",
+      "currencyId": "dao_origin",
+      "cumulativeDue": 26680,
+      "actualPaidThroughC09": 26680,
+      "remainingUnpaid": 0,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW01(180/d) + RW04(100/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 0
+    },
+    {
+      "tierId": "normal_graduation",
+      "currencyId": "primal_source",
+      "cumulativeDue": 738,
+      "actualPaidThroughC09": 738,
+      "remainingUnpaid": 0,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW05(8/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 0
+    },
+    {
+      "tierId": "normal_graduation",
+      "currencyId": "time_crystal",
+      "cumulativeDue": 208,
+      "actualPaidThroughC09": 208,
+      "remainingUnpaid": 0,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW03(20/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 0
+    },
+    {
+      "tierId": "normal_graduation",
+      "currencyId": "karma_shard",
+      "cumulativeDue": 238,
+      "actualPaidThroughC09": 238,
+      "remainingUnpaid": 0,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW03(20/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 0
+    },
+    {
+      "tierId": "normal_graduation",
+      "currencyId": "void_essence",
+      "cumulativeDue": 420,
+      "actualPaidThroughC09": 420,
+      "remainingUnpaid": 0,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW02(30/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 0
+    },
+    {
+      "tierId": "normal_graduation",
+      "currencyId": "true_self_mark",
+      "cumulativeDue": 63,
+      "actualPaidThroughC09": 63,
+      "remainingUnpaid": 0,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW04(2/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 0
+    },
+    {
+      "tierId": "normal_graduation",
+      "currencyId": "world_heart",
+      "cumulativeDue": 12,
+      "actualPaidThroughC09": 12,
+      "remainingUnpaid": 0,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW06(1/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 0
+    },
+    {
+      "tierId": "normal_graduation",
+      "currencyId": "transcend_mark",
+      "cumulativeDue": 34,
+      "actualPaidThroughC09": 34,
+      "remainingUnpaid": 0,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW06(1/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 0
+    },
+    {
+      "tierId": "hidden_ending",
+      "currencyId": "dao_origin",
+      "cumulativeDue": 38450,
+      "actualPaidThroughC09": 26680,
+      "remainingUnpaid": 11770,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW01(180/d) + RW04(100/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 11770
+    },
+    {
+      "tierId": "hidden_ending",
+      "currencyId": "primal_source",
+      "cumulativeDue": 866,
+      "actualPaidThroughC09": 738,
+      "remainingUnpaid": 128,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW05(8/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 128
+    },
+    {
+      "tierId": "hidden_ending",
+      "currencyId": "time_crystal",
+      "cumulativeDue": 268,
+      "actualPaidThroughC09": 208,
+      "remainingUnpaid": 60,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW03(20/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 60
+    },
+    {
+      "tierId": "hidden_ending",
+      "currencyId": "karma_shard",
+      "cumulativeDue": 298,
+      "actualPaidThroughC09": 238,
+      "remainingUnpaid": 60,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW03(20/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 60
+    },
+    {
+      "tierId": "hidden_ending",
+      "currencyId": "void_essence",
+      "cumulativeDue": 510,
+      "actualPaidThroughC09": 420,
+      "remainingUnpaid": 90,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW02(30/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 90
+    },
+    {
+      "tierId": "hidden_ending",
+      "currencyId": "true_self_mark",
+      "cumulativeDue": 87,
+      "actualPaidThroughC09": 63,
+      "remainingUnpaid": 24,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW04(2/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 24
+    },
+    {
+      "tierId": "hidden_ending",
+      "currencyId": "world_heart",
+      "cumulativeDue": 16,
+      "actualPaidThroughC09": 12,
+      "remainingUnpaid": 4,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW06(1/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 4
+    },
+    {
+      "tierId": "hidden_ending",
+      "currencyId": "transcend_mark",
+      "cumulativeDue": 42,
+      "actualPaidThroughC09": 34,
+      "remainingUnpaid": 8,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW06(1/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 8
+    },
+    {
+      "tierId": "deep_graduation",
+      "currencyId": "dao_origin",
+      "cumulativeDue": 76780,
+      "actualPaidThroughC09": 26680,
+      "remainingUnpaid": 50100,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW01(180/d) + RW04(100/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 50100
+    },
+    {
+      "tierId": "deep_graduation",
+      "currencyId": "primal_source",
+      "cumulativeDue": 1486,
+      "actualPaidThroughC09": 738,
+      "remainingUnpaid": 748,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW05(8/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 748
+    },
+    {
+      "tierId": "deep_graduation",
+      "currencyId": "time_crystal",
+      "cumulativeDue": 398,
+      "actualPaidThroughC09": 208,
+      "remainingUnpaid": 190,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW03(20/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 190
+    },
+    {
+      "tierId": "deep_graduation",
+      "currencyId": "karma_shard",
+      "cumulativeDue": 428,
+      "actualPaidThroughC09": 238,
+      "remainingUnpaid": 190,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW03(20/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 190
+    },
+    {
+      "tierId": "deep_graduation",
+      "currencyId": "void_essence",
+      "cumulativeDue": 890,
+      "actualPaidThroughC09": 420,
+      "remainingUnpaid": 470,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW02(30/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 470
+    },
+    {
+      "tierId": "deep_graduation",
+      "currencyId": "true_self_mark",
+      "cumulativeDue": 166,
+      "actualPaidThroughC09": 63,
+      "remainingUnpaid": 103,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW04(2/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 103
+    },
+    {
+      "tierId": "deep_graduation",
+      "currencyId": "world_heart",
+      "cumulativeDue": 39,
+      "actualPaidThroughC09": 12,
+      "remainingUnpaid": 27,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW06(1/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 27
+    },
+    {
+      "tierId": "deep_graduation",
+      "currencyId": "transcend_mark",
+      "cumulativeDue": 97,
+      "actualPaidThroughC09": 34,
+      "remainingUnpaid": 63,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW06(1/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 63
+    },
+    {
+      "tierId": "full_collection",
+      "currencyId": "dao_origin",
+      "cumulativeDue": 272540,
+      "actualPaidThroughC09": 26680,
+      "remainingUnpaid": 245860,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW01(180/d) + RW04(100/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 245860
+    },
+    {
+      "tierId": "full_collection",
+      "currencyId": "primal_source",
+      "cumulativeDue": 4479,
+      "actualPaidThroughC09": 738,
+      "remainingUnpaid": 3741,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW05(8/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 3741
+    },
+    {
+      "tierId": "full_collection",
+      "currencyId": "time_crystal",
+      "cumulativeDue": 1068,
+      "actualPaidThroughC09": 208,
+      "remainingUnpaid": 860,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW03(20/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 860
+    },
+    {
+      "tierId": "full_collection",
+      "currencyId": "karma_shard",
+      "cumulativeDue": 1178,
+      "actualPaidThroughC09": 238,
+      "remainingUnpaid": 940,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW03(20/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 940
+    },
+    {
+      "tierId": "full_collection",
+      "currencyId": "void_essence",
+      "cumulativeDue": 2292,
+      "actualPaidThroughC09": 420,
+      "remainingUnpaid": 1872,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW02(30/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 1872
+    },
+    {
+      "tierId": "full_collection",
+      "currencyId": "true_self_mark",
+      "cumulativeDue": 456,
+      "actualPaidThroughC09": 63,
+      "remainingUnpaid": 393,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW04(2/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 393
+    },
+    {
+      "tierId": "full_collection",
+      "currencyId": "world_heart",
+      "cumulativeDue": 75,
+      "actualPaidThroughC09": 12,
+      "remainingUnpaid": 63,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW06(1/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 63
+    },
+    {
+      "tierId": "full_collection",
+      "currencyId": "transcend_mark",
+      "cumulativeDue": 159,
+      "actualPaidThroughC09": 34,
+      "remainingUnpaid": 125,
+      "currentInventoryAtC09End": 0,
+      "futureObtainableFromWorlds": "RW06(1/d) x WL1..WL10(2.0x)",
+      "remainingRealGapAfterInventory": 125
+    }
+  ],
+  "passed": true
+}

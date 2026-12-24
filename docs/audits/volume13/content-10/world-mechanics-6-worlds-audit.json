@@ -1,0 +1,86 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "count": 6,
+  "distinctMechanicsVerified": true,
+  "mechanics": [
+    {
+      "worldId": "RW01",
+      "mechanicId": "MECH_RW01_SPIRIT_VEIN_REVIVAL",
+      "corePillars": [
+        "灵脉修复",
+        "大道复苏",
+        "末法衰减"
+      ],
+      "operationalActionLabel": "重续灵脉与抑制末法衰减",
+      "metricKey": "spiritVeinIntegrity",
+      "targetThreshold": 100,
+      "stabilizationEffect": "衰减系数归零，大道精华日产稳定达 180×WL"
+    },
+    {
+      "worldId": "RW02",
+      "mechanicId": "MECH_RW02_ETERNAL_NIGHT_ORDER",
+      "corePillars": [
+        "永夜秩序",
+        "虚无侵蚀",
+        "稳定守护"
+      ],
+      "operationalActionLabel": "建立永夜灯塔抵御虚无侵蚀",
+      "metricKey": "nightOrderStability",
+      "targetThreshold": 100,
+      "stabilizationEffect": "虚无侵蚀封锁，虚无精华日产稳定达 30×WL"
+    },
+    {
+      "worldId": "RW03",
+      "mechanicId": "MECH_RW03_REINCARNATION_CLOSURE",
+      "corePillars": [
+        "轮回闭合",
+        "岁月稳定",
+        "因果修复"
+      ],
+      "operationalActionLabel": "闭合百世轮回环与校准岁月流速",
+      "metricKey": "reincarnationLoopClosure",
+      "targetThreshold": 100,
+      "stabilizationEffect": "百世因果闭合，岁月结晶 20 + 因果碎片 20×WL"
+    },
+    {
+      "worldId": "RW04",
+      "mechanicId": "MECH_RW04_MYRIAD_LIFE_REVIVAL",
+      "corePillars": [
+        "生命复苏",
+        "众生秩序",
+        "真我守护"
+      ],
+      "operationalActionLabel": "唤醒万灵火种与护持众生真我",
+      "metricKey": "lifeRevivalIndex",
+      "targetThreshold": 100,
+      "stabilizationEffect": "众生真我共鸣，大道精华 100 + 真我印记 2×WL"
+    },
+    {
+      "worldId": "RW05",
+      "mechanicId": "MECH_RW05_DAO_SPACE_REBUILD",
+      "corePillars": [
+        "空间重建",
+        "规则恢复",
+        "大道结构"
+      ],
+      "operationalActionLabel": "重构无道遗世空间骨架与规则锚",
+      "metricKey": "daoStructureIntegrity",
+      "targetThreshold": 100,
+      "stabilizationEffect": "空间规则闭环，原初道源日产稳定达 8×WL"
+    },
+    {
+      "worldId": "RW06",
+      "mechanicId": "MECH_RW06_PRIMAL_EVOLUTION",
+      "corePillars": [
+        "原初演化",
+        "本源稳定",
+        "独立世界生成"
+      ],
+      "operationalActionLabel": "驱动原初本源演化生成独立新界",
+      "metricKey": "primalGenesisStability",
+      "targetThreshold": 100,
+      "stabilizationEffect": "独立新界成型，世界之心 1 + 超脱印记 1×WL"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "frozenCosts": {
+    "RW01": {
+      "dao_origin": 600,
+      "primal_source": 20
+    },
+    "RW02": {
+      "dao_origin": 800,
+      "primal_source": 30,
+      "void_essence": 100
+    },
+    "RW03": {
+      "dao_origin": 1000,
+      "primal_source": 40,
+      "karma_shard": 120,
+      "time_crystal": 80
+    },
+    "RW04": {
+      "dao_origin": 1200,
+      "primal_source": 50,
+      "true_self_mark": 15,
+      "world_heart": 1
+    },
+    "RW05": {
+      "dao_origin": 1500,
+      "primal_source": 60,
+      "void_essence": 150,
+      "world_heart": 2
+    },
+    "RW06": {
+      "dao_origin": 2500,
+      "primal_source": 100,
+      "true_self_mark": 25,
+      "world_heart": 4,
+      "transcend_mark": 8
+    }
+  },
+  "atomicRollbackVerified": true,
+  "duplicateTxIdempotent": true
+}

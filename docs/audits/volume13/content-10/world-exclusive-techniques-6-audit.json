@@ -1,0 +1,75 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "count": 6,
+  "totalFormalTechniquesBudget": 36,
+  "withinBudget": true,
+  "techniques": [
+    {
+      "techniqueId": "TECH-04",
+      "worldId": "RW01",
+      "displayName": "末法长生诀",
+      "frozenRegistryName": "独断诸世经",
+      "daoId": "DAO-01",
+      "tier": "C4",
+      "includedIn36FormalTechniques": true,
+      "fullMasteryDaoOriginCost": 2400,
+      "combatBonusPct": 8
+    },
+    {
+      "techniqueId": "TECH-08",
+      "worldId": "RW02",
+      "displayName": "永夜长明诀",
+      "frozenRegistryName": "永恒造化经",
+      "daoId": "DAO-02",
+      "tier": "C4",
+      "includedIn36FormalTechniques": true,
+      "fullMasteryDaoOriginCost": 2400,
+      "combatBonusPct": 8
+    },
+    {
+      "techniqueId": "TECH-12",
+      "worldId": "RW03",
+      "displayName": "百世归一诀",
+      "frozenRegistryName": "寂灭超脱经",
+      "daoId": "DAO-03",
+      "tier": "C4",
+      "includedIn36FormalTechniques": true,
+      "fullMasteryDaoOriginCost": 2400,
+      "combatBonusPct": 8
+    },
+    {
+      "techniqueId": "TECH-16",
+      "worldId": "RW04",
+      "displayName": "万灵复苏诀",
+      "frozenRegistryName": "永恒无岁经",
+      "daoId": "DAO-04",
+      "tier": "C4",
+      "includedIn36FormalTechniques": true,
+      "fullMasteryDaoOriginCost": 2400,
+      "combatBonusPct": 8
+    },
+    {
+      "techniqueId": "TECH-20",
+      "worldId": "RW05",
+      "displayName": "无道归元诀",
+      "frozenRegistryName": "界外超脱经",
+      "daoId": "DAO-05",
+      "tier": "C4",
+      "includedIn36FormalTechniques": true,
+      "fullMasteryDaoOriginCost": 2400,
+      "combatBonusPct": 8
+    },
+    {
+      "techniqueId": "TECH-24",
+      "worldId": "RW06",
+      "displayName": "原初演世经",
+      "frozenRegistryName": "无因永恒经",
+      "daoId": "DAO-06",
+      "tier": "C4",
+      "includedIn36FormalTechniques": true,
+      "fullMasteryDaoOriginCost": 2400,
+      "combatBonusPct": 10
+    }
+  ]
+}

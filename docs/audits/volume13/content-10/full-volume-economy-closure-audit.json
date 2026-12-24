@@ -1,0 +1,53 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "budgets": {
+    "normal_graduation": {
+      "dao_origin": 26680,
+      "primal_source": 738,
+      "time_crystal": 208,
+      "karma_shard": 238,
+      "void_essence": 420,
+      "true_self_mark": 63,
+      "world_heart": 12,
+      "transcend_mark": 34,
+      "copper_fee": 185000
+    },
+    "hidden_ending": {
+      "dao_origin": 38450,
+      "primal_source": 866,
+      "time_crystal": 268,
+      "karma_shard": 298,
+      "void_essence": 510,
+      "true_self_mark": 87,
+      "world_heart": 16,
+      "transcend_mark": 42,
+      "copper_fee": 285000
+    },
+    "deep_graduation": {
+      "dao_origin": 76780,
+      "primal_source": 1486,
+      "time_crystal": 398,
+      "karma_shard": 428,
+      "void_essence": 890,
+      "true_self_mark": 166,
+      "world_heart": 39,
+      "transcend_mark": 97,
+      "copper_fee": 637000
+    },
+    "full_collection": {
+      "dao_origin": 272540,
+      "primal_source": 4479,
+      "time_crystal": 1068,
+      "karma_shard": 1178,
+      "void_essence": 2292,
+      "true_self_mark": 456,
+      "world_heart": 75,
+      "transcend_mark": 159,
+      "copper_fee": 1840000
+    }
+  },
+  "e072ActualPaidDaoOrigin": 0,
+  "mainlineNonCircular": true,
+  "allTiersReachable": true
+}

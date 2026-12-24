@@ -1,0 +1,175 @@
+{
+  "stage": "XIII-CONTENT-10-PHASE-A",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "events": [
+    {
+      "bossId": "HC01",
+      "mapId": "XIII-H01",
+      "mechanicId": "HM_H01_CRACK_ECHO",
+      "effectType": "TRUE_DMG_RESONANCE",
+      "triggerEvent": "EV_MECH_H01_70PCT",
+      "requiredCounter": "A01_ORDER_SEAL",
+      "correctCounterOutcome": {
+        "damageReductionPct": 75,
+        "bonusEnergy": 10,
+        "ttkDeltaSec": -28
+      },
+      "wrongCounterOutcome": {
+        "bossShieldPct": 12,
+        "playerDotPct": 18,
+        "ttkDeltaSec": 34
+      },
+      "mapName": "荒天帝道场",
+      "sharedCombatFrameworkPreserved": true,
+      "killableCanonicalEmperorBody": false
+    },
+    {
+      "bossId": "HC02",
+      "mapId": "XIII-H02",
+      "mechanicId": "HM_H02_SILENT_DECAY",
+      "effectType": "HEAL_SUPPRESSION",
+      "triggerEvent": "EV_MECH_H02_65PCT",
+      "requiredCounter": "A02_TIME_STASIS",
+      "correctCounterOutcome": {
+        "healRestoredPct": 100,
+        "bonusEnergy": 10,
+        "ttkDeltaSec": -24
+      },
+      "wrongCounterOutcome": {
+        "bossHealPct": 6,
+        "playerHastePenaltyPct": 25,
+        "ttkDeltaSec": 38
+      },
+      "mapName": "天帝故土",
+      "sharedCombatFrameworkPreserved": true,
+      "killableCanonicalEmperorBody": false
+    },
+    {
+      "bossId": "HC03",
+      "mapId": "XIII-H03",
+      "mechanicId": "HM_H03_DAO_SHATTER",
+      "effectType": "ARMOR_FRACTURE",
+      "triggerEvent": "EV_MECH_H03_60PCT",
+      "requiredCounter": "A03_CAUSAL_CUT",
+      "correctCounterOutcome": {
+        "armorPreservedPct": 100,
+        "bonusEnergy": 10,
+        "ttkDeltaSec": -30
+      },
+      "wrongCounterOutcome": {
+        "playerDefBreakPct": 40,
+        "bossBurstMult": 1.45,
+        "ttkDeltaSec": 42
+      },
+      "mapName": "楚天帝轮回地",
+      "sharedCombatFrameworkPreserved": true,
+      "killableCanonicalEmperorBody": false
+    },
+    {
+      "bossId": "HC04",
+      "mapId": "XIII-H04",
+      "mechanicId": "HM_H04_VOID_COLLAPSE",
+      "effectType": "NULL_FIELD_DRAIN",
+      "triggerEvent": "EV_MECH_H04_55PCT",
+      "requiredCounter": "A04_SPACE_ANCHOR",
+      "correctCounterOutcome": {
+        "drainNegatedPct": 100,
+        "bonusEnergy": 10,
+        "ttkDeltaSec": -26
+      },
+      "wrongCounterOutcome": {
+        "energyDrain": 20,
+        "bossBarrierPct": 15,
+        "ttkDeltaSec": 45
+      },
+      "mapName": "三帝论道之地",
+      "sharedCombatFrameworkPreserved": true,
+      "killableCanonicalEmperorBody": false
+    },
+    {
+      "bossId": "HC05",
+      "mapId": "XIII-H05",
+      "mechanicId": "HM_H05_TIME_REVERSAL",
+      "effectType": "HP_ROLLBACK_PULSE",
+      "triggerEvent": "EV_MECH_H05_50PCT",
+      "requiredCounter": "A05_CYCLE_LOCK",
+      "correctCounterOutcome": {
+        "rollbackCancelled": true,
+        "bonusEnergy": 10,
+        "ttkDeltaSec": -32
+      },
+      "wrongCounterOutcome": {
+        "bossHpRestorePct": 10,
+        "cooldownExtendSec": 3,
+        "ttkDeltaSec": 48
+      },
+      "mapName": "石罐原初秘境",
+      "sharedCombatFrameworkPreserved": true,
+      "killableCanonicalEmperorBody": false
+    },
+    {
+      "bossId": "HC06",
+      "mapId": "XIII-H06",
+      "mechanicId": "HM_H06_KARMA_BIND",
+      "effectType": "REFLECT_SHACKLE",
+      "triggerEvent": "EV_MECH_H06_45PCT",
+      "requiredCounter": "A06_ORIGIN_PURGE",
+      "correctCounterOutcome": {
+        "reflectDispelled": true,
+        "bonusEnergy": 10,
+        "ttkDeltaSec": -25
+      },
+      "wrongCounterOutcome": {
+        "reflectPct": 22,
+        "bossDmgUpPct": 20,
+        "ttkDeltaSec": 39
+      },
+      "mapName": "铜棺三世梦境",
+      "sharedCombatFrameworkPreserved": true,
+      "killableCanonicalEmperorBody": false
+    },
+    {
+      "bossId": "HC07",
+      "mapId": "XIII-H07",
+      "mechanicId": "HM_H07_MIRROR_TRIAL",
+      "effectType": "CLONE_DESYNC",
+      "triggerEvent": "EV_MECH_H07_40PCT",
+      "requiredCounter": "A07_TRUESELF_WAKE",
+      "correctCounterOutcome": {
+        "cloneShattered": true,
+        "bonusEnergy": 10,
+        "ttkDeltaSec": -29
+      },
+      "wrongCounterOutcome": {
+        "dmgSplitPenaltyPct": 35,
+        "bossEvasionPct": 20,
+        "ttkDeltaSec": 44
+      },
+      "mapName": "无名者的故乡",
+      "sharedCombatFrameworkPreserved": true,
+      "killableCanonicalEmperorBody": false
+    },
+    {
+      "bossId": "HC08",
+      "mapId": "XIII-H08",
+      "mechanicId": "HM_H08_EMPEROR_IMPRINT",
+      "effectType": "THREE_EMPEROR_TEST",
+      "triggerEvent": "EV_MECH_H08_35PCT",
+      "requiredCounter": "SEVEN_AUTHORITY_SYNC",
+      "correctCounterOutcome": {
+        "imprintPassed": true,
+        "bonusEnergy": 15,
+        "ttkDeltaSec": -35
+      },
+      "wrongCounterOutcome": {
+        "bossShieldPct": 18,
+        "playerBurstSuppressPct": 30,
+        "ttkDeltaSec": 52
+      },
+      "mapName": "万古长生殿",
+      "sharedCombatFrameworkPreserved": true,
+      "killableCanonicalEmperorBody": false
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,7 @@
+world_id,dao_origin,primal_source,world_heart,transcend_mark,payback_days_wl1,payback_days_wl10
+RW01,600,20,0,0,0,0
+RW02,800,30,0,0,0,0
+RW03,1000,40,0,0,0,0
+RW04,1200,50,1,0,0,0
+RW05,1500,60,2,0,0,0
+RW06,2500,100,4,8,0,0

@@ -1,0 +1,1913 @@
+{
+  "description": "All 6 Reconstructed Worlds evolved to WL10 (2.00x)",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "volume13": {
+    "schemaVersion": 1,
+    "stateRevision": 222,
+    "unlocked": true,
+    "realmStage": "T12",
+    "authorityTier": "Q12",
+    "daoExp": "0",
+    "daoExpReserve": "0",
+    "daoFruit": 300,
+    "breakthroughHistory": [],
+    "currencies": {
+      "dao_origin": 319800,
+      "primal_source": 7550,
+      "time_crystal": 2420,
+      "karma_shard": 2380,
+      "void_essence": 4250,
+      "true_self_mark": 760,
+      "world_heart": 29,
+      "transcend_mark": 192
+    },
+    "permanentClaims": {
+      "uniqueExplore": [],
+      "questOneTime": [
+        "EV_THREE_EMPERORS_LEGACY",
+        "EV_PRIMAL_CORE_RESEARCH"
+      ],
+      "proofReward": [],
+      "breakthroughReward": [],
+      "bossFirstClear": [
+        "FB01",
+        "RW01",
+        "RW02",
+        "RW03",
+        "RW04",
+        "RW05",
+        "RW06"
+      ],
+      "steleReward": [],
+      "endingReward": [],
+      "worldFirstReconstruct": [
+        "RW01",
+        "RW02",
+        "RW03",
+        "RW04",
+        "RW05",
+        "RW06"
+      ],
+      "authUnifyCert": false,
+      "firstClearClaims": [
+        "FB01",
+        "RW01",
+        "RW02",
+        "RW03",
+        "RW04",
+        "RW05",
+        "RW06"
+      ]
+    },
+    "repeatableReplayGuard": {
+      "monotonicSeqBySource": {},
+      "settledCyclesBySource": {},
+      "settledTimeBoundaryBySource": {},
+      "completedTaskInstances": {}
+    },
+    "completionRecords": {
+      "EV_XIII_30_INVESTIGATION": {
+        "eventId": "EV_XIII_30_INVESTIGATION",
+        "verifiedAt": 1760000000000,
+        "source": "TEST_FIXTURE"
+      },
+      "EV_FB01_FIRST_CLEAR": {
+        "eventId": "EV_FB01_FIRST_CLEAR",
+        "verifiedAt": 1760000000000,
+        "source": "TEST_FIXTURE"
+      },
+      "EV_THREE_EMPERORS_LEGACY": {
+        "eventId": "EV_THREE_EMPERORS_LEGACY",
+        "verifiedAt": 1760000000000,
+        "source": "TEST_FIXTURE"
+      },
+      "EV_PRIMAL_CORE_RESEARCH": {
+        "eventId": "EV_PRIMAL_CORE_RESEARCH",
+        "verifiedAt": 1760000000000,
+        "source": "TEST_FIXTURE"
+      },
+      "EV_WORLD_BOSS_RW01": {
+        "eventId": "EV_WORLD_BOSS_RW01",
+        "completionId": "comp_wb_RW01_1760000000000_boss_RW01",
+        "sourceSystem": "TRIAL_COMBAT_FUTURE",
+        "sourceContentId": "RW01",
+        "completionStatus": "COMPLETED",
+        "prereqsSatisfied": true,
+        "txId": "1760000000000_boss_RW01_d14",
+        "saveRevision": 27,
+        "claimStatus": "UNCLAIMED",
+        "openStatus": "OPEN",
+        "recordedAt": "audit_ws5_RW01100000",
+        "fixtureIssued": false
+      },
+      "EV_WORLD_BOSS_RW02": {
+        "eventId": "EV_WORLD_BOSS_RW02",
+        "completionId": "comp_wb_RW02_1760000000000_boss_RW02",
+        "sourceSystem": "TRIAL_COMBAT_FUTURE",
+        "sourceContentId": "RW02",
+        "completionStatus": "COMPLETED",
+        "prereqsSatisfied": true,
+        "txId": "1760000000000_boss_RW02_d14",
+        "saveRevision": 55,
+        "claimStatus": "UNCLAIMED",
+        "openStatus": "OPEN",
+        "recordedAt": "audit_ws5_RW02100000",
+        "fixtureIssued": false
+      },
+      "EV_WORLD_BOSS_RW03": {
+        "eventId": "EV_WORLD_BOSS_RW03",
+        "completionId": "comp_wb_RW03_1760000000000_boss_RW03",
+        "sourceSystem": "TRIAL_COMBAT_FUTURE",
+        "sourceContentId": "RW03",
+        "completionStatus": "COMPLETED",
+        "prereqsSatisfied": true,
+        "txId": "1760000000000_boss_RW03_d14",
+        "saveRevision": 83,
+        "claimStatus": "UNCLAIMED",
+        "openStatus": "OPEN",
+        "recordedAt": "audit_ws5_RW03100000",
+        "fixtureIssued": false
+      },
+      "EV_WORLD_BOSS_RW04": {
+        "eventId": "EV_WORLD_BOSS_RW04",
+        "completionId": "comp_wb_RW04_1760000000000_boss_RW04",
+        "sourceSystem": "TRIAL_COMBAT_FUTURE",
+        "sourceContentId": "RW04",
+        "completionStatus": "COMPLETED",
+        "prereqsSatisfied": true,
+        "txId": "1760000000000_boss_RW04_d14",
+        "saveRevision": 111,
+        "claimStatus": "UNCLAIMED",
+        "openStatus": "OPEN",
+        "recordedAt": "audit_ws5_RW04100000",
+        "fixtureIssued": false
+      },
+      "EV_WORLD_BOSS_RW05": {
+        "eventId": "EV_WORLD_BOSS_RW05",
+        "completionId": "comp_wb_RW05_1760000000000_boss_RW05",
+        "sourceSystem": "TRIAL_COMBAT_FUTURE",
+        "sourceContentId": "RW05",
+        "completionStatus": "COMPLETED",
+        "prereqsSatisfied": true,
+        "txId": "1760000000000_boss_RW05_d14",
+        "saveRevision": 139,
+        "claimStatus": "UNCLAIMED",
+        "openStatus": "OPEN",
+        "recordedAt": "audit_ws5_RW05100000",
+        "fixtureIssued": false
+      },
+      "EV_WORLD_BOSS_RW06": {
+        "eventId": "EV_WORLD_BOSS_RW06",
+        "completionId": "comp_wb_RW06_1760000000000_boss_RW06",
+        "sourceSystem": "TRIAL_COMBAT_FUTURE",
+        "sourceContentId": "RW06",
+        "completionStatus": "COMPLETED",
+        "prereqsSatisfied": true,
+        "txId": "1760000000000_boss_RW06_d14",
+        "saveRevision": 167,
+        "claimStatus": "UNCLAIMED",
+        "openStatus": "OPEN",
+        "recordedAt": "audit_ws5_RW06100000",
+        "fixtureIssued": false
+      }
+    },
+    "pendingCommitGuard": null,
+    "txReplayLog": [
+      {
+        "txId": "1760000000000_startup_RW01",
+        "actionType": "WORLD_STARTUP_COST_RW01",
+        "timestamp": "audit_ws5_RW01",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_1",
+        "actionType": "WORLD_ACT_RW01_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW011000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_2",
+        "actionType": "WORLD_ACT_RW01_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW012000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_3",
+        "actionType": "WORLD_ACT_RW01_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW013000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_4",
+        "actionType": "WORLD_ACT_RW01_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW014000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_5",
+        "actionType": "WORLD_ACT_RW01_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW015000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_6",
+        "actionType": "WORLD_ACT_RW01_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW016000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_7",
+        "actionType": "WORLD_ACT_RW01_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW017000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_8",
+        "actionType": "WORLD_ACT_RW01_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW018000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_9",
+        "actionType": "WORLD_ACT_RW01_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW019000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_10",
+        "actionType": "WORLD_ACT_RW01_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW0110000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_11",
+        "actionType": "WORLD_ACT_RW01_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0111000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_12",
+        "actionType": "WORLD_ACT_RW01_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0112000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_13",
+        "actionType": "WORLD_ACT_RW01_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0113000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_14",
+        "actionType": "WORLD_ACT_RW01_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0114000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_15",
+        "actionType": "WORLD_ACT_RW01_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0115000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_16",
+        "actionType": "WORLD_ACT_RW01_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0116000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_17",
+        "actionType": "WORLD_ACT_RW01_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0117000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_18",
+        "actionType": "WORLD_ACT_RW01_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0118000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_19",
+        "actionType": "WORLD_ACT_RW01_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0119000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_20",
+        "actionType": "WORLD_ACT_RW01_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0120000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_21",
+        "actionType": "WORLD_ACT_RW01_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0121000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_22",
+        "actionType": "WORLD_ACT_RW01_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0122000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_23",
+        "actionType": "WORLD_ACT_RW01_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0123000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_24",
+        "actionType": "WORLD_ACT_RW01_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0124000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW01_25",
+        "actionType": "WORLD_ACT_RW01_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0125000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_boss_RW01_d14",
+        "actionType": "V13_RECORD_COMPLETION:EV_WORLD_BOSS_RW01",
+        "timestamp": "audit_ws5_RW01100000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_boss_RW01",
+        "actionType": "WORLD_BOSS_CLEAR_RW01",
+        "timestamp": "audit_ws5_RW01100000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_startup_RW02",
+        "actionType": "WORLD_STARTUP_COST_RW02",
+        "timestamp": "audit_ws5_RW02",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_1",
+        "actionType": "WORLD_ACT_RW02_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW021000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_2",
+        "actionType": "WORLD_ACT_RW02_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW022000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_3",
+        "actionType": "WORLD_ACT_RW02_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW023000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_4",
+        "actionType": "WORLD_ACT_RW02_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW024000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_5",
+        "actionType": "WORLD_ACT_RW02_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW025000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_6",
+        "actionType": "WORLD_ACT_RW02_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW026000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_7",
+        "actionType": "WORLD_ACT_RW02_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW027000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_8",
+        "actionType": "WORLD_ACT_RW02_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW028000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_9",
+        "actionType": "WORLD_ACT_RW02_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW029000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_10",
+        "actionType": "WORLD_ACT_RW02_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW0210000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_11",
+        "actionType": "WORLD_ACT_RW02_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0211000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_12",
+        "actionType": "WORLD_ACT_RW02_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0212000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_13",
+        "actionType": "WORLD_ACT_RW02_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0213000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_14",
+        "actionType": "WORLD_ACT_RW02_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0214000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_15",
+        "actionType": "WORLD_ACT_RW02_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0215000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_16",
+        "actionType": "WORLD_ACT_RW02_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0216000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_17",
+        "actionType": "WORLD_ACT_RW02_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0217000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_18",
+        "actionType": "WORLD_ACT_RW02_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0218000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_19",
+        "actionType": "WORLD_ACT_RW02_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0219000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_20",
+        "actionType": "WORLD_ACT_RW02_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0220000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_21",
+        "actionType": "WORLD_ACT_RW02_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0221000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_22",
+        "actionType": "WORLD_ACT_RW02_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0222000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_23",
+        "actionType": "WORLD_ACT_RW02_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0223000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_24",
+        "actionType": "WORLD_ACT_RW02_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0224000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW02_25",
+        "actionType": "WORLD_ACT_RW02_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0225000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_boss_RW02_d14",
+        "actionType": "V13_RECORD_COMPLETION:EV_WORLD_BOSS_RW02",
+        "timestamp": "audit_ws5_RW02100000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_boss_RW02",
+        "actionType": "WORLD_BOSS_CLEAR_RW02",
+        "timestamp": "audit_ws5_RW02100000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_startup_RW03",
+        "actionType": "WORLD_STARTUP_COST_RW03",
+        "timestamp": "audit_ws5_RW03",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_1",
+        "actionType": "WORLD_ACT_RW03_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW031000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_2",
+        "actionType": "WORLD_ACT_RW03_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW032000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_3",
+        "actionType": "WORLD_ACT_RW03_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW033000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_4",
+        "actionType": "WORLD_ACT_RW03_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW034000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_5",
+        "actionType": "WORLD_ACT_RW03_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW035000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_6",
+        "actionType": "WORLD_ACT_RW03_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW036000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_7",
+        "actionType": "WORLD_ACT_RW03_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW037000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_8",
+        "actionType": "WORLD_ACT_RW03_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW038000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_9",
+        "actionType": "WORLD_ACT_RW03_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW039000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_10",
+        "actionType": "WORLD_ACT_RW03_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW0310000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_11",
+        "actionType": "WORLD_ACT_RW03_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0311000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_12",
+        "actionType": "WORLD_ACT_RW03_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0312000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_13",
+        "actionType": "WORLD_ACT_RW03_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0313000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_14",
+        "actionType": "WORLD_ACT_RW03_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0314000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_15",
+        "actionType": "WORLD_ACT_RW03_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0315000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_16",
+        "actionType": "WORLD_ACT_RW03_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0316000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_17",
+        "actionType": "WORLD_ACT_RW03_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0317000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_18",
+        "actionType": "WORLD_ACT_RW03_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0318000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_19",
+        "actionType": "WORLD_ACT_RW03_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0319000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_20",
+        "actionType": "WORLD_ACT_RW03_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0320000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_21",
+        "actionType": "WORLD_ACT_RW03_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0321000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_22",
+        "actionType": "WORLD_ACT_RW03_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0322000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_23",
+        "actionType": "WORLD_ACT_RW03_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0323000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_24",
+        "actionType": "WORLD_ACT_RW03_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0324000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW03_25",
+        "actionType": "WORLD_ACT_RW03_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0325000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_boss_RW03_d14",
+        "actionType": "V13_RECORD_COMPLETION:EV_WORLD_BOSS_RW03",
+        "timestamp": "audit_ws5_RW03100000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_boss_RW03",
+        "actionType": "WORLD_BOSS_CLEAR_RW03",
+        "timestamp": "audit_ws5_RW03100000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_startup_RW04",
+        "actionType": "WORLD_STARTUP_COST_RW04",
+        "timestamp": "audit_ws5_RW04",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_1",
+        "actionType": "WORLD_ACT_RW04_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW041000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_2",
+        "actionType": "WORLD_ACT_RW04_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW042000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_3",
+        "actionType": "WORLD_ACT_RW04_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW043000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_4",
+        "actionType": "WORLD_ACT_RW04_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW044000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_5",
+        "actionType": "WORLD_ACT_RW04_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW045000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_6",
+        "actionType": "WORLD_ACT_RW04_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW046000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_7",
+        "actionType": "WORLD_ACT_RW04_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW047000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_8",
+        "actionType": "WORLD_ACT_RW04_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW048000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_9",
+        "actionType": "WORLD_ACT_RW04_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW049000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_10",
+        "actionType": "WORLD_ACT_RW04_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW0410000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_11",
+        "actionType": "WORLD_ACT_RW04_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0411000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_12",
+        "actionType": "WORLD_ACT_RW04_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0412000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_13",
+        "actionType": "WORLD_ACT_RW04_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0413000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_14",
+        "actionType": "WORLD_ACT_RW04_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0414000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_15",
+        "actionType": "WORLD_ACT_RW04_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0415000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_16",
+        "actionType": "WORLD_ACT_RW04_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0416000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_17",
+        "actionType": "WORLD_ACT_RW04_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0417000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_18",
+        "actionType": "WORLD_ACT_RW04_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0418000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_19",
+        "actionType": "WORLD_ACT_RW04_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0419000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_20",
+        "actionType": "WORLD_ACT_RW04_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0420000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_21",
+        "actionType": "WORLD_ACT_RW04_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0421000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_22",
+        "actionType": "WORLD_ACT_RW04_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0422000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_23",
+        "actionType": "WORLD_ACT_RW04_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0423000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_24",
+        "actionType": "WORLD_ACT_RW04_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0424000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW04_25",
+        "actionType": "WORLD_ACT_RW04_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0425000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_boss_RW04_d14",
+        "actionType": "V13_RECORD_COMPLETION:EV_WORLD_BOSS_RW04",
+        "timestamp": "audit_ws5_RW04100000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_boss_RW04",
+        "actionType": "WORLD_BOSS_CLEAR_RW04",
+        "timestamp": "audit_ws5_RW04100000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_startup_RW05",
+        "actionType": "WORLD_STARTUP_COST_RW05",
+        "timestamp": "audit_ws5_RW05",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_1",
+        "actionType": "WORLD_ACT_RW05_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW051000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_2",
+        "actionType": "WORLD_ACT_RW05_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW052000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_3",
+        "actionType": "WORLD_ACT_RW05_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW053000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_4",
+        "actionType": "WORLD_ACT_RW05_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW054000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_5",
+        "actionType": "WORLD_ACT_RW05_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW055000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_6",
+        "actionType": "WORLD_ACT_RW05_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW056000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_7",
+        "actionType": "WORLD_ACT_RW05_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW057000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_8",
+        "actionType": "WORLD_ACT_RW05_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW058000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_9",
+        "actionType": "WORLD_ACT_RW05_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW059000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_10",
+        "actionType": "WORLD_ACT_RW05_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW0510000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_11",
+        "actionType": "WORLD_ACT_RW05_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0511000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_12",
+        "actionType": "WORLD_ACT_RW05_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0512000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_13",
+        "actionType": "WORLD_ACT_RW05_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0513000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_14",
+        "actionType": "WORLD_ACT_RW05_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0514000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_15",
+        "actionType": "WORLD_ACT_RW05_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0515000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_16",
+        "actionType": "WORLD_ACT_RW05_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0516000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_17",
+        "actionType": "WORLD_ACT_RW05_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0517000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_18",
+        "actionType": "WORLD_ACT_RW05_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0518000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_19",
+        "actionType": "WORLD_ACT_RW05_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0519000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_20",
+        "actionType": "WORLD_ACT_RW05_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0520000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_21",
+        "actionType": "WORLD_ACT_RW05_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0521000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_22",
+        "actionType": "WORLD_ACT_RW05_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0522000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_23",
+        "actionType": "WORLD_ACT_RW05_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0523000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_24",
+        "actionType": "WORLD_ACT_RW05_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0524000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW05_25",
+        "actionType": "WORLD_ACT_RW05_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0525000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_boss_RW05_d14",
+        "actionType": "V13_RECORD_COMPLETION:EV_WORLD_BOSS_RW05",
+        "timestamp": "audit_ws5_RW05100000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_boss_RW05",
+        "actionType": "WORLD_BOSS_CLEAR_RW05",
+        "timestamp": "audit_ws5_RW05100000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_startup_RW06",
+        "actionType": "WORLD_STARTUP_COST_RW06",
+        "timestamp": "audit_ws5_RW06",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_1",
+        "actionType": "WORLD_ACT_RW06_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW061000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_2",
+        "actionType": "WORLD_ACT_RW06_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW062000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_3",
+        "actionType": "WORLD_ACT_RW06_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW063000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_4",
+        "actionType": "WORLD_ACT_RW06_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW064000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_5",
+        "actionType": "WORLD_ACT_RW06_WORLD_INVESTIGATION",
+        "timestamp": "audit_ws5_RW065000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_6",
+        "actionType": "WORLD_ACT_RW06_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW066000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_7",
+        "actionType": "WORLD_ACT_RW06_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW067000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_8",
+        "actionType": "WORLD_ACT_RW06_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW068000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_9",
+        "actionType": "WORLD_ACT_RW06_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW069000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_10",
+        "actionType": "WORLD_ACT_RW06_CIVILIZATION_SUPPORT",
+        "timestamp": "audit_ws5_RW0610000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_11",
+        "actionType": "WORLD_ACT_RW06_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0611000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_12",
+        "actionType": "WORLD_ACT_RW06_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0612000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_13",
+        "actionType": "WORLD_ACT_RW06_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0613000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_14",
+        "actionType": "WORLD_ACT_RW06_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0614000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_15",
+        "actionType": "WORLD_ACT_RW06_DAO_REPAIR",
+        "timestamp": "audit_ws5_RW0615000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_16",
+        "actionType": "WORLD_ACT_RW06_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0616000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_17",
+        "actionType": "WORLD_ACT_RW06_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0617000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_18",
+        "actionType": "WORLD_ACT_RW06_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0618000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_19",
+        "actionType": "WORLD_ACT_RW06_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0619000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_20",
+        "actionType": "WORLD_ACT_RW06_CAUSAL_CONVERGENCE",
+        "timestamp": "audit_ws5_RW0620000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_21",
+        "actionType": "WORLD_ACT_RW06_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0621000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_22",
+        "actionType": "WORLD_ACT_RW06_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0622000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_23",
+        "actionType": "WORLD_ACT_RW06_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0623000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_24",
+        "actionType": "WORLD_ACT_RW06_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0624000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_dev_RW06_25",
+        "actionType": "WORLD_ACT_RW06_LIFE_EVOLUTION",
+        "timestamp": "audit_ws5_RW0625000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_boss_RW06_d14",
+        "actionType": "V13_RECORD_COMPLETION:EV_WORLD_BOSS_RW06",
+        "timestamp": "audit_ws5_RW06100000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "1760000000000_boss_RW06",
+        "actionType": "WORLD_BOSS_CLEAR_RW06",
+        "timestamp": "audit_ws5_RW06100000",
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW01_2",
+        "actionType": "WORLD_WL_UPGRADE_RW01_WL2",
+        "timestamp": 1770003600000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW01_3",
+        "actionType": "WORLD_WL_UPGRADE_RW01_WL3",
+        "timestamp": 1770007200000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW01_4",
+        "actionType": "WORLD_WL_UPGRADE_RW01_WL4",
+        "timestamp": 1770010800000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW01_5",
+        "actionType": "WORLD_WL_UPGRADE_RW01_WL5",
+        "timestamp": 1770014400000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW01_6",
+        "actionType": "WORLD_WL_UPGRADE_RW01_WL6",
+        "timestamp": 1770018000000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW01_7",
+        "actionType": "WORLD_WL_UPGRADE_RW01_WL7",
+        "timestamp": 1770021600000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW01_8",
+        "actionType": "WORLD_WL_UPGRADE_RW01_WL8",
+        "timestamp": 1770025200000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW01_9",
+        "actionType": "WORLD_WL_UPGRADE_RW01_WL9",
+        "timestamp": 1770028800000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW01_10",
+        "actionType": "WORLD_WL_UPGRADE_RW01_WL10",
+        "timestamp": 1770032400000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW02_2",
+        "actionType": "WORLD_WL_UPGRADE_RW02_WL2",
+        "timestamp": 1770036000000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW02_3",
+        "actionType": "WORLD_WL_UPGRADE_RW02_WL3",
+        "timestamp": 1770039600000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW02_4",
+        "actionType": "WORLD_WL_UPGRADE_RW02_WL4",
+        "timestamp": 1770043200000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW02_5",
+        "actionType": "WORLD_WL_UPGRADE_RW02_WL5",
+        "timestamp": 1770046800000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW02_6",
+        "actionType": "WORLD_WL_UPGRADE_RW02_WL6",
+        "timestamp": 1770050400000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW02_7",
+        "actionType": "WORLD_WL_UPGRADE_RW02_WL7",
+        "timestamp": 1770054000000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW02_8",
+        "actionType": "WORLD_WL_UPGRADE_RW02_WL8",
+        "timestamp": 1770057600000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW02_9",
+        "actionType": "WORLD_WL_UPGRADE_RW02_WL9",
+        "timestamp": 1770061200000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW02_10",
+        "actionType": "WORLD_WL_UPGRADE_RW02_WL10",
+        "timestamp": 1770064800000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW03_2",
+        "actionType": "WORLD_WL_UPGRADE_RW03_WL2",
+        "timestamp": 1770068400000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW03_3",
+        "actionType": "WORLD_WL_UPGRADE_RW03_WL3",
+        "timestamp": 1770072000000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW03_4",
+        "actionType": "WORLD_WL_UPGRADE_RW03_WL4",
+        "timestamp": 1770075600000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW03_5",
+        "actionType": "WORLD_WL_UPGRADE_RW03_WL5",
+        "timestamp": 1770079200000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW03_6",
+        "actionType": "WORLD_WL_UPGRADE_RW03_WL6",
+        "timestamp": 1770082800000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW03_7",
+        "actionType": "WORLD_WL_UPGRADE_RW03_WL7",
+        "timestamp": 1770086400000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW03_8",
+        "actionType": "WORLD_WL_UPGRADE_RW03_WL8",
+        "timestamp": 1770090000000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW03_9",
+        "actionType": "WORLD_WL_UPGRADE_RW03_WL9",
+        "timestamp": 1770093600000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW03_10",
+        "actionType": "WORLD_WL_UPGRADE_RW03_WL10",
+        "timestamp": 1770097200000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW04_2",
+        "actionType": "WORLD_WL_UPGRADE_RW04_WL2",
+        "timestamp": 1770100800000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW04_3",
+        "actionType": "WORLD_WL_UPGRADE_RW04_WL3",
+        "timestamp": 1770104400000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW04_4",
+        "actionType": "WORLD_WL_UPGRADE_RW04_WL4",
+        "timestamp": 1770108000000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW04_5",
+        "actionType": "WORLD_WL_UPGRADE_RW04_WL5",
+        "timestamp": 1770111600000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW04_6",
+        "actionType": "WORLD_WL_UPGRADE_RW04_WL6",
+        "timestamp": 1770115200000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW04_7",
+        "actionType": "WORLD_WL_UPGRADE_RW04_WL7",
+        "timestamp": 1770118800000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW04_8",
+        "actionType": "WORLD_WL_UPGRADE_RW04_WL8",
+        "timestamp": 1770122400000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW04_9",
+        "actionType": "WORLD_WL_UPGRADE_RW04_WL9",
+        "timestamp": 1770126000000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW04_10",
+        "actionType": "WORLD_WL_UPGRADE_RW04_WL10",
+        "timestamp": 1770129600000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW05_2",
+        "actionType": "WORLD_WL_UPGRADE_RW05_WL2",
+        "timestamp": 1770133200000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW05_3",
+        "actionType": "WORLD_WL_UPGRADE_RW05_WL3",
+        "timestamp": 1770136800000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW05_4",
+        "actionType": "WORLD_WL_UPGRADE_RW05_WL4",
+        "timestamp": 1770140400000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW05_5",
+        "actionType": "WORLD_WL_UPGRADE_RW05_WL5",
+        "timestamp": 1770144000000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW05_6",
+        "actionType": "WORLD_WL_UPGRADE_RW05_WL6",
+        "timestamp": 1770147600000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW05_7",
+        "actionType": "WORLD_WL_UPGRADE_RW05_WL7",
+        "timestamp": 1770151200000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW05_8",
+        "actionType": "WORLD_WL_UPGRADE_RW05_WL8",
+        "timestamp": 1770154800000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW05_9",
+        "actionType": "WORLD_WL_UPGRADE_RW05_WL9",
+        "timestamp": 1770158400000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW05_10",
+        "actionType": "WORLD_WL_UPGRADE_RW05_WL10",
+        "timestamp": 1770162000000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW06_2",
+        "actionType": "WORLD_WL_UPGRADE_RW06_WL2",
+        "timestamp": 1770165600000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW06_3",
+        "actionType": "WORLD_WL_UPGRADE_RW06_WL3",
+        "timestamp": 1770169200000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW06_4",
+        "actionType": "WORLD_WL_UPGRADE_RW06_WL4",
+        "timestamp": 1770172800000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW06_5",
+        "actionType": "WORLD_WL_UPGRADE_RW06_WL5",
+        "timestamp": 1770176400000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW06_6",
+        "actionType": "WORLD_WL_UPGRADE_RW06_WL6",
+        "timestamp": 1770180000000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW06_7",
+        "actionType": "WORLD_WL_UPGRADE_RW06_WL7",
+        "timestamp": 1770183600000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW06_8",
+        "actionType": "WORLD_WL_UPGRADE_RW06_WL8",
+        "timestamp": 1770187200000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW06_9",
+        "actionType": "WORLD_WL_UPGRADE_RW06_WL9",
+        "timestamp": 1770190800000,
+        "outcome": "COMMITTED"
+      },
+      {
+        "txId": "tx_wl_up_RW06_10",
+        "actionType": "WORLD_WL_UPGRADE_RW06_WL10",
+        "timestamp": 1770194400000,
+        "outcome": "COMMITTED"
+      }
+    ],
+    "daosAndFusions": {
+      "daoLevels": {
+        "DAO-01": 10,
+        "DAO-02": 10,
+        "DAO-03": 10,
+        "DAO-04": 10,
+        "DAO-05": 10,
+        "DAO-06": 10,
+        "DAO-07": 10,
+        "DAO-08": 10,
+        "DAO-09": 10
+      },
+      "daoExpMap": {},
+      "daoInsights": {},
+      "clearedDaoTrials": [
+        "DAO-01",
+        "DAO-02",
+        "DAO-03",
+        "DAO-04",
+        "DAO-05",
+        "DAO-06",
+        "DAO-07",
+        "DAO-08",
+        "DAO-09"
+      ],
+      "unlockedBasicFusions": [],
+      "basicFusionLevels": {},
+      "unlockedAdvancedFusions": [],
+      "activeBuild": {
+        "primaryDaoId": null,
+        "secondaryDaoIds": [],
+        "fusionId": null
+      },
+      "buildPresets": []
+    },
+    "authoritiesAndProofs": {
+      "authorityLevels": {
+        "AUTH-01": 0,
+        "AUTH-02": 0,
+        "AUTH-03": 0,
+        "AUTH-04": 0,
+        "AUTH-05": 0,
+        "AUTH-06": 0,
+        "AUTH-07": 0
+      },
+      "unlockedAuthorities": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07"
+      ],
+      "a4QualifiedAuthorities": [],
+      "proofStates": {
+        "P01": "S3",
+        "P02": "S3",
+        "P03": "S3",
+        "P04": "S3",
+        "P05": "S3",
+        "P06": "S3",
+        "P07": "S3"
+      },
+      "unificationCertCompleted": false
+    },
+    "domainsState": {
+      "domainLevels": {
+        "DOM-01": 0,
+        "DOM-02": 0,
+        "DOM-03": 0
+      },
+      "activeDomainId": null
+    },
+    "worldExploration": {
+      "currentMapId": "XIII-32",
+      "currentWorldState": "present",
+      "unlockedAnchors": [],
+      "anchorLevels": {
+        "ANCHOR-01": 0,
+        "ANCHOR-02": 0,
+        "ANCHOR-03": 0,
+        "ANCHOR-04": 0
+      },
+      "clearedOfficialMaps": [
+        "XIII-01",
+        "XIII-02",
+        "XIII-03",
+        "XIII-04",
+        "XIII-05",
+        "XIII-06",
+        "XIII-07",
+        "XIII-08",
+        "XIII-09",
+        "XIII-10",
+        "XIII-11",
+        "XIII-12",
+        "XIII-13",
+        "XIII-14",
+        "XIII-15",
+        "XIII-16",
+        "XIII-17",
+        "XIII-18",
+        "XIII-19",
+        "XIII-20",
+        "XIII-21",
+        "XIII-22",
+        "XIII-23",
+        "XIII-24",
+        "XIII-25",
+        "XIII-26",
+        "XIII-27",
+        "XIII-28",
+        "XIII-29",
+        "XIII-30",
+        "XIII-31",
+        "XIII-32"
+      ],
+      "clearedHiddenMaps": [
+        "XIII-H01",
+        "XIII-H02",
+        "XIII-H03",
+        "XIII-H04",
+        "XIII-H05",
+        "XIII-H06",
+        "XIII-H07",
+        "XIII-H08"
+      ],
+      "exploredNodeIds": [],
+      "discoveredHiddenNodeIds": [],
+      "repeatableNodeCounts": {},
+      "automationStatus": "IDLE",
+      "pendingOnlineEventId": null
+    },
+    "causalTree": {
+      "unlockedNodeIds": [],
+      "branchStages": {
+        "CT-B01": 3,
+        "CT-B02": 3,
+        "CT-B03": 3,
+        "CT-B04": 3,
+        "CT-B05": 3,
+        "CT-B06": 3,
+        "CT-B07": 3
+      },
+      "formalChoices": {},
+      "projectionExploredChoices": {},
+      "claimedInheritances": []
+    },
+    "trueSelfAndSteles": {
+      "clearedTrialIds": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06"
+      ],
+      "unlockedResonances": {
+        "ST-01": 0,
+        "ST-02": 0,
+        "ST-03": 0,
+        "ST-04": 0,
+        "ST-05": 0,
+        "ST-06": 0,
+        "ST-07": 0,
+        "ST-08": 0,
+        "ST-09": 0,
+        "ST-10": 0,
+        "ST-11": 0,
+        "ST-12": 0,
+        "ST-13": 0
+      },
+      "steleLevels": {
+        "ST-01": 3,
+        "ST-02": 3,
+        "ST-03": 3,
+        "ST-04": 3,
+        "ST-05": 3,
+        "ST-06": 3,
+        "ST-07": 3,
+        "ST-08": 3,
+        "ST-09": 3,
+        "ST-10": 3,
+        "ST-11": 3,
+        "ST-12": 3,
+        "ST-13": 3
+      }
+    },
+    "reconstructedWorlds": {
+      "worlds": {
+        "RW01": {
+          "worldId": "RW01",
+          "completionStage": "WS5",
+          "worldEvolutionLevel": 10,
+          "role": "inactive",
+          "fiveDimMetrics": {
+            "spiritDensity": 100,
+            "lawStability": 100,
+            "timeFlow": 100,
+            "karmaHarmony": 100,
+            "originResonance": 100
+          }
+        },
+        "RW02": {
+          "worldId": "RW02",
+          "completionStage": "WS5",
+          "worldEvolutionLevel": 10,
+          "role": "inactive",
+          "fiveDimMetrics": {
+            "spiritDensity": 100,
+            "lawStability": 100,
+            "timeFlow": 100,
+            "karmaHarmony": 100,
+            "originResonance": 100
+          }
+        },
+        "RW03": {
+          "worldId": "RW03",
+          "completionStage": "WS5",
+          "worldEvolutionLevel": 10,
+          "role": "inactive",
+          "fiveDimMetrics": {
+            "spiritDensity": 100,
+            "lawStability": 100,
+            "timeFlow": 100,
+            "karmaHarmony": 100,
+            "originResonance": 100
+          }
+        },
+        "RW04": {
+          "worldId": "RW04",
+          "completionStage": "WS5",
+          "worldEvolutionLevel": 10,
+          "role": "inactive",
+          "fiveDimMetrics": {
+            "spiritDensity": 100,
+            "lawStability": 100,
+            "timeFlow": 100,
+            "karmaHarmony": 100,
+            "originResonance": 100
+          }
+        },
+        "RW05": {
+          "worldId": "RW05",
+          "completionStage": "WS5",
+          "worldEvolutionLevel": 10,
+          "role": "inactive",
+          "fiveDimMetrics": {
+            "spiritDensity": 100,
+            "lawStability": 100,
+            "timeFlow": 100,
+            "karmaHarmony": 100,
+            "originResonance": 100
+          }
+        },
+        "RW06": {
+          "worldId": "RW06",
+          "completionStage": "WS5",
+          "worldEvolutionLevel": 10,
+          "role": "inactive",
+          "fiveDimMetrics": {
+            "spiritDensity": 100,
+            "lawStability": 100,
+            "timeFlow": 100,
+            "karmaHarmony": 100,
+            "originResonance": 100
+          }
+        }
+      },
+      "worldSettlementState": {
+        "warehouseCapHours": 72,
+        "accumulatedHours": 0,
+        "lastSettledAt": null,
+        "pendingRewards": {}
+      },
+      "activeWorldId": "RW06",
+      "worldIndicators": {
+        "RW01": {
+          "stability": 100,
+          "prosperity": 100,
+          "daoIntegrity": 100,
+          "causalOrder": 100,
+          "lifeEvolution": 100
+        },
+        "RW02": {
+          "stability": 100,
+          "prosperity": 100,
+          "daoIntegrity": 100,
+          "causalOrder": 100,
+          "lifeEvolution": 100
+        },
+        "RW03": {
+          "stability": 100,
+          "prosperity": 100,
+          "daoIntegrity": 100,
+          "causalOrder": 100,
+          "lifeEvolution": 100
+        },
+        "RW04": {
+          "stability": 100,
+          "prosperity": 100,
+          "daoIntegrity": 100,
+          "causalOrder": 100,
+          "lifeEvolution": 100
+        },
+        "RW05": {
+          "stability": 100,
+          "prosperity": 100,
+          "daoIntegrity": 100,
+          "causalOrder": 100,
+          "lifeEvolution": 100
+        },
+        "RW06": {
+          "stability": 100,
+          "prosperity": 100,
+          "daoIntegrity": 100,
+          "causalOrder": 100,
+          "lifeEvolution": 100
+        }
+      },
+      "permanentActionRewardKeys": [
+        "RW01:stability:100",
+        "RW01:prosperity:100",
+        "RW01:daoIntegrity:100",
+        "RW01:causalOrder:100",
+        "RW01:lifeEvolution:100",
+        "RW02:stability:100",
+        "RW02:prosperity:100",
+        "RW02:daoIntegrity:100",
+        "RW02:causalOrder:100",
+        "RW02:lifeEvolution:100",
+        "RW03:stability:100",
+        "RW03:prosperity:100",
+        "RW03:daoIntegrity:100",
+        "RW03:causalOrder:100",
+        "RW03:lifeEvolution:100",
+        "RW04:stability:100",
+        "RW04:prosperity:100",
+        "RW04:daoIntegrity:100",
+        "RW04:causalOrder:100",
+        "RW04:lifeEvolution:100",
+        "RW05:stability:100",
+        "RW05:prosperity:100",
+        "RW05:daoIntegrity:100",
+        "RW05:causalOrder:100",
+        "RW05:lifeEvolution:100",
+        "RW06:stability:100",
+        "RW06:prosperity:100",
+        "RW06:daoIntegrity:100",
+        "RW06:causalOrder:100",
+        "RW06:lifeEvolution:100"
+      ],
+      "worldBossClearedIds": [
+        "RW01",
+        "RW02",
+        "RW03",
+        "RW04",
+        "RW05",
+        "RW06"
+      ],
+      "claimedWorldTechniqueIds": [
+        "TECH-04",
+        "TECH-08",
+        "TECH-12",
+        "TECH-16",
+        "TECH-20",
+        "TECH-24"
+      ]
+    },
+    "ringPolicyAndLegacyAscension": {
+      "activeV13PrimaryRingSlots": [],
+      "ascendedLegacyIds": [],
+      "activeLegacyAscensionIds": []
+    },
+    "endingsAndAchievements": {
+      "endingHistory": [
+        "transcend_all_worlds"
+      ],
+      "highestEnding": "transcend_all_worlds",
+      "unlockedAchievements": [],
+      "horizontalGrowth": {
+        "daoMastery": 0,
+        "authorityMastery": 0,
+        "worldExperience": 0,
+        "reconstructionMerit": 300,
+        "longevityFoundation": 0
+      }
+    },
+    "combatTransient": {
+      "activeBossId": null,
+      "fb01AttemptInstanceId": null,
+      "fb01Phase": null,
+      "fb01Paused": false,
+      "tempClearedAuthorityCount": 0,
+      "activeDomainAuraTicks": 0
+    },
+    "uiPreferences": {
+      "selectedAutoExploreStrategy": "balanced",
+      "activePanelTab": "overview",
+      "selectedPresetId": null,
+      "collapsedSections": []
+    }
+  }
+}

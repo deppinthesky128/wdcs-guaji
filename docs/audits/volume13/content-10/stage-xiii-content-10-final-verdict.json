@@ -1,0 +1,32 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "phaseAPassed": true,
+  "allPassed": true,
+  "failedGates": [],
+  "allowedFlags": {
+    "v13Content10RuntimeVerified": true,
+    "v13ReconstructedWorldsRuntimeVerified": true,
+    "v13AllEndingsRuntimeVerified": true,
+    "reconstructedWorldsUnactivated": false,
+    "eternalLongevityBlocked": false
+  },
+  "prohibitedFinalFlagsPreserved": {
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE"
+  },
+  "summaryMetrics": {
+    "v13GatesPass": 2111,
+    "v13GatesFail": 0,
+    "v12Closure": "7/7",
+    "saveSafetyPass": 17,
+    "historicalBaselinesPass": 1,
+    "wb108Passed": "108/108",
+    "open2562Rows": 2562,
+    "open2562ContentBlocked": 0,
+    "negativeControlsPassed": "50/50",
+    "browserDesktopPassed": true,
+    "browserMobilePassed": true
+  }
+}

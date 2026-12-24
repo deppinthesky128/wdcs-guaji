@@ -1,0 +1,109 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "count": 6,
+  "bosses": [
+    {
+      "bossId": "WB01",
+      "worldId": "RW01",
+      "name": "末法终焉化身",
+      "aliases": [
+        "boss_v13_wb01_dharma_end",
+        "WB01"
+      ],
+      "mechanicId": "WBM_01_DHARMA_WITHER",
+      "effectType": "MANA_AND_VEIN_DECAY",
+      "triggerEvent": "EV_WB01_PHASE_SHIFT",
+      "requiredCounter": "A01_ORDER_RESTORE",
+      "targetTtkMinSec": 120,
+      "targetTtkMaxSec": 300,
+      "correctCounterTtkReductionSec": 32,
+      "wrongCounterPenaltySec": 46
+    },
+    {
+      "bossId": "WB02",
+      "worldId": "RW02",
+      "name": "永夜界主",
+      "aliases": [
+        "boss_v13_wb02_eternal_night",
+        "WB02"
+      ],
+      "mechanicId": "WBM_02_ABYSSAL_ECLIPSE",
+      "effectType": "VOID_CORROSION_SHROUD",
+      "triggerEvent": "EV_WB02_PHASE_SHIFT",
+      "requiredCounter": "A04_SPACE_BEACON",
+      "targetTtkMinSec": 120,
+      "targetTtkMaxSec": 300,
+      "correctCounterTtkReductionSec": 28,
+      "wrongCounterPenaltySec": 44
+    },
+    {
+      "bossId": "WB03",
+      "worldId": "RW03",
+      "name": "百世宿命之灵",
+      "aliases": [
+        "boss_v13_wb03_hundred_lives",
+        "WB03"
+      ],
+      "mechanicId": "WBM_03_FATE_LOOP_REWIND",
+      "effectType": "CAUSAL_TIME_REWIND",
+      "triggerEvent": "EV_WB03_PHASE_SHIFT",
+      "requiredCounter": "A02_TIME_ANCHOR",
+      "targetTtkMinSec": 120,
+      "targetTtkMaxSec": 300,
+      "correctCounterTtkReductionSec": 35,
+      "wrongCounterPenaltySec": 50
+    },
+    {
+      "bossId": "WB04",
+      "worldId": "RW04",
+      "name": "万灵寂灭化身",
+      "aliases": [
+        "boss_v13_wb04_myriad_extinction",
+        "WB04"
+      ],
+      "mechanicId": "WBM_04_SOUL_EXTINCTION_WAVE",
+      "effectType": "LIFE_DRAIN_SUPPRESSION",
+      "triggerEvent": "EV_WB04_PHASE_SHIFT",
+      "requiredCounter": "A07_TRUESELF_AEGIS",
+      "targetTtkMinSec": 120,
+      "targetTtkMaxSec": 300,
+      "correctCounterTtkReductionSec": 30,
+      "wrongCounterPenaltySec": 48
+    },
+    {
+      "bossId": "WB05",
+      "worldId": "RW05",
+      "name": "无道界灵",
+      "aliases": [
+        "boss_v13_wb05_daoless_spirit",
+        "WB05"
+      ],
+      "mechanicId": "WBM_05_NULL_LAW_COLLAPSE",
+      "effectType": "RULE_NULLIFICATION",
+      "triggerEvent": "EV_WB05_PHASE_SHIFT",
+      "requiredCounter": "A06_ORIGIN_REWRITE",
+      "targetTtkMinSec": 120,
+      "targetTtkMaxSec": 300,
+      "correctCounterTtkReductionSec": 34,
+      "wrongCounterPenaltySec": 52
+    },
+    {
+      "bossId": "WB06",
+      "worldId": "RW06",
+      "name": "原初失序化身",
+      "aliases": [
+        "boss_v13_wb06_primal_disorder",
+        "WB06"
+      ],
+      "mechanicId": "WBM_06_GENESIS_CHAOS_STORM",
+      "effectType": "MULTI_LAW_DESYNC",
+      "triggerEvent": "EV_WB06_PHASE_SHIFT",
+      "requiredCounter": "SEVEN_AUTHORITY_HARMONY",
+      "targetTtkMinSec": 120,
+      "targetTtkMaxSec": 300,
+      "correctCounterTtkReductionSec": 38,
+      "wrongCounterPenaltySec": 56
+    }
+  ]
+}

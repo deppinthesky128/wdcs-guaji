@@ -1,0 +1,115 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "allSixCompleted": true,
+  "perWorld": [
+    {
+      "worldId": "RW01",
+      "name": "末法残界",
+      "ok": true,
+      "stageTrace": [
+        "WS0",
+        "WS1",
+        "WS2",
+        "WS3",
+        "WS4",
+        "WS5"
+      ],
+      "bossId": "WB01",
+      "bossVictory": true,
+      "bossTtkSec": 49,
+      "mechanicId": "MECH_RW01_SPIRIT_VEIN_REVIVAL",
+      "exclusiveTechniqueId": "TECH-04"
+    },
+    {
+      "worldId": "RW02",
+      "name": "永夜诸天",
+      "ok": true,
+      "stageTrace": [
+        "WS0",
+        "WS1",
+        "WS2",
+        "WS3",
+        "WS4",
+        "WS5"
+      ],
+      "bossId": "WB02",
+      "bossVictory": true,
+      "bossTtkSec": 49,
+      "mechanicId": "MECH_RW02_ETERNAL_NIGHT_ORDER",
+      "exclusiveTechniqueId": "TECH-08"
+    },
+    {
+      "worldId": "RW03",
+      "name": "百世轮回界",
+      "ok": true,
+      "stageTrace": [
+        "WS0",
+        "WS1",
+        "WS2",
+        "WS3",
+        "WS4",
+        "WS5"
+      ],
+      "bossId": "WB03",
+      "bossVictory": true,
+      "bossTtkSec": 49,
+      "mechanicId": "MECH_RW03_REINCARNATION_CLOSURE",
+      "exclusiveTechniqueId": "TECH-12"
+    },
+    {
+      "worldId": "RW04",
+      "name": "万灵寂灭界",
+      "ok": true,
+      "stageTrace": [
+        "WS0",
+        "WS1",
+        "WS2",
+        "WS3",
+        "WS4",
+        "WS5"
+      ],
+      "bossId": "WB04",
+      "bossVictory": true,
+      "bossTtkSec": 75,
+      "mechanicId": "MECH_RW04_MYRIAD_LIFE_REVIVAL",
+      "exclusiveTechniqueId": "TECH-16"
+    },
+    {
+      "worldId": "RW05",
+      "name": "无道遗世",
+      "ok": true,
+      "stageTrace": [
+        "WS0",
+        "WS1",
+        "WS2",
+        "WS3",
+        "WS4",
+        "WS5"
+      ],
+      "bossId": "WB05",
+      "bossVictory": true,
+      "bossTtkSec": 75,
+      "mechanicId": "MECH_RW05_DAO_SPACE_REBUILD",
+      "exclusiveTechniqueId": "TECH-20"
+    },
+    {
+      "worldId": "RW06",
+      "name": "原初新界",
+      "ok": true,
+      "stageTrace": [
+        "WS0",
+        "WS1",
+        "WS2",
+        "WS3",
+        "WS4",
+        "WS5"
+      ],
+      "bossId": "WB06",
+      "bossVictory": true,
+      "bossTtkSec": 75,
+      "mechanicId": "MECH_RW06_PRIMAL_EVOLUTION",
+      "exclusiveTechniqueId": "TECH-24"
+    }
+  ]
+}

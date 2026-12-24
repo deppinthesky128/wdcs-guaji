@@ -1,0 +1,14 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "realmsLength": 30,
+  "realmsLockedAt30": true,
+  "formalTechniquesCount": 36,
+  "formalBossesCount": 61,
+  "formalMainMapsCount": 32,
+  "formalHiddenMapsCount": 8,
+  "formalReconstructedWorldsCount": 6,
+  "maxEvolutionLevel": 10,
+  "maxBuildPresets": 6,
+  "allInvariantsHeld": true
+}

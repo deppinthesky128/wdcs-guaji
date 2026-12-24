@@ -1,0 +1,10 @@
+{
+  "stage": "XIII-CONTENT-10",
+  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "command": "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts src/game/stage_xii_content_06_final_fix.test.ts",
+  "tests": 7,
+  "pass": 7,
+  "fail": 0,
+  "passed": true,
+  "logFile": "logs/v12-closure.log"
+}
