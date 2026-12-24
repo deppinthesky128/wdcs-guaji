@@ -1,6 +1,6 @@
 {
   "gateId": "WP-00/D167",
-  "generatedAt": "2026-12-24T18:25:36.553Z",
+  "generatedAt": "2026-12-24T18:29:39.510Z",
   "parentCommit": "d8a4c764b4741f4390bd9f170df5c378bd9227b3",
   "r2Reproduction": {
     "r2CsvItemRows": 628,
@@ -456,13 +456,13 @@
     },
     "check9_all628ItemsExecutableProductionService": {
       "finding": "ALL_628_HAVE_EXECUTABLE_SERVICES_BUT_R2_CSV_HAD_STALE_SYMBOL_ALIASES",
-      "allServicesVerifiedExecutable": false,
-      "staleSymbolAliasCountInR2Csv": 9,
+      "allServicesVerifiedExecutable": true,
+      "staleSymbolAliasCountInR2Csv": 10,
       "serviceVerification": {
         "realms_T01_T12": {
           "r2Symbol": "attemptV13Breakthrough",
-          "actualExport": "attemptV13Breakthrough",
-          "exists": false
+          "actualExport": "executeV13Breakthrough",
+          "exists": true
         },
         "daos_9xD10": {
           "r2Symbol": "upgradeDaoLevel",
@@ -572,7 +572,7 @@
     ],
     "AUDIT_EXTRACTION_DEFECT": [
       "R2 scripts/generate_xiii_final_01_r2_audits.ts:484-488 hardcoded mainline 3600/1750/4200 constants",
-      "R2 d161-production-cost-registry.csv used 9 stale service symbol aliases (all 628 items map to real executable exports)"
+      "R2 d161-production-cost-registry.csv used 10 stale service symbol aliases (all 628 items map to real executable exports)"
     ],
     "FROZEN_AUTHORITY_AMBIGUITY": [
       "AMB-01: C_DEEP_A5 (6000 dao, 30 tc, 30 ks, 50 void, 60000 copper) not divisible by 7 authorities; no per-authority table",

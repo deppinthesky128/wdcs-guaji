@@ -1,7 +1,7 @@
 {
   "gateId": "WP-06/D173",
   "riskClosed": "RISK-R2-P1-02",
-  "generatedAt": "2026-12-24T18:25:37.726Z",
+  "generatedAt": "2026-12-24T18:29:40.993Z",
   "reproductionOfR1DefectiveAsset": {
     "assetPath": "docs/audits/volume13/final-01-r1/checkpoints/d156_route_b_longevity_end_wdcs1.txt",
     "importOk": false,
@@ -25,9 +25,9 @@
     "longevityExtraRewardAdded": 2,
     "repeatFb01NoExtraReward": true,
     "repeatEndingExtraRewardZero": true,
-    "export1Sha256": "5766caa79700f73d0c9c6b03cbb747d94757ec9b33b70568828359a1335290f5",
+    "export1Sha256": "bed2a17677bef52601e87b8a683f52266098f43d81c1e6ba7591b924c506d851",
     "import1Ok": true,
-    "export2Sha256": "d3079b098122ee3333225bf6fe4198d5ec6b39013a1f36add81de8676c1071b4",
+    "export2Sha256": "864d9aa9bed91c1d436ff6529c475bc096582abbd94847696af51d0eecb91f8c",
     "import2Ok": true,
     "finalValidatorOk": true,
     "finalStage": "T12",

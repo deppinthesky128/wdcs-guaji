@@ -316,7 +316,7 @@ for (const v of Object.values(liveCatTotals)) addVec(liveGrandTotal, v);
 const liveFullDiff = diffVec(liveGrandTotal, FROZEN_4_TIER_BUDGETS.full_collection);
 
 const serviceVerification = {
-  realms_T01_T12: { r2Symbol: 'attemptV13Breakthrough', actualExport: 'attemptV13Breakthrough', exists: typeof (realmSvc as any).attemptV13Breakthrough === 'function' },
+  realms_T01_T12: { r2Symbol: 'attemptV13Breakthrough', actualExport: 'executeV13Breakthrough', exists: typeof (realmSvc as any).executeV13Breakthrough === 'function' },
   daos_9xD10: { r2Symbol: 'upgradeDaoLevel', actualExport: 'upgradeV13DaoLevel', exists: typeof (daoSvc as any).upgradeV13DaoLevel === 'function' },
   fusions_36basic: { r2Symbol: 'researchBasicFusion', actualExport: 'discoverAndResearchBasicFusion', exists: typeof (fusionSvc as any).discoverAndResearchBasicFusion === 'function' },
   fusions_12adv: { r2Symbol: 'unlockAdvancedFusion', actualExport: 'researchAdvancedFusion', exists: typeof (fusionSvc as any).researchAdvancedFusion === 'function' },
@@ -434,7 +434,7 @@ const wp00D167 = {
     ],
     AUDIT_EXTRACTION_DEFECT: [
       'R2 scripts/generate_xiii_final_01_r2_audits.ts:484-488 hardcoded mainline 3600/1750/4200 constants',
-      'R2 d161-production-cost-registry.csv used 9 stale service symbol aliases (all 628 items map to real executable exports)',
+      'R2 d161-production-cost-registry.csv used 10 stale service symbol aliases (all 628 items map to real executable exports)',
     ],
     FROZEN_AUTHORITY_AMBIGUITY: [
       'AMB-01: C_DEEP_A5 (6000 dao, 30 tc, 30 ks, 50 void, 60000 copper) not divisible by 7 authorities; no per-authority table',

@@ -1,6 +1,6 @@
 {
   "stage": "XIII-ECONOMY-RECONCILIATION-01",
-  "generatedAt": "2026-12-24T18:25:37.728Z",
+  "generatedAt": "2026-12-24T18:29:40.995Z",
   "verdict": "BLOCKED_D168_D169_FROZEN_AUTHORITY_AMBIGUITY",
   "selectedResolution": "FROZEN_AUTHORITY_FIRST",
   "authorizedScope": "XIII_ECONOMY_RECONCILIATION_01_ONLY",
