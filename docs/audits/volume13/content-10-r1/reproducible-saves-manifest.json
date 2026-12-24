@@ -1,0 +1,38 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "count": 6,
+  "saves": [
+    {
+      "file": "saves/save-01-unreconstructed-low-resource.wdcs1.txt",
+      "sha256": "fc556d3dba4ef056c19cabe1b290c0d16d135ed235e4e7f7e0c674192161fe09",
+      "bytes": 30601
+    },
+    {
+      "file": "saves/save-02-route-c-final-wl10.wdcs1.txt",
+      "sha256": "20a55112921ebfeaeeb73204482f12d0ac7a668af7bbf162f302d1872b041ec5",
+      "bytes": 101008
+    },
+    {
+      "file": "saves/save-03-route-a-guardian.wdcs1.txt",
+      "sha256": "1c481c4b9ca96c28192d8c1ac9925b1fb7a6f04c4a11051626b6061bc8b0e64a",
+      "bytes": 23402
+    },
+    {
+      "file": "saves/save-04-route-b-transcend.wdcs1.txt",
+      "sha256": "9754f304cff3a524f7c2dd6c7b350603c0bf107a9ad33dba3c2d8a6079f534fc",
+      "bytes": 23402
+    },
+    {
+      "file": "saves/save-05-migrated-atomic.wdcs1.txt",
+      "sha256": "e43ecc5c45dc6c3d204043ae6926ca0243adb734ace30673cde7a3f618cb3f63",
+      "bytes": 31180
+    },
+    {
+      "file": "saves/save-06-offline-72h-settled.wdcs1.txt",
+      "sha256": "34d345eeb5114e137608430449cff940d88931e7c524519aaa6f4d0931d57187",
+      "bytes": 31634
+    }
+  ],
+  "passed": true
+}

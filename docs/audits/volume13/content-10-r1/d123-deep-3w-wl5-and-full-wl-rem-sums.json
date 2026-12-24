@@ -1,0 +1,47 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D123",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "deepCoreThreeWorlds": [
+    "RW01",
+    "RW05",
+    "RW06"
+  ],
+  "C_DEEP_3W_WL5": {
+    "rowCount": 12,
+    "daoOrigin": 6450,
+    "primalSource": 168,
+    "timeCrystal": 30,
+    "karmaShard": 30,
+    "voidEssence": 60,
+    "trueSelfMark": 12,
+    "worldHeart": 3,
+    "transcendMark": 6,
+    "copperFee": 60000
+  },
+  "C_FULL_WL_REM": {
+    "rowCount": 42,
+    "daoOrigin": 55950,
+    "primalSource": 1452,
+    "timeCrystal": 50,
+    "karmaShard": 90,
+    "voidEssence": 240,
+    "trueSelfMark": 38,
+    "worldHeart": 9,
+    "transcendMark": 18,
+    "copperFee": 180000
+  },
+  "TOTAL_54_ROWS": {
+    "rowCount": 54,
+    "daoOrigin": 62400,
+    "primalSource": 1620,
+    "timeCrystal": 80,
+    "karmaShard": 120,
+    "voidEssence": 300,
+    "trueSelfMark": 50,
+    "worldHeart": 12,
+    "transcendMark": 24,
+    "copperFee": 240000
+  },
+  "passed": true
+}

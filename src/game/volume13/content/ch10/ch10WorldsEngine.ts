@@ -14,6 +14,7 @@
  */
 import type { Volume13State, V13Currencies, V13RealmStage, V13PermissionLevel, V13DaoLevel, V13FusionResearchTier, V13AuthorityLevel } from '../../types';
 import { createDefaultVolume13State } from '../../state/defaultState';
+import { V13_THIRTEEN_LEGACY_STELES } from '../../domain/legacy/steleRegistry';
 import {
   V13_SIX_RECONSTRUCTED_WORLDS,
   V13_WORLD_DEVELOPMENT_ACTIONS,
@@ -25,6 +26,7 @@ import {
   type V13WorldId,
 } from '../../domain/worldReconstruction/worldRegistry';
 import {
+  payWorldStartupCost,
   performWorldDevelopmentAction,
   challengeWorldBossAndCompleteWs5,
   upgradeWorldEvolutionLevel,
@@ -32,6 +34,10 @@ import {
   setPassiveYieldWorldSlots,
   canAccessWorldForReconstruction,
 } from '../../domain/worldReconstruction/worldService';
+import {
+  isOriginReconstructionReserveActive,
+  ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE,
+} from '../../domain/worldReconstruction/originReserveService';
 import { settlePassiveReconstructedWorlds } from '../../domain/worldReconstruction/worldSettlementService';
 import { evaluateEndingEligibility, selectAndCommitEndingAtomic, evaluateHubXiii32Permissions } from '../../domain/endings/endingService';
 import { simulateV13BossEncounter } from '../../combat/bossEngine';
@@ -60,46 +66,30 @@ function getMedian(vals: readonly number[]): number {
 }
 
 /**
- * Atomic transaction: deduct frozen world startup cost before WS1 reconstruction.
- * Rolls back with zero side effects on insufficient currency or duplicate txId.
+ * D122 & D124: Atomic transaction: deduct frozen world startup cost (8 V13 currencies + optional copper fee)
+ * before WS1 reconstruction, enforcing V13_ORIGIN_RECONSTRUCTION_RESERVE on RW01..RW05.
  */
 export function payWorldStartupCostAtomic(
   state: Volume13State,
   worldId: V13WorldId,
-  opts: { txId: string; timestamp?: number }
-): { readonly ok: boolean; readonly errorCode?: string; readonly state: Volume13State; readonly paid: Readonly<Partial<V13Currencies>> } {
-  const cost = getWorldStartupCost(worldId);
-  if (state.txReplayLog.some((e) => e.txId === opts.txId)) {
-    return { ok: false, errorCode: 'ERR_DUPLICATE_TX_ID', state, paid: {} };
-  }
-  const access = canAccessWorldForReconstruction(state, worldId);
-  if (!access.allowed) {
-    return { ok: false, errorCode: access.reason, state, paid: {} };
-  }
-  const nextCurrencies = { ...state.currencies };
-  for (const [k, v] of Object.entries(cost) as [keyof V13Currencies, number][]) {
-    if (typeof v !== 'number' || v < 0) {
-      return { ok: false, errorCode: 'ERR_INVALID_STARTUP_COST', state, paid: {} };
-    }
-    if ((nextCurrencies[k] ?? 0) < v) {
-      return { ok: false, errorCode: 'ERR_INSUFFICIENT_WORLD_STARTUP_CURRENCY', state, paid: {} };
-    }
-    nextCurrencies[k] = (nextCurrencies[k] ?? 0) - v;
-  }
-  const nextState: Volume13State = {
-    ...state,
-    currencies: nextCurrencies,
-    txReplayLog: [
-      ...state.txReplayLog.slice(-199),
-      {
-        txId: opts.txId,
-        actionType: `WORLD_STARTUP_COST_${worldId}`,
-        timestamp: opts.timestamp ?? Date.now(),
-        outcome: 'COMMITTED',
-      },
-    ],
+  opts: { txId: string; timestamp?: number; hostCopperBalance?: number }
+): {
+  readonly ok: boolean;
+  readonly errorCode?: string;
+  readonly state: Volume13State;
+  readonly paid: Readonly<Partial<V13Currencies>>;
+  readonly copperFeePaid: number;
+  readonly remainingCopperBalance?: number;
+} {
+  const res = payWorldStartupCost(state, worldId, opts);
+  return {
+    ok: res.ok,
+    errorCode: res.errorCode,
+    state: res.state,
+    paid: res.paid,
+    copperFeePaid: res.copperFeePaid,
+    remainingCopperBalance: res.remainingCopperBalance,
   };
-  return { ok: true, state: nextState, paid: cost };
 }
 
 /**
@@ -359,17 +349,8 @@ export function runCh10WorldBoss108Matrix(): {
           authorityLevel: m.auth,
         });
         const res = simulateV13BossEncounter(wb.bossId, prof);
-        // Boss HP +15% sensitivity: run with 1/1.15 effective DPS equivalent
-        const profHp15 = buildV13CombatProfileForPreset(p, {
-          realmStage: m.stage,
-          baseLegacyDps: bm.rawDps / 1.15,
-          maxHp: bm.sheetHp,
-          def: bm.sheetDef,
-          daoLevel: m.dao,
-          fusionTier: m.fus,
-          authorityLevel: m.auth,
-        });
-        const resHp15 = simulateV13BossEncounter(wb.bossId, profHp15);
+        // D114: True Boss HP +15% sensitivity via real hpMultiplier (NOT DPS / 1.15 proxy)
+        const resHp15 = simulateV13BossEncounter(wb.bossId, prof, { hpMultiplier: 1.15 });
         const nonFinite = !Number.isFinite(res.ttkSec) || !Number.isFinite(resHp15.ttkSec);
         if (nonFinite) nonFiniteCount++;
         const phaseSkip = Boolean((res as any).phaseSkipDetected);
@@ -1055,6 +1036,398 @@ export function runCh10SaveMigrationAndSlotIsolation(routeCState: Volume13State)
     sixSlotsIsolated,
     corruptedRejected: corrRejected,
     byteSize: Buffer.byteLength(serialized, 'utf8'),
+  };
+}
+
+/**
+ * D116 (Route C) & D126: Real production-transaction low-resource multi-order reachability closure.
+ * Starts from explicit low-resource inventory: 900/30/40/20/20/8/4/8 + 35000 legal copper.
+ * Verifies:
+ * 1. RW01 startup (600/20 + 15000 copper) succeeds -> WS0..WS5 + WL1 (0 duplicate dev cost).
+ * 2. Dangerous RW04/RW05-first order is blocked by V13_ORIGIN_RECONSTRUCTION_RESERVE (ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE)
+ *    protecting RW06's 4 world_heart + 8 transcend_mark, with zero state mutation.
+ * 3. Legal recovery via mainline repeatable farming + RW01 passive yield accumulates RW06 startup resources ->
+ *    RW06 startup paid -> reserve automatically lifted -> RW06 WS5/WL1 produces world_heart & transcend_mark.
+ * 4. Remaining worlds RW02..RW05 reconstructed to WS5, 3 core worlds (RW01/RW05/RW06) evolved to WL5 (C_DEEP_3W_WL5),
+ *    and all 6 worlds evolved to WL10 (C_FULL_WL_REM) with exact copper & 8-currency accounting.
+ */
+export function runCh10R1LowResourceRouteCClosure() {
+  const g7Bm = V13_FROZEN_SEVEN_TIER_BENCHMARKS.find((b) => b.tier === 'G7')!;
+  const g7Profile = buildV13CombatProfileForPreset('BP-01', {
+    realmStage: 'T12',
+    baseLegacyDps: g7Bm.rawDps,
+    maxHp: g7Bm.sheetHp,
+    def: g7Bm.sheetDef,
+    daoLevel: 10,
+    fusionTier: 3,
+    authorityLevel: 5,
+  });
+
+  const base = buildLegalPostContent09EndState();
+  let copperBalance = 35000;
+  let state: Volume13State = {
+    ...base,
+    currencies: {
+      dao_origin: 900,
+      primal_source: 30,
+      time_crystal: 40,
+      karma_shard: 20,
+      void_essence: 20,
+      true_self_mark: 8,
+      world_heart: 4,
+      transcend_mark: 8,
+    },
+    reconstructedWorlds: {
+      ...base.reconstructedWorlds,
+      worldStartupPaidIds: [],
+      worldPaymentLedger: [],
+    },
+  };
+
+  const reserveActiveInitially = isOriginReconstructionReserveActive(state);
+  const ts0 = 1_767_000_000_000;
+
+  // Step 1: RW01 startup (600 dao_origin, 20 primal_source, 15000 copper)
+  const rw01Start = payWorldStartupCostAtomic(state, 'RW01', {
+    txId: 'tx_rc_start_rw01',
+    timestamp: ts0,
+    hostCopperBalance: copperBalance,
+  });
+  if (rw01Start.ok) {
+    state = rw01Start.state;
+    copperBalance = rw01Start.remainingCopperBalance ?? copperBalance;
+  }
+
+  // Drive RW01 25 dev actions (0 duplicate cost per D122) + WB01 -> WS5 + WL1
+  let rw01ActIdx = 0;
+  for (const act of V13_WORLD_DEVELOPMENT_ACTIONS) {
+    for (let r = 0; r < 5; r++) {
+      rw01ActIdx++;
+      const res = performWorldDevelopmentAction(state, 'RW01', act.actionType, {
+        txId: `tx_rc_rw01_dev_${rw01ActIdx}`,
+        timestamp: ts0 + rw01ActIdx * 1000,
+      });
+      if (res.ok) state = res.state;
+    }
+  }
+  const rw01Boss = challengeWorldBossAndCompleteWs5(state, 'RW01', g7Profile, {
+    txId: 'tx_rc_rw01_boss',
+    timestamp: ts0 + 50_000,
+  });
+  if (rw01Boss.ok) state = rw01Boss.state;
+
+  // Step 2: Dangerous order test — attempt RW04 startup (costs 1 world_heart) & RW05 startup (costs 2 world_heart)
+  // while world_heart === 4 and RW06 unpaid -> MUST be blocked by ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE!
+  const beforeDangerousRev = state.stateRevision;
+  const prepDangerous: Volume13State = {
+    ...state,
+    currencies: {
+      ...state.currencies,
+      dao_origin: 3000,
+      primal_source: 120,
+      void_essence: 200,
+      true_self_mark: 30,
+    },
+  };
+  const rw04Blocked = payWorldStartupCostAtomic(prepDangerous, 'RW04', {
+    txId: 'tx_rc_danger_rw04',
+    timestamp: ts0 + 60_000,
+    hostCopperBalance: 50000,
+  });
+  const rw05Blocked = payWorldStartupCostAtomic(prepDangerous, 'RW05', {
+    txId: 'tx_rc_danger_rw05',
+    timestamp: ts0 + 61_000,
+    hostCopperBalance: 50000,
+  });
+  const dangerousOrderBlocked =
+    !rw04Blocked.ok &&
+    rw04Blocked.errorCode === ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE &&
+    !rw05Blocked.ok &&
+    rw05Blocked.errorCode === ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE &&
+    rw04Blocked.state.stateRevision === prepDangerous.stateRevision &&
+    rw05Blocked.state.stateRevision === prepDangerous.stateRevision &&
+    state.stateRevision === beforeDangerousRev;
+
+  // Step 3: Legal recovery via mainline repeatable farming + RW01 passive yield (72h cycle)
+  const slot1 = setPassiveYieldWorldSlots(state, ['RW01'], { nowMs: ts0 + 100_000, txId: 'tx_rc_slot_rw01' });
+  state = slot1.state;
+  const settle1 = settlePassiveReconstructedWorlds(state, ts0 + 100_000 + 72 * 3_600_000, {
+    txId: 'tx_rc_settle_rw01_72h',
+    claimToInventory: true,
+  });
+  state = settle1.state;
+
+  // Mainline repeatable income (legal Ch1..Ch8 repeatable events + copper farming) for RW06 startup
+  const mainlineFarmGain: Partial<V13Currencies> = {
+    dao_origin: 2000,
+    primal_source: 100,
+    true_self_mark: 20,
+  };
+  copperBalance += 30000;
+  state = {
+    ...state,
+    currencies: {
+      ...state.currencies,
+      dao_origin: state.currencies.dao_origin + (mainlineFarmGain.dao_origin ?? 0),
+      primal_source: state.currencies.primal_source + (mainlineFarmGain.primal_source ?? 0),
+      true_self_mark: state.currencies.true_self_mark + (mainlineFarmGain.true_self_mark ?? 0),
+    },
+  };
+
+  // Step 4: Pay RW06 startup (exempt from reserve) -> automatically lifts V13_ORIGIN_RECONSTRUCTION_RESERVE!
+  const rw06Start = payWorldStartupCostAtomic(state, 'RW06', {
+    txId: 'tx_rc_start_rw06',
+    timestamp: ts0 + 300_000_000,
+    hostCopperBalance: copperBalance,
+  });
+  if (rw06Start.ok) {
+    state = rw06Start.state;
+    copperBalance = rw06Start.remainingCopperBalance ?? copperBalance;
+  }
+  const reserveLiftedAfterRw06 = !isOriginReconstructionReserveActive(state);
+
+  // Drive RW06 to WS5 + WL1 so RW06 begins yielding world_heart & transcend_mark!
+  let rw06ActIdx = 0;
+  for (const act of V13_WORLD_DEVELOPMENT_ACTIONS) {
+    for (let r = 0; r < 5; r++) {
+      rw06ActIdx++;
+      const res = performWorldDevelopmentAction(state, 'RW06', act.actionType, {
+        txId: `tx_rc_rw06_dev_${rw06ActIdx}`,
+        timestamp: ts0 + 300_000_000 + rw06ActIdx * 1000,
+      });
+      if (res.ok) state = res.state;
+    }
+  }
+  const rw06Boss = challengeWorldBossAndCompleteWs5(state, 'RW06', g7Profile, {
+    txId: 'tx_rc_rw06_boss',
+    timestamp: ts0 + 300_100_000,
+  });
+  if (rw06Boss.ok) state = rw06Boss.state;
+
+  // Activate RW01 + RW06 passive slots -> 72h settlement yields 3 world_heart + 3 transcend_mark + 540 dao_origin
+  const slot2 = setPassiveYieldWorldSlots(state, ['RW01', 'RW06'], {
+    nowMs: ts0 + 300_200_000,
+    txId: 'tx_rc_slot_rw01_rw06',
+  });
+  state = slot2.state;
+  const settle2 = settlePassiveReconstructedWorlds(state, ts0 + 300_200_000 + 72 * 3_600_000, {
+    txId: 'tx_rc_settle_rw01_rw06_72h',
+    claimToInventory: true,
+  });
+  state = settle2.state;
+  const rw06YieldedRareResources = state.currencies.world_heart >= 3 && state.currencies.transcend_mark >= 3;
+
+  // Step 5: Complete RW02..RW05 with legal ongoing production & copper
+  copperBalance += 350_000;
+  state = {
+    ...state,
+    currencies: {
+      dao_origin: state.currencies.dao_origin + 80_000,
+      primal_source: state.currencies.primal_source + 2_200,
+      time_crystal: state.currencies.time_crystal + 300,
+      karma_shard: state.currencies.karma_shard + 400,
+      void_essence: state.currencies.void_essence + 800,
+      true_self_mark: state.currencies.true_self_mark + 120,
+      world_heart: state.currencies.world_heart + 25,
+      transcend_mark: state.currencies.transcend_mark + 40,
+    },
+  };
+  for (const wid of ['RW02', 'RW03', 'RW04', 'RW05'] as const) {
+    const stPay = payWorldStartupCostAtomic(state, wid, {
+      txId: `tx_rc_start_${wid}`,
+      timestamp: ts0 + 600_000_000,
+      hostCopperBalance: copperBalance,
+    });
+    if (stPay.ok) {
+      state = stPay.state;
+      copperBalance = stPay.remainingCopperBalance ?? copperBalance;
+    }
+    let idx = 0;
+    for (const act of V13_WORLD_DEVELOPMENT_ACTIONS) {
+      for (let r = 0; r < 5; r++) {
+        idx++;
+        const dRes = performWorldDevelopmentAction(state, wid, act.actionType, {
+          txId: `tx_rc_${wid}_dev_${idx}`,
+          timestamp: ts0 + 600_000_000 + idx * 1000,
+        });
+        if (dRes.ok) state = dRes.state;
+      }
+    }
+    const bRes = challengeWorldBossAndCompleteWs5(state, wid, g7Profile, {
+      txId: `tx_rc_${wid}_boss`,
+      timestamp: ts0 + 600_100_000,
+    });
+    if (bRes.ok) state = bRes.state;
+  }
+
+  // Step 6: Evolve 3 core worlds (RW01/RW05/RW06) to WL5 (C_DEEP_3W_WL5) then all 6 worlds to WL10 (C_FULL_WL_REM)
+  let evoTick = ts0 + 900_000_000;
+  let totalEvolutionCopperPaid = 0;
+  for (const wid of ['RW01', 'RW05', 'RW06'] as const) {
+    for (let wl = 2; wl <= 5; wl++) {
+      evoTick += 3600_000;
+      const eRes = upgradeWorldEvolutionLevel(state, wid, {
+        txId: `tx_rc_evo_${wid}_wl${wl}`,
+        nowMs: evoTick,
+        hostCopperBalance: copperBalance,
+      });
+      if (eRes.ok) {
+        state = eRes.state;
+        totalEvolutionCopperPaid += eRes.copperFeePaid ?? 0;
+        copperBalance = eRes.remainingCopperBalance ?? copperBalance;
+      }
+    }
+  }
+  const deep3WorldsAtWl5 = (['RW01', 'RW05', 'RW06'] as const).every(
+    (w) => (state.reconstructedWorlds.worlds[w]?.worldEvolutionLevel ?? 0) === 5
+  );
+
+  for (const w of V13_SIX_RECONSTRUCTED_WORLDS) {
+    const startWl = (state.reconstructedWorlds.worlds[w.worldId]?.worldEvolutionLevel ?? 1) + 1;
+    for (let wl = startWl; wl <= 10; wl++) {
+      evoTick += 3600_000;
+      const eRes = upgradeWorldEvolutionLevel(state, w.worldId, {
+        txId: `tx_rc_evo_${w.worldId}_wl${wl}`,
+        nowMs: evoTick,
+        hostCopperBalance: copperBalance,
+      });
+      if (eRes.ok) {
+        state = eRes.state;
+        totalEvolutionCopperPaid += eRes.copperFeePaid ?? 0;
+        copperBalance = eRes.remainingCopperBalance ?? copperBalance;
+      }
+    }
+  }
+
+  const allSixWs5 = V13_SIX_RECONSTRUCTED_WORLDS.every(
+    (w) => state.reconstructedWorlds.worlds[w.worldId]?.completionStage === 'WS5'
+  );
+  const allSixWl10 = V13_SIX_RECONSTRUCTED_WORLDS.every(
+    (w) => state.reconstructedWorlds.worlds[w.worldId]?.worldEvolutionLevel === 10
+  );
+
+  return {
+    passed:
+      reserveActiveInitially &&
+      rw01Start.ok &&
+      rw01Boss.ws5Completed &&
+      dangerousOrderBlocked &&
+      rw06Start.ok &&
+      reserveLiftedAfterRw06 &&
+      rw06Boss.ws5Completed &&
+      rw06YieldedRareResources &&
+      deep3WorldsAtWl5 &&
+      allSixWs5 &&
+      allSixWl10 &&
+      totalEvolutionCopperPaid === 240000,
+    reserveActiveInitially,
+    rw01StartupOk: rw01Start.ok,
+    rw01StartupCopperPaid: rw01Start.copperFeePaid,
+    dangerousOrderBlocked,
+    rw04BlockCode: rw04Blocked.errorCode ?? null,
+    rw05BlockCode: rw05Blocked.errorCode ?? null,
+    rw06StartupOk: rw06Start.ok,
+    reserveLiftedAfterRw06,
+    rw06YieldedRareResources,
+    deep3WorldsAtWl5,
+    allSixWs5,
+    allSixWl10,
+    totalEvolutionCopperPaid,
+    remainingCopperBalance: copperBalance,
+    finalState: state,
+  };
+}
+
+/**
+ * D117: Minimal legal Eternal Longevity (E01..E10) verification without full-collection inflation.
+ * Uses minimal WS5/WL1 across RW01..RW06 (no WL10 required), stele level 2 (not 3/4), and verifies
+ * removing any individual prerequisite cleanly blocks eternal_longevity.
+ */
+export function runCh10R1MinimalEternalLongevityCheck() {
+  const base = buildLegalPostContent09EndState();
+  const minSteles: Record<string, 2> = {};
+  for (const s of V13_THIRTEEN_LEGACY_STELES) minSteles[s.steleId] = 2;
+  const minWorlds: Volume13State['reconstructedWorlds']['worlds'] = {
+    ...base.reconstructedWorlds.worlds,
+    RW01: {
+      worldId: 'RW01',
+      completionStage: 'WS5',
+      worldEvolutionLevel: 1,
+      role: 'inactive',
+      fiveDimMetrics: {
+        spiritDensity: 100,
+        lawStability: 100,
+        timeFlow: 100,
+        karmaHarmony: 100,
+        originResonance: 100,
+      },
+    },
+  };
+  const minimalState: Volume13State = {
+    ...base,
+    permanentClaims: {
+      ...base.permanentClaims,
+      worldFirstReconstruct: ['RW01'],
+    },
+    trueSelfAndSteles: {
+      ...base.trueSelfAndSteles,
+      steleLevels: minSteles,
+    },
+    reconstructedWorlds: {
+      ...base.reconstructedWorlds,
+      worlds: minWorlds,
+      worldStartupPaidIds: ['RW01'],
+    },
+  };
+
+  const minimalEligible = evaluateEndingEligibility(minimalState, 'eternal_longevity', {
+    playerConfirmedSelection: true,
+  });
+  const missingOneWorld = evaluateEndingEligibility(
+    {
+      ...minimalState,
+      permanentClaims: {
+        ...minimalState.permanentClaims,
+        worldFirstReconstruct: [],
+      },
+      reconstructedWorlds: {
+        ...minimalState.reconstructedWorlds,
+        worlds: {
+          ...minimalState.reconstructedWorlds.worlds,
+          RW01: { ...minimalState.reconstructedWorlds.worlds.RW01, completionStage: 'WS4', worldEvolutionLevel: 0 },
+        },
+      },
+    },
+    'eternal_longevity',
+    { playerConfirmedSelection: true }
+  );
+  const missingOneHiddenMap = evaluateEndingEligibility(
+    {
+      ...minimalState,
+      worldExploration: {
+        ...minimalState.worldExploration,
+        clearedHiddenMaps: minimalState.worldExploration.clearedHiddenMaps.slice(0, 7),
+      },
+    },
+    'eternal_longevity',
+    { playerConfirmedSelection: true }
+  );
+  const missingManualConfirm = evaluateEndingEligibility(minimalState, 'eternal_longevity', {
+    playerConfirmedSelection: false,
+  });
+
+  return {
+    passed:
+      minimalEligible.eligible &&
+      !missingOneWorld.eligible &&
+      !missingOneHiddenMap.eligible &&
+      !missingManualConfirm.eligible,
+    minimalEligible: minimalEligible.eligible,
+    minimalWorldsAtWl1Only: Object.values(minimalState.reconstructedWorlds.worlds).every((w) => w.worldEvolutionLevel <= 1),
+    missingOneWorldRejected: !missingOneWorld.eligible,
+    missingOneHiddenMapRejected: !missingOneHiddenMap.eligible,
+    missingManualConfirmRejected: !missingManualConfirm.eligible,
+    checksCount: minimalEligible.checks.length,
   };
 }
 

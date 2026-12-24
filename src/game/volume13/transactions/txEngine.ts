@@ -15,6 +15,7 @@ import {
 } from '../types';
 import { isBudgetPlaceholderClaimId } from '../registry';
 import { isValidV13DomainAuthSeal } from '../domain/authorityToken';
+import { evaluateOriginReconstructionReserve } from '../domain/worldReconstruction/originReserveService';
 import { validateVolume13State } from '../validation/validator';
 import {
   appendTxReplayLog,
@@ -498,6 +499,33 @@ export function executeV13Transaction(
           req.txId,
           'TX_ERR_INSUFFICIENT_CURRENCY',
           `Insufficient ${k}: need=${rawVal}, have=${originalState.currencies[key]}`,
+          persistenceAdapter
+        );
+      }
+    }
+
+    // D124: Enforce V13_ORIGIN_RECONSTRUCTION_RESERVE on rare-spend transactions (A5, D10, equipment, etc.),
+    // while strictly exempting mainline breakthroughs, Guardian Q10/Q11 route, and RW06's own startup.
+    if ((req.costs.world_heart ?? 0) > 0 || (req.costs.transcend_mark ?? 0) > 0) {
+      const isMainlineBreakthrough =
+        hasAuth(req, 'GRANT_STAGE_BREAKTHROUGH') || req.actionType.includes('BREAKTHROUGH');
+      const category = isMainlineBreakthrough
+        ? 'MAINLINE_BREAKTHROUGH'
+        : req.actionType.includes('AUTH_UPGRADE')
+          ? 'AUTHORITY_A5'
+          : req.actionType.includes('DAO_UPGRADE')
+            ? 'DAO_D10'
+            : 'EQUIPMENT_OR_TX';
+      const reserveEval = evaluateOriginReconstructionReserve(originalState, req.costs, {
+        category,
+        actionType: req.actionType,
+      });
+      if (!reserveEval.allowed) {
+        return rejectResult(
+          originalState,
+          req.txId,
+          'ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE',
+          reserveEval.reasonZh,
           persistenceAdapter
         );
       }

@@ -1,0 +1,14 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "worldIds": [
+    "RW01",
+    "RW02",
+    "RW03",
+    "RW04",
+    "RW05",
+    "RW06"
+  ],
+  "excludedFromOfficial40MapBudget": true,
+  "passed": true
+}

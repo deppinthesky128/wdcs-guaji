@@ -1,0 +1,53 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "worldsCount": 6,
+  "worlds": [
+    {
+      "worldId": "RW01",
+      "name": "末法残界",
+      "baseDailyYield": {
+        "dao_origin": 180
+      }
+    },
+    {
+      "worldId": "RW02",
+      "name": "永夜诸天",
+      "baseDailyYield": {
+        "void_essence": 30
+      }
+    },
+    {
+      "worldId": "RW03",
+      "name": "百世轮回界",
+      "baseDailyYield": {
+        "karma_shard": 20,
+        "time_crystal": 20
+      }
+    },
+    {
+      "worldId": "RW04",
+      "name": "万灵寂灭界",
+      "baseDailyYield": {
+        "dao_origin": 100,
+        "true_self_mark": 2
+      }
+    },
+    {
+      "worldId": "RW05",
+      "name": "无道遗世",
+      "baseDailyYield": {
+        "primal_source": 8
+      }
+    },
+    {
+      "worldId": "RW06",
+      "name": "原初新界",
+      "baseDailyYield": {
+        "world_heart": 1,
+        "transcend_mark": 1
+      }
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,69 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:01:07.317Z",
+  "passed": true,
+  "viewportsTested": 6,
+  "maxHorizontalOverflowPx": 0,
+  "viewports": [
+    {
+      "viewport": "desktop_1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "overflowPx": 0,
+      "errorCount": 0,
+      "passed": true,
+      "screenshot": "viewport-desktop_1920x1080.png",
+      "sha256": "67dd15b19f3fee112d79c9e0708ff8201132ce1644f12b07b2f27fa71157dbc6"
+    },
+    {
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "overflowPx": 0,
+      "errorCount": 0,
+      "passed": true,
+      "screenshot": "viewport-desktop_1440x900.png",
+      "sha256": "d4f196ab986e2528db69804af35b1747747fe370deb6d8517aaaa516e22468fe"
+    },
+    {
+      "viewport": "laptop_1280x720",
+      "width": 1280,
+      "height": 720,
+      "overflowPx": 0,
+      "errorCount": 0,
+      "passed": true,
+      "screenshot": "viewport-laptop_1280x720.png",
+      "sha256": "dd378c69b46cf35006555ef871f32b147bb5a69d201b3961593fc34447650650"
+    },
+    {
+      "viewport": "tablet_768x1024",
+      "width": 768,
+      "height": 1024,
+      "overflowPx": 0,
+      "errorCount": 0,
+      "passed": true,
+      "screenshot": "viewport-tablet_768x1024.png",
+      "sha256": "d90d5c04b7cc524f825d52bc566459d1cd76607be4262f1db43d30d9b3a54fb1"
+    },
+    {
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "overflowPx": 0,
+      "errorCount": 0,
+      "passed": true,
+      "screenshot": "viewport-mobile_390x844.png",
+      "sha256": "2f32830839f1097e67aa3398cc44182b6ddfdec0b5311b68f2afd36e94d1378a"
+    },
+    {
+      "viewport": "mobile_360x800",
+      "width": 360,
+      "height": 800,
+      "overflowPx": 0,
+      "errorCount": 0,
+      "passed": true,
+      "screenshot": "viewport-mobile_360x800.png",
+      "sha256": "21023e0d62e79fe3a7726d672753b864a282ef6b36075b425581719caee609db"
+    }
+  ]
+}

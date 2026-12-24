@@ -652,6 +652,12 @@ export interface Volume13State {
     worldBossClearedIds?: string[];
     claimedWorldTechniqueIds?: string[];
     permanentActionRewardKeys?: string[];
+    /** D122/D124: Worlds whose formal startup cost has been paid (RW06 paid lifts V13_ORIGIN_RECONSTRUCTION_RESERVE) */
+    worldStartupPaidIds?: string[];
+    /** D125: Verifiable world payment records for atomic overpayment refund & auditability */
+    worldPaymentLedger?: V13WorldPaymentRecord[];
+    /** D125: Idempotent economic migration record (never claws back underpayments; marks LEGACY_COMPAT_EXEMPTION) */
+    economicMigrationRecord?: V13EconomicMigrationRecord;
   };
   ringPolicyAndLegacyAscension: {
     activeV13PrimaryRingSlots: V13HostRingSlot[];
@@ -762,7 +768,8 @@ export type V13TxErrorCode =
   | 'TX_ERR_PERSISTENCE_FAILED'
   | 'TX_ERR_PERSISTENCE_OUTCOME_UNKNOWN'
   | 'TX_ERR_BUDGET_PLACEHOLDER_FORBIDDEN'
-  | 'TX_ERR_UNAUTHORIZED_CALLER_CHANNEL';
+  | 'TX_ERR_UNAUTHORIZED_CALLER_CHANNEL'
+  | 'ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE';
 
 export interface V13TransactionResult {
   ok: boolean;
@@ -870,4 +877,26 @@ export interface V13HorizontalGrowthMetrics {
   worldExperience: number;    // 诸世阅历
   reconstructionMerit: number;// 重构功绩
   longevityFoundation: number;// 长生底蕴
+}
+
+export interface V13WorldPaymentRecord {
+  readonly txId: string;
+  readonly worldId: string;
+  readonly kind: 'WORLD_STARTUP' | 'WORLD_DEV_ACTION' | 'WORLD_EVOLUTION';
+  readonly targetWl?: number;
+  readonly paidCurrencies: Readonly<Partial<V13Currencies>>;
+  readonly copperFeePaid?: number;
+  readonly timestamp: number;
+  readonly verifiable: true;
+}
+
+export interface V13EconomicMigrationRecord {
+  readonly version: 'D125_CONTENT_10_R1_V1';
+  readonly migratedAt: number;
+  readonly migrationTxId: string;
+  readonly refundedCurrencies: Readonly<Partial<V13Currencies>>;
+  readonly legacyCompatExemptionWorlds: readonly string[];
+  readonly exemptionCode: 'NONE' | 'LEGACY_COMPAT_EXEMPTION';
+  readonly verifiablePaymentRecordCount: number;
+  readonly refundReason: string;
 }

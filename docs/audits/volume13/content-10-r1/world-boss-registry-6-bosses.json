@@ -1,0 +1,38 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "bosses": [
+    {
+      "bossId": "WB01",
+      "worldId": "RW01",
+      "bossName": "末法终焉化身"
+    },
+    {
+      "bossId": "WB02",
+      "worldId": "RW02",
+      "bossName": "永夜界主"
+    },
+    {
+      "bossId": "WB03",
+      "worldId": "RW03",
+      "bossName": "百世宿命之灵"
+    },
+    {
+      "bossId": "WB04",
+      "worldId": "RW04",
+      "bossName": "万灵寂灭化身"
+    },
+    {
+      "bossId": "WB05",
+      "worldId": "RW05",
+      "bossName": "无道界灵"
+    },
+    {
+      "bossId": "WB06",
+      "worldId": "RW06",
+      "bossName": "原初失序化身"
+    }
+  ],
+  "count": 6,
+  "passed": true
+}

@@ -1,0 +1,51 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D122",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "actionTypesCount": 5,
+  "totalStepsPerWorld": 25,
+  "actions": [
+    {
+      "actionType": "WORLD_INVESTIGATION",
+      "name": "世界调查",
+      "targetIndicator": "stability",
+      "daoOriginCost": 0,
+      "primalSourceCost": 0,
+      "indicatorGain": 20
+    },
+    {
+      "actionType": "CIVILIZATION_SUPPORT",
+      "name": "文明扶持",
+      "targetIndicator": "prosperity",
+      "daoOriginCost": 0,
+      "primalSourceCost": 0,
+      "indicatorGain": 20
+    },
+    {
+      "actionType": "DAO_REPAIR",
+      "name": "大道修复",
+      "targetIndicator": "daoIntegrity",
+      "daoOriginCost": 0,
+      "primalSourceCost": 0,
+      "indicatorGain": 20
+    },
+    {
+      "actionType": "CAUSAL_CONVERGENCE",
+      "name": "因果收束",
+      "targetIndicator": "causalOrder",
+      "daoOriginCost": 0,
+      "primalSourceCost": 0,
+      "indicatorGain": 20
+    },
+    {
+      "actionType": "LIFE_EVOLUTION",
+      "name": "生命演化",
+      "targetIndicator": "lifeEvolution",
+      "daoOriginCost": 0,
+      "primalSourceCost": 0,
+      "indicatorGain": 20
+    }
+  ],
+  "allZeroDuplicateCost": true,
+  "passed": true
+}

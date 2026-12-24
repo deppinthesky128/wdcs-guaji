@@ -11,7 +11,8 @@ import { issueAuthoritativeV13Completion } from '../completionAuthority';
 import {
   V13_SIX_RECONSTRUCTED_WORLDS,
   V13_WORLD_DEVELOPMENT_ACTIONS,
-  V13_WL_UPGRADE_COSTS,
+  V13_FROZEN_WORLD_STARTUP_COSTS_9,
+  getWorldEvolutionUpgradeCost,
   V13_MAX_PASSIVE_YIELD_WORLDS,
   V13_HORIZONTAL_GROWTH_CURVES,
   computeBoundedHorizontalMultiplier,
@@ -20,6 +21,10 @@ import {
   type V13WorldDevelopmentActionType,
 } from './worldRegistry';
 import { settlePassiveReconstructedWorlds } from './worldSettlementService';
+import {
+  evaluateOriginReconstructionReserve,
+  type V13OriginReserveEvaluation,
+} from './originReserveService';
 
 function getIndicators(state: Volume13State, worldId: V13WorldId): V13WorldFiveIndicators {
   return (
@@ -339,18 +344,135 @@ export function challengeWorldBossAndCompleteWs5(
   };
 }
 
+export interface V13WorldStartupPayResult {
+  readonly ok: boolean;
+  readonly errorCode?: string;
+  readonly worldId: string;
+  readonly paid: Readonly<Partial<Volume13State['currencies']>>;
+  readonly copperFeePaid: number;
+  readonly remainingCopperBalance?: number;
+  readonly reserveBlock?: V13OriginReserveEvaluation;
+  readonly state: Volume13State;
+}
+
 /**
- * WP-13: Upgrade World Evolution Level (WL1 -> WL10).
+ * D122 & D124: Atomic world startup payment (frozen 9-resource cost + copper fee).
+ * Enforces V13_ORIGIN_RECONSTRUCTION_RESERVE on RW01..RW05 while exempting RW06's own startup.
+ * Once RW06 startup is paid, worldStartupPaidIds includes 'RW06' and the reserve guard is automatically lifted.
+ */
+export function payWorldStartupCost(
+  state: Volume13State,
+  worldId: string,
+  opts: { txId: string; timestamp?: number; hostCopperBalance?: number }
+): V13WorldStartupPayResult {
+  const fail = (errorCode: string, reserveBlock?: V13OriginReserveEvaluation): V13WorldStartupPayResult => ({
+    ok: false,
+    errorCode,
+    worldId,
+    paid: {},
+    copperFeePaid: 0,
+    remainingCopperBalance: opts.hostCopperBalance,
+    reserveBlock,
+    state,
+  });
+
+  if (!isOfficialWorldId(worldId)) return fail('ERR_UNKNOWN_WORLD_ONLY_SIX_ALLOWED');
+  if (state.txReplayLog.some((e) => e.txId === opts.txId)) return fail('ERR_DUPLICATE_TX_ID');
+  if (state.reconstructedWorlds.worldStartupPaidIds?.includes(worldId)) {
+    return fail('ERR_WORLD_STARTUP_ALREADY_PAID');
+  }
+  const access = canAccessWorldForReconstruction(state, worldId);
+  if (!access.allowed) return fail(access.reason);
+
+  const spec = V13_FROZEN_WORLD_STARTUP_COSTS_9[worldId];
+  if (typeof opts.hostCopperBalance === 'number' && opts.hostCopperBalance < spec.copperFee) {
+    return fail('ERR_INSUFFICIENT_COPPER_FEE');
+  }
+
+  const nextCurrencies = { ...state.currencies };
+  for (const [k, v] of Object.entries(spec.currencies) as [keyof Volume13State['currencies'], number][]) {
+    if (typeof v !== 'number' || v < 0) return fail('ERR_INVALID_STARTUP_COST');
+    if ((nextCurrencies[k] ?? 0) < v) return fail('ERR_INSUFFICIENT_WORLD_STARTUP_CURRENCY');
+    nextCurrencies[k] = (nextCurrencies[k] ?? 0) - v;
+  }
+
+  const reserveEval = evaluateOriginReconstructionReserve(state, spec.currencies, {
+    category: worldId === 'RW06' ? 'RW06_STARTUP' : 'WORLD_STARTUP_OTHER',
+    targetWorldId: worldId,
+    actionType: `WORLD_STARTUP_COST_${worldId}`,
+  });
+  if (!reserveEval.allowed) {
+    return fail(reserveEval.errorCode!, reserveEval);
+  }
+
+  const ts = opts.timestamp ?? Date.now();
+  const prevPaidIds = state.reconstructedWorlds.worldStartupPaidIds ?? [];
+  const prevLedger = state.reconstructedWorlds.worldPaymentLedger ?? [];
+  const nextState: Volume13State = {
+    ...state,
+    stateRevision: state.stateRevision + 1,
+    currencies: nextCurrencies,
+    reconstructedWorlds: {
+      ...state.reconstructedWorlds,
+      worldStartupPaidIds: Array.from(new Set([...prevPaidIds, worldId])),
+      worldPaymentLedger: [
+        ...prevLedger,
+        {
+          txId: opts.txId,
+          worldId,
+          kind: 'WORLD_STARTUP' as const,
+          paidCurrencies: { ...spec.currencies },
+          copperFeePaid: spec.copperFee,
+          timestamp: ts,
+          verifiable: true as const,
+        },
+      ],
+    },
+    txReplayLog: [
+      ...state.txReplayLog,
+      { txId: opts.txId, actionType: `WORLD_STARTUP_COST_${worldId}`, timestamp: ts, outcome: 'COMMITTED' as const },
+    ].slice(-V13_TX_REPLAY_LOG_LIMIT),
+  };
+
+  return {
+    ok: true,
+    worldId,
+    paid: spec.currencies,
+    copperFeePaid: spec.copperFee,
+    remainingCopperBalance:
+      typeof opts.hostCopperBalance === 'number' ? opts.hostCopperBalance - spec.copperFee : undefined,
+    state: nextState,
+  };
+}
+
+/**
+ * WP-13 & D123 & D124: Upgrade World Evolution Level (WL1 -> WL10) using deterministic 54-row frozen table.
  * Always settles pending passive yield at the OLD multiplier BEFORE applying the new WL!
  */
 export function upgradeWorldEvolutionLevel(
   state: Volume13State,
   worldId: string,
-  opts: { txId: string; nowMs: number }
-): { ok: boolean; errorCode?: string; newWl: V13WorldEvolutionLevel; state: Volume13State } {
+  opts: { txId: string; nowMs: number; hostCopperBalance?: number }
+): {
+  ok: boolean;
+  errorCode?: string;
+  newWl: V13WorldEvolutionLevel;
+  copperFeePaid?: number;
+  remainingCopperBalance?: number;
+  reserveBlock?: V13OriginReserveEvaluation;
+  state: Volume13State;
+} {
   const curWorld = state.reconstructedWorlds.worlds[worldId];
   const curWl: V13WorldEvolutionLevel = curWorld?.worldEvolutionLevel ?? 0;
-  const fail = (errorCode: string) => ({ ok: false, errorCode, newWl: curWl, state });
+  const fail = (errorCode: string, reserveBlock?: V13OriginReserveEvaluation) => ({
+    ok: false,
+    errorCode,
+    newWl: curWl,
+    copperFeePaid: 0,
+    remainingCopperBalance: opts.hostCopperBalance,
+    reserveBlock,
+    state,
+  });
 
   if (!isOfficialWorldId(worldId)) return fail('ERR_UNKNOWN_WORLD_ONLY_SIX_ALLOWED');
   if (state.txReplayLog.some((e) => e.txId === opts.txId)) return fail('ERR_DUPLICATE_TX_ID');
@@ -370,21 +492,54 @@ export function upgradeWorldEvolutionLevel(
   }
 
   const targetWl = (curWl + 1) as 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
-  const cost = V13_WL_UPGRADE_COSTS.find((c) => c.targetWl === targetWl)!;
+  const cost = getWorldEvolutionUpgradeCost(worldId, targetWl);
+  if (typeof opts.hostCopperBalance === 'number' && opts.hostCopperBalance < cost.copperFee) {
+    return fail('ERR_INSUFFICIENT_COPPER_FEE');
+  }
   if (
     working.currencies.dao_origin < cost.daoOrigin ||
+    working.currencies.primal_source < cost.primalSource ||
+    working.currencies.time_crystal < cost.timeCrystal ||
+    working.currencies.karma_shard < cost.karmaShard ||
+    working.currencies.void_essence < cost.voidEssence ||
+    working.currencies.true_self_mark < cost.trueSelfMark ||
     working.currencies.world_heart < cost.worldHeart ||
     working.currencies.transcend_mark < cost.transcendMark
   ) {
     return fail('ERR_INSUFFICIENT_WL_UPGRADE_CURRENCY');
   }
 
+  const spendMap: Partial<Volume13State['currencies']> = {
+    dao_origin: cost.daoOrigin,
+    primal_source: cost.primalSource,
+    time_crystal: cost.timeCrystal,
+    karma_shard: cost.karmaShard,
+    void_essence: cost.voidEssence,
+    true_self_mark: cost.trueSelfMark,
+    world_heart: cost.worldHeart,
+    transcend_mark: cost.transcendMark,
+  };
+  const reserveEval = evaluateOriginReconstructionReserve(working, spendMap, {
+    category: 'WORLD_EVOLUTION',
+    targetWorldId: worldId,
+    actionType: `WORLD_WL_UPGRADE_${worldId}_WL${targetWl}`,
+  });
+  if (!reserveEval.allowed) {
+    return fail(reserveEval.errorCode!, reserveEval);
+  }
+
+  const prevLedger = working.reconstructedWorlds.worldPaymentLedger ?? [];
   const nextState: Volume13State = {
     ...working,
     stateRevision: working.stateRevision + 1,
     currencies: {
       ...working.currencies,
       dao_origin: working.currencies.dao_origin - cost.daoOrigin,
+      primal_source: working.currencies.primal_source - cost.primalSource,
+      time_crystal: working.currencies.time_crystal - cost.timeCrystal,
+      karma_shard: working.currencies.karma_shard - cost.karmaShard,
+      void_essence: working.currencies.void_essence - cost.voidEssence,
+      true_self_mark: working.currencies.true_self_mark - cost.trueSelfMark,
       world_heart: working.currencies.world_heart - cost.worldHeart,
       transcend_mark: working.currencies.transcend_mark - cost.transcendMark,
     },
@@ -397,6 +552,19 @@ export function upgradeWorldEvolutionLevel(
           worldEvolutionLevel: targetWl,
         },
       },
+      worldPaymentLedger: [
+        ...prevLedger,
+        {
+          txId: opts.txId,
+          worldId,
+          kind: 'WORLD_EVOLUTION' as const,
+          targetWl,
+          paidCurrencies: spendMap,
+          copperFeePaid: cost.copperFee,
+          timestamp: opts.nowMs,
+          verifiable: true as const,
+        },
+      ],
     },
     txReplayLog: [
       ...working.txReplayLog,
@@ -404,7 +572,14 @@ export function upgradeWorldEvolutionLevel(
     ].slice(-V13_TX_REPLAY_LOG_LIMIT),
   };
 
-  return { ok: true, newWl: targetWl, state: nextState };
+  return {
+    ok: true,
+    newWl: targetWl,
+    copperFeePaid: cost.copperFee,
+    remainingCopperBalance:
+      typeof opts.hostCopperBalance === 'number' ? opts.hostCopperBalance - cost.copperFee : undefined,
+    state: nextState,
+  };
 }
 
 /**
@@ -467,15 +642,20 @@ export function setPassiveYieldWorldSlots(
     working = settleRes.state;
   }
 
-  // Initialize cursor at nowMs for any newly activated passive world (zero retroactive pre-activation yield!)
+  // D113: Initialize cursor at nowMs for any newly activated passive world (zero retroactive pre-activation yield),
+  // while strictly preserving previously accumulated millisecond remainders & pending warehouse items across switches!
   const nextCursors = { ...(working.reconstructedWorlds.worldCursors ?? {}) };
   for (const wid of uniqueIds) {
     if (!curPassive.includes(wid)) {
+      const prevCursor = nextCursors[wid];
       nextCursors[wid] = {
         lastSettledAt: opts.nowMs,
-        accumulatedHours: 0,
-        remainderMs: 0,
-        warehousePending: {},
+        accumulatedHours: prevCursor?.accumulatedHours ?? 0,
+        remainderMs: prevCursor?.remainderMs ?? 0,
+        ...(prevCursor?.remainderMsByCurrency
+          ? { remainderMsByCurrency: { ...prevCursor.remainderMsByCurrency } }
+          : {}),
+        warehousePending: { ...(prevCursor?.warehousePending ?? {}) },
       };
     }
   }

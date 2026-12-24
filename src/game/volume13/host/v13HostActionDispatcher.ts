@@ -242,6 +242,7 @@ import {
   setLegacyEquipmentActive,
 } from '../domain/legacy/legacyAscensionService';
 import {
+  payWorldStartupCost,
   performWorldDevelopmentAction,
   challengeWorldBossAndCompleteWs5,
   upgradeWorldEvolutionLevel,
@@ -549,6 +550,7 @@ export type V13HostDomainAction =
   | { readonly type: 'UPGRADE_LEGACY_STELE'; readonly steleId: string; readonly evidenceInput: V13HistoricalEvidenceInput; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'ASCEND_OR_EQUIP_LEGACY_EQUIPMENT'; readonly mode: 'ascend'; readonly itemId: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'ASCEND_OR_EQUIP_LEGACY_EQUIPMENT'; readonly mode: 'toggle_active'; readonly itemId: string; readonly activate: boolean }
+  | { readonly type: 'START_RECONSTRUCTED_WORLD'; readonly worldId: V13WorldId; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'DEVELOP_RECONSTRUCTED_WORLD'; readonly worldId: V13WorldId; readonly actionType?: V13WorldDevelopmentActionType; readonly setActiveOnly?: boolean; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'CHALLENGE_WORLD_BOSS'; readonly worldId: V13WorldId; readonly profile: V13CombatPlayerProfile; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'EVOLVE_RECONSTRUCTED_WORLD'; readonly worldId: V13WorldId; readonly txId: string; readonly nowMs: number }
@@ -1427,6 +1429,41 @@ export function dispatchV13HostDomainAction(
       );
     }
 
+    case 'START_RECONSTRUCTED_WORLD': {
+      const hostCopper = typeof hostState.copper === 'number' ? hostState.copper : undefined;
+      const res = payWorldStartupCost(v13, action.worldId, {
+        txId: action.txId,
+        timestamp: action.timestamp,
+        hostCopperBalance: hostCopper,
+      });
+      if (!res.ok) {
+        const detail = res.reserveBlock
+          ? `${res.reserveBlock.reasonZh} ${res.reserveBlock.recoveryGuidanceZh}`
+          : undefined;
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'worldService.payWorldStartupCost',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', detail),
+        };
+      }
+      const nextHostState: GameState =
+        typeof res.remainingCopperBalance === 'number'
+          ? { ...hostState, copper: res.remainingCopperBalance }
+          : hostState;
+      return finalizeHostMutation(
+        nextHostState,
+        res.state,
+        action.type,
+        'worldService.payWorldStartupCost',
+        buildV13UserFeedback('OK', `重构世界 ${action.worldId} 启动支付已完成（铜钱费用 ${res.copperFeePaid}）`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
     case 'DEVELOP_RECONSTRUCTED_WORLD': {
       if (action.setActiveOnly || !action.actionType) {
         const res = setActiveReconstructionWorld(v13, action.worldId);
@@ -1502,11 +1539,16 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'EVOLVE_RECONSTRUCTED_WORLD': {
+      const hostCopper = typeof hostState.copper === 'number' ? hostState.copper : undefined;
       const res = upgradeWorldEvolutionLevel(v13, action.worldId, {
         txId: action.txId,
         nowMs: action.nowMs,
+        hostCopperBalance: hostCopper,
       });
       if (!res.ok) {
+        const detail = res.reserveBlock
+          ? `${res.reserveBlock.reasonZh} ${res.reserveBlock.recoveryGuidanceZh}`
+          : undefined;
         return {
           ok: false,
           actionType: action.type,
@@ -1514,15 +1556,19 @@ export function dispatchV13HostDomainAction(
           persisted: false,
           hostState,
           state: v13,
-          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', detail),
         };
       }
+      const nextHostState: GameState =
+        typeof res.remainingCopperBalance === 'number'
+          ? { ...hostState, copper: res.remainingCopperBalance }
+          : hostState;
       return finalizeHostMutation(
-        hostState,
+        nextHostState,
         res.state,
         action.type,
         'worldService.upgradeWorldEvolutionLevel',
-        buildV13UserFeedback('OK', `重构世界 ${action.worldId} 已完成世界演化`),
+        buildV13UserFeedback('OK', `重构世界 ${action.worldId} 已完成世界演化至 WL${res.newWl}`),
         opts.hostPersistenceAdapter
       );
     }

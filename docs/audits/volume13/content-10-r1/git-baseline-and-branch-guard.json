@@ -1,0 +1,13 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "branch": "test/xiii-content-10-r1",
+  "headCommit": "a23a165b463d24858b11c100786d405c7637b43c",
+  "fixedParentCommit": "a23a165b463d24858b11c100786d405c7637b43c",
+  "fixedParentTree": "18ca04e3b72b4af630359512df6d0cd301675256",
+  "originMainCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "expectedMainCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "mainUntouched": true,
+  "content10HistoricalAuditsUntouched": true,
+  "passed": true
+}

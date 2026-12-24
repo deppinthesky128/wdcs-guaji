@@ -1,0 +1,138 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D118",
+  "generatedAt": "2026-12-24T05:01:07.315Z",
+  "sourceBuild": "dist/",
+  "startedFromUnreconstructedContent09R1Save": true,
+  "passed": true,
+  "desktop": {
+    "profile": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "passed": true,
+    "reserveBannerVisible": true,
+    "rw04BlockedFeedbackShown": true,
+    "rw01StartedOk": true,
+    "rw01StageAfterDev": "WS4",
+    "zeroDuplicateDevCost": true,
+    "rw01FinalStage": "WS5",
+    "rw01FinalWl": 2,
+    "reload1Persisted": true,
+    "eternalLongevityPersisted": true,
+    "overflowPx": 0,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "failedRequestCount": 0,
+    "externalFontFailedRequestCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalFontFailedRequests": [],
+    "screenshots": [
+      {
+        "name": "01-initial-ws0-reserve-banner",
+        "file": "desktop-01-initial-ws0-reserve-banner.png",
+        "sha256": "fb31e30a835023587c987b6e0db1b801140d551e1266537f73c7f803d91143be",
+        "bytes": 418137
+      },
+      {
+        "name": "02-d124-rw04-blocked-feedback",
+        "file": "desktop-02-d124-rw04-blocked-feedback.png",
+        "sha256": "e91e85e140dfc7357152a08f83403a32ae94e1c54d1b1acd857289ba4c513e4b",
+        "bytes": 280428
+      },
+      {
+        "name": "03-rw01-ws5-wl1-boss-clear",
+        "file": "desktop-03-rw01-ws5-wl1-boss-clear.png",
+        "sha256": "c0eb62724f70b2d139cb1dc31f7d8069ac7bad82c9b12e1ddf9c7db403df3dab",
+        "bytes": 386301
+      },
+      {
+        "name": "04-rw01-wl2-and-passive-slot",
+        "file": "desktop-04-rw01-wl2-and-passive-slot.png",
+        "sha256": "7e32abade5375142ce0471917a3626b3a913b598e8bf17a83cf3ba6ef99ff5a5",
+        "bytes": 386211
+      },
+      {
+        "name": "05-eternal-longevity-confirmed",
+        "file": "desktop-05-eternal-longevity-confirmed.png",
+        "sha256": "eebe477191f399c346a82b6f0918ce13f62e63816a4365293fb3d4545c581f72",
+        "bytes": 422197
+      },
+      {
+        "name": "06-post-reload-eternal-longevity",
+        "file": "desktop-06-post-reload-eternal-longevity.png",
+        "sha256": "ec6ad66d5107afaf4fade4f133d4465cd2c1a6dec11329f16bd5efc5ae5cb650",
+        "bytes": 419205
+      }
+    ]
+  },
+  "mobile": {
+    "profile": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "passed": true,
+    "reserveBannerVisible": true,
+    "rw04BlockedFeedbackShown": true,
+    "rw01StartedOk": true,
+    "rw01StageAfterDev": "WS4",
+    "zeroDuplicateDevCost": true,
+    "rw01FinalStage": "WS5",
+    "rw01FinalWl": 2,
+    "reload1Persisted": true,
+    "eternalLongevityPersisted": true,
+    "overflowPx": 0,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "failedRequestCount": 0,
+    "externalFontFailedRequestCount": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalFontFailedRequests": [],
+    "screenshots": [
+      {
+        "name": "01-initial-ws0-reserve-banner",
+        "file": "mobile-01-initial-ws0-reserve-banner.png",
+        "sha256": "9d54d746aa1c429d5d112d73e49f11f98911f5b742884924fd77d9b6aad4a78d",
+        "bytes": 348455
+      },
+      {
+        "name": "02-d124-rw04-blocked-feedback",
+        "file": "mobile-02-d124-rw04-blocked-feedback.png",
+        "sha256": "3f50b40b699fd0e05a61fb5a5370e315885dac06cf81138b759607630bbc804f",
+        "bytes": 413963
+      },
+      {
+        "name": "03-rw01-ws5-wl1-boss-clear",
+        "file": "mobile-03-rw01-ws5-wl1-boss-clear.png",
+        "sha256": "668d458a1f63138c6b6839bc4db336545a8bead14392e8f683ab4205e74b75bb",
+        "bytes": 377210
+      },
+      {
+        "name": "04-rw01-wl2-and-passive-slot",
+        "file": "mobile-04-rw01-wl2-and-passive-slot.png",
+        "sha256": "15b1dfcca287d1df84e5220895df848cb701a1bd85a8a5c38fdd3458309f6372",
+        "bytes": 375354
+      },
+      {
+        "name": "05-eternal-longevity-confirmed",
+        "file": "mobile-05-eternal-longevity-confirmed.png",
+        "sha256": "e986a26d3de35c839fef6c8b479efbf56fcad1af914c07bc6cc673e622cfe3fd",
+        "bytes": 388386
+      },
+      {
+        "name": "06-post-reload-eternal-longevity",
+        "file": "mobile-06-post-reload-eternal-longevity.png",
+        "sha256": "945dce2cf892f79bba795c7a068bbf463eca739baa88a20b98db9b612d523b95",
+        "bytes": 348471
+      }
+    ]
+  },
+  "totalConsoleErrors": 0,
+  "totalPageErrors": 0
+}

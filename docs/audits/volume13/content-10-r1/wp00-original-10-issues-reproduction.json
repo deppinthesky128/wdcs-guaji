@@ -1,0 +1,67 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "parentCommit": "a23a165b463d24858b11c100786d405c7637b43c",
+  "issues": [
+    {
+      "id": 1,
+      "title": "6-world WL2..WL10 world_heart=84 conflicted with frozen full-collection budget=75",
+      "classification": "PRODUCTION_ECONOMIC_DEFECT",
+      "resolvedBy": "D121/D123"
+    },
+    {
+      "id": 2,
+      "title": "6-world startup required 7 world_heart + duplicate dev action dao_origin/primal_source",
+      "classification": "PRODUCTION_ECONOMIC_DEFECT",
+      "resolvedBy": "D122"
+    },
+    {
+      "id": 3,
+      "title": "Low-resource player after RW01 lacked proven legal resource path for RW02..RW06",
+      "classification": "PRODUCTION_DEADLOCK_RISK",
+      "resolvedBy": "D124/D126"
+    },
+    {
+      "id": 4,
+      "title": "World switch re-initialized settlement cursor, losing millisecond remainderMs",
+      "classification": "PRODUCTION_CONSERVATION_DEFECT",
+      "resolvedBy": "D113"
+    },
+    {
+      "id": 5,
+      "title": "WB01/WB02/WB03 G7 BP-05 HP+15% TTK inverted 52s->51s",
+      "classification": "PRODUCTION_COMBAT_ENGINE_DEFECT",
+      "resolvedBy": "D114"
+    },
+    {
+      "id": 6,
+      "title": "G6 FB01 TTK exceeded 660s (765/763/728s)",
+      "classification": "PRODUCTION_BENCHMARK_DEFECT",
+      "resolvedBy": "D115"
+    },
+    {
+      "id": 7,
+      "title": "Route C substituted by full-collection route",
+      "classification": "AUDIT_AND_ROUTE_DEFECT",
+      "resolvedBy": "D116/D126"
+    },
+    {
+      "id": 8,
+      "title": "hiddenBoss144PassedCount=208 (>144) accepted by aggregator",
+      "classification": "AUDIT_AGGREGATOR_DEFECT",
+      "resolvedBy": "D119"
+    },
+    {
+      "id": 9,
+      "title": "Browser E2E started from pre-reconstructed state without WS0->WS5->WL UI action chain",
+      "classification": "INSUFFICIENT_RUNTIME_EVIDENCE",
+      "resolvedBy": "D118"
+    },
+    {
+      "id": 10,
+      "title": "Full 405 historical regression & 3-round A/B evidence incomplete",
+      "classification": "INSUFFICIENT_REGRESSION_EVIDENCE",
+      "resolvedBy": "D120"
+    }
+  ]
+}

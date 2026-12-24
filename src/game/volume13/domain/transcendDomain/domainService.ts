@@ -13,6 +13,7 @@ import {
   V13_THREE_TRANSCEND_DOMAINS,
   V13_DOMAIN_UPGRADE_COSTS,
 } from './domainRegistry';
+import { evaluateOriginReconstructionReserve } from '../worldReconstruction/originReserveService';
 
 export interface V13DomainUpgradeResult {
   readonly ok: boolean;
@@ -57,6 +58,15 @@ export function upgradeTranscendDomain(
     state.currencies.transcend_mark < cost.transcendMark
   ) {
     return fail('ERR_INSUFFICIENT_DOMAIN_CURRENCY');
+  }
+
+  const reserveEval = evaluateOriginReconstructionReserve(
+    state,
+    { world_heart: cost.worldHeart, transcend_mark: cost.transcendMark },
+    { category: 'TRANSCEND_DOMAIN', actionType: `DOMAIN_UPGRADE_${domainId}_L${nextLv}` }
+  );
+  if (!reserveEval.allowed) {
+    return fail(reserveEval.errorCode!);
   }
 
   const ts = opts.timestamp ?? Date.now();

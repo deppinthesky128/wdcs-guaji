@@ -1,0 +1,8 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "ordinaryOfflineCapHours": 24,
+  "worldOfflineCapHours": 72,
+  "maxPassiveYieldWorlds": 3,
+  "passed": true
+}

@@ -244,14 +244,14 @@ export function runD108Fb01RuntimeProvenanceAndPanelReconciliation() {
   }> = [];
 
   for (const p of presets) {
-    // 1. PRODUCTION_ENGINE_RUNTIME G6 (normalized unified host scale = G6 benchmark baseline)
+    // 1. PRODUCTION_ENGINE_RUNTIME G6 (frozen ordinary graduation: D9, F3, A4, zero A5/domain/E072)
     const profG6 = buildV13CombatProfileForPreset(p, {
       realmStage: 'T12',
       baseLegacyDps: g6Bm.rawDps,
       maxHp: g6Bm.sheetHp,
       def: g6Bm.sheetDef,
-      daoLevel: 8,
-      fusionTier: 2,
+      daoLevel: 9,
+      fusionTier: 3,
       authorityLevel: 4,
     });
     const snapG6 = evaluateBuildCombatSnapshot(profG6);

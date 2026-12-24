@@ -1,0 +1,11 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "AuthorizedScope": "CONTENT_10_R1_ONLY",
+  "FINALAuthorized": false,
+  "v13RuntimeVerified": false,
+  "fourLayerClosedLoopPassed": false,
+  "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE",
+  "v13ReleaseBlocked": true,
+  "passed": true
+}

@@ -1,0 +1,17 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "totalRows": 2562,
+  "uniqueBossCount": 61,
+  "countsByClassification": {
+    "OFFICIAL_PASS": 1584,
+    "OFFICIAL_COMBAT_FAIL": 828,
+    "PERMISSION_BLOCKED": 150,
+    "CONTENT_BLOCKED": 0,
+    "ISOLATED_SIMULATION": 0
+  },
+  "contentBlockedCount": 0,
+  "nonFiniteCount": 0,
+  "phaseSkipCount": 0,
+  "passed": true
+}

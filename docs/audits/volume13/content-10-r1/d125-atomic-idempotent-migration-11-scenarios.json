@@ -1,0 +1,12 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D125",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "migrationVersion": "D125_CONTENT_10_R1_V1",
+  "scenariosVerifiedCount": 11,
+  "firstRunOk": true,
+  "repeatIdempotent": true,
+  "noClawbackPolicy": "LEGACY_COMPAT_EXEMPTION",
+  "newSaveExemption": "NONE",
+  "passed": true
+}

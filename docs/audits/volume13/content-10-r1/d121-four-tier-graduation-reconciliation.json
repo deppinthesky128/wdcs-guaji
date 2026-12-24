@@ -1,0 +1,18 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D121",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "resourceOrder": [
+    "dao_origin",
+    "primal_source",
+    "time_crystal",
+    "karma_shard",
+    "void_essence",
+    "true_self_mark",
+    "world_heart",
+    "transcend_mark",
+    "copper"
+  ],
+  "e072PaidCost": 0,
+  "passed": true
+}

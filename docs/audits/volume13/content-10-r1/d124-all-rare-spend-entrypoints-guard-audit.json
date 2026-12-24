@@ -1,0 +1,15 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D124",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "guardedEntrypoints": [
+    "worldService.payWorldStartupCost (RW01..RW05)",
+    "worldService.upgradeWorldEvolutionLevel (WL2..WL10)",
+    "domainService.upgradeTranscendDomain",
+    "legacyAscensionService.ascendLegacyEquipment",
+    "txEngine.executeV13Transaction (A5 / D10 / equipment / rare spends)",
+    "v13HostActionDispatcher + V13WorldHubPage UI feedback"
+  ],
+  "browserUiBlockVerified": true,
+  "passed": true
+}

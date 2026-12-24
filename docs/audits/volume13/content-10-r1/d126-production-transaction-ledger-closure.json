@@ -1,0 +1,9 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D126",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "ledgerCount": 60,
+  "allSixWorldsPaidStartup": true,
+  "totalEvolutionCopperPaid": 240000,
+  "passed": true
+}

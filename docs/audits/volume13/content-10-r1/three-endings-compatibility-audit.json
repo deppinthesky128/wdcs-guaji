@@ -1,0 +1,15 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "endings": [
+    "eternal_guardian",
+    "transcend_all_worlds",
+    "eternal_longevity"
+  ],
+  "cumulativeTranscendMarkCeilings": {
+    "eternal_guardian": 2,
+    "transcend_all_worlds": 4,
+    "eternal_longevity": 10
+  },
+  "passed": true
+}

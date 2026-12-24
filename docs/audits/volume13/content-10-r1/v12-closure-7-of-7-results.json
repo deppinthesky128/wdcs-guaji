@@ -1,0 +1,9 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:04:45.790Z",
+  "command": "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts src/game/stage_xii_content_06_final_fix.test.ts",
+  "executedTests": 7,
+  "passedTests": 7,
+  "failedTests": 0,
+  "passed": true
+}

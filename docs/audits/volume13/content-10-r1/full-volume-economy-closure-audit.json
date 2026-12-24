@@ -1,0 +1,30 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "scheme": "SCHEME_A_FROZEN_R2_D15",
+  "startupTotal9": {
+    "dao_origin": 7600,
+    "primal_source": 300,
+    "time_crystal": 80,
+    "karma_shard": 120,
+    "void_essence": 250,
+    "true_self_mark": 40,
+    "world_heart": 7,
+    "transcend_mark": 8,
+    "copperFee": 95000
+  },
+  "evolution54Total9": {
+    "rowCount": 54,
+    "daoOrigin": 62400,
+    "primalSource": 1620,
+    "timeCrystal": 80,
+    "karmaShard": 120,
+    "voidEssence": 300,
+    "trueSelfMark": 50,
+    "worldHeart": 12,
+    "transcendMark": 24,
+    "copperFee": 240000
+  },
+  "e072ActualPaid": 0,
+  "passed": true
+}

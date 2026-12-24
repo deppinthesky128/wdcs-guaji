@@ -25,12 +25,14 @@ export interface V13WorldActionSpec {
   readonly indicatorGain: number;
 }
 
+// D122: World development actions retain all 25 steps, indicator progression, permissions, and WS5 Boss gate,
+// with zero duplicate per-step dao_origin/primal_source charges (startup cost is paid once per world via frozen table).
 export const V13_WORLD_DEVELOPMENT_ACTIONS: readonly V13WorldActionSpec[] = Object.freeze([
-  { actionType: 'WORLD_INVESTIGATION', name: '世界调查', targetIndicator: 'stability', daoOriginCost: 80, primalSourceCost: 1, indicatorGain: 20 },
-  { actionType: 'CIVILIZATION_SUPPORT', name: '文明扶持', targetIndicator: 'prosperity', daoOriginCost: 80, primalSourceCost: 1, indicatorGain: 20 },
-  { actionType: 'DAO_REPAIR', name: '大道修复', targetIndicator: 'daoIntegrity', daoOriginCost: 80, primalSourceCost: 1, indicatorGain: 20 },
-  { actionType: 'CAUSAL_CONVERGENCE', name: '因果收束', targetIndicator: 'causalOrder', daoOriginCost: 80, primalSourceCost: 1, indicatorGain: 20 },
-  { actionType: 'LIFE_EVOLUTION', name: '生命演化', targetIndicator: 'lifeEvolution', daoOriginCost: 80, primalSourceCost: 1, indicatorGain: 20 },
+  { actionType: 'WORLD_INVESTIGATION', name: '世界调查', targetIndicator: 'stability', daoOriginCost: 0, primalSourceCost: 0, indicatorGain: 20 },
+  { actionType: 'CIVILIZATION_SUPPORT', name: '文明扶持', targetIndicator: 'prosperity', daoOriginCost: 0, primalSourceCost: 0, indicatorGain: 20 },
+  { actionType: 'DAO_REPAIR', name: '大道修复', targetIndicator: 'daoIntegrity', daoOriginCost: 0, primalSourceCost: 0, indicatorGain: 20 },
+  { actionType: 'CAUSAL_CONVERGENCE', name: '因果收束', targetIndicator: 'causalOrder', daoOriginCost: 0, primalSourceCost: 0, indicatorGain: 20 },
+  { actionType: 'LIFE_EVOLUTION', name: '生命演化', targetIndicator: 'lifeEvolution', daoOriginCost: 0, primalSourceCost: 0, indicatorGain: 20 },
 ]);
 
 export const V13_WS_STAGE_THRESHOLDS: Readonly<Record<V13WorldCompletionStage, number>> = Object.freeze({
@@ -57,24 +59,115 @@ export const V13_WL_OUTPUT_MULTIPLIERS: Readonly<Record<V13WorldEvolutionLevel, 
 });
 
 export interface V13WorldEvolutionUpgradeCost {
+  readonly worldId?: V13WorldId;
   readonly targetWl: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
   readonly daoOrigin: number;
+  readonly primalSource: number;
+  readonly timeCrystal: number;
+  readonly karmaShard: number;
+  readonly voidEssence: number;
+  readonly trueSelfMark: number;
   readonly worldHeart: number;
   readonly transcendMark: number;
+  readonly copperFee: number;
 }
 
-// Frozen WL2..WL5 = 350 + 450 + 600 + 750 = 2150 dao_origin (exact match with frozen-01/world-reconstruction.json)
-export const V13_WL_UPGRADE_COSTS: readonly V13WorldEvolutionUpgradeCost[] = Object.freeze([
-  { targetWl: 2, daoOrigin: 350, worldHeart: 0, transcendMark: 0 },
-  { targetWl: 3, daoOrigin: 450, worldHeart: 0, transcendMark: 0 },
-  { targetWl: 4, daoOrigin: 600, worldHeart: 1, transcendMark: 0 },
-  { targetWl: 5, daoOrigin: 750, worldHeart: 1, transcendMark: 1 },
-  { targetWl: 6, daoOrigin: 950, worldHeart: 1, transcendMark: 1 },
-  { targetWl: 7, daoOrigin: 1200, worldHeart: 2, transcendMark: 1 },
-  { targetWl: 8, daoOrigin: 1500, worldHeart: 2, transcendMark: 2 },
-  { targetWl: 9, daoOrigin: 1900, worldHeart: 3, transcendMark: 2 },
-  { targetWl: 10, daoOrigin: 2400, worldHeart: 4, transcendMark: 3 },
+export interface V13WorldStartupFullCost {
+  readonly worldId: V13WorldId;
+  readonly currencies: Readonly<Partial<V13Currencies>>;
+  readonly copperFee: number;
+}
+
+/**
+ * D122: Frozen 6-world WS0..WS5 startup cost table (exact 9-resource sum:
+ * 7600 / 300 / 80 / 120 / 250 / 40 / 7 / 8 / 95000).
+ */
+export const V13_FROZEN_WORLD_STARTUP_COSTS_9: Readonly<Record<V13WorldId, V13WorldStartupFullCost>> = Object.freeze({
+  RW01: Object.freeze({
+    worldId: 'RW01',
+    currencies: Object.freeze({ dao_origin: 600, primal_source: 20 }),
+    copperFee: 15000,
+  }),
+  RW02: Object.freeze({
+    worldId: 'RW02',
+    currencies: Object.freeze({ dao_origin: 800, primal_source: 30, void_essence: 100 }),
+    copperFee: 10000,
+  }),
+  RW03: Object.freeze({
+    worldId: 'RW03',
+    currencies: Object.freeze({ dao_origin: 1000, primal_source: 40, time_crystal: 80, karma_shard: 120 }),
+    copperFee: 12000,
+  }),
+  RW04: Object.freeze({
+    worldId: 'RW04',
+    currencies: Object.freeze({ dao_origin: 1200, primal_source: 50, true_self_mark: 15, world_heart: 1 }),
+    copperFee: 13000,
+  }),
+  RW05: Object.freeze({
+    worldId: 'RW05',
+    currencies: Object.freeze({ dao_origin: 1500, primal_source: 60, void_essence: 150, world_heart: 2 }),
+    copperFee: 18000,
+  }),
+  RW06: Object.freeze({
+    worldId: 'RW06',
+    currencies: Object.freeze({ dao_origin: 2500, primal_source: 100, true_self_mark: 25, world_heart: 4, transcend_mark: 8 }),
+    copperFee: 27000,
+  }),
+});
+
+/**
+ * D123: Deterministic 54-row world evolution cost table (6 worlds × WL2..WL10).
+ * Simultaneously satisfies:
+ * - C_DEEP_3W_WL5 (RW01/RW05/RW06 WL2..WL5, 12 rows): 6450 / 168 / 30 / 30 / 60 / 12 / 3 / 6 / 60000
+ * - C_FULL_WL_REM (remaining 42 rows): 55950 / 1452 / 50 / 90 / 240 / 38 / 9 / 18 / 180000
+ * - 6-world WL2..WL10 total (54 rows): 62400 / 1620 / 80 / 120 / 300 / 50 / 12 / 24 / 240000
+ */
+export const V13_DEEP_CORE_THREE_WORLDS: readonly V13WorldId[] = Object.freeze(['RW01', 'RW05', 'RW06']);
+
+function buildWorldEvolutionRows(worldId: V13WorldId): readonly V13WorldEvolutionUpgradeCost[] {
+  const isCore3 = worldId === 'RW01' || worldId === 'RW05' || worldId === 'RW06';
+  const tc25: readonly [number, number, number, number] = isCore3 ? [0, 2, 3, 5] : [0, 1, 2, 2];
+  const tc610: readonly [number, number, number, number, number] = worldId === 'RW06' ? [1, 1, 1, 1, 1] : [1, 1, 1, 1, 2];
+  const tsm610: readonly [number, number, number, number, number] =
+    worldId === 'RW05' || worldId === 'RW06' ? [1, 1, 1, 1, 1] : [0, 1, 1, 1, 1];
+
+  return Object.freeze([
+    { worldId, targetWl: 2, daoOrigin: 350, primalSource: 10, timeCrystal: tc25[0], karmaShard: 0, voidEssence: 2, trueSelfMark: 0, worldHeart: 0, transcendMark: 0, copperFee: 3000 },
+    { worldId, targetWl: 3, daoOrigin: 450, primalSource: 12, timeCrystal: tc25[1], karmaShard: 2, voidEssence: 4, trueSelfMark: 1, worldHeart: 0, transcendMark: 0, copperFee: 4000 },
+    { worldId, targetWl: 4, daoOrigin: 600, primalSource: 16, timeCrystal: tc25[2], karmaShard: 3, voidEssence: 6, trueSelfMark: 1, worldHeart: 0, transcendMark: 1, copperFee: 6000 },
+    { worldId, targetWl: 5, daoOrigin: 750, primalSource: 18, timeCrystal: tc25[3], karmaShard: 5, voidEssence: 8, trueSelfMark: 2, worldHeart: 1, transcendMark: 1, copperFee: 7000 },
+    { worldId, targetWl: 6, daoOrigin: 950, primalSource: 26, timeCrystal: tc610[0], karmaShard: 1, voidEssence: 4, trueSelfMark: tsm610[0], worldHeart: 0, transcendMark: 0, copperFee: 3000 },
+    { worldId, targetWl: 7, daoOrigin: 1250, primalSource: 34, timeCrystal: tc610[1], karmaShard: 1, voidEssence: 5, trueSelfMark: tsm610[1], worldHeart: 0, transcendMark: 0, copperFee: 3500 },
+    { worldId, targetWl: 8, daoOrigin: 1600, primalSource: 42, timeCrystal: tc610[2], karmaShard: 2, voidEssence: 6, trueSelfMark: tsm610[2], worldHeart: 0, transcendMark: 1, copperFee: 4000 },
+    { worldId, targetWl: 9, daoOrigin: 2000, primalSource: 50, timeCrystal: tc610[3], karmaShard: 3, voidEssence: 7, trueSelfMark: tsm610[3], worldHeart: 0, transcendMark: 0, copperFee: 4500 },
+    { worldId, targetWl: 10, daoOrigin: 2450, primalSource: 62, timeCrystal: tc610[4], karmaShard: 3, voidEssence: 8, trueSelfMark: tsm610[4], worldHeart: 1, transcendMark: 1, copperFee: 5000 },
+  ]);
+}
+
+export const V13_WORLD_EVOLUTION_54_COSTS: readonly V13WorldEvolutionUpgradeCost[] = Object.freeze([
+  ...buildWorldEvolutionRows('RW01'),
+  ...buildWorldEvolutionRows('RW02'),
+  ...buildWorldEvolutionRows('RW03'),
+  ...buildWorldEvolutionRows('RW04'),
+  ...buildWorldEvolutionRows('RW05'),
+  ...buildWorldEvolutionRows('RW06'),
 ]);
+
+export function getWorldEvolutionUpgradeCost(
+  worldId: V13WorldId,
+  targetWl: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
+): V13WorldEvolutionUpgradeCost {
+  const row = V13_WORLD_EVOLUTION_54_COSTS.find((r) => r.worldId === worldId && r.targetWl === targetWl);
+  if (!row) {
+    throw new Error(`Missing D123 evolution cost row for ${worldId} WL${targetWl}`);
+  }
+  return row;
+}
+
+// Backward-compatible 9-row export (RW01 schedule); production evolution uses getWorldEvolutionUpgradeCost(worldId, targetWl)
+export const V13_WL_UPGRADE_COSTS: readonly V13WorldEvolutionUpgradeCost[] = Object.freeze(
+  buildWorldEvolutionRows('RW01')
+);
 
 export interface V13ReconstructedWorldDef {
   readonly worldId: V13WorldId;

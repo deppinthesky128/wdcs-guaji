@@ -1,0 +1,29 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D114",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "totalScenarios": 108,
+  "passedScenarios": 108,
+  "nonMonotonicCount": 0,
+  "wb01To03G7Bp05": [
+    {
+      "bossId": "WB01",
+      "ttkSec": 51,
+      "hpPlus15TtkSec": 52,
+      "monotonic": true
+    },
+    {
+      "bossId": "WB02",
+      "ttkSec": 51,
+      "hpPlus15TtkSec": 52,
+      "monotonic": true
+    },
+    {
+      "bossId": "WB03",
+      "ttkSec": 51,
+      "hpPlus15TtkSec": 52,
+      "monotonic": true
+    }
+  ],
+  "passed": true
+}

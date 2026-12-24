@@ -64,6 +64,8 @@ export * from './domain/legacy/legacyAscensionService';
 export * from './domain/transcendDomain/domainRegistry';
 export * from './domain/transcendDomain/domainService';
 export * from './domain/worldReconstruction/worldRegistry';
+export * from './domain/worldReconstruction/originReserveService';
+export * from './domain/worldReconstruction/economicMigrationService';
 export * from './domain/worldReconstruction/worldSettlementService';
 export * from './domain/worldReconstruction/worldService';
 export * from './domain/endings/endingRegistry';

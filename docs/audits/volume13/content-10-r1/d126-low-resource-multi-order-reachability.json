@@ -1,0 +1,30 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D126",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "startingResources": {
+    "dao_origin": 900,
+    "primal_source": 30,
+    "time_crystal": 40,
+    "karma_shard": 20,
+    "void_essence": 20,
+    "true_self_mark": 8,
+    "world_heart": 4,
+    "transcend_mark": 8,
+    "copper": 35000
+  },
+  "reserveActiveInitially": true,
+  "rw01StartupOk": true,
+  "rw01StartupCopperPaid": 15000,
+  "dangerousOrderBlocked": true,
+  "rw04BlockCode": "ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE",
+  "rw05BlockCode": "ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE",
+  "rw06StartupOk": true,
+  "reserveLiftedAfterRw06": true,
+  "rw06YieldedRareResources": true,
+  "deep3WorldsAtWl5": true,
+  "allSixWs5": true,
+  "allSixWl10": true,
+  "totalEvolutionCopperPaid": 240000,
+  "passed": true
+}

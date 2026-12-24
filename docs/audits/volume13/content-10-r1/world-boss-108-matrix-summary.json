@@ -1,0 +1,89 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "totalScenarios": 108,
+  "passedScenarios": 108,
+  "nonFiniteCount": 0,
+  "phaseSkipCount": 0,
+  "perBossSummary": [
+    {
+      "bossId": "WB01",
+      "worldId": "RW01",
+      "bossName": "末法终焉化身",
+      "mechanicId": "WBM_01_DHARMA_WITHER",
+      "requiredCounter": "A01_ORDER_RESTORE",
+      "g6MedianTtkSec": 82.5,
+      "g7MedianTtkSec": 49,
+      "inOfficial120To300Band": false,
+      "hpPlus15G6MedianTtkSec": 91.5,
+      "hpPlus15G7MedianTtkSec": 50.5,
+      "counterVerified": true
+    },
+    {
+      "bossId": "WB02",
+      "worldId": "RW02",
+      "bossName": "永夜界主",
+      "mechanicId": "WBM_02_ABYSSAL_ECLIPSE",
+      "requiredCounter": "A04_SPACE_BEACON",
+      "g6MedianTtkSec": 82.5,
+      "g7MedianTtkSec": 49,
+      "inOfficial120To300Band": false,
+      "hpPlus15G6MedianTtkSec": 91.5,
+      "hpPlus15G7MedianTtkSec": 50.5,
+      "counterVerified": true
+    },
+    {
+      "bossId": "WB03",
+      "worldId": "RW03",
+      "bossName": "百世宿命之灵",
+      "mechanicId": "WBM_03_FATE_LOOP_REWIND",
+      "requiredCounter": "A02_TIME_ANCHOR",
+      "g6MedianTtkSec": 82.5,
+      "g7MedianTtkSec": 49,
+      "inOfficial120To300Band": false,
+      "hpPlus15G6MedianTtkSec": 91.5,
+      "hpPlus15G7MedianTtkSec": 50.5,
+      "counterVerified": true
+    },
+    {
+      "bossId": "WB04",
+      "worldId": "RW04",
+      "bossName": "万灵寂灭化身",
+      "mechanicId": "WBM_04_SOUL_EXTINCTION_WAVE",
+      "requiredCounter": "A07_TRUESELF_AEGIS",
+      "g6MedianTtkSec": 217,
+      "g7MedianTtkSec": 72.5,
+      "inOfficial120To300Band": true,
+      "hpPlus15G6MedianTtkSec": 241.5,
+      "hpPlus15G7MedianTtkSec": 79,
+      "counterVerified": true
+    },
+    {
+      "bossId": "WB05",
+      "worldId": "RW05",
+      "bossName": "无道界灵",
+      "mechanicId": "WBM_05_NULL_LAW_COLLAPSE",
+      "requiredCounter": "A06_ORIGIN_REWRITE",
+      "g6MedianTtkSec": 217,
+      "g7MedianTtkSec": 72.5,
+      "inOfficial120To300Band": true,
+      "hpPlus15G6MedianTtkSec": 241.5,
+      "hpPlus15G7MedianTtkSec": 79,
+      "counterVerified": true
+    },
+    {
+      "bossId": "WB06",
+      "worldId": "RW06",
+      "bossName": "原初失序化身",
+      "mechanicId": "WBM_06_GENESIS_CHAOS_STORM",
+      "requiredCounter": "SEVEN_AUTHORITY_HARMONY",
+      "g6MedianTtkSec": 217,
+      "g7MedianTtkSec": 72.5,
+      "inOfficial120To300Band": true,
+      "hpPlus15G6MedianTtkSec": 241.5,
+      "hpPlus15G7MedianTtkSec": 79,
+      "counterVerified": true
+    }
+  ],
+  "passed": true
+}

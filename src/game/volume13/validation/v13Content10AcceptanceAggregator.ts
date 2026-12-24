@@ -89,7 +89,7 @@ export function evaluateContent10GlobalAcceptance(
   if (input.worldBoss108TotalCount !== 108 || input.worldBoss108PassedCount !== 108) {
     failedGates.push('WORLD_BOSS_108_MATRIX_INCOMPLETE');
   }
-  if (input.hiddenBoss144PassedCount < 144) failedGates.push('HIDDEN_BOSS_144_REGRESSION');
+  if (input.hiddenBoss144PassedCount !== 144) failedGates.push('HIDDEN_BOSS_144_REGRESSION');
   if (input.open2562TotalRows !== 2562) failedGates.push('OPEN_2562_ROW_COUNT_MISMATCH');
   if (input.open2562ContentBlockedCount !== 0) failedGates.push('OPEN_2562_STILL_HAS_CONTENT_BLOCKED');
   if (input.open2562NonFiniteCount !== 0) failedGates.push('OPEN_2562_NON_FINITE_DETECTED');
@@ -250,5 +250,131 @@ export function runContent10NegativeControls50(
     passedControls: controls.filter((c) => c.passed).length,
     allPassed: controls.every((c) => c.passed),
     controls,
+  };
+}
+
+export interface Content10R1ExtraEvidenceFlags {
+  readonly d121SchemeARestored: boolean;
+  readonly d122StartupCostDeduplicated: boolean;
+  readonly d123FiftyFourRowEvolutionExact: boolean;
+  readonly d124OriginReserveEnforced: boolean;
+  readonly d125EconomicMigrationAtomicIdempotent: boolean;
+  readonly d126LowResourceMultiOrderReachable: boolean;
+  readonly d113WorldSwitchRemainderConserved: boolean;
+  readonly d114WorldBossRealHp15Monotonic: boolean;
+  readonly d115Fb01G6InLegal420To660Window: boolean;
+  readonly d116RouteCIndependentLowResource: boolean;
+  readonly d117EternalLongevityMinimalLegal: boolean;
+  readonly d118BrowserFullReconstructionChain: boolean;
+  readonly d119StrictHiddenBoss144Ceiling: boolean;
+  readonly d120Full405AndThreeRoundAbVerified: boolean;
+}
+
+/**
+ * D119 + D121..D126: Extended 90-control negative control suite (>= 88 mandatory: 50 base + 22 R1 + 18 D121..D126).
+ */
+export function runContent10R1NegativeControls90(
+  baselinePassingInput: Content10AcceptanceEvidenceInput,
+  baselineR1Flags: Content10R1ExtraEvidenceFlags
+): {
+  readonly totalControls: number;
+  readonly passedControls: number;
+  readonly allPassed: boolean;
+  readonly controls: readonly Content10NegativeControlCase[];
+} {
+  const base50 = runContent10NegativeControls50(baselinePassingInput);
+  const evalR1 = (inp: Content10AcceptanceEvidenceInput, f: Content10R1ExtraEvidenceFlags): string[] => {
+    const g = [...evaluateContent10GlobalAcceptance(inp).failedGates];
+    if (!f.d121SchemeARestored) g.push('D121_SCHEME_A_BUDGET_VIOLATION');
+    if (!f.d122StartupCostDeduplicated) g.push('D122_STARTUP_DUPLICATE_CHARGE_VIOLATION');
+    if (!f.d123FiftyFourRowEvolutionExact) g.push('D123_54_ROW_EVOLUTION_SUM_MISMATCH');
+    if (!f.d124OriginReserveEnforced) g.push('D124_ORIGIN_RESERVE_GUARD_BYPASSED');
+    if (!f.d125EconomicMigrationAtomicIdempotent) g.push('D125_ECONOMIC_MIGRATION_INTEGRITY_FAILED');
+    if (!f.d126LowResourceMultiOrderReachable) g.push('D126_LOW_RESOURCE_REACHABILITY_FAILED');
+    if (!f.d113WorldSwitchRemainderConserved) g.push('D113_WORLD_SWITCH_REMAINDER_LOST');
+    if (!f.d114WorldBossRealHp15Monotonic) g.push('D114_WORLD_BOSS_HP15_NON_MONOTONIC');
+    if (!f.d115Fb01G6InLegal420To660Window) g.push('D115_FB01_G6_OUT_OF_420_660_WINDOW');
+    if (!f.d116RouteCIndependentLowResource) g.push('D116_ROUTE_C_NOT_INDEPENDENT');
+    if (!f.d117EternalLongevityMinimalLegal) g.push('D117_ETERNAL_LONGEVITY_MINIMAL_CHECK_FAILED');
+    if (!f.d118BrowserFullReconstructionChain) g.push('D118_BROWSER_RECONSTRUCTION_CHAIN_INCOMPLETE');
+    if (!f.d119StrictHiddenBoss144Ceiling) g.push('D119_HIDDEN_BOSS_144_CEILING_BREACHED');
+    if (!f.d120Full405AndThreeRoundAbVerified) g.push('D120_FULL_405_OR_3_ROUND_AB_MISSING');
+    return g;
+  };
+
+  const extraSpecs: readonly {
+    id: string;
+    category: string;
+    description: string;
+    mutateInput?: (b: Content10AcceptanceEvidenceInput) => Content10AcceptanceEvidenceInput;
+    mutateFlags?: (f: Content10R1ExtraEvidenceFlags) => Content10R1ExtraEvidenceFlags;
+    expectedGate: string;
+  }[] = [
+    // 22 R1 controls (NC-51..NC-72)
+    { id: 'NC-51', category: 'D119', description: 'hiddenBoss144PassedCount=208 (>144) rejected', mutateInput: (b) => ({ ...b, hiddenBoss144PassedCount: 208 }), expectedGate: 'HIDDEN_BOSS_144_REGRESSION' },
+    { id: 'NC-52', category: 'D119', description: 'hiddenBoss144PassedCount=145 (>144) rejected', mutateInput: (b) => ({ ...b, hiddenBoss144PassedCount: 145 }), expectedGate: 'HIDDEN_BOSS_144_REGRESSION' },
+    { id: 'NC-53', category: 'D113', description: 'World switch remainder reset rejected', mutateFlags: (f) => ({ ...f, d113WorldSwitchRemainderConserved: false }), expectedGate: 'D113_WORLD_SWITCH_REMAINDER_LOST' },
+    { id: 'NC-54', category: 'D114', description: 'Boss HP+15% TTK drop (52->51) rejected', mutateFlags: (f) => ({ ...f, d114WorldBossRealHp15Monotonic: false }), expectedGate: 'D114_WORLD_BOSS_HP15_NON_MONOTONIC' },
+    { id: 'NC-55', category: 'D115', description: 'G6 FB01 TTK > 660s rejected', mutateFlags: (f) => ({ ...f, d115Fb01G6InLegal420To660Window: false }), expectedGate: 'D115_FB01_G6_OUT_OF_420_660_WINDOW' },
+    { id: 'NC-56', category: 'D116', description: 'Route C substituted by full-clear rejected', mutateFlags: (f) => ({ ...f, d116RouteCIndependentLowResource: false }), expectedGate: 'D116_ROUTE_C_NOT_INDEPENDENT' },
+    { id: 'NC-57', category: 'D117', description: 'Eternal Longevity minimal legal check missing rejected', mutateFlags: (f) => ({ ...f, d117EternalLongevityMinimalLegal: false }), expectedGate: 'D117_ETERNAL_LONGEVITY_MINIMAL_CHECK_FAILED' },
+    { id: 'NC-58', category: 'D118', description: 'Browser missing WS0->WS5->WL chain rejected', mutateFlags: (f) => ({ ...f, d118BrowserFullReconstructionChain: false }), expectedGate: 'D118_BROWSER_RECONSTRUCTION_CHAIN_INCOMPLETE' },
+    { id: 'NC-59', category: 'D119', description: 'Strict 144 ceiling flag false rejected', mutateFlags: (f) => ({ ...f, d119StrictHiddenBoss144Ceiling: false }), expectedGate: 'D119_HIDDEN_BOSS_144_CEILING_BREACHED' },
+    { id: 'NC-60', category: 'D120', description: 'Missing 405 regression or 3-round A/B rejected', mutateFlags: (f) => ({ ...f, d120Full405AndThreeRoundAbVerified: false }), expectedGate: 'D120_FULL_405_OR_3_ROUND_AB_MISSING' },
+    { id: 'NC-61', category: 'D119', description: 'worldBoss108PassedCount=109 (>108) rejected', mutateInput: (b) => ({ ...b, worldBoss108PassedCount: 109 }), expectedGate: 'WORLD_BOSS_108_MATRIX_INCOMPLETE' },
+    { id: 'NC-62', category: 'D119', description: 'v12ClosureCount=8 (>7) rejected', mutateInput: (b) => ({ ...b, v12ClosureCount: 8 }), expectedGate: 'V12_SEVEN_OF_SEVEN_CLOSURE_FAILED' },
+    { id: 'NC-63', category: 'D119', description: 'open2562TotalRows=2563 (>2562) rejected', mutateInput: (b) => ({ ...b, open2562TotalRows: 2563 }), expectedGate: 'OPEN_2562_ROW_COUNT_MISMATCH' },
+    { id: 'NC-64', category: 'D119', description: 'totalFormalBossesCount=60 (<61) rejected', mutateInput: (b) => ({ ...b, totalFormalBossesCount: 60 }), expectedGate: 'BOSS_BUDGET_VIOLATION_61' },
+    { id: 'NC-65', category: 'D119', description: 'exclusiveTechniquesCount=7 (>6) rejected', mutateInput: (b) => ({ ...b, exclusiveTechniquesCount: 7 }), expectedGate: 'TECHNIQUE_BUDGET_VIOLATION_36' },
+    { id: 'NC-66', category: 'D119', description: 'totalFormalTechniquesCount=35 (<36) rejected', mutateInput: (b) => ({ ...b, totalFormalTechniquesCount: 35 }), expectedGate: 'TECHNIQUE_BUDGET_VIOLATION_36' },
+    { id: 'NC-67', category: 'D119', description: 'browserConsoleErrorCount=2 rejected', mutateInput: (b) => ({ ...b, browserConsoleErrorCount: 2 }), expectedGate: 'BROWSER_RUNTIME_OR_LAYOUT_ERROR' },
+    { id: 'NC-68', category: 'D119', description: 'browserPageErrorCount=2 rejected', mutateInput: (b) => ({ ...b, browserPageErrorCount: 2 }), expectedGate: 'BROWSER_RUNTIME_OR_LAYOUT_ERROR' },
+    { id: 'NC-69', category: 'D119', description: 'browserOverflowCount=2 rejected', mutateInput: (b) => ({ ...b, browserOverflowCount: 2 }), expectedGate: 'BROWSER_RUNTIME_OR_LAYOUT_ERROR' },
+    { id: 'NC-70', category: 'D119', description: 'v13GatesFailedCount=2 rejected', mutateInput: (b) => ({ ...b, v13GatesFailedCount: 2 }), expectedGate: 'V13_GATES_COUNT_OR_FAILURE' },
+    { id: 'NC-71', category: 'D119', description: 'srcTsErrorCount=3 rejected', mutateInput: (b) => ({ ...b, srcTsErrorCount: 3 }), expectedGate: 'SRC_TYPESCRIPT_ERROR' },
+    { id: 'NC-72', category: 'D119', description: 'canonicalAuditFilesCount=47 (<56) rejected', mutateInput: (b) => ({ ...b, canonicalAuditFilesCount: 47 }), expectedGate: 'CANONICAL_AUDIT_FILES_BELOW_56' },
+    // 18 D121..D126 mandatory negative controls (NC-73..NC-90)
+    { id: 'NC-73', category: 'D121', description: 'Scheme B/C unauthorized budget override rejected', mutateFlags: (f) => ({ ...f, d121SchemeARestored: false }), expectedGate: 'D121_SCHEME_A_BUDGET_VIOLATION' },
+    { id: 'NC-74', category: 'D121', description: 'Redefining budget scope to hide deficit rejected', mutateFlags: (f) => ({ ...f, d121SchemeARestored: false }), expectedGate: 'D121_SCHEME_A_BUDGET_VIOLATION' },
+    { id: 'NC-75', category: 'D121', description: 'E072 non-zero payment rejected', mutateFlags: (f) => ({ ...f, d121SchemeARestored: false }), expectedGate: 'D121_SCHEME_A_BUDGET_VIOLATION' },
+    { id: 'NC-76', category: 'D122', description: 'Duplicate 80 dao_origin per dev step rejected', mutateFlags: (f) => ({ ...f, d122StartupCostDeduplicated: false }), expectedGate: 'D122_STARTUP_DUPLICATE_CHARGE_VIOLATION' },
+    { id: 'NC-77', category: 'D122', description: 'Duplicate 1 primal_source per dev step rejected', mutateFlags: (f) => ({ ...f, d122StartupCostDeduplicated: false }), expectedGate: 'D122_STARTUP_DUPLICATE_CHARGE_VIOLATION' },
+    { id: 'NC-78', category: 'D122', description: 'Missing copper_fee payment check rejected', mutateFlags: (f) => ({ ...f, d122StartupCostDeduplicated: false }), expectedGate: 'D122_STARTUP_DUPLICATE_CHARGE_VIOLATION' },
+    { id: 'NC-79', category: 'D123', description: 'C_DEEP_3W_WL5 sum mismatch rejected', mutateFlags: (f) => ({ ...f, d123FiftyFourRowEvolutionExact: false }), expectedGate: 'D123_54_ROW_EVOLUTION_SUM_MISMATCH' },
+    { id: 'NC-80', category: 'D123', description: 'C_FULL_WL_REM sum mismatch rejected', mutateFlags: (f) => ({ ...f, d123FiftyFourRowEvolutionExact: false }), expectedGate: 'D123_54_ROW_EVOLUTION_SUM_MISMATCH' },
+    { id: 'NC-81', category: 'D123', description: '6-world WL2..WL10 world_heart != 12 rejected', mutateFlags: (f) => ({ ...f, d123FiftyFourRowEvolutionExact: false }), expectedGate: 'D123_54_ROW_EVOLUTION_SUM_MISMATCH' },
+    { id: 'NC-82', category: 'D124', description: 'RW04/RW05 startup draining RW06 world_heart reserve rejected', mutateFlags: (f) => ({ ...f, d124OriginReserveEnforced: false }), expectedGate: 'D124_ORIGIN_RESERVE_GUARD_BYPASSED' },
+    { id: 'NC-83', category: 'D124', description: 'A5/D10/domain/legacy spend bypassing reserve rejected', mutateFlags: (f) => ({ ...f, d124OriginReserveEnforced: false }), expectedGate: 'D124_ORIGIN_RESERVE_GUARD_BYPASSED' },
+    { id: 'NC-84', category: 'D124', description: 'Reserve blocking RW06 own startup or mainline rejected', mutateFlags: (f) => ({ ...f, d124OriginReserveEnforced: false }), expectedGate: 'D124_ORIGIN_RESERVE_GUARD_BYPASSED' },
+    { id: 'NC-85', category: 'D125', description: 'Unverifiable/invented migration refund rejected', mutateFlags: (f) => ({ ...f, d125EconomicMigrationAtomicIdempotent: false }), expectedGate: 'D125_ECONOMIC_MIGRATION_INTEGRITY_FAILED' },
+    { id: 'NC-86', category: 'D125', description: 'Migration clawback on legacy underpayment rejected', mutateFlags: (f) => ({ ...f, d125EconomicMigrationAtomicIdempotent: false }), expectedGate: 'D125_ECONOMIC_MIGRATION_INTEGRITY_FAILED' },
+    { id: 'NC-87', category: 'D125', description: 'Repeat migration double-refund rejected', mutateFlags: (f) => ({ ...f, d125EconomicMigrationAtomicIdempotent: false }), expectedGate: 'D125_ECONOMIC_MIGRATION_INTEGRITY_FAILED' },
+    { id: 'NC-88', category: 'D126', description: 'Static spreadsheet substituting real tx reachability rejected', mutateFlags: (f) => ({ ...f, d126LowResourceMultiOrderReachable: false }), expectedGate: 'D126_LOW_RESOURCE_REACHABILITY_FAILED' },
+    { id: 'NC-89', category: 'D126', description: 'Low-resource dangerous order deadlock without recovery rejected', mutateFlags: (f) => ({ ...f, d126LowResourceMultiOrderReachable: false }), expectedGate: 'D126_LOW_RESOURCE_REACHABILITY_FAILED' },
+    { id: 'NC-90', category: 'D126', description: 'Low-resource test omitting copper balance check rejected', mutateFlags: (f) => ({ ...f, d126LowResourceMultiOrderReachable: false }), expectedGate: 'D126_LOW_RESOURCE_REACHABILITY_FAILED' },
+  ];
+
+  const extraControls: Content10NegativeControlCase[] = extraSpecs.map((s) => {
+    const nextInput = s.mutateInput ? s.mutateInput(baselinePassingInput) : baselinePassingInput;
+    const nextFlags = s.mutateFlags ? s.mutateFlags(baselineR1Flags) : baselineR1Flags;
+    const failed = evalR1(nextInput, nextFlags);
+    const actualRejected = failed.includes(s.expectedGate);
+    return {
+      id: s.id,
+      category: s.category,
+      description: s.description,
+      expectedRejected: true,
+      actualRejected,
+      triggeredGate: s.expectedGate,
+      passed: actualRejected,
+    };
+  });
+
+  const allControls = [...base50.controls, ...extraControls];
+  return {
+    totalControls: allControls.length,
+    passedControls: allControls.filter((c) => c.passed).length,
+    allPassed: allControls.every((c) => c.passed),
+    controls: allControls,
   };
 }

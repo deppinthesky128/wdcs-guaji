@@ -1,0 +1,89 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D122",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "frozenSixWorldStartupSum": {
+    "dao_origin": 7600,
+    "primal_source": 300,
+    "time_crystal": 80,
+    "karma_shard": 120,
+    "void_essence": 250,
+    "true_self_mark": 40,
+    "world_heart": 7,
+    "transcend_mark": 8,
+    "copperFee": 95000
+  },
+  "expectedFrozenSum": {
+    "dao_origin": 7600,
+    "primal_source": 300,
+    "time_crystal": 80,
+    "karma_shard": 120,
+    "void_essence": 250,
+    "true_self_mark": 40,
+    "world_heart": 7,
+    "transcend_mark": 8,
+    "copperFee": 95000
+  },
+  "perWorldStartupCosts": {
+    "RW01": {
+      "worldId": "RW01",
+      "currencies": {
+        "dao_origin": 600,
+        "primal_source": 20
+      },
+      "copperFee": 15000
+    },
+    "RW02": {
+      "worldId": "RW02",
+      "currencies": {
+        "dao_origin": 800,
+        "primal_source": 30,
+        "void_essence": 100
+      },
+      "copperFee": 10000
+    },
+    "RW03": {
+      "worldId": "RW03",
+      "currencies": {
+        "dao_origin": 1000,
+        "primal_source": 40,
+        "time_crystal": 80,
+        "karma_shard": 120
+      },
+      "copperFee": 12000
+    },
+    "RW04": {
+      "worldId": "RW04",
+      "currencies": {
+        "dao_origin": 1200,
+        "primal_source": 50,
+        "true_self_mark": 15,
+        "world_heart": 1
+      },
+      "copperFee": 13000
+    },
+    "RW05": {
+      "worldId": "RW05",
+      "currencies": {
+        "dao_origin": 1500,
+        "primal_source": 60,
+        "void_essence": 150,
+        "world_heart": 2
+      },
+      "copperFee": 18000
+    },
+    "RW06": {
+      "worldId": "RW06",
+      "currencies": {
+        "dao_origin": 2500,
+        "primal_source": 100,
+        "true_self_mark": 25,
+        "world_heart": 4,
+        "transcend_mark": 8
+      },
+      "copperFee": 27000
+    }
+  },
+  "copperCheckEnforced": true,
+  "passed": true
+}

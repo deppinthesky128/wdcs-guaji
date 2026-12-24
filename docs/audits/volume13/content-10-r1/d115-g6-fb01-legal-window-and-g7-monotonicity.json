@@ -1,0 +1,82 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D115",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "targetWindowSec": [
+    420,
+    660
+  ],
+  "g6Runs": [
+    {
+      "presetId": "BP-01",
+      "ttkSec": 614,
+      "victory": true,
+      "withinWindow": true
+    },
+    {
+      "presetId": "BP-02",
+      "ttkSec": 619,
+      "victory": true,
+      "withinWindow": true
+    },
+    {
+      "presetId": "BP-03",
+      "ttkSec": 567,
+      "victory": true,
+      "withinWindow": true
+    },
+    {
+      "presetId": "BP-04",
+      "ttkSec": 543,
+      "victory": true,
+      "withinWindow": true
+    },
+    {
+      "presetId": "BP-05",
+      "ttkSec": 559,
+      "victory": true,
+      "withinWindow": true
+    },
+    {
+      "presetId": "BP-06",
+      "ttkSec": 567,
+      "victory": true,
+      "withinWindow": true
+    }
+  ],
+  "g7Runs": [
+    {
+      "presetId": "BP-01",
+      "ttkSec": 197,
+      "victory": true
+    },
+    {
+      "presetId": "BP-02",
+      "ttkSec": 204,
+      "victory": true
+    },
+    {
+      "presetId": "BP-03",
+      "ttkSec": 190,
+      "victory": true
+    },
+    {
+      "presetId": "BP-04",
+      "ttkSec": 183,
+      "victory": true
+    },
+    {
+      "presetId": "BP-05",
+      "ttkSec": 183,
+      "victory": true
+    },
+    {
+      "presetId": "BP-06",
+      "ttkSec": 186,
+      "victory": true
+    }
+  ],
+  "allG6WithinWindow": true,
+  "allG7FasterThanG6": true,
+  "passed": true
+}

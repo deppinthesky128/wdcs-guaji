@@ -1,0 +1,19 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D124",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "policyId": "V13_ORIGIN_RECONSTRUCTION_RESERVE",
+  "errorCode": "ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE",
+  "protectedResources": {
+    "world_heart": 4,
+    "transcend_mark": 8
+  },
+  "exemptions": [
+    "MAINLINE_BREAKTHROUGH",
+    "GUARDIAN_LIMITED_ROUTE",
+    "RW06_STARTUP"
+  ],
+  "autoLiftedOnRw06StartupPaid": true,
+  "neverMintsOrCompensatesResources": true,
+  "passed": true
+}

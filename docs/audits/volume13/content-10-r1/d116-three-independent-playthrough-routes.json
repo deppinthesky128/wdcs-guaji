@@ -1,0 +1,18 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D116",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "routeA": {
+    "passed": true
+  },
+  "routeB": {
+    "passed": true
+  },
+  "routeC_lowResource": {
+    "passed": true,
+    "allSixWs5": true,
+    "allSixWl10": true,
+    "dangerousOrderBlocked": true
+  },
+  "passed": true
+}

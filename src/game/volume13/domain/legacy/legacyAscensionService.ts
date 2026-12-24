@@ -9,6 +9,7 @@ import {
   evaluateV13LegacyAscensionCombatRights,
   type V13LegacyAscensionTier,
 } from '../../combat/legacyAscensionContract';
+import { evaluateOriginReconstructionReserve } from '../worldReconstruction/originReserveService';
 
 const STAGE_ORDER: readonly V13RealmStage[] = [
   'T00', 'T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08', 'T09', 'T10', 'T11', 'T12',
@@ -65,6 +66,15 @@ export function ascendLegacyEquipment(
     state.currencies.transcend_mark < tierSpec.transcendMark
   ) {
     return fail('ERR_INSUFFICIENT_LEGACY_ASCENSION_CURRENCY');
+  }
+
+  const reserveEval = evaluateOriginReconstructionReserve(
+    state,
+    { world_heart: tierSpec.worldHeart, transcend_mark: tierSpec.transcendMark },
+    { category: 'LEGACY_ASCENSION', actionType: `LEGACY_ASCEND_${itemId}_${nextTier}` }
+  );
+  if (!reserveEval.allowed) {
+    return fail(reserveEval.errorCode!);
   }
 
   const ts = opts.timestamp ?? Date.now();

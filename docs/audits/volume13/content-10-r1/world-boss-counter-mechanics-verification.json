@@ -1,0 +1,37 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "perBossCounterVerified": [
+    {
+      "bossId": "WB01",
+      "worldId": "RW01",
+      "counterVerified": true
+    },
+    {
+      "bossId": "WB02",
+      "worldId": "RW02",
+      "counterVerified": true
+    },
+    {
+      "bossId": "WB03",
+      "worldId": "RW03",
+      "counterVerified": true
+    },
+    {
+      "bossId": "WB04",
+      "worldId": "RW04",
+      "counterVerified": true
+    },
+    {
+      "bossId": "WB05",
+      "worldId": "RW05",
+      "counterVerified": true
+    },
+    {
+      "bossId": "WB06",
+      "worldId": "RW06",
+      "counterVerified": true
+    }
+  ],
+  "passed": true
+}

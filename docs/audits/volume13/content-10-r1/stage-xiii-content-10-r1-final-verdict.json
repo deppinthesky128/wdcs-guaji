@@ -1,0 +1,21 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "overallPassed": true,
+  "openP0": 0,
+  "openP1": 0,
+  "v13TestsTotal": 2259,
+  "v13TestsPassed": 2259,
+  "v13TestsFailed": 0,
+  "v12ClosurePassed": 7,
+  "v12ClosureTotal": 7,
+  "negativeControlsPassed": 90,
+  "negativeControlsTotal": 90,
+  "d120HistoricalDriftZero": true,
+  "browserE2ePassed": true,
+  "prohibitedFinalFlagsPreserved": {
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE"
+  }
+}

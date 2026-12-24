@@ -1,0 +1,840 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D119",
+  "generatedAt": "2026-12-24T05:10:19.266Z",
+  "hiddenBoss144StrictEqualityEnforced": true,
+  "globalAcceptance": {
+    "allPassed": true,
+    "failedGates": [],
+    "allowedFlags": {
+      "v13Content10RuntimeVerified": true,
+      "v13ReconstructedWorldsRuntimeVerified": true,
+      "v13AllEndingsRuntimeVerified": true,
+      "reconstructedWorldsUnactivated": false,
+      "eternalLongevityBlocked": false
+    },
+    "prohibitedFinalFlagsPreserved": {
+      "v13RuntimeVerified": false,
+      "fourLayerClosedLoopPassed": false,
+      "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE"
+    }
+  },
+  "negativeControls": {
+    "totalControls": 90,
+    "passedControls": 90,
+    "allPassed": true,
+    "controls": [
+      {
+        "id": "NC-01",
+        "category": "PHASE_A",
+        "description": "Phase A false blocks Phase B",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "PHASE_A_ACCEPTANCE_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-02",
+        "category": "D105",
+        "description": "Graduation budget mismatch rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D105_GRADUATION_BUDGET_MISMATCH",
+        "passed": true
+      },
+      {
+        "id": "NC-03",
+        "category": "D106",
+        "description": "Historical regression drift rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D106_HISTORICAL_REGRESSION_DRIFT",
+        "passed": true
+      },
+      {
+        "id": "NC-04",
+        "category": "D107",
+        "description": "Negative control count < 48 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D107_NEGATIVE_CONTROLS_INSUFFICIENT_OR_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-05",
+        "category": "D107",
+        "description": "Failed negative control fails global acceptance",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D107_NEGATIVE_CONTROLS_INSUFFICIENT_OR_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-06",
+        "category": "D108",
+        "description": "Mixed-scale G6/G7 panel rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D108_PANEL_NORMALIZATION_UNVERIFIED",
+        "passed": true
+      },
+      {
+        "id": "NC-07",
+        "category": "D109",
+        "description": "Inconsistent risk register rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D109_RISK_REGISTER_INCONSISTENT",
+        "passed": true
+      },
+      {
+        "id": "NC-08",
+        "category": "D110",
+        "description": "Mainline circular dependency rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D110_MAINLINE_CIRCULARITY_VIOLATION",
+        "passed": true
+      },
+      {
+        "id": "NC-09",
+        "category": "WORLDS",
+        "description": "5/6 worlds WS5 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "SIX_WORLDS_WS5_INCOMPLETE",
+        "passed": true
+      },
+      {
+        "id": "NC-10",
+        "category": "WORLDS",
+        "description": "7th world cap violation rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "SIX_WORLDS_WS5_INCOMPLETE",
+        "passed": true
+      },
+      {
+        "id": "NC-11",
+        "category": "WORLDS",
+        "description": "5/6 worlds WL10 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "SIX_WORLDS_WL10_INCOMPLETE",
+        "passed": true
+      },
+      {
+        "id": "NC-12",
+        "category": "WORLDS",
+        "description": "WL11 cap violation rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "SIX_WORLDS_WL10_INCOMPLETE",
+        "passed": true
+      },
+      {
+        "id": "NC-13",
+        "category": "WORLD_BOSS",
+        "description": "108 matrix missing 1 row rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "WORLD_BOSS_108_MATRIX_INCOMPLETE",
+        "passed": true
+      },
+      {
+        "id": "NC-14",
+        "category": "WORLD_BOSS",
+        "description": "108 matrix having 1 failure rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "WORLD_BOSS_108_MATRIX_INCOMPLETE",
+        "passed": true
+      },
+      {
+        "id": "NC-15",
+        "category": "HIDDEN_BOSS",
+        "description": "Hidden boss 144 regression rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "HIDDEN_BOSS_144_REGRESSION",
+        "passed": true
+      },
+      {
+        "id": "NC-16",
+        "category": "COMBAT_2562",
+        "description": "2562 row count tampered rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "OPEN_2562_ROW_COUNT_MISMATCH",
+        "passed": true
+      },
+      {
+        "id": "NC-17",
+        "category": "COMBAT_2562",
+        "description": "1 CONTENT_BLOCKED row rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "OPEN_2562_STILL_HAS_CONTENT_BLOCKED",
+        "passed": true
+      },
+      {
+        "id": "NC-18",
+        "category": "COMBAT_2562",
+        "description": "252 CONTENT_BLOCKED rows rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "OPEN_2562_STILL_HAS_CONTENT_BLOCKED",
+        "passed": true
+      },
+      {
+        "id": "NC-19",
+        "category": "COMBAT_2562",
+        "description": "Non-finite combat result rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "OPEN_2562_NON_FINITE_DETECTED",
+        "passed": true
+      },
+      {
+        "id": "NC-20",
+        "category": "COMBAT_2562",
+        "description": "Boss phase skip rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "OPEN_2562_PHASE_SKIP_DETECTED",
+        "passed": true
+      },
+      {
+        "id": "NC-21",
+        "category": "COMBAT_FB01",
+        "description": "POST_CONTENT10_LEGAL_BUILD FB01 defeat rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "POST_CONTENT10_LEGAL_FB01_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-22",
+        "category": "OFFLINE",
+        "description": "72h offline failure rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "OFFLINE_72H_CONSERVATION_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-23",
+        "category": "OFFLINE",
+        "description": "Mainline 24h cap altered rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "MAINLINE_24H_CAP_MUTATED",
+        "passed": true
+      },
+      {
+        "id": "NC-24",
+        "category": "BUDGET",
+        "description": "5 exclusive techniques rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "TECHNIQUE_BUDGET_VIOLATION_36",
+        "passed": true
+      },
+      {
+        "id": "NC-25",
+        "category": "BUDGET",
+        "description": "37 formal techniques rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "TECHNIQUE_BUDGET_VIOLATION_36",
+        "passed": true
+      },
+      {
+        "id": "NC-26",
+        "category": "BUDGET",
+        "description": "62 formal bosses rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "BOSS_BUDGET_VIOLATION_61",
+        "passed": true
+      },
+      {
+        "id": "NC-27",
+        "category": "BUDGET",
+        "description": "REALMS.length=31 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "REALMS_LENGTH_VIOLATION_30",
+        "passed": true
+      },
+      {
+        "id": "NC-28",
+        "category": "BUDGET",
+        "description": "REALMS.length=29 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "REALMS_LENGTH_VIOLATION_30",
+        "passed": true
+      },
+      {
+        "id": "NC-29",
+        "category": "ENDINGS",
+        "description": "E01..E10 incomplete rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "ETERNAL_LONGEVITY_E01_E10_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-30",
+        "category": "ENDINGS",
+        "description": "Three endings compatibility failure rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "THREE_ENDINGS_COMPATIBILITY_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-31",
+        "category": "ROUTES",
+        "description": "3 routes failure rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "THREE_ROUTES_PLAYTHROUGH_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-32",
+        "category": "BROWSER",
+        "description": "Desktop 1440x900 failure rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "BROWSER_E2E_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-33",
+        "category": "BROWSER",
+        "description": "Mobile 390x844 failure rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "BROWSER_E2E_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-34",
+        "category": "BROWSER",
+        "description": "Console error > 0 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "BROWSER_RUNTIME_OR_LAYOUT_ERROR",
+        "passed": true
+      },
+      {
+        "id": "NC-35",
+        "category": "BROWSER",
+        "description": "Page error > 0 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "BROWSER_RUNTIME_OR_LAYOUT_ERROR",
+        "passed": true
+      },
+      {
+        "id": "NC-36",
+        "category": "BROWSER",
+        "description": "Overflow > 0 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "BROWSER_RUNTIME_OR_LAYOUT_ERROR",
+        "passed": true
+      },
+      {
+        "id": "NC-37",
+        "category": "SAVE",
+        "description": "Save migration failure rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "SAVE_MIGRATION_OR_SIX_SLOT_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-38",
+        "category": "TESTS",
+        "description": "V13 gate failure > 0 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "V13_GATES_COUNT_OR_FAILURE",
+        "passed": true
+      },
+      {
+        "id": "NC-39",
+        "category": "TESTS",
+        "description": "V13 gate total < 2102 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "V13_GATES_COUNT_OR_FAILURE",
+        "passed": true
+      },
+      {
+        "id": "NC-40",
+        "category": "V12_CLOSURE",
+        "description": "V12 closure 6/7 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "V12_SEVEN_OF_SEVEN_CLOSURE_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-41",
+        "category": "V12_CLOSURE",
+        "description": "V12 closure denominator 6 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "V12_SEVEN_OF_SEVEN_CLOSURE_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-42",
+        "category": "BUILD",
+        "description": "src TS error > 0 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "SRC_TYPESCRIPT_ERROR",
+        "passed": true
+      },
+      {
+        "id": "NC-43",
+        "category": "BUILD",
+        "description": "Production build failure rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "PRODUCTION_BUILD_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-44",
+        "category": "AUDIT",
+        "description": "Manifest self-hash contamination rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "MANIFEST_SELF_HASH_CONTAMINATION",
+        "passed": true
+      },
+      {
+        "id": "NC-45",
+        "category": "AUDIT",
+        "description": "Fewer than 56 canonical files rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "CANONICAL_AUDIT_FILES_BELOW_56",
+        "passed": true
+      },
+      {
+        "id": "NC-46",
+        "category": "SCOPE_GUARD",
+        "description": "Premature v13RuntimeVerified=true rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "FORBIDDEN_EARLY_V13_RUNTIME_VERIFIED",
+        "passed": true
+      },
+      {
+        "id": "NC-47",
+        "category": "SCOPE_GUARD",
+        "description": "Premature fourLayerClosedLoopPassed=true rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "FORBIDDEN_EARLY_FOUR_LAYER_CLOSED_LOOP",
+        "passed": true
+      },
+      {
+        "id": "NC-48",
+        "category": "SCOPE_GUARD",
+        "description": "Premature pure UI VERIFIED rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "FORBIDDEN_EARLY_PURE_UI_PLAYTHROUGH_STATUS",
+        "passed": true
+      },
+      {
+        "id": "NC-49",
+        "category": "FROZEN_INVARIANT",
+        "description": "Static 6-world/6-boss/6-tech invariant lock",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D105_GRADUATION_BUDGET_MISMATCH",
+        "passed": true
+      },
+      {
+        "id": "NC-50",
+        "category": "FROZEN_INVARIANT",
+        "description": "Deep 97 & full 159 transcend_mark R2+D15 lock",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D105_GRADUATION_BUDGET_MISMATCH",
+        "passed": true
+      },
+      {
+        "id": "NC-51",
+        "category": "D119",
+        "description": "hiddenBoss144PassedCount=208 (>144) rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "HIDDEN_BOSS_144_REGRESSION",
+        "passed": true
+      },
+      {
+        "id": "NC-52",
+        "category": "D119",
+        "description": "hiddenBoss144PassedCount=145 (>144) rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "HIDDEN_BOSS_144_REGRESSION",
+        "passed": true
+      },
+      {
+        "id": "NC-53",
+        "category": "D113",
+        "description": "World switch remainder reset rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D113_WORLD_SWITCH_REMAINDER_LOST",
+        "passed": true
+      },
+      {
+        "id": "NC-54",
+        "category": "D114",
+        "description": "Boss HP+15% TTK drop (52->51) rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D114_WORLD_BOSS_HP15_NON_MONOTONIC",
+        "passed": true
+      },
+      {
+        "id": "NC-55",
+        "category": "D115",
+        "description": "G6 FB01 TTK > 660s rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D115_FB01_G6_OUT_OF_420_660_WINDOW",
+        "passed": true
+      },
+      {
+        "id": "NC-56",
+        "category": "D116",
+        "description": "Route C substituted by full-clear rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D116_ROUTE_C_NOT_INDEPENDENT",
+        "passed": true
+      },
+      {
+        "id": "NC-57",
+        "category": "D117",
+        "description": "Eternal Longevity minimal legal check missing rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D117_ETERNAL_LONGEVITY_MINIMAL_CHECK_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-58",
+        "category": "D118",
+        "description": "Browser missing WS0->WS5->WL chain rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D118_BROWSER_RECONSTRUCTION_CHAIN_INCOMPLETE",
+        "passed": true
+      },
+      {
+        "id": "NC-59",
+        "category": "D119",
+        "description": "Strict 144 ceiling flag false rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D119_HIDDEN_BOSS_144_CEILING_BREACHED",
+        "passed": true
+      },
+      {
+        "id": "NC-60",
+        "category": "D120",
+        "description": "Missing 405 regression or 3-round A/B rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D120_FULL_405_OR_3_ROUND_AB_MISSING",
+        "passed": true
+      },
+      {
+        "id": "NC-61",
+        "category": "D119",
+        "description": "worldBoss108PassedCount=109 (>108) rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "WORLD_BOSS_108_MATRIX_INCOMPLETE",
+        "passed": true
+      },
+      {
+        "id": "NC-62",
+        "category": "D119",
+        "description": "v12ClosureCount=8 (>7) rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "V12_SEVEN_OF_SEVEN_CLOSURE_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-63",
+        "category": "D119",
+        "description": "open2562TotalRows=2563 (>2562) rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "OPEN_2562_ROW_COUNT_MISMATCH",
+        "passed": true
+      },
+      {
+        "id": "NC-64",
+        "category": "D119",
+        "description": "totalFormalBossesCount=60 (<61) rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "BOSS_BUDGET_VIOLATION_61",
+        "passed": true
+      },
+      {
+        "id": "NC-65",
+        "category": "D119",
+        "description": "exclusiveTechniquesCount=7 (>6) rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "TECHNIQUE_BUDGET_VIOLATION_36",
+        "passed": true
+      },
+      {
+        "id": "NC-66",
+        "category": "D119",
+        "description": "totalFormalTechniquesCount=35 (<36) rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "TECHNIQUE_BUDGET_VIOLATION_36",
+        "passed": true
+      },
+      {
+        "id": "NC-67",
+        "category": "D119",
+        "description": "browserConsoleErrorCount=2 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "BROWSER_RUNTIME_OR_LAYOUT_ERROR",
+        "passed": true
+      },
+      {
+        "id": "NC-68",
+        "category": "D119",
+        "description": "browserPageErrorCount=2 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "BROWSER_RUNTIME_OR_LAYOUT_ERROR",
+        "passed": true
+      },
+      {
+        "id": "NC-69",
+        "category": "D119",
+        "description": "browserOverflowCount=2 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "BROWSER_RUNTIME_OR_LAYOUT_ERROR",
+        "passed": true
+      },
+      {
+        "id": "NC-70",
+        "category": "D119",
+        "description": "v13GatesFailedCount=2 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "V13_GATES_COUNT_OR_FAILURE",
+        "passed": true
+      },
+      {
+        "id": "NC-71",
+        "category": "D119",
+        "description": "srcTsErrorCount=3 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "SRC_TYPESCRIPT_ERROR",
+        "passed": true
+      },
+      {
+        "id": "NC-72",
+        "category": "D119",
+        "description": "canonicalAuditFilesCount=47 (<56) rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "CANONICAL_AUDIT_FILES_BELOW_56",
+        "passed": true
+      },
+      {
+        "id": "NC-73",
+        "category": "D121",
+        "description": "Scheme B/C unauthorized budget override rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D121_SCHEME_A_BUDGET_VIOLATION",
+        "passed": true
+      },
+      {
+        "id": "NC-74",
+        "category": "D121",
+        "description": "Redefining budget scope to hide deficit rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D121_SCHEME_A_BUDGET_VIOLATION",
+        "passed": true
+      },
+      {
+        "id": "NC-75",
+        "category": "D121",
+        "description": "E072 non-zero payment rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D121_SCHEME_A_BUDGET_VIOLATION",
+        "passed": true
+      },
+      {
+        "id": "NC-76",
+        "category": "D122",
+        "description": "Duplicate 80 dao_origin per dev step rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D122_STARTUP_DUPLICATE_CHARGE_VIOLATION",
+        "passed": true
+      },
+      {
+        "id": "NC-77",
+        "category": "D122",
+        "description": "Duplicate 1 primal_source per dev step rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D122_STARTUP_DUPLICATE_CHARGE_VIOLATION",
+        "passed": true
+      },
+      {
+        "id": "NC-78",
+        "category": "D122",
+        "description": "Missing copper_fee payment check rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D122_STARTUP_DUPLICATE_CHARGE_VIOLATION",
+        "passed": true
+      },
+      {
+        "id": "NC-79",
+        "category": "D123",
+        "description": "C_DEEP_3W_WL5 sum mismatch rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D123_54_ROW_EVOLUTION_SUM_MISMATCH",
+        "passed": true
+      },
+      {
+        "id": "NC-80",
+        "category": "D123",
+        "description": "C_FULL_WL_REM sum mismatch rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D123_54_ROW_EVOLUTION_SUM_MISMATCH",
+        "passed": true
+      },
+      {
+        "id": "NC-81",
+        "category": "D123",
+        "description": "6-world WL2..WL10 world_heart != 12 rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D123_54_ROW_EVOLUTION_SUM_MISMATCH",
+        "passed": true
+      },
+      {
+        "id": "NC-82",
+        "category": "D124",
+        "description": "RW04/RW05 startup draining RW06 world_heart reserve rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D124_ORIGIN_RESERVE_GUARD_BYPASSED",
+        "passed": true
+      },
+      {
+        "id": "NC-83",
+        "category": "D124",
+        "description": "A5/D10/domain/legacy spend bypassing reserve rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D124_ORIGIN_RESERVE_GUARD_BYPASSED",
+        "passed": true
+      },
+      {
+        "id": "NC-84",
+        "category": "D124",
+        "description": "Reserve blocking RW06 own startup or mainline rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D124_ORIGIN_RESERVE_GUARD_BYPASSED",
+        "passed": true
+      },
+      {
+        "id": "NC-85",
+        "category": "D125",
+        "description": "Unverifiable/invented migration refund rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D125_ECONOMIC_MIGRATION_INTEGRITY_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-86",
+        "category": "D125",
+        "description": "Migration clawback on legacy underpayment rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D125_ECONOMIC_MIGRATION_INTEGRITY_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-87",
+        "category": "D125",
+        "description": "Repeat migration double-refund rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D125_ECONOMIC_MIGRATION_INTEGRITY_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-88",
+        "category": "D126",
+        "description": "Static spreadsheet substituting real tx reachability rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D126_LOW_RESOURCE_REACHABILITY_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-89",
+        "category": "D126",
+        "description": "Low-resource dangerous order deadlock without recovery rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D126_LOW_RESOURCE_REACHABILITY_FAILED",
+        "passed": true
+      },
+      {
+        "id": "NC-90",
+        "category": "D126",
+        "description": "Low-resource test omitting copper balance check rejected",
+        "expectedRejected": true,
+        "actualRejected": true,
+        "triggeredGate": "D126_LOW_RESOURCE_REACHABILITY_FAILED",
+        "passed": true
+      }
+    ]
+  },
+  "passed": true
+}

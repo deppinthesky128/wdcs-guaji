@@ -1,0 +1,2612 @@
+{
+  "stageId": "XIII-CONTENT-10-R1",
+  "gate": "D120",
+  "generatedAt": "2026-12-24T05:04:45.790Z",
+  "parentDir": "R:\\wdcs\\xiii-content-10",
+  "parentExists": true,
+  "nodeVersion": "v24.11.1",
+  "gatesAnalysis": {
+    "suite": "test:current-gates",
+    "parentRounds": 3,
+    "currentRounds": 3,
+    "parentTests": 300,
+    "currentTests": 300,
+    "parentFailsPerRound": [
+      19,
+      19,
+      19
+    ],
+    "currentFailsPerRound": [
+      19,
+      19,
+      20
+    ],
+    "newNonJitterFailureCount": 0,
+    "newFailures": [],
+    "fingerprintDriftZero": true
+  },
+  "npmTestAnalysis": {
+    "suite": "npm_test",
+    "parentRounds": 3,
+    "currentRounds": 3,
+    "parentTests": 405,
+    "currentTests": 405,
+    "parentFailsPerRound": [
+      37,
+      39,
+      37
+    ],
+    "currentFailsPerRound": [
+      38,
+      39,
+      39
+    ],
+    "newNonJitterFailureCount": 0,
+    "newFailures": [],
+    "fingerprintDriftZero": true
+  },
+  "isolatedTimingJitterConfirmation": {
+    "file": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+    "exitCode": 0,
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "passed": true
+  },
+  "fingerprintDriftZero": true,
+  "passed": true,
+  "runs": [
+    {
+      "suite": "test:current-gates",
+      "target": "parent",
+      "round": 1,
+      "exitCode": 1,
+      "durationMs": 45890,
+      "tests": 300,
+      "pass": 281,
+      "fail": 19,
+      "failures": [
+        {
+          "testName": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "6f1c1c42125d7724",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29",
+          "fingerprint": "d34b44d3fe6b1396",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1",
+          "fingerprint": "4db56048a953b70a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "1523973cd6c357d3",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch",
+          "fingerprint": "d6c7be678f9b3db8",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "e981b0b48f996d3a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c04aa6f0d6e64810",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c2f619d146067bec",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)",
+          "fingerprint": "aac58a66b97d6d4a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance",
+          "fingerprint": "f324881952ddfa54",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1",
+          "fingerprint": "1444c6fa2b1ae0cf",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "12372fbe30477d5c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online",
+          "fingerprint": "0695173d65ea64fd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "2ada39654190a3f1",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%)",
+          "fingerprint": "92e67ee9db722b63",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated",
+          "fingerprint": "81ee4695865720ed",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win",
+          "fingerprint": "ca7162c4ce3e60b2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+          "filePath": "src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4ce99fe53eaa81ba",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+          "filePath": "src/game/stage18_7_r4_current_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly",
+          "fingerprint": "5ec566d52cd7b981",
+          "isTimingJitter": false
+        }
+      ]
+    },
+    {
+      "suite": "test:current-gates",
+      "target": "current",
+      "round": 1,
+      "exitCode": 1,
+      "durationMs": 35513,
+      "tests": 300,
+      "pass": 281,
+      "fail": 19,
+      "failures": [
+        {
+          "testName": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "6f1c1c42125d7724",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29",
+          "fingerprint": "d34b44d3fe6b1396",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1",
+          "fingerprint": "4db56048a953b70a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "1523973cd6c357d3",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch",
+          "fingerprint": "d6c7be678f9b3db8",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "e981b0b48f996d3a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c04aa6f0d6e64810",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c2f619d146067bec",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)",
+          "fingerprint": "aac58a66b97d6d4a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance",
+          "fingerprint": "f324881952ddfa54",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1",
+          "fingerprint": "1444c6fa2b1ae0cf",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "12372fbe30477d5c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online",
+          "fingerprint": "0695173d65ea64fd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "2ada39654190a3f1",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%)",
+          "fingerprint": "92e67ee9db722b63",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated",
+          "fingerprint": "81ee4695865720ed",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win",
+          "fingerprint": "ca7162c4ce3e60b2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+          "filePath": "src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4ce99fe53eaa81ba",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+          "filePath": "src/game/stage18_7_r4_current_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly",
+          "fingerprint": "5ec566d52cd7b981",
+          "isTimingJitter": false
+        }
+      ]
+    },
+    {
+      "suite": "test:current-gates",
+      "target": "parent",
+      "round": 2,
+      "exitCode": 1,
+      "durationMs": 29849,
+      "tests": 300,
+      "pass": 281,
+      "fail": 19,
+      "failures": [
+        {
+          "testName": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "6f1c1c42125d7724",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29",
+          "fingerprint": "d34b44d3fe6b1396",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1",
+          "fingerprint": "4db56048a953b70a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "1523973cd6c357d3",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch",
+          "fingerprint": "d6c7be678f9b3db8",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "e981b0b48f996d3a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c04aa6f0d6e64810",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c2f619d146067bec",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)",
+          "fingerprint": "aac58a66b97d6d4a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance",
+          "fingerprint": "f324881952ddfa54",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1",
+          "fingerprint": "1444c6fa2b1ae0cf",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "12372fbe30477d5c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online",
+          "fingerprint": "0695173d65ea64fd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "2ada39654190a3f1",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%)",
+          "fingerprint": "92e67ee9db722b63",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated",
+          "fingerprint": "81ee4695865720ed",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win",
+          "fingerprint": "ca7162c4ce3e60b2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+          "filePath": "src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4ce99fe53eaa81ba",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+          "filePath": "src/game/stage18_7_r4_current_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly",
+          "fingerprint": "5ec566d52cd7b981",
+          "isTimingJitter": false
+        }
+      ]
+    },
+    {
+      "suite": "test:current-gates",
+      "target": "current",
+      "round": 2,
+      "exitCode": 1,
+      "durationMs": 29220,
+      "tests": 300,
+      "pass": 281,
+      "fail": 19,
+      "failures": [
+        {
+          "testName": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "6f1c1c42125d7724",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29",
+          "fingerprint": "d34b44d3fe6b1396",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1",
+          "fingerprint": "4db56048a953b70a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "1523973cd6c357d3",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch",
+          "fingerprint": "d6c7be678f9b3db8",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "e981b0b48f996d3a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c04aa6f0d6e64810",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c2f619d146067bec",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)",
+          "fingerprint": "aac58a66b97d6d4a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance",
+          "fingerprint": "f324881952ddfa54",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1",
+          "fingerprint": "1444c6fa2b1ae0cf",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "12372fbe30477d5c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online",
+          "fingerprint": "0695173d65ea64fd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "2ada39654190a3f1",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%)",
+          "fingerprint": "92e67ee9db722b63",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated",
+          "fingerprint": "81ee4695865720ed",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win",
+          "fingerprint": "ca7162c4ce3e60b2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+          "filePath": "src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4ce99fe53eaa81ba",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+          "filePath": "src/game/stage18_7_r4_current_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly",
+          "fingerprint": "5ec566d52cd7b981",
+          "isTimingJitter": false
+        }
+      ]
+    },
+    {
+      "suite": "test:current-gates",
+      "target": "parent",
+      "round": 3,
+      "exitCode": 1,
+      "durationMs": 28121,
+      "tests": 300,
+      "pass": 281,
+      "fail": 19,
+      "failures": [
+        {
+          "testName": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "6f1c1c42125d7724",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29",
+          "fingerprint": "d34b44d3fe6b1396",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1",
+          "fingerprint": "4db56048a953b70a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "1523973cd6c357d3",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch",
+          "fingerprint": "d6c7be678f9b3db8",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "e981b0b48f996d3a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c04aa6f0d6e64810",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c2f619d146067bec",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)",
+          "fingerprint": "aac58a66b97d6d4a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance",
+          "fingerprint": "f324881952ddfa54",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1",
+          "fingerprint": "1444c6fa2b1ae0cf",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "12372fbe30477d5c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online",
+          "fingerprint": "0695173d65ea64fd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "2ada39654190a3f1",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%)",
+          "fingerprint": "92e67ee9db722b63",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated",
+          "fingerprint": "81ee4695865720ed",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win",
+          "fingerprint": "ca7162c4ce3e60b2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+          "filePath": "src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4ce99fe53eaa81ba",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+          "filePath": "src/game/stage18_7_r4_current_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly",
+          "fingerprint": "5ec566d52cd7b981",
+          "isTimingJitter": false
+        }
+      ]
+    },
+    {
+      "suite": "test:current-gates",
+      "target": "current",
+      "round": 3,
+      "exitCode": 1,
+      "durationMs": 29918,
+      "tests": 300,
+      "pass": 280,
+      "fail": 20,
+      "failures": [
+        {
+          "testName": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "6f1c1c42125d7724",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29",
+          "fingerprint": "d34b44d3fe6b1396",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1",
+          "fingerprint": "4db56048a953b70a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "1523973cd6c357d3",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch",
+          "fingerprint": "d6c7be678f9b3db8",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "e981b0b48f996d3a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c04aa6f0d6e64810",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c2f619d146067bec",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)",
+          "fingerprint": "aac58a66b97d6d4a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance",
+          "fingerprint": "f324881952ddfa54",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1",
+          "fingerprint": "1444c6fa2b1ae0cf",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P1 Test 5: 24-Hour Multi-Kill Offline Projection Bounded Runtime & Global Invariants",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: 24h offline simulation took 75.92ms (expected < 50ms)",
+          "fingerprint": "7e8547fc1604c848",
+          "isTimingJitter": true
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "12372fbe30477d5c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online",
+          "fingerprint": "0695173d65ea64fd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "2ada39654190a3f1",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%)",
+          "fingerprint": "92e67ee9db722b63",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated",
+          "fingerprint": "81ee4695865720ed",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win",
+          "fingerprint": "ca7162c4ce3e60b2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+          "filePath": "src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4ce99fe53eaa81ba",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+          "filePath": "src/game/stage18_7_r4_current_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly",
+          "fingerprint": "5ec566d52cd7b981",
+          "isTimingJitter": false
+        }
+      ]
+    },
+    {
+      "suite": "npm_test",
+      "target": "parent",
+      "round": 1,
+      "exitCode": 1,
+      "durationMs": 73080,
+      "tests": 405,
+      "pass": 368,
+      "fail": 37,
+      "failures": [
+        {
+          "testName": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "6f1c1c42125d7724",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29",
+          "fingerprint": "d34b44d3fe6b1396",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1",
+          "fingerprint": "4db56048a953b70a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "1523973cd6c357d3",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch",
+          "fingerprint": "d6c7be678f9b3db8",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "e981b0b48f996d3a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c04aa6f0d6e64810",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c2f619d146067bec",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)",
+          "fingerprint": "aac58a66b97d6d4a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance",
+          "fingerprint": "f324881952ddfa54",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1",
+          "fingerprint": "1444c6fa2b1ae0cf",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "12372fbe30477d5c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online",
+          "fingerprint": "0695173d65ea64fd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "2ada39654190a3f1",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%)",
+          "fingerprint": "92e67ee9db722b63",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated",
+          "fingerprint": "81ee4695865720ed",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win",
+          "fingerprint": "ca7162c4ce3e60b2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Task C): P1 completes V1-V10 systems + Dam Crossing + R28 breakthrough legitimately",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Unexpected progression blocks: Q-Boss end_quasidi_1 FAILED in online combat at 0.6s",
+          "fingerprint": "83a060bb7e30a3d2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Task D): P2 unlocks Sect >=3000, Pet Lv.1 active, Kunpeng Stage 4 (Stage 5 sealed), and V3-V10 Titles via official entries",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected zero failed P1/P2/Q1-Q10 events, found: EV_7057[Q1] end_quasidi_1:failed@0.6s",
+          "fingerprint": "a0419b0b34469cc7",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Tasks F & G): Q1 -> Q10 sequential unlock gates pass strictly and all 10 Q-Bosses are defeated legitimately",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "d3a69af1ebe41e79",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Tasks H & I): Online vs Offline OutcomeParity matches 10/10, ProcessParity honestly distinguishes OUTCOME_ONLY, and 7 CSVs export cleanly",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "ba26cb239026843c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regression + R00 Calibration Wall",
+          "filePath": "src/game/stage18_3b1_v2_1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: end_quasidi_1 failed online in R28 non-regression",
+          "fingerprint": "39e614855bd62d1b",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & exact material/currency conservation",
+          "filePath": "src/game/stage18_3b1_v2_1_r1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Verified gather shortfall for ore_copper: have=0 < 10",
+          "fingerprint": "99507d2cc86d151b",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B32-PARITY-01: Online vs Offline identical player XP + active pet XP + multi-pet catch-up parity",
+          "filePath": "src/game/stage18_3b3_2_pet_curve_catchup.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: PARITY-R28-QUASIDI-BOSS offline must achieve >= 1 kill",
+          "fingerprint": "33ca17cfa166f564",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=100k, NOT_EXHAUSTIVELY_VERIFIED >100k)",
+          "filePath": "src/game/stage18_3b3_2_r1_1_audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected >= 9 honestly flagged NOT_EXHAUSTIVELY_VERIFIED scenarios, got 8",
+          "fingerprint": "80a403f750ae4017",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants",
+          "filePath": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28_准仙帝_Sword_QilinT1 baseline failed to kill end_quasidi_1",
+          "fingerprint": "96861fc3c7df5893",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "3ea07b74726d2dbd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard)",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "cfd38c615d42e7b5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "34b5b3fd1ad15de4",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE2: Independent BigInt XP conservation, multi-pet catch-up & anomaly guards",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "7497d23a5621bd52",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "9930fcb185157ba5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, R29, Copper Coffin)",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c92288ac03bf2f7f",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanilla/V11 isolation",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4684a05481a88a39",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3)",
+          "filePath": "src/game/stage18_3b3_5_r1_1_evidence_audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "0e8c69801e72740e",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_dao_1..10 + Copper Coffin online/offline & 3 styles",
+          "filePath": "src/game/stage18_3b3_5_r1_real_progression.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "9798cc36a518dcb5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+          "filePath": "src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4ce99fe53eaa81ba",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+          "filePath": "src/game/stage18_7_r4_current_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly",
+          "fingerprint": "5ec566d52cd7b981",
+          "isTimingJitter": false
+        }
+      ]
+    },
+    {
+      "suite": "npm_test",
+      "target": "current",
+      "round": 1,
+      "exitCode": 1,
+      "durationMs": 83627,
+      "tests": 405,
+      "pass": 367,
+      "fail": 38,
+      "failures": [
+        {
+          "testName": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "6f1c1c42125d7724",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29",
+          "fingerprint": "d34b44d3fe6b1396",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1",
+          "fingerprint": "4db56048a953b70a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "1523973cd6c357d3",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch",
+          "fingerprint": "d6c7be678f9b3db8",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "e981b0b48f996d3a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c04aa6f0d6e64810",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c2f619d146067bec",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)",
+          "fingerprint": "aac58a66b97d6d4a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance",
+          "fingerprint": "f324881952ddfa54",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1",
+          "fingerprint": "1444c6fa2b1ae0cf",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "12372fbe30477d5c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online",
+          "fingerprint": "0695173d65ea64fd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "2ada39654190a3f1",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%)",
+          "fingerprint": "92e67ee9db722b63",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated",
+          "fingerprint": "81ee4695865720ed",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win",
+          "fingerprint": "ca7162c4ce3e60b2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Task C): P1 completes V1-V10 systems + Dam Crossing + R28 breakthrough legitimately",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Unexpected progression blocks: Q-Boss end_quasidi_1 FAILED in online combat at 0.6s",
+          "fingerprint": "83a060bb7e30a3d2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Task D): P2 unlocks Sect >=3000, Pet Lv.1 active, Kunpeng Stage 4 (Stage 5 sealed), and V3-V10 Titles via official entries",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected zero failed P1/P2/Q1-Q10 events, found: EV_7057[Q1] end_quasidi_1:failed@0.6s",
+          "fingerprint": "a0419b0b34469cc7",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Tasks F & G): Q1 -> Q10 sequential unlock gates pass strictly and all 10 Q-Bosses are defeated legitimately",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "d3a69af1ebe41e79",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Tasks H & I): Online vs Offline OutcomeParity matches 10/10, ProcessParity honestly distinguishes OUTCOME_ONLY, and 7 CSVs export cleanly",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "ba26cb239026843c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regression + R00 Calibration Wall",
+          "filePath": "src/game/stage18_3b1_v2_1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: end_quasidi_1 failed online in R28 non-regression",
+          "fingerprint": "39e614855bd62d1b",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & exact material/currency conservation",
+          "filePath": "src/game/stage18_3b1_v2_1_r1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Verified gather shortfall for ore_copper: have=0 < 10",
+          "fingerprint": "99507d2cc86d151b",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B32-PARITY-01: Online vs Offline identical player XP + active pet XP + multi-pet catch-up parity",
+          "filePath": "src/game/stage18_3b3_2_pet_curve_catchup.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: PARITY-R28-QUASIDI-BOSS offline must achieve >= 1 kill",
+          "fingerprint": "33ca17cfa166f564",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=100k, NOT_EXHAUSTIVELY_VERIFIED >100k)",
+          "filePath": "src/game/stage18_3b3_2_r1_1_audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected >= 9 honestly flagged NOT_EXHAUSTIVELY_VERIFIED scenarios, got 8",
+          "fingerprint": "80a403f750ae4017",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants",
+          "filePath": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28_准仙帝_Sword_QilinT1 baseline failed to kill end_quasidi_1",
+          "fingerprint": "96861fc3c7df5893",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "3ea07b74726d2dbd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard)",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "cfd38c615d42e7b5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "34b5b3fd1ad15de4",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: PERF-BATCH-100X-BD10 exceeded 150ms: 150.13ms",
+          "fingerprint": "648c6c81dad2f268",
+          "isTimingJitter": true
+        },
+        {
+          "testName": "B35-PHASE2: Independent BigInt XP conservation, multi-pet catch-up & anomaly guards",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "7497d23a5621bd52",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "9930fcb185157ba5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, R29, Copper Coffin)",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c92288ac03bf2f7f",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanilla/V11 isolation",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4684a05481a88a39",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3)",
+          "filePath": "src/game/stage18_3b3_5_r1_1_evidence_audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "0e8c69801e72740e",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_dao_1..10 + Copper Coffin online/offline & 3 styles",
+          "filePath": "src/game/stage18_3b3_5_r1_real_progression.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "9798cc36a518dcb5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+          "filePath": "src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4ce99fe53eaa81ba",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+          "filePath": "src/game/stage18_7_r4_current_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly",
+          "fingerprint": "5ec566d52cd7b981",
+          "isTimingJitter": false
+        }
+      ]
+    },
+    {
+      "suite": "npm_test",
+      "target": "parent",
+      "round": 2,
+      "exitCode": 1,
+      "durationMs": 75205,
+      "tests": 405,
+      "pass": 366,
+      "fail": 39,
+      "failures": [
+        {
+          "testName": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "6f1c1c42125d7724",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29",
+          "fingerprint": "d34b44d3fe6b1396",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1",
+          "fingerprint": "4db56048a953b70a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "1523973cd6c357d3",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch",
+          "fingerprint": "d6c7be678f9b3db8",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "e981b0b48f996d3a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c04aa6f0d6e64810",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c2f619d146067bec",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)",
+          "fingerprint": "aac58a66b97d6d4a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance",
+          "fingerprint": "f324881952ddfa54",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1",
+          "fingerprint": "1444c6fa2b1ae0cf",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "12372fbe30477d5c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online",
+          "fingerprint": "0695173d65ea64fd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "2ada39654190a3f1",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%)",
+          "fingerprint": "92e67ee9db722b63",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated",
+          "fingerprint": "81ee4695865720ed",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win",
+          "fingerprint": "ca7162c4ce3e60b2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Task C): P1 completes V1-V10 systems + Dam Crossing + R28 breakthrough legitimately",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Unexpected progression blocks: Q-Boss end_quasidi_1 FAILED in online combat at 0.6s",
+          "fingerprint": "83a060bb7e30a3d2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Task D): P2 unlocks Sect >=3000, Pet Lv.1 active, Kunpeng Stage 4 (Stage 5 sealed), and V3-V10 Titles via official entries",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected zero failed P1/P2/Q1-Q10 events, found: EV_7057[Q1] end_quasidi_1:failed@0.6s",
+          "fingerprint": "a0419b0b34469cc7",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Tasks F & G): Q1 -> Q10 sequential unlock gates pass strictly and all 10 Q-Bosses are defeated legitimately",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "d3a69af1ebe41e79",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Tasks H & I): Online vs Offline OutcomeParity matches 10/10, ProcessParity honestly distinguishes OUTCOME_ONLY, and 7 CSVs export cleanly",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "ba26cb239026843c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regression + R00 Calibration Wall",
+          "filePath": "src/game/stage18_3b1_v2_1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: end_quasidi_1 failed online in R28 non-regression",
+          "fingerprint": "39e614855bd62d1b",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & exact material/currency conservation",
+          "filePath": "src/game/stage18_3b1_v2_1_r1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Verified gather shortfall for ore_copper: have=0 < 10",
+          "fingerprint": "99507d2cc86d151b",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B32-PARITY-01: Online vs Offline identical player XP + active pet XP + multi-pet catch-up parity",
+          "filePath": "src/game/stage18_3b3_2_pet_curve_catchup.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: PARITY-R28-QUASIDI-BOSS offline must achieve >= 1 kill",
+          "fingerprint": "33ca17cfa166f564",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=100k, NOT_EXHAUSTIVELY_VERIFIED >100k)",
+          "filePath": "src/game/stage18_3b3_2_r1_1_audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected >= 9 honestly flagged NOT_EXHAUSTIVELY_VERIFIED scenarios, got 8",
+          "fingerprint": "80a403f750ae4017",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants",
+          "filePath": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28_准仙帝_Sword_QilinT1 baseline failed to kill end_quasidi_1",
+          "fingerprint": "96861fc3c7df5893",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B33-PERF: O(1) performance benchmarks (10,000x single pet, 3 pets, Lv.41.7M & MAX_SAFE_INTEGER)",
+          "filePath": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Added Model B per-tick overhead too large: 0.1300ms",
+          "fingerprint": "d184403b2ffc93b7",
+          "isTimingJitter": true
+        },
+        {
+          "testName": "B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "3ea07b74726d2dbd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard)",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "cfd38c615d42e7b5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "34b5b3fd1ad15de4",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: PERF-3PETS-CATCHUP-50X exceeded 250ms: 685.52ms",
+          "fingerprint": "7d19aeeb1693b3e2",
+          "isTimingJitter": true
+        },
+        {
+          "testName": "B35-PHASE2: Independent BigInt XP conservation, multi-pet catch-up & anomaly guards",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "7497d23a5621bd52",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "9930fcb185157ba5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, R29, Copper Coffin)",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c92288ac03bf2f7f",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanilla/V11 isolation",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4684a05481a88a39",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3)",
+          "filePath": "src/game/stage18_3b3_5_r1_1_evidence_audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "0e8c69801e72740e",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_dao_1..10 + Copper Coffin online/offline & 3 styles",
+          "filePath": "src/game/stage18_3b3_5_r1_real_progression.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "9798cc36a518dcb5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+          "filePath": "src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4ce99fe53eaa81ba",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+          "filePath": "src/game/stage18_7_r4_current_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly",
+          "fingerprint": "5ec566d52cd7b981",
+          "isTimingJitter": false
+        }
+      ]
+    },
+    {
+      "suite": "npm_test",
+      "target": "current",
+      "round": 2,
+      "exitCode": 1,
+      "durationMs": 86016,
+      "tests": 405,
+      "pass": 366,
+      "fail": 39,
+      "failures": [
+        {
+          "testName": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "6f1c1c42125d7724",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29",
+          "fingerprint": "d34b44d3fe6b1396",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1",
+          "fingerprint": "4db56048a953b70a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "1523973cd6c357d3",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch",
+          "fingerprint": "d6c7be678f9b3db8",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "e981b0b48f996d3a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c04aa6f0d6e64810",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c2f619d146067bec",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)",
+          "fingerprint": "aac58a66b97d6d4a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance",
+          "fingerprint": "f324881952ddfa54",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1",
+          "fingerprint": "1444c6fa2b1ae0cf",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "12372fbe30477d5c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online",
+          "fingerprint": "0695173d65ea64fd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "2ada39654190a3f1",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%)",
+          "fingerprint": "92e67ee9db722b63",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated",
+          "fingerprint": "81ee4695865720ed",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win",
+          "fingerprint": "ca7162c4ce3e60b2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Task C): P1 completes V1-V10 systems + Dam Crossing + R28 breakthrough legitimately",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Unexpected progression blocks: Q-Boss end_quasidi_1 FAILED in online combat at 0.6s",
+          "fingerprint": "83a060bb7e30a3d2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Task D): P2 unlocks Sect >=3000, Pet Lv.1 active, Kunpeng Stage 4 (Stage 5 sealed), and V3-V10 Titles via official entries",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected zero failed P1/P2/Q1-Q10 events, found: EV_7057[Q1] end_quasidi_1:failed@0.6s",
+          "fingerprint": "a0419b0b34469cc7",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Tasks F & G): Q1 -> Q10 sequential unlock gates pass strictly and all 10 Q-Bosses are defeated legitimately",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "d3a69af1ebe41e79",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Tasks H & I): Online vs Offline OutcomeParity matches 10/10, ProcessParity honestly distinguishes OUTCOME_ONLY, and 7 CSVs export cleanly",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "ba26cb239026843c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regression + R00 Calibration Wall",
+          "filePath": "src/game/stage18_3b1_v2_1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: end_quasidi_1 failed online in R28 non-regression",
+          "fingerprint": "39e614855bd62d1b",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & exact material/currency conservation",
+          "filePath": "src/game/stage18_3b1_v2_1_r1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Verified gather shortfall for ore_copper: have=0 < 10",
+          "fingerprint": "99507d2cc86d151b",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B32-PARITY-01: Online vs Offline identical player XP + active pet XP + multi-pet catch-up parity",
+          "filePath": "src/game/stage18_3b3_2_pet_curve_catchup.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: PARITY-R28-QUASIDI-BOSS offline must achieve >= 1 kill",
+          "fingerprint": "33ca17cfa166f564",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=100k, NOT_EXHAUSTIVELY_VERIFIED >100k)",
+          "filePath": "src/game/stage18_3b3_2_r1_1_audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected >= 9 honestly flagged NOT_EXHAUSTIVELY_VERIFIED scenarios, got 8",
+          "fingerprint": "80a403f750ae4017",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants",
+          "filePath": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28_准仙帝_Sword_QilinT1 baseline failed to kill end_quasidi_1",
+          "fingerprint": "96861fc3c7df5893",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B33-PERF: O(1) performance benchmarks (10,000x single pet, 3 pets, Lv.41.7M & MAX_SAFE_INTEGER)",
+          "filePath": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: PERF-DERIVED-STATS-NO-PET-1K took too long: 1717.73ms (limit 1500ms)",
+          "fingerprint": "fa2013587018a5e6",
+          "isTimingJitter": true
+        },
+        {
+          "testName": "B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "3ea07b74726d2dbd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard)",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "cfd38c615d42e7b5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "34b5b3fd1ad15de4",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: PERF-3PETS-CATCHUP-50X exceeded 250ms: 332.43ms",
+          "fingerprint": "7d19aeeb1693b3e2",
+          "isTimingJitter": true
+        },
+        {
+          "testName": "B35-PHASE2: Independent BigInt XP conservation, multi-pet catch-up & anomaly guards",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "7497d23a5621bd52",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "9930fcb185157ba5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, R29, Copper Coffin)",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c92288ac03bf2f7f",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanilla/V11 isolation",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4684a05481a88a39",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3)",
+          "filePath": "src/game/stage18_3b3_5_r1_1_evidence_audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "0e8c69801e72740e",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_dao_1..10 + Copper Coffin online/offline & 3 styles",
+          "filePath": "src/game/stage18_3b3_5_r1_real_progression.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "9798cc36a518dcb5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+          "filePath": "src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4ce99fe53eaa81ba",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+          "filePath": "src/game/stage18_7_r4_current_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly",
+          "fingerprint": "5ec566d52cd7b981",
+          "isTimingJitter": false
+        }
+      ]
+    },
+    {
+      "suite": "npm_test",
+      "target": "parent",
+      "round": 3,
+      "exitCode": 1,
+      "durationMs": 79075,
+      "tests": 405,
+      "pass": 368,
+      "fail": 37,
+      "failures": [
+        {
+          "testName": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "6f1c1c42125d7724",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29",
+          "fingerprint": "d34b44d3fe6b1396",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1",
+          "fingerprint": "4db56048a953b70a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "1523973cd6c357d3",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch",
+          "fingerprint": "d6c7be678f9b3db8",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "e981b0b48f996d3a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c04aa6f0d6e64810",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c2f619d146067bec",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)",
+          "fingerprint": "aac58a66b97d6d4a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance",
+          "fingerprint": "f324881952ddfa54",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1",
+          "fingerprint": "1444c6fa2b1ae0cf",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "12372fbe30477d5c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online",
+          "fingerprint": "0695173d65ea64fd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "2ada39654190a3f1",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%)",
+          "fingerprint": "92e67ee9db722b63",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated",
+          "fingerprint": "81ee4695865720ed",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win",
+          "fingerprint": "ca7162c4ce3e60b2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Task C): P1 completes V1-V10 systems + Dam Crossing + R28 breakthrough legitimately",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Unexpected progression blocks: Q-Boss end_quasidi_1 FAILED in online combat at 0.6s",
+          "fingerprint": "83a060bb7e30a3d2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Task D): P2 unlocks Sect >=3000, Pet Lv.1 active, Kunpeng Stage 4 (Stage 5 sealed), and V3-V10 Titles via official entries",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected zero failed P1/P2/Q1-Q10 events, found: EV_7057[Q1] end_quasidi_1:failed@0.6s",
+          "fingerprint": "a0419b0b34469cc7",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Tasks F & G): Q1 -> Q10 sequential unlock gates pass strictly and all 10 Q-Bosses are defeated legitimately",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "d3a69af1ebe41e79",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Tasks H & I): Online vs Offline OutcomeParity matches 10/10, ProcessParity honestly distinguishes OUTCOME_ONLY, and 7 CSVs export cleanly",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "ba26cb239026843c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regression + R00 Calibration Wall",
+          "filePath": "src/game/stage18_3b1_v2_1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: end_quasidi_1 failed online in R28 non-regression",
+          "fingerprint": "39e614855bd62d1b",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & exact material/currency conservation",
+          "filePath": "src/game/stage18_3b1_v2_1_r1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Verified gather shortfall for ore_copper: have=0 < 10",
+          "fingerprint": "99507d2cc86d151b",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B32-PARITY-01: Online vs Offline identical player XP + active pet XP + multi-pet catch-up parity",
+          "filePath": "src/game/stage18_3b3_2_pet_curve_catchup.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: PARITY-R28-QUASIDI-BOSS offline must achieve >= 1 kill",
+          "fingerprint": "33ca17cfa166f564",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=100k, NOT_EXHAUSTIVELY_VERIFIED >100k)",
+          "filePath": "src/game/stage18_3b3_2_r1_1_audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected >= 9 honestly flagged NOT_EXHAUSTIVELY_VERIFIED scenarios, got 8",
+          "fingerprint": "80a403f750ae4017",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants",
+          "filePath": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28_准仙帝_Sword_QilinT1 baseline failed to kill end_quasidi_1",
+          "fingerprint": "96861fc3c7df5893",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "3ea07b74726d2dbd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard)",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "cfd38c615d42e7b5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "34b5b3fd1ad15de4",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE2: Independent BigInt XP conservation, multi-pet catch-up & anomaly guards",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "7497d23a5621bd52",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "9930fcb185157ba5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, R29, Copper Coffin)",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c92288ac03bf2f7f",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanilla/V11 isolation",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4684a05481a88a39",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3)",
+          "filePath": "src/game/stage18_3b3_5_r1_1_evidence_audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "0e8c69801e72740e",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_dao_1..10 + Copper Coffin online/offline & 3 styles",
+          "filePath": "src/game/stage18_3b3_5_r1_real_progression.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "9798cc36a518dcb5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+          "filePath": "src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4ce99fe53eaa81ba",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+          "filePath": "src/game/stage18_7_r4_current_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly",
+          "fingerprint": "5ec566d52cd7b981",
+          "isTimingJitter": false
+        }
+      ]
+    },
+    {
+      "suite": "npm_test",
+      "target": "current",
+      "round": 3,
+      "exitCode": 1,
+      "durationMs": 67349,
+      "tests": 405,
+      "pass": 366,
+      "fail": 39,
+      "failures": [
+        {
+          "testName": "Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "6f1c1c42125d7724",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29",
+          "fingerprint": "d34b44d3fe6b1396",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla",
+          "filePath": "src/game/engine.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1",
+          "fingerprint": "4db56048a953b70a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "1523973cd6c357d3",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation",
+          "filePath": "src/game/globalBalance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch",
+          "fingerprint": "d6c7be678f9b3db8",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "e981b0b48f996d3a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c04aa6f0d6e64810",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c2f619d146067bec",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit",
+          "filePath": "src/game/stage18Audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)",
+          "fingerprint": "aac58a66b97d6d4a",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O)",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance",
+          "fingerprint": "f324881952ddfa54",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity",
+          "filePath": "src/game/stage18_3a.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1",
+          "fingerprint": "1444c6fa2b1ae0cf",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "12372fbe30477d5c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online",
+          "fingerprint": "0695173d65ea64fd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "2ada39654190a3f1",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%)",
+          "fingerprint": "92e67ee9db722b63",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated",
+          "fingerprint": "81ee4695865720ed",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom",
+          "filePath": "src/game/stage18_3b1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win",
+          "fingerprint": "ca7162c4ce3e60b2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Task C): P1 completes V1-V10 systems + Dam Crossing + R28 breakthrough legitimately",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Unexpected progression blocks: Q-Boss end_quasidi_1 FAILED in online combat at 0.6s",
+          "fingerprint": "83a060bb7e30a3d2",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Task D): P2 unlocks Sect >=3000, Pet Lv.1 active, Kunpeng Stage 4 (Stage 5 sealed), and V3-V10 Titles via official entries",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected zero failed P1/P2/Q1-Q10 events, found: EV_7057[Q1] end_quasidi_1:failed@0.6s",
+          "fingerprint": "a0419b0b34469cc7",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Tasks F & G): Q1 -> Q10 sequential unlock gates pass strictly and all 10 Q-Bosses are defeated legitimately",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "d3a69af1ebe41e79",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "Stage 18.3-B-1-V2 (Tasks H & I): Online vs Offline OutcomeParity matches 10/10, ProcessParity honestly distinguishes OUTCOME_ONLY, and 7 CSVs export cleanly",
+          "filePath": "src/game/stage18_3b1_v2.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "ba26cb239026843c",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regression + R00 Calibration Wall",
+          "filePath": "src/game/stage18_3b1_v2_1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: end_quasidi_1 failed online in R28 non-regression",
+          "fingerprint": "39e614855bd62d1b",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & exact material/currency conservation",
+          "filePath": "src/game/stage18_3b1_v2_1_r1.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Verified gather shortfall for ore_copper: have=0 < 10",
+          "fingerprint": "99507d2cc86d151b",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B32-PARITY-01: Online vs Offline identical player XP + active pet XP + multi-pet catch-up parity",
+          "filePath": "src/game/stage18_3b3_2_pet_curve_catchup.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: PARITY-R28-QUASIDI-BOSS offline must achieve >= 1 kill",
+          "fingerprint": "33ca17cfa166f564",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=100k, NOT_EXHAUSTIVELY_VERIFIED >100k)",
+          "filePath": "src/game/stage18_3b3_2_r1_1_audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected >= 9 honestly flagged NOT_EXHAUSTIVELY_VERIFIED scenarios, got 8",
+          "fingerprint": "80a403f750ae4017",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants",
+          "filePath": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: R28_准仙帝_Sword_QilinT1 baseline failed to kill end_quasidi_1",
+          "fingerprint": "96861fc3c7df5893",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B33-PERF: O(1) performance benchmarks (10,000x single pet, 3 pets, Lv.41.7M & MAX_SAFE_INTEGER)",
+          "filePath": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Added Model B per-tick overhead too large: 0.1450ms",
+          "fingerprint": "d184403b2ffc93b7",
+          "isTimingJitter": true
+        },
+        {
+          "testName": "B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "3ea07b74726d2dbd",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard)",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "cfd38c615d42e7b5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "34b5b3fd1ad15de4",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing",
+          "filePath": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: PERF-3PETS-CATCHUP-50X exceeded 250ms: 251.73ms",
+          "fingerprint": "7d19aeeb1693b3e2",
+          "isTimingJitter": true
+        },
+        {
+          "testName": "B35-PHASE2: Independent BigInt XP conservation, multi-pet catch-up & anomaly guards",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "7497d23a5621bd52",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "9930fcb185157ba5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, R29, Copper Coffin)",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "c92288ac03bf2f7f",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanilla/V11 isolation",
+          "filePath": "src/game/stage18_3b3_5_final_acceptance.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4684a05481a88a39",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3)",
+          "filePath": "src/game/stage18_3b3_5_r1_1_evidence_audit.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "0e8c69801e72740e",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_dao_1..10 + Copper Coffin online/offline & 3 styles",
+          "filePath": "src/game/stage18_3b3_5_r1_real_progression.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "9798cc36a518dcb5",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11",
+          "filePath": "src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "fingerprint": "4ce99fe53eaa81ba",
+          "isTimingJitter": false
+        },
+        {
+          "testName": "R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability",
+          "filePath": "src/game/stage18_7_r4_current_realm_breakthrough.test.ts",
+          "errorMessage": "AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly",
+          "fingerprint": "5ec566d52cd7b981",
+          "isTimingJitter": false
+        }
+      ]
+    }
+  ]
+}

@@ -45,6 +45,7 @@ import {
 } from '../domain/endings/endingService';
 import { V13CanonicalEndingId } from '../domain/endings/endingRegistry';
 import { V13_SIX_RECONSTRUCTED_WORLDS, V13WorldId } from '../domain/worldReconstruction/worldRegistry';
+import { isOriginReconstructionReserveActive } from '../domain/worldReconstruction/originReserveService';
 import { setActiveReconstructionWorld, setPassiveYieldWorldSlots } from '../domain/worldReconstruction/worldService';
 import { settlePassiveReconstructedWorlds } from '../domain/worldReconstruction/worldSettlementService';
 import {
@@ -219,6 +220,9 @@ export interface V13UiViewModel {
     readonly worldStages: Readonly<Record<string, string>>;
     readonly worldEvolutionLevels: Readonly<Record<string, number>>;
     readonly warehousePending: Readonly<Record<string, number>>;
+    readonly originReserveActive: boolean;
+    readonly worldStartupPaidIds: readonly string[];
+    readonly worldIndicators: Readonly<Record<string, { stability: number; prosperity: number; daoIntegrity: number; causalOrder: number; lifeEvolution: number }>>;
   };
   readonly endingsSummary: {
     readonly highestEnding: string | null;
@@ -345,6 +349,20 @@ export function buildV13UiViewModel(
         V13_SIX_RECONSTRUCTED_WORLDS.map((w) => [w.worldId, state.reconstructedWorlds.worlds[w.worldId]?.worldEvolutionLevel ?? 0])
       ),
       warehousePending: { ...(state.reconstructedWorlds.worldSettlementState?.pendingRewards ?? {}) },
+      originReserveActive: isOriginReconstructionReserveActive(state),
+      worldStartupPaidIds: [...(state.reconstructedWorlds.worldStartupPaidIds ?? [])],
+      worldIndicators: Object.fromEntries(
+        V13_SIX_RECONSTRUCTED_WORLDS.map((w) => [
+          w.worldId,
+          state.reconstructedWorlds.worldIndicators?.[w.worldId] ?? {
+            stability: 0,
+            prosperity: 0,
+            daoIntegrity: 0,
+            causalOrder: 0,
+            lifeEvolution: 0,
+          },
+        ])
+      ),
     },
     endingsSummary: {
       highestEnding: state.endingsAndAchievements.highestEnding,

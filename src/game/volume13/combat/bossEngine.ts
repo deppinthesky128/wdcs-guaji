@@ -261,8 +261,18 @@ export function simulateV13BossEncounter(
     const phase = boss.runtimePhases[currentPhaseIdx];
     const boundaryHp = maxHp * phase.boundaryHpRatio;
 
-    // Spawn periodic rule window every 18s (or at phase start)
-    if (sec % 18 === 6 && authInst.activeRuleWindows.length === 0) {
+    // D114: During mechLock invulnerability/phase-transition seconds, pause rule-window spawn & counter casts
+    // so HP+15% phase boundary shifts cannot cause non-monotonic discrete TTK drops.
+    if (mechLockRemaining > 0) {
+      mechLockRemaining--;
+      mechanismWaitTimeSec++;
+      if (currentPhaseIdx > 0) phaseTransitionTimeSec++;
+      if (counterExposeRemaining > 0) counterExposeRemaining--;
+      continue;
+    }
+
+    // Spawn periodic rule window every 18 active combat seconds (decoupled from mechLock phase transitions)
+    if (activeDamageTimeSec % 18 === 1 && authInst.activeRuleWindows.length === 0) {
       authInst.activeRuleWindows.push({
         windowId: `${bossId}_P${phase.phaseIndex}_T${sec}`,
         mechanismType: phase.ruleWindowName,
@@ -331,14 +341,6 @@ export function simulateV13BossEncounter(
       inActiveCombat: true,
     });
 
-    // Mech invulnerability/transition seconds
-    if (mechLockRemaining > 0) {
-      mechLockRemaining--;
-      mechanismWaitTimeSec++;
-      if (currentPhaseIdx > 0) phaseTransitionTimeSec++;
-      if (counterExposeRemaining > 0) counterExposeRemaining--;
-      continue;
-    }
     activeDamageTimeSec++;
 
     const uncounteredMult = opts.mechanismOverride?.uncounteredRuleMult ?? phase.uncounteredRuleMult;
