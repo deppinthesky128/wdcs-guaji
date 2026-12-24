@@ -1,6 +1,6 @@
 {
   "stage": "XIII-CONTENT-10-PHASE-A",
-  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "generatedAt": "2026-12-24T01:22:57.215Z",
   "provenanceAudit": {
     "productionEngineModule": "src/game/volume13/combat/fb01Engine.ts::runV13Fb01Encounter",
     "c09R1DiscrepancyRootCause": "In CONTENT-09-R1, G6 used live host V12+V13 panel HP/DEF while G7 used frozen benchmark sheetHp*0.95/sheetDef*0.95 without unifying scale, causing G7 HP/DEF to appear lower than G6. Both were executed via real runV13Fb01Encounter, NOT a toy formula, but mixed-scale inputs are now formally separated.",

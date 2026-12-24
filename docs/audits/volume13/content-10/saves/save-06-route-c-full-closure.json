@@ -1,6 +1,6 @@
 {
   "description": "Route C Full 8 Hidden + 6 Worlds + 3 Endings closure",
-  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "generatedAt": "2026-12-24T01:22:57.215Z",
   "volume13": {
     "schemaVersion": 1,
     "stateRevision": 225,
@@ -180,13 +180,13 @@
       {
         "txId": "tx_routeC_guardian",
         "actionType": "ENDING_COMMIT_eternal_guardian",
-        "timestamp": 1798075343538,
+        "timestamp": 1798075378317,
         "outcome": "COMMITTED"
       },
       {
         "txId": "tx_routeC_true",
         "actionType": "ENDING_COMMIT_transcend_all_worlds",
-        "timestamp": 1798075343538,
+        "timestamp": 1798075378317,
         "outcome": "COMMITTED"
       },
       {
@@ -1524,7 +1524,7 @@
       {
         "txId": "tx_routeC_hidden",
         "actionType": "ENDING_COMMIT_eternal_longevity",
-        "timestamp": 1798075343544,
+        "timestamp": 1798075378323,
         "outcome": "COMMITTED"
       }
     ],

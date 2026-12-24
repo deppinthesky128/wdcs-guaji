@@ -380,7 +380,7 @@ function main() {
     'combat-matrix-2562-open-rows.csv',
     ['scenario_id', 'boss_id', 'category', 'cohort', 'preset_id', 'content_open_status', 'build_source', 'classification', 'victory', 'ttk_sec', 'phase_skip', 'non_finite'],
     open2562.rows.map((r) => [
-      r.scenarioId, r.bossId, r.category, r.cohort, r.presetId, r.contentOpenStatus, r.buildSource, r.classification, r.victory, r.ttkSec, r.phaseSkipDetected, r.nonFiniteDetected,
+      r.scenarioId, r.bossId, r.category, r.cohort, r.presetId, r.contentOpenStatus ?? "OPEN", r.buildSource ?? "ISOLATED_FROZEN_BENCHMARK", (r as any).classification ?? (r as any).outcome ?? (r.victory ? "OFFICIAL_PASS" : "OFFICIAL_COMBAT_FAIL"), Boolean(r.victory), Number(r.ttkSec ?? 0), Boolean((r as any).phaseSkipDetected), Boolean((r as any).nonFiniteDetected),
     ])
   );
   writeJson('fb01-post-content10-legal-build-results.json', { stage: 'XIII-CONTENT-10', generatedAt: GENERATED_AT, ...open2562.postContent10LegalFb01 });

@@ -1,6 +1,6 @@
 {
   "stage": "XIII-CONTENT-10",
-  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "generatedAt": "2026-12-24T01:22:57.215Z",
   "selfHashExcluded": true,
   "manifestFileExcludedFromEntries": "artifact-manifest.json",
   "totalCanonicalTopLevelFilesIncludingManifest": 56,
@@ -8,7 +8,7 @@
   "entries": [
     {
       "path": "acceptance-checklist-56-files.json",
-      "sha256": "8600647f767522ce9e9d1e3ff1f0bf0a6d3e76befb94b57d03223f504fc6e7ba",
+      "sha256": "69e483acf1ff150de846b83dc2aec3ec69f6bd5b74ac5c2975300501ed9bef1c",
       "bytes": 133
     },
     {
@@ -23,17 +23,17 @@
     },
     {
       "path": "combat-matrix-2562-open-rows.csv",
-      "sha256": "9497a98887d869e5725715d4452735f24650b8a5fac3dd90b17729037672971a",
-      "bytes": 272624
+      "sha256": "008c3056c58366e6a61f8cd96de859687488fa60824721ed4f90ed68e6306df2",
+      "bytes": 289418
     },
     {
       "path": "combat-matrix-2562-open-summary.json",
-      "sha256": "c62ab887998268f99df2f31f5321fe6c0535d4861009dd6609b71227dcba2c11",
+      "sha256": "15fe7e8378d0c3b97eab208b62488d4603f17dc5b8d504b8d7c882ddb29bf276",
       "bytes": 389
     },
     {
       "path": "d105-graduation-budget-authority-registry.json",
-      "sha256": "ba583dd331e733a43e8d637e5e562c4a6d2b93115caee9d4fb8d20d216232091",
+      "sha256": "591eb957ddced86a4d6916c2441c93214d89694eaf1be1fafa2f077ab72e529a",
       "bytes": 14696
     },
     {
@@ -58,17 +58,17 @@
     },
     {
       "path": "d107-global-acceptance-aggregator-contract.json",
-      "sha256": "3310374d57e7a0f98c7ebac057242af4cb6e7b3efa15061354421fb58a005479",
+      "sha256": "b42008a7ab3196d8ee9acdde282b49b7e40c8c6004076856c76d6306e6049eee",
       "bytes": 2207
     },
     {
       "path": "d107-negative-controls-50-results.json",
-      "sha256": "b252dcf0dc883abf07c853bbeebc945efb90e520cba0badb47d59204643cc47b",
+      "sha256": "3411174a395d6e58cae141ae977c27f9287d0c5f39b25f94da1005d7a3e5ff85",
       "bytes": 13229
     },
     {
       "path": "d108-fb01-runtime-provenance-and-panel-audit.json",
-      "sha256": "3327624549ae41e9dc495b35bbddb767c0395739823c7139d4c132beb051e50a",
+      "sha256": "02bcf1db74c64fa7d9529c8f028562a956bd4801fe5c29c24db8cd380ddc2c56",
       "bytes": 11735
     },
     {
@@ -78,22 +78,22 @@
     },
     {
       "path": "d109-fb01-p5-energy-conservation-audit.json",
-      "sha256": "3fa4fca3349dcd2ca35c3f8bbf69ef8e60a894d1d3cc00b0ddaa2c06dd25a0e6",
+      "sha256": "cc6a7c046b807da57bc56cc77c82aeef960c7810f942e592d21f82c327d37395",
       "bytes": 23255
     },
     {
       "path": "d109-hidden-boss-mechanic-telemetry.json",
-      "sha256": "caa09bff99a275fc20cf781716766d72bd412503f1a9b755d1582891de29e8da",
+      "sha256": "d2b48aeff7899ef8155fb9c190edf31bee0d0303e233d05feb9ac838c273486e",
       "bytes": 5068
     },
     {
       "path": "d109-risk-register-consistency.json",
-      "sha256": "bd6ab4f0599902915b8214abf0da34acbffd06a8ae83014b1ef972062aa7ba4f",
+      "sha256": "3f25a817cca4772fdb23f6c338c87e5bc8a1976c4732202edd459c5c28244982",
       "bytes": 21635
     },
     {
       "path": "d110-world-bootstrap-reachability-audit.json",
-      "sha256": "21f7cc9efdac23f5b58f4bd5de53c8b5bce5b9445a9c8ed1d5f4760b78d31e7d",
+      "sha256": "6b408ef175d5979d8a7e012683ac596eae10d587078c0750a7c5d0aacd7c87c7",
       "bytes": 8867
     },
     {
@@ -103,52 +103,52 @@
     },
     {
       "path": "eternal-longevity-e01-e10-verification.json",
-      "sha256": "1f9e6d0b6b16a424794d102fba51bc2917be15994cb12e06607a74a940a03f22",
+      "sha256": "881317c76833b355a17dbcf88ae308905fb1b2bf10a8d68289ce8981eb5c01f8",
       "bytes": 194
     },
     {
       "path": "fb01-post-content10-legal-build-results.json",
-      "sha256": "76dc6a2db77475cc4001270fc33cb88025b11bdf6ae22b5f9c7fb83e1b774a50",
+      "sha256": "846b7aceb688d915a5859800dd4677f34a366e8a6cdf30d80605036c73bc1ad9",
       "bytes": 335
     },
     {
       "path": "full-volume-economy-closure-audit.json",
-      "sha256": "94c0a39fa66a3d6945052fe5eae4bdff047daa8662456bd3d089101282757039",
+      "sha256": "fd365b5d02a5a77aa548ba2ba0d44aa18326032753b5e9d2c51a670bba1e3fa0",
       "bytes": 1299
     },
     {
       "path": "git-baseline-and-branch-guard.json",
-      "sha256": "56ab9d4afe1328c0a8e50ab0f2519e791517c4cec13418d755478647e54c664d",
+      "sha256": "2999ec1079ef2dc99f6d73ae3646ddfb524304305a31affb77022cac837b65a0",
       "bytes": 501
     },
     {
       "path": "hidden-boss-144-regression-check.json",
-      "sha256": "7bc1130f8b8e9cac2e2a732274da42e47e9847cf2bb4a78d93697d6a6de8f816",
+      "sha256": "8bff64f1c09f683eb197d6b9a8e041cdadd93ae4e78f54c70b600c1f2fdf8b91",
       "bytes": 151
     },
     {
       "path": "historical-baselines-test-results.json",
-      "sha256": "21af999a695fb98c37afacff4c42ccd5565538256de52cc45a3675dee58b9f1a",
+      "sha256": "ef256435fffebfd00a352bcd9a2298bf304dadf275eca59f040d6e92c092b661",
       "bytes": 182
     },
     {
       "path": "mainline-24h-offline-isolation-audit.json",
-      "sha256": "db6d276165e5c7fc5774e8e6fce8005c79b4649311cd53ef47658e9018d85ca3",
+      "sha256": "f8d6cf428c5a855c929219bbd3da29976e063073a9e4859085757333f63c3fba",
       "bytes": 204
     },
     {
       "path": "phase-a-acceptance-result.json",
-      "sha256": "cb6cd47c50e2b85641eb12a489f31908492264dbfe93c5b0832537370c836f1b",
+      "sha256": "8b412a8180d44b89249de2e3b1c2fdf6c41bcaa88532bf15b04b2f9a90f05446",
       "bytes": 264
     },
     {
       "path": "reconstructed-worlds-registry-audit.json",
-      "sha256": "035b71efc2f67760593da0981215be80a804a73f19e0a42aba9651e25f6ca9ed",
+      "sha256": "c4011188d9dd8bdcd1f225fd8bc41893a848a0bb203f9f64f0ecb00c82a0f485",
       "bytes": 3054
     },
     {
       "path": "reproducible-saves-manifest.json",
-      "sha256": "29145823c1c34ab659988f11816187aa73e9a36aac0dbd6360386b32263b963c",
+      "sha256": "ca7b4c5e07883fba9cc12616104a27e656772b6a469524cde7b2b60b50dcfd2e",
       "bytes": 1597
     },
     {
@@ -158,17 +158,17 @@
     },
     {
       "path": "save-migration-and-six-slot-isolation.json",
-      "sha256": "287410125906d082e5fc5453fdb7c1fd350f75bad1f470a6f8b070417be0dc05",
+      "sha256": "b87eaad2122802af64e65e71c1d71a7f36c79384eda5b813c60d3e812109893a",
       "bytes": 199
     },
     {
       "path": "save-safety-test-results.json",
-      "sha256": "04f46851db3a64bc6df598da46bb1d85a37418abb3f816c83390565792ee0752",
+      "sha256": "fe06d7bea19f028b0777bea2a7a8bc0e4a711526e244317b9770353f1f96b75a",
       "bytes": 175
     },
     {
       "path": "scope-flags-and-final-guardrails.json",
-      "sha256": "a0b0df4ee40e011e47b18dc1f8e389d46cb4efb340b2052c7726637c7504d994",
+      "sha256": "497f10da28242d142d7216f8bebb04fc91c8ebe20319af73cdfb3235a186df54",
       "bytes": 558
     },
     {
@@ -178,37 +178,37 @@
     },
     {
       "path": "stage-xiii-content-10-final-verdict.json",
-      "sha256": "424b1a43e748ec79a19f4d37c0d52f8c0adb4a8d4115e353d100510521ceeceb",
+      "sha256": "9045ef5c35132c2cf27e176d31a978f43aa48ec96dcf2b8cc0a99f0b7ba664c7",
       "bytes": 939
     },
     {
       "path": "three-endings-compatibility-audit.json",
-      "sha256": "6a085a806c70de05c4c68beb5a3edcf7a8c2d84cbab5ef1b2f42e2ae5a72900c",
+      "sha256": "e1c7421916713d84670b2102efcc58a96e192a864cc8e4558d2a616d4faf604c",
       "bytes": 353
     },
     {
       "path": "three-independent-playthrough-routes.json",
-      "sha256": "cc7629b5945bae371b69f521dbecf8a9b2a58917b3da6727c2525101406b5f1b",
+      "sha256": "df63ccdb8bff66f0b996cdb129639eea5b11e0ad6b811a5a93d42bf8802483e3",
       "bytes": 1116
     },
     {
       "path": "typescript-and-build-audit.json",
-      "sha256": "a26b6bf882ae50f2cbe2900fefe48022d0383f8efe0fbdfe9c7671da2e4b6deb",
+      "sha256": "99f22ce3a9f0164fb4af71aac0bfc5c8b8e5981790de9d0b76c35d874d6ce6d0",
       "bytes": 210
     },
     {
       "path": "v12-closure-7-of-7-results.json",
-      "sha256": "47374c3c80a7b3ec788d137a6e656c576476125df1a6a4fcc082a70e4d7fcb57",
+      "sha256": "ce3e96fe39b5c5bc3d75f74f68b8e0e299eb8b8aae1a4ae39dfe1cecbf9bec97",
       "bytes": 306
     },
     {
       "path": "v13-gates-test-results.json",
-      "sha256": "7eecbf3504d132ca7e364e03f655e8b2a4ea8f3d7480d4ffccac0353256e9b63",
+      "sha256": "c8c5edea576850290131b15d3b80f2f70a101bd9988ecb6d0cc96bfb82a760ed",
       "bytes": 200
     },
     {
       "path": "volume13-global-budget-invariants.json",
-      "sha256": "eb79da9942c0abe5eceb9ec91a7bd4b952ee4493ecad8cb41300549312693c56",
+      "sha256": "9234f93506831b8d4d7e8e1a9af627f5a005a8e50c9a42dd7d923957324f0a57",
       "bytes": 364
     },
     {
@@ -218,27 +218,27 @@
     },
     {
       "path": "world-boss-108-matrix-summary.json",
-      "sha256": "3598a7007a2201b5229c8069be61293104913a870559c2ef00542a74c538af7b",
+      "sha256": "2a5f0a2d49cab91addeee7f5c54bb6cd07f661f1c042f5bb4cd8a279f5c394f0",
       "bytes": 171
     },
     {
       "path": "world-boss-counter-mechanics-verification.json",
-      "sha256": "12553cf64355668a94bee63dc09925aebf6440972c464a2ba020b6cee90b0ba7",
+      "sha256": "5da988acb706fb868eaf519437885de9eb1fd881fabed2d7b85d73ba41fdd867",
       "bytes": 110
     },
     {
       "path": "world-boss-hp-plus-15-sensitivity.json",
-      "sha256": "ab54b89ed0423477d290301ee44bb44a66081d53b8290ec939319cb2c641aa1f",
+      "sha256": "15d6d276bb98b129a5c5ff8907af98550f70b31d58ff5b0166ca0c2cc728c867",
       "bytes": 134
     },
     {
       "path": "world-boss-registry-6-bosses.json",
-      "sha256": "47511e0b15d0159de3f99085bf80defce596f7f354e7d6e20497c2a7f09800fb",
+      "sha256": "c50aae38c2757eccea70afb194f35f3df15a126e758a0a6bf16ce7f52cd72cab",
       "bytes": 3105
     },
     {
       "path": "world-bugfix-first-clear-ledger-sync.json",
-      "sha256": "8d69d260bd8f334afe517b9099d081e314e048431d6411d3d2f9ab1048fe8463",
+      "sha256": "f04df71e0385ca0eed4f27d0780a8e9c93775b8d7c18c41ffd4cb19cf5c45499",
       "bytes": 450
     },
     {
@@ -248,37 +248,37 @@
     },
     {
       "path": "world-evolution-wl1-to-wl10-audit.json",
-      "sha256": "19a3cc8a74d70fd57824fa01f0a808b22e07977b6fcd18ef7bed8a95ccb1caec",
+      "sha256": "4a70292ebf8ce2523946cd9c5418c12d32b40818175260008519966d0c3ac03c",
       "bytes": 2198
     },
     {
       "path": "world-exclusive-techniques-6-audit.json",
-      "sha256": "dbfbd68d685bb5636425dfdef954b69b9f12e4ef1f0cbb7af065cb08ad8f86c8",
+      "sha256": "73044493b227a5033b4581c49dd7c8e21c67f0d720695d33f5dc16355bcb48aa",
       "bytes": 2048
     },
     {
       "path": "world-hub-ui-contract-audit.json",
-      "sha256": "6c4a2f8acec2bfdff52944e05529dc5cbd43e1a91371b5cd0da3c8dfe7c18440",
+      "sha256": "4028abd26ee87c800e538456e5842ddc668a837453f5c8a02b7b6756f4d3e80d",
       "bytes": 288
     },
     {
       "path": "world-mechanics-6-worlds-audit.json",
-      "sha256": "29cc6effe8280267a7321addfdbe6bcc0ae0f951d559a26344e96ac8c9fed157",
+      "sha256": "7a27bda969e881763a64f4bd1b207b97f1c411a9f507201b29f88679a734c507",
       "bytes": 2735
     },
     {
       "path": "world-offline-72h-settlement-suite.json",
-      "sha256": "0af9edd3caa27fd71df7c850327df3f3f09f8485c8597222f9c5570a7568a142",
+      "sha256": "3c7e444ef83e997ff4e8b20f536d3b4b1471bfff03c523eb4573e1ec9c9571d7",
       "bytes": 3153
     },
     {
       "path": "world-startup-cost-atomic-tx-audit.json",
-      "sha256": "fd2142a96d73588b4b0304a2dcc05a6bfd8a6b5f377972a0f1b73349f8db41c0",
+      "sha256": "508c63586369f40d8e344285bb7b33274c165f9d61924583761bfa364c834004",
       "bytes": 866
     },
     {
       "path": "world-ws0-to-ws5-state-machine-audit.json",
-      "sha256": "1c4593af131a7d9d3115f15081b154193f36c09a94a71325c088a94221568f4b",
+      "sha256": "be8b7eacf36e5affd10865ab4477fb5f71d6b43fc2bb535ea3f585740c75528c",
       "bytes": 2372
     }
   ]

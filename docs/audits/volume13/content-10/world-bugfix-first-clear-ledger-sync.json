@@ -1,6 +1,6 @@
 {
   "stage": "XIII-CONTENT-10",
-  "generatedAt": "2026-12-24T01:22:22.481Z",
+  "generatedAt": "2026-12-24T01:22:57.215Z",
   "file": "src/game/volume13/domain/worldReconstruction/worldService.ts",
   "function": "challengeWorldBossAndCompleteWs5",
   "rootCause": "permanentClaims.bossFirstClear was updated without syncing permanentClaims.firstClearClaims, triggering ERR_V13_FIRST_CLEAR_LEDGER_MISMATCH after completing RW01 and blocking RW02..RW06 and save self-check.",
