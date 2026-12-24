@@ -1,3 +1,39 @@
-{
-  "status": "PENDING_SECOND_WORKTREE_RUN"
+﻿{
+    "worktreePath":  "R:\\wdcs\\xiii-final-00-r1-verify",
+    "manifestFileCount":  81,
+    "manifestHashMatched":  79,
+    "manifestHashMismatched":  2,
+    "rawArtifactAuditPassed":  true,
+    "failedGates":  [
+
+                    ],
+    "computedMetrics":  {
+                            "d135Rows":  887,
+                            "d135SingleRowErrors":  0,
+                            "d135ContinuityGaps":  0,
+                            "d135StartEndMismatches":  0,
+                            "d135DuplicateTxResourcePairs":  0,
+                            "d136NonZeroRefundScenarios":  4,
+                            "d136MissingVoucherCount":  0,
+                            "d137DailyRows":  770,
+                            "d137MaxConcurrentPassiveSlots":  3,
+                            "d137RecomputedMismatchCount":  0,
+                            "d138BuildRunCount":  24,
+                            "d138DistinctClasses":  [
+                                                        "CURRENT_LEGAL_G6",
+                                                        "ISOLATED_FROZEN_G7",
+                                                        "POST_CONTENT09_LEGAL_G7",
+                                                        "POST_CONTENT10_LEGAL_G7"
+                                                    ],
+                            "d138P5DurationSec":  146,
+                            "d139MatrixRowCount":  2562,
+                            "d139EmptyGrowthTierCount":  0,
+                            "d139DuplicateComboCount":  0,
+                            "d139MatchedTierDefeatCount":  0,
+                            "d140DesktopWorldTimelineCount":  6,
+                            "d140MobileWorldTimelineCount":  6
+                        },
+    "verifiedCommit":  "fb6da09e5c09347cde1abb9ccf9b8683900b360f",
+    "stageTestExitCode":  0,
+    "verifiedAt":  "2026-12-24T08:39:02.2883478Z"
 }
