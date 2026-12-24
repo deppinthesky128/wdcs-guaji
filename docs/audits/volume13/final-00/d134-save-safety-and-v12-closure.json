@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-24T06:11:00.848Z",
+  "saveSafety": {
+    "name": "save_safety",
+    "command": "npm run test:save-safety",
+    "exitCode": 0,
+    "durationMs": 4420,
+    "logFile": "docs/audits/volume13/final-00/logs/save-safety.txt",
+    "tests": 17,
+    "pass": 17,
+    "fail": 0
+  },
+  "historicalBaselines": {
+    "name": "historical_baselines",
+    "command": "npm run test:historical-baselines",
+    "exitCode": 0,
+    "durationMs": 945,
+    "logFile": "docs/audits/volume13/final-00/logs/historical-baselines.txt",
+    "tests": 1,
+    "pass": 1,
+    "fail": 0
+  },
+  "v12Closure": {
+    "name": "v12_closure",
+    "command": "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts src/game/stage_xii_content_06_final_fix.test.ts",
+    "exitCode": 0,
+    "durationMs": 4805,
+    "logFile": "docs/audits/volume13/final-00/logs/v12-closure.txt",
+    "tests": 7,
+    "pass": 7,
+    "fail": 0
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-24T06:10:59.460Z",
+  "namedStartResources": {
+    "dao_origin": 900,
+    "primal_source": 30,
+    "time_crystal": 20,
+    "karma_shard": 20,
+    "void_essence": 40,
+    "true_self_mark": 8,
+    "world_heart": 4,
+    "transcend_mark": 8,
+    "copper": 35000
+  },
+  "passed": true,
+  "directInjectionCount": 0,
+  "unreleasedWorldYieldCount": 0,
+  "ledgerRowCount": 832,
+  "ledgerConservationViolationCount": 0,
+  "ws5CompletedCount": 6,
+  "wl10CompletedCount": 6,
+  "frozenStartupTotals": {
+    "dao_origin": 7600,
+    "primal_source": 300,
+    "time_crystal": 80,
+    "karma_shard": 120,
+    "void_essence": 250,
+    "true_self_mark": 40,
+    "world_heart": 7,
+    "transcend_mark": 8,
+    "copper": 95000
+  },
+  "frozenEvolutionTotals": {
+    "dao_origin": 62400,
+    "primal_source": 1620,
+    "time_crystal": 80,
+    "karma_shard": 120,
+    "void_essence": 300,
+    "true_self_mark": 50,
+    "world_heart": 12,
+    "transcend_mark": 24,
+    "copper": 240000
+  },
+  "finalBalances": {
+    "dao_origin": 314,
+    "primal_source": 211,
+    "time_crystal": 106,
+    "karma_shard": 26,
+    "void_essence": 426,
+    "true_self_mark": 4,
+    "world_heart": 230,
+    "transcend_mark": 221
+  },
+  "finalCopper": 889000
+}

@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-24T06:11:01.368Z",
+  "stage": "XIII-FINAL-00",
+  "authorizedScope": "FINAL_00_ONLY",
+  "allPassed": true,
+  "failedGates": [],
+  "allowedFlags": {
+    "final00RuntimeEvidenceVerified": true,
+    "final01EntryEligible": true
+  },
+  "prohibitedFinalFlagsPreserved": {
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE"
+  },
+  "awaitingGptVerdictForFinal01": true
+}

@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-24T05:53:42.818Z",
+  "totalViewports": 6,
+  "passedViewports": 6,
+  "allPassed": true,
+  "viewports": [
+    {
+      "name": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "overflowPx": 0,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "passed": true
+    },
+    {
+      "name": "desktop_1280x720",
+      "width": 1280,
+      "height": 720,
+      "overflowPx": 0,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "passed": true
+    },
+    {
+      "name": "tablet_1024x768",
+      "width": 1024,
+      "height": 768,
+      "overflowPx": 0,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "passed": true
+    },
+    {
+      "name": "tablet_768x1024",
+      "width": 768,
+      "height": 1024,
+      "overflowPx": 0,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "passed": true
+    },
+    {
+      "name": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "overflowPx": 0,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "passed": true
+    },
+    {
+      "name": "mobile_360x800",
+      "width": 360,
+      "height": 800,
+      "overflowPx": 0,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "passed": true
+    }
+  ]
+}

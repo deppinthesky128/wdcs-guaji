@@ -37,6 +37,22 @@ const LEGACY_PRE_D123_WL_COSTS: Readonly<Record<number, { dao_origin: number; wo
     10: { dao_origin: 2400, world_heart: 4, transcend_mark: 3 },
   });
 
+export interface V13EconomicMigrationLedgerEntry {
+  readonly migrationVersion: typeof V13_ECONOMIC_MIGRATION_VERSION;
+  readonly migrationTxId: string;
+  readonly worldId: string;
+  readonly recordKind: string;
+  readonly targetWl: number | null;
+  readonly resourceId: keyof V13Currencies;
+  readonly historicalVerifiablePaid: number;
+  readonly newAuthorityCost: number;
+  readonly actualOverpayment: number;
+  readonly actualRefund: number;
+  readonly legacyExemptionApplied: boolean;
+  readonly balanceBefore: number;
+  readonly balanceAfter: number;
+}
+
 export interface V13EconomicMigrationResult {
   readonly ok: boolean;
   readonly alreadyMigrated: boolean;
@@ -44,6 +60,7 @@ export interface V13EconomicMigrationResult {
   readonly errorCode: string | null;
   readonly state: Volume13State;
   readonly record: V13EconomicMigrationRecord | null;
+  readonly ledgerEntries: readonly V13EconomicMigrationLedgerEntry[];
 }
 
 export function migrateV13Content10R1EconomyAtomic(
@@ -65,6 +82,7 @@ export function migrateV13Content10R1EconomyAtomic(
       errorCode: null,
       state,
       record: existing,
+      ledgerEntries: [],
     };
   }
 
@@ -73,10 +91,34 @@ export function migrateV13Content10R1EconomyAtomic(
   const candidate = cloneVolume13State(state);
 
   const refunds: Partial<Record<keyof V13Currencies, number>> = {};
-  const addRefund = (k: keyof V13Currencies, amount: number) => {
-    if (amount > 0) {
-      refunds[k] = (refunds[k] ?? 0) + amount;
+  const ledgerEntries: V13EconomicMigrationLedgerEntry[] = [];
+  const runningBalances: Record<keyof V13Currencies, number> = { ...state.currencies };
+  const addRefund = (
+    k: keyof V13Currencies,
+    amount: number,
+    meta: { worldId: string; recordKind: string; targetWl: number | null; paid: number; newCost: number; exempt: boolean }
+  ) => {
+    const before = runningBalances[k] ?? 0;
+    const actualRefund = Math.max(0, amount);
+    if (actualRefund > 0) {
+      refunds[k] = (refunds[k] ?? 0) + actualRefund;
+      runningBalances[k] = before + actualRefund;
     }
+    ledgerEntries.push({
+      migrationVersion: V13_ECONOMIC_MIGRATION_VERSION,
+      migrationTxId: txId,
+      worldId: meta.worldId,
+      recordKind: meta.recordKind,
+      targetWl: meta.targetWl,
+      resourceId: k,
+      historicalVerifiablePaid: meta.paid,
+      newAuthorityCost: meta.newCost,
+      actualOverpayment: actualRefund,
+      actualRefund,
+      legacyExemptionApplied: meta.exempt,
+      balanceBefore: before,
+      balanceAfter: runningBalances[k] ?? before,
+    });
   };
 
   const exemptionWorlds = new Set<string>();
@@ -90,19 +132,20 @@ export function migrateV13Content10R1EconomyAtomic(
 
     if (rec.kind === 'WORLD_DEV_ACTION') {
       // D122: Dev actions now have 0 currency cost; any verifiable historical dev-action payment is an overpayment
-      addRefund('dao_origin', rec.paidCurrencies.dao_origin ?? 0);
-      addRefund('primal_source', rec.paidCurrencies.primal_source ?? 0);
+      const paidDao = rec.paidCurrencies.dao_origin ?? 0;
+      const paidPrimal = rec.paidCurrencies.primal_source ?? 0;
+      if (paidDao > 0) {
+        addRefund('dao_origin', paidDao, { worldId: rec.worldId, recordKind: rec.kind, targetWl: null, paid: paidDao, newCost: 0, exempt: false });
+      }
+      if (paidPrimal > 0) {
+        addRefund('primal_source', paidPrimal, { worldId: rec.worldId, recordKind: rec.kind, targetWl: null, paid: paidPrimal, newCost: 0, exempt: false });
+      }
     } else if (rec.kind === 'WORLD_EVOLUTION' && rec.targetWl && rec.targetWl >= 2 && rec.targetWl <= 10) {
       const targetWl = rec.targetWl as 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
       const newCost = getWorldEvolutionUpgradeCost(rec.worldId as V13WorldId, targetWl);
       const paidWh = rec.paidCurrencies.world_heart ?? 0;
       const paidTm = rec.paidCurrencies.transcend_mark ?? 0;
       const paidDao = rec.paidCurrencies.dao_origin ?? 0;
-
-      // Overpayment refund (e.g. old WL4..WL10 charged up to 14 world_heart / 10 transcend_mark vs new 2 / 4)
-      addRefund('world_heart', Math.max(0, paidWh - newCost.worldHeart));
-      addRefund('transcend_mark', Math.max(0, paidTm - newCost.transcendMark));
-      addRefund('dao_origin', Math.max(0, paidDao - newCost.daoOrigin));
 
       // Underpayment check -> NEVER claw back; mark LEGACY_COMPAT_EXEMPTION
       const underpaid =
@@ -115,6 +158,17 @@ export function migrateV13Content10R1EconomyAtomic(
       if (underpaid) {
         exemptionWorlds.add(rec.worldId);
       }
+
+      // Overpayment refund (e.g. old WL4..WL10 charged up to 14 world_heart / 10 transcend_mark vs new 2 / 4)
+      addRefund('world_heart', Math.max(0, paidWh - newCost.worldHeart), {
+        worldId: rec.worldId, recordKind: rec.kind, targetWl, paid: paidWh, newCost: newCost.worldHeart, exempt: underpaid,
+      });
+      addRefund('transcend_mark', Math.max(0, paidTm - newCost.transcendMark), {
+        worldId: rec.worldId, recordKind: rec.kind, targetWl, paid: paidTm, newCost: newCost.transcendMark, exempt: underpaid,
+      });
+      addRefund('dao_origin', Math.max(0, paidDao - newCost.daoOrigin), {
+        worldId: rec.worldId, recordKind: rec.kind, targetWl, paid: paidDao, newCost: newCost.daoOrigin, exempt: underpaid,
+      });
     }
   }
 
@@ -179,6 +233,7 @@ export function migrateV13Content10R1EconomyAtomic(
       errorCode: 'ERR_MIGRATION_INTERRUPTED_ROLLED_BACK',
       state,
       record: null,
+      ledgerEntries: [],
     };
   }
 
@@ -193,6 +248,7 @@ export function migrateV13Content10R1EconomyAtomic(
           errorCode: 'ERR_MIGRATION_PERSIST_FAILED',
           state,
           record: null,
+          ledgerEntries: [],
         };
       }
     } catch {
@@ -203,6 +259,7 @@ export function migrateV13Content10R1EconomyAtomic(
         errorCode: 'ERR_MIGRATION_PERSIST_THREW',
         state,
         record: null,
+        ledgerEntries: [],
       };
     }
   }
@@ -214,6 +271,7 @@ export function migrateV13Content10R1EconomyAtomic(
     errorCode: null,
     state: candidate,
     record,
+    ledgerEntries,
   };
 }
 

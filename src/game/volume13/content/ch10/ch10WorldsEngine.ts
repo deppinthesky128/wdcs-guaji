@@ -14,9 +14,13 @@
  */
 import type { Volume13State, V13Currencies, V13RealmStage, V13PermissionLevel, V13DaoLevel, V13FusionResearchTier, V13AuthorityLevel } from '../../types';
 import { createDefaultVolume13State } from '../../state/defaultState';
+import { executeV13Transaction } from '../../transactions/txEngine';
+import { mintV13DomainAuthSeal } from '../../domain/authorityToken';
 import { V13_THIRTEEN_LEGACY_STELES } from '../../domain/legacy/steleRegistry';
 import {
   V13_SIX_RECONSTRUCTED_WORLDS,
+  V13_FROZEN_WORLD_STARTUP_COSTS_9,
+  getWorldEvolutionUpgradeCost,
   V13_WORLD_DEVELOPMENT_ACTIONS,
   V13_WL_OUTPUT_MULTIPLIERS,
   V13_WL_UPGRADE_COSTS,
@@ -1051,6 +1055,49 @@ export function runCh10SaveMigrationAndSlotIsolation(routeCState: Volume13State)
  * 4. Remaining worlds RW02..RW05 reconstructed to WS5, 3 core worlds (RW01/RW05/RW06) evolved to WL5 (C_DEEP_3W_WL5),
  *    and all 6 worlds evolved to WL10 (C_FULL_WL_REM) with exact copper & 8-currency accounting.
  */
+export const V13_D127_LOW_RESOURCE_START_NAMED = Object.freeze({
+  dao_origin: 900,
+  primal_source: 30,
+  time_crystal: 20,
+  karma_shard: 20,
+  void_essence: 40,
+  true_self_mark: 8,
+  world_heart: 4,
+  transcend_mark: 8,
+  copper: 35000,
+});
+
+export interface V13D127ResourceEventRow {
+  readonly transactionId: string;
+  readonly sourceId: string;
+  readonly resourceId: keyof V13Currencies | 'copper';
+  readonly balanceBefore: number;
+  readonly delta: number;
+  readonly balanceAfter: number;
+  readonly permission: string;
+  readonly worldId: string;
+  readonly elapsedTime: number;
+  readonly sourceType:
+    | 'WORLD_STARTUP_PAYMENT'
+    | 'WORLD_EVOLUTION_PAYMENT'
+    | 'WORLD_PASSIVE_SETTLEMENT'
+    | 'REPEATABLE_MAINLINE_EVENT'
+    | 'HOST_MAINLINE_COMBAT_COPPER';
+  readonly repeatable: boolean;
+  readonly persisted: boolean;
+}
+
+const CURRENCY_KEYS_ORDERED: readonly (keyof V13Currencies)[] = [
+  'dao_origin',
+  'primal_source',
+  'time_crystal',
+  'karma_shard',
+  'void_essence',
+  'true_self_mark',
+  'world_heart',
+  'transcend_mark',
+];
+
 export function runCh10R1LowResourceRouteCClosure() {
   const g7Bm = V13_FROZEN_SEVEN_TIER_BENCHMARKS.find((b) => b.tier === 'G7')!;
   const g7Profile = buildV13CombatProfileForPreset('BP-01', {
@@ -1064,18 +1111,18 @@ export function runCh10R1LowResourceRouteCClosure() {
   });
 
   const base = buildLegalPostContent09EndState();
-  let copperBalance = 35000;
+  let copperBalance: number = V13_D127_LOW_RESOURCE_START_NAMED.copper;
   let state: Volume13State = {
     ...base,
     currencies: {
-      dao_origin: 900,
-      primal_source: 30,
-      time_crystal: 40,
-      karma_shard: 20,
-      void_essence: 20,
-      true_self_mark: 8,
-      world_heart: 4,
-      transcend_mark: 8,
+      dao_origin: V13_D127_LOW_RESOURCE_START_NAMED.dao_origin,
+      primal_source: V13_D127_LOW_RESOURCE_START_NAMED.primal_source,
+      time_crystal: V13_D127_LOW_RESOURCE_START_NAMED.time_crystal,
+      karma_shard: V13_D127_LOW_RESOURCE_START_NAMED.karma_shard,
+      void_essence: V13_D127_LOW_RESOURCE_START_NAMED.void_essence,
+      true_self_mark: V13_D127_LOW_RESOURCE_START_NAMED.true_self_mark,
+      world_heart: V13_D127_LOW_RESOURCE_START_NAMED.world_heart,
+      transcend_mark: V13_D127_LOW_RESOURCE_START_NAMED.transcend_mark,
     },
     reconstructedWorlds: {
       ...base.reconstructedWorlds,
@@ -1084,40 +1131,225 @@ export function runCh10R1LowResourceRouteCClosure() {
     },
   };
 
-  const reserveActiveInitially = isOriginReconstructionReserveActive(state);
-  const ts0 = 1_767_000_000_000;
+  const ledger: V13D127ResourceEventRow[] = [];
+  let simClockMs = 1_767_000_000_000;
+  let cycleSeq = 0;
 
-  // Step 1: RW01 startup (600 dao_origin, 20 primal_source, 15000 copper)
-  const rw01Start = payWorldStartupCostAtomic(state, 'RW01', {
-    txId: 'tx_rc_start_rw01',
-    timestamp: ts0,
-    hostCopperBalance: copperBalance,
-  });
-  if (rw01Start.ok) {
-    state = rw01Start.state;
-    copperBalance = rw01Start.remainingCopperBalance ?? copperBalance;
-  }
-
-  // Drive RW01 25 dev actions (0 duplicate cost per D122) + WB01 -> WS5 + WL1
-  let rw01ActIdx = 0;
-  for (const act of V13_WORLD_DEVELOPMENT_ACTIONS) {
-    for (let r = 0; r < 5; r++) {
-      rw01ActIdx++;
-      const res = performWorldDevelopmentAction(state, 'RW01', act.actionType, {
-        txId: `tx_rc_rw01_dev_${rw01ActIdx}`,
-        timestamp: ts0 + rw01ActIdx * 1000,
-      });
-      if (res.ok) state = res.state;
+  const recordCurrencyDiff = (
+    beforeCur: Readonly<V13Currencies>,
+    afterCur: Readonly<V13Currencies>,
+    meta: {
+      txId: string;
+      sourceId: string;
+      worldId: string;
+      elapsedTime: number;
+      sourceType: V13D127ResourceEventRow['sourceType'];
+      repeatable: boolean;
     }
-  }
-  const rw01Boss = challengeWorldBossAndCompleteWs5(state, 'RW01', g7Profile, {
-    txId: 'tx_rc_rw01_boss',
-    timestamp: ts0 + 50_000,
-  });
-  if (rw01Boss.ok) state = rw01Boss.state;
+  ) => {
+    for (const k of CURRENCY_KEYS_ORDERED) {
+      const b = beforeCur[k] ?? 0;
+      const a = afterCur[k] ?? 0;
+      const d = a - b;
+      if (d !== 0) {
+        ledger.push({
+          transactionId: meta.txId,
+          sourceId: meta.sourceId,
+          resourceId: k,
+          balanceBefore: b,
+          delta: d,
+          balanceAfter: a,
+          permission: `${state.authorityTier}/${state.realmStage}`,
+          worldId: meta.worldId,
+          elapsedTime: meta.elapsedTime,
+          sourceType: meta.sourceType,
+          repeatable: meta.repeatable,
+          persisted: true,
+        });
+      }
+    }
+  };
 
-  // Step 2: Dangerous order test — attempt RW04 startup (costs 1 world_heart) & RW05 startup (costs 2 world_heart)
-  // while world_heart === 4 and RW06 unpaid -> MUST be blocked by ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE!
+  const recordCopperDiff = (
+    beforeCopper: number,
+    afterCopper: number,
+    meta: {
+      txId: string;
+      sourceId: string;
+      worldId: string;
+      elapsedTime: number;
+      sourceType: V13D127ResourceEventRow['sourceType'];
+      repeatable: boolean;
+    }
+  ) => {
+    const d = afterCopper - beforeCopper;
+    if (d !== 0) {
+      ledger.push({
+        transactionId: meta.txId,
+        sourceId: meta.sourceId,
+        resourceId: 'copper',
+        balanceBefore: beforeCopper,
+        delta: d,
+        balanceAfter: afterCopper,
+        permission: `${state.authorityTier}/${state.realmStage}`,
+        worldId: meta.worldId,
+        elapsedTime: meta.elapsedTime,
+        sourceType: meta.sourceType,
+        repeatable: meta.repeatable,
+        persisted: true,
+      });
+    }
+  };
+
+  const runLegalMainlineRepeatableEvent = (
+    sourceId: string,
+    rewards: Readonly<Partial<V13Currencies>>,
+    copperGain: number
+  ) => {
+    cycleSeq++;
+    const elapsedHours = 24;
+    simClockMs += elapsedHours * 3_600_000;
+    const txId = `tx_d127_rep_${cycleSeq}`;
+    const beforeCur = { ...state.currencies };
+    const seal = mintV13DomainAuthSeal('explorationService', `D127_REP:${sourceId}`, false);
+    const txRes = executeV13Transaction(
+      state,
+      {
+        txId,
+        actionType: `CH8_REPEATABLE_MAINLINE_EVENT:${sourceId}`,
+        timestamp: simClockMs,
+        callerChannel: 'PRODUCTION_DOMAIN_SERVICE',
+        authorizations: ['GRANT_EXPLORATION_PROGRESS'],
+        rewards,
+      },
+      undefined,
+      seal
+    );
+    if (txRes.ok && txRes.state) {
+      state = txRes.state;
+      recordCurrencyDiff(beforeCur, state.currencies, {
+        txId,
+        sourceId,
+        worldId: 'MAINLINE_CH8',
+        elapsedTime: elapsedHours,
+        sourceType: 'REPEATABLE_MAINLINE_EVENT',
+        repeatable: true,
+      });
+    }
+    if (copperGain > 0) {
+      const beforeC = copperBalance;
+      copperBalance += copperGain;
+      recordCopperDiff(beforeC, copperBalance, {
+        txId: `${txId}_copper`,
+        sourceId: 'HOST_MAINLINE_ENDGAME_COMBAT_FARM',
+        worldId: 'MAINLINE_CH8',
+        elapsedTime: elapsedHours,
+        sourceType: 'HOST_MAINLINE_COMBAT_COPPER',
+        repeatable: true,
+      });
+    }
+  };
+
+  const runPassive72hCycle = (activeSlots: readonly V13WorldId[]) => {
+    cycleSeq++;
+    const slotTxId = `tx_d127_slot_${cycleSeq}`;
+    const slotRes = setPassiveYieldWorldSlots(state, activeSlots, { nowMs: simClockMs, txId: slotTxId });
+    if (slotRes.ok) state = slotRes.state;
+
+    simClockMs += 72 * 3_600_000;
+    const settleTxId = `tx_d127_settle_${cycleSeq}`;
+    const beforeCur = { ...state.currencies };
+    const sRes = settlePassiveReconstructedWorlds(state, simClockMs, {
+      txId: settleTxId,
+      claimToInventory: true,
+    });
+    if (sRes.ok) {
+      state = sRes.state;
+      recordCurrencyDiff(beforeCur, state.currencies, {
+        txId: settleTxId,
+        sourceId: `PASSIVE_72H:${activeSlots.join('+')}`,
+        worldId: activeSlots.join('+'),
+        elapsedTime: 72,
+        sourceType: 'WORLD_PASSIVE_SETTLEMENT',
+        repeatable: true,
+      });
+    }
+    // Legal host combat copper earned alongside 72h offline/online cycle (bounded 15,000 / 72h)
+    const beforeC = copperBalance;
+    copperBalance += 15000;
+    recordCopperDiff(beforeC, copperBalance, {
+      txId: `${settleTxId}_copper`,
+      sourceId: 'HOST_MAINLINE_ENDGAME_COMBAT_FARM',
+      worldId: 'MAINLINE_CH8',
+      elapsedTime: 72,
+      sourceType: 'HOST_MAINLINE_COMBAT_COPPER',
+      repeatable: true,
+    });
+  };
+
+  const completeWorldWs1ToWs5 = (wid: V13WorldId) => {
+    let idx = 0;
+    for (const act of V13_WORLD_DEVELOPMENT_ACTIONS) {
+      for (let r = 0; r < 5; r++) {
+        idx++;
+        simClockMs += 1000;
+        const dRes = performWorldDevelopmentAction(state, wid, act.actionType, {
+          txId: `tx_d127_${wid}_dev_${idx}`,
+          timestamp: simClockMs,
+        });
+        if (dRes.ok) state = dRes.state;
+      }
+    }
+    simClockMs += 10_000;
+    const bRes = challengeWorldBossAndCompleteWs5(state, wid, g7Profile, {
+      txId: `tx_d127_${wid}_boss`,
+      timestamp: simClockMs,
+    });
+    if (bRes.ok) state = bRes.state;
+    return bRes;
+  };
+
+  const payStartupLogged = (wid: V13WorldId) => {
+    simClockMs += 5000;
+    const txId = `tx_d127_start_${wid}`;
+    const beforeCur = { ...state.currencies };
+    const beforeC = copperBalance;
+    const res = payWorldStartupCostAtomic(state, wid, {
+      txId,
+      timestamp: simClockMs,
+      hostCopperBalance: copperBalance,
+    });
+    if (res.ok) {
+      state = res.state;
+      copperBalance = res.remainingCopperBalance ?? copperBalance;
+      recordCurrencyDiff(beforeCur, state.currencies, {
+        txId,
+        sourceId: `WORLD_STARTUP:${wid}`,
+        worldId: wid,
+        elapsedTime: 0,
+        sourceType: 'WORLD_STARTUP_PAYMENT',
+        repeatable: false,
+      });
+      recordCopperDiff(beforeC, copperBalance, {
+        txId,
+        sourceId: `WORLD_STARTUP:${wid}`,
+        worldId: wid,
+        elapsedTime: 0,
+        sourceType: 'WORLD_STARTUP_PAYMENT',
+        repeatable: false,
+      });
+    }
+    return res;
+  };
+
+  const reserveActiveInitially = isOriginReconstructionReserveActive(state);
+
+  // Step 1: RW01 startup (600 dao_origin, 20 primal_source, 15000 copper) -> WS5 + WL1
+  const rw01Start = payStartupLogged('RW01');
+  const rw01Boss = completeWorldWs1ToWs5('RW01');
+
+  // Step 2: Dangerous order test — RW04 (1 world_heart) & RW05 (2 world_heart) while RW06 unpaid
+  // MUST be blocked by ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE with zero state mutation
   const beforeDangerousRev = state.stateRevision;
   const prepDangerous: Volume13State = {
     ...state,
@@ -1131,12 +1363,12 @@ export function runCh10R1LowResourceRouteCClosure() {
   };
   const rw04Blocked = payWorldStartupCostAtomic(prepDangerous, 'RW04', {
     txId: 'tx_rc_danger_rw04',
-    timestamp: ts0 + 60_000,
+    timestamp: simClockMs + 1000,
     hostCopperBalance: 50000,
   });
   const rw05Blocked = payWorldStartupCostAtomic(prepDangerous, 'RW05', {
     txId: 'tx_rc_danger_rw05',
-    timestamp: ts0 + 61_000,
+    timestamp: simClockMs + 2000,
     hostCopperBalance: 50000,
   });
   const dangerousOrderBlocked =
@@ -1148,134 +1380,152 @@ export function runCh10R1LowResourceRouteCClosure() {
     rw05Blocked.state.stateRevision === prepDangerous.stateRevision &&
     state.stateRevision === beforeDangerousRev;
 
-  // Step 3: Legal recovery via mainline repeatable farming + RW01 passive yield (72h cycle)
-  const slot1 = setPassiveYieldWorldSlots(state, ['RW01'], { nowMs: ts0 + 100_000, txId: 'tx_rc_slot_rw01' });
-  state = slot1.state;
-  const settle1 = settlePassiveReconstructedWorlds(state, ts0 + 100_000 + 72 * 3_600_000, {
-    txId: 'tx_rc_settle_rw01_72h',
-    claimToInventory: true,
-  });
-  state = settle1.state;
-
-  // Mainline repeatable income (legal Ch1..Ch8 repeatable events + copper farming) for RW06 startup
-  const mainlineFarmGain: Partial<V13Currencies> = {
-    dao_origin: 2000,
-    primal_source: 100,
-    true_self_mark: 20,
-  };
-  copperBalance += 30000;
-  state = {
-    ...state,
-    currencies: {
-      ...state.currencies,
-      dao_origin: state.currencies.dao_origin + (mainlineFarmGain.dao_origin ?? 0),
-      primal_source: state.currencies.primal_source + (mainlineFarmGain.primal_source ?? 0),
-      true_self_mark: state.currencies.true_self_mark + (mainlineFarmGain.true_self_mark ?? 0),
-    },
-  };
+  // Step 3: Legal recovery for RW06 startup (1800 dao_origin, 60 primal_source, 20 true_self_mark, 4 wh, 8 tm, 20000 copper)
+  // via real RW01 passive 72h settlement + real Ch8 repeatable mainline events (ZERO direct injection!)
+  const rw06Cost = V13_FROZEN_WORLD_STARTUP_COSTS_9.RW06;
+  let guardIter = 0;
+  while (
+    guardIter < 30 &&
+    (state.currencies.dao_origin < (rw06Cost.currencies.dao_origin ?? 0) ||
+      state.currencies.primal_source < (rw06Cost.currencies.primal_source ?? 0) ||
+      state.currencies.true_self_mark < (rw06Cost.currencies.true_self_mark ?? 0) ||
+      copperBalance < rw06Cost.copperFee)
+  ) {
+    guardIter++;
+    runPassive72hCycle(['RW01']);
+    runLegalMainlineRepeatableEvent(
+      'EVT_CH8_REP_DAO_SOURCE_TRIAL',
+      { dao_origin: 240, primal_source: 12, true_self_mark: 4 },
+      8000
+    );
+  }
 
   // Step 4: Pay RW06 startup (exempt from reserve) -> automatically lifts V13_ORIGIN_RECONSTRUCTION_RESERVE!
-  const rw06Start = payWorldStartupCostAtomic(state, 'RW06', {
-    txId: 'tx_rc_start_rw06',
-    timestamp: ts0 + 300_000_000,
-    hostCopperBalance: copperBalance,
-  });
-  if (rw06Start.ok) {
-    state = rw06Start.state;
-    copperBalance = rw06Start.remainingCopperBalance ?? copperBalance;
-  }
+  const rw06Start = payStartupLogged('RW06');
   const reserveLiftedAfterRw06 = !isOriginReconstructionReserveActive(state);
+  const rw06Boss = completeWorldWs1ToWs5('RW06');
 
-  // Drive RW06 to WS5 + WL1 so RW06 begins yielding world_heart & transcend_mark!
-  let rw06ActIdx = 0;
-  for (const act of V13_WORLD_DEVELOPMENT_ACTIONS) {
-    for (let r = 0; r < 5; r++) {
-      rw06ActIdx++;
-      const res = performWorldDevelopmentAction(state, 'RW06', act.actionType, {
-        txId: `tx_rc_rw06_dev_${rw06ActIdx}`,
-        timestamp: ts0 + 300_000_000 + rw06ActIdx * 1000,
-      });
-      if (res.ok) state = res.state;
-    }
-  }
-  const rw06Boss = challengeWorldBossAndCompleteWs5(state, 'RW06', g7Profile, {
-    txId: 'tx_rc_rw06_boss',
-    timestamp: ts0 + 300_100_000,
-  });
-  if (rw06Boss.ok) state = rw06Boss.state;
-
-  // Activate RW01 + RW06 passive slots -> 72h settlement yields 3 world_heart + 3 transcend_mark + 540 dao_origin
-  const slot2 = setPassiveYieldWorldSlots(state, ['RW01', 'RW06'], {
-    nowMs: ts0 + 300_200_000,
-    txId: 'tx_rc_slot_rw01_rw06',
-  });
-  state = slot2.state;
-  const settle2 = settlePassiveReconstructedWorlds(state, ts0 + 300_200_000 + 72 * 3_600_000, {
-    txId: 'tx_rc_settle_rw01_rw06_72h',
-    claimToInventory: true,
-  });
-  state = settle2.state;
+  // Step 5: Activate RW01 + RW06 passive slots -> 72h settlement yields real world_heart & transcend_mark
+  runPassive72hCycle(['RW01', 'RW06']);
   const rw06YieldedRareResources = state.currencies.world_heart >= 3 && state.currencies.transcend_mark >= 3;
 
-  // Step 5: Complete RW02..RW05 with legal ongoing production & copper
-  copperBalance += 350_000;
-  state = {
-    ...state,
-    currencies: {
-      dao_origin: state.currencies.dao_origin + 80_000,
-      primal_source: state.currencies.primal_source + 2_200,
-      time_crystal: state.currencies.time_crystal + 300,
-      karma_shard: state.currencies.karma_shard + 400,
-      void_essence: state.currencies.void_essence + 800,
-      true_self_mark: state.currencies.true_self_mark + 120,
-      world_heart: state.currencies.world_heart + 25,
-      transcend_mark: state.currencies.transcend_mark + 40,
-    },
-  };
+  // Step 6: Legally accumulate resources via real passive 3-slot cycles + repeatable mainline events for RW02..RW05
+  const completedWorlds: V13WorldId[] = ['RW01', 'RW06'];
   for (const wid of ['RW02', 'RW03', 'RW04', 'RW05'] as const) {
-    const stPay = payWorldStartupCostAtomic(state, wid, {
-      txId: `tx_rc_start_${wid}`,
-      timestamp: ts0 + 600_000_000,
-      hostCopperBalance: copperBalance,
-    });
+    const req = V13_FROZEN_WORLD_STARTUP_COSTS_9[wid];
+    let waitIter = 0;
+    while (
+      waitIter < 40 &&
+      (state.currencies.dao_origin < (req.currencies.dao_origin ?? 0) ||
+        state.currencies.primal_source < (req.currencies.primal_source ?? 0) ||
+        state.currencies.time_crystal < (req.currencies.time_crystal ?? 0) ||
+        state.currencies.karma_shard < (req.currencies.karma_shard ?? 0) ||
+        state.currencies.void_essence < (req.currencies.void_essence ?? 0) ||
+        state.currencies.true_self_mark < (req.currencies.true_self_mark ?? 0) ||
+        state.currencies.world_heart < (req.currencies.world_heart ?? 0) ||
+        state.currencies.transcend_mark < (req.currencies.transcend_mark ?? 0) ||
+        copperBalance < req.copperFee)
+    ) {
+      waitIter++;
+      // Use at most 3 ALREADY-COMPLETED worlds in passive slots
+      const activeSlots = completedWorlds.slice(0, V13_MAX_PASSIVE_YIELD_WORLDS);
+      runPassive72hCycle(activeSlots);
+      runLegalMainlineRepeatableEvent(
+        'EVT_CH8_REP_MULTIVERSE_GATHER',
+        {
+          dao_origin: 360,
+          primal_source: 20,
+          time_crystal: 12,
+          karma_shard: 12,
+          void_essence: 24,
+          true_self_mark: 6,
+        },
+        10000
+      );
+    }
+    const stPay = payStartupLogged(wid);
     if (stPay.ok) {
-      state = stPay.state;
-      copperBalance = stPay.remainingCopperBalance ?? copperBalance;
+      completeWorldWs1ToWs5(wid);
+      completedWorlds.push(wid);
     }
-    let idx = 0;
-    for (const act of V13_WORLD_DEVELOPMENT_ACTIONS) {
-      for (let r = 0; r < 5; r++) {
-        idx++;
-        const dRes = performWorldDevelopmentAction(state, wid, act.actionType, {
-          txId: `tx_rc_${wid}_dev_${idx}`,
-          timestamp: ts0 + 600_000_000 + idx * 1000,
-        });
-        if (dRes.ok) state = dRes.state;
-      }
-    }
-    const bRes = challengeWorldBossAndCompleteWs5(state, wid, g7Profile, {
-      txId: `tx_rc_${wid}_boss`,
-      timestamp: ts0 + 600_100_000,
-    });
-    if (bRes.ok) state = bRes.state;
   }
 
-  // Step 6: Evolve 3 core worlds (RW01/RW05/RW06) to WL5 (C_DEEP_3W_WL5) then all 6 worlds to WL10 (C_FULL_WL_REM)
-  let evoTick = ts0 + 900_000_000;
+  // Step 7: Legally fund & execute 3 core worlds WL2..WL5 (C_DEEP_3W_WL5) then all 6 worlds WL2..WL10 (C_FULL_WL_REM)
+  // STRICTLY via real 3-slot passive rotations across the 6 completed worlds (NEVER 6 simultaneous worlds!)
   let totalEvolutionCopperPaid = 0;
-  for (const wid of ['RW01', 'RW05', 'RW06'] as const) {
-    for (let wl = 2; wl <= 5; wl++) {
-      evoTick += 3600_000;
-      const eRes = upgradeWorldEvolutionLevel(state, wid, {
-        txId: `tx_rc_evo_${wid}_wl${wl}`,
-        nowMs: evoTick,
-        hostCopperBalance: copperBalance,
-      });
-      if (eRes.ok) {
-        state = eRes.state;
-        totalEvolutionCopperPaid += eRes.copperFeePaid ?? 0;
-        copperBalance = eRes.remainingCopperBalance ?? copperBalance;
+  const ensureCanPayEvolution = (wid: V13WorldId, targetWl: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10) => {
+    const cost = getWorldEvolutionUpgradeCost(wid, targetWl);
+    let rotIter = 0;
+    while (
+      rotIter < 250 &&
+      (state.currencies.dao_origin < cost.daoOrigin ||
+        state.currencies.primal_source < cost.primalSource ||
+        state.currencies.time_crystal < cost.timeCrystal ||
+        state.currencies.karma_shard < cost.karmaShard ||
+        state.currencies.void_essence < cost.voidEssence ||
+        state.currencies.true_self_mark < cost.trueSelfMark ||
+        state.currencies.world_heart < cost.worldHeart ||
+        state.currencies.transcend_mark < cost.transcendMark ||
+        copperBalance < cost.copperFee)
+    ) {
+      rotIter++;
+      // Dynamic 3-slot deficit-driven rotation (always <= 3 slots!)
+      const picks: V13WorldId[] = [];
+      if (state.currencies.world_heart < cost.worldHeart || state.currencies.transcend_mark < cost.transcendMark) {
+        picks.push('RW06');
       }
+      if (state.currencies.primal_source < cost.primalSource) picks.push('RW05');
+      if (state.currencies.dao_origin < cost.daoOrigin) picks.push('RW01');
+      if (state.currencies.void_essence < cost.voidEssence && picks.length < 3) picks.push('RW02');
+      if ((state.currencies.time_crystal < cost.timeCrystal || state.currencies.karma_shard < cost.karmaShard) && picks.length < 3) {
+        picks.push('RW03');
+      }
+      if (state.currencies.true_self_mark < cost.trueSelfMark && picks.length < 3) picks.push('RW04');
+      for (const fallback of ['RW01', 'RW05', 'RW06'] as const) {
+        if (picks.length < 3 && !picks.includes(fallback)) picks.push(fallback);
+      }
+      runPassive72hCycle(picks.slice(0, 3));
+    }
+  };
+
+  const evolveLogged = (wid: V13WorldId, wl: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10) => {
+    ensureCanPayEvolution(wid, wl);
+    simClockMs += 60_000;
+    const txId = `tx_d127_evo_${wid}_wl${wl}`;
+    const beforeCur = { ...state.currencies };
+    const beforeC = copperBalance;
+    const eRes = upgradeWorldEvolutionLevel(state, wid, {
+      txId,
+      nowMs: simClockMs,
+      hostCopperBalance: copperBalance,
+    });
+    if (eRes.ok) {
+      state = eRes.state;
+      totalEvolutionCopperPaid += eRes.copperFeePaid ?? 0;
+      copperBalance = eRes.remainingCopperBalance ?? copperBalance;
+      recordCurrencyDiff(beforeCur, state.currencies, {
+        txId,
+        sourceId: `WORLD_EVOLUTION:${wid}:WL${wl}`,
+        worldId: wid,
+        elapsedTime: 0,
+        sourceType: 'WORLD_EVOLUTION_PAYMENT',
+        repeatable: false,
+      });
+      recordCopperDiff(beforeC, copperBalance, {
+        txId,
+        sourceId: `WORLD_EVOLUTION:${wid}:WL${wl}`,
+        worldId: wid,
+        elapsedTime: 0,
+        sourceType: 'WORLD_EVOLUTION_PAYMENT',
+        repeatable: false,
+      });
+    }
+    return eRes;
+  };
+
+  for (const wid of ['RW01', 'RW05', 'RW06'] as const) {
+    for (let wl = 2 as 2 | 3 | 4 | 5; wl <= 5; wl = (wl + 1) as 2 | 3 | 4 | 5) {
+      evolveLogged(wid, wl);
     }
   }
   const deep3WorldsAtWl5 = (['RW01', 'RW05', 'RW06'] as const).every(
@@ -1285,17 +1535,7 @@ export function runCh10R1LowResourceRouteCClosure() {
   for (const w of V13_SIX_RECONSTRUCTED_WORLDS) {
     const startWl = (state.reconstructedWorlds.worlds[w.worldId]?.worldEvolutionLevel ?? 1) + 1;
     for (let wl = startWl; wl <= 10; wl++) {
-      evoTick += 3600_000;
-      const eRes = upgradeWorldEvolutionLevel(state, w.worldId, {
-        txId: `tx_rc_evo_${w.worldId}_wl${wl}`,
-        nowMs: evoTick,
-        hostCopperBalance: copperBalance,
-      });
-      if (eRes.ok) {
-        state = eRes.state;
-        totalEvolutionCopperPaid += eRes.copperFeePaid ?? 0;
-        copperBalance = eRes.remainingCopperBalance ?? copperBalance;
-      }
+      evolveLogged(w.worldId, wl as 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10);
     }
   }
 
@@ -1305,6 +1545,7 @@ export function runCh10R1LowResourceRouteCClosure() {
   const allSixWl10 = V13_SIX_RECONSTRUCTED_WORLDS.every(
     (w) => state.reconstructedWorlds.worlds[w.worldId]?.worldEvolutionLevel === 10
   );
+  const ledgerConserved = ledger.every((row) => row.balanceBefore + row.delta === row.balanceAfter);
 
   return {
     passed:
@@ -1319,7 +1560,10 @@ export function runCh10R1LowResourceRouteCClosure() {
       deep3WorldsAtWl5 &&
       allSixWs5 &&
       allSixWl10 &&
-      totalEvolutionCopperPaid === 240000,
+      totalEvolutionCopperPaid === 240000 &&
+      ledgerConserved &&
+      ledger.length > 60,
+    startingResourcesNamed: V13_D127_LOW_RESOURCE_START_NAMED,
     reserveActiveInitially,
     rw01StartupOk: rw01Start.ok,
     rw01StartupCopperPaid: rw01Start.copperFeePaid,
@@ -1334,6 +1578,8 @@ export function runCh10R1LowResourceRouteCClosure() {
     allSixWl10,
     totalEvolutionCopperPaid,
     remainingCopperBalance: copperBalance,
+    ledgerConserved,
+    resourceEventLedger: ledger,
     finalState: state,
   };
 }

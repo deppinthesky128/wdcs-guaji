@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-24T06:10:59.512Z",
+  "switch100x": {
+    "switches": 100,
+    "stepMs": 1080000,
+    "totalHours": 30,
+    "expectedRw06WorldHeart": 1,
+    "actualRw06WorldHeart": 1,
+    "expectedRemainderMs": 21600000,
+    "actualRemainderMs": 21600000,
+    "driftUnits": 0,
+    "driftRemMs": 0,
+    "passed": true
+  },
+  "switch1000x": {
+    "switches": 1000,
+    "stepMs": 360000,
+    "totalHours": 100,
+    "expectedRw06WorldHeart": 4,
+    "actualRw06WorldHeart": 4,
+    "expectedRemainderMs": 14400000,
+    "actualRemainderMs": 14400000,
+    "driftUnits": 0,
+    "driftRemMs": 0,
+    "passed": true
+  },
+  "switch100xDriftCount": 0,
+  "switch1000xDriftCount": 0
+}

@@ -1,0 +1,17 @@
+✔ CLOSURE-01: Realm, Schema, WDCS1, and 6-slot core production contract (365.181ms)
+✔ CLOSURE-02: All 12 C06 modules enabled, content inventory counts, and R1 economy authority (0.4658ms)
+✔ CLOSURE-03: C06 reward registry (176 entries all wired, 100k once pts / 1M units) and first-clear key unity (0.4077ms)
+✔ CLOSURE-04: Memorial token permanent hard protection and monotonic tx replay guard (205.953ms)
+✔ CLOSURE-05: Frozen config (40) & R1 amendment (3) files present on disk (0.5589ms)
+✔ CLOSURE-06: Final Volume12C06StoryPanel SSR renders cleanly without throwing (199.8508ms)
+stage_xii_content_06_final_fix.test.ts PASS: 350 assertions verified.
+✔ src\game\stage_xii_content_06_final_fix.test.ts (4592.2731ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4658.6182
+

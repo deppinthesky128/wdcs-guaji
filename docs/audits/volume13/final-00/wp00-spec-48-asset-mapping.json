@@ -1,0 +1,295 @@
+{
+  "generatedAt": "2026-12-24T06:10:59.406Z",
+  "totalSpecAssets": 48,
+  "mappedCount": 48,
+  "mappings": [
+    {
+      "specAssetId": "SPEC-ASSET-01",
+      "domain": "WP-00 Baseline & Authority Registry",
+      "deliveredArtifact": "docs/audits/volume13/final-00/wp00-content10-r1-independent-verification.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-02",
+      "domain": "WP-00 Baseline & Authority Registry",
+      "deliveredArtifact": "docs/audits/volume13/final-00/wp00-content10-r1-independent-verification.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-03",
+      "domain": "WP-00 Baseline & Authority Registry",
+      "deliveredArtifact": "docs/audits/volume13/final-00/wp00-content10-r1-independent-verification.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-04",
+      "domain": "WP-00 Baseline & Authority Registry",
+      "deliveredArtifact": "docs/audits/volume13/final-00/wp00-content10-r1-independent-verification.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-05",
+      "domain": "WP-00 Baseline & Authority Registry",
+      "deliveredArtifact": "docs/audits/volume13/final-00/wp00-content10-r1-independent-verification.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-06",
+      "domain": "WP-00 Baseline & Authority Registry",
+      "deliveredArtifact": "docs/audits/volume13/final-00/wp00-content10-r1-independent-verification.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-07",
+      "domain": "WP-01/D127 Low-Resource Economy & Ledger",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d127-full-resource-event-ledger.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-08",
+      "domain": "WP-01/D127 Low-Resource Economy & Ledger",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d127-full-resource-event-ledger.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-09",
+      "domain": "WP-01/D127 Low-Resource Economy & Ledger",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d127-full-resource-event-ledger.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-10",
+      "domain": "WP-01/D127 Low-Resource Economy & Ledger",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d127-full-resource-event-ledger.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-11",
+      "domain": "WP-01/D127 Low-Resource Economy & Ledger",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d127-full-resource-event-ledger.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-12",
+      "domain": "WP-01/D127 Low-Resource Economy & Ledger",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d127-full-resource-event-ledger.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-13",
+      "domain": "WP-02/D128 Reserve Guard, DAG & Migration",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d128-economic-migration-ledger.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-14",
+      "domain": "WP-02/D128 Reserve Guard, DAG & Migration",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d128-economic-migration-ledger.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-15",
+      "domain": "WP-02/D128 Reserve Guard, DAG & Migration",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d128-economic-migration-ledger.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-16",
+      "domain": "WP-02/D128 Reserve Guard, DAG & Migration",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d128-economic-migration-ledger.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-17",
+      "domain": "WP-02/D128 Reserve Guard, DAG & Migration",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d128-economic-migration-ledger.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-18",
+      "domain": "WP-02/D128 Reserve Guard, DAG & Migration",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d128-economic-migration-ledger.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-19",
+      "domain": "WP-03/D129 Switch Conservation & 3-Slot Cycle",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d129-three-slot-graduation-cycle-simulation.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-20",
+      "domain": "WP-03/D129 Switch Conservation & 3-Slot Cycle",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d129-three-slot-graduation-cycle-simulation.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-21",
+      "domain": "WP-03/D129 Switch Conservation & 3-Slot Cycle",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d129-three-slot-graduation-cycle-simulation.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-22",
+      "domain": "WP-03/D129 Switch Conservation & 3-Slot Cycle",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d129-three-slot-graduation-cycle-simulation.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-23",
+      "domain": "WP-04/D130 Row-Level Combat & FB01 Matrices",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d130-combat-matrix-2562-rows.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-24",
+      "domain": "WP-04/D130 Row-Level Combat & FB01 Matrices",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d130-combat-matrix-2562-rows.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-25",
+      "domain": "WP-04/D130 Row-Level Combat & FB01 Matrices",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d130-combat-matrix-2562-rows.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-26",
+      "domain": "WP-04/D130 Row-Level Combat & FB01 Matrices",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d130-combat-matrix-2562-rows.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-27",
+      "domain": "WP-04/D130 Row-Level Combat & FB01 Matrices",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d130-combat-matrix-2562-rows.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-28",
+      "domain": "WP-04/D130 Row-Level Combat & FB01 Matrices",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d130-combat-matrix-2562-rows.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-29",
+      "domain": "WP-04/D130 Row-Level Combat & FB01 Matrices",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d130-combat-matrix-2562-rows.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-30",
+      "domain": "WP-04/D130 Row-Level Combat & FB01 Matrices",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d130-combat-matrix-2562-rows.csv",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-31",
+      "domain": "WP-05/D131 Three Routes, WDCS1 Saves & E01-E10",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d131-route-c-low-resource-six-worlds-recovery.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-32",
+      "domain": "WP-05/D131 Three Routes, WDCS1 Saves & E01-E10",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d131-route-c-low-resource-six-worlds-recovery.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-33",
+      "domain": "WP-05/D131 Three Routes, WDCS1 Saves & E01-E10",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d131-route-c-low-resource-six-worlds-recovery.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-34",
+      "domain": "WP-05/D131 Three Routes, WDCS1 Saves & E01-E10",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d131-route-c-low-resource-six-worlds-recovery.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-35",
+      "domain": "WP-05/D131 Three Routes, WDCS1 Saves & E01-E10",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d131-route-c-low-resource-six-worlds-recovery.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-36",
+      "domain": "WP-05/D131 Three Routes, WDCS1 Saves & E01-E10",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d131-route-c-low-resource-six-worlds-recovery.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-37",
+      "domain": "WP-06/D132 Six-World Real UI Browser E2E",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d132-browser-e2e-summary.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-38",
+      "domain": "WP-06/D132 Six-World Real UI Browser E2E",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d132-browser-e2e-summary.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-39",
+      "domain": "WP-06/D132 Six-World Real UI Browser E2E",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d132-browser-e2e-summary.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-40",
+      "domain": "WP-06/D132 Six-World Real UI Browser E2E",
+      "deliveredArtifact": "docs/audits/volume13/final-00/d132-browser-e2e-summary.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-41",
+      "domain": "WP-07/D133 Fail-Closed Aggregator & 115 Controls",
+      "deliveredArtifact": "docs/audits/volume13/final-00/final-00-acceptance-result.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-42",
+      "domain": "WP-07/D133 Fail-Closed Aggregator & 115 Controls",
+      "deliveredArtifact": "docs/audits/volume13/final-00/final-00-acceptance-result.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-43",
+      "domain": "WP-07/D133 Fail-Closed Aggregator & 115 Controls",
+      "deliveredArtifact": "docs/audits/volume13/final-00/final-00-acceptance-result.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-44",
+      "domain": "WP-07/D133 Fail-Closed Aggregator & 115 Controls",
+      "deliveredArtifact": "docs/audits/volume13/final-00/final-00-acceptance-result.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-45",
+      "domain": "WP-08/09/10 Gates, 3-Round A/B & Manifest",
+      "deliveredArtifact": "docs/audits/volume13/final-00/artifact-manifest.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-46",
+      "domain": "WP-08/09/10 Gates, 3-Round A/B & Manifest",
+      "deliveredArtifact": "docs/audits/volume13/final-00/artifact-manifest.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-47",
+      "domain": "WP-08/09/10 Gates, 3-Round A/B & Manifest",
+      "deliveredArtifact": "docs/audits/volume13/final-00/artifact-manifest.json",
+      "status": "MAPPED_AND_VERIFIED"
+    },
+    {
+      "specAssetId": "SPEC-ASSET-48",
+      "domain": "WP-08/09/10 Gates, 3-Round A/B & Manifest",
+      "deliveredArtifact": "docs/audits/volume13/final-00/artifact-manifest.json",
+      "status": "MAPPED_AND_VERIFIED"
+    }
+  ]
+}

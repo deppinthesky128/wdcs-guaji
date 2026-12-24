@@ -1,0 +1,34 @@
+
+> wdcs-guaji@0.0.0 test:save-safety
+> node --import tsx --test src/game/stage18_6b0_save_safety.test.ts src/game/stage18_8_six_slot_saves.test.ts
+
+▶ Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite
+  ✔ 9.1 Normal save write/read loop preserves state and keeps SAVE_STORAGE_KEY first on empty storage (48.6751ms)
+  ✔ 9.2 Inspecting & reading save does NOT mutate lastSavedAt or write storage, protecting 24h offline gains (69.2902ms)
+  ✔ 9.3 Corrupted / tampered / unsupported / failed-migration saves (incl. WDCS1 envelope byte) never fall back or get overwritten (8.5165ms)
+  ✔ 9.4 Auto-save guard fuses (R2-03 fail-closed expectedSaveId included) block writes across all invalid conditions (6.201ms)
+  ✔ 9.5 Safe write order, backup failure abort, readback corruption failure injection, and recovery rollback (76.6519ms)
+  ✔ 9.6 DEV_BACKUP_STORAGE_KEY sandbox isolation & R2-04 strict cipher reuse validation (23.0374ms)
+  ✔ R2-01 Protected reset transaction: protect-before-replace, rollback on failure, abandon corrupted snapshot & crash recovery (94.6315ms)
+  ✔ R2-02 & R2-05 React UI wiring: TitleScreen abnormal lock, Enter/Space alignment, full export info, and ProgressionViews manual save (20.0232ms)
+  ✔ System regression: Pet BigInt, Mod freeze, Boss cooldowns, DaoTree, and Quests survive backup/recovery intact (23.3499ms)
+✔ Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite (371.8681ms)
+▶ Stage 18.8: Six-Slot Independent Save System Verification
+  ✔ 5.1 Six slots exist cleanly, empty start leaves all 6 empty, and all 6 slots create/load with unique saveIds (529.9454ms)
+  ✔ 5.2 Strict cross-slot data isolation across 3 distinct characters (realms, gear, pets, skills, quests, maps, boss kills/cooldowns, offline time) (396.5267ms)
+  ✔ 5.3 Auto-save & lifecycle race condition: stale Slot 1 callback after switching to Slot 2 is strictly blocked (103.574ms)
+  ✔ 5.4 Legacy single-save migration: valid WDCS1/JSON/v1, idempotency, offline timestamp preservation, abnormal lock, and failure rollbacks (808.6616ms)
+  ✔ 5.5 Per-slot backup/recovery & sandbox isolation: Slot 1 backup cannot recover Slot 2, sandbox rejects cross-slot/saveId (172.2445ms)
+  ✔ 5.6 Empty slot creation failures, protected slot reset & interrupted reset recovery, and slot-bound encrypted import (371.1842ms)
+  ✔ 5.7 UI SSR & diagnostics audit: TitleScreen 6-slot rendering, abnormal lock, ProgressionViews slot binding (93.9877ms)
+  ✔ 5.8 M1-P2-02: LEGACY_MIGRATION_TX_KEY removeItem failure & same-session slot_1 reset cannot overwrite reset save (397.9955ms)
+✔ Stage 18.8: Six-Slot Independent Save System Verification (2877.1541ms)
+ℹ tests 17
+ℹ suites 2
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3892.3901
+

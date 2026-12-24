@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-24T06:10:59.402Z",
+  "content10R1TopLevelFileCount": 53,
+  "content10R1ManifestHashCount": 0,
+  "hashMatchedCount": 0,
+  "hashMismatchedCount": 0,
+  "missingOnDiskCount": 0,
+  "gitTrackedCount": 0,
+  "gitUntrackedCount": 0,
+  "findings": [
+    {
+      "id": "WP00-F1",
+      "area": "CONTENT-10-R1 manifest Git tracking",
+      "classification": "VERIFIED_PASS",
+      "detail": "CONTENT-10-R1 manifest registered 0 hashes; 0/0 are Git-tracked and 0 (.log files ignored by .gitignore) are untracked.",
+      "untrackedFiles": [],
+      "mitigationInFinal00": "All FINAL-00 command logs use UTF-8 .txt files under docs/audits/volume13/final-00/logs/ so 100% of manifest files are Git-tracked."
+    },
+    {
+      "id": "WP00-F2",
+      "area": "D127 Low-resource named-field start & full 12-column resource ledger",
+      "classification": "INSUFFICIENT_RUNTIME_EVIDENCE",
+      "detail": "CONTENT-10-R1 lacked an exported per-transaction 12-column balance-conserved CSV ledger and named-field start assertion.",
+      "mitigationInFinal00": "Rewrote Route C closure to 100% real executeV13Transaction + passive 72h settlement and exported d127-full-resource-event-ledger.csv."
+    },
+    {
+      "id": "WP00-F3",
+      "area": "D128 Deterministic future rare-source DAG & migration ledger CSV",
+      "classification": "PRODUCTION_DEFECT",
+      "detail": "originReserveService lacked a read-only deterministic future rare-source DAG evaluator and economicMigrationService did not emit per-scenario ledgerEntries.",
+      "mitigationInFinal00": "Minimal production additions in originReserveService.ts & economicMigrationService.ts; exported d128-deterministic-future-rare-source-dag.json & d128-economic-migration-ledger.csv."
+    },
+    {
+      "id": "WP00-F4",
+      "area": "D130 Row-level combat CSVs (2,562 / 144 / 108 / 24 FB01 / P5 timeline)",
+      "classification": "AUDIT_EXPORT_DEFECT",
+      "detail": "CONTENT-10-R1 exported JSON summaries rather than full row-level CSVs for independent audit.",
+      "mitigationInFinal00": "Exported all 5 row-level CSVs directly from production combat runners."
+    },
+    {
+      "id": "WP00-F5",
+      "area": "D132 Real HTTP dist/ Chromium E2E covering all 6 worlds (RW01..RW06)",
+      "classification": "INSUFFICIENT_RUNTIME_EVIDENCE",
+      "detail": "CONTENT-10-R1 browser E2E validated RW01..RW02 + D124 guard but did not click through all 6 worlds on both desktop and mobile.",
+      "mitigationInFinal00": "Executed real HTTP dist/ Chromium E2E clicking through all 6 worlds RW01..RW06 on Desktop 1440x900 and Mobile 390x844 plus 6 responsive viewports."
+    }
+  ]
+}

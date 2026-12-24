@@ -1,0 +1,74 @@
+{
+  "profile": "desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "passed": true,
+  "reserveBannerVisible": true,
+  "rw04BlockedFeedbackShown": true,
+  "rw06StartedOk": true,
+  "zeroDuplicateDevCost": true,
+  "rw06PassiveClaimedRare": true,
+  "whAfterClaim": 3,
+  "tmAfterClaim": 3,
+  "completedWorldsCount": 6,
+  "completedWorldsList": [
+    "RW01",
+    "RW02",
+    "RW03",
+    "RW04",
+    "RW05",
+    "RW06"
+  ],
+  "rw01WlAfterReload": 2,
+  "passiveSlotsCount": 3,
+  "reload1Persisted": true,
+  "eternalLongevityPersisted": true,
+  "overflowPx": 0,
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0,
+  "localNetworkErrorCount": 0,
+  "externalFontFailedRequestsCount": 0,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "localFailedRequests": [],
+  "screenshots": [
+    {
+      "name": "01-initial-ws0-reserve-banner",
+      "file": "desktop-01-initial-ws0-reserve-banner.png",
+      "sha256": "229426805873d9d103557908450804b0cbb48506ef05dd98ad2974158325ff9e",
+      "bytes": 418645
+    },
+    {
+      "name": "02-d124-rw04-blocked",
+      "file": "desktop-02-d124-rw04-blocked.png",
+      "sha256": "50fd72ef33e4fb848d23c600466485545ecddb9a19231fa64c9f7596a45186bc",
+      "bytes": 281088
+    },
+    {
+      "name": "03-rw06-ws5-and-72h-rare-claim",
+      "file": "desktop-03-rw06-ws5-and-72h-rare-claim.png",
+      "sha256": "bd42ae095af35791cdffe6ce71299259af1783168fcfdd9dbba4dd76e1a5c716",
+      "bytes": 264550
+    },
+    {
+      "name": "04-all-six-worlds-ws5-and-3slot-cap",
+      "file": "desktop-04-all-six-worlds-ws5-and-3slot-cap.png",
+      "sha256": "15658e4cba401d6ae98b1d31f5c705e476a4aa78408b4f67197c5076bddc35ee",
+      "bytes": 345951
+    },
+    {
+      "name": "05-eternal-longevity-confirmed",
+      "file": "desktop-05-eternal-longevity-confirmed.png",
+      "sha256": "ba542b0e2839b97e17ed546d9e1de8ca72355b1c9a93ee67ce9838fcb87d4da6",
+      "bytes": 417884
+    },
+    {
+      "name": "06-post-reload-six-worlds-and-ending",
+      "file": "desktop-06-post-reload-six-worlds-and-ending.png",
+      "sha256": "18745e400f459f417c542cf89dc511a0f6d8ddfd2d48e1db203dab8170c4c543",
+      "bytes": 419894
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+R1 current-gates: parent=281/300(fail=19, 35655ms) vs current=281/300(fail=19, 31900ms) newFail=0
+R1 npm-test: parent=366/405(fail=39, 74886ms) vs current=367/405(fail=38, 88468ms) newFail=0
+R2 current-gates: parent=281/300(fail=19, 30103ms) vs current=281/300(fail=19, 32510ms) newFail=0
+R2 npm-test: parent=368/405(fail=37, 81733ms) vs current=366/405(fail=39, 74691ms) newFail=2
+R3 current-gates: parent=281/300(fail=19, 33309ms) vs current=281/300(fail=19, 29343ms) newFail=0
+R3 npm-test: parent=366/405(fail=39, 73402ms) vs current=368/405(fail=37, 84789ms) newFail=0

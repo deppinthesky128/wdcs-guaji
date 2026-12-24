@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-24T06:11:00.841Z",
+  "route": {
+    "name": "Route B: 超脱诸世 -> 六界重构 -> 升级万古长生",
+    "initialEnding": "transcend_all_worlds",
+    "reconstructedWorldsCount": 6,
+    "worldsAtWl10": 6,
+    "upgradedToEternalLongevity": true,
+    "highestEnding": "eternal_longevity",
+    "hubXiii32Tier": "HIDDEN_ENDING_LEGACY_HUB",
+    "passed": true
+  },
+  "wdcs1SaveSha256": "c5841771c22e1413ea487ac64976e2bf940da1249e5116e5522b98e9cbc9428b"
+}

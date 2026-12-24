@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-24T05:46:40.888Z",
+  "results": [
+    {
+      "name": "npm_build",
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 6089,
+      "logFile": "docs/audits/volume13/final-00/logs/npm-build.txt"
+    },
+    {
+      "name": "tsc_noEmit",
+      "command": "npx tsc --noEmit",
+      "exitCode": 1,
+      "durationMs": 5933,
+      "logFile": "docs/audits/volume13/final-00/logs/tsc-check.txt",
+      "totalTsErrors": 175,
+      "v13TsErrors": 9
+    },
+    {
+      "name": "v13_gates",
+      "command": "npm run test:v13-gates",
+      "exitCode": 0,
+      "durationMs": 47009,
+      "logFile": "docs/audits/volume13/final-00/logs/v13-gates.txt",
+      "tests": 2314,
+      "pass": 2314,
+      "fail": 0
+    },
+    {
+      "name": "save_safety",
+      "command": "npm run test:save-safety",
+      "exitCode": 0,
+      "durationMs": 4420,
+      "logFile": "docs/audits/volume13/final-00/logs/save-safety.txt",
+      "tests": 17,
+      "pass": 17,
+      "fail": 0
+    },
+    {
+      "name": "historical_baselines",
+      "command": "npm run test:historical-baselines",
+      "exitCode": 0,
+      "durationMs": 945,
+      "logFile": "docs/audits/volume13/final-00/logs/historical-baselines.txt",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "name": "v12_closure",
+      "command": "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts src/game/stage_xii_content_06_final_fix.test.ts",
+      "exitCode": 0,
+      "durationMs": 4805,
+      "logFile": "docs/audits/volume13/final-00/logs/v12-closure.txt",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0
+    },
+    {
+      "name": "current_gates",
+      "command": "npm run test:current-gates",
+      "exitCode": 1,
+      "durationMs": 33209,
+      "logFile": "docs/audits/volume13/final-00/logs/current-gates.txt",
+      "tests": 300,
+      "pass": 281,
+      "fail": 19
+    }
+  ]
+}

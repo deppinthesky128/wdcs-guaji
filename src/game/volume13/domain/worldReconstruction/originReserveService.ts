@@ -35,6 +35,81 @@ export type V13ReserveSpendCategory =
   | 'MAINLINE_BREAKTHROUGH'
   | 'GUARDIAN_LIMITED_ROUTE';
 
+export interface V13DeterministicFutureRareSource {
+  readonly sourceId: string;
+  readonly category: 'UNLOCKED_UNCLAIMED_HIDDEN_BOSS' | 'UNLOCKED_UNCLAIMED_MAINLINE_NODE';
+  readonly world_heart: number;
+  readonly transcend_mark: number;
+  readonly alreadyClaimed: boolean;
+  readonly counted: boolean;
+}
+
+export interface V13DeterministicFutureRareEvaluation {
+  readonly world_heart: number;
+  readonly transcend_mark: number;
+  readonly sources: readonly V13DeterministicFutureRareSource[];
+  readonly excludesLockedWorlds: true;
+  readonly deduplicatedBySourceId: true;
+}
+
+/**
+ * D128 Deterministic Future Rare Resource DAG:
+ * Computes ONLY already-unlocked, unclaimed deterministic one-time rare sources accessible at the player's
+ * current permission tier. Strictly NEVER counts locked/unreleased worlds (e.g. unpaid RW06) and NEVER double-counts.
+ */
+export function evaluateDeterministicFutureRareSources(
+  state: Volume13State
+): V13DeterministicFutureRareEvaluation {
+  const claimedBosses = new Set<string>(state.permanentClaims.bossFirstClear ?? []);
+  const claimedMaps = new Set<string>(state.permanentClaims.uniqueExplore ?? []);
+  const seen = new Set<string>();
+  const sources: V13DeterministicFutureRareSource[] = [];
+
+  // Deterministic unclaimed rare first-clear sources already accessible at T12/Q12 (never locked worlds)
+  const candidates: readonly {
+    readonly sourceId: string;
+    readonly claimKey: string;
+    readonly claimBucket: 'boss' | 'map';
+    readonly world_heart: number;
+    readonly transcend_mark: number;
+  }[] = [
+    { sourceId: 'HM07_BOSS_FIRST_CLEAR', claimKey: 'B_HM07', claimBucket: 'boss', world_heart: 1, transcend_mark: 2 },
+    { sourceId: 'HM08_BOSS_FIRST_CLEAR', claimKey: 'B_HM08', claimBucket: 'boss', world_heart: 1, transcend_mark: 2 },
+  ];
+
+  let totalWh = 0;
+  let totalTm = 0;
+  const canAccessHidden = state.unlocked && state.authorityTier === 'Q12' && state.realmStage === 'T12';
+
+  for (const c of candidates) {
+    if (seen.has(c.sourceId)) continue;
+    seen.add(c.sourceId);
+    const alreadyClaimed =
+      c.claimBucket === 'boss' ? claimedBosses.has(c.claimKey) : claimedMaps.has(c.claimKey);
+    const counted = canAccessHidden && !alreadyClaimed;
+    if (counted) {
+      totalWh += c.world_heart;
+      totalTm += c.transcend_mark;
+    }
+    sources.push({
+      sourceId: c.sourceId,
+      category: 'UNLOCKED_UNCLAIMED_HIDDEN_BOSS',
+      world_heart: c.world_heart,
+      transcend_mark: c.transcend_mark,
+      alreadyClaimed,
+      counted,
+    });
+  }
+
+  return {
+    world_heart: totalWh,
+    transcend_mark: totalTm,
+    sources,
+    excludesLockedWorlds: true,
+    deduplicatedBySourceId: true,
+  };
+}
+
 export interface V13OriginReserveEvaluation {
   readonly allowed: boolean;
   readonly policyId: typeof V13_ORIGIN_RECONSTRUCTION_RESERVE_POLICY_ID;
@@ -44,6 +119,8 @@ export interface V13OriginReserveEvaluation {
   readonly currentBalance: Readonly<{ readonly world_heart: number; readonly transcend_mark: number }>;
   readonly requestedSpend: Readonly<{ readonly world_heart: number; readonly transcend_mark: number }>;
   readonly postSpendBalance: Readonly<{ readonly world_heart: number; readonly transcend_mark: number }>;
+  readonly deterministicFutureSources: V13DeterministicFutureRareEvaluation;
+  readonly effectivePostSpendBalance: Readonly<{ readonly world_heart: number; readonly transcend_mark: number }>;
   readonly deficits: Readonly<{ readonly world_heart: number; readonly transcend_mark: number }>;
   readonly reasonZh: string;
   readonly recoveryGuidanceZh: string;
@@ -92,6 +169,9 @@ export function evaluateOriginReconstructionReserve(
   const postTm = curTm - reqTm;
 
   const active = isOriginReconstructionReserveActive(state);
+  const deterministicFutureSources = evaluateDeterministicFutureRareSources(state);
+  const effPostWh = postWh + deterministicFutureSources.world_heart;
+  const effPostTm = postTm + deterministicFutureSources.transcend_mark;
   const protectedResources = active
     ? V13_ORIGIN_RESERVE_PROTECTED_RESOURCES
     : Object.freeze({ world_heart: 0, transcend_mark: 0 });
@@ -105,6 +185,8 @@ export function evaluateOriginReconstructionReserve(
     currentBalance: { world_heart: curWh, transcend_mark: curTm },
     requestedSpend: { world_heart: reqWh, transcend_mark: reqTm },
     postSpendBalance: { world_heart: postWh, transcend_mark: postTm },
+    deterministicFutureSources,
+    effectivePostSpendBalance: { world_heart: effPostWh, transcend_mark: effPostTm },
     deficits: { world_heart: 0, transcend_mark: 0 },
     reasonZh,
     recoveryGuidanceZh: '',
@@ -134,8 +216,8 @@ export function evaluateOriginReconstructionReserve(
 
   if (whDeficit > 0 || tmDeficit > 0) {
     const parts: string[] = [];
-    if (whDeficit > 0) parts.push(`世界之心需保留 4（消耗后仅剩 ${postWh}，缺口 ${whDeficit}）`);
-    if (tmDeficit > 0) parts.push(`超脱印记需保留 8（消耗后仅剩 ${postTm}，缺口 ${tmDeficit}）`);
+    if (whDeficit > 0) parts.push(`世界之心需保留 4（消耗后剩余 ${postWh}，缺口 ${whDeficit}）`);
+    if (tmDeficit > 0) parts.push(`超脱印记需保留 8（消耗后剩余 ${postTm}，缺口 ${tmDeficit}）`);
     return {
       allowed: false,
       policyId: V13_ORIGIN_RECONSTRUCTION_RESERVE_POLICY_ID,
@@ -145,6 +227,8 @@ export function evaluateOriginReconstructionReserve(
       currentBalance: { world_heart: curWh, transcend_mark: curTm },
       requestedSpend: { world_heart: reqWh, transcend_mark: reqTm },
       postSpendBalance: { world_heart: postWh, transcend_mark: postTm },
+      deterministicFutureSources,
+      effectivePostSpendBalance: { world_heart: effPostWh, transcend_mark: effPostTm },
       deficits: { world_heart: whDeficit, transcend_mark: tmDeficit },
       reasonZh: `原初新界（RW06）启动稀缺储备保护生效：${parts.join('；')}。已拦截本次消耗以防止终局稀缺资源死锁。`,
       recoveryGuidanceZh:
@@ -152,5 +236,5 @@ export function evaluateOriginReconstructionReserve(
     };
   }
 
-  return pass('消耗后仍满足 RW06 启动稀缺储备底线（世界之心 ≥ 4 且超脱印记 ≥ 8），放行');
+  return pass('消耗后（含已解锁未领取确定性来源）仍满足 RW06 启动稀缺储备底线（世界之心 ≥ 4 且超脱印记 ≥ 8），放行');
 }

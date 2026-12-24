@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-24T06:11:01.277Z",
+  "branch": "test/xiii-final-00",
+  "headBeforeCommit": "54748a4e72bd0df26d1f6563106802a74e78bfc2",
+  "fixedParentCommit": "54748a4e72bd0df26d1f6563106802a74e78bfc2",
+  "originParentCommit": "54748a4e72bd0df26d1f6563106802a74e78bfc2",
+  "parentCommitMatchesFixed": true,
+  "fixedMainCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "originMainCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "mainBaselineUntouched": true,
+  "changedHistoricalReportsCount": 0,
+  "historicalReportsUntouched": true
+}

@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-24T06:11:00.840Z",
+  "route": {
+    "name": "Route A: 永恒守望者独立路线（限权 RW01..RW02）",
+    "endingSelected": "eternal_guardian",
+    "accessibleWorlds": [
+      "RW01",
+      "RW02"
+    ],
+    "blockedWorlds": [
+      "RW03",
+      "RW04",
+      "RW05",
+      "RW06"
+    ],
+    "eternalLongevityBlocked": true,
+    "passed": true
+  },
+  "wdcs1SaveSha256": "1a490c02fd5a9e92edaf5cf2472cfb32f16c13bb51f70718fd4bd03d29c4cdf4"
+}

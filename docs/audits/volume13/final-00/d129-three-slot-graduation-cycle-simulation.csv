@@ -1,0 +1,4 @@
+archetype,max_concurrent_slots,claim_interval_hours,avg_wl,wl_multiplier,phase1_slots,phase2_slots,days_for_rare_wh_tm,days_for_dao_primal_void,total_estimated_days_full_collection,simultaneous_6_worlds_forbidden
+高效玩家,3,24,6,1.5,RW01+RW05+RW06,RW02+RW03+RW04,50,1010,455,true
+标准玩家,3,48,4,1.3,RW01+RW05+RW06,RW02+RW03+RW04,58,1165,525,true
+休闲玩家,3,72,2,1.1,RW01+RW05+RW06,RW02+RW03+RW04,82,1652,744,true

@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-24T06:10:59.462Z",
+  "beforeRw06": {
+    "world_heart": 2,
+    "transcend_mark": 4,
+    "sources": [
+      {
+        "sourceId": "HM07_BOSS_FIRST_CLEAR",
+        "category": "UNLOCKED_UNCLAIMED_HIDDEN_BOSS",
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "alreadyClaimed": false,
+        "counted": true
+      },
+      {
+        "sourceId": "HM08_BOSS_FIRST_CLEAR",
+        "category": "UNLOCKED_UNCLAIMED_HIDDEN_BOSS",
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "alreadyClaimed": false,
+        "counted": true
+      }
+    ],
+    "excludesLockedWorlds": true,
+    "deduplicatedBySourceId": true
+  },
+  "afterRw06": {
+    "world_heart": 2,
+    "transcend_mark": 4,
+    "sources": [
+      {
+        "sourceId": "HM07_BOSS_FIRST_CLEAR",
+        "category": "UNLOCKED_UNCLAIMED_HIDDEN_BOSS",
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "alreadyClaimed": false,
+        "counted": true
+      },
+      {
+        "sourceId": "HM08_BOSS_FIRST_CLEAR",
+        "category": "UNLOCKED_UNCLAIMED_HIDDEN_BOSS",
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "alreadyClaimed": false,
+        "counted": true
+      }
+    ],
+    "excludesLockedWorlds": true,
+    "deduplicatedBySourceId": true
+  },
+  "lockedWorldIncludedCount": 0,
+  "doubleCount": 0,
+  "readOnlyVerified": true
+}

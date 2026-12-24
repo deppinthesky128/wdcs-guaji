@@ -1,0 +1,288 @@
+{
+  "generatedAt": "2026-12-24T06:11:01.418Z",
+  "stage": "XIII-FINAL-00",
+  "selfHashExcluded": true,
+  "manifestPath": "docs/audits/volume13/final-00/artifact-manifest.json",
+  "canonicalTopLevelFileCount": 36,
+  "canonicalFiles": [
+    {
+      "path": "docs/audits/volume13/final-00/d127-full-resource-event-ledger.csv",
+      "bytes": 104950,
+      "sha256": "45185f75c0e1fb9269343fc69230f21eed4dabc2c9c85f14853fa0fa0ef02497"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d127-low-resource-closure-summary.json",
+      "bytes": 1242,
+      "sha256": "c15ad80d5c8046cce290f2335c67a6eb50eb2c03df4b84142eeca6bc49c78f64"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d128-deterministic-future-rare-source-dag.json",
+      "bytes": 1364,
+      "sha256": "1c24d5ec747246d636091b5b9d59198789d3d4fa70fdcfcdba0c1485ad1307c4"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d128-economic-migration-ledger.csv",
+      "bytes": 983,
+      "sha256": "0129df4afbfacf760ed36540fa7cc129482ce6eb1368b51d3784d44272c217b2"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d128-origin-reserve-guard-matrix.json",
+      "bytes": 3593,
+      "sha256": "f5635be8f13f57776f6d273972cb63ebd147da9ce839a5f62bc6b8df250d82d5"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d129-three-slot-graduation-cycle-simulation.csv",
+      "bytes": 426,
+      "sha256": "7f542470cac7f73a4a2f2928dde22a9659e2248f63b6e4493ed45aa84267e534"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d129-world-switch-conservation-100x-1000x.json",
+      "bytes": 681,
+      "sha256": "70d6add931f1776f6471c24be7e5dfee1862fedcf083830eb9685878443d422b"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d130-combat-matrix-2562-rows.csv",
+      "bytes": 110006,
+      "sha256": "6fbdec4f38fcbb2f0ec58be2379b812590d41d18ca5c327adf4915b63903f97c"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d130-fb01-24-builds-breakdown.csv",
+      "bytes": 954,
+      "sha256": "22f658f5b800a9764e3f36cd8ac66c67074dd7f021050c34ab444a7a6719269c"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d130-fb01-g7-188s-provenance.json",
+      "bytes": 12498,
+      "sha256": "b82991974b572d7c26aefe8f846ace20b719ee0f0e239b3d9e330500e41ab2cd"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d130-fb01-p5-energy-timeline.csv",
+      "bytes": 2181,
+      "sha256": "efe506b66ff6ccdbbdc493f98dd3c59926f3cda6636f20cd8759d4ea61f7897d"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d130-hidden-boss-144-rows.csv",
+      "bytes": 3685,
+      "sha256": "12a15a3e905c748ec896329afcdab6711b2b87f6f5fcb2c56c1cfd0b3a39c2d9"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d130-world-boss-108-rows.csv",
+      "bytes": 4900,
+      "sha256": "b190ff416b039afa4105fd4851e99dfb724d412e207c4a88c3db70c122070ac5"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d131-minimal-eternal-longevity-controls-e01-e10.json",
+      "bytes": 262,
+      "sha256": "51e450034c8fa61d422e9c7e57fd192f1aac0938ede7c568754493a21c4daf23"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d131-route-a-guardian-q11-rw01-rw02.json",
+      "bytes": 473,
+      "sha256": "35b25e3f762406e05c7c3049638b63717bc10efb5bbc4d1be530caca9d2390a5"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d131-route-a-save-wdcs1.txt",
+      "bytes": 28886,
+      "sha256": "9ceaa2ecc629426623b069b64aacfef8497e9bedebeafe7adfb01e1d875aae8a"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d131-route-b-save-wdcs1.txt",
+      "bytes": 28894,
+      "sha256": "96e1b92257f5e07e6f4696b46cd1531ec6a7c101a5a27c53a30a1b1b8bc5bea6"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d131-route-b-true-ending-eternal-longevity.json",
+      "bytes": 483,
+      "sha256": "b4429ec438decfc897924f89aebb688d82e3c0bd21807813cc67362f3a1dbd9b"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d131-route-c-low-resource-six-worlds-recovery.json",
+      "bytes": 94603,
+      "sha256": "c8d88085c7a6683f805540fe9b784bb0771b0afe2feca0e4d0d3d1eb6b034611"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d131-route-c-save-wdcs1.txt",
+      "bytes": 140662,
+      "sha256": "dffa17de363c8f5fa0edc37d9210150338e63fb092949ec42a8ad6f96baaa823"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d132-browser-e2e-desktop-six-worlds.json",
+      "bytes": 2148,
+      "sha256": "89f06a48ef95020cfdde796a92997906d6c9dd6cac86389009180666144c4198"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d132-browser-e2e-mobile-six-worlds.json",
+      "bytes": 2140,
+      "sha256": "0cd6344f82cfa31db1e6c9ff0c6e12d0dfe0a22478cfa98c8c77b7725af3abba"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d132-browser-e2e-summary.json",
+      "bytes": 351,
+      "sha256": "8f95acdcee5a78243aeea66f2c24bddba6828511d8c6c6587994ca5706fbfb35"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d132-responsive-layout-six-viewports.json",
+      "bytes": 1268,
+      "sha256": "253cb5c373e795559177ff1799e55f94aa4ddabe613bc22876e59540e8cef9e6"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d133-negative-controls-115.json",
+      "bytes": 31019,
+      "sha256": "e45db9c1d03c4b60326cea3eda9b3d7b33929fe398c80ef997ef0ed1e25677b9"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d134-core-gates-summary.json",
+      "bytes": 1913,
+      "sha256": "92a61f6606ca2a88a4c5be18cf67a0fd82824710c1186664db994aa68181b2ec"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d134-git-and-baseline-guardrails.json",
+      "bytes": 559,
+      "sha256": "30c6e66eac86ab3775431a9f9fc87dc3d78551781af5e7492a7a05bdb62ceb97"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d134-save-safety-and-v12-closure.json",
+      "bytes": 927,
+      "sha256": "4c57fc5ded0a4ccb255be76160d10444884c26e709e3eb3472d819853eb85b19"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d134-three-round-ab-comparison.json",
+      "bytes": 92084,
+      "sha256": "d809384d68c3a1e9b369ff2ba14ebf6b43ec902829e38158dd44545920098b77"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d134-typecheck-and-build-audit.json",
+      "bytes": 207,
+      "sha256": "351bd4007ee64f10366b269f2c93f7318949eeb32c72a14857296d664253bb28"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/d134-v13-formal-content-counts-audit.json",
+      "bytes": 733,
+      "sha256": "65398e976f071e1aaa9ca0f1f13a6e4e2229d010626dc2e6bb646d3bbc911f74"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/final-00-acceptance-result.json",
+      "bytes": 3218,
+      "sha256": "74ab57e2fc27242605a186fa110c4a6807903f5b8db6d8f27fadf96ef1472db1"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/wp00-content10-r1-independent-verification.json",
+      "bytes": 2656,
+      "sha256": "2f3e8a2c7ee329dd23a66bf49dd23d4499340e721da9982aa75d76a7a546785e"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/wp00-spec-48-asset-mapping.json",
+      "bytes": 12054,
+      "sha256": "400d79d72a443618ff57ec0d76c1e65bd69ffee162af5da803ecf49e297b6dd9"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/wp10-final01-entry-readiness.json",
+      "bytes": 497,
+      "sha256": "68925753744a060fd2eb8793b7627ffc676263ffd64e0bef46ce57f9e4858e9d"
+    }
+  ],
+  "supportingLogs": [
+    {
+      "path": "docs/audits/volume13/final-00/logs/current-gates.txt",
+      "bytes": 57751,
+      "sha256": "6160511c705886cb9bee58be66b91b61a728dd6f1b585db258c685a87a1bed0a"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/logs/d134-three-round-ab-summary.txt",
+      "bytes": 573,
+      "sha256": "835b0a04471055ce97081f98e5db8d63ce0d45ace80b3965d99c0b5c5b65ac66"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/logs/historical-baselines.txt",
+      "bytes": 385,
+      "sha256": "aafa8df9edd6af4e6109f5583804e3abc236d4835383b3ab8845d6e03ca979ea"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/logs/npm-build.txt",
+      "bytes": 1589,
+      "sha256": "d4e6e18dc79dd62bba3127fe3378b457c592d524ccd98c7849bc60f751b394d6"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/logs/save-safety.txt",
+      "bytes": 2826,
+      "sha256": "ca8ba9d017002e76f3d1e7e3be544568bb29c91a1f0d078fc6b661f177467340"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/logs/tsc-check.txt",
+      "bytes": 38668,
+      "sha256": "e27a137a02c348e729a5a90a39e16669a9a44e33cb3583c1dec1015a4173486c"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/logs/v12-closure.txt",
+      "bytes": 846,
+      "sha256": "b22fe93226f68bd4e33ae6ff314ff595afb2ca6cc393882e25fb30605ebf596e"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/logs/v13-gates.txt",
+      "bytes": 244760,
+      "sha256": "5a98d27a651425f971958afe13242aa8d133897a35cb7c91d6fca6490bdf7c69"
+    }
+  ],
+  "supportingScreenshots": [
+    {
+      "path": "docs/audits/volume13/final-00/screenshots/desktop-01-initial-ws0-reserve-banner.png",
+      "bytes": 418645,
+      "sha256": "229426805873d9d103557908450804b0cbb48506ef05dd98ad2974158325ff9e"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/screenshots/desktop-02-d124-rw04-blocked.png",
+      "bytes": 281088,
+      "sha256": "50fd72ef33e4fb848d23c600466485545ecddb9a19231fa64c9f7596a45186bc"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/screenshots/desktop-03-rw06-ws5-and-72h-rare-claim.png",
+      "bytes": 264550,
+      "sha256": "bd42ae095af35791cdffe6ce71299259af1783168fcfdd9dbba4dd76e1a5c716"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/screenshots/desktop-04-all-six-worlds-ws5-and-3slot-cap.png",
+      "bytes": 345951,
+      "sha256": "15658e4cba401d6ae98b1d31f5c705e476a4aa78408b4f67197c5076bddc35ee"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/screenshots/desktop-05-eternal-longevity-confirmed.png",
+      "bytes": 417884,
+      "sha256": "ba542b0e2839b97e17ed546d9e1de8ca72355b1c9a93ee67ce9838fcb87d4da6"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/screenshots/desktop-06-post-reload-six-worlds-and-ending.png",
+      "bytes": 419894,
+      "sha256": "18745e400f459f417c542cf89dc511a0f6d8ddfd2d48e1db203dab8170c4c543"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/screenshots/mobile-01-initial-ws0-reserve-banner.png",
+      "bytes": 348820,
+      "sha256": "3efc67155dca965fef54f15693253cefb79c68609ad6a77701d9fa86de88897e"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/screenshots/mobile-02-d124-rw04-blocked.png",
+      "bytes": 414359,
+      "sha256": "2dd8c99881b54f30c5f625599510ab13aed8ebc0920f6b83219d55012287605e"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/screenshots/mobile-03-rw06-ws5-and-72h-rare-claim.png",
+      "bytes": 377898,
+      "sha256": "269760eb4c9c0e6c508094f89e2b8aa928660944d399a59555a9af1ad5e30e9a"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/screenshots/mobile-04-all-six-worlds-ws5-and-3slot-cap.png",
+      "bytes": 379660,
+      "sha256": "7c70c9b0ddd784f3a35c7242df15281775e93d7bc6d8e6e1f435706fc8dff0ba"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/screenshots/mobile-05-eternal-longevity-confirmed.png",
+      "bytes": 385931,
+      "sha256": "f0e9b8ef189ebdeec7e92578a71a342c01523b68c568dec9428af5ef7b733d89"
+    },
+    {
+      "path": "docs/audits/volume13/final-00/screenshots/mobile-06-post-reload-six-worlds-and-ending.png",
+      "bytes": 345482,
+      "sha256": "510ffbddbc4209f6d3cf17b1c8f9a9f3a4f24fb72f7f4ff5fdce16ab58afde2c"
+    }
+  ]
+}

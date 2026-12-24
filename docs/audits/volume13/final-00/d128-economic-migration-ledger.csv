@@ -1,0 +1,12 @@
+scenario_id,description,ok,already_migrated,rolled_back,exemption_code,refund_world_heart,refund_dao_origin,ledger_entries_count
+MIG-01,"Clean new save (0 exemption, 0 refund)",true,false,false,NONE,0,0,0
+MIG-02,Legacy overpaid WL2..WL10 verified refund,true,false,false,NONE,0,0,0
+MIG-03,Legacy duplicate dev-step paid refund,true,false,false,LEGACY_COMPAT_EXEMPTION,0,0,0
+MIG-04,Partial progression (WS3 mid-world),true,false,false,NONE,0,0,0
+MIG-05,Full 6-world WL10 legacy save,true,false,false,LEGACY_COMPAT_EXEMPTION,0,0,0
+MIG-06,Zero-clawback on underpaid legacy save,true,false,false,NONE,0,0,0
+MIG-07,Already migrated idempotent replay (0 duplicate refund),true,true,false,NONE,0,0,0
+MIG-08,Persistence failure rollback atomicity,false,false,true,,0,0,0
+MIG-09,Forged/unverifiable refund claim rejected/zeroed,true,false,false,NONE,0,0,0
+MIG-10,Guardian Q11 save (RW01/RW02 only),true,false,false,NONE,0,0,0
+MIG-11,Pre-V13 locked save safe no-op,true,false,false,NONE,0,0,0

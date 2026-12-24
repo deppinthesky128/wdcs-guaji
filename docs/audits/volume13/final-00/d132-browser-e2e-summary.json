@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-24T06:11:00.845Z",
+  "desktopPassed": true,
+  "desktopSixWorldsCompletedCount": 6,
+  "mobilePassed": true,
+  "mobileSixWorldsCompletedCount": 6,
+  "responsiveTotalViewports": 6,
+  "totalConsoleErrors": 0,
+  "totalPageErrors": 0,
+  "totalLocalNetworkErrors": 0,
+  "totalOverflowPx": 0,
+  "reloadPersistenceVerified": true
+}

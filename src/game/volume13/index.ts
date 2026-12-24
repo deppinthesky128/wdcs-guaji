@@ -109,3 +109,6 @@ export * from './validation/v13Content09AcceptanceAggregator';
 // Stage XIII-CONTENT-10: Six Reconstructed Worlds, Continuous Economy & Eternal Longevity
 export * from './content/ch10';
 export * from './validation/v13Content10AcceptanceAggregator';
+
+// Stage XIII-FINAL-00: Raw-Evidence Fail-Closed Acceptance Aggregator & 115 Negative Controls
+export * from './validation/v13Final00AcceptanceAggregator';
