@@ -1,0 +1,50 @@
+{
+  "gateId": "D156",
+  "generatedAt": "2026-12-24T14:43:52.926Z",
+  "officialEndingIds": [
+    "eternal_guardian",
+    "transcend_all_worlds",
+    "eternal_longevity"
+  ],
+  "officialEndings": [
+    {
+      "endingId": "eternal_guardian",
+      "legacyAliasId": "END-01",
+      "rank": 1,
+      "name": "万古守望",
+      "titleGranted": "万古守望者",
+      "autoSelectedAfterBoss": false,
+      "reversibleOrUpgradeable": true,
+      "rewardDaoOrigin": 500,
+      "rewardTranscendMark": 2
+    },
+    {
+      "endingId": "transcend_all_worlds",
+      "legacyAliasId": "END-02",
+      "rank": 2,
+      "name": "超脱诸世",
+      "titleGranted": "超脱诸世",
+      "autoSelectedAfterBoss": false,
+      "reversibleOrUpgradeable": true,
+      "rewardDaoOrigin": 1200,
+      "rewardTranscendMark": 4
+    },
+    {
+      "endingId": "eternal_longevity",
+      "legacyAliasId": "END-03",
+      "rank": 3,
+      "name": "万古长生",
+      "titleGranted": "万古长生",
+      "autoSelectedAfterBoss": false,
+      "reversibleOrUpgradeable": false,
+      "rewardDaoOrigin": 2000,
+      "rewardTranscendMark": 6
+    }
+  ],
+  "forbiddenEndingIds": [
+    "return_to_origin"
+  ],
+  "returnToOriginInProduction": false,
+  "returnToOriginMatchesInSrc": 0,
+  "reconciled": true
+}

@@ -1,0 +1,12 @@
+{
+  "gateId": "D158",
+  "generatedAt": "2026-12-24T14:43:54.066Z",
+  "trustedHistoricalReceiptsVerified": true,
+  "forgedReceiptRejected": true,
+  "duplicateMigrationZeroRefund": true,
+  "saveFailureAtomicRollback": true,
+  "newSaveZeroWaiver": true,
+  "legacyUnderpayNoClawback": true,
+  "sixSlotIsolationVerified": true,
+  "wdcs1RoundtripVerified": true
+}

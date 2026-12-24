@@ -1,0 +1,32 @@
+{
+  "stage": "XIII-FINAL-01-R1",
+  "generatedAt": "2026-12-24T14:43:54.399Z",
+  "verdict": "PASS",
+  "passed": true,
+  "layers": {
+    "L1_WORLDVIEW": true,
+    "L2_GAMEPLAY_UI": true,
+    "L3_NUMERIC_ECONOMY": true,
+    "L4_ENGINEERING_SAVE_PERF": true
+  },
+  "failures": [],
+  "checkedMetrics": {
+    "requiredArtifactsCount": 44,
+    "combatMatrixRows": 2562,
+    "worldBossRows": 108,
+    "fb01Rows": 24,
+    "paymentLedgerRows": 143,
+    "refundLedgerRows": 610,
+    "perfAbRows": 60,
+    "failureCount": 0
+  },
+  "negativeControls": {
+    "total": 204,
+    "passed": 204,
+    "allRejectedAsExpected": true
+  },
+  "policyFlags": {
+    "FINAL02Authorized": false,
+    "ReleaseAuthorized": false
+  }
+}

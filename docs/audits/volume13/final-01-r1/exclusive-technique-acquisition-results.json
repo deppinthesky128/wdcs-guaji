@@ -1,0 +1,173 @@
+{
+  "gateId": "D157",
+  "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+  "usedWl1FallbackForTechnique": false,
+  "canonicalTechniqueIds": [
+    "TECH-04",
+    "TECH-08",
+    "TECH-12",
+    "TECH-16",
+    "TECH-20",
+    "TECH-24"
+  ],
+  "desktop": {
+    "claimedExclusiveTechniqueIds": [
+      "TECH-16",
+      "TECH-24",
+      "TECH-04",
+      "TECH-08",
+      "TECH-12",
+      "TECH-20"
+    ],
+    "equippedOrUsedExclusiveTechniqueIds": [
+      "TECH-04",
+      "TECH-08",
+      "TECH-12",
+      "TECH-16",
+      "TECH-20",
+      "TECH-24"
+    ],
+    "equipResults": [
+      {
+        "techniqueId": "TECH-04",
+        "worldId": "RW01",
+        "displayName": "末法长生诀",
+        "unlockedInClaimedWorldTechniqueIds": true,
+        "combatBonusPct": 8,
+        "baseDps": 751116.7317460359,
+        "equippedDps": 811206.0702857189,
+        "dpsImproved": true
+      },
+      {
+        "techniqueId": "TECH-08",
+        "worldId": "RW02",
+        "displayName": "永夜长明诀",
+        "unlockedInClaimedWorldTechniqueIds": true,
+        "combatBonusPct": 8,
+        "baseDps": 751116.7317460359,
+        "equippedDps": 811206.0702857189,
+        "dpsImproved": true
+      },
+      {
+        "techniqueId": "TECH-12",
+        "worldId": "RW03",
+        "displayName": "百世归一诀",
+        "unlockedInClaimedWorldTechniqueIds": true,
+        "combatBonusPct": 8,
+        "baseDps": 751116.7317460359,
+        "equippedDps": 811206.0702857189,
+        "dpsImproved": true
+      },
+      {
+        "techniqueId": "TECH-16",
+        "worldId": "RW04",
+        "displayName": "万灵复苏诀",
+        "unlockedInClaimedWorldTechniqueIds": true,
+        "combatBonusPct": 8,
+        "baseDps": 751116.7317460359,
+        "equippedDps": 811206.0702857189,
+        "dpsImproved": true
+      },
+      {
+        "techniqueId": "TECH-20",
+        "worldId": "RW05",
+        "displayName": "无道归元诀",
+        "unlockedInClaimedWorldTechniqueIds": true,
+        "combatBonusPct": 8,
+        "baseDps": 751116.7317460359,
+        "equippedDps": 811206.0702857189,
+        "dpsImproved": true
+      },
+      {
+        "techniqueId": "TECH-24",
+        "worldId": "RW06",
+        "displayName": "原初演世经",
+        "unlockedInClaimedWorldTechniqueIds": true,
+        "combatBonusPct": 10,
+        "baseDps": 751116.7317460359,
+        "equippedDps": 826228.4049206395,
+        "dpsImproved": true
+      }
+    ]
+  },
+  "mobile": {
+    "claimedExclusiveTechniqueIds": [
+      "TECH-16",
+      "TECH-24",
+      "TECH-04",
+      "TECH-08",
+      "TECH-12",
+      "TECH-20"
+    ],
+    "equippedOrUsedExclusiveTechniqueIds": [
+      "TECH-04",
+      "TECH-08",
+      "TECH-12",
+      "TECH-16",
+      "TECH-20",
+      "TECH-24"
+    ],
+    "equipResults": [
+      {
+        "techniqueId": "TECH-04",
+        "worldId": "RW01",
+        "displayName": "末法长生诀",
+        "unlockedInClaimedWorldTechniqueIds": true,
+        "combatBonusPct": 8,
+        "baseDps": 751116.7317460359,
+        "equippedDps": 811206.0702857189,
+        "dpsImproved": true
+      },
+      {
+        "techniqueId": "TECH-08",
+        "worldId": "RW02",
+        "displayName": "永夜长明诀",
+        "unlockedInClaimedWorldTechniqueIds": true,
+        "combatBonusPct": 8,
+        "baseDps": 751116.7317460359,
+        "equippedDps": 811206.0702857189,
+        "dpsImproved": true
+      },
+      {
+        "techniqueId": "TECH-12",
+        "worldId": "RW03",
+        "displayName": "百世归一诀",
+        "unlockedInClaimedWorldTechniqueIds": true,
+        "combatBonusPct": 8,
+        "baseDps": 751116.7317460359,
+        "equippedDps": 811206.0702857189,
+        "dpsImproved": true
+      },
+      {
+        "techniqueId": "TECH-16",
+        "worldId": "RW04",
+        "displayName": "万灵复苏诀",
+        "unlockedInClaimedWorldTechniqueIds": true,
+        "combatBonusPct": 8,
+        "baseDps": 751116.7317460359,
+        "equippedDps": 811206.0702857189,
+        "dpsImproved": true
+      },
+      {
+        "techniqueId": "TECH-20",
+        "worldId": "RW05",
+        "displayName": "无道归元诀",
+        "unlockedInClaimedWorldTechniqueIds": true,
+        "combatBonusPct": 8,
+        "baseDps": 751116.7317460359,
+        "equippedDps": 811206.0702857189,
+        "dpsImproved": true
+      },
+      {
+        "techniqueId": "TECH-24",
+        "worldId": "RW06",
+        "displayName": "原初演世经",
+        "unlockedInClaimedWorldTechniqueIds": true,
+        "combatBonusPct": 10,
+        "baseDps": 751116.7317460359,
+        "equippedDps": 826228.4049206395,
+        "dpsImproved": true
+      }
+    ]
+  }
+}

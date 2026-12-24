@@ -1,0 +1,19 @@
+{
+  "gateId": "D156",
+  "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+  "generatedAt": "2026-12-24T14:43:52.947Z",
+  "startCheckpointSha256": "12d9b3446e1edabb824826b53a874ff146d67313a57c71e7c77fc882855b8457",
+  "endCheckpointSha256": "a9968f25d2870c1c543612b7d66a606f275125c9e85daa59d25e3d20e2ef4cba",
+  "startAuthorityTier": "Q11",
+  "startFb01Cleared": false,
+  "selectedEndingId": "eternal_guardian",
+  "commitOk": true,
+  "rw01Rw02Allowed": true,
+  "rw03ToRw06Blocked": true,
+  "q12Unpolluted": true,
+  "fb01RewardUnpolluted": true,
+  "e072Unpolluted": true,
+  "eternalLongevityUnpolluted": true,
+  "rewardTranscendMarkTotal": 2,
+  "transcendMarkDelta": 2
+}

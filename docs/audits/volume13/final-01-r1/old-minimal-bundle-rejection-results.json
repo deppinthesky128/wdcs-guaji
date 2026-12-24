@@ -1,0 +1,19 @@
+{
+  "gateId": "D153",
+  "generatedAt": "2026-12-24T14:43:51.667Z",
+  "source": "src/game/stage_xiii_final_01.test.ts::buildMinimalValidFinal01Bundle",
+  "rejected": true,
+  "rejectionCount": 10,
+  "rejectionCodes": [
+    "ERR_SINGLE_OR_INCOMPLETE_RESOURCE_LEDGER",
+    "ERR_SYNTHETIC_BOSS_ID",
+    "ERR_INVALID_FB01_BUILD_CLASS",
+    "ERR_DUPLICATE_WORLD_BOSS_COMBO",
+    "ERR_SIX_WORLD_TIMELINE_TOO_SHORT",
+    "ERR_SHARED_DUAL_END_OBJECT",
+    "ERR_ROUTE_A_WRONG_ENDING",
+    "ERR_FORBIDDEN_ENDING_RETURN_TO_ORIGIN",
+    "ERR_BULK_BUDGET_DEDUCTION_SHORTCUT",
+    "ERR_DAY1_THREE_SLOTS_BEFORE_UNLOCK"
+  ]
+}

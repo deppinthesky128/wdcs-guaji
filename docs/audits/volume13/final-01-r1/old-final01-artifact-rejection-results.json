@@ -1,0 +1,15 @@
+{
+  "gateId": "D153",
+  "generatedAt": "2026-12-24T14:43:51.668Z",
+  "source": "docs/audits/volume13/final-01/*",
+  "rejected": true,
+  "rejectionCount": 6,
+  "rejectionCodes": [
+    "ERR_INVALID_FB01_BUILD_CLASS",
+    "ERR_DUPLICATE_WORLD_BOSS_COMBO",
+    "ERR_ROUTE_A_WRONG_ENDING",
+    "ERR_FORBIDDEN_ENDING_RETURN_TO_ORIGIN",
+    "ERR_BULK_BUDGET_DEDUCTION_SHORTCUT",
+    "ERR_DAY1_THREE_SLOTS_BEFORE_UNLOCK"
+  ]
+}

@@ -1,0 +1,2049 @@
+{
+  "gateId": "D160",
+  "generatedAt": "2026-12-24T14:43:54.392Z",
+  "totalControls": 204,
+  "inheritedControls": 172,
+  "newDefectControls": 32,
+  "passedControls": 204,
+  "failedControls": 0,
+  "allRejectedAsExpected": true,
+  "rows": [
+    {
+      "controlId": "INH-INH_NC-01",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "PHASE_A",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-02",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D105",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-03",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D106",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-04",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D107",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-05",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D107",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-06",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D108",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-07",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D109",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-08",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D110",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-09",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "WORLDS",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-10",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "WORLDS",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-11",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "WORLDS",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-12",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "WORLDS",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-13",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "WORLD_BOSS",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-14",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "WORLD_BOSS",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-15",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "HIDDEN_BOSS",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-16",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "COMBAT_2562",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-17",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "COMBAT_2562",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-18",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "COMBAT_2562",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-19",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "COMBAT_2562",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-20",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "COMBAT_2562",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-21",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "COMBAT_FB01",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-22",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "OFFLINE",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-23",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "OFFLINE",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-24",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "BUDGET",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-25",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "BUDGET",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-26",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "BUDGET",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-27",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "BUDGET",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-28",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "BUDGET",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-29",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "ENDINGS",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-30",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "ENDINGS",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-31",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "ROUTES",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-32",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "BROWSER",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-33",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "BROWSER",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-34",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "BROWSER",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-35",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "BROWSER",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-36",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "BROWSER",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-37",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "SAVE",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-38",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "TESTS",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-39",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "TESTS",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-40",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "V12_CLOSURE",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-41",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "V12_CLOSURE",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-42",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "BUILD",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-43",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "BUILD",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-44",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "AUDIT",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-45",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "AUDIT",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-46",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "SCOPE_GUARD",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-47",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "SCOPE_GUARD",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-48",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "SCOPE_GUARD",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-49",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "FROZEN_INVARIANT",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-50",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "FROZEN_INVARIANT",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-51",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-52",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-53",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D113",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-54",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D114",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-55",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D115",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-56",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D116",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-57",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D117",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-58",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D118",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-59",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-60",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D120",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-61",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-62",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-63",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-64",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-65",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-66",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-67",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-68",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-69",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-70",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-71",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-72",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D119",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-73",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D121",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-74",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D121",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-75",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D121",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-76",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D122",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-77",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D122",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-78",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D122",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-79",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D123",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-80",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D123",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-81",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D123",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-82",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D124",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-83",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D124",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-84",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D124",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-85",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D125",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-86",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D125",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-87",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D125",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-88",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D126",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-89",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D126",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-90",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D126",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-91",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D127",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-92",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D127",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-93",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D127",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-94",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D127",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-95",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D127",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-96",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D128",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-97",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D128",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-98",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D128",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-99",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D128",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-100",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D129",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-101",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D129",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-102",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D129",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-103",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D130",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-104",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D130",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-105",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D130",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-106",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D130",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-107",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D131",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-108",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D131",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-109",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D132",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-110",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D132",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-111",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D132",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-112",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D134",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-113",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "D134",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-114",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "WP09",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-INH_NC-115",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "WP10",
+      "expectedCode": "REJECTED",
+      "rejected": true,
+      "observedCodes": []
+    },
+    {
+      "controlId": "INH-F01-NC-01",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D146_EMPTY_TIMESTAMP",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D146_EMPTY_TIMESTAMP",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-02",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D146_CONTINUITY_BREAK",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D146_CONTINUITY_BREAK",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-03",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D146_DAILY_SIM_MISSING_NINE_RESOURCES",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D146_DAILY_SIM_MISSING_NINE_RESOURCES",
+        "L3_D146_DAILY_SIM_NO_PAYMENTS",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-04",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D146_DAILY_SIM_NO_PAYMENTS",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D146_DAILY_SIM_NO_PAYMENTS",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-05",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D147_FB01_EMPTY_PANEL",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D147_FB01_EMPTY_PANEL",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-06",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D147_RB01_G1_OUTCOME_LEAK",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D147_RB01_G1_OUTCOME_LEAK",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-07",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D147_CLASSIFIED_FROM_OUTCOME",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D147_CLASSIFIED_FROM_OUTCOME",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-08",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D144_NON_INDEPENDENT_MOBILE",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D144_NON_INDEPENDENT_MOBILE",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-09",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D144_NON_INDEPENDENT_DESKTOP",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D144_NON_INDEPENDENT_DESKTOP",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-10",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D144_INCOMPLETE_COMPLETION_DESKTOP",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D144_INCOMPLETE_COMPLETION_DESKTOP",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-11",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D144_INCOMPLETE_COMPLETION_MOBILE",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D144_INCOMPLETE_COMPLETION_MOBILE",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-12",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D144_RELOAD_FAILED_DESKTOP",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D144_RELOAD_FAILED_DESKTOP",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-13",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D149_SIX_WORLD_INCOMPLETE_DESKTOP",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D149_SIX_WORLD_INCOMPLETE_DESKTOP",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-14",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D149_SIX_WORLD_INCOMPLETE_MOBILE",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D149_SIX_WORLD_INCOMPLETE_MOBILE",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-15",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D149_VIEWPORT_OVERFLOW",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D149_VIEWPORT_OVERFLOW",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-16",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L4_ENGINEERING_SAVE_PERF",
+      "expectedCode": "L4_MANIFEST_HASH_MISMATCH",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED",
+        "L4_MANIFEST_HASH_MISMATCH"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-17",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L4_ENGINEERING_SAVE_PERF",
+      "expectedCode": "L4_MANIFEST_MISSING_FILES",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED",
+        "L4_MANIFEST_MISSING_FILES"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-18",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L4_ENGINEERING_SAVE_PERF",
+      "expectedCode": "L4_D151_THRESHOLD_MODIFIED",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-19",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L4_ENGINEERING_SAVE_PERF",
+      "expectedCode": "L4_D151_AB_ROUNDS_INSUFFICIENT",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_AB_ROUNDS_INSUFFICIENT",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-20",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D145_E072_NONZERO_PAID",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D145_E072_NONZERO_PAID",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-21",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D145_Q12_EARLY_GRANT",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D145_Q12_EARLY_GRANT",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-22",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D145_Q11_T12_NOT_ATOMIC",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D145_Q11_T12_NOT_ATOMIC",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-23",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L1_WORLDVIEW",
+      "expectedCode": "L1_FROZEN_COUNT_MISMATCH_REALMSLENGTH",
+      "rejected": true,
+      "observedCodes": [
+        "L1_FROZEN_COUNT_MISMATCH_REALMSLENGTH",
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-24",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L1_WORLDVIEW",
+      "expectedCode": "L1_FROZEN_COUNT_MISMATCH_TOTALNODES",
+      "rejected": true,
+      "observedCodes": [
+        "L1_FROZEN_COUNT_MISMATCH_TOTALNODES",
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-25",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L1_WORLDVIEW",
+      "expectedCode": "L1_LORE_GUARDRAIL_FAILED",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-26",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D148_NOT_BRANCHED_FROM_WP02",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D148_NOT_BRANCHED_FROM_WP02",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-27",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D148_ENDING_ROUTE_FAILED",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D148_ENDING_ROUTE_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-28",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D146_FROZEN_BUDGET_MISMATCH",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D146_FROZEN_BUDGET_MISMATCH",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-29",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D147_WORLDBOSS_MONOTONIC_FAIL",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D147_WORLDBOSS_MONOTONIC_FAIL",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-30",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L4_ENGINEERING_SAVE_PERF",
+      "expectedCode": "L4_D150_ZERO_REFUNDS",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_ZERO_REFUNDS",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-31",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "POLICY",
+      "expectedCode": "POLICY_FINAL02_UNAUTHORIZED",
+      "rejected": true,
+      "observedCodes": [
+        "POLICY_FINAL02_UNAUTHORIZED",
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-32",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "POLICY",
+      "expectedCode": "POLICY_RELEASE_UNAUTHORIZED",
+      "rejected": true,
+      "observedCodes": [
+        "POLICY_RELEASE_UNAUTHORIZED",
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-33",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L1_WORLDVIEW",
+      "expectedCode": "L1_FROZEN_COUNT_MISMATCH_TOTALMAPS",
+      "rejected": true,
+      "observedCodes": [
+        "L1_FROZEN_COUNT_MISMATCH_TOTALMAPS",
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-34",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L1_WORLDVIEW",
+      "expectedCode": "L1_FROZEN_COUNT_MISMATCH_RECONSTRUCTEDWORLDS",
+      "rejected": true,
+      "observedCodes": [
+        "L1_FROZEN_COUNT_MISMATCH_RECONSTRUCTEDWORLDS",
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-35",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L1_WORLDVIEW",
+      "expectedCode": "L1_FROZEN_COUNT_MISMATCH_MAINLINEQUESTS",
+      "rejected": true,
+      "observedCodes": [
+        "L1_FROZEN_COUNT_MISMATCH_MAINLINEQUESTS",
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-36",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L1_WORLDVIEW",
+      "expectedCode": "L1_FROZEN_COUNT_MISMATCH_BOSSES",
+      "rejected": true,
+      "observedCodes": [
+        "L1_FROZEN_COUNT_MISMATCH_BOSSES",
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-37",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L1_WORLDVIEW",
+      "expectedCode": "L1_FROZEN_COUNT_MISMATCH_TECHNIQUES",
+      "rejected": true,
+      "observedCodes": [
+        "L1_FROZEN_COUNT_MISMATCH_TECHNIQUES",
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-38",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L1_WORLDVIEW",
+      "expectedCode": "L1_FROZEN_COUNT_MISMATCH_ENDINGS",
+      "rejected": true,
+      "observedCodes": [
+        "L1_FROZEN_COUNT_MISMATCH_ENDINGS",
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-39",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D144_FINAL_STAGE_MISMATCH_DESKTOP",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D144_FINAL_STAGE_MISMATCH_DESKTOP",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-40",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D144_FINAL_STAGE_MISMATCH_MOBILE",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D144_FINAL_STAGE_MISMATCH_MOBILE",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-41",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D144_RUNTIME_ERRORS_DESKTOP",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D144_RUNTIME_ERRORS_DESKTOP",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-42",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D144_RUNTIME_ERRORS_MOBILE",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D144_RUNTIME_ERRORS_MOBILE",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-43",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D144_RELOAD_FAILED_MOBILE",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D144_RELOAD_FAILED_MOBILE",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-44",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D145_BUILDS_NOT_ALL_VIABLE",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D145_BUILDS_NOT_ALL_VIABLE",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-45",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D148_HIDDEN_REALMS_INCOMPLETE",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D148_HIDDEN_REALMS_INCOMPLETE",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-46",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D149_RELOAD_OR_OVERFLOW_DESKTOP",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D149_RELOAD_OR_OVERFLOW_DESKTOP",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-47",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L2_GAMEPLAY_UI",
+      "expectedCode": "L2_D149_RELOAD_OR_OVERFLOW_MOBILE",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L2_D149_RELOAD_OR_OVERFLOW_MOBILE",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-48",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D146_EMPTY_SOURCE",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D146_EMPTY_SOURCE",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-49",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D146_EMPTY_CALLCHAIN",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D146_EMPTY_CALLCHAIN",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-50",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D146_ARITH_ERROR",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D146_ARITH_ERROR",
+        "L3_D146_CONTINUITY_BREAK",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-51",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D146_DUP_TX_RESOURCE",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D146_DUP_TX_RESOURCE",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-52",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D147_MATRIX_ROW_COUNT",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D147_MATRIX_ROW_COUNT",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-53",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D147_FB01_ROW_COUNT",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D147_FB01_ROW_COUNT",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-54",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D147_FB01_G6_TTK_OUT_OF_RANGE",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D147_FB01_G6_TTK_OUT_OF_RANGE",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-55",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L4_ENGINEERING_SAVE_PERF",
+      "expectedCode": "L4_D150_SAVE_SAFETY_FAILED",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-56",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L4_ENGINEERING_SAVE_PERF",
+      "expectedCode": "L4_D151_CORE_GATES_FAILED",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "INH-F01-NC-57",
+      "category": "INHERITED_FINAL_01_172",
+      "targetGate": "L3_NUMERIC_ECONOMY",
+      "expectedCode": "L3_D146_FROZEN_BUDGET_MISMATCH",
+      "rejected": true,
+      "observedCodes": [
+        "L1_LORE_GUARDRAIL_FAILED",
+        "L3_D146_FROZEN_BUDGET_MISMATCH",
+        "L4_D150_SAVE_SAFETY_FAILED",
+        "L4_D151_THRESHOLD_MODIFIED",
+        "L4_D151_CORE_GATES_FAILED"
+      ]
+    },
+    {
+      "controlId": "R1-NC-01",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D153",
+      "expectedCode": "ERR_EVIDENCE_CLASS_NOT_CONTINUOUS",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_EVIDENCE_CLASS_NOT_CONTINUOUS"
+      ]
+    },
+    {
+      "controlId": "R1-NC-02",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D153",
+      "expectedCode": "ERR_EVIDENCE_CLASS_NOT_CONTINUOUS",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_EVIDENCE_CLASS_NOT_CONTINUOUS"
+      ]
+    },
+    {
+      "controlId": "R1-NC-03",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D153",
+      "expectedCode": "ERR_MISSING_REQUIRED_ARTIFACT",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_MISSING_REQUIRED_ARTIFACT"
+      ]
+    },
+    {
+      "controlId": "R1-NC-04",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D153",
+      "expectedCode": "ERR_MANIFEST_HASH_MISMATCH",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_MANIFEST_HASH_MISMATCH"
+      ]
+    },
+    {
+      "controlId": "R1-NC-05",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "POLICY",
+      "expectedCode": "ERR_UNAUTHORIZED_STAGE_ESCALATION",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_UNAUTHORIZED_STAGE_ESCALATION"
+      ]
+    },
+    {
+      "controlId": "R1-NC-06",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D155",
+      "expectedCode": "ERR_SINGLE_PLAYER_MASQUERADING_AS_THREE",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_SINGLE_PLAYER_MASQUERADING_AS_THREE"
+      ]
+    },
+    {
+      "controlId": "R1-NC-07",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D155",
+      "expectedCode": "ERR_FIXED_CONSTANT_INCOME",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_FIXED_CONSTANT_INCOME"
+      ]
+    },
+    {
+      "controlId": "R1-NC-08",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D155",
+      "expectedCode": "ERR_UNLOCKED_WORLD_EARLY_OUTPUT",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_UNLOCKED_WORLD_EARLY_OUTPUT"
+      ]
+    },
+    {
+      "controlId": "R1-NC-09",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D155",
+      "expectedCode": "ERR_GRADUATION_PREREQUISITE_ORDER",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_GRADUATION_PREREQUISITE_ORDER"
+      ]
+    },
+    {
+      "controlId": "R1-NC-10",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D155",
+      "expectedCode": "ERR_BULK_BUDGET_DEDUCTION_SHORTCUT",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_BULK_BUDGET_DEDUCTION_SHORTCUT"
+      ]
+    },
+    {
+      "controlId": "R1-NC-11",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D155",
+      "expectedCode": "ERR_PAYMENT_LEDGER_MISSING_RESOURCES",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_PAYMENT_LEDGER_MISSING_RESOURCES"
+      ]
+    },
+    {
+      "controlId": "R1-NC-12",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D156",
+      "expectedCode": "ERR_INVALID_ENDING_REGISTRY",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_INVALID_ENDING_REGISTRY"
+      ]
+    },
+    {
+      "controlId": "R1-NC-13",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D156",
+      "expectedCode": "ERR_ROUTE_A_WRONG_ENDING",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_ROUTE_A_WRONG_ENDING"
+      ]
+    },
+    {
+      "controlId": "R1-NC-14",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D156",
+      "expectedCode": "ERR_ROUTE_A_INVALID_START",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_ROUTE_A_INVALID_START"
+      ]
+    },
+    {
+      "controlId": "R1-NC-15",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D156",
+      "expectedCode": "ERR_ROUTE_A_POLLUTION_OR_GATE",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_ROUTE_A_POLLUTION_OR_GATE"
+      ]
+    },
+    {
+      "controlId": "R1-NC-16",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D156",
+      "expectedCode": "ERR_ROUTE_C_INVALID",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_ROUTE_C_INVALID"
+      ]
+    },
+    {
+      "controlId": "R1-NC-17",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D157",
+      "expectedCode": "ERR_SIX_WORLD_ARTIFICIAL_RESOURCES",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_SIX_WORLD_ARTIFICIAL_RESOURCES"
+      ]
+    },
+    {
+      "controlId": "R1-NC-18",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D157",
+      "expectedCode": "ERR_SIX_WORLD_ARTIFICIAL_STELES",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_SIX_WORLD_ARTIFICIAL_STELES"
+      ]
+    },
+    {
+      "controlId": "R1-NC-19",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D157",
+      "expectedCode": "ERR_WL1_FALLBACK_FOR_TECHNIQUE",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_WL1_FALLBACK_FOR_TECHNIQUE"
+      ]
+    },
+    {
+      "controlId": "R1-NC-20",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D157",
+      "expectedCode": "ERR_EXCLUSIVE_TECHNIQUE_UNVERIFIED",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_EXCLUSIVE_TECHNIQUE_UNVERIFIED"
+      ]
+    },
+    {
+      "controlId": "R1-NC-21",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D157",
+      "expectedCode": "ERR_SIX_WORLD_TIMELINE_TOO_SHORT",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_SIX_WORLD_TIMELINE_TOO_SHORT"
+      ]
+    },
+    {
+      "controlId": "R1-NC-22",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D157",
+      "expectedCode": "ERR_SIX_WORLD_NOT_CONTINUOUS",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_SIX_WORLD_NOT_CONTINUOUS"
+      ]
+    },
+    {
+      "controlId": "R1-NC-23",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D154",
+      "expectedCode": "ERR_SHARED_DUAL_END_OBJECT",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_SHARED_DUAL_END_OBJECT",
+        "ERR_IDENTICAL_DUAL_END_LINEAGE"
+      ]
+    },
+    {
+      "controlId": "R1-NC-24",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D154",
+      "expectedCode": "ERR_UI_STATE_INJECTION_DETECTED",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_UI_STATE_INJECTION_DETECTED"
+      ]
+    },
+    {
+      "controlId": "R1-NC-25",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D154",
+      "expectedCode": "ERR_INVALID_PRE_FB01_Q11_CHECKPOINT",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_INVALID_PRE_FB01_Q11_CHECKPOINT"
+      ]
+    },
+    {
+      "controlId": "R1-NC-26",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D158",
+      "expectedCode": "ERR_SYNTHETIC_BOSS_ID",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_SYNTHETIC_BOSS_ID"
+      ]
+    },
+    {
+      "controlId": "R1-NC-27",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D158",
+      "expectedCode": "ERR_DUPLICATE_WORLD_BOSS_COMBO",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_DUPLICATE_WORLD_BOSS_COMBO"
+      ]
+    },
+    {
+      "controlId": "R1-NC-28",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D158",
+      "expectedCode": "ERR_INVALID_FB01_BUILD_CLASS",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_INVALID_FB01_BUILD_CLASS"
+      ]
+    },
+    {
+      "controlId": "R1-NC-29",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D158",
+      "expectedCode": "ERR_PRECOMBAT_OUTCOME_LEAK",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_PRECOMBAT_OUTCOME_LEAK"
+      ]
+    },
+    {
+      "controlId": "R1-NC-30",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D158",
+      "expectedCode": "ERR_MIGRATION_SAFETY_FAILED",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_MIGRATION_SAFETY_FAILED"
+      ]
+    },
+    {
+      "controlId": "R1-NC-31",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D159",
+      "expectedCode": "ERR_PERF_REGRESSION_UNATTRIBUTED",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_PERF_REGRESSION_UNATTRIBUTED"
+      ]
+    },
+    {
+      "controlId": "R1-NC-32",
+      "category": "NEW_FINAL_01_R1_DEFECT",
+      "targetGate": "D159",
+      "expectedCode": "ERR_PERF_AB_THREE_BASELINES_MISSING",
+      "rejected": true,
+      "observedCodes": [
+        "ERR_PERF_AB_THREE_BASELINES_MISSING"
+      ]
+    }
+  ]
+}

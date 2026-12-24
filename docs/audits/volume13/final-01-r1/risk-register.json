@@ -1,0 +1,20 @@
+{
+  "stage": "XIII-FINAL-01-R1",
+  "generatedAt": "2026-12-24T14:43:54.399Z",
+  "risks": [
+    {
+      "id": "RISK-S18-PREEXISTING",
+      "severity": "LOW_NON_V13",
+      "title": "Pre-existing Stage 18 functional failures (B33-T8, B34-T1/T4/T5)",
+      "status": "ATTRIBUTED_PREEXISTING_ON_MAIN",
+      "mitigation": "Verified identical failure fingerprints across main, parent, and current; isolated B33-PERF & B34-PERF show zero internal regression."
+    },
+    {
+      "id": "RISK-TS-NON-V13",
+      "severity": "LOW_NON_V13",
+      "title": "Pre-existing non-V13 TypeScript errors outside Volume 13",
+      "status": "ISOLATED_ZERO_V13_ERRORS",
+      "mitigation": "All Volume 13 production code and new test files have 0 tsc errors and vite production build exits 0."
+    }
+  ]
+}

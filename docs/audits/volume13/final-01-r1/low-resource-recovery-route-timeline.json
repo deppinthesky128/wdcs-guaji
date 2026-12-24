@@ -1,0 +1,17 @@
+{
+  "gateId": "D156",
+  "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+  "generatedAt": "2026-12-24T14:43:52.997Z",
+  "strictLowResourceStart": true,
+  "insufficientFundsTriggered": true,
+  "worldBossDefeatTriggered": true,
+  "legalRecoveryExecuted": true,
+  "originReserveProtected": true,
+  "offlineSettlementVerified": true,
+  "saveFailureRollbackVerified": true,
+  "duplicateClaimRejected": true,
+  "allSixWorldsReachable": true,
+  "substitutedByAnotherEnding": false,
+  "ledgerRows": 887,
+  "continuityGapCount": 0
+}

@@ -1,0 +1,227 @@
+{
+  "gateId": "D153",
+  "generatedAt": "2026-12-24T14:43:51.667Z",
+  "totalArtifactsClassified": 44,
+  "registry": {
+    "fixed-baseline-verification.json": {
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "gpt-defect-reproduction.json": {
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "acceptance-contract-schema.json": {
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "evidence-classification-registry.json": {
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "required-artifact-semantic-mapping.json": {
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "old-minimal-bundle-rejection-results.json": {
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "old-final01-artifact-rejection-results.json": {
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "desktop-continuous-save-lineage.json": {
+      "gate": "D154",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "mobile-continuous-save-lineage.json": {
+      "gate": "D154",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "wdcs1-checkpoint-verification.json": {
+      "gate": "D154",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "ui-state-injection-audit.json": {
+      "gate": "D154",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "pre-fb01-q11-checkpoint-manifest.json": {
+      "gate": "D158",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "three-archetype-activity-assumptions.json": {
+      "gate": "D155",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "high-efficiency-daily-economic-ledger.csv": {
+      "gate": "D155",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "standard-daily-economic-ledger.csv": {
+      "gate": "D155",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "casual-daily-economic-ledger.csv": {
+      "gate": "D155",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "actual-graduation-payment-ledger.csv": {
+      "gate": "D155",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "graduation-milestone-reconciliation.json": {
+      "gate": "D155",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "nine-resource-source-provenance.json": {
+      "gate": "D155",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "canonical-ending-registry-reconciliation.json": {
+      "gate": "D156",
+      "layer": "L1_WORLDVIEW",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "guardian-route-timeline.json": {
+      "gate": "D156",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "transcendence-longevity-route-timeline.json": {
+      "gate": "D156",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "low-resource-recovery-route-timeline.json": {
+      "gate": "D156",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "ending-reward-atomicity-results.json": {
+      "gate": "D156",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "ISOLATED_RUNTIME"
+    },
+    "desktop-continuous-six-world-timeline.json": {
+      "gate": "D157",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "mobile-continuous-six-world-timeline.json": {
+      "gate": "D157",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "six-world-resource-payment-ledger.csv": {
+      "gate": "D157",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "exclusive-technique-acquisition-results.json": {
+      "gate": "D157",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME"
+    },
+    "precombat-classification-source-audit.json": {
+      "gate": "D158",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "ISOLATED_RUNTIME"
+    },
+    "combat-provenance-reconciliation.json": {
+      "gate": "D158",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "ISOLATED_RUNTIME"
+    },
+    "fb01-complete-p5-runtime-traces.json": {
+      "gate": "D158",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "ISOLATED_RUNTIME"
+    },
+    "trusted-historical-refund-reconciliation.json": {
+      "gate": "D159",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "ISOLATED_RUNTIME"
+    },
+    "migration-rollback-and-idempotency-results.json": {
+      "gate": "D158",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "ISOLATED_RUNTIME"
+    },
+    "b33-b34-failure-root-cause-analysis.json": {
+      "gate": "D159",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "ISOLATED_RUNTIME"
+    },
+    "b33-b34-internal-measurement-ab.csv": {
+      "gate": "D159",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "ISOLATED_RUNTIME"
+    },
+    "historical-regression-fingerprint-diff.json": {
+      "gate": "D159",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "ISOLATED_RUNTIME"
+    },
+    "raw-artifact-negative-control-results.json": {
+      "gate": "D160",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "worldview-layer-acceptance.json": {
+      "gate": "D160",
+      "layer": "L1_WORLDVIEW",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "gameplay-layer-acceptance.json": {
+      "gate": "D160",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "numeric-layer-acceptance.json": {
+      "gate": "D160",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "engineering-layer-acceptance.json": {
+      "gate": "D160",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "four-layer-acceptance-result.json": {
+      "gate": "D160",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "risk-register.json": {
+      "gate": "D160",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    },
+    "artifact-manifest.json": {
+      "gate": "D160",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE"
+    }
+  }
+}

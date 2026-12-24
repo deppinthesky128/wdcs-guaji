@@ -1,0 +1,20 @@
+{
+  "gateId": "D154",
+  "generatedAt": "2026-12-24T14:43:52.819Z",
+  "auditedScripts": [
+    {
+      "file": "scripts/run_xiii_final_01_eight_chapter_ui_e2e.ts",
+      "onlyInitialLegalV12SeedInInitScript": true,
+      "midRunLocalStorageSetItemDetected": false,
+      "artificialResourceGrantDetected": false
+    },
+    {
+      "file": "scripts/run_xiii_final_01_r1_continuous_six_world_ui_e2e.ts",
+      "startsDirectlyFromVerifiedCh8Checkpoint": true,
+      "artificialResourceGrantDetected": true,
+      "artificialSteleGrantDetected": true,
+      "usesCanonicalClaimedWorldTechniqueIds": true
+    }
+  ],
+  "allClean": false
+}

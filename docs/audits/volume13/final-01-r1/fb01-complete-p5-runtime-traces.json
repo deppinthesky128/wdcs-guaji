@@ -1,0 +1,512 @@
+{
+  "gateId": "D158",
+  "generatedAt": "2026-12-24T14:43:53.867Z",
+  "runsWithRealProductionStats": 24,
+  "runsWithCompleteP5Trace": 24,
+  "traces": [
+    {
+      "sessionId": "fb01_prod_g6_BP-01",
+      "buildClass": "CURRENT_LEGAL_G6",
+      "gearTier": "G6",
+      "presetId": "BP-01",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 7.631646433959159e+33,
+        "effectiveDps": 4.531411413092249e+34,
+        "sheetHp": 6.359545028555079e+33,
+        "sheetDef": 2.5544668603854117e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 614,
+      "activeDamageSec": 554,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_iso_g7_BP-01",
+      "buildClass": "ISOLATED_FROZEN_G7",
+      "gearTier": "G7",
+      "presetId": "BP-01",
+      "provenanceClass": "ISOLATED_FROZEN_SIMULATION",
+      "realProductionStats": {
+        "rawDps": 2.9074588026029124e+34,
+        "effectiveDps": 1.8198674612477853e+35,
+        "sheetHp": 1.272494786103191e+34,
+        "sheetDef": 4.135116489363133e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 197,
+      "activeDamageSec": 137,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_c09_g7_BP-01",
+      "buildClass": "POST_CONTENT09_LEGAL_G7",
+      "gearTier": "G7",
+      "presetId": "BP-01",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 2.558563746290563e+34,
+        "effectiveDps": 1.5191879054400079e+35,
+        "sheetHp": 1.1706952032149358e+34,
+        "sheetDef": 3.804307170214083e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 226,
+      "activeDamageSec": 166,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_c10_g7_BP-01",
+      "buildClass": "POST_CONTENT10_LEGAL_G7",
+      "gearTier": "G7",
+      "presetId": "BP-01",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 2.9074588026029124e+34,
+        "effectiveDps": 1.8198674612477853e+35,
+        "sheetHp": 1.272494786103191e+34,
+        "sheetDef": 4.135116489363133e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 197,
+      "activeDamageSec": 137,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_g6_BP-02",
+      "buildClass": "CURRENT_LEGAL_G6",
+      "gearTier": "G6",
+      "presetId": "BP-02",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 7.631646433959159e+33,
+        "effectiveDps": 4.4200470607122e+34,
+        "sheetHp": 8.389187058944999e+33,
+        "sheetDef": 2.5544668603854117e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 619,
+      "activeDamageSec": 559,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_iso_g7_BP-02",
+      "buildClass": "ISOLATED_FROZEN_G7",
+      "gearTier": "G7",
+      "presetId": "BP-02",
+      "provenanceClass": "ISOLATED_FROZEN_SIMULATION",
+      "realProductionStats": {
+        "rawDps": 2.9074588026029124e+34,
+        "effectiveDps": 1.7930987190485996e+35,
+        "sheetHp": 1.678610143370167e+34,
+        "sheetDef": 4.135116489363133e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 204,
+      "activeDamageSec": 144,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_c09_g7_BP-02",
+      "buildClass": "POST_CONTENT09_LEGAL_G7",
+      "gearTier": "G7",
+      "presetId": "BP-02",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 2.558563746290563e+34,
+        "effectiveDps": 1.4818522142370154e+35,
+        "sheetHp": 1.5443213319005539e+34,
+        "sheetDef": 3.804307170214083e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 231,
+      "activeDamageSec": 171,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_c10_g7_BP-02",
+      "buildClass": "POST_CONTENT10_LEGAL_G7",
+      "gearTier": "G7",
+      "presetId": "BP-02",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 2.9074588026029124e+34,
+        "effectiveDps": 1.7930987190485996e+35,
+        "sheetHp": 1.678610143370167e+34,
+        "sheetDef": 4.135116489363133e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 204,
+      "activeDamageSec": 144,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_g6_BP-03",
+      "buildClass": "CURRENT_LEGAL_G6",
+      "gearTier": "G6",
+      "presetId": "BP-03",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 7.631646433959159e+33,
+        "effectiveDps": 4.893637418000242e+34,
+        "sheetHp": 6.630163965940403e+33,
+        "sheetDef": 2.5544668603854117e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 567,
+      "activeDamageSec": 507,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_iso_g7_BP-03",
+      "buildClass": "ISOLATED_FROZEN_G7",
+      "gearTier": "G7",
+      "presetId": "BP-03",
+      "provenanceClass": "ISOLATED_FROZEN_SIMULATION",
+      "realProductionStats": {
+        "rawDps": 2.9074588026029124e+34,
+        "effectiveDps": 1.982052563865019e+35,
+        "sheetHp": 1.3266435004054545e+34,
+        "sheetDef": 4.135116489363133e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 190,
+      "activeDamageSec": 130,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_c09_g7_BP-03",
+      "buildClass": "POST_CONTENT09_LEGAL_G7",
+      "gearTier": "G7",
+      "presetId": "BP-03",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 2.558563746290563e+34,
+        "effectiveDps": 1.6406267498808741e+35,
+        "sheetHp": 1.2205120203730184e+34,
+        "sheetDef": 3.804307170214083e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 216,
+      "activeDamageSec": 156,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_c10_g7_BP-03",
+      "buildClass": "POST_CONTENT10_LEGAL_G7",
+      "gearTier": "G7",
+      "presetId": "BP-03",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 2.9074588026029124e+34,
+        "effectiveDps": 1.982052563865019e+35,
+        "sheetHp": 1.3266435004054545e+34,
+        "sheetDef": 4.135116489363133e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 190,
+      "activeDamageSec": 130,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_g6_BP-04",
+      "buildClass": "CURRENT_LEGAL_G6",
+      "gearTier": "G6",
+      "presetId": "BP-04",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 7.631646433959159e+33,
+        "effectiveDps": 4.962654332824666e+34,
+        "sheetHp": 6.900782903325725e+33,
+        "sheetDef": 2.5544668603854117e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 543,
+      "activeDamageSec": 483,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_iso_g7_BP-04",
+      "buildClass": "ISOLATED_FROZEN_G7",
+      "gearTier": "G7",
+      "presetId": "BP-04",
+      "provenanceClass": "ISOLATED_FROZEN_SIMULATION",
+      "realProductionStats": {
+        "rawDps": 2.9074588026029124e+34,
+        "effectiveDps": 2.011759174784929e+35,
+        "sheetHp": 1.380792214707718e+34,
+        "sheetDef": 4.135116489363133e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 183,
+      "activeDamageSec": 123,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_c09_g7_BP-04",
+      "buildClass": "POST_CONTENT09_LEGAL_G7",
+      "gearTier": "G7",
+      "presetId": "BP-04",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 2.558563746290563e+34,
+        "effectiveDps": 1.6637651614515192e+35,
+        "sheetHp": 1.2703288375311007e+34,
+        "sheetDef": 3.804307170214083e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 210,
+      "activeDamageSec": 150,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_c10_g7_BP-04",
+      "buildClass": "POST_CONTENT10_LEGAL_G7",
+      "gearTier": "G7",
+      "presetId": "BP-04",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 2.9074588026029124e+34,
+        "effectiveDps": 2.011759174784929e+35,
+        "sheetHp": 1.380792214707718e+34,
+        "sheetDef": 4.135116489363133e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 183,
+      "activeDamageSec": 123,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_g6_BP-05",
+      "buildClass": "CURRENT_LEGAL_G6",
+      "gearTier": "G6",
+      "presetId": "BP-05",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 7.631646433959159e+33,
+        "effectiveDps": 5.736399430271422e+34,
+        "sheetHp": 7.712639715481692e+33,
+        "sheetDef": 2.5544668603854117e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 559,
+      "activeDamageSec": 499,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_iso_g7_BP-05",
+      "buildClass": "ISOLATED_FROZEN_G7",
+      "gearTier": "G7",
+      "presetId": "BP-05",
+      "provenanceClass": "ISOLATED_FROZEN_SIMULATION",
+      "realProductionStats": {
+        "rawDps": 2.9074588026029124e+34,
+        "effectiveDps": 2.349374342178194e+35,
+        "sheetHp": 1.5432383576145083e+34,
+        "sheetDef": 4.135116489363133e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 183,
+      "activeDamageSec": 123,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_c09_g7_BP-05",
+      "buildClass": "POST_CONTENT09_LEGAL_G7",
+      "gearTier": "G7",
+      "presetId": "BP-05",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 2.558563746290563e+34,
+        "effectiveDps": 1.9231687085535186e+35,
+        "sheetHp": 1.4197792890053476e+34,
+        "sheetDef": 3.804307170214083e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 211,
+      "activeDamageSec": 151,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_c10_g7_BP-05",
+      "buildClass": "POST_CONTENT10_LEGAL_G7",
+      "gearTier": "G7",
+      "presetId": "BP-05",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 2.9074588026029124e+34,
+        "effectiveDps": 2.349374342178194e+35,
+        "sheetHp": 1.5432383576145083e+34,
+        "sheetDef": 4.135116489363133e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 183,
+      "activeDamageSec": 123,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_g6_BP-06",
+      "buildClass": "CURRENT_LEGAL_G6",
+      "gearTier": "G6",
+      "presetId": "BP-06",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 7.631646433959159e+33,
+        "effectiveDps": 5.202268776214157e+34,
+        "sheetHp": 7.306711309403709e+33,
+        "sheetDef": 2.5544668603854117e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 567,
+      "activeDamageSec": 507,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_iso_g7_BP-06",
+      "buildClass": "ISOLATED_FROZEN_G7",
+      "gearTier": "G7",
+      "presetId": "BP-06",
+      "provenanceClass": "ISOLATED_FROZEN_SIMULATION",
+      "realProductionStats": {
+        "rawDps": 2.9074588026029124e+34,
+        "effectiveDps": 2.1172392548187614e+35,
+        "sheetHp": 1.4620152861611133e+34,
+        "sheetDef": 4.135116489363133e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 186,
+      "activeDamageSec": 126,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_c09_g7_BP-06",
+      "buildClass": "POST_CONTENT09_LEGAL_G7",
+      "gearTier": "G7",
+      "presetId": "BP-06",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 2.558563746290563e+34,
+        "effectiveDps": 1.7440976078311004e+35,
+        "sheetHp": 1.3450540632682244e+34,
+        "sheetDef": 3.804307170214083e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 212,
+      "activeDamageSec": 152,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    },
+    {
+      "sessionId": "fb01_prod_c10_g7_BP-06",
+      "buildClass": "POST_CONTENT10_LEGAL_G7",
+      "gearTier": "G7",
+      "presetId": "BP-06",
+      "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+      "realProductionStats": {
+        "rawDps": 2.9074588026029124e+34,
+        "effectiveDps": 2.1172392548187614e+35,
+        "sheetHp": 1.4620152861611133e+34,
+        "sheetDef": 4.135116489363133e+32
+      },
+      "p5Reached": true,
+      "p5SafeguardTriggered": true,
+      "ttkSec": 186,
+      "activeDamageSec": 126,
+      "mechanismWaitSec": 60,
+      "phaseTransitionSec": 56,
+      "phasesTriggered": 5,
+      "victory": true
+    }
+  ]
+}

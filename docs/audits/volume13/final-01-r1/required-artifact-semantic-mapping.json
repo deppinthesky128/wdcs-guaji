@@ -1,0 +1,358 @@
+{
+  "gateId": "D153",
+  "generatedAt": "2026-12-24T14:43:51.667Z",
+  "mappings": [
+    {
+      "index": 1,
+      "file": "fixed-baseline-verification.json",
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 2,
+      "file": "gpt-defect-reproduction.json",
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 3,
+      "file": "acceptance-contract-schema.json",
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 4,
+      "file": "evidence-classification-registry.json",
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 5,
+      "file": "required-artifact-semantic-mapping.json",
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 6,
+      "file": "old-minimal-bundle-rejection-results.json",
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 7,
+      "file": "old-final01-artifact-rejection-results.json",
+      "gate": "D153",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 8,
+      "file": "desktop-continuous-save-lineage.json",
+      "gate": "D154",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 9,
+      "file": "mobile-continuous-save-lineage.json",
+      "gate": "D154",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 10,
+      "file": "wdcs1-checkpoint-verification.json",
+      "gate": "D154",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 11,
+      "file": "ui-state-injection-audit.json",
+      "gate": "D154",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 12,
+      "file": "pre-fb01-q11-checkpoint-manifest.json",
+      "gate": "D158",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 13,
+      "file": "three-archetype-activity-assumptions.json",
+      "gate": "D155",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 14,
+      "file": "high-efficiency-daily-economic-ledger.csv",
+      "gate": "D155",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 15,
+      "file": "standard-daily-economic-ledger.csv",
+      "gate": "D155",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 16,
+      "file": "casual-daily-economic-ledger.csv",
+      "gate": "D155",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 17,
+      "file": "actual-graduation-payment-ledger.csv",
+      "gate": "D155",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 18,
+      "file": "graduation-milestone-reconciliation.json",
+      "gate": "D155",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 19,
+      "file": "nine-resource-source-provenance.json",
+      "gate": "D155",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 20,
+      "file": "canonical-ending-registry-reconciliation.json",
+      "gate": "D156",
+      "layer": "L1_WORLDVIEW",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 21,
+      "file": "guardian-route-timeline.json",
+      "gate": "D156",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 22,
+      "file": "transcendence-longevity-route-timeline.json",
+      "gate": "D156",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 23,
+      "file": "low-resource-recovery-route-timeline.json",
+      "gate": "D156",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 24,
+      "file": "ending-reward-atomicity-results.json",
+      "gate": "D156",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "ISOLATED_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 25,
+      "file": "desktop-continuous-six-world-timeline.json",
+      "gate": "D157",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 26,
+      "file": "mobile-continuous-six-world-timeline.json",
+      "gate": "D157",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 27,
+      "file": "six-world-resource-payment-ledger.csv",
+      "gate": "D157",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 28,
+      "file": "exclusive-technique-acquisition-results.json",
+      "gate": "D157",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 29,
+      "file": "precombat-classification-source-audit.json",
+      "gate": "D158",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "ISOLATED_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 30,
+      "file": "combat-provenance-reconciliation.json",
+      "gate": "D158",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "ISOLATED_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 31,
+      "file": "fb01-complete-p5-runtime-traces.json",
+      "gate": "D158",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "ISOLATED_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 32,
+      "file": "trusted-historical-refund-reconciliation.json",
+      "gate": "D159",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "ISOLATED_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 33,
+      "file": "migration-rollback-and-idempotency-results.json",
+      "gate": "D158",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "ISOLATED_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 34,
+      "file": "b33-b34-failure-root-cause-analysis.json",
+      "gate": "D159",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "ISOLATED_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 35,
+      "file": "b33-b34-internal-measurement-ab.csv",
+      "gate": "D159",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "ISOLATED_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 36,
+      "file": "historical-regression-fingerprint-diff.json",
+      "gate": "D159",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "ISOLATED_RUNTIME",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 37,
+      "file": "raw-artifact-negative-control-results.json",
+      "gate": "D160",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 38,
+      "file": "worldview-layer-acceptance.json",
+      "gate": "D160",
+      "layer": "L1_WORLDVIEW",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 39,
+      "file": "gameplay-layer-acceptance.json",
+      "gate": "D160",
+      "layer": "L2_GAMEPLAY_UI",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 40,
+      "file": "numeric-layer-acceptance.json",
+      "gate": "D160",
+      "layer": "L3_NUMERIC_ECONOMY",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 41,
+      "file": "engineering-layer-acceptance.json",
+      "gate": "D160",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 42,
+      "file": "four-layer-acceptance-result.json",
+      "gate": "D160",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 43,
+      "file": "risk-register.json",
+      "gate": "D160",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    },
+    {
+      "index": 44,
+      "file": "artifact-manifest.json",
+      "gate": "D160",
+      "layer": "L4_ENGINEERING_SAVE_PERF",
+      "evidenceClass": "UNIT_FIXTURE",
+      "enforcedBy": "src/game/volume13/validation/v13Final01R1StrictAcceptanceContract.ts"
+    }
+  ]
+}

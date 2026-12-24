@@ -1,0 +1,10 @@
+{
+  "layer": "L2_GAMEPLAY_UI",
+  "passed": true,
+  "failures": [],
+  "desktopLineageDigest": "64179de9f89fcc49721c151484721d82f0d95c29200ea24b0de5d54cb4875e42",
+  "mobileLineageDigest": "324b07757f7f4c236bb06f90726d903a431e9a60f6f8801eaf1ced5af971ff25",
+  "preFb01Q11Sha256": "12d9b3446e1edabb824826b53a874ff146d67313a57c71e7c77fc882855b8457",
+  "desktopSixWorldActions": 56,
+  "mobileSixWorldActions": 56
+}

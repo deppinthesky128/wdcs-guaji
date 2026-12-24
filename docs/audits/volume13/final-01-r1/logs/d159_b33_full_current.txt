@@ -1,0 +1,40 @@
+B33_PERF_SUMMARY [{"benchId":"PERF-SINGLE-PET-10K","iterations":10000,"elapsedMs":7.9537,"nsPerOp":795.37,"heapDeltaBytes":-19268952},{"benchId":"PERF-THREE-PETS-10K","iterations":10000,"elapsedMs":10.3463,"nsPerOp":1034.63,"heapDeltaBytes":26554040},{"benchId":"PERF-LV41_7M-10K","iterations":10000,"elapsedMs":2.1001,"nsPerOp":210.01,"heapDeltaBytes":4265280},{"benchId":"PERF-NEAR_MAX_SAFE_INT-10K","iterations":10000,"elapsedMs":3.868,"nsPerOp":386.8,"heapDeltaBytes":-28278600},{"benchId":"PERF-DERIVED-STATS-NO-PET-1K","iterations":1000,"elapsedMs":365.5036,"nsPerOp":365503.6,"heapDeltaBytes":20592976},{"benchId":"PERF-DERIVED-STATS-WITH-PET-1K","iterations":1000,"elapsedMs":368.0269,"nsPerOp":368026.9,"heapDeltaBytes":19614632}]
+✔ B33-T1: Continuity across Lv.1-100 & Lv.99->100->101->102 smooth transition (1.3895ms)
+✔ B33-T2 & T3: 4D parameter differentiation, non-confusion & independent stageTier T1/T2/T3 (115.4691ms)
+✔ B33-T4: High-level asymptotic soft cap, strict monotonicity up to Number.MAX_SAFE_INTEGER & fail-closed guards (0.6803ms)
+✔ B33-T5: R23-R29 approved anchor verification with real pet_flame_qilin T1 builds (50.8027ms)
+✔ B33-T6 & T7: Online/Offline/UI consistency and legacy save compatibility (Lv.99 / 100 / >100 / missing stageTier) (810.4783ms)
+✖ B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants (169.4107ms)
+✔ B33-PERF: O(1) performance benchmarks (10,000x single pet, 3 pets, Lv.41.7M & MAX_SAFE_INTEGER) (762.6515ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5404.0798
+
+✖ failing tests:
+
+test at src\game\stage18_3b3_3_pet_scale_model_b.test.ts:1:17486
+✖ B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants (169.4107ms)
+  AssertionError [ERR_ASSERTION]: R28_准仙帝_Sword_QilinT1 baseline failed to kill end_quasidi_1
+  
+  false !== true
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-01-r1\src\game\stage18_3b3_3_pet_scale_model_b.test.ts:636:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

@@ -1,0 +1,29 @@
+{
+  "stage": "XIII-FINAL-01-R1",
+  "generatedAt": "2026-12-24T14:43:51.631Z",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "expected": {
+    "main": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "parentBranch": "origin/test/xiii-final-01",
+    "parentCommit": "2a5ff5e479933146a363a2661b47473c42cd6ac4",
+    "parentTree": "e74907fcf5aca10e7146db0779a70d3868e849da",
+    "implementationBranch": "test/xiii-final-01-r1"
+  },
+  "observed": {
+    "main": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "parentCommit": "2a5ff5e479933146a363a2661b47473c42cd6ac4",
+    "parentTree": "e74907fcf5aca10e7146db0779a70d3868e849da",
+    "headBranch": "test/xiii-final-01-r1",
+    "headCommit": "2a5ff5e479933146a363a2661b47473c42cd6ac4"
+  },
+  "exactMatch": true,
+  "historicalAuditDirsUntouched": {
+    "final00Exists": true,
+    "final00R1Exists": true,
+    "final01Exists": true
+  },
+  "policyFlags": {
+    "FINAL02Authorized": false,
+    "ReleaseAuthorized": false
+  }
+}

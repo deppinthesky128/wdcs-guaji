@@ -1,0 +1,84 @@
+B34_PARITY_SUMMARY []
+B34_PERF_SUMMARY [{"benchId":"PERF-RESOLVE-10K","phase":"reward_resolution","iterations":10000,"elapsedMs":18.4789,"nsPerOp":1847.89},{"benchId":"PERF-SINGLE-R29-SETTLE","phase":"batch_settlement_solve","iterations":1,"elapsedMs":0.4135,"nsPerOp":413500},{"benchId":"PERF-BATCH-100X-BD10","phase":"batch_settlement_solve","iterations":100,"elapsedMs":41.6509,"nsPerOp":416509},{"benchId":"PERF-3PETS-CATCHUP-50X","phase":"catchup_all_pets","iterations":50,"elapsedMs":111.0987,"nsPerOp":2221974},{"benchId":"PERF-MAX-SAFE-LEVEL-10X","phase":"batch_settlement_solve","iterations":10,"elapsedMs":8.9961,"nsPerOp":899610}]
+✖ B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity (30.3668ms)
+✔ B34-T2: Default 50% rule across safe Number, BigInt, string, odd, zero, negative, float, invalid string & unsafe Number (1.0307ms)
+✔ B34-T3: Independent petXpReward priority overrides default 50% without altering player xpReward (196.9627ms)
+✖ B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard) (39.3624ms)
+✖ B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses (27.7744ms)
+✔ B34-T7, T8, T9 & T10: Large bounds (1e15..MAX_PET_XP_BIGINT+1), save compat, BigInt conservation & legacy invariants (35.3739ms)
+✔ B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing (183.1095ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 4
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3189.8882
+
+✖ failing tests:
+
+test at src\game\stage18_3b3_4_pet_special_rewards.test.ts:1:3209
+✖ B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity (30.3668ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '0'
+  - '125000000000000000000'
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-01-r1\src\game\stage18_3b3_4_pet_special_rewards.test.ts:158:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '0',
+    expected: '125000000000000000000',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\stage18_3b3_4_pet_special_rewards.test.ts:1:8761
+✖ B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard) (39.3624ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at runOnlineOneKill (R:\wdcs\xiii-final-01-r1\src\game\stage18_3b3_4_pet_special_rewards.test.ts:327:12)
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-01-r1\src\game\stage18_3b3_4_pet_special_rewards.test.ts:352:19)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\stage18_3b3_4_pet_special_rewards.test.ts:1:11624
+✖ B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses (27.7744ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-01-r1\src\game\stage18_3b3_4_pet_special_rewards.test.ts:435:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

@@ -1,0 +1,35 @@
+{
+  "layer": "L1_WORLDVIEW",
+  "passed": true,
+  "failures": [],
+  "worldviewCounts": {
+    "realmsLength": 30,
+    "totalMaps": 40,
+    "reconstructedWorlds": 6,
+    "totalNodes": 560,
+    "mainlineQuests": 64,
+    "sideQuests": 80,
+    "hiddenChains": 8,
+    "hiddenEvents": 48,
+    "repeatableEvents": 40,
+    "regularMonsters": 120,
+    "bosses": 61,
+    "daos": 9,
+    "fusions": 48,
+    "authorities": 7,
+    "domains": 3,
+    "equipment": 72,
+    "techniques": 36,
+    "skills": 27,
+    "steles": 13,
+    "trueSelfTrials": 6,
+    "builds": 6,
+    "endings": 3
+  },
+  "canonicalEndings": [
+    "eternal_guardian",
+    "transcend_all_worlds",
+    "eternal_longevity"
+  ],
+  "returnToOriginInProduction": false
+}

@@ -1,0 +1,45 @@
+{
+  "gateId": "D155",
+  "generatedAt": "2026-12-24T14:43:52.924Z",
+  "worldProductionBeforeUnlock": 0,
+  "maxPassiveSlots": 3,
+  "wlMultipliersUsed": {
+    "0": 0,
+    "1": 1,
+    "2": 1.1,
+    "3": 1.2,
+    "4": 1.3,
+    "5": 1.4,
+    "6": 1.5,
+    "7": 1.6,
+    "8": 1.7,
+    "9": 1.85,
+    "10": 2
+  },
+  "archetypes": {
+    "HIGH_EFFICIENCY": {
+      "activityFactor": 1.35,
+      "firstWorldUnlockDay": 12,
+      "secondWorldUnlockDay": 18,
+      "thirdWorldUnlockDay": 24,
+      "allSixWorldsUnlockDay": 34,
+      "wlRampRatePer10Days": 1.5
+    },
+    "STANDARD": {
+      "activityFactor": 1,
+      "firstWorldUnlockDay": 16,
+      "secondWorldUnlockDay": 25,
+      "thirdWorldUnlockDay": 34,
+      "allSixWorldsUnlockDay": 48,
+      "wlRampRatePer10Days": 1.1
+    },
+    "CASUAL": {
+      "activityFactor": 0.72,
+      "firstWorldUnlockDay": 22,
+      "secondWorldUnlockDay": 35,
+      "thirdWorldUnlockDay": 48,
+      "allSixWorldsUnlockDay": 68,
+      "wlRampRatePer10Days": 0.85
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "layer": "L3_NUMERIC_ECONOMY",
+  "passed": true,
+  "failures": [],
+  "archetypeDays": {
+    "HIGH_EFFICIENCY": {
+      "mainlineDay": 21,
+      "hiddenDay": 24,
+      "deepDay": 42,
+      "fullCollectionDay": 99
+    },
+    "STANDARD": {
+      "mainlineDay": 27,
+      "hiddenDay": 31,
+      "deepDay": 54,
+      "fullCollectionDay": 127
+    },
+    "CASUAL": {
+      "mainlineDay": 36,
+      "hiddenDay": 41,
+      "deepDay": 70,
+      "fullCollectionDay": 165
+    }
+  },
+  "budgetsExactMatch": true,
+  "combatMatrixRows": 2562,
+  "worldBoss108Rows": 108,
+  "fb01RunsCount": 24
+}

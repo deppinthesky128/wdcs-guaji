@@ -1,0 +1,18 @@
+{
+  "gateId": "D156",
+  "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+  "generatedAt": "2026-12-24T14:43:52.976Z",
+  "startCheckpointSha256": "12d9b3446e1edabb824826b53a874ff146d67313a57c71e7c77fc882855b8457",
+  "endCheckpointSha256": "93504d95a66b84c8e2bb723057236c498939d8d1f2172b9eb334f25483e201a9",
+  "startAuthorityTier": "Q11",
+  "fb01ClearedLegally": true,
+  "fb01TtkSec": 614,
+  "q12EarnedLegally": true,
+  "selectedTrueEndingId": "transcend_all_worlds",
+  "trueEndingCommitOk": true,
+  "hiddenRealmsCleared": 8,
+  "e01ToE10Satisfied": true,
+  "finalConfirmedEndingId": "eternal_longevity",
+  "finalCommitOk": true,
+  "guardianUpgradeDeltaVerified": true
+}

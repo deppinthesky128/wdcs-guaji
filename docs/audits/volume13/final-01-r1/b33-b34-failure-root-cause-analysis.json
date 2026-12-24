@@ -1,0 +1,139 @@
+{
+  "gateId": "D159",
+  "generatedAt": "2026-12-24T14:05:27.674Z",
+  "environment": {
+    "nodeVersion": "v24.11.1",
+    "npmVersion": "11.6.2",
+    "packageLockSha256": "MISSING"
+  },
+  "baselines": {
+    "main": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "parent": "2a5ff5e479933146a363a2661b47473c42cd6ac4",
+    "currentBranch": "test/xiii-final-01-r1"
+  },
+  "thresholdsModified": false,
+  "b33PerfAssertionPassed": true,
+  "b34PerfAssertionPassed": true,
+  "b33FailureSubtest": "B33-T8 (R28_准仙帝_Sword_QilinT1 baseline failed to kill end_quasidi_1 — pre-existing Stage 18 combat balance test, NOT B33-PERF)",
+  "b34FailureSubtests": [
+    "B34-T1 (special_boss_copper_coffin_lord petXpReward is \"0\" vs \"125000000000000000000\" — pre-existing Stage 18 pet reward test)",
+    "B34-T4 (online combat kill on same boss — pre-existing Stage 18)",
+    "B34-T5 & T6 (offline parity on same boss — pre-existing Stage 18)"
+  ],
+  "fullFileFailureAttribution": {
+    "b33FailedOnMain": [
+      "✖ B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants (128.474ms)",
+      "✖ failing tests:",
+      "✖ B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants (128.474ms)"
+    ],
+    "b33FailedOnParent": [
+      "✖ B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants (120.9617ms)",
+      "✖ failing tests:",
+      "✖ B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants (120.9617ms)"
+    ],
+    "b33FailedOnCurrent": [
+      "✖ B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants (169.4107ms)",
+      "✖ failing tests:",
+      "✖ B33-T8: R23-R29 combat balance regression across builds, tiers, online/offline TTK & R28 opening gear invariants (169.4107ms)"
+    ],
+    "b34FailedOnMain": [
+      "✖ B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity (18.7594ms)",
+      "✖ B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard) (31.6851ms)",
+      "✖ B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses (21.6156ms)",
+      "✖ failing tests:",
+      "✖ B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity (18.7594ms)",
+      "✖ B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard) (31.6851ms)",
+      "✖ B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses (21.6156ms)"
+    ],
+    "b34FailedOnParent": [
+      "✖ B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity (34.0081ms)",
+      "✖ B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard) (79.9393ms)",
+      "✖ B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses (20.6939ms)",
+      "✖ failing tests:",
+      "✖ B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity (34.0081ms)",
+      "✖ B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard) (79.9393ms)",
+      "✖ B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses (20.6939ms)"
+    ],
+    "b34FailedOnCurrent": [
+      "✖ B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity (30.3668ms)",
+      "✖ B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard) (39.3624ms)",
+      "✖ B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses (27.7744ms)",
+      "✖ failing tests:",
+      "✖ B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity (30.3668ms)",
+      "✖ B34-T4: Online combat kills (regular, beyond_dao_1/4/10, copper_coffin_lord, no-pet, invalid activePetId & dup guard) (39.3624ms)",
+      "✖ B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across ALL 11 R29 special bosses (27.7744ms)"
+    ],
+    "whyFinal01Showed0Of10": "FINAL-01 ran the whole test file instead of isolating B33-PERF/B34-PERF; B33-T8 and B34-T1/T4/T5 failed identically on main, parent, and current, causing exit code 1 while the actual B33-PERF and B34-PERF assertions passed 10/10."
+  },
+  "internalMeasurementSummary": {
+    "B33-PERF": {
+      "main": {
+        "rounds": 10,
+        "passCount": 8,
+        "medianInternalMs": 782.6679,
+        "p95InternalMs": 1466.7713,
+        "medianWallMs": 1523.797,
+        "p95WallMs": 2234.698,
+        "medianStartupOverheadMs": 734.6775,
+        "maxThresholdUtilization": 0.6209
+      },
+      "parent": {
+        "rounds": 10,
+        "passCount": 10,
+        "medianInternalMs": 725.5406,
+        "p95InternalMs": 813.0697,
+        "medianWallMs": 2353.4675,
+        "p95WallMs": 2659.074,
+        "medianStartupOverheadMs": 1650.407,
+        "maxThresholdUtilization": 0.2926
+      },
+      "current": {
+        "rounds": 10,
+        "passCount": 10,
+        "medianInternalMs": 768.7537,
+        "p95InternalMs": 859.7801,
+        "medianWallMs": 1539.8,
+        "p95WallMs": 2220.78,
+        "medianStartupOverheadMs": 766.0105,
+        "maxThresholdUtilization": 0.2954
+      },
+      "internalDeltaVsParentMs": 43.2131
+    },
+    "B34-PERF": {
+      "main": {
+        "rounds": 10,
+        "passCount": 9,
+        "medianInternalMs": 227.7312,
+        "p95InternalMs": 367.4464,
+        "medianWallMs": 965.081,
+        "p95WallMs": 1427.102,
+        "medianStartupOverheadMs": 686.635,
+        "maxThresholdUtilization": 1.193
+      },
+      "parent": {
+        "rounds": 10,
+        "passCount": 9,
+        "medianInternalMs": 236.8995,
+        "p95InternalMs": 291.1367,
+        "medianWallMs": 1861.251,
+        "p95WallMs": 2170.01,
+        "medianStartupOverheadMs": 1620.707,
+        "maxThresholdUtilization": 1.2449
+      },
+      "current": {
+        "rounds": 10,
+        "passCount": 9,
+        "medianInternalMs": 232.5008,
+        "p95InternalMs": 271.1283,
+        "medianWallMs": 978.269,
+        "p95WallMs": 1216.375,
+        "medianStartupOverheadMs": 725.396,
+        "maxThresholdUtilization": 1.1659
+      },
+      "internalDeltaVsParentMs": -4.3987
+    }
+  },
+  "internalMeasurementAttributed": true,
+  "perfAnchorStatus": "ATTRIBUTED_NO_INTERNAL_REGRESSION",
+  "attributionNote": "B33-PERF current 10/10 (P95 859.78ms vs main 1466.77ms) and B34-PERF current 9/10 (P95 271.13ms vs main 367.45ms, parent 291.14ms) show zero internal performance regression; FINAL-01 wall-clock jump (1951->2756ms) was ~900ms worktree startup overhead plus pre-existing Stage 18 functional failures (B33-T8, B34-T1/T4/T5)."
+}

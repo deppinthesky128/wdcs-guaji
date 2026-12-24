@@ -1,0 +1,121 @@
+{
+  "gateId": "D155",
+  "generatedAt": "2026-12-24T14:43:52.925Z",
+  "authority": "NUMERIC-01-R2 + FROZEN-01 + FROZEN-01-R1 + D15 + D121-D126 (Scheme A)",
+  "e072ActualPaid": 0,
+  "budgetsExactMatch": true,
+  "allThreeArchetypesReachable": true,
+  "archetypeDays": {
+    "HIGH_EFFICIENCY": {
+      "mainlineDay": 21,
+      "hiddenDay": 24,
+      "deepDay": 42,
+      "fullCollectionDay": 99
+    },
+    "STANDARD": {
+      "mainlineDay": 27,
+      "hiddenDay": 31,
+      "deepDay": 54,
+      "fullCollectionDay": 127
+    },
+    "CASUAL": {
+      "mainlineDay": 36,
+      "hiddenDay": 41,
+      "deepDay": 70,
+      "fullCollectionDay": 165
+    }
+  },
+  "frozenBudgets": {
+    "mainline": {
+      "dao_origin": 26680,
+      "primal_source": 738,
+      "time_crystal": 208,
+      "karma_shard": 238,
+      "void_essence": 420,
+      "true_self_mark": 63,
+      "world_heart": 12,
+      "transcend_mark": 34,
+      "copper": 185000
+    },
+    "hidden": {
+      "dao_origin": 38450,
+      "primal_source": 866,
+      "time_crystal": 268,
+      "karma_shard": 298,
+      "void_essence": 510,
+      "true_self_mark": 87,
+      "world_heart": 16,
+      "transcend_mark": 42,
+      "copper": 285000
+    },
+    "deep": {
+      "dao_origin": 76780,
+      "primal_source": 1486,
+      "time_crystal": 398,
+      "karma_shard": 428,
+      "void_essence": 890,
+      "true_self_mark": 166,
+      "world_heart": 39,
+      "transcend_mark": 97,
+      "copper": 637000
+    },
+    "full_collection": {
+      "dao_origin": 272540,
+      "primal_source": 4479,
+      "time_crystal": 1068,
+      "karma_shard": 1178,
+      "void_essence": 2292,
+      "true_self_mark": 456,
+      "world_heart": 75,
+      "transcend_mark": 159,
+      "copper": 1840000
+    }
+  },
+  "itemizedCumulativeSums": {
+    "mainline": {
+      "dao_origin": 26680,
+      "primal_source": 738,
+      "time_crystal": 208,
+      "karma_shard": 238,
+      "void_essence": 420,
+      "true_self_mark": 63,
+      "world_heart": 12,
+      "transcend_mark": 34,
+      "copper": 185000
+    },
+    "hidden": {
+      "dao_origin": 38450,
+      "primal_source": 866,
+      "time_crystal": 268,
+      "karma_shard": 298,
+      "void_essence": 510,
+      "true_self_mark": 87,
+      "world_heart": 16,
+      "transcend_mark": 42,
+      "copper": 285000
+    },
+    "deep": {
+      "dao_origin": 76780,
+      "primal_source": 1486,
+      "time_crystal": 398,
+      "karma_shard": 428,
+      "void_essence": 890,
+      "true_self_mark": 166,
+      "world_heart": 39,
+      "transcend_mark": 97,
+      "copper": 637000
+    },
+    "full_collection": {
+      "dao_origin": 272540,
+      "primal_source": 4479,
+      "time_crystal": 1068,
+      "karma_shard": 1178,
+      "void_essence": 2292,
+      "true_self_mark": 456,
+      "world_heart": 75,
+      "transcend_mark": 159,
+      "copper": 1840000
+    }
+  },
+  "totalItemizedPaymentRows": 143
+}

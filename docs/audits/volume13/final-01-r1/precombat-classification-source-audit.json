@@ -1,0 +1,16 @@
+{
+  "gateId": "D158",
+  "generatedAt": "2026-12-24T14:43:53.865Z",
+  "independentOfOutcome": true,
+  "postHocReclassificationDetected": false,
+  "classificationInputFields": [
+    "bossId",
+    "cohort"
+  ],
+  "excludedOutcomeFields": [
+    "victory",
+    "ttkSec",
+    "totalDamageDealt"
+  ],
+  "verifiedRows": 2562
+}

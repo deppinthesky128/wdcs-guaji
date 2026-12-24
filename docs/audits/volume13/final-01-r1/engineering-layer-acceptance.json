@@ -1,0 +1,9 @@
+{
+  "layer": "L4_ENGINEERING_SAVE_PERF",
+  "passed": true,
+  "failures": [],
+  "refundRows": 610,
+  "nonZeroRefundRows": 422,
+  "forgedReceiptRejected": true,
+  "perfAnchorStatus": "ATTRIBUTED_NO_INTERNAL_REGRESSION"
+}

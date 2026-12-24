@@ -1,0 +1,31 @@
+{
+  "gateId": "D156",
+  "generatedAt": "2026-12-24T14:43:52.998Z",
+  "cases": {
+    "zeroToGuardian": {
+      "ok": true,
+      "delta": 2,
+      "cumulativeAfter": 2
+    },
+    "zeroToTrue": {
+      "ok": true,
+      "delta": 4,
+      "cumulativeAfter": 4
+    },
+    "guardianToTrueUpgrade": {
+      "ok": true,
+      "delta": 2,
+      "cumulativeAfter": 4
+    },
+    "repeatTrueZeroDelta": {
+      "rewardMinted": false,
+      "delta": 0
+    },
+    "saveFailureAtomicRollback": {
+      "ok": false,
+      "status": "ROLLED_BACK",
+      "stateUnchanged": true
+    }
+  },
+  "allPassed": true
+}

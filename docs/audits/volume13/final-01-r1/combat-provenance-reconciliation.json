@@ -1,0 +1,19 @@
+{
+  "gateId": "D158",
+  "generatedAt": "2026-12-24T14:43:53.866Z",
+  "open2562Rows": 2562,
+  "worldBoss108Rows": 108,
+  "worldBoss108MonotonicAllPassed": true,
+  "fb01RunsCount": 24,
+  "fb01CanonicalBuildClasses": [
+    "CURRENT_LEGAL_G6",
+    "ISOLATED_FROZEN_G7",
+    "POST_CONTENT09_LEGAL_G7",
+    "POST_CONTENT10_LEGAL_G7"
+  ],
+  "supportingCsvs": [
+    "combat-matrix-2562.csv",
+    "world-boss-108.csv",
+    "fb01-runs-24.csv"
+  ]
+}

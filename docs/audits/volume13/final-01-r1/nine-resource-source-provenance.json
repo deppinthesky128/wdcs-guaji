@@ -1,0 +1,140 @@
+{
+  "gateId": "D155",
+  "generatedAt": "2026-12-24T14:43:52.925Z",
+  "resources": [
+    {
+      "resourceId": "dao_origin",
+      "nonWorldSources": [
+        "mainline_maps_32",
+        "hidden_realms_8",
+        "repeatable_events_40",
+        "true_self_trials_6"
+      ],
+      "worldProductionSources": [
+        {
+          "worldId": "RW01",
+          "baseDailyYield": 180
+        },
+        {
+          "worldId": "RW04",
+          "baseDailyYield": 100
+        }
+      ]
+    },
+    {
+      "resourceId": "primal_source",
+      "nonWorldSources": [
+        "mainline_maps_32",
+        "hidden_realms_8",
+        "repeatable_events_40",
+        "true_self_trials_6"
+      ],
+      "worldProductionSources": [
+        {
+          "worldId": "RW05",
+          "baseDailyYield": 8
+        }
+      ]
+    },
+    {
+      "resourceId": "time_crystal",
+      "nonWorldSources": [
+        "mainline_maps_32",
+        "hidden_realms_8",
+        "repeatable_events_40",
+        "true_self_trials_6"
+      ],
+      "worldProductionSources": [
+        {
+          "worldId": "RW03",
+          "baseDailyYield": 20
+        }
+      ]
+    },
+    {
+      "resourceId": "karma_shard",
+      "nonWorldSources": [
+        "mainline_maps_32",
+        "hidden_realms_8",
+        "repeatable_events_40",
+        "true_self_trials_6"
+      ],
+      "worldProductionSources": [
+        {
+          "worldId": "RW03",
+          "baseDailyYield": 20
+        }
+      ]
+    },
+    {
+      "resourceId": "void_essence",
+      "nonWorldSources": [
+        "mainline_maps_32",
+        "hidden_realms_8",
+        "repeatable_events_40",
+        "true_self_trials_6"
+      ],
+      "worldProductionSources": [
+        {
+          "worldId": "RW02",
+          "baseDailyYield": 30
+        }
+      ]
+    },
+    {
+      "resourceId": "true_self_mark",
+      "nonWorldSources": [
+        "mainline_maps_32",
+        "hidden_realms_8",
+        "repeatable_events_40",
+        "true_self_trials_6"
+      ],
+      "worldProductionSources": [
+        {
+          "worldId": "RW04",
+          "baseDailyYield": 2
+        }
+      ]
+    },
+    {
+      "resourceId": "world_heart",
+      "nonWorldSources": [
+        "mainline_maps_32",
+        "hidden_realms_8",
+        "repeatable_events_40",
+        "true_self_trials_6"
+      ],
+      "worldProductionSources": [
+        {
+          "worldId": "RW06",
+          "baseDailyYield": 1
+        }
+      ]
+    },
+    {
+      "resourceId": "transcend_mark",
+      "nonWorldSources": [
+        "mainline_maps_32",
+        "hidden_realms_8",
+        "repeatable_events_40",
+        "true_self_trials_6"
+      ],
+      "worldProductionSources": [
+        {
+          "worldId": "RW06",
+          "baseDailyYield": 1
+        }
+      ]
+    },
+    {
+      "resourceId": "copper",
+      "nonWorldSources": [
+        "mainline_maps_32",
+        "hidden_realms_8",
+        "repeatable_events_40",
+        "true_self_trials_6"
+      ],
+      "worldProductionSources": []
+    }
+  ]
+}

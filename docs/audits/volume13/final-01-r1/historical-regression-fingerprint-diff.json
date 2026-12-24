@@ -1,0 +1,18 @@
+{
+  "gateId": "D159",
+  "generatedAt": "2026-12-24T14:43:54.066Z",
+  "baselines": {
+    "main": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "parent": "2a5ff5e479933146a363a2661b47473c42cd6ac4",
+    "currentBranch": "test/xiii-final-01-r1"
+  },
+  "b33FailureSubtestsIdenticalAcrossAll3Baselines": true,
+  "b34FailureSubtestsIdenticalAcrossAll3Baselines": true,
+  "b33PreExistingFailure": "B33-T8",
+  "b34PreExistingFailures": [
+    "B34-T1",
+    "B34-T4",
+    "B34-T5 & T6"
+  ],
+  "v13IntroducedHistoricalRegressions": 0
+}

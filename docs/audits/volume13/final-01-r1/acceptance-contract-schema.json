@@ -1,0 +1,99 @@
+{
+  "gateId": "D153",
+  "generatedAt": "2026-12-24T14:43:51.666Z",
+  "evidenceClasses": [
+    "UNIT_FIXTURE",
+    "ISOLATED_RUNTIME",
+    "CONTINUOUS_PLAYER_RUNTIME"
+  ],
+  "canonicalRegistries": {
+    "resources": [
+      "dao_origin",
+      "primal_source",
+      "time_crystal",
+      "karma_shard",
+      "void_essence",
+      "true_self_mark",
+      "world_heart",
+      "transcend_mark",
+      "copper"
+    ],
+    "officialEndings": [
+      "eternal_guardian",
+      "transcend_all_worlds",
+      "eternal_longevity"
+    ],
+    "forbiddenEndings": [
+      "return_to_origin"
+    ],
+    "reconstructedWorlds": [
+      "RW01",
+      "RW02",
+      "RW03",
+      "RW04",
+      "RW05",
+      "RW06"
+    ],
+    "exclusiveTechniques": [
+      "TECH-04",
+      "TECH-08",
+      "TECH-12",
+      "TECH-16",
+      "TECH-20",
+      "TECH-24"
+    ],
+    "fb01BuildClasses": [
+      "CURRENT_LEGAL_G6",
+      "ISOLATED_FROZEN_G7",
+      "POST_CONTENT09_LEGAL_G7",
+      "POST_CONTENT10_LEGAL_G7"
+    ]
+  },
+  "requiredArtifactsCount": 44,
+  "requiredArtifacts": [
+    "fixed-baseline-verification.json",
+    "gpt-defect-reproduction.json",
+    "acceptance-contract-schema.json",
+    "evidence-classification-registry.json",
+    "required-artifact-semantic-mapping.json",
+    "old-minimal-bundle-rejection-results.json",
+    "old-final01-artifact-rejection-results.json",
+    "desktop-continuous-save-lineage.json",
+    "mobile-continuous-save-lineage.json",
+    "wdcs1-checkpoint-verification.json",
+    "ui-state-injection-audit.json",
+    "pre-fb01-q11-checkpoint-manifest.json",
+    "three-archetype-activity-assumptions.json",
+    "high-efficiency-daily-economic-ledger.csv",
+    "standard-daily-economic-ledger.csv",
+    "casual-daily-economic-ledger.csv",
+    "actual-graduation-payment-ledger.csv",
+    "graduation-milestone-reconciliation.json",
+    "nine-resource-source-provenance.json",
+    "canonical-ending-registry-reconciliation.json",
+    "guardian-route-timeline.json",
+    "transcendence-longevity-route-timeline.json",
+    "low-resource-recovery-route-timeline.json",
+    "ending-reward-atomicity-results.json",
+    "desktop-continuous-six-world-timeline.json",
+    "mobile-continuous-six-world-timeline.json",
+    "six-world-resource-payment-ledger.csv",
+    "exclusive-technique-acquisition-results.json",
+    "precombat-classification-source-audit.json",
+    "combat-provenance-reconciliation.json",
+    "fb01-complete-p5-runtime-traces.json",
+    "trusted-historical-refund-reconciliation.json",
+    "migration-rollback-and-idempotency-results.json",
+    "b33-b34-failure-root-cause-analysis.json",
+    "b33-b34-internal-measurement-ab.csv",
+    "historical-regression-fingerprint-diff.json",
+    "raw-artifact-negative-control-results.json",
+    "worldview-layer-acceptance.json",
+    "gameplay-layer-acceptance.json",
+    "numeric-layer-acceptance.json",
+    "engineering-layer-acceptance.json",
+    "four-layer-acceptance-result.json",
+    "risk-register.json",
+    "artifact-manifest.json"
+  ]
+}

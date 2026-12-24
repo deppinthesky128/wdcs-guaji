@@ -1,0 +1,9 @@
+{
+  "gateId": "D158",
+  "generatedAt": "2026-12-24T14:43:54.065Z",
+  "totalRefundRows": 610,
+  "nonZeroRefundRows": 422,
+  "forgedReceiptRejected": true,
+  "ledgerFile": "trusted-refund-ledger.csv",
+  "trustedHistoricalReceiptsVerified": true
+}

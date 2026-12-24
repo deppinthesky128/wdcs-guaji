@@ -1,0 +1,50 @@
+{
+  "stage": "XIII-FINAL-01-R1",
+  "wp": "WP-00",
+  "generatedAt": "2026-12-24T14:43:51.666Z",
+  "reproducedDefects": {
+    "A_D146_DailySim": {
+      "reproduced": true,
+      "sourceFile": "docs/audits/volume13/final-01/d146-daily-three-slot-nine-resource-simulation.csv",
+      "evidence": "180 single-player rows, constant daily income, active_slots=3 on day 1, HIDDEN_GRADUATION_DELTA paid day 6 before MAINLINE_GRADUATION day 24."
+    },
+    "B_D148_ReturnToOrigin": {
+      "reproduced": true,
+      "sourceFile": "docs/audits/volume13/final-01/d148-hidden-realms-and-three-endings.json",
+      "returnToOriginMatchesInSrc": 0,
+      "classification": "AUDIT_EXPORT_DEFECT_ONLY",
+      "canonicalProductionEndings": [
+        "eternal_guardian",
+        "transcend_all_worlds",
+        "eternal_longevity"
+      ]
+    },
+    "C_D149_SixWorldInjectionAndTechFallback": {
+      "reproduced": true,
+      "sourceFile": "scripts/run_xiii_final_01_six_world_ui_e2e.ts",
+      "evidence": "Seeded artificial currencies (60000 dao_origin etc.) & L2 steles, read wrong property exclusiveTechniqueIds instead of claimedWorldTechniqueIds, falling back to worldEvolutionLevel >= 1."
+    },
+    "D_D151_B33B34WholeFileFailure": {
+      "reproduced": true,
+      "sourceFile": "docs/audits/volume13/final-01/d151-b33-b34-10round-alternating-ab.csv",
+      "evidence": "Ran whole test files where pre-existing Stage 18 B33-T8 and B34-T1/T4/T5 fail identically on main/parent/current; wall-clock jump 1951->2756ms driven by worktree process startup overhead."
+    },
+    "E_D152_MinimalBundlePermissiveness": {
+      "reproduced": true,
+      "sourceFile": "src/game/stage_xiii_final_01.test.ts",
+      "oldMinimalRejectedUnderNewContract": true,
+      "rejectionCodes": [
+        "ERR_SINGLE_OR_INCOMPLETE_RESOURCE_LEDGER",
+        "ERR_SYNTHETIC_BOSS_ID",
+        "ERR_INVALID_FB01_BUILD_CLASS",
+        "ERR_DUPLICATE_WORLD_BOSS_COMBO",
+        "ERR_SIX_WORLD_TIMELINE_TOO_SHORT",
+        "ERR_SHARED_DUAL_END_OBJECT",
+        "ERR_ROUTE_A_WRONG_ENDING",
+        "ERR_FORBIDDEN_ENDING_RETURN_TO_ORIGIN",
+        "ERR_BULK_BUDGET_DEDUCTION_SHORTCUT",
+        "ERR_DAY1_THREE_SLOTS_BEFORE_UNLOCK"
+      ]
+    }
+  }
+}

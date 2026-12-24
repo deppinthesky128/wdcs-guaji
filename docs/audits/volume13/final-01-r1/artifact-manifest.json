@@ -1,0 +1,319 @@
+{
+  "stage": "XIII-FINAL-01-R1",
+  "generatedAt": "2026-12-24T14:43:54.406Z",
+  "selfHashExcluded": true,
+  "requiredCanonicalCount": 44,
+  "totalFilesHashed": 62,
+  "files": [
+    {
+      "path": "acceptance-contract-schema.json",
+      "bytes": 3016,
+      "sha256": "e3c4c5d7087a7b0c6313d5de6b75d73ba5bda13ba09ced6461cc7b82bad20958"
+    },
+    {
+      "path": "actual-graduation-payment-ledger.csv",
+      "bytes": 20097,
+      "sha256": "7d1117265ef9e3b9a543a9fa33adf988b7d8957028c3881bcc6ea13106e2543f"
+    },
+    {
+      "path": "b33-b34-failure-root-cause-analysis.json",
+      "bytes": 7167,
+      "sha256": "5d17a627abd76a37f7f2a1efe57564a1e1f4ec031a26e0521f577d1828e9c26b"
+    },
+    {
+      "path": "b33-b34-internal-measurement-ab.csv",
+      "bytes": 8840,
+      "sha256": "de2e1e74be9a80cfe95f0f7ca3abf98a1cf76e7cdd39037502503b0f94a59ab7"
+    },
+    {
+      "path": "canonical-ending-registry-reconciliation.json",
+      "bytes": 1283,
+      "sha256": "ce978d0d64ea277854ea8ee66567c3cb3013d3c09b157bcbca92759973ebd1d6"
+    },
+    {
+      "path": "casual-daily-economic-ledger.csv",
+      "bytes": 15399,
+      "sha256": "81333713c9b98415f2a2bb19cc8ec6a84384212ee8e97982b68dd399af1e04ba"
+    },
+    {
+      "path": "checkpoints/d154_pre_fb01_q11_wdcs1.txt",
+      "bytes": 346240,
+      "sha256": "12d9b3446e1edabb824826b53a874ff146d67313a57c71e7c77fc882855b8457"
+    },
+    {
+      "path": "checkpoints/d156_route_a_guardian_end_wdcs1.txt",
+      "bytes": 346285,
+      "sha256": "a9968f25d2870c1c543612b7d66a606f275125c9e85daa59d25e3d20e2ef4cba"
+    },
+    {
+      "path": "checkpoints/d156_route_b_longevity_end_wdcs1.txt",
+      "bytes": 347345,
+      "sha256": "93504d95a66b84c8e2bb723057236c498939d8d1f2172b9eb334f25483e201a9"
+    },
+    {
+      "path": "checkpoints/d157_desktop_continuous_six_world_final_wdcs1.txt",
+      "bytes": 368954,
+      "sha256": "db95299ae2711703376f12fe934c498321747664a67ce426722db43733b992be"
+    },
+    {
+      "path": "checkpoints/d157_mobile_continuous_six_world_final_wdcs1.txt",
+      "bytes": 368966,
+      "sha256": "0ea7ffd40e1d60d3752f09590ecb1372aa1e6fd78ad160489be4d3835630854a"
+    },
+    {
+      "path": "combat-matrix-2562.csv",
+      "bytes": 117902,
+      "sha256": "094cb8615a0abe287f2a2c1126a7abe57c62f63f2e859596f00c8faa6748abd0"
+    },
+    {
+      "path": "combat-provenance-reconciliation.json",
+      "bytes": 439,
+      "sha256": "076aa3c17b5f73448ed4a8a8d53b5a648e2fdc34501712258ed738ff72df5743"
+    },
+    {
+      "path": "desktop-continuous-save-lineage.json",
+      "bytes": 4747,
+      "sha256": "3e411ce569eaafc5aa3154d70ee1e9204e37e11ced31842c41496f5374e3ac1d"
+    },
+    {
+      "path": "desktop-continuous-six-world-timeline.json",
+      "bytes": 48151,
+      "sha256": "a4b85e0e440c470cc5982a2124d79dad1ec9686f5a8c4f52873f4468b301eca3"
+    },
+    {
+      "path": "ending-reward-atomicity-results.json",
+      "bytes": 594,
+      "sha256": "04f6c4a632cc405fb4170e0dd601f4fb3da429e32fa97f7872749982d1cbf0fb"
+    },
+    {
+      "path": "engineering-layer-acceptance.json",
+      "bytes": 219,
+      "sha256": "a21566244857456544e6b9530fa5242399a5888f03d29fafefce265e0fe84051"
+    },
+    {
+      "path": "evidence-classification-registry.json",
+      "bytes": 7064,
+      "sha256": "73a7fb230576bae107199b323f7cb987dbe90e4a746542a44afcef316ee17eac"
+    },
+    {
+      "path": "exclusive-technique-acquisition-results.json",
+      "bytes": 4635,
+      "sha256": "ff0190e72ab6c3ee192ec400a962226968cf7c508ba025add2b5b21dd37141ec"
+    },
+    {
+      "path": "fb01-complete-p5-runtime-traces.json",
+      "bytes": 15580,
+      "sha256": "502684d50ef88f3d5f98dc5ba61f45508eef9c29d0bdc6e0a248f030c66fd30e"
+    },
+    {
+      "path": "fb01-runs-24.csv",
+      "bytes": 3907,
+      "sha256": "1cde25a02a5032d37205f3f4ee7998d47229f1b84af53e0db06685ce3be90034"
+    },
+    {
+      "path": "fixed-baseline-verification.json",
+      "bytes": 968,
+      "sha256": "de3a538197cd5368cc248d4e2e77197cfb44084948b91e6008140349c7d79fcc"
+    },
+    {
+      "path": "four-layer-acceptance-result.json",
+      "bytes": 705,
+      "sha256": "58a6aa8a2815974b1fc2f1a8b9eff7791973f3ce4817ed3f92ac4291e5042c25"
+    },
+    {
+      "path": "gameplay-layer-acceptance.json",
+      "bytes": 408,
+      "sha256": "5bb6ee12ff7c6c57671966c7b8e6c98a6acfbfb82a611ea8558031039ef78cb8"
+    },
+    {
+      "path": "gpt-defect-reproduction.json",
+      "bytes": 2210,
+      "sha256": "b9ccd6fda6d76c0eb3447cd0d01739fc0eb754f1b03b798969ef46e81ceae3b1"
+    },
+    {
+      "path": "graduation-milestone-reconciliation.json",
+      "bytes": 2879,
+      "sha256": "d39ba6e1f17a234d38a321793fab848d7302e0ec6c1103dd5a19d24c9cba60ca"
+    },
+    {
+      "path": "guardian-route-timeline.json",
+      "bytes": 663,
+      "sha256": "d693b4ca1ac31cbab0015e531e4f07fce5b0a5065c9b4a5315b202f0db0b206c"
+    },
+    {
+      "path": "high-efficiency-daily-economic-ledger.csv",
+      "bytes": 10762,
+      "sha256": "868701b147722a87136d5f9256a5951ac533797e36ff7e2d0202c497ce719bc2"
+    },
+    {
+      "path": "historical-regression-fingerprint-diff.json",
+      "bytes": 526,
+      "sha256": "00655a402b51ff0666a57a18a2f04b19250123f7ffb9e1a9ee72794ac461e8dc"
+    },
+    {
+      "path": "logs/d159_b33_full_current.txt",
+      "bytes": 2650,
+      "sha256": "ab4c862524dabd99d00d8c2c64c1b0c318f473f886d654ac4fc5c61bd73f5746"
+    },
+    {
+      "path": "logs/d159_b34_full_current.txt",
+      "bytes": 4485,
+      "sha256": "6163b78b1df41708a6f718830d35c189744cd9379dd8792fb69a6bcc79e0522d"
+    },
+    {
+      "path": "logs/wp10_current_gates.txt",
+      "bytes": 113892,
+      "sha256": "e6c01feefc0d1c77bd33e7f7be865b2c38eede0958ab0cfc980e34831f048137"
+    },
+    {
+      "path": "logs/wp10_historical_baselines.txt",
+      "bytes": 756,
+      "sha256": "ccbdee40674146e1c3c9ad616949ca1d43d1d4370e9017b4e4b7386e8cbd7e7b"
+    },
+    {
+      "path": "logs/wp10_save_safety.txt",
+      "bytes": 5598,
+      "sha256": "dede9aeefa5ccd8496bd905e3c08e2d18de818c03c8ce78510c25aeac47b5845"
+    },
+    {
+      "path": "logs/wp10_tsc_full.txt",
+      "bytes": 556,
+      "sha256": "59fcadc52b258afc6eae4711895e82910d2fd542382d0df3827e440ff0fc5043"
+    },
+    {
+      "path": "logs/wp10_v13_gates.txt",
+      "bytes": 490014,
+      "sha256": "f8e1694eca6b660747cc8beb9784c3c1543c03a89834d7f58133f8a61aeb984f"
+    },
+    {
+      "path": "logs/wp10_vite_build.txt",
+      "bytes": 3136,
+      "sha256": "ea373278f75c9c35e12639ca14f16c10b434d99af1e4d4f6a3f0cba705c9d855"
+    },
+    {
+      "path": "low-resource-recovery-route-timeline.json",
+      "bytes": 521,
+      "sha256": "1c624b46a596ed0654dbbc879a710bf356f9134ab2967bd2604827c07fa81fa8"
+    },
+    {
+      "path": "migration-rollback-and-idempotency-results.json",
+      "bytes": 358,
+      "sha256": "ebcedc13dd9d702f95964befa8ac02afcd96a85bea58fe869d4f10823fd7b3e8"
+    },
+    {
+      "path": "mobile-continuous-save-lineage.json",
+      "bytes": 4728,
+      "sha256": "9e31c13a902faad86713ddf4d20cdadb942c37f4ce2077ca0a60e32b3b8f4182"
+    },
+    {
+      "path": "mobile-continuous-six-world-timeline.json",
+      "bytes": 48092,
+      "sha256": "fc4c3d9a3a43ccbefee1175e53307e5553aadfb40ae9c32f730d9d7925be2752"
+    },
+    {
+      "path": "nine-resource-source-provenance.json",
+      "bytes": 2983,
+      "sha256": "04a40a8574eaaafe4dfc75260f02a5833bc6a9cf2d47e5b1efe38439ebab7c71"
+    },
+    {
+      "path": "numeric-layer-acceptance.json",
+      "bytes": 583,
+      "sha256": "83062b4839cdc4b6eb0fcd8231f076e61e91dd589fad2b4d3aa872283aaf17d1"
+    },
+    {
+      "path": "old-final01-artifact-rejection-results.json",
+      "bytes": 419,
+      "sha256": "0016353294f3188920f3d66a8506c83a03942ea152f73bb22061190655cc98b0"
+    },
+    {
+      "path": "old-minimal-bundle-rejection-results.json",
+      "bytes": 608,
+      "sha256": "4339c5c303e178f8caf4005fac72f219ebf8b069cdadfa71045be0f539819395"
+    },
+    {
+      "path": "pre-fb01-q11-checkpoint-manifest.json",
+      "bytes": 400,
+      "sha256": "1de84a8d0a0d24a5a99437148bfc6e1ab0aeaaedea5368b311c95212cc4dc93c"
+    },
+    {
+      "path": "precombat-classification-source-audit.json",
+      "bytes": 319,
+      "sha256": "fd66184db838a23394d44c38fb98fd9582e3580048a3a3ad5723f69b907d4ab8"
+    },
+    {
+      "path": "raw-artifact-negative-control-results.json",
+      "bytes": 57381,
+      "sha256": "e5cfdffddd3f360a12eb17add0f155636cd5e30eb932559bee125ff8a28abed1"
+    },
+    {
+      "path": "required-artifact-semantic-mapping.json",
+      "bytes": 12521,
+      "sha256": "705ea0efa736976a5750f40a0b24025816a4b6271a0a11593671091da153abef"
+    },
+    {
+      "path": "risk-register.json",
+      "bytes": 787,
+      "sha256": "6acebf0558b27d4f6c5a0110d7fe4e57a6d4bc5e9efd5d1099ba5cffb0fa7fd7"
+    },
+    {
+      "path": "screenshots/d157_desktop_continuous_all6_wl2.png",
+      "bytes": 292594,
+      "sha256": "86c5da331dde37f9972a2e76f95f97a6bd216565dafbdef8f3d7771636dfc505"
+    },
+    {
+      "path": "screenshots/d157_mobile_continuous_all6_wl2.png",
+      "bytes": 103966,
+      "sha256": "876834d172d465b9fd27cfebb4881cb4188cda4ce2905e18ccc63227d3ff305a"
+    },
+    {
+      "path": "six-world-resource-payment-ledger.csv",
+      "bytes": 13737,
+      "sha256": "fcaad3481219eb5e774296c2186a75bab8dc75ab16ce54e3b7c0f96b3603071a"
+    },
+    {
+      "path": "standard-daily-economic-ledger.csv",
+      "bytes": 11972,
+      "sha256": "5a4e4286ea0615a6ac9a7279161681a755ae21f9dc172d31ac6dad8d85efe484"
+    },
+    {
+      "path": "three-archetype-activity-assumptions.json",
+      "bytes": 1001,
+      "sha256": "9c4f1ddb2dde2297012054a13930ae4ba31dd0e79e86d16a9a8f211bbdb7ac3e"
+    },
+    {
+      "path": "transcendence-longevity-route-timeline.json",
+      "bytes": 665,
+      "sha256": "446fa5048966d32d2fd04219ef6a69b5a58c1dbd075a6daa4f15369624809bde"
+    },
+    {
+      "path": "trusted-historical-refund-reconciliation.json",
+      "bytes": 245,
+      "sha256": "322f12efa49d3de93a23b84d766ba3eb68ec37135e6574debcb532d9e5418d2f"
+    },
+    {
+      "path": "trusted-refund-ledger.csv",
+      "bytes": 32119,
+      "sha256": "feebc7738949086e4e115fab775d38b0f8e2f2d9da7d43b45f472fd216b3c426"
+    },
+    {
+      "path": "ui-state-injection-audit.json",
+      "bytes": 631,
+      "sha256": "74f4bbacd93418da2a684103f4eca46e45c147d169c68625303d81633be52dbe"
+    },
+    {
+      "path": "wdcs1-checkpoint-verification.json",
+      "bytes": 8603,
+      "sha256": "3de7e4af4d8c0a7abcedff2d271c612b528caee33e764b9c19be3a321a116f24"
+    },
+    {
+      "path": "world-boss-108.csv",
+      "bytes": 2854,
+      "sha256": "975f07d3b8cdd63e533f5702f474d52dc25703a0f1c8764fcfc2bb39cb571207"
+    },
+    {
+      "path": "worldview-layer-acceptance.json",
+      "bytes": 717,
+      "sha256": "851a5008002fdcd19e798fb3a0bfdbc4fa0840368f83ab7dd60cf671eed91dd5"
+    }
+  ]
+}

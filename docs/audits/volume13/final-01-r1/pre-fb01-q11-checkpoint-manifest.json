@@ -1,0 +1,13 @@
+{
+  "gateId": "D154",
+  "evidenceClass": "CONTINUOUS_PLAYER_RUNTIME",
+  "generatedAt": "2026-12-24T14:43:52.919Z",
+  "checkpointFile": "checkpoints/d154_pre_fb01_q11_wdcs1.txt",
+  "sha256": "12d9b3446e1edabb824826b53a874ff146d67313a57c71e7c77fc882855b8457",
+  "wdcs1Valid": true,
+  "realmStage": "T12",
+  "authorityTier": "Q11",
+  "daoFruit": 300,
+  "fb01Cleared": false,
+  "endingHistoryCount": 0
+}
