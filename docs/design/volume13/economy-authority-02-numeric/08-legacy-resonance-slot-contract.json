@@ -1,0 +1,47 @@
+{
+  "gateId": "AMB-03 / Deliverable-08",
+  "frozenTotal10Items": {
+    "dao_origin": 22000,
+    "primal_source": 165,
+    "time_crystal": 0,
+    "karma_shard": 0,
+    "void_essence": 0,
+    "true_self_mark": 0,
+    "world_heart": 5,
+    "transcend_mark": 0,
+    "copper": 175000
+  },
+  "whitelistItemIds": [],
+  "hardInvariants": [
+    "NEVER hardcode 5 specific items as permanently Collection-only.",
+    "NEVER allow > 5 simultaneously active Legacy Ascension items.",
+    "NEVER charge duplicate ascension cost when swapping active items.",
+    "NEVER allow free upgrade of a Collection-paid item into an unlocked Main Resonance slot without paying the 5-slot delta.",
+    "NEVER allow infinite refund / currency arbitrage loops."
+  ],
+  "recommendedOptionA_ResonanceSlotDecoupling": {
+    "name": "主共鸣印记槽位分离制 (Resonance Slot Decoupling)",
+    "mechanism": [
+      "1. All 10 whitelisted legacy items ascend H1..H4 at uniform Collection Base Cost: 2200/15/0/0/0/0/0/0/17000 per item (10 items = 22000/150/0/0/0/0/0/0/170000).",
+      "2. Separately, unlock up to 5 permanent Main Resonance Slots (RES_SLOT_1..RES_SLOT_5), each costing the exact Main-vs-Collection delta: 0/3/0/0/0/0/1/0/1000 (H3 delta +1 primal/+1000 copper + H4 delta +2 primal/+1 world_heart; 5 slots = 0/15/0/0/0/0/5/0/5000).",
+      "3. Combined 10 items + 5 slots = 22000/165/0/0/0/0/5/0/175000 (EXACT 9-resource match).",
+      "4. Any ascended item can be slotted into or swapped out of an unlocked Resonance Slot for 0 cost and 0 refund; active count strictly capped at unlockedResonanceSlots <= 5."
+    ],
+    "graduationMapping": {
+      "C_HID_ASC1": "1 item H1..H4 base + RES_SLOT_1 = 2200/18/0/0/0/0/1/0/18000 (exact)",
+      "C_DEEP_ASC4": "4 items H1..H4 base + RES_SLOT_2..5 = 8800/72/0/0/0/0/4/0/72000 (exact)",
+      "C_FULL_ASC5_COL": "5 remaining items H1..H4 base (0 new slots) = 11000/75/0/0/0/0/0/0/85000 (exact)"
+    },
+    "exploitAudit": {
+      "duplicateCharge": "IMPOSSIBLE (item tier & slot unlock are permanent one-time claims)",
+      "freeUpgrade": "IMPOSSIBLE (active resonance requires both item tier AND paid slot)",
+      "infiniteRefund": "IMPOSSIBLE (0 refund on swap)",
+      "bypass5Cap": "IMPOSSIBLE (max 5 slots exist in schema & validator)"
+    }
+  },
+  "alternativeOptionB_DeltaUpgradeWithHard5Quota": {
+    "name": "单件差价升格 + 全局5件不可逆配额 (Delta Upgrade + Hard 5-Item Quota)",
+    "mechanism": "Items ascend at Collection price; up to 5 items may pay the delta (0/3/0/0/0/0/1/0/1000) to gain permanent Main Resonance status; swapping beyond 5 requires paying a non-refundable transfer fee.",
+    "disadvantage": "Locks Main Resonance permanently to the first 5 chosen items or introduces extra transfer fees outside the 175,000 copper budget. Option A is strictly superior."
+  }
+}

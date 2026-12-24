@@ -1,0 +1,559 @@
+{
+  "stage": "XIII-ECONOMY-AUTHORITY-02-NUMERIC",
+  "gateId": "NUM-E01",
+  "parentCommit": "61db3d67dca1baa0b411d36a73b0e80e1d121992",
+  "resourceOrder": [
+    "dao_origin",
+    "primal_source",
+    "time_crystal",
+    "karma_shard",
+    "void_essence",
+    "true_self_mark",
+    "world_heart",
+    "transcend_mark",
+    "copper"
+  ],
+  "audits": {
+    "AMB01_7AuthoritiesA5": {
+      "status": "VERIFIED_PASS_WITH_CSV_SYNC_NOTE",
+      "allNonNegInt": true,
+      "exactMatchWithGptSum": true,
+      "recomputedSum": {
+        "dao_origin": 6000,
+        "primal_source": 70,
+        "time_crystal": 30,
+        "karma_shard": 30,
+        "void_essence": 50,
+        "true_self_mark": 14,
+        "world_heart": 0,
+        "transcend_mark": 21,
+        "copper": 60000
+      },
+      "csvLine29HistoricalTranscendMark": 14,
+      "d15AuthoritativeTranscendMark": 21,
+      "note": "All 7 authority IDs (AUTH-01..AUTH-07) verified by real name match in frozen-01/authority-registry.json. Exact sum matches 6000/70/30/30/50/14/0/21/60000 (D15 override +7 tm over historical CSV line 29 value 14).",
+      "items": [
+        {
+          "authorityId": "AUTH-01",
+          "name": "斩道",
+          "cost": [
+            800,
+            10,
+            0,
+            0,
+            10,
+            2,
+            0,
+            3,
+            8000
+          ],
+          "costObj": {
+            "dao_origin": 800,
+            "primal_source": 10,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 10,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 8000
+          },
+          "nonNegInt": true
+        },
+        {
+          "authorityId": "AUTH-02",
+          "name": "断因",
+          "cost": [
+            800,
+            10,
+            0,
+            15,
+            0,
+            2,
+            0,
+            3,
+            8000
+          ],
+          "costObj": {
+            "dao_origin": 800,
+            "primal_source": 10,
+            "time_crystal": 0,
+            "karma_shard": 15,
+            "void_essence": 0,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 8000
+          },
+          "nonNegInt": true
+        },
+        {
+          "authorityId": "AUTH-03",
+          "name": "逆岁",
+          "cost": [
+            850,
+            10,
+            20,
+            0,
+            0,
+            2,
+            0,
+            3,
+            8500
+          ],
+          "costObj": {
+            "dao_origin": 850,
+            "primal_source": 10,
+            "time_crystal": 20,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 8500
+          },
+          "nonNegInt": true
+        },
+        {
+          "authorityId": "AUTH-04",
+          "name": "破命",
+          "cost": [
+            850,
+            10,
+            0,
+            15,
+            5,
+            2,
+            0,
+            3,
+            8500
+          ],
+          "costObj": {
+            "dao_origin": 850,
+            "primal_source": 10,
+            "time_crystal": 0,
+            "karma_shard": 15,
+            "void_essence": 5,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 8500
+          },
+          "nonNegInt": true
+        },
+        {
+          "authorityId": "AUTH-05",
+          "name": "离世",
+          "cost": [
+            850,
+            10,
+            0,
+            0,
+            15,
+            2,
+            0,
+            3,
+            8500
+          ],
+          "costObj": {
+            "dao_origin": 850,
+            "primal_source": 10,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 15,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 8500
+          },
+          "nonNegInt": true
+        },
+        {
+          "authorityId": "AUTH-06",
+          "name": "寂灭",
+          "cost": [
+            950,
+            10,
+            0,
+            0,
+            20,
+            2,
+            0,
+            3,
+            9500
+          ],
+          "costObj": {
+            "dao_origin": 950,
+            "primal_source": 10,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 20,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 9500
+          },
+          "nonNegInt": true
+        },
+        {
+          "authorityId": "AUTH-07",
+          "name": "归真",
+          "cost": [
+            900,
+            10,
+            10,
+            0,
+            0,
+            2,
+            0,
+            3,
+            9000
+          ],
+          "costObj": {
+            "dao_origin": 900,
+            "primal_source": 10,
+            "time_crystal": 10,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 9000
+          },
+          "nonNegInt": true
+        }
+      ]
+    },
+    "AMB02_AuthorityA1A4": {
+      "status": "VERIFIED_PASS",
+      "allNonNegInt": true,
+      "strictlyMonotonicNonDecreasing": true,
+      "singleAuthoritySum": {
+        "dao_origin": 700,
+        "primal_source": 6,
+        "time_crystal": 4,
+        "karma_shard": 4,
+        "void_essence": 6,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 4000
+      },
+      "sevenAuthoritiesSum": {
+        "dao_origin": 4900,
+        "primal_source": 42,
+        "time_crystal": 28,
+        "karma_shard": 28,
+        "void_essence": 42,
+        "true_self_mark": 7,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 28000
+      },
+      "exactMatchWithFrozenLedger": true,
+      "levels": [
+        {
+          "level": "A1",
+          "cost": {
+            "dao_origin": 0,
+            "primal_source": 0,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 0
+          }
+        },
+        {
+          "level": "A2",
+          "cost": {
+            "dao_origin": 100,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "level": "A3",
+          "cost": {
+            "dao_origin": 200,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "level": "A4",
+          "cost": {
+            "dao_origin": 400,
+            "primal_source": 3,
+            "time_crystal": 3,
+            "karma_shard": 3,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        }
+      ]
+    },
+    "AMB03_LegacyAscension": {
+      "status": "VERIFIED_PASS_REQUIRES_SLOT_DECOUPLING_CONTRACT",
+      "mainResonanceSingleSum": {
+        "dao_origin": 2200,
+        "primal_source": 18,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 1,
+        "transcend_mark": 0,
+        "copper": 18000
+      },
+      "collectionSingleSum": {
+        "dao_origin": 2200,
+        "primal_source": 15,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 17000
+      },
+      "fiveMainPlusFiveCollectionSum": {
+        "dao_origin": 22000,
+        "primal_source": 165,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 5,
+        "transcend_mark": 0,
+        "copper": 175000
+      },
+      "exactMatchWithFrozenLedger": true,
+      "deltaMainMinusCollectionPerItem": {
+        "dao_origin": 0,
+        "primal_source": 3,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 1,
+        "transcend_mark": 0,
+        "copper": 1000
+      },
+      "note": "Math exact (22000/165/0/0/0/0/5/0/175000). Must adopt Resonance Slot Decoupling contract (Deliverable 08) to avoid hardcoded 5-collection items, double-charging, or free upgrades."
+    },
+    "AMB04_EquipTechSkill": {
+      "status": "VERIFIED_WITH_STRUCTURAL_CONFLICTS_REPORTED",
+      "cTech3xC3Interpretation": "1xC1(300) + 1xC2(600) + 1xC3(1200) = 2100 dao_origin (resolves prior 2100 vs 3600 conflict)",
+      "e072ActualPaidZero": true,
+      "structuralFindings": [
+        "EQUIPMENT C_FULL_EQ_REM (57 remaining items) forces +80,000 copper above uniform tier pricing (E1=1000..E4=4000, E5=11000 -> 149,000 vs 229,000), +16 transcend_mark onto non-mainline E4 (while mainline 4xE4 has 0 tm), +1 world_heart on 1 E5_rem, and tighter tc/ks (66 vs 85). See Deliverable 02 & 13.",
+        "TECHNIQUES 9x(1xC1+1xC2+1xC3) uses 108/120 tc/ks and 162,000/240,000 copper, leaving only 12 tc/ks and 78,000 copper (8,667 avg < C3 9,000) for 9xC4 unless C1-C3 use Dao-affinity specialization. See Deliverable 03 & 13.",
+        "SKILLS 27 items align cleanly (dao/tc/ks/tsm are exact 9x multiples of mainline 3 skills; primal +72, void +72, copper +2,000 distribute cleanly across non-mainline Daos)."
+      ]
+    },
+    "AMB05_HiddenGrowth": {
+      "status": "CONFLICT_SHORTFALL_WITHOUT_FABRICATION",
+      "frozenTarget": {
+        "dao_origin": 5970,
+        "primal_source": 60,
+        "time_crystal": 40,
+        "karma_shard": 40,
+        "void_essence": 60,
+        "true_self_mark": 16,
+        "world_heart": 1,
+        "transcend_mark": 4,
+        "copper": 42000
+      },
+      "productionRealRequiredSumDaoOrigin": 2780,
+      "detail": "Production endingService.ts requires 13 Steles L1-L2 (1560 dao) + 4 World Anchors L1-L2 (1220 dao) = 2780 dao_origin; 8 hidden maps, 7 causal branches, 6 True Self trials, 9 Dao trials, EV_THREE_EMPERORS_LEGACY, EV_PRIMAL_CORE_RESEARCH are currently 0-cost in production. Even adding formal ritual costs to E03/E08 leaves a shortfall unless L1-L2 steles are repriced or C_HID_BRANCH is revised. See Deliverable 05, 06 & 13."
+    },
+    "AMB06_SingleDaoD1D10": {
+      "status": "MATH_SUMS_EXACT_BUT_CURVE_NON_MONOTONIC",
+      "allNonNegInt": true,
+      "d6Match": true,
+      "d8Match": true,
+      "d9Match": true,
+      "d10All9Match": true,
+      "checkpoints": {
+        "D6": {
+          "dao_origin": 750,
+          "primal_source": 10,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 10,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 6000
+        },
+        "D8": {
+          "dao_origin": 1600,
+          "primal_source": 18,
+          "time_crystal": 12,
+          "karma_shard": 12,
+          "void_essence": 18,
+          "true_self_mark": 4,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 10000
+        },
+        "D9": {
+          "dao_origin": 2350,
+          "primal_source": 24,
+          "time_crystal": 18,
+          "karma_shard": 18,
+          "void_essence": 24,
+          "true_self_mark": 6,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 15000
+        },
+        "D10_single": {
+          "dao_origin": 3550,
+          "primal_source": 40,
+          "time_crystal": 20,
+          "karma_shard": 20,
+          "void_essence": 30,
+          "true_self_mark": 10,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 20000
+        },
+        "D10_all9": {
+          "dao_origin": 31950,
+          "primal_source": 360,
+          "time_crystal": 180,
+          "karma_shard": 180,
+          "void_essence": 270,
+          "true_self_mark": 90,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 180000
+        }
+      },
+      "nonMonotonicInversions": [
+        "D6->D7 time_crystal: 4 -> 2",
+        "D6->D7 karma_shard: 4 -> 2",
+        "D9->D10 time_crystal: 6 -> 2",
+        "D9->D10 karma_shard: 6 -> 2"
+      ],
+      "mathematicalProof": "Frozen economic-events-ledger.csv fixes cumulative time_crystal/karma_shard at D6=8, D8=12 (delta +4 across 2 levels), D9=18 (delta +6 in 1 level), D10=20 (delta +2 in 1 level). Because D10_delta=2 < D9_delta=6 and (D7+D8)=4 < 2*D6_min, NO non-decreasing integer sequence D1..D10 can satisfy all four frozen checkpoints simultaneously. GPT must either accept this forced inversion or revise D6/D8/D9 checkpoints."
+    },
+    "AMB07_Fusions48": {
+      "status": "VERIFIED_PASS_WITH_DAO_AFFINITY_PRICING",
+      "basic36DaoSum": 19440,
+      "adv12DaoSum": 6000,
+      "totalDaoSum": 25440,
+      "exactDaoMatch": true,
+      "note": "Core fusion C_FUS_CORE_1 (540/6/6/6/6/2/0/0/5000) cannot be uniformly multiplied by 36 (36x6=216 > 150 tc/ks; 36x2=72 > 60 tsm). Solved cleanly via Dao-pair affinity pricing + 6 World-Heart endgame reconstruction advanced fusions (Deliverable 07)."
+    },
+    "AMB08_DomainL1L5": {
+      "status": "VERIFIED_PASS",
+      "allNonNegInt": true,
+      "strictlyMonotonicNonDecreasing": true,
+      "singleDomainSum": {
+        "dao_origin": 3000,
+        "primal_source": 30,
+        "time_crystal": 20,
+        "karma_shard": 20,
+        "void_essence": 30,
+        "true_self_mark": 8,
+        "world_heart": 2,
+        "transcend_mark": 4,
+        "copper": 25000
+      },
+      "exactMatchWithHidDom1": true,
+      "exactMatchWithDeepDom23": true,
+      "levels": [
+        {
+          "level": "L1",
+          "cost": {
+            "dao_origin": 200,
+            "primal_source": 2,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "level": "L2",
+          "cost": {
+            "dao_origin": 400,
+            "primal_source": 4,
+            "time_crystal": 2,
+            "karma_shard": 2,
+            "void_essence": 4,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 3000
+          }
+        },
+        {
+          "level": "L3",
+          "cost": {
+            "dao_origin": 600,
+            "primal_source": 6,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 6,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 1,
+            "copper": 5000
+          }
+        },
+        {
+          "level": "L4",
+          "cost": {
+            "dao_origin": 800,
+            "primal_source": 8,
+            "time_crystal": 6,
+            "karma_shard": 6,
+            "void_essence": 8,
+            "true_self_mark": 2,
+            "world_heart": 1,
+            "transcend_mark": 1,
+            "copper": 7000
+          }
+        },
+        {
+          "level": "L5",
+          "cost": {
+            "dao_origin": 1000,
+            "primal_source": 10,
+            "time_crystal": 8,
+            "karma_shard": 8,
+            "void_essence": 10,
+            "true_self_mark": 4,
+            "world_heart": 1,
+            "transcend_mark": 2,
+            "copper": 9000
+          }
+        }
+      ]
+    }
+  }
+}

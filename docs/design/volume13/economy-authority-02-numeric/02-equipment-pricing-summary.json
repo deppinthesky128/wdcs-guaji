@@ -1,0 +1,158 @@
+{
+  "gateId": "NUM-E02",
+  "graduationItemIds": {
+    "MAINLINE_4XE3_IDS": [
+      "E040",
+      "E041",
+      "E042",
+      "E043"
+    ],
+    "MAINLINE_4XE4_IDS": [
+      "E053",
+      "E054",
+      "E055",
+      "E056"
+    ],
+    "DEEP_6XE5_IDS": [
+      "E066",
+      "E067",
+      "E068",
+      "E069",
+      "E065",
+      "E064"
+    ],
+    "FREE_E072": "E072",
+    "REMAINING_57_COUNT": 57
+  },
+  "candidateA_cleanTierMonotonic_RECOMMENDED": {
+    "mainline4xE3": {
+      "dao_origin": 1400,
+      "primal_source": 12,
+      "time_crystal": 12,
+      "karma_shard": 12,
+      "void_essence": 16,
+      "true_self_mark": 0,
+      "world_heart": 0,
+      "transcend_mark": 0,
+      "copper": 10000
+    },
+    "mainline4xE4": {
+      "dao_origin": 2800,
+      "primal_source": 24,
+      "time_crystal": 12,
+      "karma_shard": 12,
+      "void_essence": 24,
+      "true_self_mark": 4,
+      "world_heart": 4,
+      "transcend_mark": 0,
+      "copper": 16000
+    },
+    "deep6xE5": {
+      "dao_origin": 7080,
+      "primal_source": 90,
+      "time_crystal": 30,
+      "karma_shard": 30,
+      "void_essence": 60,
+      "true_self_mark": 12,
+      "world_heart": 6,
+      "transcend_mark": 12,
+      "copper": 65000
+    },
+    "remaining57": {
+      "dao_origin": 21260,
+      "primal_source": 186,
+      "time_crystal": 85,
+      "karma_shard": 85,
+      "void_essence": 160,
+      "true_self_mark": 15,
+      "world_heart": 13,
+      "transcend_mark": 4,
+      "copper": 148000
+    },
+    "total71Paid": {
+      "dao_origin": 32540,
+      "primal_source": 312,
+      "time_crystal": 139,
+      "karma_shard": 139,
+      "void_essence": 260,
+      "true_self_mark": 31,
+      "world_heart": 23,
+      "transcend_mark": 16,
+      "copper": 239000
+    },
+    "diffVsFrozenTotal71": {
+      "dao_origin": 0,
+      "primal_source": -48,
+      "time_crystal": 19,
+      "karma_shard": 19,
+      "void_essence": 0,
+      "true_self_mark": -17,
+      "world_heart": -1,
+      "transcend_mark": -16,
+      "copper": -81000
+    }
+  },
+  "candidateB_exactFrozenSumConstrained": {
+    "mainline4xE3": {
+      "dao_origin": 1400,
+      "primal_source": 12,
+      "time_crystal": 12,
+      "karma_shard": 12,
+      "void_essence": 16,
+      "true_self_mark": 0,
+      "world_heart": 0,
+      "transcend_mark": 0,
+      "copper": 10000
+    },
+    "mainline4xE4": {
+      "dao_origin": 2800,
+      "primal_source": 24,
+      "time_crystal": 12,
+      "karma_shard": 12,
+      "void_essence": 24,
+      "true_self_mark": 4,
+      "world_heart": 4,
+      "transcend_mark": 0,
+      "copper": 16000
+    },
+    "deep6xE5": {
+      "dao_origin": 7080,
+      "primal_source": 90,
+      "time_crystal": 30,
+      "karma_shard": 30,
+      "void_essence": 60,
+      "true_self_mark": 12,
+      "world_heart": 6,
+      "transcend_mark": 12,
+      "copper": 65000
+    },
+    "remaining57": {
+      "dao_origin": 21260,
+      "primal_source": 234,
+      "time_crystal": 66,
+      "karma_shard": 66,
+      "void_essence": 160,
+      "true_self_mark": 32,
+      "world_heart": 14,
+      "transcend_mark": 20,
+      "copper": 229000
+    },
+    "total71Paid": {
+      "dao_origin": 32540,
+      "primal_source": 360,
+      "time_crystal": 120,
+      "karma_shard": 120,
+      "void_essence": 260,
+      "true_self_mark": 48,
+      "world_heart": 24,
+      "transcend_mark": 32,
+      "copper": 320000
+    },
+    "exactMatchWithFrozen71": true,
+    "forcedInversionsDocumented": [
+      "Non-mainline E4 requires 1-2 transcend_mark while Mainline 4xE4 requires 0 transcend_mark (same-tier asymmetry).",
+      "Non-mainline E4 requires 6,500-7,000 copper vs Mainline 4xE4 4,000 copper; E3_rem requires 4,000 vs Mainline E3 2,500.",
+      "1 of 2 remaining E5 requires 2 world_heart while Deep 6xE5 requires 1 world_heart."
+    ]
+  }
+}

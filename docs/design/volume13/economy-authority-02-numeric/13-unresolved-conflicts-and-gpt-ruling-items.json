@@ -1,0 +1,62 @@
+{
+  "gateId": "NUM-E08 / Deliverable-13",
+  "authorizationFlags": {
+    "ProductionCorrectionAuthorized": false,
+    "D162_D164ResumeAuthorized": false,
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "FINAL02Authorized": false,
+    "ReleaseAuthorized": false
+  },
+  "unresolvedConflictsForGptRuling": [
+    {
+      "conflictId": "CONF-01-AMB06-DAO-NON-MONOTONIC",
+      "severity": "P1",
+      "subsystem": "Single Dao D1..D10 (AMB-06)",
+      "fact": "Exact sums at D6/D8/D9/D10 match frozen ledger, but time_crystal & karma_shard invert (D6=4 -> D7=2 -> D8=2 -> D9=6 -> D10=2). Mathematically impossible to make monotonic while keeping D6=8, D8=12, D9=18, D10=20.",
+      "options": [
+        "Option 1A: Accept forced non-monotonic D7/D8/D10 dips to preserve exact frozen ledger checkpoints.",
+        "Option 1B: Revise D6/D8/D9 checkpoints (e.g. D6=6, D8=10, D9=14, D10=20 -> D1..D10 monotonic 0,0,1,1,2,2,2,2,4,6) and adjust mainline/full delta by 0 at D10."
+      ]
+    },
+    {
+      "conflictId": "CONF-02-EQ-REM-TIER-ASYMMETRY",
+      "severity": "P0",
+      "subsystem": "71 Paid Equipment (AMB-04 / NUM-E02)",
+      "fact": "C_FULL_EQ_REM (57 remaining items) forces +80,000 copper above uniform tier pricing (229,000 vs 149,000), +16 transcend_mark onto non-mainline E4 (while Mainline 4xE4 = 0 tm), and +1 world_heart on 1 E5_rem.",
+      "options": [
+        "Option 2A (Recommended): Approve EQ-CAND-A (clean uniform tier pricing) and revise C_FULL_EQ_REM & Full Collection budget (-80,000 copper, -16 tm, -1 wh, +19 tc/ks, -45 primal, -13 tsm).",
+        "Option 2B: Approve EQ-CAND-B to preserve exact frozen Full Collection totals while explicitly accepting same-tier E4 asymmetry (0 tm mainline vs 1-2 tm non-mainline, 4000 vs 6500-7000 copper)."
+      ]
+    },
+    {
+      "conflictId": "CONF-03-HID-BRANCH-SHORTFALL",
+      "severity": "P0",
+      "subsystem": "Hidden Growth C_HID_BRANCH (AMB-05 / NUM-E04)",
+      "fact": "Real paid hidden-ending items in production (13 Steles L1-L2 = 1560 dao + 4 Anchors L1-L2 = 1220 dao) total 2,780 dao_origin vs frozen 5,970 (-3,190 shortfall). We refuse to fabricate meaningless fees on free maps/trials.",
+      "options": [
+        "Option 3A (Recommended): Approve Candidate H-A — revise C_HID_BRANCH to 2780/60/40/40/60/4/0/0/25000 (shifting Hidden/Deep/Full by -3190 dao, -12 tsm, -1 wh, -4 tm, -17000 copper).",
+        "Option 3B: Approve Candidate H-B — preserve exact 5970/60/40/40/60/16/1/4/42000 by repricing Steles L1-L2 from 120 to 250 dao_origin (+130/stele) and adding formal ritual costs to E03 (600 dao) & E08 (900 dao)."
+      ]
+    },
+    {
+      "conflictId": "CONF-04-LEGACY-RESONANCE-CONTRACT",
+      "severity": "P1",
+      "subsystem": "Legacy Ascension 5 Main + 5 Collection (AMB-03)",
+      "fact": "Requires formal selection of engineering contract for swappable Main Resonance without hardcoding 5 collection items.",
+      "options": [
+        "Option 4A (Recommended): Resonance Slot Decoupling (10 items at Collection base + 5 permanent Resonance Slots at Main-Collection delta; free swap, 0 refund, max 5).",
+        "Option 4B: Per-item Delta Upgrade with hard 5-item quota."
+      ]
+    },
+    {
+      "conflictId": "CONF-05-CSV-LINE29-D15-SYNC",
+      "severity": "P2",
+      "subsystem": "C_DEEP_A5 CSV Legacy Value (AMB-01)",
+      "fact": "frozen-01/economic-events-ledger.csv line 29 still shows 14 transcend_mark instead of D15 authoritative 21 transcend_mark (7x3).",
+      "options": [
+        "Sync CSV line 29 to 21 transcend_mark during formal freeze / WP-03."
+      ]
+    }
+  ]
+}

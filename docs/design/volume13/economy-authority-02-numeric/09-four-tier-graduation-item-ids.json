@@ -1,0 +1,118 @@
+{
+  "gateId": "NUM-E06 / Deliverable-09",
+  "tiers": {
+    "MAINLINE_GRADUATION": {
+      "realms": [
+        "T01..T12"
+      ],
+      "daos": [
+        "DAO-01 (D1-D9)",
+        "DAO-02 (D1-D8)",
+        "DAO-03 (D1-D6)"
+      ],
+      "fusions": [
+        "FUS-B01"
+      ],
+      "authorities": [
+        "AUTH-01..AUTH-07 (A1-A4)",
+        "C_AUTH_UNIFY_CERT"
+      ],
+      "techniques": [
+        "TECH-01",
+        "TECH-02",
+        "TECH-03"
+      ],
+      "skills": [
+        "SK-01",
+        "SK-02",
+        "SK-03"
+      ],
+      "equipment": [
+        "E040",
+        "E041",
+        "E042",
+        "E043",
+        "E053",
+        "E054",
+        "E055",
+        "E056"
+      ]
+    },
+    "HIDDEN_GRADUATION_INCREMENTAL": {
+      "legacyAscension": [
+        "1x Legacy H1-H4 + RES_SLOT_1"
+      ],
+      "worlds": [
+        "RW01 startup (D122)"
+      ],
+      "domains": [
+        "DOM-01 (L1-L5)"
+      ],
+      "hiddenBranch_HA": [
+        "ST-01..ST-13 (L1-L2)",
+        "ANCHOR-01..ANCHOR-04 (L1-L2)"
+      ],
+      "hiddenBranch_HB_ifApproved": [
+        "ST-01..ST-13 (L1-L2 repriced)",
+        "ANCHOR-01..ANCHOR-04 (L1-L2)",
+        "EV_PRIMAL_CORE_RESEARCH",
+        "EV_THREE_EMPERORS_LEGACY"
+      ]
+    },
+    "DEEP_GRADUATION_INCREMENTAL": {
+      "legacyAscension": [
+        "4x Legacy H1-H4 + RES_SLOT_2..5"
+      ],
+      "authorities": [
+        "AUTH-01..AUTH-07 (A5, D15=21tm)"
+      ],
+      "domains": [
+        "DOM-02 (L1-L5)",
+        "DOM-03 (L1-L5)"
+      ],
+      "worlds": [
+        "RW05+RW06 startup (D122)",
+        "RW01/RW05/RW06 WL2-WL5 (D123)"
+      ],
+      "equipment": [
+        "E066",
+        "E067",
+        "E068",
+        "E069",
+        "E065",
+        "E064"
+      ]
+    },
+    "STANDARD_FULL_COLLECTION_INCREMENTAL": {
+      "daos": [
+        "All 9 Daos remaining to D10"
+      ],
+      "fusions": [
+        "Remaining 35 Basic Fusions (T1-T3)",
+        "All 12 Advanced Fusions (FUS-A01..A12)"
+      ],
+      "techniques": [
+        "Remaining 33 Techniques (L1-L3, incl. 6 world-exclusive)"
+      ],
+      "skills": [
+        "Remaining 24 Skills (L1-L3)"
+      ],
+      "equipment": [
+        "Remaining 57 Paid Equipment + Free E072 (0 cost)"
+      ],
+      "legacyAscension": [
+        "Remaining 5 Legacy Items Collection H1-H4 (0 new slots)"
+      ],
+      "worlds": [
+        "RW02+RW03+RW04 startup (D122)",
+        "All 6 Worlds remaining WL2-WL10 (D123)"
+      ]
+    },
+    "OPTIONAL_EXTRA_GROWTH": {
+      "items": [
+        "ST-01..ST-13 (L3-L4)",
+        "ANCHOR-01..ANCHOR-04 (L3-L5)"
+      ]
+    }
+  }
+}

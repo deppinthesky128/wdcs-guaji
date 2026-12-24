@@ -1,0 +1,76 @@
+{
+  "gateId": "NUM-E07 / Deliverable-12",
+  "classification": "THEORETICAL_ECONOMY_PROJECTION",
+  "productionRuntimeVerified": false,
+  "preEndgameMainlineClosure": {
+    "dependsOnPostEndgameWorlds": false,
+    "worldHeartPreT11Reachable": 12,
+    "worldHeartBreakdown": "Ch7 (XIII-24: 1 + XIII-25~27: 3 + XIII-28: 4 = 8) + Ch8 XIII-29 pre-T11 (4) = 12 >= T11(3)+4xE4(4)=7; XIII-30 pre-T12 (+4) = 16 total vs 12 mainline cost -> Post-T12 surplus = 4 WH.",
+    "transcendMarkPreT12Reachable": 40,
+    "transcendMarkBreakdown": "Ch7 (16) + Ch8 XIII-29 pre-T11 (10) + XIII-30 pre-T12 (14) = 40 vs mandatory T11(8) + C_AUTH_UNIFY_CERT(14) + T12(12) = 34 -> Post-T12 surplus = 6 TM."
+  },
+  "postEndgameRareBottlenecks": {
+    "rw06StartupReserve": {
+      "world_heart": 4,
+      "transcend_mark": 8
+    },
+    "postT12DeterministicOneTimeSources": {
+      "mainlineSurplusAfter4xE4": {
+        "world_heart": 4,
+        "transcend_mark": 6
+      },
+      "transcendAllWorldsEnding": {
+        "world_heart": 0,
+        "transcend_mark": 4
+      },
+      "hiddenMapsAndBosses_H04_H07_H08": {
+        "world_heart": 2,
+        "transcend_mark": 10
+      },
+      "totalAvailableBeforeWorlds": {
+        "world_heart": 6,
+        "transcend_mark": 20
+      }
+    },
+    "criticalOrderingConstraint": "Hidden Graduation incremental rare sink is 4 WH + 8 TM (or 3 WH + 4 TM under H-A). Because RW06 startup requires 4 WH + 8 TM, V13_ORIGIN_RECONSTRUCTION_RESERVE MUST block non-RW06 rare sinks until RW06 is started, otherwise a player spending 4 WH on Hidden before RW06 would drop to 2 WH < 4 WH and softlock RW06.",
+    "worldDailyYieldsBaseWL1": {
+      "RW01": {
+        "dao_origin": 180
+      },
+      "RW02": {
+        "void_essence": 30
+      },
+      "RW03": {
+        "time_crystal": 20,
+        "karma_shard": 20
+      },
+      "RW04": {
+        "dao_origin": 100,
+        "true_self_mark": 2
+      },
+      "RW05": {
+        "primal_source": 8
+      },
+      "RW06": {
+        "world_heart": 1,
+        "transcend_mark": 1
+      }
+    },
+    "threeSlotPassiveLimit": 3,
+    "integerSettlementProjection": {
+      "note": "THEORETICAL_ECONOMY_PROJECTION assuming RW06 occupies 1 of 3 passive slots continuously (integer floor per daily settlement: WL1-WL4 = 1/day, WL5-WL9 = 1/day base or 1.4/day fractional accumulator -> 7/5 days, WL10 = 2/day).",
+      "deepGraduationRemainingRareAfterOneTime": {
+        "world_heart": 21,
+        "transcend_mark": 43,
+        "estimatedDaysAtWL1Int": 43,
+        "estimatedDaysAtWL5Avg": 31
+      },
+      "standardFullCollectionRemainingRareAfterOneTime": {
+        "world_heart": 57,
+        "transcend_mark": 105,
+        "estimatedDaysAtWL1Int": 105,
+        "estimatedDaysAtWL5To10Avg": 62
+      }
+    }
+  }
+}

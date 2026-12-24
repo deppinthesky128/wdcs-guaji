@@ -1,0 +1,41 @@
+{
+  "gateId": "NUM-E06 / Deliverable-11",
+  "status": "INDEPENDENT_OPTIONAL_EXTRA_GROWTH_BUDGET",
+  "notDeleted": true,
+  "notMadeFree": true,
+  "components": {
+    "steles13_L3_L4": {
+      "dao_origin": 6240,
+      "primal_source": 156,
+      "time_crystal": 156,
+      "karma_shard": 156,
+      "void_essence": 156,
+      "true_self_mark": 39,
+      "world_heart": 0,
+      "transcend_mark": 0,
+      "copper": 58500
+    },
+    "anchors4_L3_L5": {
+      "dao_origin": 4780,
+      "primal_source": 91,
+      "time_crystal": 44,
+      "karma_shard": 54,
+      "void_essence": 80,
+      "true_self_mark": 27,
+      "world_heart": 3,
+      "transcend_mark": 6,
+      "copper": 49000
+    }
+  },
+  "totalOptionalExtraGrowthBudget": {
+    "dao_origin": 11020,
+    "primal_source": 247,
+    "time_crystal": 200,
+    "karma_shard": 210,
+    "void_essence": 236,
+    "true_self_mark": 66,
+    "world_heart": 3,
+    "transcend_mark": 6,
+    "copper": 107500
+  }
+}

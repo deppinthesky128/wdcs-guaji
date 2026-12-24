@@ -1,0 +1,93 @@
+{
+  "stage": "XIII-ECONOMY-AUTHORITY-02-NUMERIC",
+  "generatedAt": "2026-12-24T20:53:35.799Z",
+  "parentCommit": "61db3d67dca1baa0b411d36a73b0e80e1d121992",
+  "parentTree": "e978d2eb7fdfe144c0327ff28f84a3c9a1b54c9f",
+  "productionSourceModified": false,
+  "authorizationFlags": {
+    "ProductionCorrectionAuthorized": false,
+    "D162_D164ResumeAuthorized": false,
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "FINAL02Authorized": false,
+    "ReleaseAuthorized": false
+  },
+  "fileCount": 15,
+  "files": [
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/01-gpt-design-input-audit.json",
+      "bytes": 16102,
+      "sha256": "56578900d2d7dd924828f13bd405889c67ab6bb5236b46217fd8d042cf2de25e"
+    },
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/02-equipment-itemized-cost-candidates.csv",
+      "bytes": 13523,
+      "sha256": "516bbf7ce1637b7bb433bf584498c1a7b163e716709038b8a2fe642a1f374649"
+    },
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/02-equipment-pricing-summary.json",
+      "bytes": 3804,
+      "sha256": "4c5627f180e1a12a24327296412304d7daff6435823e2c97c4464708dc68c6fc"
+    },
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/03-techniques-itemized-cost-candidates.csv",
+      "bytes": 8352,
+      "sha256": "aefb770238da2390c4b7f8082995c36d555dd5675548f1d9818baff003d8247c"
+    },
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/04-skills-itemized-cost-candidates.csv",
+      "bytes": 5467,
+      "sha256": "cb8f715d3811e9b233914e0fb00f0fc7a2d562d7fccf5bf72b77897244649470"
+    },
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/05-steles-anchors-itemized-cost-candidates.csv",
+      "bytes": 6693,
+      "sha256": "efa1db9b6bba8d076a8e7364f518b62f656c74f6e6bde2799ddfa366f317b220"
+    },
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/06-hidden-growth-real-scope.json",
+      "bytes": 3346,
+      "sha256": "d74ef603f4f9a2eafc1f05038fc94f4a7eb51e833a67c51f6009e0b1c8ae32ef"
+    },
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/07-fusions-48-itemized-cost-candidates.csv",
+      "bytes": 14510,
+      "sha256": "31382a82d1d6f97fdad832d0b4e9e9a8cfdc173071e43c56d96e00d2b2f6250f"
+    },
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/08-legacy-resonance-slot-contract.json",
+      "bytes": 2842,
+      "sha256": "5e1646cebcf9f4fd0374ef7549bef6e9acbfa846f6f2871207f67bcd2fa293e1"
+    },
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/09-four-tier-graduation-item-ids.json",
+      "bytes": 2586,
+      "sha256": "3b39df65f407a2e7dbfdca3c2d3a6a940ebbdf771dcc1315104cb2489e94f6e7"
+    },
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/10-four-tier-budget-recomputation.json",
+      "bytes": 5552,
+      "sha256": "b72edc65a2586c9d7602f7fd2c75891799557ede9cc2214bd9e9af9506b4d62a"
+    },
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/11-optional-extra-growth-budget.json",
+      "bytes": 956,
+      "sha256": "cafda7f48d106f4ff646689980ce4b9612889969bff53c486e13fd4f6263a259"
+    },
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/12-rare-resource-reachability-and-sensitivity.json",
+      "bytes": 2760,
+      "sha256": "458940057dc553494aad89f838f292d0fe83e4e48c91b53fe218bf66245bcc49"
+    },
+    {
+      "file": "docs/design/volume13/economy-authority-02-numeric/13-unresolved-conflicts-and-gpt-ruling-items.json",
+      "bytes": 3624,
+      "sha256": "1a06a475242c4da0268961fe2bd0a5d3fecaf2bdb907cea5c62053f98f1f33db"
+    },
+    {
+      "file": "docs/reports/XIII-ECONOMY-AUTHORITY-02-NUMERIC-REPORT.md",
+      "bytes": 7208,
+      "sha256": "9511efae70f96c6fc9b503491e42a806f585a4242a0eaf969e07b3e628ce7916"
+    }
+  ]
+}

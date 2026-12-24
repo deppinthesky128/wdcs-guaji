@@ -1,0 +1,95 @@
+{
+  "gateId": "NUM-E04",
+  "endingConditionsVerifiedFromProduction": [
+    "E01: transcend_all_worlds true ending",
+    "E02: 8 hidden maps core quests (XIII-H01..H08) — reward-only (0 currency sink in production)",
+    "E03: EV_THREE_EMPERORS_LEGACY — currently 0 currency sink in production",
+    "E04: 7 causal branches stage >= 3 — reward-only (0 currency sink in production)",
+    "E05: 6 True Self trials at 问道 difficulty — entry cost 0, reward-only in production",
+    "E06: 9 Dao base trials — reward-only in production",
+    "E07: 13 Legacy Steles >= L2 (ST-01..ST-13) — REAL PAID SINK (1,560 dao_origin in production)",
+    "E08: EV_PRIMAL_CORE_RESEARCH — currently 0 currency sink in production",
+    "E09: 1 reconstructed world WS5 (RW01) — paid separately in C_HID_RW01",
+    "E10: explicit player selection"
+  ],
+  "frozenCHidBranchBudget": {
+    "dao_origin": 5970,
+    "primal_source": 60,
+    "time_crystal": 40,
+    "karma_shard": 40,
+    "void_essence": 60,
+    "true_self_mark": 16,
+    "world_heart": 1,
+    "transcend_mark": 4,
+    "copper": 42000
+  },
+  "candidateHA_faithfulToProductionNoFabrication_RECOMMENDED": {
+    "includedItems": [
+      "ST-01..ST-13 (L1-L2)",
+      "ANCHOR-01..ANCHOR-04 (L1-L2)"
+    ],
+    "recomputedTotal": {
+      "dao_origin": 2780,
+      "primal_source": 60,
+      "time_crystal": 40,
+      "karma_shard": 40,
+      "void_essence": 60,
+      "true_self_mark": 4,
+      "world_heart": 0,
+      "transcend_mark": 0,
+      "copper": 25000
+    },
+    "diffVsFrozenCHidBranch": {
+      "dao_origin": -3190,
+      "primal_source": 0,
+      "time_crystal": 0,
+      "karma_shard": 0,
+      "void_essence": 0,
+      "true_self_mark": -12,
+      "world_heart": -1,
+      "transcend_mark": -4,
+      "copper": -17000
+    },
+    "recommendation": "Do NOT fabricate meaningless fees on free hidden maps/trials. Revise C_HID_BRANCH downward to 2780/60/40/40/60/4/0/0/25000 (or 4780/60/40/40/60/16/1/4/42000 if GPT approves formal ritual costs for E03 & E08)."
+  },
+  "candidateHB_exactFrozen5970IfGptAuthorizesRepricing": {
+    "includedItems": [
+      "ST-01..ST-13 (L1=90, L2=160 -> 250x13 = 3250 dao_origin; +130/stele vs current production)",
+      "ANCHOR-01..ANCHOR-04 (L1-L2 = 1220 dao_origin)",
+      "EV_PRIMAL_CORE_RESEARCH (E08 formal ritual cost: 900/0/0/0/0/6/1/2/9000)",
+      "EV_THREE_EMPERORS_LEGACY (E03 formal ritual cost: 600/0/0/0/0/6/0/2/8000)"
+    ],
+    "recomputedTotal": {
+      "dao_origin": 5970,
+      "primal_source": 60,
+      "time_crystal": 40,
+      "karma_shard": 40,
+      "void_essence": 60,
+      "true_self_mark": 16,
+      "world_heart": 1,
+      "transcend_mark": 4,
+      "copper": 42000
+    },
+    "exactMatchWithFrozen5970": true,
+    "caveat": "Requires GPT approval to reprice Steles L1-L2 upward from 120 to 250 dao_origin and add formal ritual costs to E03/E08."
+  },
+  "optionalExtraGrowthExcludedFromCHidBranch": {
+    "includedItems": [
+      "ST-01..ST-13 (L3-L4)",
+      "ANCHOR-01..ANCHOR-04 (L3-L5)"
+    ],
+    "deleted": false,
+    "madeFree": false,
+    "independentBudget": {
+      "dao_origin": 11020,
+      "primal_source": 247,
+      "time_crystal": 200,
+      "karma_shard": 210,
+      "void_essence": 236,
+      "true_self_mark": 66,
+      "world_heart": 3,
+      "transcend_mark": 6,
+      "copper": 107500
+    }
+  }
+}
