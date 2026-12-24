@@ -1,0 +1,270 @@
+{
+  "gateId": "WP-02/D169",
+  "generatedAt": "2026-12-24T18:25:36.567Z",
+  "mandatoryAuthorityGateStatus": "BLOCKED_PRE_WP03_AWAITING_GPT_ITEMIZED_AUTHORITY_RULING",
+  "wp03ProductionModificationAuthorized": false,
+  "tiers": {
+    "MAINLINE_GRADUATION": {
+      "cumulativeFrozenBudget": {
+        "dao_origin": 26680,
+        "primal_source": 738,
+        "time_crystal": 208,
+        "karma_shard": 238,
+        "void_essence": 420,
+        "true_self_mark": 63,
+        "world_heart": 12,
+        "transcend_mark": 34,
+        "copper": 185000
+      },
+      "incrementalOverPrevious": {
+        "dao_origin": 26680,
+        "primal_source": 738,
+        "time_crystal": 208,
+        "karma_shard": 238,
+        "void_essence": 420,
+        "true_self_mark": 63,
+        "world_heart": 12,
+        "transcend_mark": 34,
+        "copper": 185000
+      },
+      "recomputedFromFrozenLedgerPlusD15": {
+        "dao_origin": 26680,
+        "primal_source": 738,
+        "time_crystal": 208,
+        "karma_shard": 238,
+        "void_essence": 420,
+        "true_self_mark": 63,
+        "world_heart": 12,
+        "transcend_mark": 34,
+        "copper": 185000
+      },
+      "exactMatchWithFrozenBudget": true,
+      "requiredLedgerTxIds": [
+        "C_BT_T01",
+        "C_BT_T02",
+        "C_BT_T03",
+        "C_BT_T04",
+        "C_BT_T05",
+        "C_BT_T06",
+        "C_BT_T07",
+        "C_BT_T08",
+        "C_BT_T09",
+        "C_BT_T10",
+        "C_BT_T11",
+        "C_BT_T12",
+        "C_DAO_MAIN_D9",
+        "C_DAO_SUB1_D8",
+        "C_DAO_SUB2_D6",
+        "C_FUS_CORE_1",
+        "C_AUTH_7XA4",
+        "C_AUTH_UNIFY_CERT",
+        "C_TECH_3XC3",
+        "C_SKILL_3CORE",
+        "C_EQ_4XE3",
+        "C_EQ_4XE4"
+      ],
+      "itemizedPerItemAuthorityComplete": false,
+      "blockingAmbiguities": [
+        "AMB-02",
+        "AMB-04",
+        "AMB-06",
+        "AMB-07"
+      ]
+    },
+    "HIDDEN_GRADUATION": {
+      "cumulativeFrozenBudget": {
+        "dao_origin": 38450,
+        "primal_source": 866,
+        "time_crystal": 268,
+        "karma_shard": 298,
+        "void_essence": 510,
+        "true_self_mark": 87,
+        "world_heart": 16,
+        "transcend_mark": 42,
+        "copper": 285000
+      },
+      "incrementalOverPrevious": {
+        "dao_origin": 11770,
+        "primal_source": 128,
+        "time_crystal": 60,
+        "karma_shard": 60,
+        "void_essence": 90,
+        "true_self_mark": 24,
+        "world_heart": 4,
+        "transcend_mark": 8,
+        "copper": 100000
+      },
+      "recomputedFromFrozenLedgerPlusD15": {
+        "dao_origin": 38450,
+        "primal_source": 866,
+        "time_crystal": 268,
+        "karma_shard": 298,
+        "void_essence": 510,
+        "true_self_mark": 87,
+        "world_heart": 16,
+        "transcend_mark": 42,
+        "copper": 285000
+      },
+      "exactMatchWithFrozenBudget": true,
+      "requiredIncrementalLedgerTxIds": [
+        "C_HID_ASC1",
+        "C_HID_RW01",
+        "C_HID_DOM1",
+        "C_HID_BRANCH"
+      ],
+      "itemizedPerItemAuthorityComplete": false,
+      "blockingAmbiguities": [
+        "AMB-03",
+        "AMB-05",
+        "AMB-08"
+      ]
+    },
+    "DEEP_GRADUATION": {
+      "cumulativeFrozenBudget": {
+        "dao_origin": 76780,
+        "primal_source": 1486,
+        "time_crystal": 398,
+        "karma_shard": 428,
+        "void_essence": 890,
+        "true_self_mark": 166,
+        "world_heart": 39,
+        "transcend_mark": 97,
+        "copper": 637000
+      },
+      "incrementalOverPrevious": {
+        "dao_origin": 38330,
+        "primal_source": 620,
+        "time_crystal": 130,
+        "karma_shard": 130,
+        "void_essence": 380,
+        "true_self_mark": 79,
+        "world_heart": 23,
+        "transcend_mark": 55,
+        "copper": 352000
+      },
+      "recomputedFromFrozenLedgerPlusD15": {
+        "dao_origin": 76780,
+        "primal_source": 1486,
+        "time_crystal": 398,
+        "karma_shard": 428,
+        "void_essence": 890,
+        "true_self_mark": 166,
+        "world_heart": 39,
+        "transcend_mark": 97,
+        "copper": 637000
+      },
+      "exactMatchWithFrozenBudget": true,
+      "requiredIncrementalLedgerTxIds": [
+        "C_DEEP_ASC4",
+        "C_DEEP_A5",
+        "C_DEEP_DOM23",
+        "C_DEEP_RW23",
+        "C_DEEP_3W_WL5",
+        "C_DEEP_6XE5"
+      ],
+      "itemizedPerItemAuthorityComplete": false,
+      "blockingAmbiguities": [
+        "AMB-01",
+        "AMB-03",
+        "AMB-04",
+        "AMB-08"
+      ]
+    },
+    "FULL_COLLECTION": {
+      "cumulativeFrozenBudget": {
+        "dao_origin": 272540,
+        "primal_source": 4479,
+        "time_crystal": 1068,
+        "karma_shard": 1178,
+        "void_essence": 2292,
+        "true_self_mark": 456,
+        "world_heart": 75,
+        "transcend_mark": 159,
+        "copper": 1840000
+      },
+      "incrementalOverPrevious": {
+        "dao_origin": 195760,
+        "primal_source": 2993,
+        "time_crystal": 670,
+        "karma_shard": 750,
+        "void_essence": 1402,
+        "true_self_mark": 290,
+        "world_heart": 36,
+        "transcend_mark": 62,
+        "copper": 1203000
+      },
+      "recomputedFromFrozenLedgerPlusD15": {
+        "dao_origin": 272540,
+        "primal_source": 4479,
+        "time_crystal": 1068,
+        "karma_shard": 1178,
+        "void_essence": 2292,
+        "true_self_mark": 456,
+        "world_heart": 75,
+        "transcend_mark": 159,
+        "copper": 1840000
+      },
+      "exactMatchWithFrozenBudget": true,
+      "requiredIncrementalLedgerTxIds": [
+        "C_FULL_DAO_REM",
+        "C_FULL_FUS_REM",
+        "C_FULL_TECH_REM",
+        "C_FULL_SKILL_REM",
+        "C_FULL_EQ_REM",
+        "C_FULL_ASC5_COL",
+        "C_FULL_RW_REM",
+        "C_FULL_WL_REM"
+      ],
+      "itemizedPerItemAuthorityComplete": false,
+      "blockingAmbiguities": [
+        "AMB-03",
+        "AMB-04",
+        "AMB-05",
+        "AMB-06",
+        "AMB-07"
+      ]
+    },
+    "OPTIONAL_EXTRA_GROWTH": {
+      "status": "AWAITING_GPT_RULING",
+      "candidateItems": [
+        "Steles L3-L4 above L2 (if C_HID_BRANCH covers only L1-L2)",
+        "Anchors L1-L5 excess over C_HID_BRANCH",
+        "Any authority A5 beyond subset if Option 1C is selected"
+      ]
+    }
+  },
+  "specialChecksAtoH": {
+    "A_C_DEEP_A5_6000_vs_7_authorities": {
+      "status": "FROZEN_AUTHORITY_AMBIGUITY (AMB-01)",
+      "detail": "6000/7=857.14, 30/7=4.29, 50/7=7.14, 60000/7=8571.43 (indivisible by 7). Only D15 transcend_mark=21 (7x3), primal=70 (7x10), tsm=14 (7x2) divide cleanly."
+    },
+    "B_C_HID_BRANCH_5970_vs_13_steles_and_4_anchors": {
+      "status": "FROZEN_AUTHORITY_AMBIGUITY (AMB-05)",
+      "detail": "Production 13xL4 steles (7800) + 4xL5 anchors (6000) = 13800 dao_origin vs frozen C_HID_BRANCH = 5970 dao_origin; neither stele nor anchor JSON registry defines per-level costs."
+    },
+    "C_longevity_13_steles_L2_vs_full_collection_L4": {
+      "status": "GRADUATION_SCOPE_MISMATCH (AMB-05)",
+      "detail": "Longevity ending requires 13 steles at L2 (prod 13x120=1560 dao_origin), whereas full stele progression reaches L4 (prod 13x600=7800). L3-L4 is absent from economic-events-ledger.csv."
+    },
+    "D_10_legacy_gear_collection_vs_5_active_cap": {
+      "status": "INTERNAL_FROZEN_CONFLICT (AMB-03)",
+      "detail": "Production enforces 10-item collection & max-5 active cap cleanly, and matches legacy-ascension-registry.json (1480 primal/1400 void/40 wh/40 tm/0 copper), contradicting economic-events-ledger.csv (165 primal/0 void/5 wh/0 tm/175000 copper, asymmetric first-5 vs last-5)."
+    },
+    "E_E072_free_acquisition_vs_valuation": {
+      "status": "VERIFIED_EXACT_MATCH",
+      "detail": "E072 actualCraftOriginCost=0, valuationOriginCost=1180, actualPaid=0 across both frozen authority and production."
+    },
+    "F_equip_tech_skill_secondary_and_copper": {
+      "status": "FROZEN_AUTHORITY_AMBIGUITY (AMB-04)",
+      "detail": "Frozen JSON registries omit secondary & copper per item; production services deduct dao_origin only; economic-events-ledger.csv requires aggregate secondary+copper."
+    },
+    "G_six_worlds_dev_included_in_D122_startup": {
+      "status": "VERIFIED_EXACT_MATCH",
+      "detail": "D122 world startup costs (7600/300/80/120/250/40/7/8/95000) match 100%; all 6x5 development actions have 0 duplicate currency cost."
+    },
+    "H_deep_3_core_worlds_WL5_vs_full_6_worlds_WL10": {
+      "status": "VERIFIED_EXACT_MATCH",
+      "detail": "D123 54-row table matches 100%: 3 core worlds WL2-WL5 = 6450/168/30/30/60/12/3/6/60000 + remaining WL2-WL10 = 55950/1452/50/90/240/38/9/18/180000 = 62400/1620/80/120/300/50/12/24/240000."
+    }
+  }
+}

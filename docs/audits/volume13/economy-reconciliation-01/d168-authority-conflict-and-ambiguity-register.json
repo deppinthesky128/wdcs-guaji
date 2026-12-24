@@ -1,0 +1,126 @@
+{
+  "gateId": "WP-01/D168",
+  "generatedAt": "2026-12-24T18:25:36.566Z",
+  "authorityPriorityEnforced": [
+    "1. GPT explicit rulings (D15, D121-D126)",
+    "2. FROZEN-01-R1 formal contracts",
+    "3. FROZEN-01 formal configs",
+    "4. NUMERIC-01-R2 formal economic design & event ledger",
+    "5. Earlier design (only where not superseded)"
+  ],
+  "totalRegistryRows": 771,
+  "verifiedExactMatchRows": 697,
+  "frozenAuthorityAmbiguityRows": 74,
+  "ambiguityBlocks": [
+    {
+      "id": "AMB-01",
+      "subsystem": "auth_7xA5 (C_DEEP_A5)",
+      "severity": "P0_BLOCKER",
+      "conflict": "C_DEEP_A5 specifies 6000 dao_origin, 30 time_crystal, 30 karma_shard, 50 void_essence, 60000 copper across 7 authorities — NONE of 6000, 30, 50, 60000 are divisible by 7 (6000/7=857.14..., 30/7=4.29..., 50/7=7.14..., 60000/7=8571.43...). Only transcend_mark (3x7=21 per D15), primal_source (10x7=70), and true_self_mark (2x7=14) are divisible by 7.",
+      "sources": [
+        "docs/design/volume13/frozen-01/economic-events-ledger.csv:row29",
+        "docs/design/volume13/frozen-01/authority-registry.json"
+      ],
+      "candidateResolutions": [
+        "Option 1A: GPT publishes an explicit per-authority A5 cost table for AUTH-01..AUTH-07 summing exactly to 6000/70/30/30/50/14/0/21/60000.",
+        "Option 1B: GPT defines a uniform 7-authority A5 cost (e.g. 850 or 900 dao_origin per authority) and updates C_DEEP_A5 / deep & full budgets accordingly.",
+        "Option 1C: GPT clarifies whether C_DEEP_A5 covers only a subset of authorities (e.g. 5x1200=6000) with remaining 2 authorities in OPTIONAL_EXTRA_GROWTH."
+      ]
+    },
+    {
+      "id": "AMB-02",
+      "subsystem": "auth_7xA1_A4 (C_AUTH_7XA4)",
+      "severity": "P0_BLOCKER",
+      "conflict": "C_AUTH_7XA4 specifies 4900/42/28/28/42/7/0/0/28000 (= 700/6/4/4/6/1/0/0/4000 per authority), vs production 180+300+450+650=1580 dao_origin. No frozen asset specifies the per-level A1, A2, A3, A4 split.",
+      "sources": [
+        "docs/design/volume13/frozen-01/economic-events-ledger.csv:row18",
+        "docs/design/volume13/frozen-01/authority-registry.json"
+      ],
+      "candidateResolutions": [
+        "Option 2A: GPT approves explicit per-level A1..A4 table per authority summing to 700/6/4/4/6/1/0/0/4000 (e.g. A1=100/1/0/0/0/0/500, A2=150/1/1/1/1/0/1000, A3=200/2/1/1/2/0/1000, A4=250/2/2/2/3/1/1500)."
+      ]
+    },
+    {
+      "id": "AMB-03",
+      "subsystem": "legacy_10xH4 (INTERNAL FROZEN-01 CONTRADICTION)",
+      "severity": "P0_BLOCKER",
+      "conflict": "frozen-01/legacy-ascension-registry.json explicitly defines H1-H4 per item = 2200 dao / 148 primal / 140 void / 4 world_heart / 4 transcend_mark / 0 copper (x10 = 22000/1480/1400/40/40/0, matching production 100%). Yet frozen-01/economic-events-ledger.csv defines C_HID_ASC1 (2200/18/0/0/0/0/1/0/18000), C_DEEP_ASC4 (4x same), and C_FULL_ASC5_COL (5x[2200/15/0/0/0/0/0/0/17000]), totaling 22000/165/0/0/0/0/5/0/175000 with asymmetric first-5 vs last-5 costs.",
+      "sources": [
+        "docs/design/volume13/frozen-01/legacy-ascension-registry.json",
+        "docs/design/volume13/frozen-01/economic-events-ledger.csv:rows24,28,39"
+      ],
+      "candidateResolutions": [
+        "Option 3A: GPT supersedes legacy-ascension-registry.json with an explicit H1-H4 per-tier table aligned to economic-events-ledger.csv AND rules on why items 6-10 differ from items 1-5 (or makes all 10 uniform).",
+        "Option 3B: GPT confirms legacy-ascension-registry.json H1-H4 table as canonical and reconciles economic-events-ledger.csv."
+      ]
+    },
+    {
+      "id": "AMB-04",
+      "subsystem": "equip_72 + tech_36 + skill_27 (and C_TECH_3XC3 scope conflict)",
+      "severity": "P0_BLOCKER",
+      "conflict": "frozen-01 JSON registries define ONLY dao_origin per item (32540 / 40500 / 15750, E072=0) with ZERO per-item secondary resources or copper. In addition, economic-events-ledger.csv C_TECH_3XC3 = 2100 dao_origin (\"三门核心C3功法圆满\") contradicts frozen-01/technique-registry.json where every C3 technique costs 1200 (3xC3=3600, whereas C1+C2+C3=2100).",
+      "sources": [
+        "docs/design/volume13/frozen-01/equipment-registry.json",
+        "docs/design/volume13/frozen-01/technique-registry.json",
+        "docs/design/volume13/frozen-01/skill-registry.json",
+        "docs/design/volume13/frozen-01/economic-events-ledger.csv:rows20-23,33,36-38"
+      ],
+      "candidateResolutions": [
+        "Option 4A: GPT publishes explicit per-tier secondary resource & copper tables for E1-E5 (71 craftable), C1-C4 (36 techniques), and basic/secret/ultimate (27 skills), and clarifies C_TECH_3XC3 = 1xC1+1xC2+1xC3 (2100) vs 3xC3 (3600)."
+      ]
+    },
+    {
+      "id": "AMB-05",
+      "subsystem": "steles_13xL4 + anchors_4xL5 vs C_HID_BRANCH (5970)",
+      "severity": "P0_BLOCKER",
+      "conflict": "Neither legacy-stele-registry.json nor world-exploration.json defines per-level costs. economic-events-ledger.csv has only C_HID_BRANCH (5970/60/40/40/60/16/1/4/42000) in hidden scope and NO full_collection row for steles L3-L4 or anchors L1-L5, whereas production has 13xL4 steles (7800 dao) + 4xL5 anchors (6000 dao) = 13800 dao_origin.",
+      "sources": [
+        "docs/design/volume13/frozen-01/legacy-stele-registry.json",
+        "docs/design/volume13/frozen-01/world-exploration.json",
+        "docs/design/volume13/frozen-01/economic-events-ledger.csv:row27"
+      ],
+      "candidateResolutions": [
+        "Option 5A: GPT publishes explicit per-level cost tables for 13 steles (L1-L4) and 4 anchors (L1-L5) summing to C_HID_BRANCH (5970/60/40/40/60/16/1/4/42000), or classifies stele L3-L4 / excess anchor levels as OPTIONAL_EXTRA_GROWTH outside the 4 frozen budgets."
+      ]
+    },
+    {
+      "id": "AMB-06",
+      "subsystem": "daos_9xD10 secondary resources & copper",
+      "severity": "P0_BLOCKER",
+      "conflict": "dao_origin per level (40..1200, sum 3550x9=31950) is uniquely determined and matches production. Secondary resources (360 primal, 180 tc, 180 ks, 270 void, 90 tsm) and 180000 copper exist ONLY as 4 aggregate rows (C_DAO_MAIN_D9, C_DAO_SUB1_D8, C_DAO_SUB2_D6, C_FULL_DAO_REM) with no D1..D10 per-level breakdown.",
+      "sources": [
+        "docs/design/volume13/frozen-01/dao-registry.json",
+        "docs/design/volume13/frozen-01/economic-events-ledger.csv:rows14-16,34"
+      ],
+      "candidateResolutions": [
+        "Option 6A: GPT approves an explicit D1..D10 per-level secondary & copper table per dao summing to 40/20/20/30/10/20000 per dao (and matching D1-D6=10/8/8/10/2/6000, D1-D8=18/12/12/18/4/10000, D1-D9=24/18/18/24/6/15000)."
+      ]
+    },
+    {
+      "id": "AMB-07",
+      "subsystem": "fusions_36basic + fusions_12adv",
+      "severity": "P0_BLOCKER",
+      "conflict": "economic-events-ledger.csv specifies 540 dao_origin per basic fusion (x36=19440) and 500 per advanced fusion (x12=6000), plus aggregate secondary/copper across C_FUS_CORE_1 + C_FULL_FUS_REM (300 primal, 150 tc, 150 ks, 300 void, 60 tsm, 6 wh, 12 tm, 210000 copper). No frozen asset defines T1/T2/T3 split of 540 dao_origin or per-item secondary/copper split between 36 basic and 12 advanced fusions.",
+      "sources": [
+        "docs/design/volume13/frozen-01/fusion-registry.json",
+        "docs/design/volume13/frozen-01/economic-events-ledger.csv:rows17,35"
+      ],
+      "candidateResolutions": [
+        "Option 7A: GPT approves explicit T1/T2/T3 table for 36 basic fusions (summing to 540 dao + per-basic secondary/copper) and explicit unlock cost for 12 advanced fusions (500 dao + per-adv secondary/copper, noting 6 wh / 12 = 0.5 wh is non-integer if uniform across 12 advanced fusions!)."
+      ]
+    },
+    {
+      "id": "AMB-08",
+      "subsystem": "domains_3xL5 (C_HID_DOM1 + C_DEEP_DOM23)",
+      "severity": "P0_BLOCKER",
+      "conflict": "economic-events-ledger.csv specifies exact per-domain L1..L5 total = 3000 dao / 30 primal / 20 tc / 20 ks / 30 void / 8 tsm / 2 wh / 4 tm / 25000 copper (x3 = 9000/90/60/60/90/24/6/12/75000), vs production 4700x3=14100 dao. No frozen asset defines the per-level L1..L5 breakdown.",
+      "sources": [
+        "docs/design/volume13/frozen-01/domain-registry.json",
+        "docs/design/volume13/frozen-01/economic-events-ledger.csv:rows26,30"
+      ],
+      "candidateResolutions": [
+        "Option 8A: GPT approves an explicit L1..L5 per-level table per domain summing to 3000/30/20/20/30/8/2/4/25000."
+      ]
+    }
+  ]
+}

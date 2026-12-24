@@ -1,0 +1,30 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01",
+  "generatedAt": "2026-12-24T18:25:37.728Z",
+  "verdict": "BLOCKED_D168_D169_FROZEN_AUTHORITY_AMBIGUITY",
+  "selectedResolution": "FROZEN_AUTHORITY_FIRST",
+  "authorizedScope": "XIII_ECONOMY_RECONCILIATION_01_ONLY",
+  "mandatoryAuthorityGatePassed": false,
+  "stoppedBeforeWp03": true,
+  "unauthorizedProductionEditsCount": 0,
+  "wpStatus": {
+    "WP00_D167_R2DiffReproductionAndClassification": "COMPLETED_PASS",
+    "WP01_D168_FrozenAuthorityItemizedTraceability": "COMPLETED_BLOCKED_ON_8_AMBIGUITIES",
+    "WP02_D169_FourTierScopeFreezeAndAuthorityGate": "BLOCKED_MANDATORY_AUTHORITY_GATE",
+    "WP03_D170_ProductionRegistryReconciliation": "HELD_BY_MANDATORY_AUTHORITY_GATE",
+    "WP04_D171_NineResourceAtomicPaymentClosure": "HELD_BY_MANDATORY_AUTHORITY_GATE",
+    "WP05_D172_HistoricalSaveAndEconomyVersionCompat": "HELD_BY_MANDATORY_AUTHORITY_GATE",
+    "WP06_D173_LongevityFirstClearLedgerClosure": "COMPLETED_PASS_RISK_R2_P1_02_CLOSED",
+    "WP07_D174_IndependentEconomyReverification": "HELD_BY_MANDATORY_AUTHORITY_GATE",
+    "WP08_D175_FinalEngineeringRegression": "PARTIAL_BASELINE_AND_R2_GATES_VERIFIED"
+  },
+  "openP0Count": 1,
+  "openP1Count": 1,
+  "lockedAuthorizationFlags": {
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "FINAL02Authorized": false,
+    "ReleaseAuthorized": false,
+    "D162_D164ResumeAuthorized": false
+  }
+}

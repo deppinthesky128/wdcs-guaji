@@ -1,0 +1,30 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01",
+  "generatedAt": "2026-12-24T18:25:37.727Z",
+  "openP0Count": 1,
+  "openP1Count": 1,
+  "closedP1Count": 1,
+  "risks": [
+    {
+      "id": "RISK-ER01-P0-01",
+      "severity": "P0",
+      "status": "OPEN_BLOCKED_ON_GPT_AUTHORITY_RULING",
+      "title": "Eight FROZEN_AUTHORITY_AMBIGUITY / internal frozen-01 contradiction blocks prevent unique per-item cost determination before WP-03",
+      "detail": "No formal frozen asset defines per-item/per-level 9-resource tables for 8 subsystems, C_DEEP_A5 (6000/30/50/60000) is mathematically indivisible by 7, legacy-ascension-registry.json directly contradicts economic-events-ledger.csv, C_TECH_3XC3 (2100) contradicts 3xC3 (3600), and C_HID_BRANCH (5970) lacks per-stele/per-anchor specs. Per Section 3 & Section 4 Mandatory Authority Gate, WP-03/04/05/07 are STOPPED without fabricating per-item costs."
+    },
+    {
+      "id": "RISK-ER01-P1-01",
+      "severity": "P1",
+      "status": "OPEN_DEFERRED_TO_POST_RULING",
+      "title": "R2 cost extractor hardcoded 3 mainline constants (3600/1750/4200) and used 9 stale service symbol aliases",
+      "detail": "Identified in WP-00/D167; historical R2 files remain untouched per immutability rule and will be superseded in post-ruling WP-07 independent verification."
+    },
+    {
+      "id": "RISK-R2-P1-02",
+      "severity": "P1",
+      "status": "CLOSED_IN_D173",
+      "title": "R1 d156_route_b_longevity_end_wdcs1.txt failed import with ERR_V13_FIRST_CLEAR_LEDGER_MISMATCH",
+      "detail": "Root cause confirmed as AUDIT_ASSET_CONSTRUCTION_DEFECT in scripts/generate_xiii_final_01_r1_audits.ts:1100-1102. Production commitFb01FirstClearAtomic + endingService + validator verified clean with new legal WDCS1 checkpoint d173_legal_longevity_end_wdcs1.txt passing double export/import/refresh."
+    }
+  ]
+}

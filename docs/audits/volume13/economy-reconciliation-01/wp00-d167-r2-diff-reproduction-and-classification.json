@@ -1,0 +1,588 @@
+{
+  "gateId": "WP-00/D167",
+  "generatedAt": "2026-12-24T18:25:36.553Z",
+  "parentCommit": "d8a4c764b4741f4390bd9f170df5c378bd9227b3",
+  "r2Reproduction": {
+    "r2CsvItemRows": 628,
+    "liveExtractedItems": 628,
+    "itemCountExactMatch": true,
+    "liveGrandTotal": {
+      "dao_origin": 301950,
+      "primal_source": 5142,
+      "time_crystal": 759,
+      "karma_shard": 578,
+      "void_essence": 2888,
+      "true_self_mark": 197,
+      "world_heart": 79,
+      "transcend_mark": 154,
+      "copper": 400000
+    },
+    "r2GrandTotal": {
+      "dao_origin": 301950,
+      "primal_source": 5142,
+      "time_crystal": 759,
+      "karma_shard": 578,
+      "void_essence": 2888,
+      "true_self_mark": 197,
+      "world_heart": 79,
+      "transcend_mark": 154,
+      "copper": 400000
+    },
+    "grandTotalExactMatch": true,
+    "frozenFullCollectionBudget": {
+      "dao_origin": 272540,
+      "primal_source": 4479,
+      "time_crystal": 1068,
+      "karma_shard": 1178,
+      "void_essence": 2292,
+      "true_self_mark": 456,
+      "world_heart": 75,
+      "transcend_mark": 159,
+      "copper": 1840000
+    },
+    "diffProductionMinusFrozen": {
+      "dao_origin": 29410,
+      "primal_source": 663,
+      "time_crystal": -309,
+      "karma_shard": -600,
+      "void_essence": 596,
+      "true_self_mark": -259,
+      "world_heart": 4,
+      "transcend_mark": -5,
+      "copper": -1440000
+    },
+    "liveCategoryTotals": {
+      "realms_T01_T12": {
+        "dao_origin": 8490,
+        "primal_source": 572,
+        "time_crystal": 90,
+        "karma_shard": 120,
+        "void_essence": 250,
+        "true_self_mark": 32,
+        "world_heart": 8,
+        "transcend_mark": 20,
+        "copper": 65000
+      },
+      "daos_9xD10": {
+        "dao_origin": 31950,
+        "primal_source": 134,
+        "time_crystal": 67,
+        "karma_shard": 134,
+        "void_essence": 201,
+        "true_self_mark": 16,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "fusions_36basic": {
+        "dao_origin": 27360,
+        "primal_source": 432,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "fusions_12adv": {
+        "dao_origin": 6000,
+        "primal_source": 120,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "auth_7xA1_A4": {
+        "dao_origin": 11060,
+        "primal_source": 238,
+        "time_crystal": 20,
+        "karma_shard": 40,
+        "void_essence": 60,
+        "true_self_mark": 20,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "auth_7xA5": {
+        "dao_origin": 8400,
+        "primal_source": 168,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 21,
+        "copper": 0
+      },
+      "auth_unify_cert": {
+        "dao_origin": 0,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 14,
+        "copper": 0
+      },
+      "domains_3xL5": {
+        "dao_origin": 14100,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 360,
+        "true_self_mark": 0,
+        "world_heart": 12,
+        "transcend_mark": 27,
+        "copper": 0
+      },
+      "equip_72": {
+        "dao_origin": 32540,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "tech_36": {
+        "dao_origin": 40500,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "skill_27": {
+        "dao_origin": 15750,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "steles_13xL4": {
+        "dao_origin": 7800,
+        "primal_source": 0,
+        "time_crystal": 390,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 39,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "true_self_trials_6x3": {
+        "dao_origin": 0,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "legacy_10xH4": {
+        "dao_origin": 22000,
+        "primal_source": 1480,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1400,
+        "true_self_mark": 0,
+        "world_heart": 40,
+        "transcend_mark": 40,
+        "copper": 0
+      },
+      "anchors_4xL5": {
+        "dao_origin": 6000,
+        "primal_source": 78,
+        "time_crystal": 32,
+        "karma_shard": 44,
+        "void_essence": 67,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "worlds_startup_6": {
+        "dao_origin": 7600,
+        "primal_source": 300,
+        "time_crystal": 80,
+        "karma_shard": 120,
+        "void_essence": 250,
+        "true_self_mark": 40,
+        "world_heart": 7,
+        "transcend_mark": 8,
+        "copper": 95000
+      },
+      "worlds_dev_6x5": {
+        "dao_origin": 0,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "worlds_evo_54": {
+        "dao_origin": 62400,
+        "primal_source": 1620,
+        "time_crystal": 80,
+        "karma_shard": 120,
+        "void_essence": 300,
+        "true_self_mark": 50,
+        "world_heart": 12,
+        "transcend_mark": 24,
+        "copper": 240000
+      }
+    }
+  },
+  "nineSpecialChecks": {
+    "check1_r2HardcodedMainlineConstants": {
+      "finding": "CONFIRMED_AUDIT_EXTRACTION_DEFECT_AND_SCOPE_MISMATCH",
+      "source": "scripts/generate_xiii_final_01_r2_audits.ts:483-488",
+      "details": "R2 hardcoded 3600 (3x1200 C3 techniques), 1750 (3 core skills), and 4200 (4xE3+4xE4) instead of dynamically selecting from frozenCombatData.ts. Furthermore, frozen economic-events-ledger.csv C_TECH_3XC3 = 2100 dao_origin (= 1xC1[300]+1xC2[600]+1xC3[1200]), whereas 3xC3 in frozen-01/technique-registry.json = 3600.",
+      "classification": [
+        "AUDIT_EXTRACTION_DEFECT",
+        "GRADUATION_SCOPE_MISMATCH",
+        "FROZEN_AUTHORITY_AMBIGUITY"
+      ]
+    },
+    "check2_nineDaosD10SecondaryResources": {
+      "finding": "COMPLETELY_EXTRACTED_FROM_PRODUCTION_BUT_MISMATCHES_FROZEN_TOTALS",
+      "productionTotals": {
+        "dao_origin": 31950,
+        "primal_source": 134,
+        "time_crystal": 67,
+        "karma_shard": 134,
+        "void_essence": 201,
+        "true_self_mark": 16,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "frozenTotals": {
+        "dao_origin": 31950,
+        "primal_source": 360,
+        "time_crystal": 180,
+        "karma_shard": 180,
+        "void_essence": 270,
+        "true_self_mark": 90,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 180000
+      },
+      "details": "All 9 daos have heterogeneous secondary resources in daoRegistry.ts (DAO-01/09 primal, DAO-02 true_self, DAO-03/05/08 void, DAO-04 time_crystal, DAO-06/07 karma). R2 extracted all of them completely; dao_origin=31950 matches, but secondary totals differ and copper=0, while frozen-01/dao-registry.json lacks per-level D1..D10 secondary/copper specs.",
+      "classification": [
+        "CONFIG_COST_MISMATCH",
+        "PAYMENT_SERVICE_MISSING_SINK",
+        "FROZEN_AUTHORITY_AMBIGUITY"
+      ]
+    },
+    "check3_basic36AndAdvanced12FusionsNoDoubleCount": {
+      "finding": "NO_DOUBLE_COUNT_IN_PRODUCTION",
+      "productionBasic36": {
+        "dao_origin": 27360,
+        "primal_source": 432,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "productionAdv12": {
+        "dao_origin": 6000,
+        "primal_source": 120,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "details": "discoverAndResearchBasicFusion deducts tierCosts (120+240+400=760 dao_origin + 12 primal per fusion x36 = 27360 dao / 432 primal). researchAdvancedFusion separately deducts 500 dao + 10 primal x12 = 6000 dao / 120 primal. Not double-counted; basic dao_origin exceeds frozen 540x36=19440 by +7920, and frozen-01 lacks per-tier T1-T3 and per-item secondary/copper breakdown.",
+      "classification": [
+        "CONFIG_COST_MISMATCH",
+        "PAYMENT_SERVICE_MISSING_SINK",
+        "FROZEN_AUTHORITY_AMBIGUITY"
+      ]
+    },
+    "check4_sevenAuthoritiesA5IncrementalVsCumulative": {
+      "finding": "INCREMENTAL_IN_PRODUCTION_NOT_CUMULATIVE",
+      "productionA1A4": {
+        "dao_origin": 11060,
+        "primal_source": 238,
+        "time_crystal": 20,
+        "karma_shard": 40,
+        "void_essence": 60,
+        "true_self_mark": 20,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "productionA5": {
+        "dao_origin": 8400,
+        "primal_source": 168,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 21,
+        "copper": 0
+      },
+      "details": "authorityService.ts#upgradeV13AuthorityLevel deducts upgradeCostsByTargetLevel[nextLevel] incrementally (A4->A5 = 1200 dao + 24 primal + 3 tm each; x7 = 8400 dao + 168 primal + 21 tm). Frozen C_DEEP_A5 specifies 6000 dao / 70 primal / 30 tc / 30 ks / 50 void / 14 tsm / 21 tm (per D15) / 60000 copper, where 6000, 30, 50, 60000 are NOT divisible by 7.",
+      "classification": [
+        "CONFIG_COST_MISMATCH",
+        "PAYMENT_SERVICE_MISSING_SINK",
+        "FROZEN_AUTHORITY_AMBIGUITY"
+      ]
+    },
+    "check5_equipTechSkillConfigVsPaymentSink": {
+      "finding": "CONFIG_MATCHES_PAYMENT_ON_DAO_ORIGIN_ONLY_MISSING_SECONDARY_AND_COPPER",
+      "details": "equipmentService.ts#craftV13Equipment, techniqueSkillService.ts#masterV13Technique, and upgradeV13Skill deduct ONLY dao_origin (matching frozenCombatData.ts and frozen-01 JSON registries: 32540 / 40500 / 15750, E072=0). Neither frozen-01 JSON registries nor production services define per-item secondary resources or copper, whereas economic-events-ledger.csv requires aggregate secondary+copper.",
+      "classification": [
+        "PAYMENT_SERVICE_MISSING_SINK",
+        "FROZEN_AUTHORITY_AMBIGUITY"
+      ]
+    },
+    "check6_tenLegacyGearCollectionVsActivationVsAscension": {
+      "finding": "INTERNAL_FROZEN_01_CONTRADICTION_DETECTED",
+      "productionLegacy10xH4": {
+        "dao_origin": 22000,
+        "primal_source": 1480,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1400,
+        "true_self_mark": 0,
+        "world_heart": 40,
+        "transcend_mark": 40,
+        "copper": 0
+      },
+      "frozenJsonRegistry10xH4": {
+        "dao_origin": 22000,
+        "primal_source": 1480,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1400,
+        "true_self_mark": 0,
+        "world_heart": 40,
+        "transcend_mark": 40,
+        "copper": 0
+      },
+      "frozenLedger10Items": {
+        "dao_origin": 22000,
+        "primal_source": 165,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 5,
+        "transcend_mark": 0,
+        "copper": 175000
+      },
+      "details": "Production distinguishes full collection (10 items ascendable H1-H4) from simultaneous activation cap (max 5 via setLegacyEquipmentActive). Production H1-H4 costs match frozen-01/legacy-ascension-registry.json 100%, which DIRECTLY CONTRADICTS frozen-01/economic-events-ledger.csv (C_HID_ASC1 + C_DEEP_ASC4 = 5x[18 primal, 1 wh, 18000 copper] vs C_FULL_ASC5_COL = 5x[15 primal, 0 wh, 17000 copper]).",
+      "classification": [
+        "FROZEN_AUTHORITY_AMBIGUITY",
+        "PAYMENT_SERVICE_MISSING_SINK"
+      ]
+    },
+    "check7_stelesAndAnchorsGraduationScope": {
+      "finding": "GRADUATION_SCOPE_MISMATCH_AND_MISSING_FROZEN_ITEM_TABLE",
+      "productionSteles13xL4": {
+        "dao_origin": 7800,
+        "primal_source": 0,
+        "time_crystal": 390,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 39,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "productionAnchors4xL5": {
+        "dao_origin": 6000,
+        "primal_source": 78,
+        "time_crystal": 32,
+        "karma_shard": 44,
+        "void_essence": 67,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      },
+      "frozenCHidBranch": {
+        "dao_origin": 5970,
+        "primal_source": 60,
+        "time_crystal": 40,
+        "karma_shard": 40,
+        "void_essence": 60,
+        "true_self_mark": 16,
+        "world_heart": 1,
+        "transcend_mark": 4,
+        "copper": 42000
+      },
+      "details": "Production 13 steles (L1-L4 = 7800 dao / 390 tc / 39 tsm) + 4 anchors (L1-L5 = 6000 dao / 32 tc / 44 ks / 67 void / 78 primal) total 13800 dao_origin vs frozen C_HID_BRANCH = 5970 dao_origin (only in hidden scope; no full_collection row for steles L3-L4 or anchors L1-L5; neither legacy-stele-registry.json nor world-exploration.json defines per-level costs).",
+      "classification": [
+        "GRADUATION_SCOPE_MISMATCH",
+        "FROZEN_AUTHORITY_AMBIGUITY",
+        "PAYMENT_SERVICE_MISSING_SINK"
+      ]
+    },
+    "check8_researchCertUnlocksRewardsFreeItems": {
+      "finding": "ACCOUNTED_FOR_ZERO_HIDDEN_PAID_SINKS",
+      "details": "C_AUTH_UNIFY_CERT (14 tm) extracted; E072 (actualPaid=0, valuation=1180) extracted; 6 True Self Trials x3 difficulties (entryCost=0, reward-only) extracted; 6 Worlds development (D122=0 duplicate cost) extracted; Causal Tree 7 branches (84 nodes) are investigation/reward progression with 0 currency sink.",
+      "classification": [
+        "VERIFIED_NO_OMISSION"
+      ]
+    },
+    "check9_all628ItemsExecutableProductionService": {
+      "finding": "ALL_628_HAVE_EXECUTABLE_SERVICES_BUT_R2_CSV_HAD_STALE_SYMBOL_ALIASES",
+      "allServicesVerifiedExecutable": false,
+      "staleSymbolAliasCountInR2Csv": 9,
+      "serviceVerification": {
+        "realms_T01_T12": {
+          "r2Symbol": "attemptV13Breakthrough",
+          "actualExport": "attemptV13Breakthrough",
+          "exists": false
+        },
+        "daos_9xD10": {
+          "r2Symbol": "upgradeDaoLevel",
+          "actualExport": "upgradeV13DaoLevel",
+          "exists": true
+        },
+        "fusions_36basic": {
+          "r2Symbol": "researchBasicFusion",
+          "actualExport": "discoverAndResearchBasicFusion",
+          "exists": true
+        },
+        "fusions_12adv": {
+          "r2Symbol": "unlockAdvancedFusion",
+          "actualExport": "researchAdvancedFusion",
+          "exists": true
+        },
+        "auth_7xA1_A4_and_A5": {
+          "r2Symbol": "upgradeAuthorityLevel",
+          "actualExport": "upgradeV13AuthorityLevel",
+          "exists": true
+        },
+        "auth_unify_cert": {
+          "r2Symbol": "executeV13AuthUnifyCert",
+          "actualExport": "executeV13AuthUnifyCert",
+          "exists": true
+        },
+        "domains_3xL5": {
+          "r2Symbol": "upgradeTranscendDomain",
+          "actualExport": "upgradeTranscendDomain",
+          "exists": true
+        },
+        "equip_72": {
+          "r2Symbol": "craftV13Equipment",
+          "actualExport": "craftV13Equipment",
+          "exists": true
+        },
+        "tech_36": {
+          "r2Symbol": "masterV13Technique",
+          "actualExport": "masterV13Technique",
+          "exists": true
+        },
+        "skill_27": {
+          "r2Symbol": "upgradeV13Skill",
+          "actualExport": "upgradeV13Skill",
+          "exists": true
+        },
+        "steles_13xL4": {
+          "r2Symbol": "upgradeLegacyStele",
+          "actualExport": "upgradeLegacyStele",
+          "exists": true
+        },
+        "true_self_trials_6x3": {
+          "r2Symbol": "completeTrueSelfTrial",
+          "actualExport": "runTrueSelfTrialChallenge",
+          "exists": true
+        },
+        "legacy_10xH4": {
+          "r2Symbol": "ascendLegacyEquipment",
+          "actualExport": "ascendLegacyEquipment",
+          "exists": true
+        },
+        "anchors_4xL5": {
+          "r2Symbol": "upgradeWorldAnchor",
+          "actualExport": "upgradeV13Anchor",
+          "exists": true
+        },
+        "worlds_startup_6": {
+          "r2Symbol": "startWorldReconstructionAtomic",
+          "actualExport": "payWorldStartupCost",
+          "exists": true
+        },
+        "worlds_dev_6x5": {
+          "r2Symbol": "executeWorldDevelopmentStep",
+          "actualExport": "performWorldDevelopmentAction",
+          "exists": true
+        },
+        "worlds_evo_54": {
+          "r2Symbol": "evolveReconstructedWorldAtomic",
+          "actualExport": "upgradeWorldEvolutionLevel",
+          "exists": true
+        }
+      },
+      "classification": [
+        "AUDIT_EXTRACTION_DEFECT"
+      ]
+    }
+  },
+  "discrepancyClassificationSummary": {
+    "CONFIG_COST_MISMATCH": [
+      "daos_9xD10 secondary resources (prod 134/67/134/201/16 vs frozen 360/180/180/270/90)",
+      "fusions_36basic dao_origin (prod 760x36=27360 vs frozen 540x36=19440, +7920)",
+      "auth_7xA1_A4 dao_origin (prod 1580x7=11060 vs frozen 700x7=4900, +6160)",
+      "auth_7xA5 dao_origin (prod 1200x7=8400 vs frozen 6000, +2400)",
+      "domains_3xL5 dao_origin & secondary (prod 4700x3=14100 vs frozen 3000x3=9000, +5100)"
+    ],
+    "PAYMENT_SERVICE_MISSING_SINK": [
+      "copper_fee missing in 9 non-realm/non-world services (prod 400000 vs frozen 1840000, -1440000)",
+      "equip_72 / tech_36 / skill_27 services deduct dao_origin only (0 secondary resources, 0 copper)",
+      "daos / fusions / authorities / domains / legacy / steles / anchors services deduct 0 copper"
+    ],
+    "GRADUATION_SCOPE_MISMATCH": [
+      "C_TECH_3XC3 (2100 dao_origin = C1+C2+C3 vs 3xC3 = 3600)",
+      "C_HID_BRANCH (5970 dao_origin in hidden scope vs 13xL4 steles [7800] + 4xL5 anchors [6000] = 13800; L3-L4 steles & L1-L5 anchors absent from full_collection)"
+    ],
+    "CUMULATIVE_INCREMENTAL_MISMATCH": [
+      "NONE_IN_PRODUCTION_SERVICES (verified authorityService A5, daoService, fusionService, domainService, steleService, legacyAscensionService, worldStateService all deduct incremental per-level costs; no double-deduction of cumulative cost)"
+    ],
+    "AUDIT_EXTRACTION_DEFECT": [
+      "R2 scripts/generate_xiii_final_01_r2_audits.ts:484-488 hardcoded mainline 3600/1750/4200 constants",
+      "R2 d161-production-cost-registry.csv used 9 stale service symbol aliases (all 628 items map to real executable exports)"
+    ],
+    "FROZEN_AUTHORITY_AMBIGUITY": [
+      "AMB-01: C_DEEP_A5 (6000 dao, 30 tc, 30 ks, 50 void, 60000 copper) not divisible by 7 authorities; no per-authority table",
+      "AMB-02: C_AUTH_7XA4 (700/6/4/4/6/1/0/0/4000 per authority) has no per-level A1..A4 breakdown in frozen-01/authority-registry.json",
+      "AMB-03: legacy-ascension-registry.json (1480 primal, 1400 void, 40 wh, 40 tm, 0 copper) directly contradicts economic-events-ledger.csv (165 primal, 0 void, 5 wh, 0 tm, 175000 copper, asymmetric first-5 vs last-5)",
+      "AMB-04: C_TECH_3XC3 (2100 dao) contradicts frozen-01/technique-registry.json (3xC3 = 3600); equip/tech/skill registries have no per-item secondary/copper tables",
+      "AMB-05: C_HID_BRANCH (5970 dao) has no per-stele or per-anchor cost table in legacy-stele-registry.json or world-exploration.json",
+      "AMB-06: Nine Daos D1..D10 secondary resources & 180000 copper exist only as 4 aggregate rows (no D1..D10 per-level table)",
+      "AMB-07: 36 Basic Fusions + 12 Advanced Fusions have no T1..T3 split of 540 dao_origin and no per-item split of secondary/copper",
+      "AMB-08: 3 Transcend Domains L1..L5 have per-domain total 3000/30/20/20/30/8/2/4/25000 but no L1..L5 per-level table"
+    ]
+  }
+}

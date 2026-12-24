@@ -1,0 +1,48 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01",
+  "generatedAt": "2026-12-24T18:25:37.730Z",
+  "selfHashExcluded": true,
+  "fileCount": 8,
+  "files": [
+    {
+      "relativePath": "checkpoints/d173_legal_longevity_end_wdcs1.txt",
+      "bytes": 241234,
+      "sha256": "5766caa79700f73d0c9c6b03cbb747d94757ec9b33b70568828359a1335290f5"
+    },
+    {
+      "relativePath": "d168-authority-conflict-and-ambiguity-register.json",
+      "bytes": 8475,
+      "sha256": "4835fc77d1d3e7f8bf047b557bcdb4d79c2c1978f94f050562031be34c61513c"
+    },
+    {
+      "relativePath": "d168-frozen-authority-itemized-registry.csv",
+      "bytes": 249314,
+      "sha256": "3883212de642a72ccf8d2ea37990124d408c4fe3defbd396116338e3e9a0591c"
+    },
+    {
+      "relativePath": "d169-four-tier-graduation-scope-freeze.json",
+      "bytes": 8660,
+      "sha256": "74b68c5d67bc3cfb8cdcdccfe6b92ac05dcad6d153436428dae483bfa3d35042"
+    },
+    {
+      "relativePath": "d173-longevity-ledger-root-cause-and-verification.json",
+      "bytes": 3860,
+      "sha256": "c54b93510493e6f0d9c0c4bd97a9f1c6bc220cd97a03ed20b6cea646216d20a9"
+    },
+    {
+      "relativePath": "reconciliation-verdict.json",
+      "bytes": 1423,
+      "sha256": "46efd8f8847f9cf2f8dd74102ec919d1283da45dfcdfd905ee58d21061b8460d"
+    },
+    {
+      "relativePath": "risk-register.json",
+      "bytes": 1855,
+      "sha256": "57e967e3d2735a972b42eab825931b24e2db74603be16ab8a5bb9e87e251061f"
+    },
+    {
+      "relativePath": "wp00-d167-r2-diff-reproduction-and-classification.json",
+      "bytes": 21044,
+      "sha256": "543b51174ff516a3e29254ea64c6ca669ada8fc5303c63a9b0883c1213412c20"
+    }
+  ]
+}
