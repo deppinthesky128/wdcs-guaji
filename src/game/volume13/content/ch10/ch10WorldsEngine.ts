@@ -1069,8 +1069,10 @@ export const V13_D127_LOW_RESOURCE_START_NAMED = Object.freeze({
 
 export interface V13D127ResourceEventRow {
   readonly sequenceId: number;
+  readonly timestampMs: number;
   readonly transactionId: string;
   readonly sourceId: string;
+  readonly callChain?: string;
   readonly resourceId: keyof V13Currencies | 'copper';
   readonly balanceBefore: number;
   readonly delta: number;
@@ -1158,8 +1160,10 @@ export function runCh10R1LowResourceRouteCClosure() {
         sequenceId++;
         ledger.push({
           sequenceId,
+          timestampMs: simClockMs,
           transactionId: meta.txId,
           sourceId: meta.sourceId,
+          callChain: `ch10WorldsEngine.${meta.sourceType}`,
           resourceId: k,
           balanceBefore: b,
           delta: d,
@@ -1192,8 +1196,10 @@ export function runCh10R1LowResourceRouteCClosure() {
       sequenceId++;
       ledger.push({
         sequenceId,
+        timestampMs: simClockMs,
         transactionId: meta.txId,
         sourceId: meta.sourceId,
+        callChain: `ch10WorldsEngine.${meta.sourceType}`,
         resourceId: 'copper',
         balanceBefore: beforeCopper,
         delta: d,

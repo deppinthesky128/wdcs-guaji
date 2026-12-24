@@ -1,0 +1,261 @@
+{
+  "gateId": "D149",
+  "generatedAt": "2026-12-24T12:14:26.657Z",
+  "passed": true,
+  "desktop": {
+    "profile": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "passed": true,
+    "reserveBannerVisible": true,
+    "rw04BlockedFeedbackShown": true,
+    "fourthSlotBlocked": true,
+    "allSixWs5": true,
+    "allSixWl2": true,
+    "allSixBossDefeated": true,
+    "allSixTechUnlocked": true,
+    "allSixWarehouseClaimed": true,
+    "allSixZeroDup": true,
+    "reload1Persisted": true,
+    "eternalLongevityPersisted": true,
+    "overflowPx": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "localFailedRequests": [],
+    "externalFontFallbackAudit": {
+      "externalFontFailedRequestsCount": 0,
+      "computedBodyFontFamily": "\"Noto Sans SC\", system-ui, -apple-system, sans-serif",
+      "offlineLocalFallbackHealthy": true
+    },
+    "worlds": {
+      "RW06": {
+        "worldId": "RW06",
+        "zeroDuplicateDevCost": true,
+        "stageAfterBoss": "WS5",
+        "wlAfterBoss": 1,
+        "bossDefeated": true,
+        "exclusiveTechniqueUnlocked": true,
+        "wl2Upgraded": true,
+        "warehouseClaimedInBatch": true,
+        "finalWl": 2,
+        "finalStage": "WS5"
+      },
+      "RW01": {
+        "worldId": "RW01",
+        "zeroDuplicateDevCost": true,
+        "stageAfterBoss": "WS5",
+        "wlAfterBoss": 1,
+        "bossDefeated": true,
+        "exclusiveTechniqueUnlocked": true,
+        "wl2Upgraded": true,
+        "warehouseClaimedInBatch": true,
+        "finalWl": 2,
+        "finalStage": "WS5"
+      },
+      "RW02": {
+        "worldId": "RW02",
+        "zeroDuplicateDevCost": true,
+        "stageAfterBoss": "WS5",
+        "wlAfterBoss": 1,
+        "bossDefeated": true,
+        "exclusiveTechniqueUnlocked": true,
+        "wl2Upgraded": true,
+        "warehouseClaimedInBatch": true,
+        "finalWl": 2,
+        "finalStage": "WS5"
+      },
+      "RW03": {
+        "worldId": "RW03",
+        "zeroDuplicateDevCost": true,
+        "stageAfterBoss": "WS5",
+        "wlAfterBoss": 1,
+        "bossDefeated": true,
+        "exclusiveTechniqueUnlocked": true,
+        "wl2Upgraded": true,
+        "warehouseClaimedInBatch": true,
+        "finalWl": 2,
+        "finalStage": "WS5"
+      },
+      "RW04": {
+        "worldId": "RW04",
+        "zeroDuplicateDevCost": true,
+        "stageAfterBoss": "WS5",
+        "wlAfterBoss": 1,
+        "bossDefeated": true,
+        "exclusiveTechniqueUnlocked": true,
+        "wl2Upgraded": true,
+        "warehouseClaimedInBatch": true,
+        "finalWl": 2,
+        "finalStage": "WS5"
+      },
+      "RW05": {
+        "worldId": "RW05",
+        "zeroDuplicateDevCost": true,
+        "stageAfterBoss": "WS5",
+        "wlAfterBoss": 1,
+        "bossDefeated": true,
+        "exclusiveTechniqueUnlocked": true,
+        "wl2Upgraded": true,
+        "warehouseClaimedInBatch": true,
+        "finalWl": 2,
+        "finalStage": "WS5"
+      }
+    },
+    "timelineCount": 42
+  },
+  "mobile": {
+    "profile": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "passed": true,
+    "reserveBannerVisible": true,
+    "rw04BlockedFeedbackShown": true,
+    "fourthSlotBlocked": true,
+    "allSixWs5": true,
+    "allSixWl2": true,
+    "allSixBossDefeated": true,
+    "allSixTechUnlocked": true,
+    "allSixWarehouseClaimed": true,
+    "allSixZeroDup": true,
+    "reload1Persisted": true,
+    "eternalLongevityPersisted": true,
+    "overflowPx": 0,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "localFailedRequests": [],
+    "externalFontFallbackAudit": {
+      "externalFontFailedRequestsCount": 0,
+      "computedBodyFontFamily": "\"Noto Sans SC\", system-ui, -apple-system, sans-serif",
+      "offlineLocalFallbackHealthy": true
+    },
+    "worlds": {
+      "RW06": {
+        "worldId": "RW06",
+        "zeroDuplicateDevCost": true,
+        "stageAfterBoss": "WS5",
+        "wlAfterBoss": 1,
+        "bossDefeated": true,
+        "exclusiveTechniqueUnlocked": true,
+        "wl2Upgraded": true,
+        "warehouseClaimedInBatch": true,
+        "finalWl": 2,
+        "finalStage": "WS5"
+      },
+      "RW01": {
+        "worldId": "RW01",
+        "zeroDuplicateDevCost": true,
+        "stageAfterBoss": "WS5",
+        "wlAfterBoss": 1,
+        "bossDefeated": true,
+        "exclusiveTechniqueUnlocked": true,
+        "wl2Upgraded": true,
+        "warehouseClaimedInBatch": true,
+        "finalWl": 2,
+        "finalStage": "WS5"
+      },
+      "RW02": {
+        "worldId": "RW02",
+        "zeroDuplicateDevCost": true,
+        "stageAfterBoss": "WS5",
+        "wlAfterBoss": 1,
+        "bossDefeated": true,
+        "exclusiveTechniqueUnlocked": true,
+        "wl2Upgraded": true,
+        "warehouseClaimedInBatch": true,
+        "finalWl": 2,
+        "finalStage": "WS5"
+      },
+      "RW03": {
+        "worldId": "RW03",
+        "zeroDuplicateDevCost": true,
+        "stageAfterBoss": "WS5",
+        "wlAfterBoss": 1,
+        "bossDefeated": true,
+        "exclusiveTechniqueUnlocked": true,
+        "wl2Upgraded": true,
+        "warehouseClaimedInBatch": true,
+        "finalWl": 2,
+        "finalStage": "WS5"
+      },
+      "RW04": {
+        "worldId": "RW04",
+        "zeroDuplicateDevCost": true,
+        "stageAfterBoss": "WS5",
+        "wlAfterBoss": 1,
+        "bossDefeated": true,
+        "exclusiveTechniqueUnlocked": true,
+        "wl2Upgraded": true,
+        "warehouseClaimedInBatch": true,
+        "finalWl": 2,
+        "finalStage": "WS5"
+      },
+      "RW05": {
+        "worldId": "RW05",
+        "zeroDuplicateDevCost": true,
+        "stageAfterBoss": "WS5",
+        "wlAfterBoss": 1,
+        "bossDefeated": true,
+        "exclusiveTechniqueUnlocked": true,
+        "wl2Upgraded": true,
+        "warehouseClaimedInBatch": true,
+        "finalWl": 2,
+        "finalStage": "WS5"
+      }
+    },
+    "timelineCount": 42
+  },
+  "viewportMatrix": [
+    {
+      "name": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "isMobile": false,
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "laptop_1280x720",
+      "width": 1280,
+      "height": 720,
+      "isMobile": false,
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "tablet_landscape_1024x768",
+      "width": 1024,
+      "height": 768,
+      "isMobile": false,
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "tablet_portrait_768x1024",
+      "width": 768,
+      "height": 1024,
+      "isMobile": false,
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "mobile_large_430x932",
+      "width": 430,
+      "height": 932,
+      "isMobile": true,
+      "overflowPx": 0,
+      "passed": true
+    },
+    {
+      "name": "mobile_standard_390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "overflowPx": 0,
+      "passed": true
+    }
+  ]
+}

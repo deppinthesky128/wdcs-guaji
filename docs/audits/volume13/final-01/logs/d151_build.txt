@@ -1,0 +1,28 @@
+[36mvite v8.4.5 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 2019 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                            1.55 kB │ gzip:     0.87 kB
+dist/assets/Volume13Root-CAIrmgf1.css      2.09 kB │ gzip:     0.84 kB
+dist/assets/index-D2jrO9lo.css           161.94 kB │ gzip:    24.79 kB
+dist/assets/Volume13Root-CT4kYpSp.js     131.19 kB │ gzip:    26.95 kB
+dist/assets/index-CW2gyRne.js          7,685.74 kB │ gzip: 1,989.34 kB
+
+[32m✓ built in 3.66s[39m
+
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:22:40). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[33m[PLUGIN_TIMINGS] JavaScript callbacks ran for 2.9s of the 3.7s build (79%).
+
+  total  %build  calls   avg   max  callback
+   2.7s     75%      2  1.4s  2.7s  plugin @tailwindcss/vite:generate:build · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+[39m

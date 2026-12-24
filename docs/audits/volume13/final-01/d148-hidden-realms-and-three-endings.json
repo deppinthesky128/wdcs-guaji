@@ -1,0 +1,25 @@
+{
+  "gateId": "D148",
+  "generatedAt": "2026-12-24T12:25:59.309Z",
+  "hiddenRealmsClearedCount": 8,
+  "branchedFromWp02Checkpoints": true,
+  "wp02CheckpointRefs": {
+    "desktopCh8": "949ef728a9f8d758f5b301d6ac29b660fa504ba3230f7f9f01019bdb5b1a94e5",
+    "mobileCh8": "b173ca9e3b02e5dfbda715492a0c26ca9250405ef90c6b6963a9499b2580995a"
+  },
+  "endingRoutes": {
+    "routeA": {
+      "passed": true,
+      "endingId": "eternal_longevity"
+    },
+    "routeB": {
+      "passed": true,
+      "endingId": "return_to_origin"
+    },
+    "routeC": {
+      "passed": true,
+      "endingId": "transcend_all_worlds"
+    }
+  },
+  "eternalLongevityE01ToE10Verified": true
+}

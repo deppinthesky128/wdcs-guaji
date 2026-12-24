@@ -1,0 +1,12 @@
+{
+  "gateId": "D150",
+  "generatedAt": "2026-12-24T12:25:59.329Z",
+  "migrationScenarioCount": 11,
+  "refundLedgerRows": 152,
+  "nonZeroRefundRows": 140,
+  "refundArithmeticErrors": 0,
+  "migrationIdempotentAll": true,
+  "wdcs1RoundtripOk": true,
+  "invalidSaveRejected": true,
+  "allChecksPassed": true
+}

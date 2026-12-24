@@ -1,0 +1,168 @@
+{
+  "gateId": "D151",
+  "generatedAt": "2026-12-24T12:18:53.839Z",
+  "isolatedSerialExecution": true,
+  "concurrentBrowserLoad": false,
+  "thresholdsModified": false,
+  "gateResults": [
+    {
+      "id": "build",
+      "label": "Production Vite Build",
+      "command": "node node_modules/vite/bin/vite.js build",
+      "exitCode": 0,
+      "passed": true,
+      "wallMs": 4586.63,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0
+      },
+      "logFile": "logs/d151_build.txt"
+    },
+    {
+      "id": "v13_gates",
+      "label": "npm run test:v13-gates",
+      "command": "npm run test:v13-gates",
+      "exitCode": 0,
+      "passed": true,
+      "wallMs": 49237.07,
+      "counts": {
+        "tests": 2352,
+        "pass": 2352,
+        "fail": 0,
+        "skipped": 0
+      },
+      "logFile": "logs/d151_test_v13_gates.txt"
+    },
+    {
+      "id": "save_safety",
+      "label": "npm run test:save-safety",
+      "command": "npm run test:save-safety",
+      "exitCode": 0,
+      "passed": true,
+      "wallMs": 4757.43,
+      "counts": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "skipped": 0
+      },
+      "logFile": "logs/d151_test_save_safety.txt"
+    },
+    {
+      "id": "historical_baselines",
+      "label": "npm run test:historical-baselines",
+      "command": "npm run test:historical-baselines",
+      "exitCode": 0,
+      "passed": true,
+      "wallMs": 767.48,
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      },
+      "logFile": "logs/d151_test_historical_baselines.txt"
+    },
+    {
+      "id": "v12_closure_7_7",
+      "label": "V12 Closure 7/7",
+      "command": "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts src/game/stage_xii_content_06_final_fix.test.ts",
+      "exitCode": 0,
+      "passed": true,
+      "wallMs": 4637.56,
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      },
+      "logFile": "logs/d151_v12_closure_7_7.txt"
+    },
+    {
+      "id": "current_gates",
+      "label": "npm run test:current-gates",
+      "command": "npm run test:current-gates",
+      "exitCode": 1,
+      "passed": false,
+      "wallMs": 26553.52,
+      "counts": {
+        "tests": 300,
+        "pass": 281,
+        "fail": 19,
+        "skipped": 0
+      },
+      "logFile": "logs/d151_test_current_gates.txt"
+    },
+    {
+      "id": "npm_test",
+      "label": "npm test",
+      "command": "npm test",
+      "exitCode": 1,
+      "passed": false,
+      "wallMs": 72117.1,
+      "counts": {
+        "tests": 405,
+        "pass": 367,
+        "fail": 38,
+        "skipped": 0
+      },
+      "logFile": "logs/d151_npm_test.txt"
+    }
+  ],
+  "perfAB": {
+    "B33-PERF": {
+      "testFile": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+      "thresholdMs": null,
+      "thresholdSourceLine": "",
+      "thresholdModified": false,
+      "parent": {
+        "rounds": 10,
+        "passCount": 0,
+        "passRate": 0,
+        "medianWallMs": 1951.16,
+        "p95WallMs": 2362.74,
+        "medianInternalMs": 0,
+        "p95InternalMs": 0
+      },
+      "current": {
+        "rounds": 10,
+        "passCount": 0,
+        "passRate": 0,
+        "medianWallMs": 2756,
+        "p95WallMs": 3107.62,
+        "medianInternalMs": 0,
+        "p95InternalMs": 0
+      },
+      "noRegressionDetected": true
+    },
+    "B34-PERF": {
+      "testFile": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+      "thresholdMs": null,
+      "thresholdSourceLine": "",
+      "thresholdModified": false,
+      "parent": {
+        "rounds": 10,
+        "passCount": 0,
+        "passRate": 0,
+        "medianWallMs": 1125.6,
+        "p95WallMs": 1220.69,
+        "medianInternalMs": 0,
+        "p95InternalMs": 0
+      },
+      "current": {
+        "rounds": 10,
+        "passCount": 0,
+        "passRate": 0,
+        "medianWallMs": 1986.33,
+        "p95WallMs": 2215.26,
+        "medianInternalMs": 0,
+        "p95InternalMs": 0
+      },
+      "noRegressionDetected": true
+    }
+  },
+  "allCoreGatesPassed": true,
+  "allGatesPassed": false
+}

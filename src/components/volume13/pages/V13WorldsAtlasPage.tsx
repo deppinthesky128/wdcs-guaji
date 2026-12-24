@@ -535,6 +535,20 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, v13State, onDispatchAc
               <button
                 type="button"
                 className="v13-btn"
+                data-testid="v13-btn-ch7-init"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH7_INIT',
+                    txId: `tx_ui_ch7_init_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                开启第七篇「原初之地」
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
                 data-testid="v13-btn-ch7-xiii24-wh"
                 onClick={() =>
                   onDispatchAction({
@@ -630,6 +644,226 @@ export const V13WorldsAtlasPage: React.FC<Props> = ({ vm, v13State, onDispatchAc
               >
                 收束第七篇闭环
               </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch7-auth04-a4"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH7_UNLOCK_AUTH04_A4_QUAL',
+                    txId: `tx_ui_ch7_a04_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                取得破命 A4 资格
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch7-p07-s1"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH7_ADVANCE_P07_PROOF',
+                    targetState: 'S1',
+                    txId: `tx_ui_ch7_p07s1_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                推进 P07 (S1)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch7-p07-s2"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH7_ADVANCE_P07_PROOF',
+                    targetState: 'S2',
+                    txId: `tx_ui_ch7_p07s2_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                完成 P07 (S2)
+              </button>
+              <button
+                type="button"
+                className="v13-btn"
+                data-testid="v13-btn-ch7-offline"
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CH7_SETTLE_OFFLINE',
+                    elapsedMs: 24 * 3_600_000,
+                    txId: `tx_ui_ch7_off_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                第七篇离线结算 (24h)
+              </button>
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch7-nodes-card">
+            <h4>第七篇探索节点（当前地图：{ch7.currentMapId}）</h4>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+              {CH7_EXPLORATION_NODES.filter((n) => n.mapId === ch7.currentMapId).map((n) => {
+                const done = ch7.completedNodeIds.includes(n.nodeId);
+                return (
+                  <button
+                    key={n.nodeId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch7-node-${n.nodeId}`}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH7_EXPLORE_NODE',
+                        nodeId: n.nodeId,
+                        txId: `tx_ui_ch7_node_${n.nodeId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {n.nodeId} {done ? '✓' : ''}
+                  </button>
+                );
+              })}
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }} data-testid="v13-ch7-research-card">
+              {CH7_PRIMORDIAL_RESEARCH.map((r) => {
+                const st = ch7.primordialResearch[r.researchId]?.stage ?? 'available';
+                const nextStage = st === 'evidence_collected' ? 'analyzed' : st === 'analyzed' ? 'verified' : 'evidence_collected';
+                return (
+                  <button
+                    key={r.researchId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch7-pr-${r.researchId}`}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH7_ADVANCE_PRIMORDIAL_RESEARCH',
+                        researchId: r.researchId,
+                        targetStage: nextStage,
+                        evidenceIds: [...r.requiredEvidenceIds],
+                        crossVerified: true,
+                        txId: `tx_ui_ch7_pr_${r.researchId}_${nextStage}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {r.researchId} ({st})
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="v13-card" data-testid="v13-ch7-quests-card">
+            <h4>第七篇任务与实战（8主线 · 10支线 · 6隐藏 · Boss）</h4>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+              {CH7_MAIN_QUESTS.map((q) => {
+                const done = ch7.completedMainQuestIds.includes(q.questId);
+                return (
+                  <button
+                    key={q.questId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch7-mq-${q.questId}`}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH7_COMPLETE_MAIN_QUEST',
+                        questId: q.questId,
+                        txId: `tx_ui_ch7_mq_${q.questId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {q.questId} {done ? '✓' : ''}
+                  </button>
+                );
+              })}
+              {CH7_SIDE_QUESTS.map((sq) => {
+                const done = ch7.completedSideQuestIds.includes(sq.questId);
+                return (
+                  <button
+                    key={sq.questId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch7-sq-${sq.questId}`}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH7_COMPLETE_SIDE_QUEST',
+                        questId: sq.questId,
+                        txId: `tx_ui_ch7_sq_${sq.questId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {sq.questId} {done ? '✓' : ''}
+                  </button>
+                );
+              })}
+              {CH7_HIDDEN_EVENTS.map((he) => {
+                const done = ch7.triggeredHiddenEventIds.includes(he.eventId);
+                return (
+                  <button
+                    key={he.eventId}
+                    type="button"
+                    className="v13-btn"
+                    data-testid={`v13-btn-ch7-he-${he.eventId}`}
+                    onClick={() =>
+                      onDispatchAction({
+                        type: 'CH7_TRIGGER_HIDDEN_EVENT',
+                        eventId: he.eventId,
+                        txId: `tx_ui_ch7_he_${he.eventId}_${Date.now()}`,
+                        timestamp: Date.now(),
+                      })
+                    }
+                  >
+                    {he.eventId} {done ? '✓' : ''}
+                  </button>
+                );
+              })}
+              {CH7_BOSSES.map((b) => (
+                <button
+                  key={b.bossId}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch7-boss-${b.bossId}`}
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH7_FIGHT_TARGET',
+                      targetId: b.bossId,
+                      isBoss: true,
+                      txId: `tx_ui_ch7_boss_${b.bossId}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  Boss {b.bossId} {ch7.clearedBossIds.includes(b.bossId) ? '✓' : ''}
+                </button>
+              ))}
+              {CH7_REGULAR_MONSTERS.map((m) => (
+                <button
+                  key={m.monsterId}
+                  type="button"
+                  className="v13-btn"
+                  data-testid={`v13-btn-ch7-mob-${m.monsterId}`}
+                  onClick={() =>
+                    onDispatchAction({
+                      type: 'CH7_FIGHT_TARGET',
+                      targetId: m.monsterId,
+                      isBoss: false,
+                      txId: `tx_ui_ch7_mob_${m.monsterId}_${Date.now()}`,
+                      timestamp: Date.now(),
+                    })
+                  }
+                >
+                  {m.monsterId}
+                </button>
+              ))}
             </div>
           </div>
 

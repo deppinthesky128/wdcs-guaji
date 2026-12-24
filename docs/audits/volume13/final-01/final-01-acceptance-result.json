@@ -1,0 +1,20 @@
+{
+  "stage": "XIII-FINAL-01",
+  "authorizedScope": "FINAL_01_ONLY",
+  "generatedAt": "2026-12-24T12:25:59.634Z",
+  "fixedParentCommit": "2951b044ad84848c7adffa047cc5d3a004832847",
+  "fixedParentTree": "a34751c160a5d2b93e30415af6725876a0266bd2",
+  "fixedMainCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "verdict": "PASS",
+  "fourLayerPassed": true,
+  "layers": {
+    "L1_WORLDVIEW": true,
+    "L2_GAMEPLAY_UI": true,
+    "L3_NUMERIC_ECONOMY": true,
+    "L4_ENGINEERING_SAVE_PERF": true
+  },
+  "failures": [],
+  "negativeControlsPassed": "172/172",
+  "FINAL02Authorized": false,
+  "ReleaseAuthorized": false
+}

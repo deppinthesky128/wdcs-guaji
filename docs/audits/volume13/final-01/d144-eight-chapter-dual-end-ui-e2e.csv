@@ -1,0 +1,17 @@
+profile,chapter,realmStart,realmEnd,permissionStart,permissionEnd,daoFruitStart,daoFruitEnd,nodesCompleted,nodesTarget,mainQuestsCompleted,mainQuestsTarget,mapsCleared,mapsTarget,uiClicks,reloadPersisted,chapterComplete,checkpointFile,checkpointSha256
+desktop,1,T00,T01,Q0,Q1,0,26,48,48,8,8,4,4,85,true,true,docs/audits/volume13/final-01/checkpoints/desktop_ch1_wdcs1.txt,be3fb60bc672d4cd6b8af0c9a0773efd5ac56f28f6024544ba44ce11cb93b741
+desktop,2,T01,T02,Q1,Q3,26,52,56,56,8,8,4,4,101,true,true,docs/audits/volume13/final-01/checkpoints/desktop_ch2_wdcs1.txt,276d9b4bb1e8141d59c2c979dd3d9bf112d715c2469983a38d860f9283b1023c
+desktop,3,T02,T04,Q3,Q5,52,98,64,64,8,8,4,4,133,true,true,docs/audits/volume13/final-01/checkpoints/desktop_ch3_wdcs1.txt,c1ca850bf2d3423e041cadd7199640354bc5c366c7ce40fad874a4986f2babeb
+desktop,4,T04,T04,Q5,Q7,98,126,64,64,8,8,4,4,114,true,true,docs/audits/volume13/final-01/checkpoints/desktop_ch4_wdcs1.txt,0360b6e432aa86214e141ddef989c624f9ca15583853dfc83dc375e4581683ef
+desktop,5,T04,T06,Q7,Q8,126,154,56,56,8,8,4,4,95,true,true,docs/audits/volume13/final-01/checkpoints/desktop_ch5_wdcs1.txt,79ece640e5e9c9f8fd21d6f253678b92231b62093917a92c1cddc4d275ab7a49
+desktop,6,T06,T08,Q8,Q9,154,204,64,64,8,8,4,4,110,true,true,docs/audits/volume13/final-01/checkpoints/desktop_ch6_wdcs1.txt,55bcacc708f3461af22652c490f7760de8e89235299292ac598c6e7e9549877d
+desktop,7,T08,T10,Q9,Q10,204,255,64,64,8,8,4,4,173,true,true,docs/audits/volume13/final-01/checkpoints/desktop_ch7_wdcs1.txt,e46e76db2a93c48d2739d23a136e486e2e4ee230c0572207be66d04653544c7d
+desktop,8,T10,T12,Q10,Q12,255,300,48,48,8,8,4,4,143,true,true,docs/audits/volume13/final-01/checkpoints/desktop_ch8_wdcs1.txt,949ef728a9f8d758f5b301d6ac29b660fa504ba3230f7f9f01019bdb5b1a94e5
+mobile,1,T00,T01,Q0,Q1,0,26,48,48,8,8,4,4,86,true,true,docs/audits/volume13/final-01/checkpoints/mobile_ch1_wdcs1.txt,af5520c768ff402d8a3561e2c880a114ca583d1ec0a6bc761563180320678cd2
+mobile,2,T01,T02,Q1,Q3,26,52,56,56,8,8,4,4,102,true,true,docs/audits/volume13/final-01/checkpoints/mobile_ch2_wdcs1.txt,86a050a67329bf814fea335f7c74a53773fb7ca31ef4977467f8becc5317251c
+mobile,3,T02,T04,Q3,Q5,52,98,64,64,8,8,4,4,134,true,true,docs/audits/volume13/final-01/checkpoints/mobile_ch3_wdcs1.txt,a811f48b2f0ff85a6efb39b1d5e24861e2c2ad6002668e3b1fe0cb5bd0f62304
+mobile,4,T04,T04,Q5,Q7,98,126,64,64,8,8,4,4,115,true,true,docs/audits/volume13/final-01/checkpoints/mobile_ch4_wdcs1.txt,30217536b7c3851eaa53c883456c76d1af2d4e98d465457ba1ab024607325be5
+mobile,5,T04,T06,Q7,Q8,126,154,56,56,8,8,4,4,96,true,true,docs/audits/volume13/final-01/checkpoints/mobile_ch5_wdcs1.txt,e9c9f792d63cf9c490b0d51205c14489a33bb2c65e69381a1e8873e8f8220715
+mobile,6,T06,T08,Q8,Q9,154,204,64,64,8,8,4,4,111,true,true,docs/audits/volume13/final-01/checkpoints/mobile_ch6_wdcs1.txt,d6bfce7eea3da2b731a20da3afbfb301ad03da23249508e4a3a321e33a231b27
+mobile,7,T08,T10,Q9,Q10,204,255,64,64,8,8,4,4,174,true,true,docs/audits/volume13/final-01/checkpoints/mobile_ch7_wdcs1.txt,31f4f17d6f0fb9816e8871486a9afb68f5655e425824fccb3fa24a99d3ff9dae
+mobile,8,T10,T12,Q10,Q12,255,300,48,48,8,8,4,4,144,true,true,docs/audits/volume13/final-01/checkpoints/mobile_ch8_wdcs1.txt,b173ca9e3b02e5dfbda715492a0c26ca9250405ef90c6b6963a9499b2580995a

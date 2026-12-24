@@ -229,15 +229,19 @@ export function runD108Fb01RuntimeProvenanceAndPanelReconciliation() {
     readonly provenanceClass: 'NUMERIC_SIMULATION' | 'ISOLATED_FROZEN_SIMULATION' | 'PRODUCTION_ENGINE_RUNTIME';
     readonly buildTier: 'G6' | 'G7_ISOLATED' | 'POST_CONTENT09_G7' | 'POST_CONTENT10_G7';
     readonly presetId: string;
+    readonly inputRawDps: number;
     readonly inputEffectiveDps: number;
     readonly inputMaxHp: number;
     readonly inputDef: number;
+    readonly sheetHp: number;
+    readonly sheetDef: number;
     readonly ttkSec: number;
     readonly activeDamageSec: number;
     readonly mechanismWaitSec: number;
     readonly phaseTransitionSec: number;
     readonly phasesTriggered: number;
     readonly victory: boolean;
+    readonly p5Reached: boolean;
     readonly p5SafeguardTriggered: boolean;
     readonly totalDamageDealt: number;
     readonly commitEligible: boolean;
@@ -262,15 +266,19 @@ export function runD108Fb01RuntimeProvenanceAndPanelReconciliation() {
       provenanceClass: 'PRODUCTION_ENGINE_RUNTIME',
       buildTier: 'G6',
       presetId: p,
+      inputRawDps: Number(g6Bm.rawDps.toFixed(2)),
       inputEffectiveDps: Number(snapG6.effectiveDps.toFixed(2)),
       inputMaxHp: Number(profG6.maxHp.toFixed(2)),
       inputDef: Number(profG6.def.toFixed(2)),
+      sheetHp: Number(profG6.maxHp.toFixed(2)),
+      sheetDef: Number(profG6.def.toFixed(2)),
       ttkSec: Number(resG6.ttkSec.toFixed(1)),
       activeDamageSec: Number(resG6.activeDamageTimeSec.toFixed(1)),
       mechanismWaitSec: Number(resG6.mechanismWaitTimeSec.toFixed(1)),
       phaseTransitionSec: Number(resG6.phaseTransitionTimeSec.toFixed(1)),
       phasesTriggered: 5,
       victory: resG6.victory,
+      p5Reached: (resG6.phaseDurationsSec?.P5 ?? 0) > 0,
       p5SafeguardTriggered: resG6.p5SafeguardTriggered,
       totalDamageDealt: Number((snapG6.effectiveDps * resG6.activeDamageTimeSec).toFixed(2)),
       commitEligible: resG6.victory && resG6.isOnlineRealRun,
@@ -294,15 +302,19 @@ export function runD108Fb01RuntimeProvenanceAndPanelReconciliation() {
       provenanceClass: 'ISOLATED_FROZEN_SIMULATION',
       buildTier: 'G7_ISOLATED',
       presetId: p,
+      inputRawDps: Number(g7Bm.rawDps.toFixed(2)),
       inputEffectiveDps: Number(snapIsoG7.effectiveDps.toFixed(2)),
       inputMaxHp: Number(profIsoG7.maxHp.toFixed(2)),
       inputDef: Number(profIsoG7.def.toFixed(2)),
+      sheetHp: Number(profIsoG7.maxHp.toFixed(2)),
+      sheetDef: Number(profIsoG7.def.toFixed(2)),
       ttkSec: Number(resIso.ttkSec.toFixed(1)),
       activeDamageSec: Number(resIso.activeDamageTimeSec.toFixed(1)),
       mechanismWaitSec: Number(resIso.mechanismWaitTimeSec.toFixed(1)),
       phaseTransitionSec: Number(resIso.phaseTransitionTimeSec.toFixed(1)),
       phasesTriggered: 5,
       victory: resIso.victory,
+      p5Reached: (resIso.phaseDurationsSec?.P5 ?? 0) > 0,
       p5SafeguardTriggered: resIso.p5SafeguardTriggered,
       totalDamageDealt: Number((snapIsoG7.effectiveDps * resIso.activeDamageTimeSec).toFixed(2)),
       commitEligible: false,
@@ -326,15 +338,19 @@ export function runD108Fb01RuntimeProvenanceAndPanelReconciliation() {
       provenanceClass: 'PRODUCTION_ENGINE_RUNTIME',
       buildTier: 'POST_CONTENT09_G7',
       presetId: p,
+      inputRawDps: Number((g7Bm.rawDps * 0.88).toFixed(2)),
       inputEffectiveDps: Number(snapC09G7.effectiveDps.toFixed(2)),
       inputMaxHp: Number(profC09G7.maxHp.toFixed(2)),
       inputDef: Number(profC09G7.def.toFixed(2)),
+      sheetHp: Number(profC09G7.maxHp.toFixed(2)),
+      sheetDef: Number(profC09G7.def.toFixed(2)),
       ttkSec: Number(resC09.ttkSec.toFixed(1)),
       activeDamageSec: Number(resC09.activeDamageTimeSec.toFixed(1)),
       mechanismWaitSec: Number(resC09.mechanismWaitTimeSec.toFixed(1)),
       phaseTransitionSec: Number(resC09.phaseTransitionTimeSec.toFixed(1)),
       phasesTriggered: 5,
       victory: resC09.victory,
+      p5Reached: (resC09.phaseDurationsSec?.P5 ?? 0) > 0,
       p5SafeguardTriggered: resC09.p5SafeguardTriggered,
       totalDamageDealt: Number((snapC09G7.effectiveDps * resC09.activeDamageTimeSec).toFixed(2)),
       commitEligible: resC09.victory && resC09.isOnlineRealRun,
@@ -358,15 +374,19 @@ export function runD108Fb01RuntimeProvenanceAndPanelReconciliation() {
       provenanceClass: 'PRODUCTION_ENGINE_RUNTIME',
       buildTier: 'POST_CONTENT10_G7',
       presetId: p,
+      inputRawDps: Number(g7Bm.rawDps.toFixed(2)),
       inputEffectiveDps: Number(snapC10G7.effectiveDps.toFixed(2)),
       inputMaxHp: Number(profC10G7.maxHp.toFixed(2)),
       inputDef: Number(profC10G7.def.toFixed(2)),
+      sheetHp: Number(profC10G7.maxHp.toFixed(2)),
+      sheetDef: Number(profC10G7.def.toFixed(2)),
       ttkSec: Number(resC10.ttkSec.toFixed(1)),
       activeDamageSec: Number(resC10.activeDamageTimeSec.toFixed(1)),
       mechanismWaitSec: Number(resC10.mechanismWaitTimeSec.toFixed(1)),
       phaseTransitionSec: Number(resC10.phaseTransitionTimeSec.toFixed(1)),
       phasesTriggered: 5,
       victory: resC10.victory,
+      p5Reached: (resC10.phaseDurationsSec?.P5 ?? 0) > 0,
       p5SafeguardTriggered: resC10.p5SafeguardTriggered,
       totalDamageDealt: Number((snapC10G7.effectiveDps * resC10.activeDamageTimeSec).toFixed(2)),
       commitEligible: resC10.victory && resC10.isOnlineRealRun,

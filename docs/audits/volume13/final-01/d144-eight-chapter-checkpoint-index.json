@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-12-24T12:10:46.098Z",
+  "desktopPassed": true,
+  "mobilePassed": true,
+  "bothIndependentAndVerified": true,
+  "desktopCheckpoints": [
+    {
+      "stage": "entry",
+      "file": "docs/audits/volume13/final-01/checkpoints/desktop_entry_wdcs1.txt",
+      "fingerprint": "3d2887106c6c2ba0526b90c3"
+    },
+    {
+      "stage": "ch1",
+      "file": "docs/audits/volume13/final-01/checkpoints/desktop_ch1_wdcs1.txt",
+      "sha256": "be3fb60bc672d4cd6b8af0c9a0773efd5ac56f28f6024544ba44ce11cb93b741",
+      "fingerprint": "d5d8bd63169c13fda8d83b8d"
+    },
+    {
+      "stage": "ch2",
+      "file": "docs/audits/volume13/final-01/checkpoints/desktop_ch2_wdcs1.txt",
+      "sha256": "276d9b4bb1e8141d59c2c979dd3d9bf112d715c2469983a38d860f9283b1023c",
+      "fingerprint": "34827eb39a3c5177cf064527"
+    },
+    {
+      "stage": "ch3",
+      "file": "docs/audits/volume13/final-01/checkpoints/desktop_ch3_wdcs1.txt",
+      "sha256": "c1ca850bf2d3423e041cadd7199640354bc5c366c7ce40fad874a4986f2babeb",
+      "fingerprint": "24e6531d7a28a0bad39b3f8c"
+    },
+    {
+      "stage": "ch4",
+      "file": "docs/audits/volume13/final-01/checkpoints/desktop_ch4_wdcs1.txt",
+      "sha256": "0360b6e432aa86214e141ddef989c624f9ca15583853dfc83dc375e4581683ef",
+      "fingerprint": "8241da16ee34b79a498a638a"
+    },
+    {
+      "stage": "ch5",
+      "file": "docs/audits/volume13/final-01/checkpoints/desktop_ch5_wdcs1.txt",
+      "sha256": "79ece640e5e9c9f8fd21d6f253678b92231b62093917a92c1cddc4d275ab7a49",
+      "fingerprint": "4f1d6bcc42706cfed06e809f"
+    },
+    {
+      "stage": "ch6",
+      "file": "docs/audits/volume13/final-01/checkpoints/desktop_ch6_wdcs1.txt",
+      "sha256": "55bcacc708f3461af22652c490f7760de8e89235299292ac598c6e7e9549877d",
+      "fingerprint": "9048eb897c1351e08063cb57"
+    },
+    {
+      "stage": "ch7",
+      "file": "docs/audits/volume13/final-01/checkpoints/desktop_ch7_wdcs1.txt",
+      "sha256": "e46e76db2a93c48d2739d23a136e486e2e4ee230c0572207be66d04653544c7d",
+      "fingerprint": "d9cf1e7c01852b600eb2bc19"
+    },
+    {
+      "stage": "ch8",
+      "file": "docs/audits/volume13/final-01/checkpoints/desktop_ch8_wdcs1.txt",
+      "sha256": "949ef728a9f8d758f5b301d6ac29b660fa504ba3230f7f9f01019bdb5b1a94e5",
+      "fingerprint": "15eb9413f48c9ea10d44193a"
+    }
+  ],
+  "mobileCheckpoints": [
+    {
+      "stage": "entry",
+      "file": "docs/audits/volume13/final-01/checkpoints/mobile_entry_wdcs1.txt",
+      "fingerprint": "3d2887106c6c2ba0526b90c3"
+    },
+    {
+      "stage": "ch1",
+      "file": "docs/audits/volume13/final-01/checkpoints/mobile_ch1_wdcs1.txt",
+      "sha256": "af5520c768ff402d8a3561e2c880a114ca583d1ec0a6bc761563180320678cd2",
+      "fingerprint": "d5d8bd63169c13fda8d83b8d"
+    },
+    {
+      "stage": "ch2",
+      "file": "docs/audits/volume13/final-01/checkpoints/mobile_ch2_wdcs1.txt",
+      "sha256": "86a050a67329bf814fea335f7c74a53773fb7ca31ef4977467f8becc5317251c",
+      "fingerprint": "34827eb39a3c5177cf064527"
+    },
+    {
+      "stage": "ch3",
+      "file": "docs/audits/volume13/final-01/checkpoints/mobile_ch3_wdcs1.txt",
+      "sha256": "a811f48b2f0ff85a6efb39b1d5e24861e2c2ad6002668e3b1fe0cb5bd0f62304",
+      "fingerprint": "24e6531d7a28a0bad39b3f8c"
+    },
+    {
+      "stage": "ch4",
+      "file": "docs/audits/volume13/final-01/checkpoints/mobile_ch4_wdcs1.txt",
+      "sha256": "30217536b7c3851eaa53c883456c76d1af2d4e98d465457ba1ab024607325be5",
+      "fingerprint": "8241da16ee34b79a498a638a"
+    },
+    {
+      "stage": "ch5",
+      "file": "docs/audits/volume13/final-01/checkpoints/mobile_ch5_wdcs1.txt",
+      "sha256": "e9c9f792d63cf9c490b0d51205c14489a33bb2c65e69381a1e8873e8f8220715",
+      "fingerprint": "4f1d6bcc42706cfed06e809f"
+    },
+    {
+      "stage": "ch6",
+      "file": "docs/audits/volume13/final-01/checkpoints/mobile_ch6_wdcs1.txt",
+      "sha256": "d6bfce7eea3da2b731a20da3afbfb301ad03da23249508e4a3a321e33a231b27",
+      "fingerprint": "9048eb897c1351e08063cb57"
+    },
+    {
+      "stage": "ch7",
+      "file": "docs/audits/volume13/final-01/checkpoints/mobile_ch7_wdcs1.txt",
+      "sha256": "31f4f17d6f0fb9816e8871486a9afb68f5655e425824fccb3fa24a99d3ff9dae",
+      "fingerprint": "d9cf1e7c01852b600eb2bc19"
+    },
+    {
+      "stage": "ch8",
+      "file": "docs/audits/volume13/final-01/checkpoints/mobile_ch8_wdcs1.txt",
+      "sha256": "b173ca9e3b02e5dfbda715492a0c26ca9250405ef90c6b6963a9499b2580995a",
+      "fingerprint": "15eb9413f48c9ea10d44193a"
+    }
+  ]
+}

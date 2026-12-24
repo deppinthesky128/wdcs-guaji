@@ -1,0 +1,29 @@
+{
+  "gateId": "D152",
+  "generatedAt": "2026-12-24T12:25:59.634Z",
+  "passed": true,
+  "verdict": "PASS",
+  "layers": {
+    "L1_WORLDVIEW": true,
+    "L2_GAMEPLAY_UI": true,
+    "L3_NUMERIC_ECONOMY": true,
+    "L4_ENGINEERING_SAVE_PERF": true
+  },
+  "failures": [],
+  "checkedMetrics": {
+    "d146LedgerRows": 887,
+    "d146EmptyTimestamps": 0,
+    "d146ContinuityBreaks": 0,
+    "d146DailySimRows": 180,
+    "d147CombatMatrixRows": 2562,
+    "d147Fb01Rows": 24
+  },
+  "negativeControlSummary": {
+    "totalControls": 172,
+    "inheritedControls": 115,
+    "newRawMutationControls": 57,
+    "passedControls": 172,
+    "failedControls": 0,
+    "allRejectedAsExpected": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "gateId": "D143",
+  "generatedAt": "2026-12-24T12:25:58.637Z",
+  "frozenCounts": {
+    "realmsLength": 30,
+    "totalMaps": 40,
+    "mainlineMaps": 32,
+    "hiddenRealmMaps": 8,
+    "reconstructedWorlds": 6,
+    "totalNodes": 560,
+    "mainlineNodes": 464,
+    "hiddenNodes": 96,
+    "mainlineQuests": 64,
+    "sideQuests": 80,
+    "hiddenChains": 8,
+    "hiddenEvents": 48,
+    "repeatableEvents": 40,
+    "regularMonsters": 120,
+    "bosses": 61,
+    "daos": 9,
+    "fusions": 48,
+    "authorities": 7,
+    "domains": 3,
+    "equipment": 72,
+    "techniques": 36,
+    "skills": 27,
+    "steles": 13,
+    "trueSelfTrials": 6,
+    "builds": 6,
+    "endings": 3
+  },
+  "loreGuardrails": {
+    "passed": true,
+    "noExternalCrossoverOrSciFiLeak": true,
+    "v12ToV13ContinuityVerified": true,
+    "allFormalNamesCanonicalChinese": true
+  }
+}

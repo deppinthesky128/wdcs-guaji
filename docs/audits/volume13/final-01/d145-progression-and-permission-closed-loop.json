@@ -1,0 +1,43 @@
+{
+  "gateId": "D145",
+  "generatedAt": "2026-12-24T12:25:58.701Z",
+  "q11T12AtomicVerified": true,
+  "q12OnlyViaFb01FirstClear": true,
+  "e072ActualPaid": 0,
+  "viableBuildsCount": 6,
+  "viableBuildsList": [
+    {
+      "presetId": "BP-01",
+      "victory": true,
+      "ttkSec": 614
+    },
+    {
+      "presetId": "BP-02",
+      "victory": true,
+      "ttkSec": 619
+    },
+    {
+      "presetId": "BP-03",
+      "victory": true,
+      "ttkSec": 567
+    },
+    {
+      "presetId": "BP-04",
+      "victory": true,
+      "ttkSec": 543
+    },
+    {
+      "presetId": "BP-05",
+      "victory": true,
+      "ttkSec": 559
+    },
+    {
+      "presetId": "BP-06",
+      "victory": true,
+      "ttkSec": 567
+    }
+  ],
+  "desktopFinalRealmPermission": "T12/Q12",
+  "mobileFinalRealmPermission": "T12/Q12",
+  "passed": true
+}
