@@ -1,0 +1,141 @@
+{
+  "generatedAt": "2026-12-24T08:20:35.559Z",
+  "executionEnvironment": "Windows isolated serial execution (no concurrent Chromium/build)",
+  "thresholdsModified": false,
+  "benchmarks": [
+    {
+      "benchmarkId": "B33-PERF",
+      "testFile": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+      "command": "node --import tsx --test --test-name-pattern=B33-PERF src/game/stage18_3b3_3_pet_scale_model_b.test.ts",
+      "executionMode": "ISOLATED_SERIAL_NO_CONCURRENT_LOAD",
+      "thresholdsModified": false,
+      "currentPassCount": 3,
+      "currentTotalRounds": 3,
+      "parentPassCount": 3,
+      "parentTotalRounds": 3,
+      "classification": "ISOLATED_PASS_STABLE",
+      "currentRounds": [
+        {
+          "round": 1,
+          "exitCode": 0,
+          "passed": true,
+          "durationMs": 1820.6072,
+          "wallMs": 1918,
+          "failedNames": []
+        },
+        {
+          "round": 2,
+          "exitCode": 0,
+          "passed": true,
+          "durationMs": 1840.3484,
+          "wallMs": 1937,
+          "failedNames": []
+        },
+        {
+          "round": 3,
+          "exitCode": 0,
+          "passed": true,
+          "durationMs": 1435.2457,
+          "wallMs": 1516,
+          "failedNames": []
+        }
+      ],
+      "parentRounds": [
+        {
+          "round": 1,
+          "exitCode": 0,
+          "passed": true,
+          "durationMs": 5151.4543,
+          "wallMs": 5237,
+          "failedNames": []
+        },
+        {
+          "round": 2,
+          "exitCode": 0,
+          "passed": true,
+          "durationMs": 1833.3915,
+          "wallMs": 1954,
+          "failedNames": []
+        },
+        {
+          "round": 3,
+          "exitCode": 0,
+          "passed": true,
+          "durationMs": 1792.36,
+          "wallMs": 1890,
+          "failedNames": []
+        }
+      ]
+    },
+    {
+      "benchmarkId": "B34-PERF",
+      "testFile": "src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+      "command": "node --import tsx --test --test-name-pattern=B34-PERF src/game/stage18_3b3_4_pet_special_rewards.test.ts",
+      "executionMode": "ISOLATED_SERIAL_NO_CONCURRENT_LOAD",
+      "thresholdsModified": false,
+      "currentPassCount": 1,
+      "currentTotalRounds": 3,
+      "parentPassCount": 2,
+      "parentTotalRounds": 3,
+      "classification": "REGRESSION_INVESTIGATION_REQUIRED",
+      "currentRounds": [
+        {
+          "round": 1,
+          "exitCode": 1,
+          "passed": false,
+          "durationMs": 1192.0493,
+          "wallMs": 1279,
+          "failedNames": [
+            "B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing"
+          ]
+        },
+        {
+          "round": 2,
+          "exitCode": 0,
+          "passed": true,
+          "durationMs": 964.3939,
+          "wallMs": 1043,
+          "failedNames": []
+        },
+        {
+          "round": 3,
+          "exitCode": 1,
+          "passed": false,
+          "durationMs": 1040.5681,
+          "wallMs": 1144,
+          "failedNames": [
+            "B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing"
+          ]
+        }
+      ],
+      "parentRounds": [
+        {
+          "round": 1,
+          "exitCode": 0,
+          "passed": true,
+          "durationMs": 948.0498,
+          "wallMs": 1051,
+          "failedNames": []
+        },
+        {
+          "round": 2,
+          "exitCode": 1,
+          "passed": false,
+          "durationMs": 1056.6531,
+          "wallMs": 1156,
+          "failedNames": [
+            "B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing"
+          ]
+        },
+        {
+          "round": 3,
+          "exitCode": 0,
+          "passed": true,
+          "durationMs": 1079.5902,
+          "wallMs": 1175,
+          "failedNames": []
+        }
+      ]
+    }
+  ]
+}

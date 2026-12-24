@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-24T08:36:58.474Z",
+  "strictlySeparatedRoutes": true,
+  "routeA": {
+    "passed": true,
+    "save": {
+      "file": "d140-route-a-save-wdcs1.txt",
+      "bytes": 28853,
+      "sha256": "d6ba867241e02540298bc6081808793bd09f9de3f07a83d59acec05d9e655d0c",
+      "roundTripOk": true
+    }
+  },
+  "routeB": {
+    "passed": true,
+    "save": {
+      "file": "d140-route-b-save-wdcs1.txt",
+      "bytes": 28862,
+      "sha256": "b7df2059463e2ba23895bb59fa997e44ed8eb93e73cd7eda0dd62266a16e5855",
+      "roundTripOk": true
+    }
+  },
+  "routeC": {
+    "passed": true,
+    "save": {
+      "file": "d140-route-c-save-wdcs1.txt",
+      "bytes": 98332,
+      "sha256": "9e6be23196e7bd1db128806c41ade3deb6fe005f4c1848bfeedd9c894aa89366",
+      "roundTripOk": true
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-12-24T08:17:22.837Z",
+  "passed": true,
+  "desktop": {
+    "passed": true,
+    "initialSaveFingerprint": "617e6d8b0dcc1b8aa2a62770",
+    "finalSaveFingerprint": "b0529027b560d03e2ff9b1a2",
+    "reload1Persisted": true,
+    "eternalLongevityPersisted": true,
+    "completedWorldsCount": 6,
+    "startupPaidIds": [
+      "RW06",
+      "RW01",
+      "RW02",
+      "RW03",
+      "RW04",
+      "RW05"
+    ],
+    "paymentLedgerEntryCount": 7,
+    "totalRecordedUiActions": 52,
+    "perWorldActionCounts": {
+      "RW01": 9,
+      "RW02": 8,
+      "RW03": 7,
+      "RW04": 8,
+      "RW05": 8,
+      "RW06": 9
+    },
+    "overflowPx": 0,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "localNetworkErrorCount": 0
+  },
+  "mobile": {
+    "passed": true,
+    "initialSaveFingerprint": "921174a4a7d9ca0b5daf9196",
+    "finalSaveFingerprint": "8c945fe1a7bdfc65badb600e",
+    "reload1Persisted": true,
+    "eternalLongevityPersisted": true,
+    "completedWorldsCount": 6,
+    "startupPaidIds": [
+      "RW06",
+      "RW01",
+      "RW02",
+      "RW03",
+      "RW04",
+      "RW05"
+    ],
+    "paymentLedgerEntryCount": 7,
+    "totalRecordedUiActions": 52,
+    "perWorldActionCounts": {
+      "RW01": 9,
+      "RW02": 8,
+      "RW03": 7,
+      "RW04": 8,
+      "RW05": 8,
+      "RW06": 9
+    },
+    "overflowPx": 0,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "localNetworkErrorCount": 0
+  },
+  "crossEndParity": {
+    "bothCompletedAllSixWorlds": true,
+    "bothRw01Wl2": true,
+    "bothPassiveSlots3": true,
+    "bothEternalLongevityPersisted": true,
+    "matchingPaymentLedgerCount": true
+  },
+  "responsiveMatrix": {
+    "totalViewports": 6,
+    "passedViewports": 6,
+    "allPassed": true,
+    "viewports": [
+      {
+        "name": "desktop_1440x900",
+        "width": 1440,
+        "height": 900,
+        "overflowPx": 0,
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "passed": true
+      },
+      {
+        "name": "desktop_1280x720",
+        "width": 1280,
+        "height": 720,
+        "overflowPx": 0,
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "passed": true
+      },
+      {
+        "name": "tablet_1024x768",
+        "width": 1024,
+        "height": 768,
+        "overflowPx": 0,
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "passed": true
+      },
+      {
+        "name": "tablet_768x1024",
+        "width": 768,
+        "height": 1024,
+        "overflowPx": 0,
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "passed": true
+      },
+      {
+        "name": "mobile_390x844",
+        "width": 390,
+        "height": 844,
+        "overflowPx": 0,
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "passed": true
+      },
+      {
+        "name": "mobile_360x800",
+        "width": 360,
+        "height": 800,
+        "overflowPx": 0,
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "passed": true
+      }
+    ]
+  }
+}

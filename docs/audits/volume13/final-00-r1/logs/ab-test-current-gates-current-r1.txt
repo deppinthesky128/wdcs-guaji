@@ -1,0 +1,706 @@
+> wdcs-guaji@0.0.0 test:current-gates
+> node --import tsx --test src/game/engine.test.ts src/game/globalBalance.test.ts src/game/stage18Audit.test.ts src/game/stage18_3a.test.ts src/game/stage18_3b1.test.ts src/game/stage18_3b1_mod_realm_lock.test.ts src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts src/game/stage18_7_r4_current_realm_breakthrough.test.ts
+
+✔ initial state boots in mortal stage with starter items and quests (11.4797ms)
+✔ equipping starter sword raises attack and completes first quest (7.9519ms)
+✔ five elements overcoming and spirit root cultivation synergy work as designed (0.3748ms)
+✔ auto-combat kills wild rabbit, grants xp/copper/loot, and updates codex (68.7111ms)
+✔ combat view map tab follow key stays stable across game ticks while a combat target is selected (25.9917ms)
+✔ gathering and crafting consume materials, grant skill & mastery XP, and create output (7.409ms)
+✔ realm breakthrough validates requirements, unlocks maps & ring slots, and supports mortal-to-immortal ascension (3.2846ms)
+✔ offline calculation caps at 24h, simulates combat & cultivation, and safely retreats on lethal enemies (7.2355ms)
+✔ save export and import round-trip preserves full state, unequip and sell work (42.753ms)
+✔ advanceGame speed multipliers (1X/2X/5X/10X) scale cultivation and gathering accurately (9.8534ms)
+✔ autoEquipBestGear equips highest-benefit eligible gear across slots and unlocked rings (3.7719ms)
+✔ dismantle and batch sell equipment respect locked items and rarity scope (1.2366ms)
+✔ resolveQuestDestination routes each quest objective to the right screen and advances multi-step quests (0.6413ms)
+✔ checkBreakthroughRequirements exposes itemId and resolveItemAcquisition routes directly to sources (0.7842ms)
+✔ exhaustive supply-chain audit: every realm breakthrough item and sub-ingredient is reachable at its realm (40.0421ms)
+✔ complete 30-realm ladder from 元婴 to 仙帝 satisfies >=5x True Immortal scaling, >100x Quasi-Emperor->Emperor gap, and boss scaling (1.2458ms)
+✔ anti-spoiler character codex hides Stage-0 legends at start and aura pressure blocks weak players from probing supremes (19.0217ms)
+✔ progressive era unlock gates Zhetian behind Chaotic Ancient, advances 5-stage character reveals, and enforces dual-gate inheritances (41.2897ms)
+✔ vanilla default mode keeps Perfect World & Zhetian Mod Pack OFF with zero IP leakage and full 30-realm progression (5.6313ms)
+✔ hot-toggling Mod Pack ON and OFF switches presentation, suspends/restores Mod techniques, and preserves lore progress (7.9873ms)
+✔ legacy save migration auto-enables Mod Pack only for saves with prior lore progress (19.3743ms)
+✔ Phase 4 Mod Compatibility Matrix A-F: strict save separation, safe hot-toggle sanitization, lossless restore, and reload persistence (44.541ms)
+✔ Phase 4 Volume 1 Complete Playable Storyline (Prologue -> Stone Village -> Great Wilderness -> Baiduan Mountain -> Kunpeng Nest) (68.7989ms)
+✔ Phase 5 Deterministic Drop Pity guarantees drops at exact thresholds and persists counters (1.8973ms)
+✔ Phase 5 Automated Diagnostics Audits (Supply Chain, Exploration Graph, Power Curve, Save Integrity) report zero critical errors (30.2118ms)
+✔ Phase 5 CDK Redemption, hidden eccoo developer mode unlock, and sandbox clone isolation (33.2451ms)
+✔ Attribute bulk allocation tiers (>1000/+100, >10000/+1000, >100000/+10000) & anti-overflow/anti-cheat guards (1.9997ms)
+✔ Interactive Exploration Gameplay: NPC dialogue/item rituals, >10x Shi Hao sparring, Lv.15/16 gathering hand-in, 10-min timed auto-complete, A+B gated cross-map hidden chain, and repeatable patrol cooldowns (60.1848ms)
+✔ Stage 6 Volume 2《北海鲲鹏巢》: 5-layer progressive unlock, marine gathering, puzzles, 5-wave Agility Trial, Strength & Comprehension Trials (81.7185ms)
+✔ Stage 6 Ten Fiends Long-Term Inheritance: Kunpeng 5-stage growth (Stage 3 techniques, Stage 5 locked) & other 9 fiends strictly veiled (2.6438ms)
+✔ Stage 6 Five Combat Styles, Auto-Combat Strategy, Presets, Buff Pills, and Style-Weighted Auto-Equip (2.1712ms)
+✔ Stage 6 Offline Boundary, Long-Term Idle Simulator (5 Archetypes x 8h/24h/72h), Supply/Cycle Audit, Mod Hot-Toggle & Legacy Save (169.3555ms)
+✔ Stage 7 Interactive Exploration: npc_gw_herb_elder hand-in, Historical Clue accept -> on-map fortune, Legend Character visit -> kill quest -> claim (14.379ms)
+✔ Stage 7 Talents (天赋神通) 414 Catalog Counts, Zero Realm-Only >SR, 柳神宝术 Stone Village Gate, 13-Step 他化自在 Evolution & Mod Hot-Toggle (14.5541ms)
+✖ Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills (20.7233ms)
+✔ Stage 7 Technique 100-Level Escalation, Exact 240h Qi/Five-Elements Training, Gathering-Woven Realms & Immortal Emperor Full Gates (10.2241ms)
+✔ Stage 7 Standard 6-Slot Equipment Ladder (helmet/earring/eyewear/gloves/belt/bottom): crafting, monster drops, supply chain & zero vanilla IP leakage (2.3645ms)
+✔ Stage 7 Virtual God Realm (虚神界): entry gate, 7 zones, 6 trial mechanics, standardized projection, failure safety & permanent records (7.0907ms)
+✔ Stage 7 Virtual God Realm: once-per-realm projection record, 6 genius rivals, 6-category leaderboards & ethical exchange shop (6.4692ms)
+✔ Stage 7 Lower Realm Eight Regions (下界八域): full 8-region database, [游戏原创扩展] tags, unique resources, puzzles, chain progression & diminishing returns (3.5082ms)
+✔ Stage 7 Integrity Audits: 414 Talents Audit, Kunpeng 1-4 Synergy + Stage 5 Seal, Full Supply/Graph Audit, Mod Hot-Toggle & Legacy Save (38.6248ms)
+✔ Stage 8 Test 41: Volume 4 Entry Gate enforces Mod, Realm>=19, Eight Regions clear, Kunpeng mark & VGR trials (2.1306ms)
+✔ Stage 8 Test 42: Three Thousand Dao Provinces Scale — 13 formal maps + 8 mist provinces, original tags, 130 nodes, 26 puzzles & regional resources (23.6939ms)
+✔ Stage 8 Test 43: Celestial Deity Academy (天神书院) — 5-condition admission, 5 switchable mentors, 10 zones, 8 quests, shop & ranking (15.6814ms)
+✔ Stage 8 Test 44: 8 Major Factions (all 8 types), 16 Commissions, 16 Shop Items, Diplomatic Graph & Zero Softlock Guarantee (5.1299ms)
+✔ Stage 8 Test 45: 4-Layer Xiangu Ruins Progressive Unlock, Multistage Core Mechanism & Strict Narrative Boundary (32.3869ms)
+✔ Stage 8 Test 46: Genius Competition — all 7 distinct event types work cleanly without granting top-tier UEX/EX talents directly (6.1944ms)
+✔ Stage 8 Test 47: Upper Realm Character Arcs (Sky-Horn Ant, Yuechan/Qingyi, Cao Yusheng) & Strict Anti-Spoiler Seals (11.4181ms)
+✔ Stage 8 Test 48: 5 High-Tier Combat Synergies wire into statsSystem & all 5 Combat Styles can clear Volume 4 Bosses (133.6963ms)
+✔ Stage 8 Test 49: Balance & Integrity Audits — Power Curve (0 cliffs, smooth Vol3->Vol4), Supply Chain (0 unreachable), Graph (0 cycles) & Pity (14.321ms)
+✔ Stage 8 Test 50: Mod Bucket Isolation (OFF/ON lossless), Legacy Save Migration & 24h/72h Offline Safety on Volume 4 (53.3473ms)
+✔ Stage 9 Test 51: Gathering Lv.999 Cap, WDCS1 Save Encryption Tamper Rejection, 4 New 11-Tier Mod Talent Chains & Manifest Compliance (6.7197ms)
+✔ Stage 9 Test 52: Nine Heavens & Ten Earths Map Hierarchy, Three Thousand Provinces Migration & Imperial Pass vs Original Imperial City Independence (7.1445ms)
+✔ Stage 9 Test 53: Xiangu Remnant Clans Non-Softlock Stance Dialogue & 4-Stage Progressive Sin-Blood Truth Reveal (5.316ms)
+✔ Stage 9 Test 54: Ancient Frontline Formations Repair, Imperial Pass 8 Zones / 7 NPCs, Contribution Anti-Exploit & Shop Boundary (11.1063ms)
+✔ Stage 9 Test 55: 8 Solo Borderland Defense Campaigns, Safe Failure Recovery & 5 Combat Styles Compatibility (11.3778ms)
+✔ Stage 9 Test 56: Original Imperial City 6-Stage Hidden Discovery Chain, Multi-Stage Puzzle & Volume 6 Gateway (16.075ms)
+✔ Stage 9 Test 57: Anlan & Yutuo Anti-Early-Unlock Lock, Meng Tianzheng Non-Spoiler Timeline, Shi Hao Canon Protection & Original Character Tags (10.1371ms)
+✔ Stage 9 Test 58: 414+44 Talents Strictly Passive Permanent Bonuses (Zero Combat Skill Bar) & Kunpeng Stage 5 Seal (10.071ms)
+✔ Stage 9 Test 59: Volume 5 Balance & Integrity Audits — 0 Power Cliffs, 0 Unreachable Materials, 0 Graph Cycles (97.5892ms)
+✔ Stage 9 Test 60: Mod OFF Equipment/State Isolation, Mod ON Lossless Restore, Legacy Save Migration & 24h/72h Offline Safety on Volume 5 (82.0963ms)
+✔ Stage 10 Test 61: Volume 6 Manifest v6.0.0+, Strict Mod-Only Isolation (Zero Vanilla Leakage) & Five-Volume Compatibility (1.8965ms)
+✔ Stage 10 Test 62: Chapter 1 Crossing the Sky Abyss (7-Step Gate, Mechanics, Channel Stabilization & Two-Way Travel Preserving Vol 1–5) (38.6748ms)
+✔ Stage 10 Test 63: Chapter 2 Exotic Border Ecology, 8 Maps, Vassal Settlement 6 NPC Types, Original Labels & Ancient Battlefield Puzzle (21.2599ms)
+✔ Stage 10 Test 64: Chapter 3 Six-Tier Social Hierarchy, Five-Layer Manifestation, Royal Ancestral Ruins (Ten Fiend Clue Only) & Imperial Core Lock (27.6227ms)
+✔ Stage 10 Test 65: Identity & Alert 5-State Lifecycle, Non-Softlock Alert Reduction, Safe Retreat & Stealth/Frontal Dual-Route Compatibility Across All 5 Styles (37.0177ms)
+✔ Stage 10 Test 66: Anlan & Yutuo 6-Stage Progressive Reveals & Strict Non-Combat Supreme Pressure Guard (Zero Challenge/Attack/Farm) (14.4803ms)
+✔ Stage 10 Test 67: Chapter 4 Exotic Ancient Artifacts & Secrets (7 Stages), Volume 7 Prelude, Exchange Shop Boundary & 10/10 Checklist (16.8558ms)
+✔ Stage 10 Test 68: Volume 6 Seven Core Materials (>=2 Sources Each), Moderate Gathering/Crafting ReqLevels & Lv.999 Gathering Cap Intact (12.9984ms)
+✔ Stage 10 Test 69: Growth System Invariants — 491 Strictly Passive Mod Talents, Kunpeng 1–4 Intact & Stage 5 / Other 9 Ten Fiends Sealed (7.2477ms)
+✔ Stage 10 Test 70: Volume 6 Balance & Integrity Audits — 0 Power Cliffs (Smooth Vol 5 -> Vol 6), 0 Unreachable Materials, 0 Graph Cycles & Pity Intact (17.7298ms)
+✔ Stage 10 Test 71: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion, WDCS1 Save Crypto Roundtrip & Legacy Save Migration (No exoticRealm) (71.5682ms)
+✔ Stage 10 Test 72: 24h/72h Offline Idle Safety on Volume 6 Maps & Sandbox Isolation (42.7633ms)
+✔ Stage 11 Test 73: Volume 7 Manifest v7.0.0 / Schema v5, Strict Mod-Only Isolation (Zero Vanilla Leakage) & Vol 1–6 Compatibility (2.2629ms)
+✔ Stage 11 Test 74: Volume 7 Entry Prerequisite Enforcement & Initial Frontline Unlock (22.3214ms)
+✔ Stage 11 Test 75: Six-Chapter Campaign Progression, Progressive Map Unlocks & One-Time Milestone Duplicate Protection (19.7254ms)
+✔ Stage 11 Test 76: Eight Distinct Battlefield Maps, Safe Command Camp, 10 Original NPCs & Moderate Gather/Craft ReqLevels (0.4672ms)
+✔ Stage 11 Test 77: Dynamic Six-State Battlefield Status Reacting to Live Pressure, Morale, Formations & Campaign Progress (13.3055ms)
+✔ Stage 11 Test 78: Bounded Morale System (15..100), Combat Modifiers & All 3 Zero-Softlock Recovery Actions (12.5109ms)
+✔ Stage 11 Test 79: Six Independent War Resources & Merit/Contribution Exchange Shop (Zero Immortal King Artifacts) (12.7845ms)
+✔ Stage 11 Test 80: Escort Supply Convoy Mission & War Logistics Accounting (12.4061ms)
+✔ Stage 11 Test 81: All Five Frontline Defensive Formations Repair, Integrity Rise & Pressure Relief (9.9408ms)
+✔ Stage 11 Test 82: Multi-Wave Defense, NPC Rescue & Complete 8-Category War Mission Matrix (12.397ms)
+✔ Stage 11 Test 83: Safe Failure Recovery on Underpowered War Mission (Retreats to Safe Camp, Preserves >=60% HP, Refunds Half Supplies & Protects Mainline Items) (12.3652ms)
+✔ Stage 11 Test 84: All 5 Combat Styles Clearing All 4 Tactical Approaches (A/B/C/D) & Chapter 3 Non-Forced Concurrent Crisis Choice (75.1054ms)
+✔ Stage 11 Test 85: Anlan & Yutuo Formal Volume 7 True Identity Reveal & Strict Non-Challengeable/Non-Combat Guard (9.4338ms)
+✔ Stage 11 Test 86: Independent Historical War Imprint Trials (Strictly Separated IDs, All 6 Survival/Retreat/Defense Modes, Zero King Artifacts) (26.5735ms)
+✔ Stage 11 Test 87: Chapter 4 Sin Province & Huo Linger Historical Chain, Canon Protection & All 5 Legend Arcs (Shi Hao / Huo Linger / Cao Yusheng / Meng Tianzheng / Original Squad) (13.0354ms)
+✔ Stage 11 Test 88: War Merit Anti-Exploit Diminishing Returns & All 4 Volume 7 Fair 3-Tier-Hint Puzzles (22.6098ms)
+✔ Stage 11 Test 89: Volume 7 Balance, Supply, Graph, Pity & All 10 Developer Diagnostics Audits (7.1–7.10) (18.9032ms)
+✔ Stage 11 Test 90: Growth System Invariants (491 Strictly Passive Talents, Kunpeng Stage 5 Sealed, Lv.999 Gathering Cap) & 10/10 Completion Checklist (17.8772ms)
+✔ Stage 11 Test 91: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion, WDCS1 Save Crypto Roundtrip & Legacy Vol 6 Save Migration (44.0756ms)
+✔ Stage 11 Test 92: 24h/72h Offline Idle Safety on Volume 7 Battlefields & Sandbox Isolation (44.5887ms)
+✔ Stage 12 Test 93: Volume 8 Manifest v8.0.0 / Schema v6, Strict Mod-Only Isolation (Zero Vanilla Leakage) & Vol 1–7 Compatibility (1.7041ms)
+✔ Stage 12 Test 94: Volume 8 Entry Prerequisite Enforcement (Vanilla & Incomplete Vol 7 Blocked; Completed Vol 7 Passes) (21.1858ms)
+✔ Stage 12 Test 95: Immortal Domain 8-Map Architecture & Ancient Immortal City Safe Hub with All 8 Original NPC Roles (11.9261ms)
+✔ Stage 12 Test 96: Independent Burial Ground 8-Map Worldview & Burial Settlement Safe Hub with All 6 Original NPC Roles (12.8189ms)
+✔ Stage 12 Test 97: 7 Independent Burial Ground Resources Including 万物土 (Non-Generic Worldview Roles & >= 2 Sources Each) (15.1505ms)
+✔ Stage 12 Test 98: 5-Chapter Progression (IMMORTAL_CHAPTERS 1->5) & Progressive Map Unlocks Without Softlocks (13.3149ms)
+✔ Stage 12 Test 99: Six Immortal Dao Laws (Lv.0–5) Strictly Passive Comprehension & Never Stuffed Into Combat Skill Bar (17.8493ms)
+✔ Stage 12 Test 100: Four Burial Life-Death Imprints — Explicit Positive Bonuses AND Negative Trade-Offs, Max 2 Active Limit & Reversible Toggle (13.3784ms)
+✔ Stage 12 Test 101: Three Immortal Artifacts 5-Stage Growth (修复->认主->温养[万物土]->法则共鸣->特殊觉醒) & Strictly Non-Top-King-Weapon (17.4986ms)
+✔ Stage 12 Test 102: Dual-Line Convergence Gate for Longevity Ancient Road (Blocked by Single-Line; Unlocks When Both Lines Complete) (14.6219ms)
+✔ Stage 12 Test 103: Longevity Ancient Road Front-Section 5 Stages, Preliminary Sea of Realms Coords & Hard Seal on Full Sea/Ultimate Land (14.2826ms)
+✔ Stage 12 Test 104: Immortal King & Burial King Non-Challengeable Boundary (Zero True Sovereign Monsters + Tier 6 AuraPressure Projections) (12.4195ms)
+✔ Stage 12 Test 105: Historical Character Archives — Shi Hao Mainline Protection, Meng Tianzheng Guidance & Cao Yusheng Reincarnation Foreshadowing (13.852ms)
+✔ Stage 12 Test 106: Faction Reputation, 10-Min Anti-Exploit Diminishing Commission Cycle & Exchange Shop Boundary (15.002ms)
+✔ Stage 12 Test 107: All 5 Combat Styles Clearing Immortal Domain, Burial Ground & Longevity Road Trials (67.0054ms)
+✔ Stage 12 Test 108: Safe Failure Recovery on Underpowered Trials (Safe Hub Retreat, HP >= 60%, Zero Unique Item Loss) (11.9789ms)
+✔ Stage 12 Test 109: All 8 Fair 3-Tier-Hint Volume 8 Puzzles Solve Cleanly With Non-Destructive Retry (38.109ms)
+✔ Stage 12 Test 110: Combat Power Curve Audit (0 Cliffs Across All Monsters, All 45 Vol 8 Monsters OK & Smooth Vol 7->Vol 8 Transition) (17.5928ms)
+✔ Stage 12 Test 111: Material Supply Chain Audit (0 Unreachable Across All Audited Items) & Exploration Graph Audit (0 Cycles / 0 Unreachable Main Nodes) (18.2296ms)
+✔ Stage 12 Test 112: Existing 4/6/8 Drop Pity Deterministically Triggers on Volume 8 Immortal & Burial Elites (11.4713ms)
+✔ Stage 12 Test 113: Growth Invariants — 491 Passive Talents, Kunpeng Stage 5 & 9 Ten Fiends Sealed, Lv.999 Gathering Cap & Untouched REALMS (1.8043ms)
+✔ Stage 12 Test 114: All 10 Volume 8 Diagnostics (8.1–8.10) PASS & 10/10 Completion Checklist (15.9022ms)
+✔ Stage 12 Test 115: Mod OFF/ON Lossless Hot-Toggle, Volume 8 Gear Stat Exclusion (Without Deletion) & Bucket schemaVersion 6 (16.012ms)
+✔ Stage 12 Test 116: WDCS1 Encrypted Save Roundtrip, Tamper Rejection & Legacy Volume 7 Save Migration (35.9672ms)
+✔ Stage 12 Test 117: 24h & 72h Offline Idle Safety on Volume 8 Maps (Never Auto-Completes Exploration, Puzzles, Projections or Longevity Road) (41.0797ms)
+✔ Stage 12 Test 118: Sandbox Isolation & Dual-Bucket Architecture Integrity (borderWar + immortalDomain Strictly Separated) (15.1914ms)
+✔ Stage 13 Test 119: Volume 9 Manifest v9+ / Schema v7+, Strict Mod-Only Isolation & Zero Vanilla Leakage (0.7221ms)
+✔ Stage 13 Test 120: Lossless Migration from Legacy Volume 8 Save (Schema v6, No seaOfRealms Field) (17.8165ms)
+✔ Stage 13 Test 121: Vanilla Mode (Mod OFF) Zero Sea of Realms Leakage Across Maps, NPCs, Gathering, Recipes & Bonuses (0.6883ms)
+✔ Stage 13 Test 122: Sea of Realms Entry Gate (Mod + 金仙 Realm + Vol 8 Preliminary Coords) (2.6999ms)
+✔ Stage 13 Test 123: Principle 1 — Realm Breakthroughs Unlock Monotonic Mechanical Sea Capabilities Without Duplicating REALMS (0.3711ms)
+✔ Stage 13 Test 124: Voyage Boat Facility Crafting, 5-Tier Upgrade, Non-Equipment-Slot Invariant & Repair Modes (4.0888ms)
+✔ Stage 13 Test 125: Connected 11-Node Sea Route DAG (Acyclic, Range/Connectivity Gated, Auto-Discovers Outgoing Routes) (9.7761ms)
+✔ Stage 13 Test 126: Repeatable Stabilized Route Fast-Travel (Zero Stability Cost, Zero Puzzle Repeat) (4.6558ms)
+✔ Stage 13 Test 127: Persistent Non-Farmable Voyage Events (Never Double-Grants on Repeated Embark/Reload) (5.9641ms)
+✔ Stage 13 Test 128: Fragment 1 (Time Loop) — 3 Localized Eras, Anti-Infinite-Farm & Never Mutates Real Save Time (3.4703ms)
+✔ Stage 13 Test 129: Fragment 2 (Floating Isles) — 3 Spatial Anchors Calibration & Agility/Old-Gear Synergy (1.9893ms)
+✔ Stage 13 Test 130: Fragment 3 (Withered Law) — All 5 Combat Styles Self-Consistent Adaptation (10.6868ms)
+✔ Stage 13 Test 131: Fragment 4 (Myriad Garden) — Instant 3-Phase Life Cycle (Zero Multi-Hour Real Waiting) (2.9852ms)
+✔ Stage 13 Test 132: Fragment 5 (Mirror Ruins) — Dual-Side Inversion Puzzle Order (Flip -> Clue -> Flip Back -> Open) (2.4158ms)
+✔ Stage 13 Test 133: Fragment 6 (Oblivion Battlefield) — 3 Historical Battle Echoes Survey & Mild Erosion (2.4389ms)
+✔ Stage 13 Test 134: Strict Local Law Isolation Across All 6 Fragments (Zero Global Clock/Offline/Other-Map Mutation) (2.684ms)
+✔ Stage 13 Test 135: Four Ancient Guiding Palaces Restoration Stabilizes Connected Cross-Sea Routes & Grants Title (5.7429ms)
+✔ Stage 13 Test 136: Dark Erosion 5-Tier Classification & Multi-Source Resistance Breakdown (3.3787ms)
+✔ Stage 13 Test 137: All 7 Reliable Dark Erosion Purification Channels Work Without Single Rare-Item Lock (4.3346ms)
+✔ Stage 13 Test 138: Dark Erosion Critical (>=80) Automatic Safe Retreat (Zero Permanent Damage & Zero Unique Item Loss) (3.0227ms)
+✔ Stage 13 Test 139: Five-Stage Dark Erosion Research (Defense & Study ONLY — Never Grants Dark Emperor Power) (3.2045ms)
+✔ Stage 13 Test 140: Existing 4/6/8 Drop Pity Deterministically Triggers on Volume 9 Dark Waters Elites (2.3741ms)
+✔ Stage 13 Test 141: Sovereign Boundary Lock — 0 True Immortal King/Quasi-Emperor/Corpse Emperor Monsters, 0 Emperor Shop Weapons & Tier 6 AuraPressure (3.2046ms)
+✔ Stage 13 Test 142: Dam Frontier Overlook & 3-Stage Forbidden Dark Law Storm Protocol With Hard Seals 100% Intact (3.8241ms)
+✔ Stage 13 Test 143: Principle 5 — Old-System Revitalization (6/6 Categories Active & Vanilla Low-Tier Materials Used in Volume 9 Recipes) (2.5315ms)
+✔ Stage 13 Test 144: All 5 Combat Styles (Sword/Blade/Body/Agility/Five-Elements) Clear Sea of Realms Combat Trials (9.18ms)
+✔ Stage 13 Test 145: Underpowered Sea Trial Defeat Triggers Safe Harbor Retreat (HP >= 65% & Zero Unique Item Loss) (1.8834ms)
+✔ Stage 13 Test 146: All 8 Fair 3-Tier-Hint Volume 9 Puzzles Solve Cleanly With Non-Destructive Retry (21.388ms)
+✔ Stage 13 Test 147: Global Combat Power Curve (0 Cliffs, Smooth Vol 8->9 Step), Supply Chain (0 Unreachable) & Exploration Graph (0 Cycles) (8.0164ms)
+✔ Stage 13 Test 148: All 12 Volume 9 Diagnostics (9.1–9.12) PASS, 10/10 Completion Checklist, 6 Chapters, 5 Archives & Exchange Shop (11.506ms)
+✔ Stage 13 Test 149: Long-Term Growth Invariants — 491 Strictly Passive Talents, Lv.999 Gathering Cap & Kunpeng/Ten Fiends Seals (0.9496ms)
+✔ Stage 13 Test 150: WDCS1 Encrypted Save Export/Import Roundtrip, Tamper Rejection & Full Volume 9 State Preservation (14.5836ms)
+✔ Stage 13 Test 151: Mod Hot-Toggle OFF/ON Lossless Restore (Schema v7) & Volume 9 Gear Stat Exclusion Without Deletion (6.1562ms)
+✔ Stage 13 Test 152: 24h Offline Cap, Offline Voyage Boundary Safety & 72h 5-Archetype Idle Pressure Simulation (87.3021ms)
+✔ Stage 13 Test 153: Auto-Save / Offline Settlement Deduplication Guard & Sandbox Isolation Integrity (5.3911ms)
+✔ Stage 14 Test 154: Volume 10 Manifest v10.0.0 / Schema v8, Strict Mod-Only Isolation & Zero Vanilla Leakage (2.119ms)
+✔ Stage 14 Test 155: Lossless Migration From Volume 9 Save (Schema v7 -> v8) Preserving Volumes 1–9 Data (8.6613ms)
+✔ Stage 14 Test 156: Dam Crossing Eligibility Gate Rejects Unprepared Players & Explains Missing Requirements (1.4489ms)
+✔ Stage 14 Test 157: Seven-Step Dam Crossing Full Flow Unlocks Stabilized Dam-Beyond Anchor & Maps (3.3723ms)
+✔ Stage 14 Test 158: Dam Crossing Failure Triggers Safe Harbor Recovery With Zero Unique Item Loss & Intact Boat (1.7049ms)
+✔ Stage 14 Test 159: Stabilized Dam-Beyond Anchor Enables Repeatable Bidirectional Roundtrip Travel (3.1517ms)
+✔ Stage 14 Test 160: Five Dam-Beyond Maps & Five Ancient Corpse Sites Enforce Unknown-Identity Policy & 0 Complete King Weapons (6.4272ms)
+✔ Stage 14 Test 161: Six Dark Land Zone Rules Enforce Non-Uniform Density Tiers, Array Stabilization & Anti-Infinite-Erosion-Farm Cap (4.791ms)
+✔ Stage 14 Test 162: Volume 10 Pills/Foods Integrate With 7-Channel Dark Erosion Purification & Dark Origin Resistance (3.8157ms)
+✔ Stage 14 Test 163: Six High-Tier Dark Origin Research Branches Strictly Forbid Granting Immortal Emperor Dark Power (5.0844ms)
+✔ Stage 14 Test 164: Four Deep Guiding Palaces Require Ordered Progression (Outer->Middle->Deep->Terminus) & Zero Unreturnable Teleports (5.2118ms)
+✔ Stage 14 Test 165: Five Ultimate Ancient Land Layers Progress Cleanly & Layers 4–5 Have ZERO Ordinary Grinding Monsters (5.7222ms)
+✔ Stage 14 Test 166: Six-Stage Corpse Emperor Progressive Identity Reveal (Stages 1–4 Masked -> Stage 5 Confirmed -> Stage 6 Tragedy) & True Form 100% Non-Challengeable (8.095ms)
+✔ Stage 14 Test 167: Locked Dark Quasi-Emperor Archives & Canon Protection (Shi Hao / Liu Shen / Meng Tianzheng / Cao Yusheng) (4.5225ms)
+✔ Stage 14 Test 168: Six IMMORTAL_EMPEROR_HISTORICAL_ECHO Events Are Strictly Non-Combat & NEVER Replace Shi Hao Final Battle (6.4273ms)
+✔ Stage 14 Test 169: Five-Stage Yuanshi Zhenjie Ultimate Clue Study Preserves 491 Passive Talents & Adds 0 Active Skills (6.1394ms)
+✔ Stage 14 Test 170: Post-Dam 7-Dimensional Immortal King Capabilities Deepen Without Forcing Quasi-Emperor Ascension (6.5718ms)
+✔ Stage 14 Test 171: Above Heavens Channel Overlook Archives Vol 11 Coords While Enforcing 100% Hard Seal (7.6626ms)
+✔ Stage 14 Test 172: Principle 5 — Old-System Revitalization (Lv.999 Gathering, Cooking/Forging/ArtifactForging/Alchemy Using Vanilla Materials) (0.3989ms)
+✔ Stage 14 Test 173: All 5 Combat Styles (Sword/Blade/Body/Agility/Five-Elements) Clear Volume 10 Outer Trials (20.3908ms)
+✔ Stage 14 Test 174: Underpowered Volume 10 Trial Defeat Triggers Safe Anchor Retreat (Zero Unique Item Loss & HP Preserved) (3.7395ms)
+✔ Stage 14 Test 175: All 8 Fair 3-Tier-Hint Volume 10 Puzzles Solve Cleanly With Non-Destructive Wrong-Attempt Retry (18.5088ms)
+✔ Stage 14 Test 176: Volume 10 Shop Enforces 0 Immortal Emperor Artifacts, 0 Top King Weapons & Strict Purchase Limits (4.2776ms)
+✔ Stage 14 Test 177: Volume 10 Seven-Chapter Progression & All 13 Exploration Nodes Graph Integrity (10.6174ms)
+✔ Stage 14 Test 178: Existing 4/6/8 Drop Pity Deterministically Triggers on Volume 10 Elites & Bosses (3.1313ms)
+✔ Stage 14 Test 179: Global Combat Power Curve (0 Cliffs, 0 Warnings, Smooth Vol 9->10 ~1.11x Step), Supply Chain (0 Unreachable) & Exploration Graph (0 Cycles) (13.6271ms)
+✔ Stage 14 Test 180: All 15 Volume 10 Developer Diagnostics (10.1–10.15) Report 15/15 PASS (4.3285ms)
+✔ Stage 14 Test 181: Volume 10 Passive Bonuses Properly Scale Derived Stats When Mod ON & Zero Out When Mod OFF (8.5301ms)
+✔ Stage 14 Test 182: Volume 10 Monsters Contain ZERO True Immortal Emperors, Corpse Emperor or True Quasi-Emperors (0.2509ms)
+✔ Stage 14 Test 183: Volume 10 Techniques All Satisfy Global maxLevel === 100 & Mod Scope Invariant (0.1248ms)
+✔ Stage 14 Test 184: Volume 10 World Map Region Groups Strictly Separated (dam_beyond / dark_land / ultimate_ancient_land) (0.1414ms)
+✔ Stage 14 Test 185: Volume 10 Safe Anchor Camp Has 6 Functional NPCs Covering Quests, Shops & Healing (0.1249ms)
+✔ Stage 14 Test 186: Volume 10 Three Mainline Quests Link Strictly to Valid Exploration Nodes & Monsters (0.1636ms)
+✔ Stage 14 Test 187: WDCS1 Encrypted Save Export/Import Roundtrip, Tamper Rejection & Full Volume 10 State Preservation (18.7185ms)
+✔ Stage 14 Test 188: Mod Hot-Toggle OFF/ON Lossless Restore (Schema v8) & Volume 10 Gear Stat Exclusion Without Deletion (4.3575ms)
+✔ Stage 14 Test 189: 24h Offline Cap, Offline Volume 10 Boundary Safety & 72h 5-Archetype Idle Pressure Simulation (109.2276ms)
+✔ Stage 14 Test 190: Sandbox Isolation Integrity & Multi-Volume Bucket Coexistence (Vol 1–10 at Schema v8) (4.7215ms)
+✔ Stage 15 Test 191: Global Data Reference Integrity Audit (112 Maps, 118 NPCs, 362 Monsters, 61 Quests, 357 Nodes, 98 Puzzles, Gathering, Recipes, Sects) (3.7931ms)
+✔ Stage 15 Test 192: Map Prerequisite Chain Enforcement, Vanilla Mod-OFF Independence & Single-Call Transitive Fixed-Point Unlock (9.4928ms)
+✔ Stage 15 Test 193: All V1-V11 (607) + Volume 12 Exploration Nodes Complete Cleanly Through Real Runtime Handlers (1946.4686ms)
+✔ Stage 15 Test 194: All V1-V11 (128) + Volume 12 Registered Quests Progress, Complete, Claim Rewards & Resolve Valid Destinations (6508.5995ms)
+✔ Stage 15 Test 195: Volume 9 Chapter 6 Properly Offers q_v9_main_3_dam_overlook & Locked Mod-Map Quests Never Prematurely Auto-Accept (4.5767ms)
+✔ Stage 15 Test 196: Volume 3 Eight Regions Guide NPC Shops All Sell Registered potion_major_heal Cleanly (2.0119ms)
+✔ Stage 15 Test 197: Cross-Volume Continuous Real-Player Save & Legacy Pre-Audit Save Compatibility (Vol 1 -> Vol 10 + WDCS1 + Mod Hot-Toggle) (21.2871ms)
+✔ Stage 15 Test 198: All 34 gather_handin Nodes (Including node_bd_side_medicine_garden & Targetless Vol 4/8 Nodes) Complete Cleanly + Duration Formatting (45.6227ms)
+✔ Stage 15 Test 199: Nine Heavens Atlas Chinese Map Names, Breakthrough Trial Boss Navigation Metadata & All Legend Character Visit Quests Claim Cleanly (72.9088ms)
+✔ Stage 16 Test 200: P0-1 & P0-2 离线结算防刷BOSS、保底/天赋/多杀任务与稀有采集任务推进 (134.9677ms)
+✔ Stage 16 Test 201: P0-3/P0-4/P0-5/P0-6 卷八节点耗材、第五章一次性终章结算、卷八/九/十跳章补录与跨系统任务同步 (2.2397ms)
+✔ Stage 16 Test 202: P1-1/P1-2/P1-3/P1-12 自动推送主线、接取校验、部分采集同步、Mod禁用隔离与预设过滤 (2.8561ms)
+✔ Stage 16 Test 203: P1-4/P1-5/P1-6/P1-7/P1-8 人物拜访999击杀与无图拒绝、线索真实道具、解谜联动防重复与秘境掉落 (13.6931ms)
+✔ Stage 16 Test 204: P1-9/P1-10/P1-11 渡海前置扣材保护、卷十步7侵蚀退却不覆写位置、卷十10分钟周期重置、卷七前置战役、切图停战与存档无副作用 (2.2191ms)
+✔ Stage 16 Test 205: P2-1/P2-3/P2-4 虚神界纯函数疲劳与固定24h窗口、异域警戒0防浪费、月婵好感封顶与地图发现同步 (3.3775ms)
+✔ Stage 16 Test 206: 附录1 四张纯精英图低强度试炼小怪 + 附录2 界海古王残影重平衡与终局阶梯无断层 (3.2502ms)
+✔ Stage 16 Test 207: 附录3 渐进式古迹探索突破门槛（仅Mod生效，原版30境零影响，无死锁） (18.2327ms)
+✔ Stage 17 Test 208: Schema 8->9 Explicit Migration, WDCS1 Roundtrip, V9/V10 aboveHeavensSealed Preservation & bossPhaseState Load Reset (15.7069ms)
+✔ Stage 17 Test 209: Volume 11 Strict Mod Isolation, Hot-Toggle OFF/ON Lossless Restore & Zero Vanilla Leakage (3.7195ms)
+✔ Stage 17 Test 210: V11 Monster Calibration Exactness (Zero Stage7 2x/5x/10x Inflation) & Full Mod Tagging (0.2439ms)
+✔ Stage 17 Test 211: Unified Online & Offline v11Corruption Engine (Formula, 50% Cap, Safe Retreat at 80->68, Clock Rollback & 3 Purifications) (4.0912ms)
+✔ Stage 17 Test 212: Unified Online & Offline Multi-Phase Boss Engine (Phase Lock, Shield, Invulnerability, Skill Burst & Offline Encounter) (9.2734ms)
+✔ Stage 17 Test 213: Full V11 Progression Loop (Entry Gate -> 9 Purifications -> 5 Refinements -> 9 Nodes & Hidden Gap -> 5 Local Seals & Canon Boundary) (12.6106ms)
+✔ Stage 17 Test 214: Read-Only V11 Power Readiness (Sample A), Full V1–V11 Supply/Curve/Graph Audits & V11 Diagnostics Pass (12.7385ms)
+✔ Stage 17 V11-R1 Test 215: Online & Offline V11 Corruption Critical Retreat Truncation & Exact-80 Boundary Coverage (25.589ms)
+✔ Stage 17 V11-R1 Test 216: Boss Combat stopActivity Cleanup Across Phases 1-4, Fresh Re-entry Init, Normal Combat Preservation & Victory Integrity (21.3528ms)
+✔ Stage 17 V11-R1 Test 217: Unified Combat Defeat Safe Retreat Destination (V11 Normal/Regional/Final/Hidden/Offline vs V1-V8 & V10 Legacy + Fallback Guard) (25.3617ms)
+✔ Stage 17 V11-R2 Test 218: Weird Damage Soft/Hard Cap, Boss Weird Resist, Phase Compression & Smooth V11 Equipment Scaling (14.3858ms)
+✔ Stage 17 V11-R2 Test 219: Deterministic Sample A0 / A+ / B / C+ Combat Matrix Across All 5 V11 Enemy Tiers (595.662ms)
+✔ Stage 17 V11-R2 Test 220: Calibrated Read-Only v11PowerAuditSystem Alignment & Zero Cultivation-Rate Pollution (12.7428ms)
+✔ Stage 17 V11-R2 Test 221: Online vs Offline Multi-Phase Parity, Zero Duplicate Rewards & Strict V1-V10 Isolation (523.9798ms)
+✔ Map Unlock Adjustments: Baiduan Mountain unlocks at 元婴期 (R16) & Lower Realm Eight Regions unlock at 炼虚期 (R18) (4.7793ms)
+✔ Three Emperor UEX Chains (tiandi_chain, bumie_tiangong_chain, wushi_chain): 33 Talents, Gates, Mod Isolation & Derived Stat Stacking (2.8849ms)
+✔ Dao Tree topology: 309 unique nodes, total cost 1052, min path 84, pairwise distance >= 25 (3.3006ms)
+✔ Dao Tree 2-of-1 pyramid lock, single refund anti-breakage, and full reset (0.8927ms)
+✔ Dao Tree 30-realm point accumulation = 465, breakthrough sync, and legacy save compatibility (2.3898ms)
+✔ Dao Tree extreme negative-stat keystones stay strictly finite and positive (2.9669ms)
+✔ Dao Tree combat keystones fire cleanly in online tickCombat and offline settlement (8.4087ms)
+✔ Dao Tree presets: legacy save without presets migrates losslessly into slot 0 (1.5405ms)
+✔ Dao Tree presets: 3 independent slots, instant stats & spentPoints switch, auto-sync, reset isolation, and over-budget guard (1.3269ms)
+✔ Dao Tree presets: rename enforces 7-char Unicode truncation and empty fallback (0.378ms)
+✔ Dao Tree presets: WDCS_DAO1 share code round-trip, anti-cheat topology check, and point-cap guard (4.7901ms)
+✖ R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开） (29.2173ms)
+✔ R22-R28 10.1: Unified resolveBossCategory priority, Mod bounds, labels, and original-work protection (2.1183ms)
+✔ R22-R28 10.2: Breakthrough gates R23-R28, UI React SSR guidance, and R29 999x3 preservation (28.4071ms)
+✔ R22-R28 10.3: Dual-mode (Vanilla Mod OFF & Mod ON) R22-R27 reachable & repeatable Boss paths (9.6032ms)
+✔ R22-R28 10.4: Online and Offline unified counting, dedup, defeat guard, and multi-boss summation (18.3891ms)
+✔ R22-R28 10.5 & 10.6: Idempotent legacy save migration, 10-category defaults, BigInt pets, and Mod freeze regression (15.7188ms)
+✔ Ascension Gear Chain 1: Registry integrity (126 equip, 126 recipes, 45 gathering, 8 marrows), zero ID collisions & strict Mod isolation (16.6341ms)
+✔ Ascension Gear Chain 2: Material progression formula, Weapon 5x multiplier & 14-slot stat templates (3.3255ms)
+✔ Ascension Gear Chain 3: Lv.100-Lv.500 gathering durations (60s-140s) and level gating (2.3114ms)
+✖ Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla (50.9134ms)
+✔ Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped gear upgrade (Online, Offline, Ring6 & UI) (103.5784ms)
+✔ Qianlong Leaderboard: peakCombatPower monotonic tracking, log10 large-number sort, mode routing, legacy backfill & validation guards (9.4907ms)
+✔ Group A Test 1: Gathering XP Curve (Lv.1->999) strictly steep post-Lv.99 & ~24h at 10x speed on top material (2.4103ms)
+✖ Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed (6.667ms)
+✔ Group A Test 3: Virtual God Realm restVirtualGodSpirit enforces 30-minute (1800s) cooldown (36.808ms)
+✔ Group A Test 4: Left Sidebar 8 Later Mod Volumes & World Map Visibility Gating (32.4231ms)
+✔ Group A Test 5: Title Library System grants 100% equipped bonus + 1/4 (25%) passive bonus per owned title (4.0703ms)
+✔ Group B Test 6: Stage B Read-Only R00–R29 Player Panel Audit (Vanilla & Mod) (315.6509ms)
+✔ Group B Test 7: Stage C & D R00–R29 Monster Calibration, 2X:5X:50X Ratios & Intra-Realm 40%/70%/100% Gradients (19.3227ms)
+✖ Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation (3.6441ms)
+✔ Group B Test 9: Stage F Online vs Offline Combat Parity <= 5% Across Non-V11 Realms (1138.721ms)
+✔ Group B Test 10: Vanilla / Mod / V11 Isolation, Canon Locks & Legacy Save Compatibility (18.9601ms)
+✔ Stage 18 Test 1: Special Boss Registry Integrity, 20-ID Audit & Canon Protection Invariants (19.2178ms)
+✔ Stage 18 Test 2: R00-R29 Auditor Curve Eliminates R12->R13 Cross-Volume Leak & R00 Gated Talent Leak (499.4391ms)
+✔ Stage 18 Test 3: Title Library 1/4 Passive Bonus Across All 8 Required Scenarios & Legacy Migration (12.0583ms)
+✔ Stage 18 Test 4: Online/Offline Elemental Parity, ArmorPen Floor & Mod-OFF Skill Isolation (447.6872ms)
+✔ Stage 18 Test 5: V11-R2 Protection, 15 Weird Entities Isolation & Entry Gate Integrity (19.0887ms)
+✔ Stage 18.1 Test 6: R17 Proposal B + Boss Level Scaling (1+118%/125%) Differentiates Bosses & Remains Clearable at Legal R17 Cap (192.9219ms)
+✖ Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched (5.4767ms)
+✔ Stage 18.2 Test 8: R17 Proposal B Full 3-Config × 3-Style Feasibility & Online/Offline Parity Validation (1343.3382ms)
+✖ Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility (1.4306ms)
+✖ Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording (47.9328ms)
+✖ Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit (8.5537ms)
+✔ Stage 18.3-A P0 Test 1: Batch level-up parity with slow loop (Scenarios A–D, L–N) (3.1722ms)
+✖ Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O) (16.992ms)
+✔ Stage 18.3-A P1 Test 3: Eliminate 0HP Post-Lethal Potion Resurrection Online and Offline (499.3612ms)
+✖ Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity (193.1097ms)
+✔ Stage 18.3-A P1 Test 5: 24-Hour Multi-Kill Offline Projection Bounded Runtime & Global Invariants (13.5156ms)
+✔ Stage 18.3-B-1 B1-1 Test 1: Jidao & Beyond-Jidao Runtime Calibration Monotonicity, No Inversion & Idempotency (39.2194ms)
+✖ Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched (24.8804ms)
+✖ Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B (130.9612ms)
+✖ Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak (1.1317ms)
+✖ Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal (17.9745ms)
+✖ Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility (26.1273ms)
+✖ Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom (45.1207ms)
+✔ Stage 18.3-B-1 Supplement Test 8: Benchmark Talent Gate Integrity, Kunpeng Stage 5 Seal & Real Sect/Pet/Attr Budget Guards (32.839ms)
+✔ Stage 18.3-B-1 Supplement Test 9: 9-Item Equipment Source Chain & R29 Wear-Gate Enforcement (6.0728ms)
+✔ Scheme B Config: locks both enabling and disabling strictly when realmIndex > 22 (真仙) (3.2591ms)
+✔ Scheme B Tests 1-2: 真仙 (realmIndex=22) and below allow free Mod ON->OFF and OFF->ON toggling (55.2807ms)
+✔ Scheme B Tests 3 & 5: Breakthrough 真仙->金仙 with Mod ON freezes permanently as frozen_enabled and blocks disable (64.7917ms)
+✔ Scheme B Tests 4 & 6: Breakthrough 真仙->金仙 with Mod OFF freezes permanently as frozen_disabled and blocks enable (1.943ms)
+✔ Scheme B Test 7: 仙王(27), 准仙帝(28), 仙帝(29) cannot alter frozen_enabled or frozen_disabled (30.0477ms)
+✔ Scheme B Tests 8-9: Persisted freeze state survives page reload (JSON) and encrypted save export/import (355.476ms)
+✔ Scheme B Tests 10-12: Legacy saves initialize accurately by realm and Mod state (163.8362ms)
+✔ Scheme B Tests 13-14: Repeated normalization is idempotent and missing/corrupted/tampered freeze fields cannot unlock high-realm Mod (3.2201ms)
+✔ Scheme B Test 15: Rejected toggle leaves Mod state, save state, and entire GameState completely unchanged (10.8234ms)
+✔ B35-R2-01: Verify R29 requiredBossCategoryKills updated cleanly to 999, R23..R28 mapped to 99, and R00..R22 & frozen constants remain untouched (1.9058ms)
+✔ B35-R2-02: Boundary thresholds (0,1,998,999,1000), independent 3-tier checks & official attemptRealmBreakthrough gates (93.0064ms)
+✔ B35-R2-03: Old/new save compatibility (<999, 998/999/1000/99998/99999/100000, already-R29, JSON/WDCS1/localStorage) (382.6182ms)
+✖ B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11 (23088.4478ms)
+✔ R4-GATE-01: R00-R22 omit requiredBossCategoryKills, R23-R28 require 99, R29 keeps 999x3 AND (1.8916ms)
+✔ R4-GATE-02: R23-R28 boundary gates (0/1/98 blocked, 99/100 pass), cross-category non-pooling, persistence & fail-closed sanitization (338.7809ms)
+✔ R4-GATE-03: Online/Offline bossCategoryKills parity, non-boss exclusion, cooldown & safe retreat guards (35.0011ms)
+✔ R4-GATE-04: Vanilla (Mod OFF) legal R22->R23 path completes 0->99 real combat kills and breaks through cleanly (168.1178ms)
+✔ R4-GATE-05: Mod ON (perfect_zhetian) multi-source V5/V6 R22->R23 path reaches 99 kills, breaks through, and locks toggle permanently (2680.6483ms)
+✖ R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability (86.4074ms)
+✔ R4-GATE-07: Canonical protections, Pet BigInt/V11 constants, Mod freeze config & R29 999x3 AND regression remain intact (11.4749ms)
+ℹ tests 300
+ℹ suites 0
+ℹ pass 281
+ℹ fail 19
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26862.4028
+
+✖ failing tests:
+
+test at src\game\engine.test.ts:1:100070
+✖ Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills (20.7233ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3600 !== 21600
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\engine.test.ts:2978:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3600,
+    expected: 21600,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\engine.test.ts:1:481513
+✖ R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开） (29.2173ms)
+  AssertionError [ERR_ASSERTION]: [MOD_ON] Map map_v12_c06_ex01_ember_plains must be reachable before R29
+      at runModeAudit (R:\wdcs\xiii-final-00-r1\src\game\engine.test.ts:12825:14)
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\engine.test.ts:12913:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\engine.test.ts:1:520321
+✖ Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla (50.9134ms)
+  AssertionError [ERR_ASSERTION]: Online kill failed for end_quasidi_1
+  
+  false !== true
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\engine.test.ts:13701:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\globalBalance.test.ts:1:3485
+✖ Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRespawnSec & accelerated by gameSpeed (6.667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3600 !== 21600
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\globalBalance.test.ts:109:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3600,
+    expected: 21600,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\globalBalance.test.ts:1:17752
+✖ Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation (3.6441ms)
+  AssertionError [ERR_ASSERTION]: special_boss_copper_coffin_lord raw HP mismatch
+  + actual - expected
+  
+  + 1.8e+31
+  - 3.14e+39
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\globalBalance.test.ts:469:14)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1.8e+31,
+    expected: 3.14e+39,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\stage18Audit.test.ts:1:14141
+✖ Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched (5.4767ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1.8e+31
+  - 3.14e+39
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18Audit.test.ts:424:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1.8e+31,
+    expected: 3.14e+39,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\stage18Audit.test.ts:1:23369
+✖ Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility (1.4306ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2e+21 !== 8e+33
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18Audit.test.ts:694:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2e+21,
+    expected: 8e+33,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\stage18Audit.test.ts:1:26333
+✖ Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording (47.9328ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18Audit.test.ts:760:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\stage18Audit.test.ts:1:30611
+✖ Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit (8.5537ms)
+  AssertionError [ERR_ASSERTION]: Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18Audit.test.ts:834:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\game\stage18_3a.test.ts:1:3145
+✖ Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parity (Scenarios F–K, O) (16.992ms)
+  AssertionError [ERR_ASSERTION]: I.copper_coffin_lord level must advance
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18_3a.test.ts:132:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\game\stage18_3a.test.ts:1:8649
+✖ Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-Break & R17/R28/R29/Beyond Parity (193.1097ms)
+  AssertionError [ERR_ASSERTION]: B1-2 armored R28 opening online must survive & defeat end_quasidi_1
+  
+  false !== true
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18_3a.test.ts:351:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\stage18_3b1.test.ts:1:11809
+✖ Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched (24.8804ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1.8e+31
+  - 3.14e+39
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18_3b1.test.ts:344:14)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1.8e+31,
+    expected: 3.14e+39,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\stage18_3b1.test.ts:1:13562
+✖ Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B (130.9612ms)
+  AssertionError [ERR_ASSERTION]: Jidao graduated blade must beat calibrated end_jidao_10 online
+  
+  false !== true
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18_3b1.test.ts:406:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\stage18_3b1.test.ts:1:16554
+✖ Stage 18.3-B-1 B1-2 Test 4: R28 New Craftable Armor Recipes, Pre-Boss Material Sources & Zero Future Gear Leak (1.1317ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'primordial'
+  - 'immortal'
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18_3b1.test.ts:454:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'primordial',
+    expected: 'immortal',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\stage18_3b1.test.ts:1:18368
+✖ Stage 18.3-B-1 B1-2 Test 5: R28 Armor Carries Primary Survival Duty, Eliminates One-Shot, Normal-Hit Penetrates & Zero 0HP Heal (17.9745ms)
+  AssertionError [ERR_ASSERTION]: Pure real R28 opening blade Q1 single hit must be <55% MaxHP (got 6936.0%)
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18_3b1.test.ts:520:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\game\stage18_3b1.test.ts:1:21077
+✖ Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R29 Uncompressed Headroom & Legacy Save Compatibility (26.1273ms)
+  AssertionError [ERR_ASSERTION]: R28 high_invest blade must show real growth over graduated
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18_3b1.test.ts:566:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\game\stage18_3b1.test.ts:1:23306
+✖ Stage 18.3-B-1 Supplement Test 7: Full 48-Case Pure Real-Reachable R28 Q1/Q10 Matrix + Separated Simulated Stress Headroom (45.1207ms)
+  AssertionError [ERR_ASSERTION]: REAL_REACHABLE opening_full_pre_r28/blade/end_quasidi_1 online must win
+  
+  false !== true
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18_3b1.test.ts:614:16)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\stage18_3b3_5_r2_realm_breakthrough.test.ts:1:19213
+✖ B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11 (23088.4478ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18_3b3_5_r2_realm_breakthrough.test.ts:660:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\game\stage18_7_r4_current_realm_breakthrough.test.ts:1:18196
+✖ R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability (86.4074ms)
+  AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly
+  
+  false !== true
+  
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18_7_r4_current_realm_breakthrough.test.ts:617:14)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

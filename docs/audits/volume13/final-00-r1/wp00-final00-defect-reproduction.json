@@ -1,0 +1,187 @@
+{
+  "generatedAt": "2026-12-24T08:36:57.526Z",
+  "parentCommit": "b6f8a8efc83a091c8bb920a4c5cf1b60cf18b406",
+  "parentTree": "293861ecde03c28c1e3c1744ea169d4df398c54e",
+  "reproducedFindings": {
+    "A_d127LedgerContinuity": {
+      "file": "docs/audits/volume13/final-00/d127-full-resource-event-ledger.csv",
+      "dataRows": 832,
+      "singleRowErrors": 0,
+      "continuityGaps": 55,
+      "reproduced": true,
+      "sampleGaps": [
+        {
+          "rowNumber": 11,
+          "resourceId": "dao_origin",
+          "prevAfter": 1080,
+          "curBefore": 1260,
+          "unloggedDelta": 180,
+          "txId": "tx_d127_settle_3",
+          "sourceType": "WORLD_PASSIVE_SETTLEMENT"
+        },
+        {
+          "rowNumber": 17,
+          "resourceId": "dao_origin",
+          "prevAfter": 2040,
+          "curBefore": 2220,
+          "unloggedDelta": 180,
+          "txId": "tx_d127_settle_5",
+          "sourceType": "WORLD_PASSIVE_SETTLEMENT"
+        },
+        {
+          "rowNumber": 23,
+          "resourceId": "dao_origin",
+          "prevAfter": 3000,
+          "curBefore": 3180,
+          "unloggedDelta": 180,
+          "txId": "tx_d127_settle_7",
+          "sourceType": "WORLD_PASSIVE_SETTLEMENT"
+        },
+        {
+          "rowNumber": 29,
+          "resourceId": "dao_origin",
+          "prevAfter": 3960,
+          "curBefore": 4140,
+          "unloggedDelta": 180,
+          "txId": "tx_d127_settle_9",
+          "sourceType": "WORLD_PASSIVE_SETTLEMENT"
+        },
+        {
+          "rowNumber": 35,
+          "resourceId": "dao_origin",
+          "prevAfter": 4920,
+          "curBefore": 5100,
+          "unloggedDelta": 180,
+          "txId": "tx_d127_settle_11",
+          "sourceType": "WORLD_PASSIVE_SETTLEMENT"
+        },
+        {
+          "rowNumber": 41,
+          "resourceId": "dao_origin",
+          "prevAfter": 5880,
+          "curBefore": 6060,
+          "unloggedDelta": 180,
+          "txId": "tx_d127_settle_13",
+          "sourceType": "WORLD_PASSIVE_SETTLEMENT"
+        },
+        {
+          "rowNumber": 47,
+          "resourceId": "dao_origin",
+          "prevAfter": 6840,
+          "curBefore": 7020,
+          "unloggedDelta": 180,
+          "txId": "tx_d127_settle_15",
+          "sourceType": "WORLD_PASSIVE_SETTLEMENT"
+        },
+        {
+          "rowNumber": 59,
+          "resourceId": "dao_origin",
+          "prevAfter": 5300,
+          "curBefore": 5480,
+          "unloggedDelta": 180,
+          "txId": "tx_d127_settle_17",
+          "sourceType": "WORLD_PASSIVE_SETTLEMENT"
+        },
+        {
+          "rowNumber": 74,
+          "resourceId": "dao_origin",
+          "prevAfter": 6920,
+          "curBefore": 7100,
+          "unloggedDelta": 180,
+          "txId": "tx_d127_settle_20",
+          "sourceType": "WORLD_PASSIVE_SETTLEMENT"
+        },
+        {
+          "rowNumber": 75,
+          "resourceId": "world_heart",
+          "prevAfter": 6,
+          "curBefore": 7,
+          "unloggedDelta": 1,
+          "txId": "tx_d127_settle_20",
+          "sourceType": "WORLD_PASSIVE_SETTLEMENT"
+        }
+      ]
+    },
+    "B_d128MigrationAllZero": {
+      "file": "docs/audits/volume13/final-00/d128-economic-migration-ledger.csv",
+      "scenarioCount": 11,
+      "nonZeroLedgerEntriesScenarios": 0,
+      "totalRegisteredRefund": 0,
+      "reproduced": true
+    },
+    "C_d129GraduationSummaryOnly": {
+      "file": "docs/audits/volume13/final-00/d129-three-slot-graduation-cycle-simulation.csv",
+      "rowCount": 3,
+      "summaryRows": [
+        {
+          "archetype": "高效玩家",
+          "max_concurrent_slots": "3",
+          "claim_interval_hours": "24",
+          "avg_wl": "6",
+          "wl_multiplier": "1.5",
+          "phase1_slots": "RW01+RW05+RW06",
+          "phase2_slots": "RW02+RW03+RW04",
+          "days_for_rare_wh_tm": "50",
+          "days_for_dao_primal_void": "1010",
+          "total_estimated_days_full_collection": "455",
+          "simultaneous_6_worlds_forbidden": "true"
+        },
+        {
+          "archetype": "标准玩家",
+          "max_concurrent_slots": "3",
+          "claim_interval_hours": "48",
+          "avg_wl": "4",
+          "wl_multiplier": "1.3",
+          "phase1_slots": "RW01+RW05+RW06",
+          "phase2_slots": "RW02+RW03+RW04",
+          "days_for_rare_wh_tm": "58",
+          "days_for_dao_primal_void": "1165",
+          "total_estimated_days_full_collection": "525",
+          "simultaneous_6_worlds_forbidden": "true"
+        },
+        {
+          "archetype": "休闲玩家",
+          "max_concurrent_slots": "3",
+          "claim_interval_hours": "72",
+          "avg_wl": "2",
+          "wl_multiplier": "1.1",
+          "phase1_slots": "RW01+RW05+RW06",
+          "phase2_slots": "RW02+RW03+RW04",
+          "days_for_rare_wh_tm": "82",
+          "days_for_dao_primal_void": "1652",
+          "total_estimated_days_full_collection": "744",
+          "simultaneous_6_worlds_forbidden": "true"
+        }
+      ],
+      "reproduced": true
+    },
+    "D_d130Fb01ClassConflation": {
+      "file": "docs/audits/volume13/final-00/d130-fb01-24-builds-breakdown.csv",
+      "rowCount": 24,
+      "classCounts": {
+        "G6": 6,
+        "G7_ISOLATED": 6,
+        "POST_CONTENT10_G7": 6,
+        "HISTORICAL_IMPL3_R1_G7_REF": 6
+      },
+      "missingPostContent09LegalG7": true,
+      "historicalRefMixedIn24": true,
+      "reproduced": true
+    },
+    "E_d131CombatMatrixEmptyTier": {
+      "file": "docs/audits/volume13/final-00/d130-combat-matrix-2562-rows.csv",
+      "rowCount": 2562,
+      "emptyTierCount": 2562,
+      "reproduced": true
+    },
+    "F_d132BrowserMissingPerWorldTimelines": {
+      "desktopHasPerWorldTimeline": false,
+      "mobileHasPerWorldTimeline": false,
+      "reproduced": true
+    },
+    "G_d133AggregatorPassedDespiteDefects": {
+      "file": "docs/audits/volume13/final-00/final-00-acceptance-result.json",
+      "reproduced": false
+    }
+  }
+}

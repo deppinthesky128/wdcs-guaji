@@ -1,0 +1,39 @@
+﻿
+> wdcs-guaji@0.0.0 build
+> vite build
+
+node.exe : [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned t
+o become the default in a future major version of Vite:
+所在位置 行:1 字符: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33m(!) Your V...ersion of Vite::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  - `__dirname` (vite.config.ts:22:40). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[36mvite v8.4.5 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 2019 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                            1.55 kB │ gzip:     0.87 kB
+dist/assets/Volume13Root-CAIrmgf1.css      2.09 kB │ gzip:     0.84 kB
+dist/assets/index-D2jrO9lo.css           161.94 kB │ gzip:    24.79 kB
+dist/assets/Volume13Root-bLgibUeY.js     126.83 kB │ gzip:    26.37 kB
+dist/assets/index-DZOcsGWv.js          7,685.74 kB │ gzip: 1,989.35 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeS
+plitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 3.20s[39m
+[33m[PLUGIN_TIMINGS] JavaScript callbacks ran for 2.5s of the 3.2s build (79%).
+
+  total  %build  calls   avg   max  callback
+   2.4s     74%      2  1.2s  2.4s  plugin @tailwindcss/vite:generate:build · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+[39m

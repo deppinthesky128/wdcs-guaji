@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-24T08:30:41.358Z",
+  "build": {
+    "exitCode": 0,
+    "passed": true,
+    "wallMs": 7202,
+    "logFile": "logs/build.txt"
+  },
+  "tsc": {
+    "exitCode": 1,
+    "totalErrorCount": 199,
+    "v13AndNewTestErrorCount": 6,
+    "v13Passed": false,
+    "logFile": "logs/tsc.txt"
+  },
+  "v13Gates": {
+    "exitCode": 0,
+    "tests": 2349,
+    "pass": 2349,
+    "fail": 0,
+    "durationMs": 45461.9656,
+    "failedNames": [],
+    "passed": true,
+    "logFile": "logs/test-v13-gates.txt"
+  },
+  "saveSafety": {
+    "exitCode": 0,
+    "tests": 17,
+    "pass": 17,
+    "fail": 0,
+    "durationMs": 4094.2231,
+    "failedNames": [],
+    "passed": true,
+    "logFile": "logs/test-save-safety.txt"
+  },
+  "historicalBaselines": {
+    "exitCode": 0,
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "durationMs": 806.8131,
+    "failedNames": [],
+    "passed": true,
+    "logFile": "logs/test-historical-baselines.txt"
+  },
+  "v12Closure": {
+    "command": "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts src/game/stage_xii_content_06_final_fix.test.ts",
+    "exitCode": 0,
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "durationMs": 3961.8357,
+    "failedNames": [],
+    "passed": true,
+    "logFile": "logs/test-v12-closure.txt"
+  },
+  "newDeterministicRegressions": 0
+}

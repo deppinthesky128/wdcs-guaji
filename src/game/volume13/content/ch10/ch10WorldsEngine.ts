@@ -1068,6 +1068,7 @@ export const V13_D127_LOW_RESOURCE_START_NAMED = Object.freeze({
 });
 
 export interface V13D127ResourceEventRow {
+  readonly sequenceId: number;
   readonly transactionId: string;
   readonly sourceId: string;
   readonly resourceId: keyof V13Currencies | 'copper';
@@ -1081,6 +1082,7 @@ export interface V13D127ResourceEventRow {
     | 'WORLD_STARTUP_PAYMENT'
     | 'WORLD_EVOLUTION_PAYMENT'
     | 'WORLD_PASSIVE_SETTLEMENT'
+    | 'WORLD_PASSIVE_PRE_SWITCH_SETTLEMENT'
     | 'REPEATABLE_MAINLINE_EVENT'
     | 'HOST_MAINLINE_COMBAT_COPPER';
   readonly repeatable: boolean;
@@ -1134,6 +1136,7 @@ export function runCh10R1LowResourceRouteCClosure() {
   const ledger: V13D127ResourceEventRow[] = [];
   let simClockMs = 1_767_000_000_000;
   let cycleSeq = 0;
+  let sequenceId = 0;
 
   const recordCurrencyDiff = (
     beforeCur: Readonly<V13Currencies>,
@@ -1152,7 +1155,9 @@ export function runCh10R1LowResourceRouteCClosure() {
       const a = afterCur[k] ?? 0;
       const d = a - b;
       if (d !== 0) {
+        sequenceId++;
         ledger.push({
+          sequenceId,
           transactionId: meta.txId,
           sourceId: meta.sourceId,
           resourceId: k,
@@ -1184,7 +1189,9 @@ export function runCh10R1LowResourceRouteCClosure() {
   ) => {
     const d = afterCopper - beforeCopper;
     if (d !== 0) {
+      sequenceId++;
       ledger.push({
+        sequenceId,
         transactionId: meta.txId,
         sourceId: meta.sourceId,
         resourceId: 'copper',
@@ -1253,8 +1260,20 @@ export function runCh10R1LowResourceRouteCClosure() {
   const runPassive72hCycle = (activeSlots: readonly V13WorldId[]) => {
     cycleSeq++;
     const slotTxId = `tx_d127_slot_${cycleSeq}`;
+    const prevActiveSlots = [...(state.reconstructedWorlds.passiveWorldIds ?? [])];
+    const beforeSlotCur = { ...state.currencies };
     const slotRes = setPassiveYieldWorldSlots(state, activeSlots, { nowMs: simClockMs, txId: slotTxId });
-    if (slotRes.ok) state = slotRes.state;
+    if (slotRes.ok) {
+      state = slotRes.state;
+      recordCurrencyDiff(beforeSlotCur, state.currencies, {
+        txId: slotTxId,
+        sourceId: `PASSIVE_PRE_SWITCH:${prevActiveSlots.join('+') || activeSlots.join('+')}`,
+        worldId: prevActiveSlots.join('+') || activeSlots.join('+'),
+        elapsedTime: 24,
+        sourceType: 'WORLD_PASSIVE_PRE_SWITCH_SETTLEMENT',
+        repeatable: true,
+      });
+    }
 
     simClockMs += 72 * 3_600_000;
     const settleTxId = `tx_d127_settle_${cycleSeq}`;
@@ -1545,7 +1564,36 @@ export function runCh10R1LowResourceRouteCClosure() {
   const allSixWl10 = V13_SIX_RECONSTRUCTED_WORLDS.every(
     (w) => state.reconstructedWorlds.worlds[w.worldId]?.worldEvolutionLevel === 10
   );
-  const ledgerConserved = ledger.every((row) => row.balanceBefore + row.delta === row.balanceAfter);
+  let singleRowErrors = 0;
+  let continuityGapCount = 0;
+  const lastAfterByRes: Record<string, number> = {
+    dao_origin: V13_D127_LOW_RESOURCE_START_NAMED.dao_origin,
+    primal_source: V13_D127_LOW_RESOURCE_START_NAMED.primal_source,
+    time_crystal: V13_D127_LOW_RESOURCE_START_NAMED.time_crystal,
+    karma_shard: V13_D127_LOW_RESOURCE_START_NAMED.karma_shard,
+    void_essence: V13_D127_LOW_RESOURCE_START_NAMED.void_essence,
+    true_self_mark: V13_D127_LOW_RESOURCE_START_NAMED.true_self_mark,
+    world_heart: V13_D127_LOW_RESOURCE_START_NAMED.world_heart,
+    transcend_mark: V13_D127_LOW_RESOURCE_START_NAMED.transcend_mark,
+    copper: V13_D127_LOW_RESOURCE_START_NAMED.copper,
+  };
+  const sumDeltaByRes: Record<string, number> = {};
+  for (const row of ledger) {
+    if (row.balanceBefore + row.delta !== row.balanceAfter || row.balanceAfter < 0) singleRowErrors++;
+    if (lastAfterByRes[row.resourceId] !== row.balanceBefore) continuityGapCount++;
+    lastAfterByRes[row.resourceId] = row.balanceAfter;
+    sumDeltaByRes[row.resourceId] = (sumDeltaByRes[row.resourceId] ?? 0) + row.delta;
+  }
+  const finalRealByRes: Record<string, number> = {
+    ...state.currencies,
+    copper: copperBalance,
+  };
+  let startEndDeltaMismatchCount = 0;
+  for (const k of Object.keys(finalRealByRes)) {
+    const startVal = (V13_D127_LOW_RESOURCE_START_NAMED as Record<string, number>)[k];
+    if (startVal + (sumDeltaByRes[k] ?? 0) !== finalRealByRes[k]) startEndDeltaMismatchCount++;
+  }
+  const ledgerConserved = singleRowErrors === 0 && continuityGapCount === 0 && startEndDeltaMismatchCount === 0;
 
   return {
     passed:
@@ -1579,6 +1627,9 @@ export function runCh10R1LowResourceRouteCClosure() {
     totalEvolutionCopperPaid,
     remainingCopperBalance: copperBalance,
     ledgerConserved,
+    singleRowErrors,
+    continuityGapCount,
+    startEndDeltaMismatchCount,
     resourceEventLedger: ledger,
     finalState: state,
   };

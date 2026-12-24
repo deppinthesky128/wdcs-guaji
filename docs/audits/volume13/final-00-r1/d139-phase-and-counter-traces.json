@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-12-24T08:36:58.416Z",
+  "totalCombatMatrixRows": 2562,
+  "sampleTraces": [
+    {
+      "traceRef": "trace::RB01::G1::BP-01",
+      "bossId": "RB01",
+      "growthTier": "G1",
+      "presetId": "BP-01",
+      "phasesTriggered": 1,
+      "phaseSkipDetected": false,
+      "ttkSec": 154,
+      "victory": false
+    },
+    {
+      "traceRef": "trace::RB01::G1::BP-02",
+      "bossId": "RB01",
+      "growthTier": "G1",
+      "presetId": "BP-02",
+      "phasesTriggered": 2,
+      "phaseSkipDetected": false,
+      "ttkSec": 381,
+      "victory": true
+    },
+    {
+      "traceRef": "trace::RB01::G1::BP-03",
+      "bossId": "RB01",
+      "growthTier": "G1",
+      "presetId": "BP-03",
+      "phasesTriggered": 1,
+      "phaseSkipDetected": false,
+      "ttkSec": 160,
+      "victory": false
+    },
+    {
+      "traceRef": "trace::RB01::G1::BP-04",
+      "bossId": "RB01",
+      "growthTier": "G1",
+      "presetId": "BP-04",
+      "phasesTriggered": 1,
+      "phaseSkipDetected": false,
+      "ttkSec": 167,
+      "victory": false
+    },
+    {
+      "traceRef": "trace::RB01::G1::BP-05",
+      "bossId": "RB01",
+      "growthTier": "G1",
+      "presetId": "BP-05",
+      "phasesTriggered": 2,
+      "phaseSkipDetected": false,
+      "ttkSec": 229,
+      "victory": false
+    },
+    {
+      "traceRef": "trace::RB01::G1::BP-06",
+      "bossId": "RB01",
+      "growthTier": "G1",
+      "presetId": "BP-06",
+      "phasesTriggered": 1,
+      "phaseSkipDetected": false,
+      "ttkSec": 178,
+      "victory": false
+    },
+    {
+      "traceRef": "trace::RB01::G2::BP-01",
+      "bossId": "RB01",
+      "growthTier": "G2",
+      "presetId": "BP-01",
+      "phasesTriggered": 2,
+      "phaseSkipDetected": false,
+      "ttkSec": 33,
+      "victory": true
+    },
+    {
+      "traceRef": "trace::RB01::G2::BP-02",
+      "bossId": "RB01",
+      "growthTier": "G2",
+      "presetId": "BP-02",
+      "phasesTriggered": 2,
+      "phaseSkipDetected": false,
+      "ttkSec": 35,
+      "victory": true
+    },
+    {
+      "traceRef": "trace::RB01::G2::BP-03",
+      "bossId": "RB01",
+      "growthTier": "G2",
+      "presetId": "BP-03",
+      "phasesTriggered": 2,
+      "phaseSkipDetected": false,
+      "ttkSec": 33,
+      "victory": true
+    },
+    {
+      "traceRef": "trace::RB01::G2::BP-04",
+      "bossId": "RB01",
+      "growthTier": "G2",
+      "presetId": "BP-04",
+      "phasesTriggered": 2,
+      "phaseSkipDetected": false,
+      "ttkSec": 36,
+      "victory": true
+    },
+    {
+      "traceRef": "trace::RB01::G2::BP-05",
+      "bossId": "RB01",
+      "growthTier": "G2",
+      "presetId": "BP-05",
+      "phasesTriggered": 2,
+      "phaseSkipDetected": false,
+      "ttkSec": 36,
+      "victory": true
+    },
+    {
+      "traceRef": "trace::RB01::G2::BP-06",
+      "bossId": "RB01",
+      "growthTier": "G2",
+      "presetId": "BP-06",
+      "phasesTriggered": 2,
+      "phaseSkipDetected": false,
+      "ttkSec": 35,
+      "victory": true
+    }
+  ]
+}

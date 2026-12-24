@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-24T08:36:58.416Z",
+  "totalRows": 2562,
+  "emptyGrowthTierCount": 0,
+  "duplicateComboCount": 0,
+  "matchedTierTotal": 630,
+  "matchedTierPassed": 630,
+  "matchedTierDefeatCount": 0,
+  "permissionBlockedCount": 150,
+  "hiddenBoss144Total": 144,
+  "hiddenBoss144Passed": 144,
+  "worldBoss108Total": 108,
+  "worldBoss108Passed": 108,
+  "worldBossHpPlus15InversionCount": 0,
+  "passed": true
+}

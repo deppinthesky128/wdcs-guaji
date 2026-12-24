@@ -1,0 +1,130 @@
+{
+  "generatedAt": "2026-12-24T08:36:57.588Z",
+  "protectedFloor": {
+    "world_heart": 4,
+    "transcend_mark": 8
+  },
+  "totalCases": 10,
+  "passedCases": 10,
+  "allPassed": true,
+  "futureRareSourcesBeforeRw06": {
+    "world_heart": 2,
+    "transcend_mark": 4,
+    "sources": [
+      {
+        "sourceId": "HM07_BOSS_FIRST_CLEAR",
+        "category": "UNLOCKED_UNCLAIMED_HIDDEN_BOSS",
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "alreadyClaimed": false,
+        "counted": true
+      },
+      {
+        "sourceId": "HM08_BOSS_FIRST_CLEAR",
+        "category": "UNLOCKED_UNCLAIMED_HIDDEN_BOSS",
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "alreadyClaimed": false,
+        "counted": true
+      }
+    ],
+    "excludesLockedWorlds": true,
+    "deduplicatedBySourceId": true
+  },
+  "futureRareSourcesAfterRw06": {
+    "world_heart": 2,
+    "transcend_mark": 4,
+    "sources": [
+      {
+        "sourceId": "HM07_BOSS_FIRST_CLEAR",
+        "category": "UNLOCKED_UNCLAIMED_HIDDEN_BOSS",
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "alreadyClaimed": false,
+        "counted": true
+      },
+      {
+        "sourceId": "HM08_BOSS_FIRST_CLEAR",
+        "category": "UNLOCKED_UNCLAIMED_HIDDEN_BOSS",
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "alreadyClaimed": false,
+        "counted": true
+      }
+    ],
+    "excludesLockedWorlds": true,
+    "deduplicatedBySourceId": true
+  },
+  "cases": [
+    {
+      "id": "RES-01",
+      "expectAllowed": false,
+      "actualAllowed": false,
+      "passed": true,
+      "reasonZh": "原初新界（RW06）启动稀缺储备保护生效：世界之心需保留 4（消耗后剩余 3，缺口 1）。已拦截本次消耗以防止终局稀缺资源死锁。"
+    },
+    {
+      "id": "RES-02",
+      "expectAllowed": false,
+      "actualAllowed": false,
+      "passed": true,
+      "reasonZh": "原初新界（RW06）启动稀缺储备保护生效：世界之心需保留 4（消耗后剩余 2，缺口 2）。已拦截本次消耗以防止终局稀缺资源死锁。"
+    },
+    {
+      "id": "RES-03",
+      "expectAllowed": false,
+      "actualAllowed": false,
+      "passed": true,
+      "reasonZh": "原初新界（RW06）启动稀缺储备保护生效：超脱印记需保留 8（消耗后剩余 7，缺口 1）。已拦截本次消耗以防止终局稀缺资源死锁。"
+    },
+    {
+      "id": "RES-04",
+      "expectAllowed": false,
+      "actualAllowed": false,
+      "passed": true,
+      "reasonZh": "原初新界（RW06）启动稀缺储备保护生效：世界之心需保留 4（消耗后剩余 3，缺口 1）。已拦截本次消耗以防止终局稀缺资源死锁。"
+    },
+    {
+      "id": "RES-05",
+      "expectAllowed": false,
+      "actualAllowed": false,
+      "passed": true,
+      "reasonZh": "原初新界（RW06）启动稀缺储备保护生效：超脱印记需保留 8（消耗后剩余 6，缺口 2）。已拦截本次消耗以防止终局稀缺资源死锁。"
+    },
+    {
+      "id": "RES-06",
+      "expectAllowed": true,
+      "actualAllowed": true,
+      "passed": true,
+      "reasonZh": "豁免路线（主线突破 / 永恒守望受限路线 / RW06 自身启动）放行"
+    },
+    {
+      "id": "RES-07",
+      "expectAllowed": true,
+      "actualAllowed": true,
+      "passed": true,
+      "reasonZh": "豁免路线（主线突破 / 永恒守望受限路线 / RW06 自身启动）放行"
+    },
+    {
+      "id": "RES-08",
+      "expectAllowed": true,
+      "actualAllowed": true,
+      "passed": true,
+      "reasonZh": "消耗后（含已解锁未领取确定性来源）仍满足 RW06 启动稀缺储备底线（世界之心 ≥ 4 且超脱印记 ≥ 8），放行"
+    },
+    {
+      "id": "RES-09",
+      "expectAllowed": true,
+      "actualAllowed": true,
+      "passed": true,
+      "reasonZh": "RW06 原初新界启动稀缺储备保护已解除或未启用"
+    },
+    {
+      "id": "RES-10",
+      "expectAllowed": true,
+      "actualAllowed": true,
+      "passed": true,
+      "reasonZh": "本次消耗不涉及世界之心或超脱印记，放行"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-12-24T08:36:57.591Z",
+  "maxConcurrentPassiveSlotsObserved": 3,
+  "heuristicCompressionUsed": false,
+  "archetypes": [
+    {
+      "archetype": "EFFICIENT",
+      "labelZh": "高效玩家",
+      "deepGraduationDays": 71,
+      "fullCollectionDays": 209,
+      "numericR2TargetFullCollectionDays": [
+        90,
+        150
+      ],
+      "withinNumericR2Target": false,
+      "status": "BALANCE_REVIEW_REQUIRED",
+      "finalCumDao": 274087,
+      "finalCumWorldHeart": 327.25,
+      "finalCumTranscendMark": 358.6
+    },
+    {
+      "archetype": "STANDARD",
+      "labelZh": "标准玩家",
+      "deepGraduationDays": 80,
+      "fullCollectionDays": 237,
+      "numericR2TargetFullCollectionDays": [
+        150,
+        240
+      ],
+      "withinNumericR2Target": true,
+      "status": "WITHIN_TARGET",
+      "finalCumDao": 272688.9,
+      "finalCumWorldHeart": 329.67,
+      "finalCumTranscendMark": 360.48
+    },
+    {
+      "archetype": "CASUAL",
+      "labelZh": "休闲玩家",
+      "deepGraduationDays": 109,
+      "fullCollectionDays": 324,
+      "numericR2TargetFullCollectionDays": [
+        240,
+        360
+      ],
+      "withinNumericR2Target": true,
+      "status": "WITHIN_TARGET",
+      "finalCumDao": 272854.1,
+      "finalCumWorldHeart": 345.89,
+      "finalCumTranscendMark": 371.81
+    }
+  ]
+}

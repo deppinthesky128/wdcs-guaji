@@ -1,0 +1,30 @@
+B34_PARITY_SUMMARY []
+B34_PERF_SUMMARY [{"benchId":"PERF-RESOLVE-10K","phase":"reward_resolution","iterations":10000,"elapsedMs":28.1637,"nsPerOp":2816.37},{"benchId":"PERF-SINGLE-R29-SETTLE","phase":"batch_settlement_solve","iterations":1,"elapsedMs":8.6558,"nsPerOp":8655800},{"benchId":"PERF-BATCH-100X-BD10","phase":"batch_settlement_solve","iterations":100,"elapsedMs":155.7276,"nsPerOp":1557276}]
+✖ B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing (198.5014ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1192.0493
+
+✖ failing tests:
+
+test at src\game\stage18_3b3_4_pet_special_rewards.test.ts:1:19225
+✖ B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing (198.5014ms)
+  AssertionError [ERR_ASSERTION]: PERF-BATCH-100X-BD10 exceeded 150ms: 155.73ms
+      at runPerf (R:\wdcs\xiii-final-00-r1\src\game\stage18_3b3_4_pet_special_rewards.test.ts:627:12)
+      at TestContext.<anonymous> (R:\wdcs\xiii-final-00-r1\src\game\stage18_3b3_4_pet_special_rewards.test.ts:647:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

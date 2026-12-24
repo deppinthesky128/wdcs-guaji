@@ -1,0 +1,10 @@
+B33_PERF_SUMMARY [{"benchId":"PERF-SINGLE-PET-10K","iterations":10000,"elapsedMs":5.4257,"nsPerOp":542.57,"heapDeltaBytes":12842896},{"benchId":"PERF-THREE-PETS-10K","iterations":10000,"elapsedMs":14.24,"nsPerOp":1424,"heapDeltaBytes":3193784},{"benchId":"PERF-LV41_7M-10K","iterations":10000,"elapsedMs":2.0192,"nsPerOp":201.92,"heapDeltaBytes":3797080},{"benchId":"PERF-NEAR_MAX_SAFE_INT-10K","iterations":10000,"elapsedMs":5.4414,"nsPerOp":544.14,"heapDeltaBytes":-18027056},{"benchId":"PERF-DERIVED-STATS-NO-PET-1K","iterations":1000,"elapsedMs":365.0691,"nsPerOp":365069.1,"heapDeltaBytes":-6191920},{"benchId":"PERF-DERIVED-STATS-WITH-PET-1K","iterations":1000,"elapsedMs":377.38,"nsPerOp":377380,"heapDeltaBytes":21581600}]
+✔ B33-PERF: O(1) performance benchmarks (10,000x single pet, 3 pets, Lv.41.7M & MAX_SAFE_INTEGER) (792.5908ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1820.6072

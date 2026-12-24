@@ -1,0 +1,413 @@
+{
+  "generatedAt": "2026-12-24T08:36:58.940Z",
+  "stage": "XIII-FINAL-00-R1",
+  "selfHashExcluded": true,
+  "fileCount": 81,
+  "files": [
+    {
+      "path": "docs/audits/volume13/final-00-r1/d135-continuous-resource-ledger.csv",
+      "bytes": 99259,
+      "sha256": "005933b17f0ed418dc02ab4c25ebb5863257139a574dc148e1f286df1ea50492"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d135-frozen-startup-and-evolution-reconciliation.csv",
+      "bytes": 3314,
+      "sha256": "a475921cc4f197682811269a0a2275fd90d251c13ecf380f46e5ec311b7201b9"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d135-ledger-gap-root-cause-analysis.json",
+      "bytes": 4922,
+      "sha256": "0c0e4c6a2fcb2a613b0ba7a2bd47f192c7382bf0e4ddda78298602e114cda7c6"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d135-resource-conservation-reconciliation.json",
+      "bytes": 1132,
+      "sha256": "c3b791e31eef7a3182c258c98b2f2784aa931f7194aaa3857e22a17f2c91df1e"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d136-migration-atomicity-and-rollback-verification.json",
+      "bytes": 286,
+      "sha256": "8496a93422e43f0430f8a59e49995e36dba34dffc7c905c60b4811b338d4feea"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d136-migration-scenarios-summary.json",
+      "bytes": 2193,
+      "sha256": "a43af337d4c82786fd83ca50a50e10bc3629c34bb5c5e838f108aecafde51c3d"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d136-origin-reserve-reachability-verification.json",
+      "bytes": 4129,
+      "sha256": "88961b8bbc0c1a554fb38af022ac89b38b21bc717a9f5f1ef86ffcbbdd0f2b07"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d136-real-refund-ledger.csv",
+      "bytes": 16275,
+      "sha256": "ba4d3061110c070322e8e980c1a9d757ac481c91d4efe419f4b07107d9db6440"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d137-daily-three-slot-simulation.csv",
+      "bytes": 86162,
+      "sha256": "3f2b9230fe52d9e3781b9ad590e507f00495c5f83a3feb5d87e6bc28e03bcc9d"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d137-graduation-cycle-reconciliation.json",
+      "bytes": 1344,
+      "sha256": "65632cd7541a2fb0f3ea68ecf7935d74282d70438f4c6e6afc33d5d3a6e64a46"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d137-numeric-r2-deviation-adjudication.json",
+      "bytes": 1617,
+      "sha256": "ec21ece8e071b505f7b1b108ab1196c605bb2fd38ceffaa22d3301c530755d35"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d137-player-archetype-assumptions.json",
+      "bytes": 1731,
+      "sha256": "b3ff7469ac4045559ebc309642a114f8a7b2ae0f65c17d8e96220cab5e8f0b2b"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d138-fb01-build-provenance-reconciliation.json",
+      "bytes": 479,
+      "sha256": "a33ee4aa59622a863be84066c63fe819581341c4e79c9e1f2856082c8d1704be"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d138-fb01-four-build-classes-24-runs.csv",
+      "bytes": 2220,
+      "sha256": "a507a85972d40aea61a146ee6e157a3f163bdff05e7c9007e7d4d106a3d40717"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d138-full-p5-timeline.csv",
+      "bytes": 5899,
+      "sha256": "3d22e149979ad6da9fcf766f030300f0932c722b97af65bba59bea2477620675"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d138-historical-reference-only.csv",
+      "bytes": 530,
+      "sha256": "f0b2983bba6dc558fc869df3608b3fcee3a1df86f90b2e1142df948916bae76f"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d139-full-semantic-combat-matrix-2562.csv",
+      "bytes": 310694,
+      "sha256": "580664e8f50bffb65389f20616ea9a3766640ae94a7a3796cb431d3ab01755da"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d139-hidden-boss-matrix-144.csv",
+      "bytes": 9006,
+      "sha256": "77cfa3c43d3e5d7e0a8eaf15a916d0bf8ce1add31e2ab5c8fc499f02a600f93a"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d139-matched-tier-acceptance.json",
+      "bytes": 419,
+      "sha256": "28d2ba49861178a4b2e85f70698e96eef4ab6be1ac789699ad80440a480c6e5a"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d139-phase-and-counter-traces.json",
+      "bytes": 2972,
+      "sha256": "ce984b9ce5bf44d1220556e507e3f13e9a6f7836273f0b7a7d752b3221872173"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d139-world-boss-matrix-108.csv",
+      "bytes": 4738,
+      "sha256": "a6ca2e34710e8f4e2d533b485cba3838c0e73574755cd1458a825786741b353d"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d140-browser-save-and-transaction-reconciliation.json",
+      "bytes": 2995,
+      "sha256": "ec5e90b6bce2105ef742b6de44880cfdaf597b423307c14c31be3fe698e42b4b"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d140-desktop-six-world-action-timeline.json",
+      "bytes": 131227,
+      "sha256": "5d3217e7fd001333db2d85dccce1054a40d7f4c59447826b41090f889a1a9170"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d140-mobile-six-world-action-timeline.json",
+      "bytes": 131149,
+      "sha256": "fa19d78be429cf1fa9cf672addf52fb7a1832bc27ae9ba695a9bd7af4953ce01"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d140-route-a-save-wdcs1.txt",
+      "bytes": 28853,
+      "sha256": "d6ba867241e02540298bc6081808793bd09f9de3f07a83d59acec05d9e655d0c"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d140-route-b-save-wdcs1.txt",
+      "bytes": 28862,
+      "sha256": "b7df2059463e2ba23895bb59fa997e44ed8eb93e73cd7eda0dd62266a16e5855"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d140-route-c-recovery-ledger.csv",
+      "bytes": 14936,
+      "sha256": "f91d382517746bfe00ab4cdfef3f775b54eeaa271fa2c49a7fa3dc7a37d984d1"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d140-route-c-save-wdcs1.txt",
+      "bytes": 98332,
+      "sha256": "9e6be23196e7bd1db128806c41ade3deb6fe005f4c1848bfeedd9c894aa89366"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d140-three-independent-route-timelines.json",
+      "bytes": 791,
+      "sha256": "da69f0a7173e75af97e31b25badab43650948651a93df2630be39794bf07f637"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d141-original-defective-assets-rejection-results.json",
+      "bytes": 1871,
+      "sha256": "7dff6edda17865c86a2eac315fc1f4b958cdc297aa1f5aa2ae665fa65beeb432"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d141-raw-artifact-negative-controls.json",
+      "bytes": 38216,
+      "sha256": "dbaa184a2dc73baa1071b77e6e914139a35d48488daf808d87e36894ef17e50e"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d141-raw-evidence-acceptance-results.json",
+      "bytes": 1404,
+      "sha256": "dfc630eb97ceab77903b5b93762b25ece6d46dce7897fc5482ca5771462e51d8"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d142-gate-command-summary.json",
+      "bytes": 1312,
+      "sha256": "9de29e63ad7998a3a1465c468d04adab0c99ba473e6e2dc695c199e8e8c8429a"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d142-historical-regression-results.json",
+      "bytes": 49052,
+      "sha256": "19abef1746990d88d9a2e839d357422f9c8e419b6b569a4797561c22fe93a54c"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d142-performance-isolated-rerun-results.json",
+      "bytes": 3872,
+      "sha256": "3e8d428c74fc0362c5eef5990871149232647ba2795d0111e2b7bb10e3d967c9"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/d142-second-clean-worktree-verification.json",
+      "bytes": 46,
+      "sha256": "9cbb50ec668ee5fae7c729575cdb68c2aaa24686ec895fc27ef69b5f87517f96"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/final-00-r1-acceptance-result.json",
+      "bytes": 1573,
+      "sha256": "099eacca272c5f31b93dfe03aa50d69ae51ce42ffeaef88d8715f2cdcab700af"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/ab-npm-test-current-r1.txt",
+      "bytes": 91728,
+      "sha256": "44ba22960944f5d93dbc50fb3d66179cd370e2a305fff042fc3361efe7adc6fb"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/ab-npm-test-current-r2.txt",
+      "bytes": 90858,
+      "sha256": "22e9474a716234adb22d5e7f49e6191e8e239d2e3c5fd25c6922c5eabd290f11"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/ab-npm-test-current-r3.txt",
+      "bytes": 91735,
+      "sha256": "a7917470717abac39b4893e65436705c873b243e0d738b737ca8c57cb7b02644"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/ab-npm-test-parent-r1.txt",
+      "bytes": 91611,
+      "sha256": "46fdd02fd94a7f0ee7af7dd7ad5a596d40c76de6cc353a70a78b6d77ec13a3d3"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/ab-npm-test-parent-r2.txt",
+      "bytes": 91579,
+      "sha256": "1c799af341d94b7a69c4b21e27ae00e747ef87f92bb1338bfba97d69ebb75e30"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/ab-npm-test-parent-r3.txt",
+      "bytes": 90696,
+      "sha256": "2a3dad9c9e2b8b0efcda1d099b90c18a135e73d11401be900815f4c2c2aa6c1d"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/ab-test-current-gates-current-r1.txt",
+      "bytes": 57806,
+      "sha256": "83b1b806c8447de401123e12e8736e01583ad83e36dee713617bdf52c597711b"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/ab-test-current-gates-current-r2.txt",
+      "bytes": 57812,
+      "sha256": "73f8982009f7cd5b6b5dfb488dad1730d3a5d0aa9742087f75e214997fe67d4e"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/ab-test-current-gates-current-r3.txt",
+      "bytes": 57800,
+      "sha256": "c3e2b23742ee261fb6bdafaa5bb26e353ec65c1a2d238c154cb996138ab586b8"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/ab-test-current-gates-parent-r1.txt",
+      "bytes": 57740,
+      "sha256": "d31cc054357de1c96b20d375b15c5f81a5a9e382e4653b9fdcd74f3637171bb5"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/ab-test-current-gates-parent-r2.txt",
+      "bytes": 58630,
+      "sha256": "f4532377c106d229a389275ef68572f9f5b2b061b3c96108dd86912ed2d0483d"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/ab-test-current-gates-parent-r3.txt",
+      "bytes": 57761,
+      "sha256": "ae09d88837dc8eda0bf65e8f295a21bb3bea887a9a832a43649bfa6bd346a3dc"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/build.txt",
+      "bytes": 1588,
+      "sha256": "2f6b4728ce5904e9e8a89b16417f539ac04b14f9cc469172e8cc09b8102d1f26"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/perf-b33-perf-current-r1.txt",
+      "bytes": 958,
+      "sha256": "cfddce117d04f0a19597a16ec85996848dc92ad7faa3e0d4762b77617a8e883e"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/perf-b33-perf-current-r2.txt",
+      "bytes": 968,
+      "sha256": "d86f54cb4aca7d47c6cd58ccb411b40590bea5850dd6ce87ba63c571b0cbc691"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/perf-b33-perf-current-r3.txt",
+      "bytes": 967,
+      "sha256": "e54ec66480f1d5270b9895b12cfa5fe4893c4118892a0430c2b5f68483c18f25"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/perf-b33-perf-parent-r1.txt",
+      "bytes": 960,
+      "sha256": "1dc9c17d6dff905b5ba64eccbd86fa5c11781406db5d922246ecd8982692a8cc"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/perf-b33-perf-parent-r2.txt",
+      "bytes": 969,
+      "sha256": "49c04746e1e00ecefb0b5c3611b93fcce42f5030978d38ea0fd334284730ff55"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/perf-b33-perf-parent-r3.txt",
+      "bytes": 967,
+      "sha256": "31204b535120a853f2fc27c9a92ed8b77e559338778538bad1464673efd644be"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/perf-b34-perf-current-r1.txt",
+      "bytes": 1507,
+      "sha256": "7876fa7948d03cede9a5542235e26f3c32f6d5523393c1d47d45488f8f4b9772"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/perf-b34-perf-current-r2.txt",
+      "bytes": 857,
+      "sha256": "59b630040c06192bdf36bf093593762cd27519558a32be2404e1fd4a5b369457"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/perf-b34-perf-current-r3.txt",
+      "bytes": 1507,
+      "sha256": "4741b3c141ea2bce12bd1051cb324ffad40770a7daf77249941dfd857199cf41"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/perf-b34-perf-parent-r1.txt",
+      "bytes": 861,
+      "sha256": "4be216585700f31304f843f376ffb91acbfebddb67dc75dcaacf4e580fd5e6b0"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/perf-b34-perf-parent-r2.txt",
+      "bytes": 1500,
+      "sha256": "52b40c1dbb7d004c48fc3a285c8de3e739616af3ff0efc231bc15bbb98130284"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/perf-b34-perf-parent-r3.txt",
+      "bytes": 863,
+      "sha256": "22a07ca0cdcf367a5abd6b59ecdc9b320467e808031a40177a4c6a81cf3666b6"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/test-historical-baselines.txt",
+      "bytes": 383,
+      "sha256": "ce8116e59a05b79c6f820f0fa0c8af3aca431b16b58971868ae23fac2590f329"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/test-save-safety.txt",
+      "bytes": 2827,
+      "sha256": "91f17730f440afd40f1e7bd8ae9a79b46919efce96142098687b9993d731decd"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/test-v12-closure.txt",
+      "bytes": 847,
+      "sha256": "d49063e506b890908b8db028082cdb68e128c91f24977392ec31f05b4c0103a4"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/test-v13-gates.txt",
+      "bytes": 248788,
+      "sha256": "46c2ce2a43fef88cf9e0c04c3104fadba101af0f9700a4f64f3f7605faac800c"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/logs/tsc.txt",
+      "bytes": 52709,
+      "sha256": "1af38991caf8b9fff7f1b4b7179eaac1746f52e73971792178c42452e42955a4"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/screenshots/desktop-01-initial-ws0-reserve-banner.png",
+      "bytes": 419293,
+      "sha256": "092522525ca5bbd11a4f5d2e366ea40e316bea94bb1832fa805011edd51f3836"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/screenshots/desktop-02-d124-rw04-blocked.png",
+      "bytes": 281288,
+      "sha256": "5bec4283ee2994ac06ccc816f1524b6ade95f2db2762798ab3dc737f33bb191c"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/screenshots/desktop-03-rw06-ws5-and-72h-rare-claim.png",
+      "bytes": 264870,
+      "sha256": "d6d0f84ff3145d8634116431f5f62a6567e716d102db0d721dcfeb875f4b5c1a"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/screenshots/desktop-04-all-six-worlds-ws5-and-3slot-cap.png",
+      "bytes": 346211,
+      "sha256": "04078a93dcb17516409a24462cb49eddc60f2c44121c382cad1d1da40a5df0b6"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/screenshots/desktop-05-eternal-longevity-confirmed.png",
+      "bytes": 418229,
+      "sha256": "4a957596ac5caf438a5b411db6568cd18c1943b13495b8e455c1e15b3611b999"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/screenshots/desktop-06-post-reload-six-worlds-and-ending.png",
+      "bytes": 420191,
+      "sha256": "70018c35286f35a5a72b06a1ed2d4b07d41940cae63cce8e3c2189e57ff40ef3"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/screenshots/mobile-01-initial-ws0-reserve-banner.png",
+      "bytes": 349145,
+      "sha256": "f10b01e51a37a5b09c6f4211690cb7f06c7550378aa2cf7a39e910c5fbccbb9b"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/screenshots/mobile-02-d124-rw04-blocked.png",
+      "bytes": 414837,
+      "sha256": "8954b0149656da709e79e0fc7210644509697a6ade6474ff840b232dfb03681c"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/screenshots/mobile-03-rw06-ws5-and-72h-rare-claim.png",
+      "bytes": 378290,
+      "sha256": "88317888dbe004b043c3954633fb0d91708417188566b2bed4f9483f4caf9ee0"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/screenshots/mobile-04-all-six-worlds-ws5-and-3slot-cap.png",
+      "bytes": 379939,
+      "sha256": "eaa6f85fe7fcace0a0c8ebb4dae4c34a52afadfdf7f24c7b1b93ba80227ee3ed"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/screenshots/mobile-05-eternal-longevity-confirmed.png",
+      "bytes": 386212,
+      "sha256": "a1481561b64c8add4e38303295f8e246c7e45ae1dba440b921042c3beaa547d0"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/screenshots/mobile-06-post-reload-six-worlds-and-ending.png",
+      "bytes": 345821,
+      "sha256": "d4e9d082a4c91156c180a19cc8598ae1b2adeb634030f00e499cc30b91505cf0"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/wp00-final00-defect-classification.json",
+      "bytes": 2039,
+      "sha256": "6b7d920a4332ed0ece96149c52ee431441897aa4dbfe84458331d2967e1c661c"
+    },
+    {
+      "path": "docs/audits/volume13/final-00-r1/wp00-final00-defect-reproduction.json",
+      "bytes": 5933,
+      "sha256": "d0c91f7b0a6865c6e4bf30b1f44365744e20a2f1eb9bbfe0c1765a99a5549a3c"
+    }
+  ]
+}

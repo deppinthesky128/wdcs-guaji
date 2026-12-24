@@ -1,0 +1,4210 @@
+{
+  "profile": "desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "generatedAt": "2026-12-24T08:16:07.705Z",
+  "passed": true,
+  "reserveBannerVisible": true,
+  "rw04BlockedFeedbackShown": true,
+  "allSixZeroDuplicateDevCost": true,
+  "allSixHavePerWorldActionTimelines": true,
+  "rw06PassiveClaimedRare": true,
+  "whAfterClaim": 3,
+  "tmAfterClaim": 3,
+  "completedWorldsCount": 6,
+  "completedWorldsList": [
+    "RW01",
+    "RW02",
+    "RW03",
+    "RW04",
+    "RW05",
+    "RW06"
+  ],
+  "rw01WlAfterReload": 2,
+  "passiveSlotsCount": 3,
+  "reload1Persisted": true,
+  "eternalLongevityPersisted": true,
+  "overflowPx": 0,
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0,
+  "localNetworkErrorCount": 0,
+  "externalFontFailedRequestsCount": 17,
+  "initialSaveFingerprint": "617e6d8b0dcc1b8aa2a62770",
+  "preReload1Fp": "4eb57e296b4d21b732493c12",
+  "postReload1Fp": "01b87a90abb5d26f7b72d6df",
+  "preReload2Fp": "e6dd5fea16792a3b1623941e",
+  "finalSaveFingerprint": "b0529027b560d03e2ff9b1a2",
+  "startupPaidIds": [
+    "RW06",
+    "RW01",
+    "RW02",
+    "RW03",
+    "RW04",
+    "RW05"
+  ],
+  "paymentLedgerEntryCount": 7,
+  "paymentLedgerTxIds": [
+    "tx_ui_rw_start_RW06_1767100006688_3fe9",
+    "tx_ui_rw_start_RW01_1767362800000_7tkv",
+    "tx_ui_rw_start_RW02_1767362800000_7d41",
+    "tx_ui_rw_start_RW03_1767362800000_q2sk",
+    "tx_ui_rw_start_RW04_1767362800000_tn0h",
+    "tx_ui_rw_start_RW05_1767362800000_3gcl",
+    "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+  ],
+  "totalRecordedUiActions": 52,
+  "worlds": {
+    "RW01": {
+      "worldId": "RW01",
+      "actions": [
+        {
+          "stepIndex": 11,
+          "worldId": "RW01",
+          "actionType": "WORLD_START",
+          "selector": "[data-testid=\"v13-btn-start-RW01\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_start_RW01_1767362800000_7tkv",
+          "beforeState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 7500,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "afterState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "saveFingerprint": "369b7d1ef7677507df68833e"
+        },
+        {
+          "stepIndex": 12,
+          "worldId": "RW01",
+          "actionType": "WORLD_DEVELOP_BATCH_1_TO_5",
+          "selector": "[data-testid=\"v13-btn-develop-RW01\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW01_dev_batch_1",
+          "beforeState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "afterState": {
+            "stage": "WS1",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "saveFingerprint": "1f82393a3d71470bb61722a9"
+        },
+        {
+          "stepIndex": 13,
+          "worldId": "RW01",
+          "actionType": "WORLD_DEVELOP_BATCH_6_TO_10",
+          "selector": "[data-testid=\"v13-btn-develop-RW01\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW01_dev_batch_2",
+          "beforeState": {
+            "stage": "WS1",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "afterState": {
+            "stage": "WS2",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "saveFingerprint": "7c51dcbacf026cc547c97ef3"
+        },
+        {
+          "stepIndex": 14,
+          "worldId": "RW01",
+          "actionType": "WORLD_DEVELOP_BATCH_11_TO_15",
+          "selector": "[data-testid=\"v13-btn-develop-RW01\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW01_dev_batch_3",
+          "beforeState": {
+            "stage": "WS2",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "afterState": {
+            "stage": "WS3",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "saveFingerprint": "86c1d764f68c31833903281c"
+        },
+        {
+          "stepIndex": 15,
+          "worldId": "RW01",
+          "actionType": "WORLD_DEVELOP_BATCH_16_TO_20",
+          "selector": "[data-testid=\"v13-btn-develop-RW01\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW01_dev_batch_4",
+          "beforeState": {
+            "stage": "WS3",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "afterState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "saveFingerprint": "8729fd9fc2d450cb1cb58eb1"
+        },
+        {
+          "stepIndex": 16,
+          "worldId": "RW01",
+          "actionType": "WORLD_DEVELOP_BATCH_21_TO_25",
+          "selector": "[data-testid=\"v13-btn-develop-RW01\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW01_dev_batch_5",
+          "beforeState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "afterState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "saveFingerprint": "67b91ed694a039385c46f563"
+        },
+        {
+          "stepIndex": 17,
+          "worldId": "RW01",
+          "actionType": "WORLD_BOSS_DEFEAT_WS5_WL1",
+          "selector": "[data-testid=\"v13-btn-boss-RW01\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_start_RW01_1767362800000_7tkv",
+          "beforeState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "afterState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "saveFingerprint": "e9c4eb92a874ddf317bf5e19"
+        },
+        {
+          "stepIndex": 46,
+          "worldId": "RW01",
+          "actionType": "WORLD_EVOLVE_WL1_TO_WL2",
+          "selector": "[data-testid=\"v13-btn-evolve-RW01\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_evo_RW01_1767362800000_p9j8",
+          "beforeState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "afterState": {
+            "stage": "WS5",
+            "wl": 2,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2050,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 102000,
+            "paymentLedgerCount": 7,
+            "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+          },
+          "saveFingerprint": "427b0c9f88ff196ff7a62284"
+        },
+        {
+          "stepIndex": 47,
+          "worldId": "RW01",
+          "actionType": "PASSIVE_SLOT_ACTIVATE",
+          "selector": "[data-testid=\"v13-btn-passive-RW01\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_evo_RW01_1767362800000_p9j8",
+          "beforeState": {
+            "stage": "WS5",
+            "wl": 2,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2050,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 102000,
+            "paymentLedgerCount": 7,
+            "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+          },
+          "afterState": {
+            "stage": "WS5",
+            "wl": 2,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06",
+              "RW01"
+            ],
+            "dao_origin": 2050,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 102000,
+            "paymentLedgerCount": 7,
+            "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+          },
+          "saveFingerprint": "5d9349f879f6d3b34dd16cc3"
+        }
+      ],
+      "startClicked": true,
+      "developClicks": 25,
+      "zeroDuplicateDevCost": true,
+      "bossClicked": true,
+      "finalStage": "WS5",
+      "finalWl": 2,
+      "exclusiveTechniqueUnlocked": true
+    },
+    "RW02": {
+      "worldId": "RW02",
+      "actions": [
+        {
+          "stepIndex": 18,
+          "worldId": "RW02",
+          "actionType": "WORLD_START",
+          "selector": "[data-testid=\"v13-btn-start-RW02\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_start_RW02_1767362800000_7d41",
+          "beforeState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6900,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 158000,
+            "paymentLedgerCount": 2,
+            "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+          },
+          "afterState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "saveFingerprint": "ff87fd264a69b07ae805c3f5"
+        },
+        {
+          "stepIndex": 19,
+          "worldId": "RW02",
+          "actionType": "WORLD_DEVELOP_BATCH_1_TO_5",
+          "selector": "[data-testid=\"v13-btn-develop-RW02\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW02_dev_batch_1",
+          "beforeState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "afterState": {
+            "stage": "WS1",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "saveFingerprint": "31cfde0bd63ccc3f17edc768"
+        },
+        {
+          "stepIndex": 20,
+          "worldId": "RW02",
+          "actionType": "WORLD_DEVELOP_BATCH_6_TO_10",
+          "selector": "[data-testid=\"v13-btn-develop-RW02\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW02_dev_batch_2",
+          "beforeState": {
+            "stage": "WS1",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "afterState": {
+            "stage": "WS2",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "saveFingerprint": "7703b01286bbea1435dd3615"
+        },
+        {
+          "stepIndex": 21,
+          "worldId": "RW02",
+          "actionType": "WORLD_DEVELOP_BATCH_11_TO_15",
+          "selector": "[data-testid=\"v13-btn-develop-RW02\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW02_dev_batch_3",
+          "beforeState": {
+            "stage": "WS2",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "afterState": {
+            "stage": "WS3",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "saveFingerprint": "2c64f9fffd99d556984b1ea6"
+        },
+        {
+          "stepIndex": 22,
+          "worldId": "RW02",
+          "actionType": "WORLD_DEVELOP_BATCH_16_TO_20",
+          "selector": "[data-testid=\"v13-btn-develop-RW02\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW02_dev_batch_4",
+          "beforeState": {
+            "stage": "WS3",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "afterState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "saveFingerprint": "deb1415d5b25809364f0f226"
+        },
+        {
+          "stepIndex": 23,
+          "worldId": "RW02",
+          "actionType": "WORLD_DEVELOP_BATCH_21_TO_25",
+          "selector": "[data-testid=\"v13-btn-develop-RW02\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW02_dev_batch_5",
+          "beforeState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "afterState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "saveFingerprint": "4afad58ae2349fa75d0e40cc"
+        },
+        {
+          "stepIndex": 24,
+          "worldId": "RW02",
+          "actionType": "WORLD_BOSS_DEFEAT_WS5_WL1",
+          "selector": "[data-testid=\"v13-btn-boss-RW02\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_start_RW02_1767362800000_7d41",
+          "beforeState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "afterState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "saveFingerprint": "624c151ea28cda150986d456"
+        },
+        {
+          "stepIndex": 49,
+          "worldId": "RW02",
+          "actionType": "PASSIVE_SLOT_4TH_CAP_BLOCKED",
+          "selector": "[data-testid=\"v13-btn-passive-RW02\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_evo_RW01_1767362800000_p9j8",
+          "beforeState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06",
+              "RW01",
+              "RW05"
+            ],
+            "dao_origin": 2050,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 102000,
+            "paymentLedgerCount": 7,
+            "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+          },
+          "afterState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06",
+              "RW01",
+              "RW05"
+            ],
+            "dao_origin": 2050,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 102000,
+            "paymentLedgerCount": 7,
+            "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+          },
+          "saveFingerprint": "4eb57e296b4d21b732493c12"
+        }
+      ],
+      "startClicked": true,
+      "developClicks": 25,
+      "zeroDuplicateDevCost": true,
+      "bossClicked": true,
+      "finalStage": "WS5",
+      "finalWl": 1,
+      "exclusiveTechniqueUnlocked": true
+    },
+    "RW03": {
+      "worldId": "RW03",
+      "actions": [
+        {
+          "stepIndex": 25,
+          "worldId": "RW03",
+          "actionType": "WORLD_START",
+          "selector": "[data-testid=\"v13-btn-start-RW03\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_start_RW03_1767362800000_q2sk",
+          "beforeState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 6100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 148000,
+            "paymentLedgerCount": 3,
+            "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+          },
+          "afterState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "saveFingerprint": "3dcbfee5a3ad3e98fe962f23"
+        },
+        {
+          "stepIndex": 26,
+          "worldId": "RW03",
+          "actionType": "WORLD_DEVELOP_BATCH_1_TO_5",
+          "selector": "[data-testid=\"v13-btn-develop-RW03\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW03_dev_batch_1",
+          "beforeState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "afterState": {
+            "stage": "WS1",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "saveFingerprint": "8d4124bafed81c95a706bcba"
+        },
+        {
+          "stepIndex": 27,
+          "worldId": "RW03",
+          "actionType": "WORLD_DEVELOP_BATCH_6_TO_10",
+          "selector": "[data-testid=\"v13-btn-develop-RW03\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW03_dev_batch_2",
+          "beforeState": {
+            "stage": "WS1",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "afterState": {
+            "stage": "WS2",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "saveFingerprint": "afca2d80bcb7adfd4a7e9927"
+        },
+        {
+          "stepIndex": 28,
+          "worldId": "RW03",
+          "actionType": "WORLD_DEVELOP_BATCH_11_TO_15",
+          "selector": "[data-testid=\"v13-btn-develop-RW03\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW03_dev_batch_3",
+          "beforeState": {
+            "stage": "WS2",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "afterState": {
+            "stage": "WS3",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "saveFingerprint": "ca374e1fb1bb836f09f22a66"
+        },
+        {
+          "stepIndex": 29,
+          "worldId": "RW03",
+          "actionType": "WORLD_DEVELOP_BATCH_16_TO_20",
+          "selector": "[data-testid=\"v13-btn-develop-RW03\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW03_dev_batch_4",
+          "beforeState": {
+            "stage": "WS3",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "afterState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "saveFingerprint": "ec61ae79afa69325531ca94c"
+        },
+        {
+          "stepIndex": 30,
+          "worldId": "RW03",
+          "actionType": "WORLD_DEVELOP_BATCH_21_TO_25",
+          "selector": "[data-testid=\"v13-btn-develop-RW03\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW03_dev_batch_5",
+          "beforeState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "afterState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "saveFingerprint": "d2f75c1676d002cd63893169"
+        },
+        {
+          "stepIndex": 31,
+          "worldId": "RW03",
+          "actionType": "WORLD_BOSS_DEFEAT_WS5_WL1",
+          "selector": "[data-testid=\"v13-btn-boss-RW03\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_start_RW03_1767362800000_q2sk",
+          "beforeState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "afterState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "saveFingerprint": "96ed4ed70f43e90aa1fc2bd1"
+        }
+      ],
+      "startClicked": true,
+      "developClicks": 25,
+      "zeroDuplicateDevCost": true,
+      "bossClicked": true,
+      "finalStage": "WS5",
+      "finalWl": 1,
+      "exclusiveTechniqueUnlocked": true
+    },
+    "RW04": {
+      "worldId": "RW04",
+      "actions": [
+        {
+          "stepIndex": 1,
+          "worldId": "RW04",
+          "actionType": "D124_RESERVE_BLOCK_CHECK",
+          "selector": "[data-testid=\"v13-btn-start-RW04\"]",
+          "timestampMs": 1767100000000,
+          "txId": "ui_desktop_d124_block_rw04",
+          "beforeState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 10000,
+            "world_heart": 4,
+            "transcend_mark": 8,
+            "copper": 200000,
+            "paymentLedgerCount": 0,
+            "latestLedgerTxId": ""
+          },
+          "afterState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 10000,
+            "world_heart": 4,
+            "transcend_mark": 8,
+            "copper": 200000,
+            "paymentLedgerCount": 0,
+            "latestLedgerTxId": ""
+          },
+          "saveFingerprint": "e1430a3171719b8d244a0c11"
+        },
+        {
+          "stepIndex": 32,
+          "worldId": "RW04",
+          "actionType": "WORLD_START",
+          "selector": "[data-testid=\"v13-btn-start-RW04\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_start_RW04_1767362800000_tn0h",
+          "beforeState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 5100,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 136000,
+            "paymentLedgerCount": 4,
+            "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+          },
+          "afterState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "saveFingerprint": "eca08007267a46aa71e9f0ef"
+        },
+        {
+          "stepIndex": 33,
+          "worldId": "RW04",
+          "actionType": "WORLD_DEVELOP_BATCH_1_TO_5",
+          "selector": "[data-testid=\"v13-btn-develop-RW04\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW04_dev_batch_1",
+          "beforeState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "afterState": {
+            "stage": "WS1",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "saveFingerprint": "554e4b0a87b6517e8be439ac"
+        },
+        {
+          "stepIndex": 34,
+          "worldId": "RW04",
+          "actionType": "WORLD_DEVELOP_BATCH_6_TO_10",
+          "selector": "[data-testid=\"v13-btn-develop-RW04\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW04_dev_batch_2",
+          "beforeState": {
+            "stage": "WS1",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "afterState": {
+            "stage": "WS2",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "saveFingerprint": "aafeff6121510431dd39d344"
+        },
+        {
+          "stepIndex": 35,
+          "worldId": "RW04",
+          "actionType": "WORLD_DEVELOP_BATCH_11_TO_15",
+          "selector": "[data-testid=\"v13-btn-develop-RW04\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW04_dev_batch_3",
+          "beforeState": {
+            "stage": "WS2",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "afterState": {
+            "stage": "WS3",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "saveFingerprint": "877da000f4da1b638318fce0"
+        },
+        {
+          "stepIndex": 36,
+          "worldId": "RW04",
+          "actionType": "WORLD_DEVELOP_BATCH_16_TO_20",
+          "selector": "[data-testid=\"v13-btn-develop-RW04\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW04_dev_batch_4",
+          "beforeState": {
+            "stage": "WS3",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "afterState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "saveFingerprint": "a7eaf468a09c90dab8382647"
+        },
+        {
+          "stepIndex": 37,
+          "worldId": "RW04",
+          "actionType": "WORLD_DEVELOP_BATCH_21_TO_25",
+          "selector": "[data-testid=\"v13-btn-develop-RW04\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW04_dev_batch_5",
+          "beforeState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "afterState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "saveFingerprint": "a0e012db9aa62013ee99fe49"
+        },
+        {
+          "stepIndex": 38,
+          "worldId": "RW04",
+          "actionType": "WORLD_BOSS_DEFEAT_WS5_WL1",
+          "selector": "[data-testid=\"v13-btn-boss-RW04\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_start_RW04_1767362800000_tn0h",
+          "beforeState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "afterState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "saveFingerprint": "0e76249a6366ca553782adc0"
+        }
+      ],
+      "startClicked": true,
+      "developClicks": 25,
+      "zeroDuplicateDevCost": true,
+      "bossClicked": true,
+      "finalStage": "WS5",
+      "finalWl": 1,
+      "exclusiveTechniqueUnlocked": true
+    },
+    "RW05": {
+      "worldId": "RW05",
+      "actions": [
+        {
+          "stepIndex": 39,
+          "worldId": "RW05",
+          "actionType": "WORLD_START",
+          "selector": "[data-testid=\"v13-btn-start-RW05\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_start_RW05_1767362800000_3gcl",
+          "beforeState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 3900,
+            "world_heart": 2,
+            "transcend_mark": 3,
+            "copper": 123000,
+            "paymentLedgerCount": 5,
+            "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+          },
+          "afterState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "saveFingerprint": "e753fc64a6928648bd3297be"
+        },
+        {
+          "stepIndex": 40,
+          "worldId": "RW05",
+          "actionType": "WORLD_DEVELOP_BATCH_1_TO_5",
+          "selector": "[data-testid=\"v13-btn-develop-RW05\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW05_dev_batch_1",
+          "beforeState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "afterState": {
+            "stage": "WS1",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "saveFingerprint": "9c0eb10569909263ed80724b"
+        },
+        {
+          "stepIndex": 41,
+          "worldId": "RW05",
+          "actionType": "WORLD_DEVELOP_BATCH_6_TO_10",
+          "selector": "[data-testid=\"v13-btn-develop-RW05\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW05_dev_batch_2",
+          "beforeState": {
+            "stage": "WS1",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "afterState": {
+            "stage": "WS2",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "saveFingerprint": "a3c25f2306b9dc00189e29ed"
+        },
+        {
+          "stepIndex": 42,
+          "worldId": "RW05",
+          "actionType": "WORLD_DEVELOP_BATCH_11_TO_15",
+          "selector": "[data-testid=\"v13-btn-develop-RW05\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW05_dev_batch_3",
+          "beforeState": {
+            "stage": "WS2",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "afterState": {
+            "stage": "WS3",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "saveFingerprint": "8ae590ca12c6869ccd169f1f"
+        },
+        {
+          "stepIndex": 43,
+          "worldId": "RW05",
+          "actionType": "WORLD_DEVELOP_BATCH_16_TO_20",
+          "selector": "[data-testid=\"v13-btn-develop-RW05\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW05_dev_batch_4",
+          "beforeState": {
+            "stage": "WS3",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "afterState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "saveFingerprint": "6dfdea5b0b317808d7a603f5"
+        },
+        {
+          "stepIndex": 44,
+          "worldId": "RW05",
+          "actionType": "WORLD_DEVELOP_BATCH_21_TO_25",
+          "selector": "[data-testid=\"v13-btn-develop-RW05\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_RW05_dev_batch_5",
+          "beforeState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "afterState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "saveFingerprint": "549507d267d70bb41313a0ab"
+        },
+        {
+          "stepIndex": 45,
+          "worldId": "RW05",
+          "actionType": "WORLD_BOSS_DEFEAT_WS5_WL1",
+          "selector": "[data-testid=\"v13-btn-boss-RW05\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_start_RW05_1767362800000_3gcl",
+          "beforeState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "afterState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 2400,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 105000,
+            "paymentLedgerCount": 6,
+            "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+          },
+          "saveFingerprint": "7271c3282c61ccbbccccfb76"
+        },
+        {
+          "stepIndex": 48,
+          "worldId": "RW05",
+          "actionType": "PASSIVE_SLOT_ACTIVATE",
+          "selector": "[data-testid=\"v13-btn-passive-RW05\"]",
+          "timestampMs": 1767362800000,
+          "txId": "tx_ui_rw_evo_RW01_1767362800000_p9j8",
+          "beforeState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06",
+              "RW01"
+            ],
+            "dao_origin": 2050,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 102000,
+            "paymentLedgerCount": 7,
+            "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+          },
+          "afterState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06",
+              "RW01",
+              "RW05"
+            ],
+            "dao_origin": 2050,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 102000,
+            "paymentLedgerCount": 7,
+            "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+          },
+          "saveFingerprint": "7d0959ad02d346a8f1bee733"
+        }
+      ],
+      "startClicked": true,
+      "developClicks": 25,
+      "zeroDuplicateDevCost": true,
+      "bossClicked": true,
+      "finalStage": "WS5",
+      "finalWl": 1,
+      "exclusiveTechniqueUnlocked": true
+    },
+    "RW06": {
+      "worldId": "RW06",
+      "actions": [
+        {
+          "stepIndex": 2,
+          "worldId": "RW06",
+          "actionType": "WORLD_START",
+          "selector": "[data-testid=\"v13-btn-start-RW06\"]",
+          "timestampMs": 1767100000000,
+          "txId": "tx_ui_rw_start_RW06_1767100006688_3fe9",
+          "beforeState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 10000,
+            "world_heart": 4,
+            "transcend_mark": 8,
+            "copper": 200000,
+            "paymentLedgerCount": 0,
+            "latestLedgerTxId": ""
+          },
+          "afterState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "saveFingerprint": "7d0c645cf7fe00458d2512ec"
+        },
+        {
+          "stepIndex": 3,
+          "worldId": "RW06",
+          "actionType": "WORLD_DEVELOP_BATCH_1_TO_5",
+          "selector": "[data-testid=\"v13-btn-develop-RW06\"]",
+          "timestampMs": 1767100000000,
+          "txId": "ui_desktop_RW06_dev_batch_1",
+          "beforeState": {
+            "stage": "WS0",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "afterState": {
+            "stage": "WS1",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "saveFingerprint": "74a8900de5afd1ebcf7c6a8d"
+        },
+        {
+          "stepIndex": 4,
+          "worldId": "RW06",
+          "actionType": "WORLD_DEVELOP_BATCH_6_TO_10",
+          "selector": "[data-testid=\"v13-btn-develop-RW06\"]",
+          "timestampMs": 1767100000000,
+          "txId": "ui_desktop_RW06_dev_batch_2",
+          "beforeState": {
+            "stage": "WS1",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "afterState": {
+            "stage": "WS2",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "saveFingerprint": "d8e64a79a3261f852c6b25b6"
+        },
+        {
+          "stepIndex": 5,
+          "worldId": "RW06",
+          "actionType": "WORLD_DEVELOP_BATCH_11_TO_15",
+          "selector": "[data-testid=\"v13-btn-develop-RW06\"]",
+          "timestampMs": 1767100000000,
+          "txId": "ui_desktop_RW06_dev_batch_3",
+          "beforeState": {
+            "stage": "WS2",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "afterState": {
+            "stage": "WS3",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "saveFingerprint": "a663abc8baf911519f69be50"
+        },
+        {
+          "stepIndex": 6,
+          "worldId": "RW06",
+          "actionType": "WORLD_DEVELOP_BATCH_16_TO_20",
+          "selector": "[data-testid=\"v13-btn-develop-RW06\"]",
+          "timestampMs": 1767100000000,
+          "txId": "ui_desktop_RW06_dev_batch_4",
+          "beforeState": {
+            "stage": "WS3",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "afterState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "saveFingerprint": "f9105945d3450589df6aae32"
+        },
+        {
+          "stepIndex": 7,
+          "worldId": "RW06",
+          "actionType": "WORLD_DEVELOP_BATCH_21_TO_25",
+          "selector": "[data-testid=\"v13-btn-develop-RW06\"]",
+          "timestampMs": 1767100000000,
+          "txId": "ui_desktop_RW06_dev_batch_5",
+          "beforeState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "afterState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "saveFingerprint": "5f6fda8ef94377e59230cd47"
+        },
+        {
+          "stepIndex": 8,
+          "worldId": "RW06",
+          "actionType": "WORLD_BOSS_DEFEAT_WS5_WL1",
+          "selector": "[data-testid=\"v13-btn-boss-RW06\"]",
+          "timestampMs": 1767100000000,
+          "txId": "tx_ui_rw_start_RW06_1767100006688_3fe9",
+          "beforeState": {
+            "stage": "WS4",
+            "wl": 0,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": false,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "afterState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "saveFingerprint": "1ff475b887fc96171e43632e"
+        },
+        {
+          "stepIndex": 9,
+          "worldId": "RW06",
+          "actionType": "PASSIVE_SLOT_ACTIVATE",
+          "selector": "[data-testid=\"v13-btn-passive-RW06\"]",
+          "timestampMs": 1767100000000,
+          "txId": "ui_desktop_rw06_passive_on",
+          "beforeState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "afterState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "saveFingerprint": "74c9b91fab47d1827c9860e8"
+        },
+        {
+          "stepIndex": 10,
+          "worldId": "RW06",
+          "actionType": "WAREHOUSE_CLAIM_72H",
+          "selector": "[data-testid=\"v13-btn-claim-warehouse\"]",
+          "timestampMs": 1767362800000,
+          "txId": "ui_desktop_rw06_claim_72h",
+          "beforeState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 7500,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "afterState": {
+            "stage": "WS5",
+            "wl": 1,
+            "devActionsCompleted": 0,
+            "bossDefeated": false,
+            "exclusiveTechniqueUnlocked": true,
+            "passiveSlots": [
+              "RW06"
+            ],
+            "dao_origin": 7500,
+            "world_heart": 3,
+            "transcend_mark": 3,
+            "copper": 173000,
+            "paymentLedgerCount": 1,
+            "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+          },
+          "saveFingerprint": "60a0a9ed3515f493b72feba5"
+        }
+      ],
+      "startClicked": true,
+      "developClicks": 25,
+      "zeroDuplicateDevCost": true,
+      "bossClicked": true,
+      "finalStage": "WS5",
+      "finalWl": 1,
+      "exclusiveTechniqueUnlocked": true
+    }
+  },
+  "timeline": [
+    {
+      "stepIndex": 1,
+      "worldId": "RW04",
+      "actionType": "D124_RESERVE_BLOCK_CHECK",
+      "selector": "[data-testid=\"v13-btn-start-RW04\"]",
+      "timestampMs": 1767100000000,
+      "txId": "ui_desktop_d124_block_rw04",
+      "beforeState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 10000,
+        "world_heart": 4,
+        "transcend_mark": 8,
+        "copper": 200000,
+        "paymentLedgerCount": 0,
+        "latestLedgerTxId": ""
+      },
+      "afterState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 10000,
+        "world_heart": 4,
+        "transcend_mark": 8,
+        "copper": 200000,
+        "paymentLedgerCount": 0,
+        "latestLedgerTxId": ""
+      },
+      "saveFingerprint": "e1430a3171719b8d244a0c11"
+    },
+    {
+      "stepIndex": 2,
+      "worldId": "RW06",
+      "actionType": "WORLD_START",
+      "selector": "[data-testid=\"v13-btn-start-RW06\"]",
+      "timestampMs": 1767100000000,
+      "txId": "tx_ui_rw_start_RW06_1767100006688_3fe9",
+      "beforeState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 10000,
+        "world_heart": 4,
+        "transcend_mark": 8,
+        "copper": 200000,
+        "paymentLedgerCount": 0,
+        "latestLedgerTxId": ""
+      },
+      "afterState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "saveFingerprint": "7d0c645cf7fe00458d2512ec"
+    },
+    {
+      "stepIndex": 3,
+      "worldId": "RW06",
+      "actionType": "WORLD_DEVELOP_BATCH_1_TO_5",
+      "selector": "[data-testid=\"v13-btn-develop-RW06\"]",
+      "timestampMs": 1767100000000,
+      "txId": "ui_desktop_RW06_dev_batch_1",
+      "beforeState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "afterState": {
+        "stage": "WS1",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "saveFingerprint": "74a8900de5afd1ebcf7c6a8d"
+    },
+    {
+      "stepIndex": 4,
+      "worldId": "RW06",
+      "actionType": "WORLD_DEVELOP_BATCH_6_TO_10",
+      "selector": "[data-testid=\"v13-btn-develop-RW06\"]",
+      "timestampMs": 1767100000000,
+      "txId": "ui_desktop_RW06_dev_batch_2",
+      "beforeState": {
+        "stage": "WS1",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "afterState": {
+        "stage": "WS2",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "saveFingerprint": "d8e64a79a3261f852c6b25b6"
+    },
+    {
+      "stepIndex": 5,
+      "worldId": "RW06",
+      "actionType": "WORLD_DEVELOP_BATCH_11_TO_15",
+      "selector": "[data-testid=\"v13-btn-develop-RW06\"]",
+      "timestampMs": 1767100000000,
+      "txId": "ui_desktop_RW06_dev_batch_3",
+      "beforeState": {
+        "stage": "WS2",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "afterState": {
+        "stage": "WS3",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "saveFingerprint": "a663abc8baf911519f69be50"
+    },
+    {
+      "stepIndex": 6,
+      "worldId": "RW06",
+      "actionType": "WORLD_DEVELOP_BATCH_16_TO_20",
+      "selector": "[data-testid=\"v13-btn-develop-RW06\"]",
+      "timestampMs": 1767100000000,
+      "txId": "ui_desktop_RW06_dev_batch_4",
+      "beforeState": {
+        "stage": "WS3",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "afterState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "saveFingerprint": "f9105945d3450589df6aae32"
+    },
+    {
+      "stepIndex": 7,
+      "worldId": "RW06",
+      "actionType": "WORLD_DEVELOP_BATCH_21_TO_25",
+      "selector": "[data-testid=\"v13-btn-develop-RW06\"]",
+      "timestampMs": 1767100000000,
+      "txId": "ui_desktop_RW06_dev_batch_5",
+      "beforeState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "afterState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "saveFingerprint": "5f6fda8ef94377e59230cd47"
+    },
+    {
+      "stepIndex": 8,
+      "worldId": "RW06",
+      "actionType": "WORLD_BOSS_DEFEAT_WS5_WL1",
+      "selector": "[data-testid=\"v13-btn-boss-RW06\"]",
+      "timestampMs": 1767100000000,
+      "txId": "tx_ui_rw_start_RW06_1767100006688_3fe9",
+      "beforeState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "afterState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "saveFingerprint": "1ff475b887fc96171e43632e"
+    },
+    {
+      "stepIndex": 9,
+      "worldId": "RW06",
+      "actionType": "PASSIVE_SLOT_ACTIVATE",
+      "selector": "[data-testid=\"v13-btn-passive-RW06\"]",
+      "timestampMs": 1767100000000,
+      "txId": "ui_desktop_rw06_passive_on",
+      "beforeState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "afterState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "saveFingerprint": "74c9b91fab47d1827c9860e8"
+    },
+    {
+      "stepIndex": 10,
+      "worldId": "RW06",
+      "actionType": "WAREHOUSE_CLAIM_72H",
+      "selector": "[data-testid=\"v13-btn-claim-warehouse\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_rw06_claim_72h",
+      "beforeState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 7500,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "afterState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 7500,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "saveFingerprint": "60a0a9ed3515f493b72feba5"
+    },
+    {
+      "stepIndex": 11,
+      "worldId": "RW01",
+      "actionType": "WORLD_START",
+      "selector": "[data-testid=\"v13-btn-start-RW01\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_start_RW01_1767362800000_7tkv",
+      "beforeState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 7500,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 173000,
+        "paymentLedgerCount": 1,
+        "latestLedgerTxId": "tx_ui_rw_start_RW06_1767100006688_3fe9"
+      },
+      "afterState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "saveFingerprint": "369b7d1ef7677507df68833e"
+    },
+    {
+      "stepIndex": 12,
+      "worldId": "RW01",
+      "actionType": "WORLD_DEVELOP_BATCH_1_TO_5",
+      "selector": "[data-testid=\"v13-btn-develop-RW01\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW01_dev_batch_1",
+      "beforeState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "afterState": {
+        "stage": "WS1",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "saveFingerprint": "1f82393a3d71470bb61722a9"
+    },
+    {
+      "stepIndex": 13,
+      "worldId": "RW01",
+      "actionType": "WORLD_DEVELOP_BATCH_6_TO_10",
+      "selector": "[data-testid=\"v13-btn-develop-RW01\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW01_dev_batch_2",
+      "beforeState": {
+        "stage": "WS1",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "afterState": {
+        "stage": "WS2",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "saveFingerprint": "7c51dcbacf026cc547c97ef3"
+    },
+    {
+      "stepIndex": 14,
+      "worldId": "RW01",
+      "actionType": "WORLD_DEVELOP_BATCH_11_TO_15",
+      "selector": "[data-testid=\"v13-btn-develop-RW01\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW01_dev_batch_3",
+      "beforeState": {
+        "stage": "WS2",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "afterState": {
+        "stage": "WS3",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "saveFingerprint": "86c1d764f68c31833903281c"
+    },
+    {
+      "stepIndex": 15,
+      "worldId": "RW01",
+      "actionType": "WORLD_DEVELOP_BATCH_16_TO_20",
+      "selector": "[data-testid=\"v13-btn-develop-RW01\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW01_dev_batch_4",
+      "beforeState": {
+        "stage": "WS3",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "afterState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "saveFingerprint": "8729fd9fc2d450cb1cb58eb1"
+    },
+    {
+      "stepIndex": 16,
+      "worldId": "RW01",
+      "actionType": "WORLD_DEVELOP_BATCH_21_TO_25",
+      "selector": "[data-testid=\"v13-btn-develop-RW01\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW01_dev_batch_5",
+      "beforeState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "afterState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "saveFingerprint": "67b91ed694a039385c46f563"
+    },
+    {
+      "stepIndex": 17,
+      "worldId": "RW01",
+      "actionType": "WORLD_BOSS_DEFEAT_WS5_WL1",
+      "selector": "[data-testid=\"v13-btn-boss-RW01\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_start_RW01_1767362800000_7tkv",
+      "beforeState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "afterState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "saveFingerprint": "e9c4eb92a874ddf317bf5e19"
+    },
+    {
+      "stepIndex": 18,
+      "worldId": "RW02",
+      "actionType": "WORLD_START",
+      "selector": "[data-testid=\"v13-btn-start-RW02\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_start_RW02_1767362800000_7d41",
+      "beforeState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6900,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 158000,
+        "paymentLedgerCount": 2,
+        "latestLedgerTxId": "tx_ui_rw_start_RW01_1767362800000_7tkv"
+      },
+      "afterState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "saveFingerprint": "ff87fd264a69b07ae805c3f5"
+    },
+    {
+      "stepIndex": 19,
+      "worldId": "RW02",
+      "actionType": "WORLD_DEVELOP_BATCH_1_TO_5",
+      "selector": "[data-testid=\"v13-btn-develop-RW02\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW02_dev_batch_1",
+      "beforeState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "afterState": {
+        "stage": "WS1",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "saveFingerprint": "31cfde0bd63ccc3f17edc768"
+    },
+    {
+      "stepIndex": 20,
+      "worldId": "RW02",
+      "actionType": "WORLD_DEVELOP_BATCH_6_TO_10",
+      "selector": "[data-testid=\"v13-btn-develop-RW02\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW02_dev_batch_2",
+      "beforeState": {
+        "stage": "WS1",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "afterState": {
+        "stage": "WS2",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "saveFingerprint": "7703b01286bbea1435dd3615"
+    },
+    {
+      "stepIndex": 21,
+      "worldId": "RW02",
+      "actionType": "WORLD_DEVELOP_BATCH_11_TO_15",
+      "selector": "[data-testid=\"v13-btn-develop-RW02\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW02_dev_batch_3",
+      "beforeState": {
+        "stage": "WS2",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "afterState": {
+        "stage": "WS3",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "saveFingerprint": "2c64f9fffd99d556984b1ea6"
+    },
+    {
+      "stepIndex": 22,
+      "worldId": "RW02",
+      "actionType": "WORLD_DEVELOP_BATCH_16_TO_20",
+      "selector": "[data-testid=\"v13-btn-develop-RW02\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW02_dev_batch_4",
+      "beforeState": {
+        "stage": "WS3",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "afterState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "saveFingerprint": "deb1415d5b25809364f0f226"
+    },
+    {
+      "stepIndex": 23,
+      "worldId": "RW02",
+      "actionType": "WORLD_DEVELOP_BATCH_21_TO_25",
+      "selector": "[data-testid=\"v13-btn-develop-RW02\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW02_dev_batch_5",
+      "beforeState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "afterState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "saveFingerprint": "4afad58ae2349fa75d0e40cc"
+    },
+    {
+      "stepIndex": 24,
+      "worldId": "RW02",
+      "actionType": "WORLD_BOSS_DEFEAT_WS5_WL1",
+      "selector": "[data-testid=\"v13-btn-boss-RW02\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_start_RW02_1767362800000_7d41",
+      "beforeState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "afterState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "saveFingerprint": "624c151ea28cda150986d456"
+    },
+    {
+      "stepIndex": 25,
+      "worldId": "RW03",
+      "actionType": "WORLD_START",
+      "selector": "[data-testid=\"v13-btn-start-RW03\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_start_RW03_1767362800000_q2sk",
+      "beforeState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 6100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 148000,
+        "paymentLedgerCount": 3,
+        "latestLedgerTxId": "tx_ui_rw_start_RW02_1767362800000_7d41"
+      },
+      "afterState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "saveFingerprint": "3dcbfee5a3ad3e98fe962f23"
+    },
+    {
+      "stepIndex": 26,
+      "worldId": "RW03",
+      "actionType": "WORLD_DEVELOP_BATCH_1_TO_5",
+      "selector": "[data-testid=\"v13-btn-develop-RW03\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW03_dev_batch_1",
+      "beforeState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "afterState": {
+        "stage": "WS1",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "saveFingerprint": "8d4124bafed81c95a706bcba"
+    },
+    {
+      "stepIndex": 27,
+      "worldId": "RW03",
+      "actionType": "WORLD_DEVELOP_BATCH_6_TO_10",
+      "selector": "[data-testid=\"v13-btn-develop-RW03\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW03_dev_batch_2",
+      "beforeState": {
+        "stage": "WS1",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "afterState": {
+        "stage": "WS2",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "saveFingerprint": "afca2d80bcb7adfd4a7e9927"
+    },
+    {
+      "stepIndex": 28,
+      "worldId": "RW03",
+      "actionType": "WORLD_DEVELOP_BATCH_11_TO_15",
+      "selector": "[data-testid=\"v13-btn-develop-RW03\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW03_dev_batch_3",
+      "beforeState": {
+        "stage": "WS2",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "afterState": {
+        "stage": "WS3",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "saveFingerprint": "ca374e1fb1bb836f09f22a66"
+    },
+    {
+      "stepIndex": 29,
+      "worldId": "RW03",
+      "actionType": "WORLD_DEVELOP_BATCH_16_TO_20",
+      "selector": "[data-testid=\"v13-btn-develop-RW03\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW03_dev_batch_4",
+      "beforeState": {
+        "stage": "WS3",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "afterState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "saveFingerprint": "ec61ae79afa69325531ca94c"
+    },
+    {
+      "stepIndex": 30,
+      "worldId": "RW03",
+      "actionType": "WORLD_DEVELOP_BATCH_21_TO_25",
+      "selector": "[data-testid=\"v13-btn-develop-RW03\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW03_dev_batch_5",
+      "beforeState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "afterState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "saveFingerprint": "d2f75c1676d002cd63893169"
+    },
+    {
+      "stepIndex": 31,
+      "worldId": "RW03",
+      "actionType": "WORLD_BOSS_DEFEAT_WS5_WL1",
+      "selector": "[data-testid=\"v13-btn-boss-RW03\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_start_RW03_1767362800000_q2sk",
+      "beforeState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "afterState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "saveFingerprint": "96ed4ed70f43e90aa1fc2bd1"
+    },
+    {
+      "stepIndex": 32,
+      "worldId": "RW04",
+      "actionType": "WORLD_START",
+      "selector": "[data-testid=\"v13-btn-start-RW04\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_start_RW04_1767362800000_tn0h",
+      "beforeState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 5100,
+        "world_heart": 3,
+        "transcend_mark": 3,
+        "copper": 136000,
+        "paymentLedgerCount": 4,
+        "latestLedgerTxId": "tx_ui_rw_start_RW03_1767362800000_q2sk"
+      },
+      "afterState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "saveFingerprint": "eca08007267a46aa71e9f0ef"
+    },
+    {
+      "stepIndex": 33,
+      "worldId": "RW04",
+      "actionType": "WORLD_DEVELOP_BATCH_1_TO_5",
+      "selector": "[data-testid=\"v13-btn-develop-RW04\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW04_dev_batch_1",
+      "beforeState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "afterState": {
+        "stage": "WS1",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "saveFingerprint": "554e4b0a87b6517e8be439ac"
+    },
+    {
+      "stepIndex": 34,
+      "worldId": "RW04",
+      "actionType": "WORLD_DEVELOP_BATCH_6_TO_10",
+      "selector": "[data-testid=\"v13-btn-develop-RW04\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW04_dev_batch_2",
+      "beforeState": {
+        "stage": "WS1",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "afterState": {
+        "stage": "WS2",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "saveFingerprint": "aafeff6121510431dd39d344"
+    },
+    {
+      "stepIndex": 35,
+      "worldId": "RW04",
+      "actionType": "WORLD_DEVELOP_BATCH_11_TO_15",
+      "selector": "[data-testid=\"v13-btn-develop-RW04\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW04_dev_batch_3",
+      "beforeState": {
+        "stage": "WS2",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "afterState": {
+        "stage": "WS3",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "saveFingerprint": "877da000f4da1b638318fce0"
+    },
+    {
+      "stepIndex": 36,
+      "worldId": "RW04",
+      "actionType": "WORLD_DEVELOP_BATCH_16_TO_20",
+      "selector": "[data-testid=\"v13-btn-develop-RW04\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW04_dev_batch_4",
+      "beforeState": {
+        "stage": "WS3",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "afterState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "saveFingerprint": "a7eaf468a09c90dab8382647"
+    },
+    {
+      "stepIndex": 37,
+      "worldId": "RW04",
+      "actionType": "WORLD_DEVELOP_BATCH_21_TO_25",
+      "selector": "[data-testid=\"v13-btn-develop-RW04\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW04_dev_batch_5",
+      "beforeState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "afterState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "saveFingerprint": "a0e012db9aa62013ee99fe49"
+    },
+    {
+      "stepIndex": 38,
+      "worldId": "RW04",
+      "actionType": "WORLD_BOSS_DEFEAT_WS5_WL1",
+      "selector": "[data-testid=\"v13-btn-boss-RW04\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_start_RW04_1767362800000_tn0h",
+      "beforeState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "afterState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "saveFingerprint": "0e76249a6366ca553782adc0"
+    },
+    {
+      "stepIndex": 39,
+      "worldId": "RW05",
+      "actionType": "WORLD_START",
+      "selector": "[data-testid=\"v13-btn-start-RW05\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_start_RW05_1767362800000_3gcl",
+      "beforeState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 3900,
+        "world_heart": 2,
+        "transcend_mark": 3,
+        "copper": 123000,
+        "paymentLedgerCount": 5,
+        "latestLedgerTxId": "tx_ui_rw_start_RW04_1767362800000_tn0h"
+      },
+      "afterState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "saveFingerprint": "e753fc64a6928648bd3297be"
+    },
+    {
+      "stepIndex": 40,
+      "worldId": "RW05",
+      "actionType": "WORLD_DEVELOP_BATCH_1_TO_5",
+      "selector": "[data-testid=\"v13-btn-develop-RW05\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW05_dev_batch_1",
+      "beforeState": {
+        "stage": "WS0",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "afterState": {
+        "stage": "WS1",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "saveFingerprint": "9c0eb10569909263ed80724b"
+    },
+    {
+      "stepIndex": 41,
+      "worldId": "RW05",
+      "actionType": "WORLD_DEVELOP_BATCH_6_TO_10",
+      "selector": "[data-testid=\"v13-btn-develop-RW05\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW05_dev_batch_2",
+      "beforeState": {
+        "stage": "WS1",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "afterState": {
+        "stage": "WS2",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "saveFingerprint": "a3c25f2306b9dc00189e29ed"
+    },
+    {
+      "stepIndex": 42,
+      "worldId": "RW05",
+      "actionType": "WORLD_DEVELOP_BATCH_11_TO_15",
+      "selector": "[data-testid=\"v13-btn-develop-RW05\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW05_dev_batch_3",
+      "beforeState": {
+        "stage": "WS2",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "afterState": {
+        "stage": "WS3",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "saveFingerprint": "8ae590ca12c6869ccd169f1f"
+    },
+    {
+      "stepIndex": 43,
+      "worldId": "RW05",
+      "actionType": "WORLD_DEVELOP_BATCH_16_TO_20",
+      "selector": "[data-testid=\"v13-btn-develop-RW05\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW05_dev_batch_4",
+      "beforeState": {
+        "stage": "WS3",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "afterState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "saveFingerprint": "6dfdea5b0b317808d7a603f5"
+    },
+    {
+      "stepIndex": 44,
+      "worldId": "RW05",
+      "actionType": "WORLD_DEVELOP_BATCH_21_TO_25",
+      "selector": "[data-testid=\"v13-btn-develop-RW05\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_RW05_dev_batch_5",
+      "beforeState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "afterState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "saveFingerprint": "549507d267d70bb41313a0ab"
+    },
+    {
+      "stepIndex": 45,
+      "worldId": "RW05",
+      "actionType": "WORLD_BOSS_DEFEAT_WS5_WL1",
+      "selector": "[data-testid=\"v13-btn-boss-RW05\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_start_RW05_1767362800000_3gcl",
+      "beforeState": {
+        "stage": "WS4",
+        "wl": 0,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": false,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "afterState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "saveFingerprint": "7271c3282c61ccbbccccfb76"
+    },
+    {
+      "stepIndex": 46,
+      "worldId": "RW01",
+      "actionType": "WORLD_EVOLVE_WL1_TO_WL2",
+      "selector": "[data-testid=\"v13-btn-evolve-RW01\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_evo_RW01_1767362800000_p9j8",
+      "beforeState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2400,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 105000,
+        "paymentLedgerCount": 6,
+        "latestLedgerTxId": "tx_ui_rw_start_RW05_1767362800000_3gcl"
+      },
+      "afterState": {
+        "stage": "WS5",
+        "wl": 2,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2050,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 102000,
+        "paymentLedgerCount": 7,
+        "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+      },
+      "saveFingerprint": "427b0c9f88ff196ff7a62284"
+    },
+    {
+      "stepIndex": 47,
+      "worldId": "RW01",
+      "actionType": "PASSIVE_SLOT_ACTIVATE",
+      "selector": "[data-testid=\"v13-btn-passive-RW01\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_evo_RW01_1767362800000_p9j8",
+      "beforeState": {
+        "stage": "WS5",
+        "wl": 2,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06"
+        ],
+        "dao_origin": 2050,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 102000,
+        "paymentLedgerCount": 7,
+        "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+      },
+      "afterState": {
+        "stage": "WS5",
+        "wl": 2,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06",
+          "RW01"
+        ],
+        "dao_origin": 2050,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 102000,
+        "paymentLedgerCount": 7,
+        "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+      },
+      "saveFingerprint": "5d9349f879f6d3b34dd16cc3"
+    },
+    {
+      "stepIndex": 48,
+      "worldId": "RW05",
+      "actionType": "PASSIVE_SLOT_ACTIVATE",
+      "selector": "[data-testid=\"v13-btn-passive-RW05\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_evo_RW01_1767362800000_p9j8",
+      "beforeState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06",
+          "RW01"
+        ],
+        "dao_origin": 2050,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 102000,
+        "paymentLedgerCount": 7,
+        "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+      },
+      "afterState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06",
+          "RW01",
+          "RW05"
+        ],
+        "dao_origin": 2050,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 102000,
+        "paymentLedgerCount": 7,
+        "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+      },
+      "saveFingerprint": "7d0959ad02d346a8f1bee733"
+    },
+    {
+      "stepIndex": 49,
+      "worldId": "RW02",
+      "actionType": "PASSIVE_SLOT_4TH_CAP_BLOCKED",
+      "selector": "[data-testid=\"v13-btn-passive-RW02\"]",
+      "timestampMs": 1767362800000,
+      "txId": "tx_ui_rw_evo_RW01_1767362800000_p9j8",
+      "beforeState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06",
+          "RW01",
+          "RW05"
+        ],
+        "dao_origin": 2050,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 102000,
+        "paymentLedgerCount": 7,
+        "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+      },
+      "afterState": {
+        "stage": "WS5",
+        "wl": 1,
+        "devActionsCompleted": 0,
+        "bossDefeated": false,
+        "exclusiveTechniqueUnlocked": true,
+        "passiveSlots": [
+          "RW06",
+          "RW01",
+          "RW05"
+        ],
+        "dao_origin": 2050,
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "copper": 102000,
+        "paymentLedgerCount": 7,
+        "latestLedgerTxId": "tx_ui_rw_evo_RW01_1767362800000_p9j8"
+      },
+      "saveFingerprint": "4eb57e296b4d21b732493c12"
+    },
+    {
+      "stepIndex": 50,
+      "worldId": "SYSTEM",
+      "actionType": "RELOAD_1_PERSISTENCE_VERIFY",
+      "selector": "window.location.reload",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_reload1",
+      "beforeState": {
+        "preReload1Fp": "4eb57e296b4d21b732493c12"
+      },
+      "afterState": {
+        "highestEnding": "transcend_all_worlds",
+        "passiveSlots": [
+          "RW06",
+          "RW01",
+          "RW05"
+        ],
+        "world_heart": 0,
+        "transcend_mark": 3,
+        "paymentLedgerCount": 7
+      },
+      "saveFingerprint": "01b87a90abb5d26f7b72d6df"
+    },
+    {
+      "stepIndex": 51,
+      "worldId": "SYSTEM",
+      "actionType": "ETERNAL_LONGEVITY_CONFIRM",
+      "selector": "[data-testid=\"v13-btn-ending-eternal_longevity\"]",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_ending_confirm",
+      "beforeState": {
+        "highestEnding": "transcend_all_worlds"
+      },
+      "afterState": {
+        "highestEnding": "eternal_longevity",
+        "passiveSlots": [
+          "RW06",
+          "RW01",
+          "RW05"
+        ],
+        "world_heart": 0,
+        "transcend_mark": 9,
+        "paymentLedgerCount": 7
+      },
+      "saveFingerprint": "e6dd5fea16792a3b1623941e"
+    },
+    {
+      "stepIndex": 52,
+      "worldId": "SYSTEM",
+      "actionType": "RELOAD_2_PERSISTENCE_VERIFY",
+      "selector": "window.location.reload",
+      "timestampMs": 1767362800000,
+      "txId": "ui_desktop_reload2",
+      "beforeState": {
+        "preReload2Fp": "e6dd5fea16792a3b1623941e"
+      },
+      "afterState": {
+        "highestEnding": "eternal_longevity",
+        "passiveSlots": [
+          "RW06",
+          "RW01",
+          "RW05"
+        ],
+        "world_heart": 0,
+        "transcend_mark": 9,
+        "paymentLedgerCount": 7
+      },
+      "saveFingerprint": "b0529027b560d03e2ff9b1a2"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-initial-ws0-reserve-banner",
+      "file": "desktop-01-initial-ws0-reserve-banner.png",
+      "sha256": "092522525ca5bbd11a4f5d2e366ea40e316bea94bb1832fa805011edd51f3836",
+      "bytes": 419293
+    },
+    {
+      "name": "02-d124-rw04-blocked",
+      "file": "desktop-02-d124-rw04-blocked.png",
+      "sha256": "5bec4283ee2994ac06ccc816f1524b6ade95f2db2762798ab3dc737f33bb191c",
+      "bytes": 281288
+    },
+    {
+      "name": "03-rw06-ws5-and-72h-rare-claim",
+      "file": "desktop-03-rw06-ws5-and-72h-rare-claim.png",
+      "sha256": "d6d0f84ff3145d8634116431f5f62a6567e716d102db0d721dcfeb875f4b5c1a",
+      "bytes": 264870
+    },
+    {
+      "name": "04-all-six-worlds-ws5-and-3slot-cap",
+      "file": "desktop-04-all-six-worlds-ws5-and-3slot-cap.png",
+      "sha256": "04078a93dcb17516409a24462cb49eddc60f2c44121c382cad1d1da40a5df0b6",
+      "bytes": 346211
+    },
+    {
+      "name": "05-eternal-longevity-confirmed",
+      "file": "desktop-05-eternal-longevity-confirmed.png",
+      "sha256": "4a957596ac5caf438a5b411db6568cd18c1943b13495b8e455c1e15b3611b999",
+      "bytes": 418229
+    },
+    {
+      "name": "06-post-reload-six-worlds-and-ending",
+      "file": "desktop-06-post-reload-six-worlds-and-ending.png",
+      "sha256": "70018c35286f35a5a72b06a1ed2d4b07d41940cae63cce8e3c2189e57ff40ef3",
+      "bytes": 420191
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "localFailedRequests": []
+}

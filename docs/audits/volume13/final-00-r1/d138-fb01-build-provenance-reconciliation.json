@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-24T08:36:57.673Z",
+  "totalFormalRuns": 24,
+  "formalClasses": [
+    "CURRENT_LEGAL_G6",
+    "ISOLATED_FROZEN_G7",
+    "POST_CONTENT09_LEGAL_G7",
+    "POST_CONTENT10_LEGAL_G7"
+  ],
+  "historicalReferenceStrictlySeparated": true,
+  "g6TtkRangeSec": [
+    543,
+    619
+  ],
+  "p5FullDurationSec": 145,
+  "p5TimelineRowCount": 146,
+  "p5SafeguardTriggered": true,
+  "p5SafeguardTriggerCount": 1,
+  "p5EntrySpiritBefore": 29,
+  "p5EntrySpiritAfter": 50
+}

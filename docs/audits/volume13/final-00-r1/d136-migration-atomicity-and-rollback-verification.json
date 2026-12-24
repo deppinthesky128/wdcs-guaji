@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-12-24T08:36:57.588Z",
+  "duplicateRefundCount": 0,
+  "persistFailureRolledBack": true,
+  "newSaveExemptionCount": 0,
+  "underpaymentClawbackCount": 0,
+  "forgedVoucherRefundTotal": 0,
+  "partialVoucherOnlyVerifiableRefunded": true,
+  "reloadPersisted": false
+}

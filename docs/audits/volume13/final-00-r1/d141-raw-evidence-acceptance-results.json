@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-24T08:36:58.871Z",
+  "auditedDirectory": "docs/audits/volume13/final-00-r1/",
+  "allPassed": true,
+  "failedGates": [],
+  "computedMetrics": {
+    "d135Rows": 887,
+    "d135SingleRowErrors": 0,
+    "d135ContinuityGaps": 0,
+    "d135StartEndMismatches": 0,
+    "d135DuplicateTxResourcePairs": 0,
+    "d136NonZeroRefundScenarios": 4,
+    "d136MissingVoucherCount": 0,
+    "d137DailyRows": 770,
+    "d137MaxConcurrentPassiveSlots": 3,
+    "d137RecomputedMismatchCount": 0,
+    "d138BuildRunCount": 24,
+    "d138DistinctClasses": [
+      "CURRENT_LEGAL_G6",
+      "ISOLATED_FROZEN_G7",
+      "POST_CONTENT09_LEGAL_G7",
+      "POST_CONTENT10_LEGAL_G7"
+    ],
+    "d138P5DurationSec": 146,
+    "d139MatrixRowCount": 2562,
+    "d139EmptyGrowthTierCount": 0,
+    "d139DuplicateComboCount": 0,
+    "d139MatchedTierDefeatCount": 0,
+    "d140DesktopWorldTimelineCount": 6,
+    "d140MobileWorldTimelineCount": 6
+  },
+  "allowedFlags": {
+    "final00RuntimeEvidenceVerified": true,
+    "final01EntryEligible": true
+  },
+  "prohibitedFlagsPreserved": {
+    "final00RuntimeEvidenceVerified": true,
+    "final01EntryEligible": true,
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "fullEightChapterContinuousPureUiPlaythroughStatus": "PENDING_FINAL_ACCEPTANCE",
+    "FINAL01Authorized": false,
+    "FINAL02Authorized": false,
+    "ReleaseAuthorized": false
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-24T08:36:57.556Z",
+  "passed": true,
+  "totalRows": 887,
+  "singleRowErrors": 0,
+  "continuityGapCount": 0,
+  "startEndDeltaMismatchCount": 0,
+  "duplicateTxResourcePairCount": 0,
+  "unregisteredMutationCount": 0,
+  "negativeBalanceCount": 0,
+  "directInjectionCount": 0,
+  "unreleasedWorldYieldCount": 0,
+  "allSixWs5": true,
+  "allSixWl10": true,
+  "initialBalancesByResource": {
+    "dao_origin": 900,
+    "primal_source": 30,
+    "time_crystal": 20,
+    "karma_shard": 20,
+    "void_essence": 40,
+    "true_self_mark": 8,
+    "world_heart": 4,
+    "transcend_mark": 8,
+    "copper": 35000
+  },
+  "netDeltaByResource": {
+    "dao_origin": -586,
+    "primal_source": 181,
+    "time_crystal": 86,
+    "karma_shard": 6,
+    "void_essence": 386,
+    "true_self_mark": -4,
+    "world_heart": 226,
+    "transcend_mark": 213,
+    "copper": 854000
+  },
+  "finalBalancesByResource": {
+    "dao_origin": 314,
+    "primal_source": 211,
+    "time_crystal": 106,
+    "karma_shard": 26,
+    "void_essence": 426,
+    "true_self_mark": 4,
+    "world_heart": 230,
+    "transcend_mark": 221,
+    "copper": 889000
+  }
+}

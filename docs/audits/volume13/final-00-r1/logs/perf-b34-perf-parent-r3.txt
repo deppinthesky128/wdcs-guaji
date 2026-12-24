@@ -1,0 +1,11 @@
+B34_PARITY_SUMMARY []
+B34_PERF_SUMMARY [{"benchId":"PERF-RESOLVE-10K","phase":"reward_resolution","iterations":10000,"elapsedMs":22.8386,"nsPerOp":2283.86},{"benchId":"PERF-SINGLE-R29-SETTLE","phase":"batch_settlement_solve","iterations":1,"elapsedMs":8.4068,"nsPerOp":8406800},{"benchId":"PERF-BATCH-100X-BD10","phase":"batch_settlement_solve","iterations":100,"elapsedMs":127.0885,"nsPerOp":1270885},{"benchId":"PERF-3PETS-CATCHUP-50X","phase":"catchup_all_pets","iterations":50,"elapsedMs":103.9561,"nsPerOp":2079122},{"benchId":"PERF-MAX-SAFE-LEVEL-10X","phase":"batch_settlement_solve","iterations":10,"elapsedMs":7.8801,"nsPerOp":788010}]
+✔ B34-PERF: Separate O(1) reward resolution timing vs batch settlement & catch-up timing (272.3199ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1079.5902

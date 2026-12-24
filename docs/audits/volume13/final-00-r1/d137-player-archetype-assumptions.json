@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-12-24T08:36:57.589Z",
+  "simulationModel": "TRUE_DAILY_CYCLE_3_SLOT_SIMULATION",
+  "heuristicCompressionUsed": false,
+  "maxConcurrentPassiveWorldSlots": 3,
+  "wlMultipliersUsed": {
+    "0": 0,
+    "1": 1,
+    "2": 1.1,
+    "3": 1.2,
+    "4": 1.3,
+    "5": 1.4,
+    "6": 1.5,
+    "7": 1.6,
+    "8": 1.7,
+    "9": 1.85,
+    "10": 2
+  },
+  "frozenFullCollectionBudget": {
+    "dao_origin": 272540,
+    "primal_source": 4479,
+    "time_crystal": 1068,
+    "karma_shard": 1178,
+    "void_essence": 2292,
+    "true_self_mark": 456,
+    "world_heart": 75,
+    "transcend_mark": 159,
+    "copper": 1840000
+  },
+  "archetypes": [
+    {
+      "archetype": "EFFICIENT",
+      "labelZh": "高效玩家",
+      "dailyRepeatableMainlineEvents": 1,
+      "dailyMainlineDao": 520,
+      "dailyMainlinePrimal": 12,
+      "dailyMainlineWh": 0.15,
+      "dailyMainlineTm": 0.3,
+      "activeSlotUtilization": 1,
+      "numericR2TargetFullCollectionDays": [
+        90,
+        150
+      ]
+    },
+    {
+      "archetype": "STANDARD",
+      "labelZh": "标准玩家",
+      "dailyRepeatableMainlineEvents": 0.85,
+      "dailyMainlineDao": 440,
+      "dailyMainlinePrimal": 10,
+      "dailyMainlineWh": 0.12,
+      "dailyMainlineTm": 0.25,
+      "activeSlotUtilization": 0.9,
+      "numericR2TargetFullCollectionDays": [
+        150,
+        240
+      ]
+    },
+    {
+      "archetype": "CASUAL",
+      "labelZh": "休闲玩家",
+      "dailyRepeatableMainlineEvents": 0.55,
+      "dailyMainlineDao": 290,
+      "dailyMainlinePrimal": 6.5,
+      "dailyMainlineWh": 0.08,
+      "dailyMainlineTm": 0.16,
+      "activeSlotUtilization": 0.7,
+      "numericR2TargetFullCollectionDays": [
+        240,
+        360
+      ]
+    }
+  ]
+}

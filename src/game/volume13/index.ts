@@ -112,3 +112,4 @@ export * from './validation/v13Content10AcceptanceAggregator';
 
 // Stage XIII-FINAL-00: Raw-Evidence Fail-Closed Acceptance Aggregator & 115 Negative Controls
 export * from './validation/v13Final00AcceptanceAggregator';
+export * from './validation/v13Final00R1RawArtifactAuditor';

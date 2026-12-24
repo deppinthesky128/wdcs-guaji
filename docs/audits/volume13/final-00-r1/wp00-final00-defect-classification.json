@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-24T08:36:57.526Z",
+  "items": [
+    {
+      "id": "A",
+      "defectCode": "D135",
+      "category": "PRODUCTION_DEFECT",
+      "rootCause": "ch10WorldsEngine.ts runPassive72hCycle called setPassiveYieldWorldSlots which internally settled 24h elapsed passive yield without emitting WORLD_PASSIVE_PRE_SWITCH_SETTLEMENT ledger rows (55 gaps)."
+    },
+    {
+      "id": "B",
+      "defectCode": "D136",
+      "category": "AUDIT_EXPORT_DEFECT",
+      "rootCause": "FINAL-00 generator populated legacyEconomyRefundClaimable instead of trusted worldPaymentLedger entries, causing all 11 migration scenarios to produce 0 ledger entries and 0 refunds; economicMigrationService.ts also lacked historicalTransactionId field on ledger entries."
+    },
+    {
+      "id": "C",
+      "defectCode": "D137",
+      "category": "INSUFFICIENT_RUNTIME_EVIDENCE",
+      "rootCause": "FINAL-00 exported only 3 heuristic summary rows using 0.45 multiplier compression rather than a daily/cycle-by-cycle 3-slot simulation."
+    },
+    {
+      "id": "D",
+      "defectCode": "D138",
+      "category": "PRODUCTION_DEFECT",
+      "rootCause": "ch10PhaseA.ts omitted POST_CONTENT09_G7 and mixed HISTORICAL_IMPL3_R1_G7_REF into the 24-run table; P5 timeline was truncated."
+    },
+    {
+      "id": "E",
+      "defectCode": "D139",
+      "category": "AUDIT_EXPORT_DEFECT",
+      "rootCause": "FINAL-00 CSV exporter read r.tier (undefined) instead of r.cohort, leaving all 2,562 growthTier cells empty and omitting matchClassification."
+    },
+    {
+      "id": "F",
+      "defectCode": "D140",
+      "category": "INSUFFICIENT_RUNTIME_EVIDENCE",
+      "rootCause": "FINAL-00 Browser E2E exported final-state summaries without per-world UI action timelines, selectors, txIds, or save fingerprints."
+    },
+    {
+      "id": "G",
+      "defectCode": "D141",
+      "category": "AGGREGATOR_DEFECT",
+      "rootCause": "FINAL-00 acceptance aggregator trusted boolean summary flags instead of parsing raw CSV/JSON artifacts directly."
+    }
+  ]
+}

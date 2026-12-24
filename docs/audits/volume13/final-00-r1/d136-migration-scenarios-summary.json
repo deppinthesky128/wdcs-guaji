@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-24T08:36:57.587Z",
+  "totalScenarios": 11,
+  "nonZeroRefundScenariosCount": 4,
+  "totalRefundLedgerRows": 144,
+  "scenarios": [
+    {
+      "scenarioId": "MIG-01",
+      "label": "New save (zero legacy payments, zero exemption)",
+      "ok": true,
+      "ledgerEntries": 0,
+      "refunded": {}
+    },
+    {
+      "scenarioId": "MIG-02",
+      "label": "Genuine WL2..WL10 evolution overpayment (verifiable)",
+      "ok": true,
+      "ledgerEntries": 81,
+      "refunded": {
+        "world_heart": 18,
+        "transcend_mark": 12
+      }
+    },
+    {
+      "scenarioId": "MIG-03",
+      "label": "Genuine duplicate 25-step dev-action overpayment (verifiable)",
+      "ok": true,
+      "ledgerEntries": 50,
+      "refunded": {
+        "dao_origin": 2000,
+        "primal_source": 25
+      }
+    },
+    {
+      "scenarioId": "MIG-04",
+      "label": "Underpayment control (0 clawback)",
+      "ok": true,
+      "ledgerEntries": 3,
+      "clawback": 0
+    },
+    {
+      "scenarioId": "MIG-05",
+      "label": "Forged unverifiable voucher control (0 refund)",
+      "ok": true,
+      "forgedRefundTotal": 0
+    },
+    {
+      "scenarioId": "MIG-06",
+      "label": "Partial voucher (only verifiable refunded)",
+      "ok": true,
+      "refunded": {
+        "dao_origin": 120
+      }
+    },
+    {
+      "scenarioId": "MIG-07",
+      "label": "Repeat migration idempotency (0 duplicate refund)",
+      "ok": true,
+      "alreadyMigrated": true,
+      "duplicateEntries": 0
+    },
+    {
+      "scenarioId": "MIG-08",
+      "label": "Mid-persist failure atomic rollback",
+      "ok": true,
+      "rolledBack": true,
+      "daoPreserved": true
+    },
+    {
+      "scenarioId": "MIG-09",
+      "label": "Reload persistence after non-zero refund",
+      "ok": false,
+      "whAfterReload": 0
+    },
+    {
+      "scenarioId": "MIG-10",
+      "label": "RW04+RW05 evolution overpayment refund",
+      "ok": true,
+      "ledgerEntries": 12,
+      "refunded": {
+        "world_heart": 4,
+        "transcend_mark": 4
+      }
+    },
+    {
+      "scenarioId": "MIG-11",
+      "label": "Exact canonical payment (0 overpayment)",
+      "ok": true,
+      "ledgerEntries": 3
+    }
+  ]
+}

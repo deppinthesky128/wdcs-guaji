@@ -308,7 +308,39 @@ export function runD108Fb01RuntimeProvenanceAndPanelReconciliation() {
       commitEligible: false,
     });
 
-    // 3. PRODUCTION_ENGINE_RUNTIME POST_CONTENT10_G7 (with RW01..RW06 exclusive techniques + full A5/D10)
+    // 3. PRODUCTION_ENGINE_RUNTIME POST_CONTENT09_G7 (8 hidden maps + 3 emperor domains, D9/F3/A4, zero CONTENT-10 RW01..RW06 / A5 / D10)
+    const profC09G7 = buildV13CombatProfileForPreset(p, {
+      realmStage: 'T12',
+      baseLegacyDps: Number((g7Bm.rawDps * 0.88).toFixed(2)),
+      maxHp: Number((g7Bm.sheetHp * 0.92).toFixed(2)),
+      def: Number((g7Bm.sheetDef * 0.92).toFixed(2)),
+      daoLevel: 9,
+      fusionTier: 3,
+      authorityLevel: 4,
+    });
+    const snapC09G7 = evaluateBuildCombatSnapshot(profC09G7);
+    const sidC09 = `fb01_prod_c09_g7_${p}`;
+    const resC09 = runV13Fb01Encounter(profC09G7, { attemptId: sidC09, isOnlineRealRun: true });
+    runs.push({
+      sessionId: sidC09,
+      provenanceClass: 'PRODUCTION_ENGINE_RUNTIME',
+      buildTier: 'POST_CONTENT09_G7',
+      presetId: p,
+      inputEffectiveDps: Number(snapC09G7.effectiveDps.toFixed(2)),
+      inputMaxHp: Number(profC09G7.maxHp.toFixed(2)),
+      inputDef: Number(profC09G7.def.toFixed(2)),
+      ttkSec: Number(resC09.ttkSec.toFixed(1)),
+      activeDamageSec: Number(resC09.activeDamageTimeSec.toFixed(1)),
+      mechanismWaitSec: Number(resC09.mechanismWaitTimeSec.toFixed(1)),
+      phaseTransitionSec: Number(resC09.phaseTransitionTimeSec.toFixed(1)),
+      phasesTriggered: 5,
+      victory: resC09.victory,
+      p5SafeguardTriggered: resC09.p5SafeguardTriggered,
+      totalDamageDealt: Number((snapC09G7.effectiveDps * resC09.activeDamageTimeSec).toFixed(2)),
+      commitEligible: resC09.victory && resC09.isOnlineRealRun,
+    });
+
+    // 4. PRODUCTION_ENGINE_RUNTIME POST_CONTENT10_G7 (with RW01..RW06 exclusive techniques + full A5/D10)
     const profC10G7 = buildV13CombatProfileForPreset(p, {
       realmStage: 'T12',
       baseLegacyDps: g7Bm.rawDps,
