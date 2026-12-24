@@ -1,0 +1,28 @@
+{
+  "stage": "XIII-FINAL-01-R2",
+  "generatedAt": "2026-12-24T17:29:17.275Z",
+  "verdict": "BLOCKED_D161_PRODUCTION_VS_FROZEN_AUTHORITY_CONFLICT",
+  "authorizedScope": "FINAL_01_R2_ONLY",
+  "gitBaseline": {
+    "parentBranch": "origin/test/xiii-final-01-r1",
+    "parentCommit": "dd0d8c5e4d9e5586b9c503c1294c4362f36b05a3",
+    "parentTree": "bbbd85e0085f29427fc19e7f86bdb5acf8b1563f",
+    "productionMain": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "branch": "test/xiii-final-01-r2"
+  },
+  "gates": {
+    "WP00_R1DefectReproduction": "PASS_ALL_6_REPRODUCED",
+    "D161_ProductionAuthorityExtraction": "BLOCKED_AUTHORITY_CONFLICT_STOPPED_AND_REPORTED",
+    "D162_ProductionRunner": "DEFERRED_PENDING_D161_ADJUDICATION",
+    "D163_ResourceConservation": "DEFERRED_PENDING_D161_ADJUDICATION",
+    "D164_ThreeArchetypeRun": "DEFERRED_PENDING_D161_ADJUDICATION",
+    "D165_StrictValidatorHardening": "PASS_R1_DEFECTIVE_ARTIFACTS_REJECTED",
+    "D166_OtherLayersReverification": "PARTIAL_18_D154_AND_D157_D158_D159_VERIFIED_1_R1_ROUTE_B_CKPT_LEDGER_MISMATCH"
+  },
+  "openP0": 1,
+  "openP1": 2,
+  "v13RuntimeVerified": false,
+  "fourLayerClosedLoopPassed": false,
+  "FINAL02Authorized": false,
+  "ReleaseAuthorized": false
+}

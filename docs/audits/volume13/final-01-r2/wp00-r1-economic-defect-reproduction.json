@@ -1,0 +1,95 @@
+{
+  "stage": "XIII-FINAL-01-R2",
+  "wp": "WP-00",
+  "generatedAt": "2026-12-24T17:29:12.643Z",
+  "sourceScript": "scripts/generate_xiii_final_01_r1_audits.ts",
+  "defects": {
+    "A_ProportionalT01T06Cost": {
+      "reproduced": true,
+      "classification": "AUDIT_GENERATION_DEFECT_PROPORTIONAL_SPLIT",
+      "sourceLines": "scripts/generate_xiii_final_01_r1_audits.ts:295-375 (line 315 weight=0.25)",
+      "r1RecordedCosts": {
+        "dao_origin": 6670,
+        "primal_source": 184,
+        "time_crystal": 52,
+        "karma_shard": 59,
+        "void_essence": 105,
+        "true_self_mark": 15,
+        "world_heart": 3,
+        "transcend_mark": 8,
+        "copper": 46250
+      },
+      "r1PctOfMainlineBudget": {
+        "dao_origin": "6670/26680 = 25.00%",
+        "copper": "46250/185000 = 25.00%"
+      },
+      "officialProductionT01T06Costs": {
+        "dao_origin": 1740,
+        "primal_source": 138,
+        "time_crystal": 90,
+        "karma_shard": 120,
+        "void_essence": 50,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 29000
+      },
+      "officialSource": "src/game/volume13/domain/realmConfig.ts:48-82"
+    },
+    "B_T06PermissionMismatch": {
+      "reproduced": true,
+      "classification": "AUDIT_GENERATION_DEFECT_WRONG_PERMISSION",
+      "sourceLines": "scripts/generate_xiii_final_01_r1_audits.ts:315",
+      "r1ResultingState": "T06/Q5_CH4_CLEARED",
+      "officialT06RequiredPermission": "Q8",
+      "officialSource": "src/game/volume13/domain/realmConfig.ts:78"
+    },
+    "C_PreWorldDailyTrickleWorldHeartAndTranscendMark": {
+      "reproduced": true,
+      "classification": "AUDIT_GENERATION_DEFECT_SYNTHETIC_INCOME",
+      "sourceLines": "scripts/generate_xiii_final_01_r1_audits.ts:391-401 (world_heart=0.45*1.35=0.61, transcend_mark=1.15*1.35=1.55)",
+      "heDay1UnlockedWorlds": 0,
+      "heDay1ToDay2DeltaWorldHeart": 0.61,
+      "heDay1ToDay2DeltaTranscendMark": 1.55
+    },
+    "D_WorldOutputBeforeRW01StartupPayment": {
+      "reproduced": true,
+      "classification": "AUDIT_GENERATION_DEFECT_UNCOUPLED_WORLD_SCHEDULE",
+      "sourceLines": "scripts/generate_xiii_final_01_r1_audits.ts:468-508 (firstWorldUnlockDay=12 independent of payment state)",
+      "heFirstWorldOutputDay": 12,
+      "heRw01StartupPaymentDay": 24
+    },
+    "E_NineResourceProvenanceGenericCategoriesOnly": {
+      "reproduced": true,
+      "classification": "AUDIT_EXPORT_DEFECT_MISSING_CONCRETE_IDS",
+      "sourceLines": "scripts/generate_xiii_final_01_r1_audits.ts:1022-1032",
+      "sampleEntry": {
+        "resourceId": "dao_origin",
+        "nonWorldSources": [
+          "mainline_maps_32",
+          "hidden_realms_8",
+          "repeatable_events_40",
+          "true_self_trials_6"
+        ],
+        "worldProductionSources": [
+          {
+            "worldId": "RW01",
+            "baseDailyYield": 180
+          },
+          {
+            "worldId": "RW04",
+            "baseDailyYield": 100
+          }
+        ]
+      },
+      "allNineShareIdenticalNonWorldCategories": true
+    },
+    "F_143RowsGeneratedByProportionalBudgetSplit": {
+      "reproduced": true,
+      "classification": "AUDIT_GENERATION_DEFECT_PROPORTIONAL_SPLIT",
+      "sourceLines": "scripts/generate_xiii_final_01_r1_audits.ts:307-375 (buildItemizedGraduationPayments)",
+      "totalRowsInR1Csv": 143,
+      "confirmedSyntheticSplitFromFrozenBudgets": true
+    }
+  }
+}

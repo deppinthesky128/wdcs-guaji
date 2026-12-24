@@ -1,0 +1,38 @@
+{
+  "stage": "XIII-FINAL-01-R2",
+  "generatedAt": "2026-12-24T17:29:15.169Z",
+  "openP0": 1,
+  "openP1": 2,
+  "risks": [
+    {
+      "id": "RISK-R2-P0-01",
+      "severity": "P0",
+      "gate": "D161",
+      "status": "OPEN_BLOCKING_AWAITING_GPT_ADJUDICATION",
+      "title": "Production Registries Conflict with Frozen 4-Tier Economic Budgets (NUMERIC-01-R2 / FROZEN-01 / D121-D126)",
+      "summary": "Live production registries sum to 301,950 dao_origin (+29,410), 5,142 primal_source (+663), 759 time_crystal (-309), 578 karma_shard (-600), 2,888 void_essence (+596), 197 true_self_mark (-259), 79 world_heart (+4), 154 transcend_mark (-5), 400,000 copper (-1,440,000) vs frozen full-collection budget 272,540/4,479/1,068/1,178/2,292/456/75/159/1,840,000. Mainline production items also exceed frozen 26,680 dao_origin by +6,380..+7,880.",
+      "blockedDownstreamGates": [
+        "D162",
+        "D163",
+        "D164"
+      ],
+      "prohibitedAction": "Per D161 & Section 10, neither production costs nor frozen budgets were altered without GPT adjudication."
+    },
+    {
+      "id": "RISK-R2-P1-01",
+      "severity": "P1",
+      "gate": "D161/D162",
+      "status": "OPEN_AWAITING_GPT_ADJUDICATION",
+      "title": "Production Services Lack Copper & Secondary-Material Deductions Budgeted in Frozen Ledger",
+      "summary": "daoService, fusionService, authorityService, domainService, equipmentService, techniqueSkillService, and legacyAscensionService deduct 0 copper (1,440,000 copper gap), and equipment/technique/skill services deduct 0 secondary currencies."
+    },
+    {
+      "id": "RISK-R2-P1-02",
+      "severity": "P1",
+      "gate": "D166",
+      "status": "OPEN_IDENTIFIED_IN_R1_CHECKPOINT_REAUDIT",
+      "title": "R1 Route B Checkpoint Triggers ERR_V13_FIRST_CLEAR_LEDGER_MISMATCH on importEncryptedSave",
+      "summary": "docs/audits/volume13/final-01-r1/checkpoints/d156_route_b_longevity_end_wdcs1.txt fails V13 save protection (ERR_V13_FIRST_CLEAR_LEDGER_MISMATCH) when imported; all 18 D154 checkpoints and both D157 Desktop/Mobile final checkpoints decode cleanly."
+    }
+  ]
+}

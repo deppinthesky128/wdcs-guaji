@@ -1,0 +1,117 @@
+{
+  "gateId": "D166",
+  "generatedAt": "2026-12-24T17:29:15.167Z",
+  "d154EighteenCheckpointsVerified": {
+    "count": 18,
+    "decodedOkCount": 18,
+    "allDecodedOk": true
+  },
+  "checkpointsVerified": {
+    "count": 5,
+    "decodedOkCount": 4,
+    "allDecodedOk": false,
+    "failedCheckpoints": [
+      {
+        "file": "docs/audits/volume13/final-01-r1/checkpoints/d156_route_b_longevity_end_wdcs1.txt",
+        "decodeError": "第十三卷存档数据保护拦截（已保留原始数据，阻断覆盖）：ERR_V13_FIRST_CLEAR_LEDGER_MISMATCH"
+      }
+    ],
+    "items": [
+      {
+        "file": "docs/audits/volume13/final-01-r1/checkpoints/d154_pre_fb01_q11_wdcs1.txt",
+        "sha256": "12d9b3446e1edabb824826b53a874ff146d67313a57c71e7c77fc882855b8457",
+        "startsWithWDCS1Dot": true,
+        "decodeOk": true,
+        "decodeError": null,
+        "realmStage": "T12",
+        "activeEnding": null,
+        "claimedWorldTechniqueIds": []
+      },
+      {
+        "file": "docs/audits/volume13/final-01-r1/checkpoints/d156_route_a_guardian_end_wdcs1.txt",
+        "sha256": "a9968f25d2870c1c543612b7d66a606f275125c9e85daa59d25e3d20e2ef4cba",
+        "startsWithWDCS1Dot": true,
+        "decodeOk": true,
+        "decodeError": null,
+        "realmStage": "T12",
+        "activeEnding": null,
+        "claimedWorldTechniqueIds": []
+      },
+      {
+        "file": "docs/audits/volume13/final-01-r1/checkpoints/d156_route_b_longevity_end_wdcs1.txt",
+        "sha256": "93504d95a66b84c8e2bb723057236c498939d8d1f2172b9eb334f25483e201a9",
+        "startsWithWDCS1Dot": true,
+        "decodeOk": false,
+        "decodeError": "第十三卷存档数据保护拦截（已保留原始数据，阻断覆盖）：ERR_V13_FIRST_CLEAR_LEDGER_MISMATCH",
+        "realmStage": null,
+        "activeEnding": null,
+        "claimedWorldTechniqueIds": []
+      },
+      {
+        "file": "docs/audits/volume13/final-01-r1/checkpoints/d157_desktop_continuous_six_world_final_wdcs1.txt",
+        "sha256": "db95299ae2711703376f12fe934c498321747664a67ce426722db43733b992be",
+        "startsWithWDCS1Dot": true,
+        "decodeOk": true,
+        "decodeError": null,
+        "realmStage": "T12",
+        "activeEnding": null,
+        "claimedWorldTechniqueIds": [
+          "TECH-16",
+          "TECH-24",
+          "TECH-04",
+          "TECH-08",
+          "TECH-12",
+          "TECH-20"
+        ]
+      },
+      {
+        "file": "docs/audits/volume13/final-01-r1/checkpoints/d157_mobile_continuous_six_world_final_wdcs1.txt",
+        "sha256": "0ea7ffd40e1d60d3752f09590ecb1372aa1e6fd78ad160489be4d3835630854a",
+        "startsWithWDCS1Dot": true,
+        "decodeOk": true,
+        "decodeError": null,
+        "realmStage": "T12",
+        "activeEnding": null,
+        "claimedWorldTechniqueIds": [
+          "TECH-16",
+          "TECH-24",
+          "TECH-04",
+          "TECH-08",
+          "TECH-12",
+          "TECH-20"
+        ]
+      }
+    ]
+  },
+  "d156OfficialEndingsCheck": {
+    "officialEndingIds": [
+      "eternal_guardian",
+      "transcend_all_worlds",
+      "eternal_longevity"
+    ],
+    "eternalLongevityOfficialRewardTranscendMark": 6,
+    "r1Reconciled": true
+  },
+  "d157DualEndSixWorldCheck": {
+    "desktopSteps": 0,
+    "mobileSteps": 0,
+    "desktopZeroInjection": true,
+    "mobileZeroInjection": true,
+    "exclusiveTechniqueVerified": true,
+    "usedWl1FallbackForTechnique": false
+  },
+  "d158Fb01AndRefundCheck": {
+    "fb01CompleteP5TracesCount": 24,
+    "trustedRefundRows": 610,
+    "nonZeroRefundRows": 422,
+    "forgedReceiptRejected": true
+  },
+  "d159PerfAbCheck": {
+    "thresholdsModified": false,
+    "b33PerfPassed": true,
+    "b34PerfPassed": true,
+    "b33CurrentPassCount": 10,
+    "b34CurrentPassCount": 9
+  },
+  "nonEconomicLayersTrusted": false
+}

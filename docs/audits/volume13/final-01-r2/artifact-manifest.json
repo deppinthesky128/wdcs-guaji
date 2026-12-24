@@ -1,0 +1,43 @@
+{
+  "stage": "XIII-FINAL-01-R2",
+  "generatedAt": "2026-12-24T17:29:17.276Z",
+  "selfHashExcluded": true,
+  "totalFilesHashed": 7,
+  "files": [
+    {
+      "path": "d161-production-cost-registry.csv",
+      "bytes": 116268,
+      "sha256": "d09193a70a982df3f13f7060aaa637fd3da70cc739179ce9f5d7f2f5a67f6ae3"
+    },
+    {
+      "path": "d161-production-vs-frozen-authority-diff.json",
+      "bytes": 9995,
+      "sha256": "b25eb9dfe72d0662a2226b6bba4bac513743aa7fb5ed0114ccd68e6f90010056"
+    },
+    {
+      "path": "d165-r1-economic-artifact-rejection.json",
+      "bytes": 689,
+      "sha256": "6e82993ec04ed98e376c48c5dcf757153467d4bead887c9b189b086c75dacece"
+    },
+    {
+      "path": "d166-other-layers-evidence-audit.json",
+      "bytes": 3795,
+      "sha256": "41d6e1eed08eaffe2f752f9fba9fec2a29d549603b3c1edd503f38a63f40357a"
+    },
+    {
+      "path": "four-layer-r2-verdict.json",
+      "bytes": 1224,
+      "sha256": "be48f42d006126cea36eb602bed840e1bd48a3bb3a4d1317a274b48028b90bd2"
+    },
+    {
+      "path": "risk-register.json",
+      "bytes": 2111,
+      "sha256": "f8d9d808877038d4d5767ed94a20cc4c9c059b65373c8fbcf15d1f0d1c8f322c"
+    },
+    {
+      "path": "wp00-r1-economic-defect-reproduction.json",
+      "bytes": 3442,
+      "sha256": "892116f79dc4daf5fac359063dbfe8d4a58db2bf9dd534a1efabaf2d531378dc"
+    }
+  ]
+}
