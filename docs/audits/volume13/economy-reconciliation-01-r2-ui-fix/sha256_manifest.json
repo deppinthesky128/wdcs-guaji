@@ -1,7 +1,7 @@
 {
   "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-UI-FIX",
-  "generatedAt": "2026-12-25T17:43:31.119Z",
-  "fileCount": 26,
+  "generatedAt": "2026-12-25T17:53:34.519Z",
+  "fileCount": 27,
   "files": [
     {
       "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\d209_design_and_minimal_diff_audit.json",
@@ -42,6 +42,11 @@
       "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\d210_regression_summary.json",
       "bytes": 2890,
       "sha256": "9e9fb97bdb42fdf7649ef8a811ff4726dac8dfc1391add0a2398f1adedbb080a"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\d210_second_clean_worktree_verification.json",
+      "bytes": 1134,
+      "sha256": "511b954956ccc66f632bbb35f7c1b0abf3a094dd6a4d27d77b5405c96a061348"
     },
     {
       "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\d210_six_viewport_responsive.json",
@@ -130,8 +135,8 @@
     },
     {
       "path": "docs/reports/XIII-ECONOMY-RECONCILIATION-01-R2-UI-FIX-REPORT.md",
-      "bytes": 8428,
-      "sha256": "c4d7321c8e4599becdab199c2ec69648197a5818a4023bb98070251ae79cad1b"
+      "bytes": 9040,
+      "sha256": "d7c89e3366d09dcd1263902619766901cb268209a9c9bcb6152254129c6ce750"
     }
   ]
 }

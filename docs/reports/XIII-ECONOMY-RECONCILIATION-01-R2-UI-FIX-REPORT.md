@@ -83,7 +83,11 @@
 
 ## 5. 第二独立洁净工作区复验（WP-04）
 
-- 复验状态：待提交后在第二独立洁净工作区执行并回填 `d210_second_clean_worktree_verification.json`。
+- **复验基线 Commit**：`44ecf98af3116a99d0c27ec086a8a04558a9698a`（独立洁净工作区 `R:\wdcs\verify-ui-fix-wt2`，复验后已清理）
+- **专项单测**：`npx vitest run src/game/stage_xiii_economy_reconciliation_01_r2_ui_fix.test.ts` → **5/5 PASS**（`exit_code = 0`，1800ms）
+- **生产构建**：`node node_modules/vite/bin/vite.js build` → **PASS**（2023 modules transformed，9.49s）
+- **双端真实浏览器 E2E + 6 视口**：`Desktop 14/14 PASS`、`Mobile 14/14 PASS`、附加非满级与单级提示全通过、`6/6` 视口零横向溢出、`consoleErrors = 0`、`pageErrors = 0`
+- **审计记录**：`docs/audits/volume13/economy-reconciliation-01-r2-ui-fix/d210_second_clean_worktree_verification.json`
 
 ## 6. 保留观察锚点
 
