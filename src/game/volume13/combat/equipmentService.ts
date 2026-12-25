@@ -268,8 +268,20 @@ export function craftV13Equipment(
     reserveCategory: 'EQUIPMENT_OR_TX',
     hostState: opts.hostState,
     persistenceAdapter: opts.persistenceAdapter,
-    applyGrowthMutation: () => {
-      // Equipment ownership is tracked by caller/host inventory; V13 formal ledger records immutable craft receipt.
+    validateCurrentState: (cur) => {
+      if ((cur.craftedEquipmentIds ?? []).includes(equipmentId)) {
+        return {
+          ok: false,
+          errorCode: 'ERR_EQUIP_ALREADY_CRAFTED',
+          errorDetail: `Equipment ${equipmentId} is already crafted`,
+        };
+      }
+      return { ok: true };
+    },
+    applyGrowthMutation: (draft) => {
+      draft.craftedEquipmentIds = Array.from(
+        new Set([...(draft.craftedEquipmentIds ?? []), equipmentId])
+      );
     },
   });
   if (!payRes.ok) {

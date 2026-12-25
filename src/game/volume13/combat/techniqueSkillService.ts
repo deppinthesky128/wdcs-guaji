@@ -359,10 +359,12 @@ export function upgradeV13TechniqueBatch(
       `Invalid targetLevel=${targetLevel} for ${techniqueId} (current=${curLv}, max=${V13_TECHNIQUE_MAX_LEVEL})`
     );
   }
+  const batchConfigIds: string[] = [];
   const perLevelCosts: V13All9Cost[] = [];
   for (let lv = curLv + 1; lv <= targetLevel; lv++) {
     const c = V13_A02_TECHNIQUE_LEVEL_COSTS[techniqueId]?.[lv];
     if (!c) return fail('ERR_V13_MISSING_FORMAL_COST_CONFIG', `Missing cost for ${techniqueId}:L${lv}`);
+    batchConfigIds.push(`TECHNIQUE:${techniqueId}:L${lv}`);
     perLevelCosts.push(c);
   }
   const batchCost = sumV13All9Costs(perLevelCosts);
@@ -371,7 +373,8 @@ export function upgradeV13TechniqueBatch(
     transactionId: txId,
     actionId: `TECHNIQUE_BATCH_${techniqueId}_L${curLv}_TO_L${targetLevel}`,
     productionConfigId: `TECHNIQUE:${techniqueId}:L${targetLevel}`,
-    validatedBatchCostAll9: batchCost,
+    batchConfigIds,
+    expectedCostAssertionAll9: batchCost,
     fromLevel: curLv,
     targetLevel,
     timestampMs: opts.timestampMs ?? Date.now(),
@@ -525,10 +528,12 @@ export function upgradeV13SkillBatch(
       `Invalid targetLevel=${targetLevel} for ${skillId} (current=${curLv}, max=${V13_SKILL_MAX_LEVEL})`
     );
   }
+  const batchConfigIds: string[] = [];
   const perLevelCosts: V13All9Cost[] = [];
   for (let lv = curLv + 1; lv <= targetLevel; lv++) {
     const c = V13_A02_SKILL_LEVEL_COSTS[skillId]?.[lv];
     if (!c) return fail('ERR_V13_MISSING_FORMAL_COST_CONFIG', `Missing cost for ${skillId}:L${lv}`);
+    batchConfigIds.push(`SKILL:${skillId}:L${lv}`);
     perLevelCosts.push(c);
   }
   const batchCost = sumV13All9Costs(perLevelCosts);
@@ -537,7 +542,8 @@ export function upgradeV13SkillBatch(
     transactionId: txId,
     actionId: `SKILL_BATCH_${skillId}_L${curLv}_TO_L${targetLevel}`,
     productionConfigId: `SKILL:${skillId}:L${targetLevel}`,
-    validatedBatchCostAll9: batchCost,
+    batchConfigIds,
+    expectedCostAssertionAll9: batchCost,
     fromLevel: curLv,
     targetLevel,
     timestampMs: opts.timestampMs ?? Date.now(),

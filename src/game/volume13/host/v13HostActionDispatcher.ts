@@ -1559,11 +1559,11 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'START_RECONSTRUCTED_WORLD': {
-      const hostCopper = typeof hostState.copper === 'number' ? hostState.copper : undefined;
+      const workingHost: GameState = { ...hostState };
       const res = payWorldStartupCost(v13, action.worldId, {
         txId: action.txId,
         timestamp: action.timestamp,
-        hostCopperBalance: hostCopper,
+        hostState: workingHost,
       });
       if (!res.ok) {
         const detail = res.reserveBlock
@@ -1582,7 +1582,7 @@ export function dispatchV13HostDomainAction(
       const nextHostState: GameState =
         typeof res.remainingCopperBalance === 'number'
           ? { ...hostState, copper: res.remainingCopperBalance }
-          : hostState;
+          : workingHost;
       return finalizeHostMutation(
         nextHostState,
         res.state,
@@ -1668,11 +1668,11 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'EVOLVE_RECONSTRUCTED_WORLD': {
-      const hostCopper = typeof hostState.copper === 'number' ? hostState.copper : undefined;
+      const workingHost: GameState = { ...hostState };
       const res = upgradeWorldEvolutionLevel(v13, action.worldId, {
         txId: action.txId,
         nowMs: action.nowMs,
-        hostCopperBalance: hostCopper,
+        hostState: workingHost,
       });
       if (!res.ok) {
         const detail = res.reserveBlock
@@ -1691,7 +1691,7 @@ export function dispatchV13HostDomainAction(
       const nextHostState: GameState =
         typeof res.remainingCopperBalance === 'number'
           ? { ...hostState, copper: res.remainingCopperBalance }
-          : hostState;
+          : workingHost;
       return finalizeHostMutation(
         nextHostState,
         res.state,
@@ -2037,12 +2037,15 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH2_EXECUTE_T02_BREAKTHROUGH': {
-      const hostCopper = Number((hostState as unknown as { spiritStones?: number; copper?: number; resources?: { copper?: number } }).resources?.copper ?? (hostState as unknown as { copper?: number }).copper ?? 10000);
-      const r = attemptCh2BreakthroughT02(v13, { txId: action.txId, timestamp: action.timestamp, hostCopperBalance: Math.max(hostCopper, 4000) });
+      // D205: Strictly use real hostState copper — NEVER fabricate Math.max(hostCopper, 4000)
+      const workingHost: GameState = { ...hostState };
+      const r = attemptCh2BreakthroughT02(v13, { txId: action.txId, timestamp: action.timestamp, hostState: workingHost });
       if (!r.ok) {
         return { ok: false, actionType: action.type, domainService: 'ch2Engine.attemptCh2BreakthroughT02', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH2_T02', r.errorDetail ?? undefined) };
       }
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch2Engine.attemptCh2BreakthroughT02', buildV13UserFeedback('OK', r.summary ?? '成功突破至 T02 超脱入门·前期'), opts.hostPersistenceAdapter);
+      const nextHost: GameState =
+        typeof r.remainingHostCopper === 'number' ? { ...hostState, copper: r.remainingHostCopper } : workingHost;
+      return finalizeHostMutation(nextHost, r.state, action.type, 'ch2Engine.attemptCh2BreakthroughT02', buildV13UserFeedback('OK', r.summary ?? '成功突破至 T02 超脱入门·前期'), opts.hostPersistenceAdapter);
     }
 
     case 'CH2_UNLOCK_AUTHORITY': {
@@ -2203,12 +2206,15 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH3_EXECUTE_T03_BREAKTHROUGH': {
-      const hostCopper = Number((hostState as unknown as { spiritStones?: number; copper?: number; resources?: { copper?: number } }).resources?.copper ?? (hostState as unknown as { copper?: number }).copper ?? 10000);
-      const r = attemptCh3BreakthroughT03(v13, { txId: action.txId, timestamp: action.timestamp, hostCopperBalance: Math.max(hostCopper, 5000) });
+      // D205: Strictly use real hostState copper — NEVER fabricate Math.max(hostCopper, 5000)
+      const workingHost: GameState = { ...hostState };
+      const r = attemptCh3BreakthroughT03(v13, { txId: action.txId, timestamp: action.timestamp, hostState: workingHost });
       if (!r.ok) {
         return { ok: false, actionType: action.type, domainService: 'ch3Engine.attemptCh3BreakthroughT03', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_T03', r.errorDetail ?? undefined) };
       }
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.attemptCh3BreakthroughT03', buildV13UserFeedback('OK', r.summary ?? '成功突破至 T03 超脱二重·断因'), opts.hostPersistenceAdapter);
+      const nextHost: GameState =
+        typeof r.remainingHostCopper === 'number' ? { ...hostState, copper: r.remainingHostCopper } : workingHost;
+      return finalizeHostMutation(nextHost, r.state, action.type, 'ch3Engine.attemptCh3BreakthroughT03', buildV13UserFeedback('OK', r.summary ?? '成功突破至 T03 超脱二重·断因'), opts.hostPersistenceAdapter);
     }
 
     case 'CH3_COMPLETE_POST_REVERSE_TRIAL': {
@@ -2228,12 +2234,15 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH3_EXECUTE_T04_BREAKTHROUGH': {
-      const hostCopper = Number((hostState as unknown as { spiritStones?: number; copper?: number; resources?: { copper?: number } }).resources?.copper ?? (hostState as unknown as { copper?: number }).copper ?? 10000);
-      const r = attemptCh3BreakthroughT04(v13, { txId: action.txId, timestamp: action.timestamp, hostCopperBalance: Math.max(hostCopper, 5000) });
+      // D205: Strictly use real hostState copper — NEVER fabricate Math.max(hostCopper, 5000)
+      const workingHost: GameState = { ...hostState };
+      const r = attemptCh3BreakthroughT04(v13, { txId: action.txId, timestamp: action.timestamp, hostState: workingHost });
       if (!r.ok) {
         return { ok: false, actionType: action.type, domainService: 'ch3Engine.attemptCh3BreakthroughT04', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_T04', r.errorDetail ?? undefined) };
       }
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.attemptCh3BreakthroughT04', buildV13UserFeedback('OK', r.summary ?? '成功突破至 T04 超脱三重·逆岁'), opts.hostPersistenceAdapter);
+      const nextHost: GameState =
+        typeof r.remainingHostCopper === 'number' ? { ...hostState, copper: r.remainingHostCopper } : workingHost;
+      return finalizeHostMutation(nextHost, r.state, action.type, 'ch3Engine.attemptCh3BreakthroughT04', buildV13UserFeedback('OK', r.summary ?? '成功突破至 T04 超脱三重·逆岁'), opts.hostPersistenceAdapter);
     }
 
     case 'CH3_UNLOCK_AUTHORITY': {

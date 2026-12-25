@@ -1,0 +1,50 @@
+[
+  {
+    "name": "test:v13-gates",
+    "exit": 0,
+    "ms": 33627,
+    "tests": "tests 2384",
+    "pass": "pass 2384",
+    "fail": "fail 0"
+  },
+  {
+    "name": "test:save-safety",
+    "exit": 0,
+    "ms": 3924,
+    "tests": "tests 17",
+    "pass": "pass 17",
+    "fail": "fail 0"
+  },
+  {
+    "name": "test:historical-baselines",
+    "exit": 0,
+    "ms": 858,
+    "tests": "tests 1",
+    "pass": "pass 1",
+    "fail": "fail 0"
+  },
+  {
+    "name": "test:current-gates",
+    "exit": 1,
+    "ms": 22491,
+    "tests": "tests 300",
+    "pass": "pass 281",
+    "fail": "fail 19"
+  },
+  {
+    "name": "npm test",
+    "exit": 1,
+    "ms": 55834,
+    "tests": "tests 405",
+    "pass": "pass 367",
+    "fail": "fail 38"
+  },
+  {
+    "name": "vite build",
+    "exit": 0,
+    "ms": 3351,
+    "tests": null,
+    "pass": null,
+    "fail": null
+  }
+]

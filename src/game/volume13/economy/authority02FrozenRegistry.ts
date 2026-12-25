@@ -9750,6 +9750,9 @@ export function sumV13All9Costs(costs: readonly V13All9Cost[]): V13All9Cost {
   return Object.freeze(acc);
 }
 
+const V13_VALID_DAO_IDS = new Set(['DAO-01','DAO-02','DAO-03','DAO-04','DAO-05','DAO-06','DAO-07','DAO-08','DAO-09']);
+const V13_VALID_DOMAIN_IDS = new Set(['DOM-01','DOM-02','DOM-03']);
+
 /**
  * Resolves a canonical productionConfigId to its exact frozen 9-resource cost.
  * Strictly fails closed (returns null) when missing — NEVER defaults to free and NEVER falls back to legacy costs.
@@ -9760,14 +9763,16 @@ export function resolveV13FormalCostByConfigId(productionConfigId: string): V13A
   }
   if (productionConfigId.startsWith('DAO:')) {
     const parts = productionConfigId.split(':');
-    if (parts.length !== 3) return null;
-    const lv = Number(parts[2].replace(/^D/, ''));
+    if (parts.length !== 3 || !V13_VALID_DAO_IDS.has(parts[1])) return null;
+    if (!/^D\d+$/.test(parts[2])) return null;
+    const lv = Number(parts[2].slice(1));
     return V13_A02_DAO_LEVEL_COSTS[lv] ?? null;
   }
   if (productionConfigId.startsWith('BASIC_FUSION:')) {
     const parts = productionConfigId.split(':');
     if (parts.length !== 3) return null;
-    const tier = Number(parts[2].replace(/^T/, ''));
+    if (!/^T[123]$/.test(parts[2])) return null;
+    const tier = Number(parts[2].slice(1));
     return V13_A02_BASIC_FUSION_COSTS[parts[1]]?.[tier] ?? null;
   }
   if (productionConfigId.startsWith('ADV_FUSION:')) {
@@ -9776,7 +9781,8 @@ export function resolveV13FormalCostByConfigId(productionConfigId: string): V13A
   if (productionConfigId.startsWith('AUTHORITY:')) {
     const parts = productionConfigId.split(':');
     if (parts.length !== 3) return null;
-    const lv = Number(parts[2].replace(/^A/, ''));
+    if (!/^A[1-5]$/.test(parts[2])) return null;
+    const lv = Number(parts[2].slice(1));
     return V13_A02_AUTHORITY_COSTS[parts[1]]?.[lv] ?? null;
   }
   if (productionConfigId === 'C_AUTH_UNIFY_CERT') {
@@ -9784,8 +9790,9 @@ export function resolveV13FormalCostByConfigId(productionConfigId: string): V13A
   }
   if (productionConfigId.startsWith('DOMAIN:')) {
     const parts = productionConfigId.split(':');
-    if (parts.length !== 3) return null;
-    const lv = Number(parts[2].replace(/^L/, ''));
+    if (parts.length !== 3 || !V13_VALID_DOMAIN_IDS.has(parts[1])) return null;
+    if (!/^L[1-5]$/.test(parts[2])) return null;
+    const lv = Number(parts[2].slice(1));
     return V13_A02_DOMAIN_LEVEL_COSTS[lv] ?? null;
   }
   if (productionConfigId.startsWith('EQUIPMENT:')) {
@@ -9837,4 +9844,117 @@ export function resolveV13FormalCostByConfigId(productionConfigId: string): V13A
     return V13_A02_ZERO_COST;
   }
   return null;
+}
+
+/**
+ * D202: Exact equality check across all 9 formal resources.
+ */
+export function areV13All9CostsEqual(a: V13All9Cost, b: V13All9Cost): boolean {
+  for (const k of V13_ALL9_RESOURCE_ORDER) {
+    if (a[k] !== b[k]) return false;
+  }
+  return true;
+}
+
+/**
+ * D201: Returns true ONLY for canonical finite paid growth productionConfigIds
+ * registered in AUTHORITY-02 (excludes free actions and unknown/arbitrary keys).
+ */
+export function isCanonicalV13FiniteConfigId(productionConfigId: string): boolean {
+  if (!productionConfigId || V13_A02_FORMAL_FREE_ACTION_IDS.includes(productionConfigId)) {
+    return false;
+  }
+  return resolveV13FormalCostByConfigId(productionConfigId) !== null;
+}
+
+/**
+ * D202: Independently resolves and sums a consecutive ascending batch of canonical
+ * productionConfigIds strictly from AUTHORITY-02 frozen registry (no caller cost override).
+ */
+export function resolveV13FormalBatchCost(
+  batchConfigIds: readonly string[]
+):
+  | { readonly ok: true; readonly totalCost: V13All9Cost; readonly perStepCosts: readonly V13All9Cost[] }
+  | { readonly ok: false; readonly errorCode: string; readonly errorDetail: string } {
+  if (!Array.isArray(batchConfigIds) || batchConfigIds.length === 0) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_INVALID_BATCH_CONFIG',
+      errorDetail: 'batchConfigIds must be a non-empty array',
+    };
+  }
+  const seen = new Set<string>();
+  const perStepCosts: V13All9Cost[] = [];
+  let expectedPrefix: string | null = null;
+  let prevLevel: number | null = null;
+
+  for (const cid of batchConfigIds) {
+    if (typeof cid !== 'string' || !cid) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_INVALID_BATCH_CONFIG',
+        errorDetail: 'batchConfigIds contains empty or non-string entry',
+      };
+    }
+    if (seen.has(cid)) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_DUPLICATE_BATCH_CONFIG_ID',
+        errorDetail: `Duplicate configId in batch: ${cid}`,
+      };
+    }
+    seen.add(cid);
+
+    const parts = cid.split(':');
+    if (parts.length !== 3) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_INVALID_BATCH_CONFIG',
+        errorDetail: `Batch configId must be 3-part leveled ID: ${cid}`,
+      };
+    }
+    const prefix = `${parts[0]}:${parts[1]}`;
+    const levelMatch = /^(?:L|D|T|A|WL)(\d+)$/.exec(parts[2]);
+    if (!levelMatch) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_INVALID_BATCH_CONFIG',
+        errorDetail: `Batch configId level token invalid: ${cid}`,
+      };
+    }
+    const lv = Number(levelMatch[1]);
+    if (expectedPrefix === null) {
+      expectedPrefix = prefix;
+    } else if (prefix !== expectedPrefix) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_BATCH_ENTITY_MISMATCH',
+        errorDetail: `Batch mixes entities: ${expectedPrefix} vs ${prefix}`,
+      };
+    }
+    if (prevLevel !== null && lv !== prevLevel + 1) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_BATCH_NON_CONSECUTIVE_LEVEL',
+        errorDetail: `Batch levels must be strictly consecutive: ${prevLevel} -> ${lv}`,
+      };
+    }
+    prevLevel = lv;
+
+    const stepCost = resolveV13FormalCostByConfigId(cid);
+    if (!stepCost || !isValidV13All9Cost(stepCost)) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_MISSING_FORMAL_COST_CONFIG',
+        errorDetail: `Formal cost missing or invalid for batch step: ${cid}`,
+      };
+    }
+    perStepCosts.push(stepCost);
+  }
+
+  return {
+    ok: true,
+    totalCost: sumV13All9Costs(perStepCosts),
+    perStepCosts,
+  };
 }

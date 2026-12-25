@@ -555,7 +555,9 @@ test('ECON-R1-14 [WP-09/D192]: All 6 frozen tiers (54 / 54 values) reconcile wit
       callChain: 'reconcile.realm',
       reserveCategory: 'MAINLINE_BREAKTHROUGH',
       hostState: host,
-      applyGrowthMutation: () => {},
+      applyGrowthMutation: (draft) => {
+        draft.realmStage = rId;
+      },
     });
     assert.equal(res.ok, true, `${rId}: ${res.errorCode}`);
     state = res.state;
@@ -1029,18 +1031,29 @@ test('ECON-R1-20 [D198 Section 7]: Legacy save migration grants L5/L10 to master
 // ============================================================================
 test('ECON-R1-21 [D199-A]: >1500 transactions trigger compaction while preserving permanent proofs, earliest txId idempotency, 9-resource totals & trusted refunds', () => {
   let { state, host } = makeRichState();
-  const totalTx = 1560;
-  for (let i = 1; i <= totalTx; i++) {
+  // 1. Commit one canonical finite growth item first via real daoService so it gets evicted from the bounded recent ledger
+  const firstFinite = upgradeV13DaoLevel(state, {
+    daoId: 'DAO-01',
+    txId: 'tx_d199a_finite_1',
+    timestamp: 500_000,
+    hostState: host,
+  });
+  assert.equal(firstFinite.ok, true, `finite 1: ${firstFinite.errorCode}`);
+  state = firstFinite.state;
+  const firstFiniteCost = V13_A02_DAO_LEVEL_COSTS[1];
+
+  // 2. Commit 1560 legitimate repeatable transactions (O(1) watermark, no unbounded txId list)
+  const totalRepeatable = 1560;
+  const totalTx = 1 + totalRepeatable;
+  for (let i = 1; i <= totalRepeatable; i++) {
     const r = executeV13Atomic9ResourcePayment(state, {
-      transactionId: `tx_d199a_${i}`,
-      actionId: `D199A_TEST_${i}`,
-      productionConfigId: `TEST_CFG:${i}`,
+      transactionId: `tx_d199a_rep_${i}`,
+      actionId: 'FREE_TECH_6_WORLD_EXCLUSIVE_UNLOCK_EQUIP',
+      productionConfigId: 'FREE_TECH_6_WORLD_EXCLUSIVE_UNLOCK_EQUIP',
       fromLevel: 0,
-      targetLevel: 1,
-      validatedBatchCostAll9: {
-        dao_origin: 1, primal_source: 0, time_crystal: 0, karma_shard: 0,
-        void_essence: 0, true_self_mark: 0, world_heart: 0, transcend_mark: 0, copper: 10,
-      },
+      targetLevel: 0,
+      isRepeatableTransaction: true,
+      repeatableSequence: i,
       timestampMs: 500_000 + i,
       callChain: 'd199a.compactionTest',
       reserveCategory: 'EQUIPMENT_OR_TX',
@@ -1053,24 +1066,22 @@ test('ECON-R1-21 [D199-A]: >1500 transactions trigger compaction while preservin
     host.copper = r.hostCopperAfter!;
   }
 
-  // Recent window capped at V13_FORMAL_PAYMENT_LEDGER_LIMIT (1500)
+  // Recent window capped at V13_FORMAL_PAYMENT_LEDGER_LIMIT (64 under D201)
   assert.equal(state.economicPaymentLedger!.length, V13_FORMAL_PAYMENT_LEDGER_LIMIT);
-  // Archived summary captured the exact 60 evicted transactions
+  // Archived summary captured the exact evicted transactions & preserved firstFiniteCost totals
   assert.equal(state.economicArchivedLedgerSummary!.archivedCount, totalTx - V13_FORMAL_PAYMENT_LEDGER_LIMIT);
-  assert.equal(state.economicArchivedLedgerSummary!.archivedCostTotalsAll9.dao_origin, totalTx - V13_FORMAL_PAYMENT_LEDGER_LIMIT);
-  assert.equal(state.economicArchivedLedgerSummary!.archivedCostTotalsAll9.copper, (totalTx - V13_FORMAL_PAYMENT_LEDGER_LIMIT) * 10);
+  assert.equal(state.economicArchivedLedgerSummary!.archivedCostTotalsAll9.dao_origin, firstFiniteCost.dao_origin);
+  assert.equal(state.economicArchivedLedgerSummary!.archivedCostTotalsAll9.copper, firstFiniteCost.copper);
 
-  // Earliest txId (tx_d199a_1, long evicted from recent window) is STILL strictly idempotent!
-  const dup = executeV13Atomic9ResourcePayment(state, {
-    transactionId: 'tx_d199a_1',
-    actionId: 'D199A_TEST_1',
-    productionConfigId: 'TEST_CFG:1',
+  // Earliest repeatable sequence (seq=1, long evicted from recent window) is STILL strictly idempotent via O(1) watermark!
+  const dupRep = executeV13Atomic9ResourcePayment(state, {
+    transactionId: 'tx_d199a_rep_1',
+    actionId: 'FREE_TECH_6_WORLD_EXCLUSIVE_UNLOCK_EQUIP',
+    productionConfigId: 'FREE_TECH_6_WORLD_EXCLUSIVE_UNLOCK_EQUIP',
     fromLevel: 0,
-    targetLevel: 1,
-    validatedBatchCostAll9: {
-      dao_origin: 1, primal_source: 0, time_crystal: 0, karma_shard: 0,
-      void_essence: 0, true_self_mark: 0, world_heart: 0, transcend_mark: 0, copper: 10,
-    },
+    targetLevel: 0,
+    isRepeatableTransaction: true,
+    repeatableSequence: 1,
     timestampMs: 600_000,
     callChain: 'd199a.compactionTest',
     reserveCategory: 'EQUIPMENT_OR_TX',
@@ -1078,29 +1089,29 @@ test('ECON-R1-21 [D199-A]: >1500 transactions trigger compaction while preservin
     hostState: host,
     applyGrowthMutation: () => {},
   });
-  assert.equal(dup.ok, false);
-  assert.equal(dup.errorCode, 'TX_ERR_DUPLICATE_TX_ID');
+  assert.equal(dupRep.ok, false);
+  assert.equal(dupRep.errorCode, 'TX_ERR_DUPLICATE_TX_ID');
 
   // Earliest permanent growth proof is STILL queryable after compaction!
-  const proofKey = buildV13PermanentProofKey('D199A_TEST_1', 'TEST_CFG:1', 1);
+  const proofKey = buildV13PermanentProofKey('DAO_UPGRADE_DAO-01_D1', 'DAO:DAO-01:D1', 1);
   assert.ok(state.economicPaymentProofIndex?.[proofKey]);
-  const evidence = findV13TrustedPaymentEvidence(state, 'tx_d199a_1');
+  const evidence = findV13TrustedPaymentEvidence(state, 'tx_d199a_finite_1');
   assert.equal(evidence.found, true);
 
   // Trusted refund receipt recorded & prevents duplicate refund
   const ref1 = recordV13TrustedRefundReceipt(state, {
     refundTxId: 'refund_1',
-    originalTransactionId: 'tx_d199a_1',
+    originalTransactionId: 'tx_d199a_finite_1',
     reason: 'VERIFIABLE_ERROR_OVERCHARGE',
-    refundedAll9: { dao_origin: 1, primal_source: 0, time_crystal: 0, karma_shard: 0, void_essence: 0, true_self_mark: 0, world_heart: 0, transcend_mark: 0, copper: 10 },
+    refundedAll9: firstFiniteCost,
     refundedAtMs: 600_010,
   });
   assert.equal(ref1.ok, true);
   const ref2 = recordV13TrustedRefundReceipt(ref1.state, {
     refundTxId: 'refund_1',
-    originalTransactionId: 'tx_d199a_1',
+    originalTransactionId: 'tx_d199a_finite_1',
     reason: 'VERIFIABLE_ERROR_OVERCHARGE',
-    refundedAll9: { dao_origin: 1, primal_source: 0, time_crystal: 0, karma_shard: 0, void_essence: 0, true_self_mark: 0, world_heart: 0, transcend_mark: 0, copper: 10 },
+    refundedAll9: firstFiniteCost,
     refundedAtMs: 600_011,
   });
   assert.equal(ref2.ok, false);

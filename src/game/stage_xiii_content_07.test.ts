@@ -165,12 +165,12 @@ test('C07-003 [D68]: Legacy Stele L1 and L2 upgrades consume real resources and 
   let v13 = structuredClone(routeA.ch6Snapshot);
   const startOrigin = v13.currencies.dao_origin;
   const startMark = v13.currencies.true_self_mark;
-  const steleHost = { ...routeA.host, copper: Math.max(routeA.host.copper, 500_000) };
+  const steleHost = { ...routeA.host, copper: Math.max(routeA.host.copper, 500_000), volume13: v13 };
   const u1 = upgradeCh6LegacyStele(v13, { steleId: 'ST-01', txId: 'tx_d68_st01_l1', timestamp: BASE_TS + 10, hostState: steleHost });
   assert.equal(u1.ok, true, u1.errorDetail ?? '');
   assert.equal(u1.state.trueSelfAndSteles.steleLevels?.['ST-01'], 1);
   assert.ok(u1.state.currencies.dao_origin < startOrigin || u1.state.currencies.true_self_mark < startMark);
-  const u2 = upgradeCh6LegacyStele(u1.state, { steleId: 'ST-01', txId: 'tx_d68_st01_l2', timestamp: BASE_TS + 11, hostState: { ...steleHost, copper: u1.steleResult?.hostCopperAfter ?? steleHost.copper } });
+  const u2 = upgradeCh6LegacyStele(u1.state, { steleId: 'ST-01', txId: 'tx_d68_st01_l2', timestamp: BASE_TS + 11, hostState: { ...steleHost, copper: u1.steleResult?.hostCopperAfter ?? steleHost.copper, volume13: u1.state } });
   assert.equal(u2.ok, true, u2.errorDetail ?? '');
   assert.equal(u2.state.trueSelfAndSteles.steleLevels?.['ST-01'], 2);
   const hostWithStele: GameState = { ...routeA.host, volume13: u2.state };
@@ -182,14 +182,16 @@ test('C07-003 [D68]: Legacy Stele L1 and L2 upgrades consume real resources and 
 test('C07-004 [D68]: Stele resonance bonus feeds directly into Ch7 combat player panel', () => {
   const panelNoStele = buildCh7CombatPlayerPanel(routeA.ch6Snapshot, routeA.host);
   let withStele = structuredClone(routeA.ch6Snapshot);
-  let resHost = { ...routeA.host, copper: Math.max(routeA.host.copper, 500_000) };
+  let resHost = { ...routeA.host, copper: Math.max(routeA.host.copper, 500_000), volume13: withStele };
   for (const sid of ['ST-01', 'ST-02', 'ST-03']) {
     const r = upgradeCh6LegacyStele(withStele, { steleId: sid, txId: `tx_d68_res_${sid}`, timestamp: BASE_TS + 20, hostState: resHost });
     assert.equal(r.ok, true);
     withStele = r.state;
-    if (r.steleResult && r.steleResult.hostCopperAfter !== null) {
-      resHost = { ...resHost, copper: r.steleResult.hostCopperAfter };
-    }
+    resHost = {
+      ...resHost,
+      copper: r.steleResult && r.steleResult.hostCopperAfter !== null ? r.steleResult.hostCopperAfter : resHost.copper,
+      volume13: withStele,
+    };
   }
   const panelWithStele = buildCh7CombatPlayerPanel(withStele, { ...routeA.host, volume13: withStele });
   assert.ok(panelWithStele.steleResonanceBonusPct > panelNoStele.steleResonanceBonusPct);

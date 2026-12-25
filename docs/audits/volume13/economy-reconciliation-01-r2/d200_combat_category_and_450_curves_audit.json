@@ -1,0 +1,42 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2",
+  "gate": "WP-00/D200",
+  "authority": "XIII-COMBAT-PROGRESSION-AUTHORITY-01 + D198-B-R1",
+  "coefficients": {
+    "basic": 0.025,
+    "secret": 0.025,
+    "ultimate": 0.06
+  },
+  "coreRemoved": true,
+  "unknownCategoryFailClosed": true,
+  "techniqueCurve": [
+    0,
+    0.3,
+    0.5,
+    0.7,
+    0.85,
+    1
+  ],
+  "skillCurve": [
+    0,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.78,
+    0.86,
+    0.93,
+    1
+  ],
+  "totalEntities": 63,
+  "totalCurvePoints": 450,
+  "allMonotonic": true,
+  "allMaxExact": true,
+  "skillsByCategory": {
+    "basic": 9,
+    "secret": 9,
+    "ultimate": 9
+  }
+}

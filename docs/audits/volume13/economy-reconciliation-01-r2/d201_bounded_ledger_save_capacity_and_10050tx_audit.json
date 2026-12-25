@@ -1,0 +1,74 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2",
+  "gate": "WP-01/D201",
+  "ledgerWindowLimit": 32,
+  "hardCeilingBytes": 262144,
+  "repeatable10050Snapshots": [
+    {
+      "txCount": 100,
+      "volume13Bytes": 48816,
+      "hardCeilingBytes": 262144,
+      "underHardCeiling": true,
+      "ledgerLength": 32,
+      "archivedCount": 68,
+      "committedTxIdsLength": 0,
+      "watermarkLastSeq": 100,
+      "watermarkTotalCommitted": 100,
+      "cloneMs": 0.175,
+      "serializeMs": 0.068,
+      "parseMs": 0.102
+    },
+    {
+      "txCount": 1000,
+      "volume13Bytes": 101795,
+      "hardCeilingBytes": 262144,
+      "underHardCeiling": true,
+      "ledgerLength": 32,
+      "archivedCount": 968,
+      "committedTxIdsLength": 0,
+      "watermarkLastSeq": 1000,
+      "watermarkTotalCommitted": 1000,
+      "cloneMs": 0.434,
+      "serializeMs": 0.137,
+      "parseMs": 0.199
+    },
+    {
+      "txCount": 5000,
+      "volume13Bytes": 102433,
+      "hardCeilingBytes": 262144,
+      "underHardCeiling": true,
+      "ledgerLength": 32,
+      "archivedCount": 4968,
+      "committedTxIdsLength": 0,
+      "watermarkLastSeq": 5000,
+      "watermarkTotalCommitted": 5000,
+      "cloneMs": 0.381,
+      "serializeMs": 0.143,
+      "parseMs": 0.223
+    },
+    {
+      "txCount": 10050,
+      "volume13Bytes": 102605,
+      "hardCeilingBytes": 262144,
+      "underHardCeiling": true,
+      "ledgerLength": 32,
+      "archivedCount": 10018,
+      "committedTxIdsLength": 0,
+      "watermarkLastSeq": 10050,
+      "watermarkTotalCommitted": 10050,
+      "cloneMs": 0.668,
+      "serializeMs": 0.209,
+      "parseMs": 0.239
+    }
+  ],
+  "replayRejections": {
+    "earliestRejected": true,
+    "earliestCode": "TX_ERR_DUPLICATE_TX_ID",
+    "middleRejected": true,
+    "middleCode": "TX_ERR_DUPLICATE_TX_ID",
+    "recentRejected": true,
+    "recentCode": "TX_ERR_DUPLICATE_TX_ID"
+  },
+  "o1PlateauVerified": false,
+  "integrityValidAfter10050": true
+}

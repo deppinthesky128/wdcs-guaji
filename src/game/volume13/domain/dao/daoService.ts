@@ -25,7 +25,7 @@ import {
   V13_A02_DAO_LEVEL_COSTS,
   V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
 } from '../../economy/authority02FrozenRegistry';
-import { V13_FORMAL_PAYMENT_LEDGER_LIMIT } from '../../economy/atomicPaymentService';
+import { appendV13BoundedLedgerAndProof } from '../../economy/atomicPaymentService';
 
 export interface V13DaoOpResult {
   ok: boolean;
@@ -219,8 +219,7 @@ export function upgradeV13DaoLevel(
       applyStateMutation: (draft) => {
         draft.daosAndFusions.daoLevels[req.daoId] = nextLevel;
         draft.economicAuthorityVersion = V13_FORMAL_ECONOMIC_AUTHORITY_VERSION;
-        const ledger = draft.economicPaymentLedger ?? [];
-        ledger.push({
+        appendV13BoundedLedgerAndProof(draft, {
           transactionId: req.txId,
           timestampMs: req.timestamp,
           saveSlotId: 'active',
@@ -245,7 +244,6 @@ export function upgradeV13DaoLevel(
           callChain: 'daoService.upgradeV13DaoLevel',
           authorityVersion: V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
         });
-        draft.economicPaymentLedger = ledger.slice(-V13_FORMAL_PAYMENT_LEDGER_LIMIT);
       },
     },
     req.persistenceAdapter,

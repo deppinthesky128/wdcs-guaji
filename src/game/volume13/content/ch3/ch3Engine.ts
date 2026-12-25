@@ -859,11 +859,14 @@ export function attemptCh3BreakthroughT03(
   req: {
     txId: string;
     timestamp: number;
-    hostCopperBalance: number;
+    hostCopperBalance?: number;
+    hostState?: GameState;
     persistenceAdapter?: V13PersistenceAdapter;
   }
-): Ch3ActionResult & { readonly copperDeducted?: number } {
-  const hostState = { copper: req.hostCopperBalance, volume13: state } as unknown as GameState;
+): Ch3ActionResult & { readonly copperDeducted?: number; readonly remainingHostCopper?: number } {
+  const hostState: GameState = req.hostState
+    ? { ...req.hostState, volume13: state }
+    : ({ copper: req.hostCopperBalance ?? 0, saveVersion: 13, realmIndex: 0, volume13: state } as unknown as GameState);
   const bt = executeV13Breakthrough(hostState, {
     targetStage: 'T03',
     txId: req.txId,
@@ -875,6 +878,7 @@ export function attemptCh3BreakthroughT03(
     errorDetail: bt.errorDetail,
     state: bt.volume13State ?? state,
     copperDeducted: bt.copperDeducted,
+    remainingHostCopper: bt.ok ? hostState.copper : (req.hostState?.copper ?? req.hostCopperBalance),
     summary: bt.ok ? '成功突破至 T03「超脱二重·断因」' : undefined,
   };
 }
@@ -1063,11 +1067,14 @@ export function attemptCh3BreakthroughT04(
   req: {
     txId: string;
     timestamp: number;
-    hostCopperBalance: number;
+    hostCopperBalance?: number;
+    hostState?: GameState;
     persistenceAdapter?: V13PersistenceAdapter;
   }
-): Ch3ActionResult & { readonly copperDeducted?: number } {
-  const hostState = { copper: req.hostCopperBalance, volume13: state } as unknown as GameState;
+): Ch3ActionResult & { readonly copperDeducted?: number; readonly remainingHostCopper?: number } {
+  const hostState: GameState = req.hostState
+    ? { ...req.hostState, volume13: state }
+    : ({ copper: req.hostCopperBalance ?? 0, saveVersion: 13, realmIndex: 0, volume13: state } as unknown as GameState);
   const bt = executeV13Breakthrough(hostState, {
     targetStage: 'T04',
     txId: req.txId,
@@ -1079,6 +1086,7 @@ export function attemptCh3BreakthroughT04(
     errorDetail: bt.errorDetail,
     state: bt.volume13State ?? state,
     copperDeducted: bt.copperDeducted,
+    remainingHostCopper: bt.ok ? hostState.copper : (req.hostState?.copper ?? req.hostCopperBalance),
     summary: bt.ok ? '成功突破至 T04「超脱三重·逆岁」' : undefined,
   };
 }

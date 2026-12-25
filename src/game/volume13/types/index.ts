@@ -680,17 +680,21 @@ export interface Volume13State {
     unlockedSkillIds?: string[];
     worldExclusiveUnlockedIds?: string[];
   };
+  /** D202: Real V13 crafted/owned equipment registry mutated atomically by craftV13Equipment */
+  craftedEquipmentIds?: string[];
   /** WP-01 / D184: Formal economic authority version stamp */
   economicAuthorityVersion?: 'XIII-ECONOMY-AUTHORITY-02';
-  /** WP-02 / D185 / D199-A: Recent full traceable 9-resource formal payment ledger window */
+  /** WP-02 / D185 / D199-A / D201: Bounded recent full traceable 9-resource formal payment ledger window */
   economicPaymentLedger?: V13FormalPaymentLedgerEntry[];
-  /** D199-A: Permanent growth payment proof index (never evicted by window compaction) */
+  /** D199-A / D201: Bounded finite canonical permanent growth payment proof index (never evicted by window compaction) */
   economicPaymentProofIndex?: Record<string, V13PermanentPaymentProofEntry>;
-  /** D199-A: Archived historical ledger summary preserving totals and earliest tx range */
+  /** D199-A / D201: Archived historical ledger summary preserving totals and earliest tx range */
   economicArchivedLedgerSummary?: V13ArchivedLedgerSummary;
-  /** D199-A: Persistent committed transaction ID deduplication index across compaction */
+  /** D201: O(1) persistent monotonic watermark for legitimate repeatable payment deduplication */
+  economicRepeatableWatermark?: V13RepeatablePaymentWatermark;
+  /** @deprecated Legacy field retained read-only for backward compatibility; D201 never appends unbounded IDs */
   economicCommittedTxIds?: string[];
-  /** D199-A: Trusted refund receipts preventing double-refund before or after compaction */
+  /** D199-A / D201: Trusted refund receipts preventing double-refund before or after compaction */
   economicTrustedRefundReceipts?: Record<string, V13TrustedRefundReceipt>;
   /** WP-06 / D189: Idempotent XIII-ECONOMY-AUTHORITY-02 migration & trusted refund record */
   economicAuthorityMigrationRecord?: V13EconomicAuthorityMigrationRecord;
@@ -824,8 +828,21 @@ export interface V13PersistResponse {
 export interface V13PersistenceAdapter {
   /** Optional pre-write revision read for stale-snapshot conflict detection */
   readCurrentRevision?: () => { ok: boolean; revision?: number; error?: string };
-  /** Single-record atomic write */
+  /** D205: Optional pre-write host snapshot check (saveSlotId, host saveVersion, v13 stateRevision) */
+  readCurrentHostSnapshot?: () => {
+    ok: boolean;
+    slotId?: string;
+    saveSlotId?: string;
+    hostRevision?: number;
+    hostVersion?: number;
+    v13Revision?: number;
+    copper?: number;
+    error?: string;
+  };
+  /** Single-record atomic write (Volume13State only; legacy fallback) */
   persist: (candidate: Volume13State) => V13PersistResponse;
+  /** D205: Unified atomic host+V13 commit unit (copper + volume13 + slot + revisions + ledger together) */
+  persistHostState?: (candidateHost: unknown) => V13PersistResponse;
   /** Optional post-failure confirmation read for COMMIT_UNKNOWN recovery */
   confirmCommitted?: (txId: string) => { ok: boolean; committed?: boolean; state?: Volume13State; error?: string };
 }
@@ -958,16 +975,18 @@ export interface V13FormalPaymentLedgerEntry {
 }
 
 export interface V13PermanentPaymentProofEntry {
-  readonly proofKey: string;
   readonly transactionId: string;
-  readonly actionId: string;
-  readonly productionConfigId: string;
-  readonly fromLevel: number | string;
-  readonly targetLevel: number | string;
-  readonly costAll9: V13All9BalancesSnapshot;
+  readonly costVec9?: readonly [number, number, number, number, number, number, number, number, number];
   readonly timestampMs: number;
   readonly stateRevision: number;
-  readonly authorityVersion: 'XIII-ECONOMY-AUTHORITY-02';
+  /** Optional legacy/verbose fields retained for backward compatibility with R1 saves */
+  readonly proofKey?: string;
+  readonly actionId?: string;
+  readonly productionConfigId?: string;
+  readonly fromLevel?: number | string;
+  readonly targetLevel?: number | string;
+  readonly costAll9?: V13All9BalancesSnapshot;
+  readonly authorityVersion?: 'XIII-ECONOMY-AUTHORITY-02';
 }
 
 export interface V13ArchivedLedgerSummary {
@@ -979,12 +998,25 @@ export interface V13ArchivedLedgerSummary {
   readonly archivedCostTotalsAll9: V13All9BalancesSnapshot;
 }
 
+export interface V13RepeatablePaymentWatermark {
+  readonly lastSequenceId: number;
+  readonly totalCommittedCount: number;
+  readonly lastTransactionId: string | null;
+  readonly lastTimestampMs: number | null;
+  /** Bounded recent repeatable txIds (max 64) for O(1) memory protection */
+  readonly recentTransactionIds?: readonly string[];
+}
+
 export interface V13TrustedRefundReceipt {
   readonly originalTransactionId: string;
   readonly refundTxId: string;
   readonly refundedAtMs: number;
   readonly refundedAll9: V13All9BalancesSnapshot;
   readonly reason: string;
+  readonly productionConfigId?: string;
+  readonly fromLevel?: number | string;
+  readonly targetLevel?: number | string;
+  readonly originalCostAll9?: V13All9BalancesSnapshot;
 }
 
 export interface V13EconomicAuthorityMigrationRecord {

@@ -1,0 +1,118 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2",
+  "gate": "WP-05/D204",
+  "distServed": true,
+  "viewportsTested": 6,
+  "viewportResults": [
+    {
+      "name": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "primary": true,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "horizontalOverflow": false,
+      "bodyTextLen": 380,
+      "buttonCount": 1,
+      "storageKeysBeforeCount": 1,
+      "storageKeysAfterCount": 1,
+      "reloadStatePreserved": true,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "name": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "primary": true,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "horizontalOverflow": false,
+      "bodyTextLen": 380,
+      "buttonCount": 1,
+      "storageKeysBeforeCount": 1,
+      "storageKeysAfterCount": 1,
+      "reloadStatePreserved": true,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "name": "desktop_1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "primary": false,
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "horizontalOverflow": false,
+      "bodyTextLen": 380,
+      "buttonCount": 1,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "name": "laptop_1280x720",
+      "width": 1280,
+      "height": 720,
+      "primary": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "horizontalOverflow": false,
+      "bodyTextLen": 380,
+      "buttonCount": 1,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "name": "tablet_768x1024",
+      "width": 768,
+      "height": 1024,
+      "primary": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "horizontalOverflow": false,
+      "bodyTextLen": 380,
+      "buttonCount": 1,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "name": "mobile_360x800",
+      "width": 360,
+      "height": 800,
+      "primary": false,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "horizontalOverflow": false,
+      "bodyTextLen": 380,
+      "buttonCount": 1,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    }
+  ],
+  "clickTimelineCount": 2,
+  "clickTimeline": [
+    {
+      "vp": "desktop_1440x900",
+      "ts": 1798195840881,
+      "action": "click_nav_or_panel",
+      "label": "在存档 1 新建存档"
+    },
+    {
+      "vp": "mobile_390x844",
+      "ts": 1798195847327,
+      "action": "click_nav_or_panel",
+      "label": "在存档 1 新建存档"
+    }
+  ],
+  "totalConsoleErrors": 0,
+  "totalPageErrors": 0,
+  "screenshots": [
+    "desktop_1440x900_after_interaction.png",
+    "desktop_1440x900_after_reload.png",
+    "desktop_1440x900_initial.png",
+    "mobile_390x844_after_interaction.png",
+    "mobile_390x844_after_reload.png",
+    "mobile_390x844_initial.png"
+  ],
+  "pass": true
+}

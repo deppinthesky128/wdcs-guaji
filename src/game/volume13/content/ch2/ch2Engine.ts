@@ -1092,14 +1092,19 @@ export function attemptCh2BreakthroughT02(
   req: {
     txId: string;
     timestamp: number;
-    hostCopperBalance: number;
+    hostCopperBalance?: number;
+    hostState?: GameState;
     persistenceAdapter?: V13PersistenceAdapter;
   }
-): Ch2ActionResult & { readonly copperDeducted?: number } {
-  const hostState = {
-    copper: req.hostCopperBalance,
-    volume13: state,
-  } as unknown as GameState;
+): Ch2ActionResult & { readonly copperDeducted?: number; readonly remainingHostCopper?: number } {
+  const hostState: GameState = req.hostState
+    ? { ...req.hostState, volume13: state }
+    : ({
+        copper: req.hostCopperBalance ?? 0,
+        saveVersion: 13,
+        realmIndex: 0,
+        volume13: state,
+      } as unknown as GameState);
   const bt = executeV13Breakthrough(hostState, {
     targetStage: 'T02',
     txId: req.txId,
@@ -1111,6 +1116,7 @@ export function attemptCh2BreakthroughT02(
     errorDetail: bt.errorDetail,
     state: bt.volume13State ?? state,
     copperDeducted: bt.copperDeducted,
+    remainingHostCopper: bt.ok ? hostState.copper : (req.hostState?.copper ?? req.hostCopperBalance),
     summary: bt.ok ? '成功突破至 T02「超脱入门·前期」' : undefined,
   };
 }
