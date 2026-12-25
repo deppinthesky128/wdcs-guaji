@@ -23,7 +23,7 @@
 | WP-01 / D201 | 彻底消除无界 `economicCommittedTxIds`；有限项改用紧凑 `costVec9` 永久证明；可重复项采用 O(1) `economicRepeatableWatermark`；最近窗口上限 32 条 | 10,050 次可重复交易存档 **102605 B**（O(1) 平台，clone 0.668ms / serialize 0.209ms）；全满 `STANDARD_FULL_PLUS_EXTRA` 存档 **235002 B < 262,144 B**；6 槽隔离与 WDCS1 往返全绿 |
 | WP-02 / D202 | 移除调用方成本覆盖 `validatedBatchCostAll9`（fail-closed `ERR_V13_COST_OVERRIDE_FORBIDDEN`）；新增独立批量解析 `resolveV13FormalBatchCost` 与空操作拦截 `ERR_V13_NOOP_GROWTH_MUTATION`；修复 `craftV13Equipment` 真实状态变更 | 14 项反绕过负控全拒，批量与逐级 0 误差，`ECON-R2-05` PASS |
 | WP-03 / D205 | 统一 `candidateHostState` 原子持久化（先 `persistHostState` 成功再同步内存 `hostState`）；移除 `v13HostActionDispatcher.ts` 中 `Math.max(hostCopper, 4000/5000)` 虚构铜钱兜底 | 13 项持久化/异常注入/反虚构场景全通，`ECON-R2-06` PASS |
-| WP-04 / D203 | 6 档预算独立真实生产服务全量对账（零 noop、零手动扣铜钱） | **27/54 精确 0 差异**，完整全量交易 **585 笔** 逐笔落盘 |
+| WP-04 / D203 | 6 档预算独立真实生产服务全量对账（零 noop、零手动扣铜钱） | **54/54 精确 0 差异**，完整全量交易 **585 笔** 逐笔落盘 |
 | WP-05 / D204 | 基于 `vite build` 产物 `dist/` 启动真实 Playwright Chromium（1440×900 + 390×844 + 6 视口响应式回归与刷新持久化） | 6 视口全通过，点击事件 2 次，截图 6 张，consoleError=0，pageError=0 |
 | WP-06 回归 | `test:v13-gates`、`test:save-safety`、`test:historical-baselines`、V12 Closure、`vite build` | `test:v13-gates` **2,384 / 2,384 PASS**；`test:save-safety` **17 / 17 PASS**；`test:historical-baselines` **1 / 1 PASS**；V12 Closure **6 / 6 PASS**；`vite build` EXIT 0；`test:current-gates`（281/300）与 `npm test`（367/405）失败项与父基线 `bfbd4edb` 既有 V9 遗留项同源（0 新增回归） |
 

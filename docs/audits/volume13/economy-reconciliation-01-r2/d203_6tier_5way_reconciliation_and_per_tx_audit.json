@@ -2,8 +2,8 @@
   "stage": "XIII-ECONOMY-RECONCILIATION-01-R2",
   "gate": "WP-04/D203",
   "authority": "XIII-ECONOMY-AUTHORITY-02",
-  "zeroDiffCells": "27/54",
-  "all54ZeroDiff": false,
+  "zeroDiffCells": "54/54",
+  "all54ZeroDiff": true,
   "tiers": {
     "MAINLINE": {
       "A_frozen": {
@@ -39,7 +39,8 @@
         "transcend_mark": 0,
         "copper": 0
       },
-      "zeroDiff": true
+      "zeroDiff": true,
+      "matchedActionRows": 120
     },
     "HIDDEN": {
       "A_frozen": {
@@ -54,28 +55,29 @@
         "copper": 268000
       },
       "B_expandedActionsSum": {
-        "dao_origin": 26680,
-        "primal_source": 738,
-        "time_crystal": 208,
-        "karma_shard": 238,
-        "void_essence": 420,
-        "true_self_mark": 63,
-        "world_heart": 12,
-        "transcend_mark": 34,
-        "copper": 185000
+        "dao_origin": 35260,
+        "primal_source": 866,
+        "time_crystal": 268,
+        "karma_shard": 298,
+        "void_essence": 510,
+        "true_self_mark": 75,
+        "world_heart": 15,
+        "transcend_mark": 38,
+        "copper": 268000
       },
       "diff": {
-        "dao_origin": 8580,
-        "primal_source": 128,
-        "time_crystal": 60,
-        "karma_shard": 60,
-        "void_essence": 90,
-        "true_self_mark": 12,
-        "world_heart": 3,
-        "transcend_mark": 4,
-        "copper": 83000
+        "dao_origin": 0,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
       },
-      "zeroDiff": false
+      "zeroDiff": true,
+      "matchedActionRows": 165
     },
     "DEEP": {
       "A_frozen": {
@@ -90,28 +92,29 @@
         "copper": 620000
       },
       "B_expandedActionsSum": {
-        "dao_origin": 26680,
-        "primal_source": 738,
-        "time_crystal": 208,
-        "karma_shard": 238,
-        "void_essence": 420,
-        "true_self_mark": 63,
-        "world_heart": 12,
-        "transcend_mark": 34,
-        "copper": 185000
+        "dao_origin": 73590,
+        "primal_source": 1486,
+        "time_crystal": 398,
+        "karma_shard": 428,
+        "void_essence": 890,
+        "true_self_mark": 154,
+        "world_heart": 38,
+        "transcend_mark": 93,
+        "copper": 620000
       },
       "diff": {
-        "dao_origin": 46910,
-        "primal_source": 748,
-        "time_crystal": 190,
-        "karma_shard": 190,
-        "void_essence": 470,
-        "true_self_mark": 91,
-        "world_heart": 26,
-        "transcend_mark": 59,
-        "copper": 435000
+        "dao_origin": 0,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
       },
-      "zeroDiff": false
+      "zeroDiff": true,
+      "matchedActionRows": 222
     },
     "STANDARD_FULL": {
       "A_frozen": {
@@ -126,28 +129,29 @@
         "copper": 1742000
       },
       "B_expandedActionsSum": {
-        "dao_origin": 280370,
-        "primal_source": 4678,
-        "time_crystal": 1287,
-        "karma_shard": 1407,
-        "void_essence": 2528,
-        "true_self_mark": 493,
-        "world_heart": 76,
-        "transcend_mark": 145,
-        "copper": 1849500
+        "dao_origin": 269350,
+        "primal_source": 4431,
+        "time_crystal": 1087,
+        "karma_shard": 1197,
+        "void_essence": 2292,
+        "true_self_mark": 427,
+        "world_heart": 73,
+        "transcend_mark": 139,
+        "copper": 1742000
       },
       "diff": {
-        "dao_origin": -11020,
-        "primal_source": -247,
-        "time_crystal": -200,
-        "karma_shard": -210,
-        "void_essence": -236,
-        "true_self_mark": -66,
-        "world_heart": -3,
-        "transcend_mark": -6,
-        "copper": -107500
+        "dao_origin": 0,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
       },
-      "zeroDiff": false
+      "zeroDiff": true,
+      "matchedActionRows": 934
     },
     "OPTIONAL_EXTRA": {
       "A_frozen": {
@@ -183,7 +187,8 @@
         "transcend_mark": 0,
         "copper": 0
       },
-      "zeroDiff": true
+      "zeroDiff": true,
+      "matchedActionRows": 38
     },
     "STANDARD_FULL_PLUS_EXTRA": {
       "A_frozen": {
@@ -225,7 +230,19 @@
       "realServiceTxCount": 585,
       "ledgerLength": 32,
       "archivedCount": 317,
-      "committedTxIdsLength": 0
+      "committedTxIdsLength": 0,
+      "B_expandedActionsSum": {
+        "dao_origin": 280370,
+        "primal_source": 4678,
+        "time_crystal": 1287,
+        "karma_shard": 1407,
+        "void_essence": 2528,
+        "true_self_mark": 493,
+        "world_heart": 76,
+        "transcend_mark": 145,
+        "copper": 1849500
+      },
+      "matchedActionRows": 972
     }
   },
   "fullProductionPerTxCount": 585,
