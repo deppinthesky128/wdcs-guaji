@@ -1,0 +1,11 @@
+{
+  "gate": "D199-A",
+  "recentLedgerWindowLimit": 1500,
+  "compactionStressTestTxCount": 1560,
+  "archivedCountVerified": 60,
+  "earliestTxIdIdempotencyPreserved": true,
+  "earliestPermanentProofQueryable": true,
+  "trustedRefundReceiptIdempotent": true,
+  "corruptLedgerFailClosedRejected": true,
+  "pass": true
+}

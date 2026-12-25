@@ -953,9 +953,10 @@ test('C05-029 [WP-00D/D52]: Legacy save with AUTH-02 beforeQual=4, beforeLevel=4
   assert.equal(rec.migrated, true);
   assert.equal(rec.state.authoritiesAndProofs.qualifiedAuthorityTiers?.['AUTH-02'], 2);
   assert.equal(rec.state.authoritiesAndProofs.authorityLevels['AUTH-02'], 3);
-  assert.equal(rec.state.currencies.dao_origin - beforeOrigin, 650);
-  assert.equal(rec.state.currencies.primal_source - beforePrimal, 14);
-  assert.equal(rec.state.currencies.karma_shard - beforeKarma, 10);
+  // AUTHORITY-02 AUTH-02 A4 frozen cost: 400 dao_origin / 3 primal_source / 3 karma_shard
+  assert.equal(rec.state.currencies.dao_origin - beforeOrigin, 400);
+  assert.equal(rec.state.currencies.primal_source - beforePrimal, 3);
+  assert.equal(rec.state.currencies.karma_shard - beforeKarma, 3);
 });
 
 test('C05-030 [WP-00D/D52]: Replaying D44 reconciliation produces zero duplicate refund (strict idempotency)', () => {
@@ -1441,8 +1442,10 @@ test('C05-074 [WP-05]: AUTH-05 can be legally upgraded from A1 -> A2 -> A3 -> A4
   let s = structuredClone(ch5Std.v13);
   s.currencies.dao_origin += 5000;
   s.currencies.primal_source += 200;
+  s.currencies.time_crystal += 200;
   s.currencies.void_essence += 200;
   s.currencies.karma_shard += 200;
+  s.currencies.true_self_mark += 50;
   let ts = NOW + 720_000;
   for (let target = 1; target <= 4; target++) {
     const u = upgradeV13AuthorityLevel(s, { authorityId: 'AUTH-05', txId: `tx_c5_a5_up_${target}`, timestamp: ts++ });

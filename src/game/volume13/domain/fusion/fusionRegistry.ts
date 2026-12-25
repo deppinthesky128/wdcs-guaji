@@ -6,6 +6,12 @@
 import { V13Registry } from '../../registry';
 import { V13_DAO_MAP } from '../dao/daoRegistry';
 import type { V13Currencies, V13FusionResearchTier } from '../../types';
+import {
+  V13_A02_ADVANCED_FUSION_COSTS,
+  V13_A02_BASIC_FUSION_COSTS,
+  toV13CurrencyBagFromAll9,
+  type V13All9Cost,
+} from '../../economy/authority02FrozenRegistry';
 
 export interface V13BasicFusionContract {
   readonly fusionId: string;
@@ -45,9 +51,9 @@ export const V13_BASIC_FUSIONS: readonly V13BasicFusionContract[] = Object.freez
       name: `${V13_DAO_MAP[a]?.shortName ?? a}·${V13_DAO_MAP[b]?.shortName ?? b}融合`,
       tierMinDaoLevels: Object.freeze({ 1: 3, 2: 5, 3: 8 }),
       tierCosts: Object.freeze({
-        1: Object.freeze({ dao_origin: 120 }),
-        2: Object.freeze({ dao_origin: 240, primal_source: 4 }),
-        3: Object.freeze({ dao_origin: 400, primal_source: 8 }),
+        1: Object.freeze(toV13CurrencyBagFromAll9(V13_A02_BASIC_FUSION_COSTS[f.id][1])),
+        2: Object.freeze(toV13CurrencyBagFromAll9(V13_A02_BASIC_FUSION_COSTS[f.id][2])),
+        3: Object.freeze(toV13CurrencyBagFromAll9(V13_A02_BASIC_FUSION_COSTS[f.id][3])),
       }),
     });
   })
@@ -74,10 +80,18 @@ export const V13_ADVANCED_FUSIONS: readonly V13AdvancedFusionContract[] = Object
       unlockDaoLevel: 7,
       unlockMap: 'XIII-16',
       requiresT12: false,
-      cost: Object.freeze({ dao_origin: 500, primal_source: 10 }),
+      cost: Object.freeze(toV13CurrencyBagFromAll9(V13_A02_ADVANCED_FUSION_COSTS[af.id])),
     });
   })
 );
+
+export function getV13BasicFusionCostAll9(fusionId: string, tier: 1 | 2 | 3): V13All9Cost | null {
+  return V13_A02_BASIC_FUSION_COSTS[fusionId]?.[tier] ?? null;
+}
+
+export function getV13AdvancedFusionCostAll9(fusionId: string): V13All9Cost | null {
+  return V13_A02_ADVANCED_FUSION_COSTS[fusionId] ?? null;
+}
 
 export const V13_ADVANCED_FUSION_MAP: Readonly<Record<string, V13AdvancedFusionContract>> = Object.freeze(
   Object.fromEntries(V13_ADVANCED_FUSIONS.map((f) => [f.fusionId, f]))

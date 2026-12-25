@@ -7,6 +7,11 @@
  */
 
 import type { V13AuthorityLevel, V13Currencies, V13PermissionLevel } from '../../types';
+import {
+  V13_A02_AUTHORITY_COSTS,
+  toV13CurrencyBagFromAll9,
+  type V13All9Cost,
+} from '../../economy/authority02FrozenRegistry';
 
 export interface V13AuthorityContract {
   readonly authorityId: 'AUTH-01' | 'AUTH-02' | 'AUTH-03' | 'AUTH-04' | 'AUTH-05' | 'AUTH-06' | 'AUTH-07';
@@ -26,14 +31,24 @@ export interface V13AuthorityContract {
 export const V13_UNIFICATION_CERT_TX_EVENT_ID = 'C_AUTH_UNIFY_CERT' as const;
 export const V13_UNIFICATION_CERT_TRANSCEND_MARK_COST = 14 as const;
 
-function buildAuthUpgradeCosts(secKey: keyof V13Currencies): Readonly<Record<Exclude<V13AuthorityLevel, 0>, Partial<V13Currencies>>> {
+function buildAuthUpgradeCosts(
+  authorityId: 'AUTH-01' | 'AUTH-02' | 'AUTH-03' | 'AUTH-04' | 'AUTH-05' | 'AUTH-06' | 'AUTH-07'
+): Readonly<Record<Exclude<V13AuthorityLevel, 0>, Partial<V13Currencies>>> {
+  const byLv = V13_A02_AUTHORITY_COSTS[authorityId];
   return Object.freeze({
-    1: Object.freeze({ dao_origin: 180, primal_source: 4 }),
-    2: Object.freeze({ dao_origin: 300, primal_source: 6, [secKey]: 4 }),
-    3: Object.freeze({ dao_origin: 450, primal_source: 10, [secKey]: 6 }),
-    4: Object.freeze({ dao_origin: 650, primal_source: 14, [secKey]: 10 }), // ZERO transcend_mark!
-    5: Object.freeze({ dao_origin: 1200, primal_source: 24, transcend_mark: 3 }), // Post-T12 only
+    1: Object.freeze(toV13CurrencyBagFromAll9(byLv[1])),
+    2: Object.freeze(toV13CurrencyBagFromAll9(byLv[2])),
+    3: Object.freeze(toV13CurrencyBagFromAll9(byLv[3])),
+    4: Object.freeze(toV13CurrencyBagFromAll9(byLv[4])), // ZERO transcend_mark!
+    5: Object.freeze(toV13CurrencyBagFromAll9(byLv[5])), // Post-T12 only, 3 transcend_mark (CONF-05 / D15)
   });
+}
+
+export function getV13AuthorityUpgradeCostAll9(
+  authorityId: string,
+  targetLevel: Exclude<V13AuthorityLevel, 0>
+): V13All9Cost | null {
+  return V13_A02_AUTHORITY_COSTS[authorityId]?.[targetLevel] ?? null;
 }
 
 export const V13_SEVEN_AUTHORITIES: readonly V13AuthorityContract[] = Object.freeze([
@@ -49,7 +64,7 @@ export const V13_SEVEN_AUTHORITIES: readonly V13AuthorityContract[] = Object.fre
     earlyA1ToA4TranscendMarkCost: 0,
     unificationCertShareTranscendMark: 2,
     a5DerivationDesc: '斩道·超脱：破除规则封锁后附加真实破甲窗口',
-    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('void_essence'),
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('AUTH-01'),
   },
   {
     authorityId: 'AUTH-02',
@@ -63,7 +78,7 @@ export const V13_SEVEN_AUTHORITIES: readonly V13AuthorityContract[] = Object.fre
     earlyA1ToA4TranscendMarkCost: 0,
     unificationCertShareTranscendMark: 2,
     a5DerivationDesc: '断因·超脱：清除因果反噬并反弹一次规则标记',
-    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('karma_shard'),
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('AUTH-02'),
   },
   {
     authorityId: 'AUTH-03',
@@ -77,7 +92,7 @@ export const V13_SEVEN_AUTHORITIES: readonly V13AuthorityContract[] = Object.fre
     earlyA1ToA4TranscendMarkCost: 0,
     unificationCertShareTranscendMark: 2,
     a5DerivationDesc: '逆岁·超脱：稳定时间锚点并缩短下一次权能冷却',
-    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('time_crystal'),
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('AUTH-03'),
   },
   {
     authorityId: 'AUTH-04',
@@ -91,7 +106,7 @@ export const V13_SEVEN_AUTHORITIES: readonly V13AuthorityContract[] = Object.fre
     earlyA1ToA4TranscendMarkCost: 0,
     unificationCertShareTranscendMark: 2,
     a5DerivationDesc: '破命·超脱：瓦解必中命运锁定并获得一次免死护持',
-    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('karma_shard'),
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('AUTH-04'),
   },
   {
     authorityId: 'AUTH-05',
@@ -105,7 +120,7 @@ export const V13_SEVEN_AUTHORITIES: readonly V13AuthorityContract[] = Object.fre
     earlyA1ToA4TranscendMarkCost: 0,
     unificationCertShareTranscendMark: 2,
     a5DerivationDesc: '离世·超脱：豁免世界法则压制并回复微量超脱势',
-    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('void_essence'),
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('AUTH-05'),
   },
   {
     authorityId: 'AUTH-06',
@@ -119,7 +134,7 @@ export const V13_SEVEN_AUTHORITIES: readonly V13AuthorityContract[] = Object.fre
     earlyA1ToA4TranscendMarkCost: 0,
     unificationCertShareTranscendMark: 2,
     a5DerivationDesc: '寂灭·超脱：彻底截断 Boss 复苏窗口（不跳过正常阶段）',
-    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('void_essence'),
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('AUTH-06'),
   },
   {
     authorityId: 'AUTH-07',
@@ -133,7 +148,7 @@ export const V13_SEVEN_AUTHORITIES: readonly V13AuthorityContract[] = Object.fre
     earlyA1ToA4TranscendMarkCost: 0,
     unificationCertShareTranscendMark: 2,
     a5DerivationDesc: '归真·超脱：锁定真我存在不被抹除并稳固七权共鸣',
-    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('true_self_mark'),
+    upgradeCostsByTargetLevel: buildAuthUpgradeCosts('AUTH-07'),
   },
 ]);
 

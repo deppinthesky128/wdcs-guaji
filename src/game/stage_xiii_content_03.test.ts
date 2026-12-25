@@ -478,7 +478,7 @@ test('C03-06 [WP-00/D41]: Legacy Ch2 save without qualifiedAuthorityTiers backfi
   assert.equal(r2.state.currencies.dao_origin, daoOriginBefore);
 });
 
-test('C03-07 [WP-00/D41]: Ch2 allows unlock & paid A1 research of AUTH-01 after XIII-08 qualification', () => {
+test('C03-07 [WP-00/D41]: Ch2 allows unlock & AUTHORITY-02 A1 research of AUTH-01 after XIII-08 qualification', () => {
   const u = unlockCh2Authority(cachedRouteA.v13BeforeCh3, { authorityId: 'AUTH-01', txId: 'tx_d41_u_auth01', timestamp: 1762009100000 });
   assert.equal(u.ok, true, u.errorDetail ?? '');
   assert.equal((u.state.authoritiesAndProofs.unlockedAuthorities ?? []).includes('AUTH-01'), true);
@@ -486,7 +486,8 @@ test('C03-07 [WP-00/D41]: Ch2 allows unlock & paid A1 research of AUTH-01 after 
   const up = upgradeCh3Authority(u.state, { authorityId: 'AUTH-01', txId: 'tx_d41_up_auth01', timestamp: 1762009100001 });
   assert.equal(up.ok, true, up.errorDetail ?? '');
   assert.equal(up.state.authoritiesAndProofs.authorityLevels['AUTH-01'], 1);
-  assert.ok(up.state.currencies.dao_origin < cachedRouteA.v13BeforeCh3.currencies.dao_origin);
+  // AUTHORITY-02 freezes A1 initial activation at 0/0/0/0/0/0/0/0/0
+  assert.equal(up.state.currencies.dao_origin, cachedRouteA.v13BeforeCh3.currencies.dao_origin);
 });
 
 test('C03-08 [WP-00/D43]: CONTENT-02 artifact-manifest.json exists and records 38 non-manifest artifacts', () => {

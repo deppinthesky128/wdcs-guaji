@@ -122,6 +122,22 @@ export function migrateVolume13Namespace(raw: unknown): V13MigrationResult {
   if (!Array.isArray(normalized.authoritiesAndProofs.a4QualifiedAuthorities)) {
     normalized.authoritiesAndProofs.a4QualifiedAuthorities = [];
   }
+  if (!isPlainObject(normalized.techniquesAndSkills)) {
+    normalized.techniquesAndSkills = {
+      techniqueLevels: {},
+      skillLevels: {},
+      worldExclusiveUnlockedIds: [],
+    };
+  }
+  if (!Array.isArray(normalized.ringPolicyAndLegacyAscension.unlockedMainResonanceSlotIds)) {
+    normalized.ringPolicyAndLegacyAscension.unlockedMainResonanceSlotIds = [];
+  }
+  if (!isPlainObject(normalized.ringPolicyAndLegacyAscension.mainResonanceSlotAssignments)) {
+    normalized.ringPolicyAndLegacyAscension.mainResonanceSlotAssignments = {};
+  }
+  if (!Array.isArray(normalized.economicPaymentLedger)) {
+    normalized.economicPaymentLedger = [];
+  }
   delete normalized.quarantine;
 
   return {

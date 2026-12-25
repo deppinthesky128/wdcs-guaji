@@ -1,7 +1,9 @@
+import type { GameState } from '../../../types';
 import {
-  V13_TX_REPLAY_LOG_LIMIT,
   type Volume13State,
   type V13DomainLevel,
+  type V13FormalPaymentLedgerEntry,
+  type V13PersistenceAdapter,
 } from '../../types';
 import {
   isOfficialV13DomainId,
@@ -11,9 +13,9 @@ import {
 } from '../../combat/domainHook';
 import {
   V13_THREE_TRANSCEND_DOMAINS,
-  V13_DOMAIN_UPGRADE_COSTS,
 } from './domainRegistry';
-import { evaluateOriginReconstructionReserve } from '../worldReconstruction/originReserveService';
+import type { V13All9Cost } from '../../economy/authority02FrozenRegistry';
+import { executeV13Atomic9ResourcePayment } from '../../economy/atomicPaymentService';
 
 export interface V13DomainUpgradeResult {
   readonly ok: boolean;
@@ -21,17 +23,26 @@ export interface V13DomainUpgradeResult {
   readonly domainId: string;
   readonly previousLevel: V13DomainLevel;
   readonly newLevel: V13DomainLevel;
+  readonly paidAll9?: V13All9Cost | null;
+  readonly hostCopperAfter?: number | null;
+  readonly ledgerEntry?: V13FormalPaymentLedgerEntry | null;
   readonly state: Volume13State;
 }
 
 /**
- * WP-06: Formal domain unlock (L0->L1) and upgrade (L1->L5) through unified economy & txReplayLog.
+ * WP-06 / WP-03 (AUTHORITY-02): Formal domain unlock (L0->L1) and upgrade (L1->L5) through unified 9-resource atomic payment.
  * Strictly limited to the 3 official domains (DOM-01, DOM-02, DOM-03).
  */
 export function upgradeTranscendDomain(
   state: Volume13State,
   domainId: string,
-  opts: { txId: string; timestamp?: number }
+  opts: {
+    txId: string;
+    timestamp?: number;
+    hostState?: GameState;
+    persistenceAdapter?: V13PersistenceAdapter;
+    saveSlotId?: string;
+  }
 ): V13DomainUpgradeResult {
   const prevLv: V13DomainLevel = state.domainsState.domainLevels[domainId] ?? 0;
   const fail = (errorCode: string): V13DomainUpgradeResult => ({
@@ -40,6 +51,9 @@ export function upgradeTranscendDomain(
     domainId,
     previousLevel: prevLv,
     newLevel: prevLv,
+    paidAll9: null,
+    hostCopperAfter: opts.hostState ? opts.hostState.copper : null,
+    ledgerEntry: null,
     state,
   });
 
@@ -50,50 +64,42 @@ export function upgradeTranscendDomain(
   if (prevLv >= 5) return fail('ERR_DOMAIN_ALREADY_MAX_L5');
 
   const nextLv = (prevLv + 1) as 1 | 2 | 3 | 4 | 5;
-  const cost = V13_DOMAIN_UPGRADE_COSTS.find((c) => c.targetLevel === nextLv)!;
-  if (
-    state.currencies.dao_origin < cost.daoOrigin ||
-    state.currencies.void_essence < cost.voidEssence ||
-    state.currencies.world_heart < cost.worldHeart ||
-    state.currencies.transcend_mark < cost.transcendMark
-  ) {
-    return fail('ERR_INSUFFICIENT_DOMAIN_CURRENCY');
-  }
-
-  const reserveEval = evaluateOriginReconstructionReserve(
-    state,
-    { world_heart: cost.worldHeart, transcend_mark: cost.transcendMark },
-    { category: 'TRANSCEND_DOMAIN', actionType: `DOMAIN_UPGRADE_${domainId}_L${nextLv}` }
-  );
-  if (!reserveEval.allowed) {
-    return fail(reserveEval.errorCode!);
-  }
-
   const ts = opts.timestamp ?? Date.now();
-  const nextState: Volume13State = {
-    ...state,
-    stateRevision: state.stateRevision + 1,
-    currencies: {
-      ...state.currencies,
-      dao_origin: state.currencies.dao_origin - cost.daoOrigin,
-      void_essence: state.currencies.void_essence - cost.voidEssence,
-      world_heart: state.currencies.world_heart - cost.worldHeart,
-      transcend_mark: state.currencies.transcend_mark - cost.transcendMark,
+  const payRes = executeV13Atomic9ResourcePayment(state, {
+    transactionId: opts.txId,
+    actionId: `DOMAIN_UPGRADE_${domainId}_L${nextLv}`,
+    productionConfigId: `DOMAIN:${domainId}:L${nextLv}`,
+    fromLevel: prevLv,
+    targetLevel: nextLv,
+    timestampMs: ts,
+    callChain: 'domainService.upgradeTranscendDomain',
+    saveSlotId: opts.saveSlotId,
+    reserveCategory: 'TRANSCEND_DOMAIN',
+    hostState: opts.hostState,
+    persistenceAdapter: opts.persistenceAdapter,
+    applyGrowthMutation: (draft) => {
+      draft.domainsState.domainLevels[domainId] = nextLv;
     },
-    domainsState: {
-      ...state.domainsState,
-      domainLevels: {
-        ...state.domainsState.domainLevels,
-        [domainId]: nextLv,
-      },
-    },
-    txReplayLog: [
-      ...state.txReplayLog,
-      { txId: opts.txId, actionType: `DOMAIN_UPGRADE_${domainId}_L${nextLv}`, timestamp: ts, outcome: 'COMMITTED' as const },
-    ].slice(-V13_TX_REPLAY_LOG_LIMIT),
-  };
+  });
 
-  return { ok: true, domainId, previousLevel: prevLv, newLevel: nextLv, state: nextState };
+  if (!payRes.ok) {
+    const mappedErr =
+      payRes.errorCode === 'TX_ERR_INSUFFICIENT_CURRENCY'
+        ? 'ERR_INSUFFICIENT_DOMAIN_CURRENCY'
+        : payRes.errorCode ?? 'ERR_DOMAIN_UPGRADE_FAILED';
+    return fail(mappedErr);
+  }
+
+  return {
+    ok: true,
+    domainId,
+    previousLevel: prevLv,
+    newLevel: nextLv,
+    paidAll9: payRes.costAll9,
+    hostCopperAfter: payRes.hostCopperAfter,
+    ledgerEntry: payRes.ledgerEntry,
+    state: payRes.state,
+  };
 }
 
 export interface V13DomainSwitchResult {

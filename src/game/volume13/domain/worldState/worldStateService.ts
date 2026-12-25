@@ -3,6 +3,7 @@
  * Abnormal State Recovery & Protected Canon History Immutability Guard.
  */
 
+import type { GameState } from '../../../types';
 import {
   V13_PERMISSION_LEVELS,
   type V13AnchorLevel,
@@ -22,6 +23,11 @@ import {
   V13_PROTECTED_CANON_ENTITIES,
   V13_WORLD_STATE_MAP,
 } from './worldStateConfig';
+import {
+  V13_A02_ANCHOR_LEVEL_COSTS,
+  V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+} from '../../economy/authority02FrozenRegistry';
+import { V13_FORMAL_PAYMENT_LEDGER_LIMIT } from '../../economy/atomicPaymentService';
 
 export interface V13WorldStateOpResult {
   ok: boolean;
@@ -38,6 +44,7 @@ export function upgradeV13Anchor(
     timestamp: number;
     persistenceAdapter?: V13PersistenceAdapter;
     testFixtureSeal?: V13TestFixtureSeal;
+    hostState?: GameState;
   }
 ): V13WorldStateOpResult {
   if (!state.unlocked) {
@@ -66,6 +73,20 @@ export function upgradeV13Anchor(
   }
   const nextLevel = (curLevel + 1) as 1 | 2 | 3 | 4 | 5;
   const costs = def.upgradeCostsByTargetLevel[nextLevel];
+  const formalAll9 = V13_A02_ANCHOR_LEVEL_COSTS[req.anchorId]?.[nextLevel];
+  const copperCost = formalAll9?.copper ?? 0;
+  if (req.hostState) {
+    if (!Number.isSafeInteger(req.hostState.copper) || req.hostState.copper < copperCost) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_INSUFFICIENT_COPPER',
+        errorDetail: `Anchor ${req.anchorId} L${nextLevel} requires host copper=${copperCost}, have=${req.hostState.copper}`,
+        state,
+      };
+    }
+  }
+  const copperBefore = req.hostState ? req.hostState.copper : 0;
+  const copperAfter = req.hostState ? copperBefore - copperCost : 0;
   const hasSeal = isValidV13TestFixtureSeal(req.testFixtureSeal);
   const authSeal = mintV13DomainAuthSeal('worldStateService', `V13_UPGRADE_ANCHOR:${req.anchorId}:L${nextLevel}`, hasSeal);
 
@@ -86,11 +107,44 @@ export function upgradeV13Anchor(
         if (!draft.worldExploration.unlockedAnchors.includes(req.anchorId)) {
           draft.worldExploration.unlockedAnchors.push(req.anchorId);
         }
+        draft.economicAuthorityVersion = V13_FORMAL_ECONOMIC_AUTHORITY_VERSION;
+        const ledger = draft.economicPaymentLedger ?? [];
+        ledger.push({
+          transactionId: req.txId,
+          timestampMs: req.timestamp,
+          saveSlotId: 'active',
+          actionId: `V13_UPGRADE_ANCHOR:${req.anchorId}:L${nextLevel}`,
+          productionConfigId: `ANCHOR:${req.anchorId}:L${nextLevel}`,
+          fromLevel: curLevel,
+          targetLevel: nextLevel,
+          costAll9: formalAll9 ?? {
+            dao_origin: costs.dao_origin ?? 0,
+            primal_source: costs.primal_source ?? 0,
+            time_crystal: costs.time_crystal ?? 0,
+            karma_shard: costs.karma_shard ?? 0,
+            void_essence: costs.void_essence ?? 0,
+            true_self_mark: costs.true_self_mark ?? 0,
+            world_heart: costs.world_heart ?? 0,
+            transcend_mark: costs.transcend_mark ?? 0,
+            copper: copperCost,
+          },
+          balanceBefore: { ...state.currencies, copper: copperBefore },
+          balanceAfter: { ...draft.currencies, copper: copperAfter },
+          stateRevision: draft.stateRevision,
+          callChain: 'worldStateService.upgradeV13Anchor',
+          authorityVersion: V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+        });
+        draft.economicPaymentLedger = ledger.slice(-V13_FORMAL_PAYMENT_LEDGER_LIMIT);
       },
     },
     req.persistenceAdapter,
     authSeal
   );
+
+  if (txRes.ok && req.hostState) {
+    req.hostState.copper = copperAfter;
+    req.hostState.volume13 = txRes.state;
+  }
 
   return { ok: txRes.ok, errorCode: txRes.errorCode, errorDetail: txRes.errorDetail, state: txRes.state };
 }

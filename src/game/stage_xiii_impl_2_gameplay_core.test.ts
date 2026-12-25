@@ -1222,9 +1222,9 @@ test('IMPL-2 [54] WP-08: selectV13AutoAuthorityCast respects COUNTER_FIRST and M
 
 test('IMPL-2 [55] WP-10: economy scope ledger aligns with frozen 4-tier dao_origin & transcend_mark totals', () => {
   assert.equal(V13_ECONOMY_SCOPE_LEDGER.frozenFourTierDaoOriginTargets.normalGraduation, 26680);
-  assert.equal(V13_ECONOMY_SCOPE_LEDGER.frozenFourTierDaoOriginTargets.hiddenEnding, 38450);
-  assert.equal(V13_ECONOMY_SCOPE_LEDGER.frozenFourTierDaoOriginTargets.deepGraduation, 76780);
-  assert.equal(V13_ECONOMY_SCOPE_LEDGER.frozenFourTierDaoOriginTargets.fullCollectionActualPaid, 272540);
+  assert.equal(V13_ECONOMY_SCOPE_LEDGER.frozenFourTierDaoOriginTargets.hiddenEnding, 35260);
+  assert.equal(V13_ECONOMY_SCOPE_LEDGER.frozenFourTierDaoOriginTargets.deepGraduation, 73590);
+  assert.equal(V13_ECONOMY_SCOPE_LEDGER.frozenFourTierDaoOriginTargets.fullCollectionActualPaid, 269350);
   assert.equal(V13_ECONOMY_SCOPE_LEDGER.transcendMarkLedger.totalFormalIncome, 40);
   assert.equal(V13_ECONOMY_SCOPE_LEDGER.transcendMarkLedger.normalTotalSpend, 34);
   assert.equal(V13_ECONOMY_SCOPE_LEDGER.transcendMarkLedger.surplus, 6);

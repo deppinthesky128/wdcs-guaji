@@ -113,3 +113,8 @@ export * from './validation/v13Content10AcceptanceAggregator';
 // Stage XIII-FINAL-00: Raw-Evidence Fail-Closed Acceptance Aggregator & 115 Negative Controls
 export * from './validation/v13Final00AcceptanceAggregator';
 export * from './validation/v13Final00R1RawArtifactAuditor';
+
+// Stage XIII-ECONOMY-RECONCILIATION-01-R1: Formal Economic Authority-02 Registry, Atomic 9-Resource Payment & Migration
+export * from './economy/authority02FrozenRegistry';
+export * from './economy/atomicPaymentService';
+export * from './migration/economyAuthority02Migrator';

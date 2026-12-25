@@ -1,0 +1,17 @@
+{
+  "gate": "D196",
+  "totalTechniques": 36,
+  "totalLevelRecords": 180,
+  "worldExclusiveCount": 6,
+  "worldExclusiveIds": [
+    "TECH-04",
+    "TECH-08",
+    "TECH-12",
+    "TECH-16",
+    "TECH-20",
+    "TECH-24"
+  ],
+  "worldExclusiveFreeUnlockEquipSwitchL0": true,
+  "worldExclusiveL1ToL5PaidTotalEach": "2400/22/7/7/14/4/1/2/14000",
+  "pass": true
+}

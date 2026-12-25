@@ -1,19 +1,18 @@
-import { V13_HOST_EQUIPMENT_SLOT_IDS, V13HostEquipmentSlotId } from '../types';
-/**
- * Stage XIII-IMPL-3 WP-13: 72-Equipment Runtime Service & Dual-Ring Primary Resonance.
- * - 72 equipments: E1(12), E2(18), E3(18), E4(15), E5(9).
- * - 19 host equipment slots, 6 ring slots, 8 V13 rings.
- * - Dual-Ring Rule: ALL 6 equipped rings contribute 100% of base stats;
- *   AT MOST 2 V13 rings may activate their special primary resonance (specialAffixPct).
- * - E072: actualCraftOriginCost = 0 (valuation = 1180), actualPaid = 0.
- */
-
+import type { GameState } from '../../types';
+import {
+  V13_HOST_EQUIPMENT_SLOT_IDS,
+  type V13FormalPaymentLedgerEntry,
+  type V13HostEquipmentSlotId,
+  type V13PersistenceAdapter,
+  type Volume13State,
+} from '../types';
 import {
   V13_FROZEN_EQUIPMENTS,
   type V13FrozenEquipmentSpec,
 } from './data/frozenCombatData';
-import type { Volume13State } from '../types';
 import type { V13CombatEquipmentContribution } from './types';
+import type { V13All9Cost } from '../economy/authority02FrozenRegistry';
+import { executeV13Atomic9ResourcePayment } from '../economy/atomicPaymentService';
 
 export const V13_EQUIPMENT_CONSTANTS = Object.freeze({
   TOTAL_EQUIPMENTS: 72,
@@ -220,16 +219,27 @@ export interface V13CraftEquipmentResult {
   readonly errorCode?: string;
   readonly equipmentId: string;
   readonly actualPaidDaoOrigin: number;
+  readonly paidAll9?: V13All9Cost | null;
+  readonly hostCopperAfter?: number | null;
+  readonly ledgerEntry?: V13FormalPaymentLedgerEntry | null;
   readonly valuationDaoOrigin: number;
   readonly state: Volume13State;
 }
 
 /**
- * Crafts/obtains a V13 equipment item. Strictly honors E072 actualCraftOriginCost = 0.
+ * WP-03 (EQ-CAND-A): Crafts/obtains a V13 equipment item via unified 9-resource atomic payment.
+ * Strictly honors E072 = 0 across all 9 resources (valuation = 1180, actualPaid = 0).
  */
 export function craftV13Equipment(
   state: Volume13State,
-  equipmentId: string
+  equipmentId: string,
+  opts: {
+    txId?: string;
+    timestampMs?: number;
+    hostState?: GameState;
+    persistenceAdapter?: V13PersistenceAdapter;
+    saveSlotId?: string;
+  } = {}
 ): V13CraftEquipmentResult {
   const spec = V13_EQUIPMENT_MAP[equipmentId];
   if (!spec) {
@@ -238,34 +248,56 @@ export function craftV13Equipment(
       errorCode: 'ERR_EQUIP_NOT_FOUND',
       equipmentId,
       actualPaidDaoOrigin: 0,
+      paidAll9: null,
+      hostCopperAfter: opts.hostState ? opts.hostState.copper : null,
+      ledgerEntry: null,
       valuationDaoOrigin: 0,
       state,
     };
   }
-  const actualPaid = spec.actualCraftOriginCost;
-  if (state.currencies.dao_origin < actualPaid) {
+  const txId = opts.txId ?? `tx_equip_${equipmentId}_${state.stateRevision}_${opts.timestampMs ?? 0}`;
+  const payRes = executeV13Atomic9ResourcePayment(state, {
+    transactionId: txId,
+    actionId: `CRAFT_V13_EQUIPMENT_${equipmentId}`,
+    productionConfigId: `EQUIPMENT:${equipmentId}`,
+    fromLevel: 0,
+    targetLevel: 1,
+    timestampMs: opts.timestampMs ?? Date.now(),
+    callChain: 'equipmentService.craftV13Equipment',
+    saveSlotId: opts.saveSlotId,
+    reserveCategory: 'EQUIPMENT_OR_TX',
+    hostState: opts.hostState,
+    persistenceAdapter: opts.persistenceAdapter,
+    applyGrowthMutation: () => {
+      // Equipment ownership is tracked by caller/host inventory; V13 formal ledger records immutable craft receipt.
+    },
+  });
+  if (!payRes.ok) {
+    const mappedErr =
+      payRes.errorCode === 'TX_ERR_INSUFFICIENT_CURRENCY'
+        ? 'ERR_INSUFFICIENT_DAO_ORIGIN'
+        : payRes.errorCode ?? 'ERR_EQUIP_CRAFT_FAILED';
     return {
       ok: false,
-      errorCode: 'ERR_INSUFFICIENT_DAO_ORIGIN',
+      errorCode: mappedErr,
       equipmentId,
       actualPaidDaoOrigin: 0,
+      paidAll9: null,
+      hostCopperAfter: opts.hostState ? opts.hostState.copper : null,
+      ledgerEntry: null,
       valuationDaoOrigin: spec.valuationOriginCost,
       state,
     };
   }
-  const nextState: Volume13State = {
-    ...state,
-    currencies: {
-      ...state.currencies,
-      dao_origin: state.currencies.dao_origin - actualPaid,
-    },
-  };
   return {
     ok: true,
     equipmentId,
-    actualPaidDaoOrigin: actualPaid,
+    actualPaidDaoOrigin: payRes.costAll9?.dao_origin ?? 0,
+    paidAll9: payRes.costAll9,
+    hostCopperAfter: payRes.hostCopperAfter,
+    ledgerEntry: payRes.ledgerEntry,
     valuationDaoOrigin: spec.valuationOriginCost,
-    state: nextState,
+    state: payRes.state,
   };
 }
 

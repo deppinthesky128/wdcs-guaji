@@ -1266,6 +1266,7 @@ export function upgradeCh6LegacyStele(
     evidenceInput?: V13HistoricalEvidenceInput;
     txId: string;
     timestamp: number;
+    hostState?: GameState;
   }
 ): Ch6ActionResult & { readonly steleResult?: V13SteleUpgradeResult } {
   const entry = checkCh6EntryGate(state);
@@ -1282,6 +1283,7 @@ export function upgradeCh6LegacyStele(
   const res = upgradeLegacyStele(state, req.steleId, mergedEvidence, {
     txId: req.txId,
     timestamp: req.timestamp,
+    hostState: req.hostState,
   });
   return {
     ok: res.ok,

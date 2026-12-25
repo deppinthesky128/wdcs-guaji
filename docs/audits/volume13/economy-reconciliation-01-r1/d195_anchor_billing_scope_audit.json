@@ -1,0 +1,61 @@
+{
+  "gate": "D195",
+  "authorityVersion": "XIII-ECONOMY-AUTHORITY-02",
+  "formalPaidAnchorCount": 4,
+  "anchors": [
+    {
+      "anchorId": "ANCHOR-01",
+      "name": "岁月锚点",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "paid": true,
+      "budgetTier": "STANDARD_FULL"
+    },
+    {
+      "anchorId": "ANCHOR-02",
+      "name": "因果锚点",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "paid": true,
+      "budgetTier": "STANDARD_FULL"
+    },
+    {
+      "anchorId": "ANCHOR-03",
+      "name": "存在锚点",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "paid": true,
+      "budgetTier": "STANDARD_FULL"
+    },
+    {
+      "anchorId": "ANCHOR-04",
+      "name": "超脱锚点",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "paid": true,
+      "budgetTier": "STANDARD_FULL"
+    }
+  ],
+  "nonPaidWorldStatesVerifiedZeroCharge": true,
+  "pass": true
+}

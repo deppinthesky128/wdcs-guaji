@@ -1,0 +1,64 @@
+{
+  "authorityId": "XIII-COMBAT-PROGRESSION-AUTHORITY-01",
+  "companionEconomicAuthority": "XIII-ECONOMY-AUTHORITY-02",
+  "gptVerdict": "DESIGN_GAP_RESOLVED",
+  "authorizedScope": "ECONOMY_RECONCILIATION_01_R1_ONLY",
+  "decisions": {
+    "D198-A1": {
+      "summary": "36 techniques L0-L5 effect scale frozen",
+      "scale": [
+        0,
+        0.3,
+        0.5,
+        0.7,
+        0.85,
+        1
+      ],
+      "appliesToAll36Techniques": true
+    },
+    "D198-A2": {
+      "summary": "27 skills L0-L10 effect scale frozen",
+      "scale": [
+        0,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.78,
+        0.86,
+        0.93,
+        1
+      ],
+      "appliesToAll27Skills": true
+    },
+    "D198-A3": {
+      "summary": "Trusted-state scaling, fail-closed invalid/missing levels, 0-diff at L5/L10, single-pass scaling, preserve CDR<=0.45 and atkInterval>=0.35s"
+    },
+    "D198-B": {
+      "summary": "Removed invalid category===core branch; explicit basic/secret/ultimate bonuses preserving pre-reconciliation max-level combat effects; unknown categories fail closed",
+      "categoryBonus": {
+        "basic": 0.025,
+        "secret": 0.025,
+        "ultimate": 0.06
+      }
+    },
+    "D198-C": {
+      "summary": "6 world-exclusive techniques unlock/equip/switch free, L0 contribution=0, L1-L5 paid per AUTHORITY-02",
+      "worldExclusiveIds": [
+        "TECH-04",
+        "TECH-08",
+        "TECH-12",
+        "TECH-16",
+        "TECH-20",
+        "TECH-24"
+      ]
+    },
+    "D195": "Strictly 4 formal paid anchors (ANCHOR-01..04, L1-L5); 4 world states are not extra paid anchors",
+    "D196": "All 36 techniques x 5 levels = 180 upgrades paid per AUTHORITY-02; UI copy matches",
+    "D197": "Mandatory valid hostState whenever resolvedCost.copper > 0; reject missing/forged hostState atomically",
+    "D199-A": "Tiered payment ledger: recent full window + permanent growth proof index + archived summary + persistent committed txId dedup + trusted refund receipts"
+  },
+  "runtimeDocsImportForbidden": true
+}

@@ -14,6 +14,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createInitialGameState } from './systems/saveSystem';
 import {
   V13_SIX_RECONSTRUCTED_WORLDS,
   V13_WORLD_DEVELOPMENT_ACTIONS,
@@ -38,6 +39,7 @@ import {
   V13_ECONOMIC_MIGRATION_VERSION,
   upgradeTranscendDomain,
   ascendLegacyEquipment,
+  unlockMainResonanceSlot,
   executeV13Transaction,
   mintV13TestFixtureSeal,
   dispatchV13HostDomainAction,
@@ -375,20 +377,27 @@ test('C10-R1 [D124-02]: Blocks world evolution (WL4 transcend_mark / WL5 world_h
 });
 
 test('C10-R1 [D124-03]: Blocks Transcend Domain upgrade when reserve would be breached', () => {
+  const base = makeLowResourceQ12State();
   const s: Volume13State = {
-    ...makeLowResourceQ12State(),
+    ...base,
+    domainsState: {
+      ...base.domainsState,
+      // AUTHORITY-02: L3 spends transcend_mark=1, L4 spends world_heart=1 & transcend_mark=1
+      domainLevels: { ...base.domainsState.domainLevels, 'DOM-01': 2 },
+    },
     currencies: {
       dao_origin: 50000, primal_source: 200, time_crystal: 100, karma_shard: 100,
       void_essence: 5000, true_self_mark: 50, world_heart: 4, transcend_mark: 8,
     },
   };
-  const res = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_d124_dom1', timestamp: 1000 });
+  const richHost = { ...createInitialGameState('test', { now: Date.now() }), copper: 10_000_000 };
+  const res = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_d124_dom1', timestamp: 1000, hostState: richHost });
   assert.equal(res.ok, false);
   assert.equal(res.errorCode, ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE);
   assert.equal(res.state.stateRevision, s.stateRevision);
 });
 
-test('C10-R1 [D124-04]: Blocks Legacy Ascension when reserve would be breached', () => {
+test('C10-R1 [D124-04]: Blocks Legacy Main Resonance Slot unlock when reserve would be breached', () => {
   const base = makeLowResourceQ12State();
   const s: Volume13State = {
     ...base,
@@ -402,8 +411,9 @@ test('C10-R1 [D124-04]: Blocks Legacy Ascension when reserve would be breached',
       ascensionTiers: { eq_v12_t2_samsara_purify_belt: 'H2' },
     },
   };
-  // H3 costs world_heart >= 1 -> must be blocked when world_heart === 4
-  const res = ascendLegacyEquipment(s, 'eq_v12_t2_samsara_purify_belt', { txId: 'tx_d124_leg_h3', timestamp: 1000 });
+  // AUTHORITY-02 Option 4A: RES_SLOT_1 costs world_heart=1 -> must be blocked when world_heart === 4
+  const richHost = { ...createInitialGameState('test', { now: Date.now() }), copper: 10_000_000 };
+  const res = unlockMainResonanceSlot(s, 'RES_SLOT_1', { txId: 'tx_d124_leg_res1', timestamp: 1000, hostState: richHost });
   assert.equal(res.ok, false);
   assert.equal(res.errorCode, ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE);
 });

@@ -240,7 +240,13 @@ import {
 import {
   ascendLegacyEquipment,
   setLegacyEquipmentActive,
+  unlockMainResonanceSlot,
+  assignLegacyEquipmentToResonanceSlot,
 } from '../domain/legacy/legacyAscensionService';
+import {
+  upgradeV13TechniqueLevel,
+  upgradeV13SkillLevel,
+} from '../combat/techniqueSkillService';
 import {
   payWorldStartupCost,
   performWorldDevelopmentAction,
@@ -550,6 +556,10 @@ export type V13HostDomainAction =
   | { readonly type: 'UPGRADE_LEGACY_STELE'; readonly steleId: string; readonly evidenceInput: V13HistoricalEvidenceInput; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'ASCEND_OR_EQUIP_LEGACY_EQUIPMENT'; readonly mode: 'ascend'; readonly itemId: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'ASCEND_OR_EQUIP_LEGACY_EQUIPMENT'; readonly mode: 'toggle_active'; readonly itemId: string; readonly activate: boolean }
+  | { readonly type: 'UNLOCK_MAIN_RESONANCE_SLOT'; readonly slotId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'ASSIGN_MAIN_RESONANCE_SLOT'; readonly slotId: string; readonly itemId: string | null }
+  | { readonly type: 'UPGRADE_V13_TECHNIQUE_LEVEL'; readonly techniqueId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'UPGRADE_V13_SKILL_LEVEL'; readonly skillId: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'START_RECONSTRUCTED_WORLD'; readonly worldId: V13WorldId; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'DEVELOP_RECONSTRUCTED_WORLD'; readonly worldId: V13WorldId; readonly actionType?: V13WorldDevelopmentActionType; readonly setActiveOnly?: boolean; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'CHALLENGE_WORLD_BOSS'; readonly worldId: V13WorldId; readonly profile: V13CombatPlayerProfile; readonly txId: string; readonly timestamp: number }
@@ -1278,6 +1288,7 @@ export function dispatchV13HostDomainAction(
         const res = upgradeTranscendDomain(v13, action.domainId, {
           txId: action.txId,
           timestamp: action.timestamp,
+          hostState,
         });
         if (!res.ok) {
           return {
@@ -1290,8 +1301,10 @@ export function dispatchV13HostDomainAction(
             feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
           };
         }
+        const nextHost =
+          typeof res.hostCopperAfter === 'number' ? { ...hostState, copper: res.hostCopperAfter } : hostState;
         return finalizeHostMutation(
-          hostState,
+          nextHost,
           res.state,
           action.type,
           'domainService.upgradeTranscendDomain',
@@ -1358,6 +1371,7 @@ export function dispatchV13HostDomainAction(
       const res = upgradeLegacyStele(v13, action.steleId, action.evidenceInput, {
         txId: action.txId,
         timestamp: action.timestamp,
+        hostState,
       });
       if (!res.ok) {
         return {
@@ -1370,8 +1384,10 @@ export function dispatchV13HostDomainAction(
           feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
         };
       }
+      const nextHost =
+        typeof res.hostCopperAfter === 'number' ? { ...hostState, copper: res.hostCopperAfter } : hostState;
       return finalizeHostMutation(
-        hostState,
+        nextHost,
         res.state,
         action.type,
         'steleService.upgradeLegacyStele',
@@ -1386,6 +1402,7 @@ export function dispatchV13HostDomainAction(
         const res = ascendLegacyEquipment(v13, action.itemId, {
           txId: action.txId,
           timestamp: action.timestamp,
+          hostState,
         });
         if (!res.ok) {
           return {
@@ -1398,8 +1415,10 @@ export function dispatchV13HostDomainAction(
             feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
           };
         }
+        const nextHost =
+          typeof res.hostCopperAfter === 'number' ? { ...hostState, copper: res.hostCopperAfter } : hostState;
         return finalizeHostMutation(
-          hostState,
+          nextHost,
           res.state,
           action.type,
           'legacyAscensionService.ascendLegacyEquipment',
@@ -1425,6 +1444,116 @@ export function dispatchV13HostDomainAction(
         action.type,
         'legacyAscensionService.setLegacyEquipmentActive',
         buildV13UserFeedback('OK', `历史升华装备 ${action.itemId} 已${action.activate ? '启用' : '停用'}`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'UNLOCK_MAIN_RESONANCE_SLOT': {
+      const res = unlockMainResonanceSlot(v13, action.slotId, {
+        txId: action.txId,
+        timestamp: action.timestamp,
+        hostState,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'legacyAscensionService.unlockMainResonanceSlot',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+        };
+      }
+      const nextHost =
+        res.hostCopperAfter !== null ? { ...hostState, copper: res.hostCopperAfter } : hostState;
+      return finalizeHostMutation(
+        nextHost,
+        res.state,
+        action.type,
+        'legacyAscensionService.unlockMainResonanceSlot',
+        buildV13UserFeedback('OK', `主共鸣印记槽位 ${action.slotId} 已永久解锁`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'ASSIGN_MAIN_RESONANCE_SLOT': {
+      const res = assignLegacyEquipmentToResonanceSlot(v13, action.slotId, action.itemId);
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'legacyAscensionService.assignLegacyEquipmentToResonanceSlot',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN'),
+        };
+      }
+      return finalizeHostMutation(
+        hostState,
+        res.state,
+        action.type,
+        'legacyAscensionService.assignLegacyEquipmentToResonanceSlot',
+        buildV13UserFeedback('OK', `主共鸣槽位 ${action.slotId} 已免费更新（零资源消耗）`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'UPGRADE_V13_TECHNIQUE_LEVEL': {
+      const res = upgradeV13TechniqueLevel(v13, action.techniqueId, {
+        txId: action.txId,
+        timestampMs: action.timestamp,
+        hostState,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'techniqueSkillService.upgradeV13TechniqueLevel',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail),
+        };
+      }
+      const nextHost =
+        res.hostCopperAfter !== null ? { ...hostState, copper: res.hostCopperAfter } : hostState;
+      return finalizeHostMutation(
+        nextHost,
+        res.state,
+        action.type,
+        'techniqueSkillService.upgradeV13TechniqueLevel',
+        buildV13UserFeedback('OK', `功法 ${action.techniqueId} 已升至 L${res.newLevel}`),
+        opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'UPGRADE_V13_SKILL_LEVEL': {
+      const res = upgradeV13SkillLevel(v13, action.skillId, {
+        txId: action.txId,
+        timestampMs: action.timestamp,
+        hostState,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'techniqueSkillService.upgradeV13SkillLevel',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail),
+        };
+      }
+      const nextHost =
+        res.hostCopperAfter !== null ? { ...hostState, copper: res.hostCopperAfter } : hostState;
+      return finalizeHostMutation(
+        nextHost,
+        res.state,
+        action.type,
+        'techniqueSkillService.upgradeV13SkillLevel',
+        buildV13UserFeedback('OK', `技能 ${action.skillId} 已升至 L${res.newLevel}`),
         opts.hostPersistenceAdapter
       );
     }
@@ -2500,9 +2629,13 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH6_UPGRADE_LEGACY_STELE': {
-      const r = upgradeCh6LegacyStele(v13, { steleId: action.steleId, evidenceInput: action.evidenceInput, txId: action.txId, timestamp: action.timestamp });
+      const r = upgradeCh6LegacyStele(v13, { steleId: action.steleId, evidenceInput: action.evidenceInput, txId: action.txId, timestamp: action.timestamp, hostState });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch6Engine.upgradeCh6LegacyStele', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH6_STELE', r.errorDetail ?? undefined), detail: { steleResult: r.steleResult } };
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch6Engine.upgradeCh6LegacyStele', buildV13UserFeedback('OK', r.summary ?? `遗碑 ${action.steleId} 已进阶`), opts.hostPersistenceAdapter, { steleResult: r.steleResult });
+      const nextHost =
+        r.steleResult && typeof r.steleResult.hostCopperAfter === 'number'
+          ? { ...hostState, copper: r.steleResult.hostCopperAfter }
+          : hostState;
+      return finalizeHostMutation(nextHost, r.state, action.type, 'ch6Engine.upgradeCh6LegacyStele', buildV13UserFeedback('OK', r.summary ?? `遗碑 ${action.steleId} 已进阶`), opts.hostPersistenceAdapter, { steleResult: r.steleResult });
     }
 
     case 'CH6_CLAIM_DAO_FRUIT_DF_S07': {

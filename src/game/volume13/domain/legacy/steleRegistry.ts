@@ -1,4 +1,5 @@
 import type { V13SteleLevel } from '../../types';
+import { V13_A02_STELE_LEVEL_COSTS, type V13All9Cost } from '../../economy/authority02FrozenRegistry';
 
 export type V13SteleResonanceCategory =
   | 'COMBAT_TEMPERING'
@@ -27,16 +28,35 @@ export const V13_STELE_LEVEL_NAMES: Readonly<Record<V13SteleLevel, string>> = Ob
 export interface V13SteleUpgradeCost {
   readonly targetLevel: 1 | 2 | 3 | 4;
   readonly daoOrigin: number;
+  readonly primalSource: number;
   readonly timeCrystal: number;
+  readonly karmaShard: number;
+  readonly voidEssence: number;
   readonly trueSelfMark: number;
+  readonly worldHeart: number;
+  readonly transcendMark: number;
+  readonly copper: number;
+  readonly costAll9: V13All9Cost;
 }
 
-export const V13_STELE_UPGRADE_COSTS: readonly V13SteleUpgradeCost[] = Object.freeze([
-  { targetLevel: 1, daoOrigin: 40, timeCrystal: 2, trueSelfMark: 0 },
-  { targetLevel: 2, daoOrigin: 80, timeCrystal: 4, trueSelfMark: 0 },
-  { targetLevel: 3, daoOrigin: 160, timeCrystal: 8, trueSelfMark: 1 },
-  { targetLevel: 4, daoOrigin: 320, timeCrystal: 16, trueSelfMark: 2 },
-]);
+export const V13_STELE_UPGRADE_COSTS: readonly V13SteleUpgradeCost[] = Object.freeze(
+  ([1, 2, 3, 4] as const).map((lv) => {
+    const c = V13_A02_STELE_LEVEL_COSTS['ST-01'][lv];
+    return Object.freeze({
+      targetLevel: lv,
+      daoOrigin: c.dao_origin,
+      primalSource: c.primal_source,
+      timeCrystal: c.time_crystal,
+      karmaShard: c.karma_shard,
+      voidEssence: c.void_essence,
+      trueSelfMark: c.true_self_mark,
+      worldHeart: c.world_heart,
+      transcendMark: c.transcend_mark,
+      copper: c.copper,
+      costAll9: c,
+    });
+  })
+);
 
 const CATEGORIES: readonly V13SteleResonanceCategory[] = [
   'COMBAT_TEMPERING',

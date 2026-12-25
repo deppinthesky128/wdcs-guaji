@@ -1,0 +1,3266 @@
+{
+  "authorityId": "XIII-COMBAT-PROGRESSION-AUTHORITY-01",
+  "levelScaleL0toL5": [
+    0,
+    0.3,
+    0.5,
+    0.7,
+    0.85,
+    1
+  ],
+  "totalTechniques": 36,
+  "totalUpgradeRecords": 180,
+  "resourceOrder": [
+    "dao_origin",
+    "primal_source",
+    "time_crystal",
+    "karma_shard",
+    "void_essence",
+    "true_self_mark",
+    "world_heart",
+    "transcend_mark",
+    "copper"
+  ],
+  "records": [
+    {
+      "techniqueId": "TECH-01",
+      "name": "力极道经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 300
+      }
+    },
+    {
+      "techniqueId": "TECH-01",
+      "name": "力极道经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 45,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 450
+      }
+    },
+    {
+      "techniqueId": "TECH-01",
+      "name": "力极道经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-01",
+      "name": "力极道经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 75,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 750
+      }
+    },
+    {
+      "techniqueId": "TECH-01",
+      "name": "力极道经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 900
+      }
+    },
+    {
+      "techniqueId": "TECH-02",
+      "name": "万古战天诀",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-02",
+      "name": "万古战天诀",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 900
+      }
+    },
+    {
+      "techniqueId": "TECH-02",
+      "name": "万古战天诀",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-02",
+      "name": "万古战天诀",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 150,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1500
+      }
+    },
+    {
+      "techniqueId": "TECH-02",
+      "name": "万古战天诀",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 2,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1800
+      }
+    },
+    {
+      "techniqueId": "TECH-03",
+      "name": "一力破万法",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 900
+      }
+    },
+    {
+      "techniqueId": "TECH-03",
+      "name": "一力破万法",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1350
+      }
+    },
+    {
+      "techniqueId": "TECH-03",
+      "name": "一力破万法",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1800
+      }
+    },
+    {
+      "techniqueId": "TECH-03",
+      "name": "一力破万法",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 300,
+        "primal_source": 2,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2250
+      }
+    },
+    {
+      "techniqueId": "TECH-03",
+      "name": "一力破万法",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 3,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2700
+      }
+    },
+    {
+      "techniqueId": "TECH-04",
+      "name": "独断诸世经",
+      "worldExclusive": true,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1400
+      }
+    },
+    {
+      "techniqueId": "TECH-04",
+      "name": "独断诸世经",
+      "worldExclusive": true,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2100
+      }
+    },
+    {
+      "techniqueId": "TECH-04",
+      "name": "独断诸世经",
+      "worldExclusive": true,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 480,
+        "primal_source": 5,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 3,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2800
+      }
+    },
+    {
+      "techniqueId": "TECH-04",
+      "name": "独断诸世经",
+      "worldExclusive": true,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 600,
+        "primal_source": 6,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 4,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 1,
+        "copper": 3500
+      }
+    },
+    {
+      "techniqueId": "TECH-04",
+      "name": "独断诸世经",
+      "worldExclusive": true,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 720,
+        "primal_source": 6,
+        "time_crystal": 3,
+        "karma_shard": 3,
+        "void_essence": 4,
+        "true_self_mark": 2,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 4200
+      }
+    },
+    {
+      "techniqueId": "TECH-05",
+      "name": "万灵生机经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "techniqueId": "TECH-05",
+      "name": "万灵生机经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 45,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 300
+      }
+    },
+    {
+      "techniqueId": "TECH-05",
+      "name": "万灵生机经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-05",
+      "name": "万灵生机经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 75,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 500
+      }
+    },
+    {
+      "techniqueId": "TECH-05",
+      "name": "万灵生机经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-06",
+      "name": "长生不灭诀",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-06",
+      "name": "长生不灭诀",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-06",
+      "name": "长生不灭诀",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "techniqueId": "TECH-06",
+      "name": "长生不灭诀",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 150,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1000
+      }
+    },
+    {
+      "techniqueId": "TECH-06",
+      "name": "长生不灭诀",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-07",
+      "name": "万世长生天经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-07",
+      "name": "万世长生天经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 900
+      }
+    },
+    {
+      "techniqueId": "TECH-07",
+      "name": "万世长生天经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-07",
+      "name": "万世长生天经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 300,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1500
+      }
+    },
+    {
+      "techniqueId": "TECH-07",
+      "name": "万世长生天经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1800
+      }
+    },
+    {
+      "techniqueId": "TECH-08",
+      "name": "永恒造化经",
+      "worldExclusive": true,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1400
+      }
+    },
+    {
+      "techniqueId": "TECH-08",
+      "name": "永恒造化经",
+      "worldExclusive": true,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2100
+      }
+    },
+    {
+      "techniqueId": "TECH-08",
+      "name": "永恒造化经",
+      "worldExclusive": true,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 480,
+        "primal_source": 5,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 3,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2800
+      }
+    },
+    {
+      "techniqueId": "TECH-08",
+      "name": "永恒造化经",
+      "worldExclusive": true,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 600,
+        "primal_source": 6,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 4,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 1,
+        "copper": 3500
+      }
+    },
+    {
+      "techniqueId": "TECH-08",
+      "name": "永恒造化经",
+      "worldExclusive": true,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 720,
+        "primal_source": 6,
+        "time_crystal": 3,
+        "karma_shard": 3,
+        "void_essence": 4,
+        "true_self_mark": 2,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 4200
+      }
+    },
+    {
+      "techniqueId": "TECH-09",
+      "name": "寂灭道经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "techniqueId": "TECH-09",
+      "name": "寂灭道经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 45,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 300
+      }
+    },
+    {
+      "techniqueId": "TECH-09",
+      "name": "寂灭道经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-09",
+      "name": "寂灭道经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 75,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 500
+      }
+    },
+    {
+      "techniqueId": "TECH-09",
+      "name": "寂灭道经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-10",
+      "name": "万物归寂诀",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-10",
+      "name": "万物归寂诀",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-10",
+      "name": "万物归寂诀",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "techniqueId": "TECH-10",
+      "name": "万物归寂诀",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 150,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1000
+      }
+    },
+    {
+      "techniqueId": "TECH-10",
+      "name": "万物归寂诀",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-11",
+      "name": "生死终焉天经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-11",
+      "name": "生死终焉天经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 900
+      }
+    },
+    {
+      "techniqueId": "TECH-11",
+      "name": "生死终焉天经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-11",
+      "name": "生死终焉天经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 300,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1500
+      }
+    },
+    {
+      "techniqueId": "TECH-11",
+      "name": "生死终焉天经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1800
+      }
+    },
+    {
+      "techniqueId": "TECH-12",
+      "name": "寂灭超脱经",
+      "worldExclusive": true,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1400
+      }
+    },
+    {
+      "techniqueId": "TECH-12",
+      "name": "寂灭超脱经",
+      "worldExclusive": true,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2100
+      }
+    },
+    {
+      "techniqueId": "TECH-12",
+      "name": "寂灭超脱经",
+      "worldExclusive": true,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 480,
+        "primal_source": 5,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 3,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2800
+      }
+    },
+    {
+      "techniqueId": "TECH-12",
+      "name": "寂灭超脱经",
+      "worldExclusive": true,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 600,
+        "primal_source": 6,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 4,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 1,
+        "copper": 3500
+      }
+    },
+    {
+      "techniqueId": "TECH-12",
+      "name": "寂灭超脱经",
+      "worldExclusive": true,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 720,
+        "primal_source": 6,
+        "time_crystal": 3,
+        "karma_shard": 3,
+        "void_essence": 4,
+        "true_self_mark": 2,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 4200
+      }
+    },
+    {
+      "techniqueId": "TECH-13",
+      "name": "岁月道经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "techniqueId": "TECH-13",
+      "name": "岁月道经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 45,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 300
+      }
+    },
+    {
+      "techniqueId": "TECH-13",
+      "name": "岁月道经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-13",
+      "name": "岁月道经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 75,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 500
+      }
+    },
+    {
+      "techniqueId": "TECH-13",
+      "name": "岁月道经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-14",
+      "name": "古今轮转诀",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-14",
+      "name": "古今轮转诀",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-14",
+      "name": "古今轮转诀",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "techniqueId": "TECH-14",
+      "name": "古今轮转诀",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 150,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1000
+      }
+    },
+    {
+      "techniqueId": "TECH-14",
+      "name": "古今轮转诀",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-15",
+      "name": "万古时序天经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-15",
+      "name": "万古时序天经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 900
+      }
+    },
+    {
+      "techniqueId": "TECH-15",
+      "name": "万古时序天经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-15",
+      "name": "万古时序天经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 300,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1500
+      }
+    },
+    {
+      "techniqueId": "TECH-15",
+      "name": "万古时序天经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1800
+      }
+    },
+    {
+      "techniqueId": "TECH-16",
+      "name": "永恒无岁经",
+      "worldExclusive": true,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1400
+      }
+    },
+    {
+      "techniqueId": "TECH-16",
+      "name": "永恒无岁经",
+      "worldExclusive": true,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2100
+      }
+    },
+    {
+      "techniqueId": "TECH-16",
+      "name": "永恒无岁经",
+      "worldExclusive": true,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 480,
+        "primal_source": 5,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 3,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2800
+      }
+    },
+    {
+      "techniqueId": "TECH-16",
+      "name": "永恒无岁经",
+      "worldExclusive": true,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 600,
+        "primal_source": 6,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 4,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 1,
+        "copper": 3500
+      }
+    },
+    {
+      "techniqueId": "TECH-16",
+      "name": "永恒无岁经",
+      "worldExclusive": true,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 720,
+        "primal_source": 6,
+        "time_crystal": 3,
+        "karma_shard": 3,
+        "void_essence": 4,
+        "true_self_mark": 2,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 4200
+      }
+    },
+    {
+      "techniqueId": "TECH-17",
+      "name": "界域道经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "techniqueId": "TECH-17",
+      "name": "界域道经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 45,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 300
+      }
+    },
+    {
+      "techniqueId": "TECH-17",
+      "name": "界域道经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-17",
+      "name": "界域道经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 75,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 500
+      }
+    },
+    {
+      "techniqueId": "TECH-17",
+      "name": "界域道经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-18",
+      "name": "诸世无距诀",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-18",
+      "name": "诸世无距诀",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-18",
+      "name": "诸世无距诀",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "techniqueId": "TECH-18",
+      "name": "诸世无距诀",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 150,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1000
+      }
+    },
+    {
+      "techniqueId": "TECH-18",
+      "name": "诸世无距诀",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-19",
+      "name": "万界无疆天经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-19",
+      "name": "万界无疆天经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 900
+      }
+    },
+    {
+      "techniqueId": "TECH-19",
+      "name": "万界无疆天经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-19",
+      "name": "万界无疆天经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 300,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1500
+      }
+    },
+    {
+      "techniqueId": "TECH-19",
+      "name": "万界无疆天经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1800
+      }
+    },
+    {
+      "techniqueId": "TECH-20",
+      "name": "界外超脱经",
+      "worldExclusive": true,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1400
+      }
+    },
+    {
+      "techniqueId": "TECH-20",
+      "name": "界外超脱经",
+      "worldExclusive": true,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2100
+      }
+    },
+    {
+      "techniqueId": "TECH-20",
+      "name": "界外超脱经",
+      "worldExclusive": true,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 480,
+        "primal_source": 5,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 3,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2800
+      }
+    },
+    {
+      "techniqueId": "TECH-20",
+      "name": "界外超脱经",
+      "worldExclusive": true,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 600,
+        "primal_source": 6,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 4,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 1,
+        "copper": 3500
+      }
+    },
+    {
+      "techniqueId": "TECH-20",
+      "name": "界外超脱经",
+      "worldExclusive": true,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 720,
+        "primal_source": 6,
+        "time_crystal": 3,
+        "karma_shard": 3,
+        "void_essence": 4,
+        "true_self_mark": 2,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 4200
+      }
+    },
+    {
+      "techniqueId": "TECH-21",
+      "name": "万因道经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "techniqueId": "TECH-21",
+      "name": "万因道经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 45,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 300
+      }
+    },
+    {
+      "techniqueId": "TECH-21",
+      "name": "万因道经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-21",
+      "name": "万因道经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 75,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 500
+      }
+    },
+    {
+      "techniqueId": "TECH-21",
+      "name": "万因道经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-22",
+      "name": "宿命无束诀",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-22",
+      "name": "宿命无束诀",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-22",
+      "name": "宿命无束诀",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "techniqueId": "TECH-22",
+      "name": "宿命无束诀",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 150,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1000
+      }
+    },
+    {
+      "techniqueId": "TECH-22",
+      "name": "宿命无束诀",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-23",
+      "name": "诸因皆断天经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-23",
+      "name": "诸因皆断天经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 900
+      }
+    },
+    {
+      "techniqueId": "TECH-23",
+      "name": "诸因皆断天经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-23",
+      "name": "诸因皆断天经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 300,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1500
+      }
+    },
+    {
+      "techniqueId": "TECH-23",
+      "name": "诸因皆断天经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1800
+      }
+    },
+    {
+      "techniqueId": "TECH-24",
+      "name": "无因永恒经",
+      "worldExclusive": true,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1400
+      }
+    },
+    {
+      "techniqueId": "TECH-24",
+      "name": "无因永恒经",
+      "worldExclusive": true,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2100
+      }
+    },
+    {
+      "techniqueId": "TECH-24",
+      "name": "无因永恒经",
+      "worldExclusive": true,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 480,
+        "primal_source": 5,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 3,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2800
+      }
+    },
+    {
+      "techniqueId": "TECH-24",
+      "name": "无因永恒经",
+      "worldExclusive": true,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 600,
+        "primal_source": 6,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 4,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 1,
+        "copper": 3500
+      }
+    },
+    {
+      "techniqueId": "TECH-24",
+      "name": "无因永恒经",
+      "worldExclusive": true,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 720,
+        "primal_source": 6,
+        "time_crystal": 3,
+        "karma_shard": 3,
+        "void_essence": 4,
+        "true_self_mark": 2,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 4200
+      }
+    },
+    {
+      "techniqueId": "TECH-25",
+      "name": "轮回道经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "techniqueId": "TECH-25",
+      "name": "轮回道经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 45,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 300
+      }
+    },
+    {
+      "techniqueId": "TECH-25",
+      "name": "轮回道经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-25",
+      "name": "轮回道经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 75,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 500
+      }
+    },
+    {
+      "techniqueId": "TECH-25",
+      "name": "轮回道经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-26",
+      "name": "百世归来诀",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-26",
+      "name": "百世归来诀",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-26",
+      "name": "百世归来诀",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "techniqueId": "TECH-26",
+      "name": "百世归来诀",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 150,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1000
+      }
+    },
+    {
+      "techniqueId": "TECH-26",
+      "name": "百世归来诀",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-27",
+      "name": "万世轮回天经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-27",
+      "name": "万世轮回天经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 900
+      }
+    },
+    {
+      "techniqueId": "TECH-27",
+      "name": "万世轮回天经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-27",
+      "name": "万世轮回天经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 300,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1500
+      }
+    },
+    {
+      "techniqueId": "TECH-27",
+      "name": "万世轮回天经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1800
+      }
+    },
+    {
+      "techniqueId": "TECH-28",
+      "name": "生死无界经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1400
+      }
+    },
+    {
+      "techniqueId": "TECH-28",
+      "name": "生死无界经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2100
+      }
+    },
+    {
+      "techniqueId": "TECH-28",
+      "name": "生死无界经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 480,
+        "primal_source": 5,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 3,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2800
+      }
+    },
+    {
+      "techniqueId": "TECH-28",
+      "name": "生死无界经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 600,
+        "primal_source": 6,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 4,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 3500
+      }
+    },
+    {
+      "techniqueId": "TECH-28",
+      "name": "生死无界经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 720,
+        "primal_source": 6,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 4,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 4200
+      }
+    },
+    {
+      "techniqueId": "TECH-29",
+      "name": "虚空道经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "techniqueId": "TECH-29",
+      "name": "虚空道经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 45,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 300
+      }
+    },
+    {
+      "techniqueId": "TECH-29",
+      "name": "虚空道经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-29",
+      "name": "虚空道经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 75,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 500
+      }
+    },
+    {
+      "techniqueId": "TECH-29",
+      "name": "虚空道经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-30",
+      "name": "万法皆空诀",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-30",
+      "name": "万法皆空诀",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-30",
+      "name": "万法皆空诀",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "techniqueId": "TECH-30",
+      "name": "万法皆空诀",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 150,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1000
+      }
+    },
+    {
+      "techniqueId": "TECH-30",
+      "name": "万法皆空诀",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-31",
+      "name": "无相归墟天经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-31",
+      "name": "无相归墟天经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 900
+      }
+    },
+    {
+      "techniqueId": "TECH-31",
+      "name": "无相归墟天经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-31",
+      "name": "无相归墟天经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 300,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1500
+      }
+    },
+    {
+      "techniqueId": "TECH-31",
+      "name": "无相归墟天经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1800
+      }
+    },
+    {
+      "techniqueId": "TECH-32",
+      "name": "虚无超脱经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1400
+      }
+    },
+    {
+      "techniqueId": "TECH-32",
+      "name": "虚无超脱经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2100
+      }
+    },
+    {
+      "techniqueId": "TECH-32",
+      "name": "虚无超脱经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 480,
+        "primal_source": 5,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 3,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2800
+      }
+    },
+    {
+      "techniqueId": "TECH-32",
+      "name": "虚无超脱经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 600,
+        "primal_source": 6,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 4,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 3500
+      }
+    },
+    {
+      "techniqueId": "TECH-32",
+      "name": "虚无超脱经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 720,
+        "primal_source": 6,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 4,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 4200
+      }
+    },
+    {
+      "techniqueId": "TECH-33",
+      "name": "原初道经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "techniqueId": "TECH-33",
+      "name": "原初道经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 45,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 300
+      }
+    },
+    {
+      "techniqueId": "TECH-33",
+      "name": "原初道经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-33",
+      "name": "原初道经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 75,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 500
+      }
+    },
+    {
+      "techniqueId": "TECH-33",
+      "name": "原初道经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-34",
+      "name": "万道归源诀",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "techniqueId": "TECH-34",
+      "name": "万道归源诀",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 90,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-34",
+      "name": "万道归源诀",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "techniqueId": "TECH-34",
+      "name": "万道归源诀",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 150,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1000
+      }
+    },
+    {
+      "techniqueId": "TECH-34",
+      "name": "万道归源诀",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-35",
+      "name": "一念生万道",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "techniqueId": "TECH-35",
+      "name": "一念生万道",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 180,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 900
+      }
+    },
+    {
+      "techniqueId": "TECH-35",
+      "name": "一念生万道",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "techniqueId": "TECH-35",
+      "name": "一念生万道",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 300,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1500
+      }
+    },
+    {
+      "techniqueId": "TECH-35",
+      "name": "一念生万道",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1800
+      }
+    },
+    {
+      "techniqueId": "TECH-36",
+      "name": "超脱真经",
+      "worldExclusive": false,
+      "level": 1,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 240,
+        "primal_source": 2,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1400
+      }
+    },
+    {
+      "techniqueId": "TECH-36",
+      "name": "超脱真经",
+      "worldExclusive": false,
+      "level": 2,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 360,
+        "primal_source": 3,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2100
+      }
+    },
+    {
+      "techniqueId": "TECH-36",
+      "name": "超脱真经",
+      "worldExclusive": false,
+      "level": 3,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 480,
+        "primal_source": 5,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 3,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 2800
+      }
+    },
+    {
+      "techniqueId": "TECH-36",
+      "name": "超脱真经",
+      "worldExclusive": false,
+      "level": 4,
+      "effectScale": 0.85,
+      "costAll9": {
+        "dao_origin": 600,
+        "primal_source": 6,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 4,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 3500
+      }
+    },
+    {
+      "techniqueId": "TECH-36",
+      "name": "超脱真经",
+      "worldExclusive": false,
+      "level": 5,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 720,
+        "primal_source": 6,
+        "time_crystal": 2,
+        "karma_shard": 2,
+        "void_essence": 4,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 4200
+      }
+    }
+  ]
+}

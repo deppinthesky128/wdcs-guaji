@@ -6,6 +6,7 @@
  * - RB23 first clear cannot be forged in production (requires isolated test fixture seal).
  */
 
+import type { GameState } from '../../../types';
 import {
   V13_PERMISSION_LEVELS,
   type V13AuthorityLevel,
@@ -26,6 +27,12 @@ import {
   V13_UNIFICATION_CERT_TX_EVENT_ID,
 } from './authorityRegistry';
 import { checkV13MapContentGate } from '../../host/v13ContentIntegrationContract';
+import {
+  V13_A02_AUTH_UNIFY_CERT_COST,
+  V13_A02_AUTHORITY_COSTS,
+  V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+} from '../../economy/authority02FrozenRegistry';
+import { V13_FORMAL_PAYMENT_LEDGER_LIMIT } from '../../economy/atomicPaymentService';
 
 export interface V13AuthorityOpResult {
   ok: boolean;
@@ -242,6 +249,7 @@ export function upgradeV13AuthorityLevel(
     txId: string;
     timestamp: number;
     persistenceAdapter?: V13PersistenceAdapter;
+    hostState?: GameState;
   }
 ): V13AuthorityOpResult {
   if (!state.unlocked) {
@@ -308,6 +316,20 @@ export function upgradeV13AuthorityLevel(
   }
 
   const costs = def.upgradeCostsByTargetLevel[nextLevel];
+  const formalAll9 = V13_A02_AUTHORITY_COSTS[req.authorityId]?.[nextLevel];
+  const copperCost = formalAll9?.copper ?? 0;
+  if (req.hostState) {
+    if (!Number.isSafeInteger(req.hostState.copper) || req.hostState.copper < copperCost) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_INSUFFICIENT_COPPER',
+        errorDetail: `Authority ${req.authorityId} A${nextLevel} requires host copper=${copperCost}, have=${req.hostState.copper}`,
+        state,
+      };
+    }
+  }
+  const copperBefore = req.hostState ? req.hostState.copper : 0;
+  const copperAfter = req.hostState ? copperBefore - copperCost : 0;
   const authSeal = mintV13DomainAuthSeal('authorityService', `V13_AUTH_UPGRADE:${req.authorityId}:A${nextLevel}`, false);
   const txRes = executeV13Transaction(
     state,
@@ -320,17 +342,49 @@ export function upgradeV13AuthorityLevel(
       costs,
       applyStateMutation: (draft) => {
         draft.authoritiesAndProofs.authorityLevels[req.authorityId] = nextLevel;
+        draft.economicAuthorityVersion = V13_FORMAL_ECONOMIC_AUTHORITY_VERSION;
+        const ledger = draft.economicPaymentLedger ?? [];
+        ledger.push({
+          transactionId: req.txId,
+          timestampMs: req.timestamp,
+          saveSlotId: 'active',
+          actionId: `V13_AUTH_UPGRADE:${req.authorityId}:A${nextLevel}`,
+          productionConfigId: `AUTHORITY:${req.authorityId}:A${nextLevel}`,
+          fromLevel: curLevel,
+          targetLevel: nextLevel,
+          costAll9: formalAll9 ?? {
+            dao_origin: costs.dao_origin ?? 0,
+            primal_source: costs.primal_source ?? 0,
+            time_crystal: costs.time_crystal ?? 0,
+            karma_shard: costs.karma_shard ?? 0,
+            void_essence: costs.void_essence ?? 0,
+            true_self_mark: costs.true_self_mark ?? 0,
+            world_heart: costs.world_heart ?? 0,
+            transcend_mark: costs.transcend_mark ?? 0,
+            copper: copperCost,
+          },
+          balanceBefore: { ...state.currencies, copper: copperBefore },
+          balanceAfter: { ...draft.currencies, copper: copperAfter },
+          stateRevision: draft.stateRevision,
+          callChain: 'authorityService.upgradeV13AuthorityLevel',
+          authorityVersion: V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+        });
+        draft.economicPaymentLedger = ledger.slice(-V13_FORMAL_PAYMENT_LEDGER_LIMIT);
       },
     },
     req.persistenceAdapter,
     authSeal
   );
+  if (txRes.ok && req.hostState) {
+    req.hostState.copper = copperAfter;
+    req.hostState.volume13 = txRes.state;
+  }
   return { ok: txRes.ok, errorCode: txRes.errorCode, errorDetail: txRes.errorDetail, state: txRes.state };
 }
 
 /**
  * WP-07: C_AUTH_UNIFY_CERT — Unified certification of all 7 Authorities at A4.
- * Spends exactly 14 transcend_mark ONCE ONLY.
+ * Spends exactly 14 transcend_mark + 50,000 copper ONCE ONLY (AUTHORITY-02).
  */
 export function certifyV13AuthorityUnification(
   state: Volume13State,
@@ -338,6 +392,7 @@ export function certifyV13AuthorityUnification(
     txId: string;
     timestamp: number;
     persistenceAdapter?: V13PersistenceAdapter;
+    hostState?: GameState;
   }
 ): V13AuthorityOpResult {
   if (!state.unlocked) {
@@ -363,6 +418,20 @@ export function certifyV13AuthorityUnification(
     };
   }
 
+  const copperCost = V13_A02_AUTH_UNIFY_CERT_COST.copper;
+  if (req.hostState) {
+    if (!Number.isSafeInteger(req.hostState.copper) || req.hostState.copper < copperCost) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_INSUFFICIENT_COPPER',
+        errorDetail: `C_AUTH_UNIFY_CERT requires host copper=${copperCost}, have=${req.hostState.copper}`,
+        state,
+      };
+    }
+  }
+  const copperBefore = req.hostState ? req.hostState.copper : 0;
+  const copperAfter = req.hostState ? copperBefore - copperCost : 0;
+
   const authSeal = mintV13DomainAuthSeal('authorityService', V13_UNIFICATION_CERT_TX_EVENT_ID, false);
   const txRes = executeV13Transaction(
     state,
@@ -376,11 +445,33 @@ export function certifyV13AuthorityUnification(
       applyStateMutation: (draft) => {
         draft.authoritiesAndProofs.unificationCertCompleted = true;
         draft.permanentClaims.authUnifyCert = true;
+        draft.economicAuthorityVersion = V13_FORMAL_ECONOMIC_AUTHORITY_VERSION;
+        const ledger = draft.economicPaymentLedger ?? [];
+        ledger.push({
+          transactionId: req.txId,
+          timestampMs: req.timestamp,
+          saveSlotId: 'active',
+          actionId: V13_UNIFICATION_CERT_TX_EVENT_ID,
+          productionConfigId: 'C_AUTH_UNIFY_CERT',
+          fromLevel: 0,
+          targetLevel: 1,
+          costAll9: V13_A02_AUTH_UNIFY_CERT_COST,
+          balanceBefore: { ...state.currencies, copper: copperBefore },
+          balanceAfter: { ...draft.currencies, copper: copperAfter },
+          stateRevision: draft.stateRevision,
+          callChain: 'authorityService.certifyV13AuthorityUnification',
+          authorityVersion: V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+        });
+        draft.economicPaymentLedger = ledger.slice(-V13_FORMAL_PAYMENT_LEDGER_LIMIT);
       },
     },
     req.persistenceAdapter,
     authSeal
   );
+  if (txRes.ok && req.hostState) {
+    req.hostState.copper = copperAfter;
+    req.hostState.volume13 = txRes.state;
+  }
   return { ok: txRes.ok, errorCode: txRes.errorCode, errorDetail: txRes.errorDetail, state: txRes.state };
 }
 

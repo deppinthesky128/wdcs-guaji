@@ -4,6 +4,31 @@
  */
 
 import type { V13Currencies, V13PermissionLevel, V13WorldStateMode } from '../../types';
+import {
+  V13_A02_ANCHOR_LEVEL_COSTS,
+  toV13CurrencyBagFromAll9,
+  type V13All9Cost,
+} from '../../economy/authority02FrozenRegistry';
+
+function buildAnchorCosts(
+  anchorId: 'ANCHOR-01' | 'ANCHOR-02' | 'ANCHOR-03' | 'ANCHOR-04'
+): Readonly<Record<1 | 2 | 3 | 4 | 5, Partial<V13Currencies>>> {
+  const byLv = V13_A02_ANCHOR_LEVEL_COSTS[anchorId];
+  return Object.freeze({
+    1: Object.freeze(toV13CurrencyBagFromAll9(byLv[1])),
+    2: Object.freeze(toV13CurrencyBagFromAll9(byLv[2])),
+    3: Object.freeze(toV13CurrencyBagFromAll9(byLv[3])),
+    4: Object.freeze(toV13CurrencyBagFromAll9(byLv[4])),
+    5: Object.freeze(toV13CurrencyBagFromAll9(byLv[5])),
+  });
+}
+
+export function getV13AnchorUpgradeCostAll9(
+  anchorId: 'ANCHOR-01' | 'ANCHOR-02' | 'ANCHOR-03' | 'ANCHOR-04',
+  targetLevel: 1 | 2 | 3 | 4 | 5
+): V13All9Cost {
+  return V13_A02_ANCHOR_LEVEL_COSTS[anchorId][targetLevel];
+}
 
 export interface V13WorldStateDef {
   readonly id: V13WorldStateMode;
@@ -43,13 +68,7 @@ export const V13_ANCHORS: readonly V13AnchorDef[] = Object.freeze([
     requiredPermission: 'Q2',
     maxLevel: 5,
     scope: '过去与未来世界状态切换',
-    upgradeCostsByTargetLevel: {
-      1: { dao_origin: 60, time_crystal: 2 },
-      2: { dao_origin: 100, time_crystal: 4 },
-      3: { dao_origin: 160, time_crystal: 6 },
-      4: { dao_origin: 240, time_crystal: 8 },
-      5: { dao_origin: 340, time_crystal: 12 },
-    },
+    upgradeCostsByTargetLevel: buildAnchorCosts('ANCHOR-01'),
   },
   {
     anchorId: 'ANCHOR-02',
@@ -58,13 +77,7 @@ export const V13_ANCHORS: readonly V13AnchorDef[] = Object.freeze([
     requiredPermission: 'Q4',
     maxLevel: 5,
     scope: '因果分支投影与替代推演',
-    upgradeCostsByTargetLevel: {
-      1: { dao_origin: 80, karma_shard: 3 },
-      2: { dao_origin: 140, karma_shard: 5 },
-      3: { dao_origin: 200, karma_shard: 8 },
-      4: { dao_origin: 280, karma_shard: 12 },
-      5: { dao_origin: 400, karma_shard: 16 },
-    },
+    upgradeCostsByTargetLevel: buildAnchorCosts('ANCHOR-02'),
   },
   {
     anchorId: 'ANCHOR-03',
@@ -73,13 +86,7 @@ export const V13_ANCHORS: readonly V13AnchorDef[] = Object.freeze([
     requiredPermission: 'Q8',
     maxLevel: 5,
     scope: '虚无世界状态与存在稳固',
-    upgradeCostsByTargetLevel: {
-      1: { dao_origin: 120, void_essence: 5 },
-      2: { dao_origin: 200, void_essence: 8 },
-      3: { dao_origin: 300, void_essence: 12 },
-      4: { dao_origin: 420, void_essence: 18 },
-      5: { dao_origin: 560, void_essence: 24 },
-    },
+    upgradeCostsByTargetLevel: buildAnchorCosts('ANCHOR-03'),
   },
   {
     anchorId: 'ANCHOR-04',
@@ -88,13 +95,7 @@ export const V13_ANCHORS: readonly V13AnchorDef[] = Object.freeze([
     requiredPermission: 'Q10',
     maxLevel: 5,
     scope: '诸世综合通行与超脱稳固',
-    upgradeCostsByTargetLevel: {
-      1: { dao_origin: 200, primal_source: 6 },
-      2: { dao_origin: 320, primal_source: 10 },
-      3: { dao_origin: 460, primal_source: 14 },
-      4: { dao_origin: 620, primal_source: 20 },
-      5: { dao_origin: 800, primal_source: 28 },
-    },
+    upgradeCostsByTargetLevel: buildAnchorCosts('ANCHOR-04'),
   },
 ]);
 

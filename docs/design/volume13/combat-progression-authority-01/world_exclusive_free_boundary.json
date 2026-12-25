@@ -1,0 +1,445 @@
+{
+  "authorityId": "XIII-COMBAT-PROGRESSION-AUTHORITY-01",
+  "rule": "D198-C / D196: 6 world-exclusive techniques unlock/equip/switch free, L0 combat contribution = 0, L1-L5 paid strictly per AUTHORITY-02",
+  "count": 6,
+  "techniques": [
+    {
+      "techniqueId": "TECH-04",
+      "unlockEquipSwitchCost": "FREE",
+      "l0CombatContribution": 0,
+      "l1ToL5PaidTotalAll9": {
+        "dao_origin": 2400,
+        "primal_source": 22,
+        "time_crystal": 7,
+        "karma_shard": 7,
+        "void_essence": 14,
+        "true_self_mark": 4,
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "copper": 14000
+      },
+      "l1ToL5PerLevelCosts": [
+        {
+          "dao_origin": 240,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1400
+        },
+        {
+          "dao_origin": 360,
+          "primal_source": 3,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2100
+        },
+        {
+          "dao_origin": 480,
+          "primal_source": 5,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 3,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2800
+        },
+        {
+          "dao_origin": 600,
+          "primal_source": 6,
+          "time_crystal": 2,
+          "karma_shard": 2,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 3500
+        },
+        {
+          "dao_origin": 720,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 4200
+        }
+      ]
+    },
+    {
+      "techniqueId": "TECH-08",
+      "unlockEquipSwitchCost": "FREE",
+      "l0CombatContribution": 0,
+      "l1ToL5PaidTotalAll9": {
+        "dao_origin": 2400,
+        "primal_source": 22,
+        "time_crystal": 7,
+        "karma_shard": 7,
+        "void_essence": 14,
+        "true_self_mark": 4,
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "copper": 14000
+      },
+      "l1ToL5PerLevelCosts": [
+        {
+          "dao_origin": 240,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1400
+        },
+        {
+          "dao_origin": 360,
+          "primal_source": 3,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2100
+        },
+        {
+          "dao_origin": 480,
+          "primal_source": 5,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 3,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2800
+        },
+        {
+          "dao_origin": 600,
+          "primal_source": 6,
+          "time_crystal": 2,
+          "karma_shard": 2,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 3500
+        },
+        {
+          "dao_origin": 720,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 4200
+        }
+      ]
+    },
+    {
+      "techniqueId": "TECH-12",
+      "unlockEquipSwitchCost": "FREE",
+      "l0CombatContribution": 0,
+      "l1ToL5PaidTotalAll9": {
+        "dao_origin": 2400,
+        "primal_source": 22,
+        "time_crystal": 7,
+        "karma_shard": 7,
+        "void_essence": 14,
+        "true_self_mark": 4,
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "copper": 14000
+      },
+      "l1ToL5PerLevelCosts": [
+        {
+          "dao_origin": 240,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1400
+        },
+        {
+          "dao_origin": 360,
+          "primal_source": 3,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2100
+        },
+        {
+          "dao_origin": 480,
+          "primal_source": 5,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 3,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2800
+        },
+        {
+          "dao_origin": 600,
+          "primal_source": 6,
+          "time_crystal": 2,
+          "karma_shard": 2,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 3500
+        },
+        {
+          "dao_origin": 720,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 4200
+        }
+      ]
+    },
+    {
+      "techniqueId": "TECH-16",
+      "unlockEquipSwitchCost": "FREE",
+      "l0CombatContribution": 0,
+      "l1ToL5PaidTotalAll9": {
+        "dao_origin": 2400,
+        "primal_source": 22,
+        "time_crystal": 7,
+        "karma_shard": 7,
+        "void_essence": 14,
+        "true_self_mark": 4,
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "copper": 14000
+      },
+      "l1ToL5PerLevelCosts": [
+        {
+          "dao_origin": 240,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1400
+        },
+        {
+          "dao_origin": 360,
+          "primal_source": 3,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2100
+        },
+        {
+          "dao_origin": 480,
+          "primal_source": 5,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 3,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2800
+        },
+        {
+          "dao_origin": 600,
+          "primal_source": 6,
+          "time_crystal": 2,
+          "karma_shard": 2,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 3500
+        },
+        {
+          "dao_origin": 720,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 4200
+        }
+      ]
+    },
+    {
+      "techniqueId": "TECH-20",
+      "unlockEquipSwitchCost": "FREE",
+      "l0CombatContribution": 0,
+      "l1ToL5PaidTotalAll9": {
+        "dao_origin": 2400,
+        "primal_source": 22,
+        "time_crystal": 7,
+        "karma_shard": 7,
+        "void_essence": 14,
+        "true_self_mark": 4,
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "copper": 14000
+      },
+      "l1ToL5PerLevelCosts": [
+        {
+          "dao_origin": 240,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1400
+        },
+        {
+          "dao_origin": 360,
+          "primal_source": 3,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2100
+        },
+        {
+          "dao_origin": 480,
+          "primal_source": 5,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 3,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2800
+        },
+        {
+          "dao_origin": 600,
+          "primal_source": 6,
+          "time_crystal": 2,
+          "karma_shard": 2,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 3500
+        },
+        {
+          "dao_origin": 720,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 4200
+        }
+      ]
+    },
+    {
+      "techniqueId": "TECH-24",
+      "unlockEquipSwitchCost": "FREE",
+      "l0CombatContribution": 0,
+      "l1ToL5PaidTotalAll9": {
+        "dao_origin": 2400,
+        "primal_source": 22,
+        "time_crystal": 7,
+        "karma_shard": 7,
+        "void_essence": 14,
+        "true_self_mark": 4,
+        "world_heart": 1,
+        "transcend_mark": 2,
+        "copper": 14000
+      },
+      "l1ToL5PerLevelCosts": [
+        {
+          "dao_origin": 240,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1400
+        },
+        {
+          "dao_origin": 360,
+          "primal_source": 3,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2100
+        },
+        {
+          "dao_origin": 480,
+          "primal_source": 5,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 3,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2800
+        },
+        {
+          "dao_origin": 600,
+          "primal_source": 6,
+          "time_crystal": 2,
+          "karma_shard": 2,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 3500
+        },
+        {
+          "dao_origin": 720,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 4200
+        }
+      ]
+    }
+  ]
+}

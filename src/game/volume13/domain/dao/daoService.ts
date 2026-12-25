@@ -3,6 +3,7 @@
  * All spends route through the single unified V13 transaction engine (no second balance).
  */
 
+import type { GameState } from '../../../types';
 import {
   V13_PERMISSION_LEVELS,
   type V13DaoLevel,
@@ -20,6 +21,11 @@ import {
   V13_DAO_LEGACY_ORIGIN_CURVE,
   V13_DAO_MAP,
 } from './daoRegistry';
+import {
+  V13_A02_DAO_LEVEL_COSTS,
+  V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+} from '../../economy/authority02FrozenRegistry';
+import { V13_FORMAL_PAYMENT_LEDGER_LIMIT } from '../../economy/atomicPaymentService';
 
 export interface V13DaoOpResult {
   ok: boolean;
@@ -122,6 +128,7 @@ export function upgradeV13DaoLevel(
     txId: string;
     timestamp: number;
     persistenceAdapter?: V13PersistenceAdapter;
+    hostState?: GameState;
   }
 ): V13DaoOpResult {
   if (!state.unlocked) {
@@ -166,6 +173,19 @@ export function upgradeV13DaoLevel(
     };
   }
 
+  const formalAll9 = V13_A02_DAO_LEVEL_COSTS[nextLevel];
+  const copperCost = formalAll9?.copper ?? 0;
+  if (req.hostState) {
+    if (!Number.isSafeInteger(req.hostState.copper) || req.hostState.copper < copperCost) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_INSUFFICIENT_COPPER',
+        errorDetail: `Dao ${req.daoId} D${nextLevel} requires host copper=${copperCost}, have=${req.hostState.copper}`,
+        state,
+      };
+    }
+  }
+
   let costs: Partial<Record<keyof Volume13State['currencies'], number>> = {
     ...def.upgradeCostsByTargetLevel[nextLevel],
   };
@@ -184,6 +204,8 @@ export function upgradeV13DaoLevel(
     delete costs.true_self_mark;
     costs.primal_source = (costs.primal_source ?? 0) + subPrimal;
   }
+  const copperBefore = req.hostState ? req.hostState.copper : 0;
+  const copperAfter = req.hostState ? copperBefore - copperCost : 0;
   const authSeal = mintV13DomainAuthSeal('daoService', `V13_DAO_UPGRADE:${req.daoId}:D${nextLevel}`, false);
   const txRes = executeV13Transaction(
     state,
@@ -196,11 +218,44 @@ export function upgradeV13DaoLevel(
       costs,
       applyStateMutation: (draft) => {
         draft.daosAndFusions.daoLevels[req.daoId] = nextLevel;
+        draft.economicAuthorityVersion = V13_FORMAL_ECONOMIC_AUTHORITY_VERSION;
+        const ledger = draft.economicPaymentLedger ?? [];
+        ledger.push({
+          transactionId: req.txId,
+          timestampMs: req.timestamp,
+          saveSlotId: 'active',
+          actionId: `V13_DAO_UPGRADE:${req.daoId}:D${nextLevel}`,
+          productionConfigId: `DAO:${req.daoId}:D${nextLevel}`,
+          fromLevel: curLevel,
+          targetLevel: nextLevel,
+          costAll9: {
+            dao_origin: costs.dao_origin ?? 0,
+            primal_source: costs.primal_source ?? 0,
+            time_crystal: costs.time_crystal ?? 0,
+            karma_shard: costs.karma_shard ?? 0,
+            void_essence: costs.void_essence ?? 0,
+            true_self_mark: costs.true_self_mark ?? 0,
+            world_heart: costs.world_heart ?? 0,
+            transcend_mark: costs.transcend_mark ?? 0,
+            copper: copperCost,
+          },
+          balanceBefore: { ...state.currencies, copper: copperBefore },
+          balanceAfter: { ...draft.currencies, copper: copperAfter },
+          stateRevision: draft.stateRevision,
+          callChain: 'daoService.upgradeV13DaoLevel',
+          authorityVersion: V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+        });
+        draft.economicPaymentLedger = ledger.slice(-V13_FORMAL_PAYMENT_LEDGER_LIMIT);
       },
     },
     req.persistenceAdapter,
     authSeal
   );
+
+  if (txRes.ok && req.hostState) {
+    req.hostState.copper = copperAfter;
+    req.hostState.volume13 = txRes.state;
+  }
 
   return { ok: txRes.ok, errorCode: txRes.errorCode, errorDetail: txRes.errorDetail, state: txRes.state };
 }

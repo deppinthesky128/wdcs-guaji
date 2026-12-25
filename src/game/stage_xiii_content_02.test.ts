@@ -595,17 +595,17 @@ test('C02-23 [WP-09]: Continuous Route A reaches T02 / Q3 / P03=S2 / DaoFruit=52
   assert.equal(getCh2ContentState(v13).chapterClosed, true);
 });
 
-test('C02-24 [WP-10]: Route A pre-T02 balance equals exact R2 (430+900=1330, 10+30=40, 0+45=45)', () => {
+test('C02-24 [WP-10]: Route A pre-T02 balance equals exact AUTHORITY-02 (430+900=1330, 9+30=39, 0+45=45)', () => {
   const { preT02Balance } = cachedRouteA;
   assert.equal(preT02Balance.dao_origin, 1330);
-  assert.equal(preT02Balance.primal_source, 40);
+  assert.equal(preT02Balance.primal_source, 39);
   assert.equal(preT02Balance.time_crystal, 45);
 });
 
-test('C02-25 [WP-10]: Route A post-T02 balance equals exact R2 (1150 / 24 / 15)', () => {
+test('C02-25 [WP-10]: Route A post-T02 balance equals exact AUTHORITY-02 (1150 / 23 / 15)', () => {
   const { v13 } = cachedRouteA;
   assert.equal(v13.currencies.dao_origin, 1150);
-  assert.equal(v13.currencies.primal_source, 24);
+  assert.equal(v13.currencies.primal_source, 23);
   assert.equal(v13.currencies.time_crystal, 15);
 });
 
@@ -956,7 +956,7 @@ test('C02-74 [WP-12]: buildV13UiViewModel exposes ch2Content, currentWorldState,
   assert.equal(vm.realmStage, 'T02');
 });
 
-test('C02-75 [WP-12]: Host persistence & reload preserves complete Chapter 2 state (T02 / Q3 / P03 / ANCHOR-01 / 1150-24-15)', () => {
+test('C02-75 [WP-12]: Host persistence & reload preserves complete Chapter 2 state (T02 / Q3 / P03 / ANCHOR-01 / 1150-23-15)', () => {
   const persistRes = cachedRouteA.adapter.persistHostState(cachedRouteA.host);
   assert.equal(persistRes.ok, true);
   const reloaded = cachedRouteA.adapter.readPersistedHostState();
@@ -968,7 +968,7 @@ test('C02-75 [WP-12]: Host persistence & reload preserves complete Chapter 2 sta
   assert.equal(rv13.authoritiesAndProofs.proofStates.P03, 'S2');
   assert.equal(rv13.worldExploration.anchorLevels?.['ANCHOR-01'], 1);
   assert.equal(rv13.currencies.dao_origin, 1150);
-  assert.equal(rv13.currencies.primal_source, 24);
+  assert.equal(rv13.currencies.primal_source, 23);
   assert.equal(rv13.currencies.time_crystal, 15);
   assert.equal(rv13.daoFruit, 52);
 });

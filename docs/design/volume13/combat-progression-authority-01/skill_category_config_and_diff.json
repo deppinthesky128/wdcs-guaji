@@ -1,0 +1,311 @@
+{
+  "authorityId": "XIII-COMBAT-PROGRESSION-AUTHORITY-01",
+  "removedInvalidBranch": "category === 'core'",
+  "categoryFullLevelBonus": {
+    "basic": 0.025,
+    "secret": 0.025,
+    "ultimate": 0.06
+  },
+  "unknownCategoryPolicy": "FAIL_CLOSED_THROW",
+  "maxLevelZeroDiffCount": 27,
+  "totalSkills": 27,
+  "comparisonTable": [
+    {
+      "skillId": "SK-01",
+      "name": "破天一击",
+      "category": "basic",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-02",
+      "name": "万钧破势",
+      "category": "secret",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-03",
+      "name": "一力破诸天",
+      "category": "ultimate",
+      "legacyFullBonus": 0.06,
+      "newFullBonus": 0.06,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.012,
+      "l5Bonus": 0.036,
+      "l10Bonus": 0.06
+    },
+    {
+      "skillId": "SK-04",
+      "name": "生机回流",
+      "category": "basic",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-05",
+      "name": "万灵护体",
+      "category": "secret",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-06",
+      "name": "万灵长生",
+      "category": "ultimate",
+      "legacyFullBonus": 0.06,
+      "newFullBonus": 0.06,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.012,
+      "l5Bonus": 0.036,
+      "l10Bonus": 0.06
+    },
+    {
+      "skillId": "SK-07",
+      "name": "寂灭斩",
+      "category": "basic",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-08",
+      "name": "终焉刻印",
+      "category": "secret",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-09",
+      "name": "万物归寂",
+      "category": "ultimate",
+      "legacyFullBonus": 0.06,
+      "newFullBonus": 0.06,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.012,
+      "l5Bonus": 0.036,
+      "l10Bonus": 0.06
+    },
+    {
+      "skillId": "SK-10",
+      "name": "时序之刃",
+      "category": "basic",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-11",
+      "name": "古今轮转",
+      "category": "secret",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-12",
+      "name": "一念万古",
+      "category": "ultimate",
+      "legacyFullBonus": 0.06,
+      "newFullBonus": 0.06,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.012,
+      "l5Bonus": 0.036,
+      "l10Bonus": 0.06
+    },
+    {
+      "skillId": "SK-13",
+      "name": "裂界之击",
+      "category": "basic",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-14",
+      "name": "无界穿行",
+      "category": "secret",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-15",
+      "name": "诸世无距",
+      "category": "ultimate",
+      "legacyFullBonus": 0.06,
+      "newFullBonus": 0.06,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.012,
+      "l5Bonus": 0.036,
+      "l10Bonus": 0.06
+    },
+    {
+      "skillId": "SK-16",
+      "name": "因果道印",
+      "category": "basic",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-17",
+      "name": "万因反制",
+      "category": "secret",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-18",
+      "name": "诸因皆断",
+      "category": "ultimate",
+      "legacyFullBonus": 0.06,
+      "newFullBonus": 0.06,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.012,
+      "l5Bonus": 0.036,
+      "l10Bonus": 0.06
+    },
+    {
+      "skillId": "SK-19",
+      "name": "轮回道击",
+      "category": "basic",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-20",
+      "name": "百世归来",
+      "category": "secret",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-21",
+      "name": "万世轮回",
+      "category": "ultimate",
+      "legacyFullBonus": 0.06,
+      "newFullBonus": 0.06,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.012,
+      "l5Bonus": 0.036,
+      "l10Bonus": 0.06
+    },
+    {
+      "skillId": "SK-22",
+      "name": "虚空湮灭",
+      "category": "basic",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-23",
+      "name": "万法消解",
+      "category": "secret",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-24",
+      "name": "万法皆空",
+      "category": "ultimate",
+      "legacyFullBonus": 0.06,
+      "newFullBonus": 0.06,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.012,
+      "l5Bonus": 0.036,
+      "l10Bonus": 0.06
+    },
+    {
+      "skillId": "SK-25",
+      "name": "原初道光",
+      "category": "basic",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-26",
+      "name": "万道共鸣",
+      "category": "secret",
+      "legacyFullBonus": 0.025,
+      "newFullBonus": 0.025,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.005,
+      "l5Bonus": 0.015,
+      "l10Bonus": 0.025
+    },
+    {
+      "skillId": "SK-27",
+      "name": "一念生万道",
+      "category": "ultimate",
+      "legacyFullBonus": 0.06,
+      "newFullBonus": 0.06,
+      "maxLevelDiff": 0,
+      "l1Bonus": 0.012,
+      "l5Bonus": 0.036,
+      "l10Bonus": 0.06
+    }
+  ]
+}

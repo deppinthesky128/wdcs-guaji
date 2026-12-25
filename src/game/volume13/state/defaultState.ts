@@ -182,7 +182,16 @@ export function createDefaultVolume13State(): Volume13State {
       activeV13PrimaryRingSlots: [],
       ascendedLegacyIds: [],
       activeLegacyAscensionIds: [],
+      unlockedMainResonanceSlotIds: [],
+      mainResonanceSlotAssignments: {},
     },
+    techniquesAndSkills: {
+      techniqueLevels: {},
+      skillLevels: {},
+      worldExclusiveUnlockedIds: [],
+    },
+    economicAuthorityVersion: 'XIII-ECONOMY-AUTHORITY-02',
+    economicPaymentLedger: [],
     endingsAndAchievements: {
       endingHistory: [],
       highestEnding: null,

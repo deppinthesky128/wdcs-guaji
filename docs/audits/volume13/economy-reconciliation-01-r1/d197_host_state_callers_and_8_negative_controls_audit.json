@@ -1,0 +1,22 @@
+{
+  "gate": "D197",
+  "mandatoryValidHostStateEnforced": true,
+  "productionCallersFixed": [
+    "src/game/volume13/content/ch6/ch6Engine.ts::upgradeCh6LegacyStele",
+    "src/game/volume13/host/v13HostActionDispatcher.ts::GROW_OR_SWITCH_DOMAIN",
+    "src/game/volume13/host/v13HostActionDispatcher.ts::UPGRADE_LEGACY_STELE",
+    "src/game/volume13/host/v13HostActionDispatcher.ts::CH6_UPGRADE_LEGACY_STELE"
+  ],
+  "negativeControlsVerifiedCount": 8,
+  "negativeControls": [
+    "1_undefined_hostState -> TX_ERR_MISSING_HOST_STATE",
+    "2_null_hostState -> TX_ERR_MISSING_HOST_STATE",
+    "3_primitive_hostState -> TX_ERR_INVALID_HOST_STATE",
+    "4_empty_object_hostState -> TX_ERR_INVALID_HOST_STATE",
+    "5_negative_copper -> TX_ERR_INVALID_HOST_STATE",
+    "6_NaN_copper -> TX_ERR_INVALID_HOST_STATE",
+    "7_Infinity_copper -> TX_ERR_INVALID_HOST_STATE",
+    "8_insufficient_copper -> ERR_V13_INSUFFICIENT_COPPER (atomic rollback)"
+  ],
+  "pass": true
+}

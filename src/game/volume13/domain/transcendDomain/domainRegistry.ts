@@ -1,5 +1,6 @@
 import type { V13DomainLevel } from '../../types';
 import type { V13OfficialDomainId } from '../../combat/domainHook';
+import { V13_A02_DOMAIN_LEVEL_COSTS, type V13All9Cost } from '../../economy/authority02FrozenRegistry';
 
 export interface V13TranscendDomainLevelEffect {
   readonly level: V13DomainLevel;
@@ -13,9 +14,15 @@ export interface V13TranscendDomainLevelEffect {
 export interface V13TranscendDomainUpgradeCost {
   readonly targetLevel: 1 | 2 | 3 | 4 | 5;
   readonly daoOrigin: number;
+  readonly primalSource: number;
+  readonly timeCrystal: number;
+  readonly karmaShard: number;
   readonly voidEssence: number;
+  readonly trueSelfMark: number;
   readonly worldHeart: number;
   readonly transcendMark: number;
+  readonly copper: number;
+  readonly costAll9: V13All9Cost;
 }
 
 export interface V13TranscendDomainDef {
@@ -26,13 +33,24 @@ export interface V13TranscendDomainDef {
   readonly levelEffects: Readonly<Record<V13DomainLevel, V13TranscendDomainLevelEffect>>;
 }
 
-export const V13_DOMAIN_UPGRADE_COSTS: readonly V13TranscendDomainUpgradeCost[] = Object.freeze([
-  { targetLevel: 1, daoOrigin: 400, voidEssence: 10, worldHeart: 0, transcendMark: 1 },
-  { targetLevel: 2, daoOrigin: 600, voidEssence: 15, worldHeart: 0, transcendMark: 1 },
-  { targetLevel: 3, daoOrigin: 900, voidEssence: 20, worldHeart: 1, transcendMark: 2 },
-  { targetLevel: 4, daoOrigin: 1200, voidEssence: 30, worldHeart: 1, transcendMark: 2 },
-  { targetLevel: 5, daoOrigin: 1600, voidEssence: 45, worldHeart: 2, transcendMark: 3 },
-]);
+export const V13_DOMAIN_UPGRADE_COSTS: readonly V13TranscendDomainUpgradeCost[] = Object.freeze(
+  ([1, 2, 3, 4, 5] as const).map((lv) => {
+    const c = V13_A02_DOMAIN_LEVEL_COSTS[lv];
+    return Object.freeze({
+      targetLevel: lv,
+      daoOrigin: c.dao_origin,
+      primalSource: c.primal_source,
+      timeCrystal: c.time_crystal,
+      karmaShard: c.karma_shard,
+      voidEssence: c.void_essence,
+      trueSelfMark: c.true_self_mark,
+      worldHeart: c.world_heart,
+      transcendMark: c.transcend_mark,
+      copper: c.copper,
+      costAll9: c,
+    });
+  })
+);
 
 export const V13_THREE_TRANSCEND_DOMAINS: readonly V13TranscendDomainDef[] = Object.freeze([
   {

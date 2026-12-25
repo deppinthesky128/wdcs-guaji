@@ -665,7 +665,35 @@ export interface Volume13State {
     activeLegacyAscensionIds: string[];
     ascensionTiers?: Record<string, 'H1' | 'H2' | 'H3' | 'H4'>;
     transferredSlotMap?: Record<string, string>;
+    /** WP-05 / D188 (Option 4A): Permanently unlocked main resonance slots (RES_SLOT_1..RES_SLOT_5, max 5) */
+    unlockedMainResonanceSlotIds?: ('RES_SLOT_1' | 'RES_SLOT_2' | 'RES_SLOT_3' | 'RES_SLOT_4' | 'RES_SLOT_5')[];
+    /** WP-05 / D188 (Option 4A): Slot -> whitelisted ascended legacy itemId mapping (free swap, zero refund) */
+    mainResonanceSlotAssignments?: Partial<
+      Record<'RES_SLOT_1' | 'RES_SLOT_2' | 'RES_SLOT_3' | 'RES_SLOT_4' | 'RES_SLOT_5', string | null>
+    >;
   };
+  /** WP-04 / D187: Multi-level formal state for 36 techniques (0..5) and 27 skills (0..10) */
+  techniquesAndSkills?: {
+    techniqueLevels: Record<string, number>;
+    skillLevels: Record<string, number>;
+    learnedTechniqueIds?: string[];
+    unlockedSkillIds?: string[];
+    worldExclusiveUnlockedIds?: string[];
+  };
+  /** WP-01 / D184: Formal economic authority version stamp */
+  economicAuthorityVersion?: 'XIII-ECONOMY-AUTHORITY-02';
+  /** WP-02 / D185 / D199-A: Recent full traceable 9-resource formal payment ledger window */
+  economicPaymentLedger?: V13FormalPaymentLedgerEntry[];
+  /** D199-A: Permanent growth payment proof index (never evicted by window compaction) */
+  economicPaymentProofIndex?: Record<string, V13PermanentPaymentProofEntry>;
+  /** D199-A: Archived historical ledger summary preserving totals and earliest tx range */
+  economicArchivedLedgerSummary?: V13ArchivedLedgerSummary;
+  /** D199-A: Persistent committed transaction ID deduplication index across compaction */
+  economicCommittedTxIds?: string[];
+  /** D199-A: Trusted refund receipts preventing double-refund before or after compaction */
+  economicTrustedRefundReceipts?: Record<string, V13TrustedRefundReceipt>;
+  /** WP-06 / D189: Idempotent XIII-ECONOMY-AUTHORITY-02 migration & trusted refund record */
+  economicAuthorityMigrationRecord?: V13EconomicAuthorityMigrationRecord;
   endingsAndAchievements: {
     endingHistory: V13EndingId[];
     highestEnding: V13EndingId | null;
@@ -899,4 +927,81 @@ export interface V13EconomicMigrationRecord {
   readonly exemptionCode: 'NONE' | 'LEGACY_COMPAT_EXEMPTION';
   readonly verifiablePaymentRecordCount: number;
   readonly refundReason: string;
+}
+
+export interface V13All9BalancesSnapshot {
+  readonly dao_origin: number;
+  readonly primal_source: number;
+  readonly time_crystal: number;
+  readonly karma_shard: number;
+  readonly void_essence: number;
+  readonly true_self_mark: number;
+  readonly world_heart: number;
+  readonly transcend_mark: number;
+  readonly copper: number;
+}
+
+export interface V13FormalPaymentLedgerEntry {
+  readonly transactionId: string;
+  readonly actionId: string;
+  readonly productionConfigId: string;
+  readonly authorityVersion: 'XIII-ECONOMY-AUTHORITY-02';
+  readonly fromLevel: number | string;
+  readonly targetLevel: number | string;
+  readonly costAll9: V13All9BalancesSnapshot;
+  readonly balanceBefore: V13All9BalancesSnapshot;
+  readonly balanceAfter: V13All9BalancesSnapshot;
+  readonly timestampMs: number;
+  readonly callChain: string;
+  readonly saveSlotId: string;
+  readonly stateRevision: number;
+}
+
+export interface V13PermanentPaymentProofEntry {
+  readonly proofKey: string;
+  readonly transactionId: string;
+  readonly actionId: string;
+  readonly productionConfigId: string;
+  readonly fromLevel: number | string;
+  readonly targetLevel: number | string;
+  readonly costAll9: V13All9BalancesSnapshot;
+  readonly timestampMs: number;
+  readonly stateRevision: number;
+  readonly authorityVersion: 'XIII-ECONOMY-AUTHORITY-02';
+}
+
+export interface V13ArchivedLedgerSummary {
+  readonly archivedCount: number;
+  readonly firstArchivedAtMs: number | null;
+  readonly lastArchivedAtMs: number | null;
+  readonly firstArchivedTxId: string | null;
+  readonly lastArchivedTxId: string | null;
+  readonly archivedCostTotalsAll9: V13All9BalancesSnapshot;
+}
+
+export interface V13TrustedRefundReceipt {
+  readonly originalTransactionId: string;
+  readonly refundTxId: string;
+  readonly refundedAtMs: number;
+  readonly refundedAll9: V13All9BalancesSnapshot;
+  readonly reason: string;
+}
+
+export interface V13EconomicAuthorityMigrationRecord {
+  readonly authorityVersion: 'XIII-ECONOMY-AUTHORITY-02';
+  readonly migrationVersion: 'AUTHORITY_02_MIGRATION_V1';
+  readonly migratedAt: number;
+  readonly migrationTxId: string;
+  readonly migratedTechniqueCount: number;
+  readonly migratedSkillCount: number;
+  readonly migratedMainResonanceSlotCount: number;
+  readonly d125AlreadySettledPreserved: boolean;
+  readonly refundedCurrencies: Readonly<Partial<V13Currencies>>;
+  readonly refundedCopper: number;
+  readonly refundTxIdsDeduplicated: readonly string[];
+  readonly refundReason:
+    | 'NO_VERIFIABLE_OVERCHARGE_OR_DUPLICATE'
+    | 'VERIFIABLE_DUPLICATE_OR_D125_OVERPAYMENT_REFUNDED'
+    | 'D125_ALREADY_SETTLED_ZERO_REPEAT_REFUND';
+  readonly rejectedPriceDropRefundClaims: number;
 }

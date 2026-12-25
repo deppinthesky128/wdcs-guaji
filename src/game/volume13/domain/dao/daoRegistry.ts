@@ -9,6 +9,11 @@
 
 import { V13Registry } from '../../registry';
 import type { V13Currencies, V13DaoLevel } from '../../types';
+import {
+  V13_A02_DAO_LEVEL_COSTS,
+  toV13CurrencyBagFromAll9,
+  type V13All9Cost,
+} from '../../economy/authority02FrozenRegistry';
 
 export interface V13DaoPassiveParamDescriptor {
   readonly daoId: string;
@@ -56,20 +61,16 @@ export const V13_DAO_LEGACY_ORIGIN_CURVE: readonly number[] = Object.freeze([
   0, 80, 110, 150, 200, 260, 340, 440, 560, 720, 960,
 ]);
 
-function buildDaoUpgradeCosts(daoId: string): Readonly<Record<Exclude<V13DaoLevel, 0>, Partial<V13Currencies>>> {
-  const sec = DAO_SHORT_AND_MAT[daoId]?.secondaryCurrency ?? 'primal_source';
-  const baseOrigin = V13_DAO_FROZEN_ORIGIN_CURVE;
-  const baseSec = [0, 0, 0, 2, 3, 4, 6, 8, 10, 14, 20];
+function buildDaoUpgradeCosts(_daoId: string): Readonly<Record<Exclude<V13DaoLevel, 0>, Partial<V13Currencies>>> {
   const out: Record<number, Partial<V13Currencies>> = {};
   for (let lv = 1; lv <= 10; lv++) {
-    const cost: Partial<V13Currencies> = { dao_origin: baseOrigin[lv] };
-    if (baseSec[lv] > 0) {
-      // Life Dao true_self_mark per frozen R2 rule: ceil(x/5) (zero extra dao_origin tax)
-      cost[sec] = sec === 'true_self_mark' ? Math.max(1, Math.ceil(baseSec[lv] / 5)) : baseSec[lv];
-    }
-    out[lv] = Object.freeze(cost);
+    out[lv] = Object.freeze(toV13CurrencyBagFromAll9(V13_A02_DAO_LEVEL_COSTS[lv]));
   }
   return Object.freeze(out as Record<Exclude<V13DaoLevel, 0>, Partial<V13Currencies>>);
+}
+
+export function getV13DaoUpgradeCostAll9(targetLevel: Exclude<V13DaoLevel, 0>): V13All9Cost {
+  return V13_A02_DAO_LEVEL_COSTS[targetLevel];
 }
 
 export const V13_NINE_DAOS: readonly V13DaoContract[] = Object.freeze(

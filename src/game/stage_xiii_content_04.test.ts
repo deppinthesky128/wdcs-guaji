@@ -952,7 +952,7 @@ test('C04-043 [WP-04]: Basic fusion requires Fusion Hall unlock + both Daos >= D
 test('C04-044 [WP-04]: Advanced fusion requires derived basic fusion + required Dao levels and activates cleanly', () => {
   let st: Volume13State = {
     ...cachedCh4Std.v13,
-    currencies: { ...cachedCh4Std.v13.currencies, dao_origin: 100000, primal_source: 2000, void_essence: 2000, true_self_mark: 500 },
+    currencies: { ...cachedCh4Std.v13.currencies, dao_origin: 100000, primal_source: 2000, time_crystal: 2000, karma_shard: 2000, void_essence: 2000, true_self_mark: 500, transcend_mark: 10 },
   };
   const adv = V13_ADVANCED_FUSIONS.find((a) => !a.requiresT12) ?? V13_ADVANCED_FUSIONS[0];
   for (const id of [adv.daoA, adv.daoB]) {
@@ -1551,7 +1551,7 @@ test('C04-102 [WP-14]: Host dispatcher routes CH4_RESEARCH_BASIC_FUSION and CH4_
     ...cachedCh4Std.host,
     volume13: {
       ...cachedCh4Std.v13,
-      currencies: { ...cachedCh4Std.v13.currencies, dao_origin: 100000, primal_source: 2000, void_essence: 2000, true_self_mark: 500 },
+      currencies: { ...cachedCh4Std.v13.currencies, dao_origin: 100000, primal_source: 2000, time_crystal: 2000, karma_shard: 2000, void_essence: 2000, true_self_mark: 500, transcend_mark: 10 },
     },
   };
   const adv = V13_ADVANCED_FUSIONS.find((a) => !a.requiresT12) ?? V13_ADVANCED_FUSIONS[0];

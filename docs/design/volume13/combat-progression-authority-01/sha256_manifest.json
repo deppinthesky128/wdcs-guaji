@@ -1,0 +1,39 @@
+{
+  "authorityId": "XIII-COMBAT-PROGRESSION-AUTHORITY-01",
+  "generatedAt": "2026-12-25T06:36:42.307Z",
+  "fileCount": 8,
+  "files": {
+    "d199a_tiered_ledger_contract.md": {
+      "bytes": 820,
+      "sha256": "27a47901d63f4114e2137dbb1ccdc6c2232fdeece62b7318b7b6ca6708df6b90"
+    },
+    "gpt_ruling_registry.json": {
+      "bytes": 2074,
+      "sha256": "1b7a47540405b9bbff201cf3644ee8e1f08453dfc214fe77dae3d2171f0943ed"
+    },
+    "legacy_migration_contract.md": {
+      "bytes": 499,
+      "sha256": "fe961889561d129687251619259b46633a9b065188ae4cd9deb7b43b4e49029a"
+    },
+    "scaling_and_combat_contract.md": {
+      "bytes": 952,
+      "sha256": "7f16a461dcab4d505371befdc64995305fbec498e815970615f321a0373cbdf2"
+    },
+    "skill_10level_curve.json": {
+      "bytes": 111108,
+      "sha256": "0ca7889702fb4aec6dc80c44b30bf05e4a3068c3022babae7fab68eb04faee5d"
+    },
+    "skill_category_config_and_diff.json": {
+      "bytes": 7203,
+      "sha256": "afda8d22bdc806fe90b877e23da507254c590db745f3265215d9f0c280444c01"
+    },
+    "technique_5level_curve.json": {
+      "bytes": 76306,
+      "sha256": "5faec18b21e13b7890b16ace66a65ab430c9cacf10286dbef42a0a282f79c2b7"
+    },
+    "world_exclusive_free_boundary.json": {
+      "bytes": 11320,
+      "sha256": "5dd28ab7830369c794e568f7a573e8a44a0e8ad2b3ba9245721653577c37d223"
+    }
+  }
+}

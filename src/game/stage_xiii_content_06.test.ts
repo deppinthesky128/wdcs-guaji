@@ -641,7 +641,8 @@ function runThroughCh6(
   if (route === 'B') {
     // Route B lights multiple steles via fallback trial evidence & clears extra side quests/hidden events
     for (const sid of ['ST-01', 'ST-02', 'ST-03', 'ST-04']) {
-      const sr = upgradeCh6LegacyStele(v13, { steleId: sid, txId: `tx_c6_${tag}_${sid}`, timestamp: t++ });
+      const hSt = makeHost();
+      const sr = upgradeCh6LegacyStele(v13, { steleId: sid, txId: `tx_c6_${tag}_${sid}`, timestamp: t++, hostState: { ...hSt, copper: Math.max(hSt.copper, 500_000) } });
       assert.equal(sr.ok, true, `${sid}: ${sr.errorDetail}`);
       v13 = sr.state;
     }
@@ -1130,7 +1131,7 @@ test('C06-032 [D57]: Route B side quest & hidden event progress is distinct from
 // WP-00D: D58 Economy & AUTH-02 Legacy Refund Audit (6 tests)
 // ============================================================================
 
-test('C06-033 [D58]: AUTH-02 legacy qual4/level4 migration clamps to qual2/level3 and refunds exact 650/14/10', () => {
+test('C06-033 [D58]: AUTH-02 legacy qual4/level4 migration clamps to qual2/level3 and refunds exact AUTHORITY-02 400/3/3', () => {
   const s = structuredClone(ch6RouteA.ch4Snapshot);
   // Genuine Ch4 (T04/Q7) pre-Q8 legacy save context (max legal AUTH-02 qual is A2 -> max level 3)
   s.authoritiesAndProofs.qualifiedAuthorityTiers = { ...(s.authoritiesAndProofs.qualifiedAuthorityTiers ?? {}), 'AUTH-02': 4 };
@@ -1142,9 +1143,9 @@ test('C06-033 [D58]: AUTH-02 legacy qual4/level4 migration clamps to qual2/level
   assert.equal(r1.ok, true, r1.errorDetail ?? '');
   assert.equal(r1.state.authoritiesAndProofs.qualifiedAuthorityTiers?.['AUTH-02'], 2);
   assert.equal(r1.state.authoritiesAndProofs.authorityLevels['AUTH-02'], 3);
-  assert.equal(r1.state.currencies.dao_origin - origBefore, 650);
-  assert.equal(r1.state.currencies.primal_source - primBefore, 14);
-  assert.equal(r1.state.currencies.karma_shard - karmBefore, 10);
+  assert.equal(r1.state.currencies.dao_origin - origBefore, 400);
+  assert.equal(r1.state.currencies.primal_source - primBefore, 3);
+  assert.equal(r1.state.currencies.karma_shard - karmBefore, 3);
 });
 
 test('C06-034 [D58]: AUTH-02 legacy migration is strictly idempotent with zero duplicate refund', () => {
@@ -1554,13 +1555,13 @@ test('C06-073 [WP-06]: True Self Trial deep difficulties (证道 req T10, 超脱
 
 test('C06-074 [WP-07]: 13 Legacy Steles ST-01..ST-12 can be upgraded via formal fallback trial evidence on old saves', () => {
   const s = structuredClone(ch6RouteA.v13);
-  const r = upgradeCh6LegacyStele(s, { steleId: 'ST-01', txId: 'tx_c6_st01', timestamp: NOW + 904_030 });
+  const r = upgradeCh6LegacyStele(s, { steleId: 'ST-01', txId: 'tx_c6_st01', timestamp: NOW + 904_030, hostState: { ...ch6RouteA.host, copper: Math.max(ch6RouteA.host.copper, 500_000) } });
   assert.equal(r.ok, true, r.errorDetail ?? '');
   assert.equal(r.state.trueSelfAndSteles.steleLevels?.['ST-01'], 1);
 });
 
 test('C06-075 [WP-07]: ST-13 strictly enforces anti-cycle lock (blocked without ordinary ending END-01/END-02)', () => {
-  const r = upgradeCh6LegacyStele(ch6RouteA.v13, { steleId: 'ST-13', txId: 'tx_c6_st13_blk', timestamp: NOW + 904_031 });
+  const r = upgradeCh6LegacyStele(ch6RouteA.v13, { steleId: 'ST-13', txId: 'tx_c6_st13_blk', timestamp: NOW + 904_031, hostState: { ...ch6RouteA.host, copper: Math.max(ch6RouteA.host.copper, 500_000) } });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_ST13_REQUIRES_ORDINARY_ENDING');
 });

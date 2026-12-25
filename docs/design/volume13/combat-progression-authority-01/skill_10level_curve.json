@@ -1,0 +1,4891 @@
+{
+  "authorityId": "XIII-COMBAT-PROGRESSION-AUTHORITY-01",
+  "levelScaleL0toL10": [
+    0,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.78,
+    0.86,
+    0.93,
+    1
+  ],
+  "totalSkills": 27,
+  "totalUpgradeRecords": 270,
+  "resourceOrder": [
+    "dao_origin",
+    "primal_source",
+    "time_crystal",
+    "karma_shard",
+    "void_essence",
+    "true_self_mark",
+    "world_heart",
+    "transcend_mark",
+    "copper"
+  ],
+  "records": [
+    {
+      "skillId": "SK-01",
+      "name": "破天一击",
+      "category": "basic",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-01",
+      "name": "破天一击",
+      "category": "basic",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-01",
+      "name": "破天一击",
+      "category": "basic",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-01",
+      "name": "破天一击",
+      "category": "basic",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-01",
+      "name": "破天一击",
+      "category": "basic",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-01",
+      "name": "破天一击",
+      "category": "basic",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 25,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "skillId": "SK-01",
+      "name": "破天一击",
+      "category": "basic",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-01",
+      "name": "破天一击",
+      "category": "basic",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 35,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 280
+      }
+    },
+    {
+      "skillId": "SK-01",
+      "name": "破天一击",
+      "category": "basic",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-01",
+      "name": "破天一击",
+      "category": "basic",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-02",
+      "name": "万钧破势",
+      "category": "secret",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-02",
+      "name": "万钧破势",
+      "category": "secret",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-02",
+      "name": "万钧破势",
+      "category": "secret",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-02",
+      "name": "万钧破势",
+      "category": "secret",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-02",
+      "name": "万钧破势",
+      "category": "secret",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-02",
+      "name": "万钧破势",
+      "category": "secret",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-02",
+      "name": "万钧破势",
+      "category": "secret",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-02",
+      "name": "万钧破势",
+      "category": "secret",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 70,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 560
+      }
+    },
+    {
+      "skillId": "SK-02",
+      "name": "万钧破势",
+      "category": "secret",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 640
+      }
+    },
+    {
+      "skillId": "SK-02",
+      "name": "万钧破势",
+      "category": "secret",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "skillId": "SK-03",
+      "name": "一力破诸天",
+      "category": "ultimate",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-03",
+      "name": "一力破诸天",
+      "category": "ultimate",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-03",
+      "name": "一力破诸天",
+      "category": "ultimate",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-03",
+      "name": "一力破诸天",
+      "category": "ultimate",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-03",
+      "name": "一力破诸天",
+      "category": "ultimate",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-03",
+      "name": "一力破诸天",
+      "category": "ultimate",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "skillId": "SK-03",
+      "name": "一力破诸天",
+      "category": "ultimate",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 720
+      }
+    },
+    {
+      "skillId": "SK-03",
+      "name": "一力破诸天",
+      "category": "ultimate",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 140,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 840
+      }
+    },
+    {
+      "skillId": "SK-03",
+      "name": "一力破诸天",
+      "category": "ultimate",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 160,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 960
+      }
+    },
+    {
+      "skillId": "SK-03",
+      "name": "一力破诸天",
+      "category": "ultimate",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 200,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "skillId": "SK-04",
+      "name": "生机回流",
+      "category": "basic",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-04",
+      "name": "生机回流",
+      "category": "basic",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-04",
+      "name": "生机回流",
+      "category": "basic",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-04",
+      "name": "生机回流",
+      "category": "basic",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-04",
+      "name": "生机回流",
+      "category": "basic",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-04",
+      "name": "生机回流",
+      "category": "basic",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 25,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "skillId": "SK-04",
+      "name": "生机回流",
+      "category": "basic",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-04",
+      "name": "生机回流",
+      "category": "basic",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 35,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 280
+      }
+    },
+    {
+      "skillId": "SK-04",
+      "name": "生机回流",
+      "category": "basic",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-04",
+      "name": "生机回流",
+      "category": "basic",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-05",
+      "name": "万灵护体",
+      "category": "secret",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-05",
+      "name": "万灵护体",
+      "category": "secret",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-05",
+      "name": "万灵护体",
+      "category": "secret",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-05",
+      "name": "万灵护体",
+      "category": "secret",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-05",
+      "name": "万灵护体",
+      "category": "secret",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-05",
+      "name": "万灵护体",
+      "category": "secret",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-05",
+      "name": "万灵护体",
+      "category": "secret",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-05",
+      "name": "万灵护体",
+      "category": "secret",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 70,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 560
+      }
+    },
+    {
+      "skillId": "SK-05",
+      "name": "万灵护体",
+      "category": "secret",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 640
+      }
+    },
+    {
+      "skillId": "SK-05",
+      "name": "万灵护体",
+      "category": "secret",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "skillId": "SK-06",
+      "name": "万灵长生",
+      "category": "ultimate",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-06",
+      "name": "万灵长生",
+      "category": "ultimate",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-06",
+      "name": "万灵长生",
+      "category": "ultimate",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-06",
+      "name": "万灵长生",
+      "category": "ultimate",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-06",
+      "name": "万灵长生",
+      "category": "ultimate",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-06",
+      "name": "万灵长生",
+      "category": "ultimate",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "skillId": "SK-06",
+      "name": "万灵长生",
+      "category": "ultimate",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 720
+      }
+    },
+    {
+      "skillId": "SK-06",
+      "name": "万灵长生",
+      "category": "ultimate",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 140,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 840
+      }
+    },
+    {
+      "skillId": "SK-06",
+      "name": "万灵长生",
+      "category": "ultimate",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 160,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 960
+      }
+    },
+    {
+      "skillId": "SK-06",
+      "name": "万灵长生",
+      "category": "ultimate",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 200,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "skillId": "SK-07",
+      "name": "寂灭斩",
+      "category": "basic",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-07",
+      "name": "寂灭斩",
+      "category": "basic",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-07",
+      "name": "寂灭斩",
+      "category": "basic",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-07",
+      "name": "寂灭斩",
+      "category": "basic",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-07",
+      "name": "寂灭斩",
+      "category": "basic",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-07",
+      "name": "寂灭斩",
+      "category": "basic",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 25,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "skillId": "SK-07",
+      "name": "寂灭斩",
+      "category": "basic",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-07",
+      "name": "寂灭斩",
+      "category": "basic",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 35,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 280
+      }
+    },
+    {
+      "skillId": "SK-07",
+      "name": "寂灭斩",
+      "category": "basic",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-07",
+      "name": "寂灭斩",
+      "category": "basic",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-08",
+      "name": "终焉刻印",
+      "category": "secret",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-08",
+      "name": "终焉刻印",
+      "category": "secret",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-08",
+      "name": "终焉刻印",
+      "category": "secret",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-08",
+      "name": "终焉刻印",
+      "category": "secret",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-08",
+      "name": "终焉刻印",
+      "category": "secret",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-08",
+      "name": "终焉刻印",
+      "category": "secret",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-08",
+      "name": "终焉刻印",
+      "category": "secret",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-08",
+      "name": "终焉刻印",
+      "category": "secret",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 70,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 560
+      }
+    },
+    {
+      "skillId": "SK-08",
+      "name": "终焉刻印",
+      "category": "secret",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 640
+      }
+    },
+    {
+      "skillId": "SK-08",
+      "name": "终焉刻印",
+      "category": "secret",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "skillId": "SK-09",
+      "name": "万物归寂",
+      "category": "ultimate",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-09",
+      "name": "万物归寂",
+      "category": "ultimate",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-09",
+      "name": "万物归寂",
+      "category": "ultimate",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-09",
+      "name": "万物归寂",
+      "category": "ultimate",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-09",
+      "name": "万物归寂",
+      "category": "ultimate",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-09",
+      "name": "万物归寂",
+      "category": "ultimate",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "skillId": "SK-09",
+      "name": "万物归寂",
+      "category": "ultimate",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 720
+      }
+    },
+    {
+      "skillId": "SK-09",
+      "name": "万物归寂",
+      "category": "ultimate",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 140,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 840
+      }
+    },
+    {
+      "skillId": "SK-09",
+      "name": "万物归寂",
+      "category": "ultimate",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 160,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 960
+      }
+    },
+    {
+      "skillId": "SK-09",
+      "name": "万物归寂",
+      "category": "ultimate",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 200,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "skillId": "SK-10",
+      "name": "时序之刃",
+      "category": "basic",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-10",
+      "name": "时序之刃",
+      "category": "basic",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-10",
+      "name": "时序之刃",
+      "category": "basic",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-10",
+      "name": "时序之刃",
+      "category": "basic",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-10",
+      "name": "时序之刃",
+      "category": "basic",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-10",
+      "name": "时序之刃",
+      "category": "basic",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 25,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "skillId": "SK-10",
+      "name": "时序之刃",
+      "category": "basic",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-10",
+      "name": "时序之刃",
+      "category": "basic",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 35,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 280
+      }
+    },
+    {
+      "skillId": "SK-10",
+      "name": "时序之刃",
+      "category": "basic",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-10",
+      "name": "时序之刃",
+      "category": "basic",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-11",
+      "name": "古今轮转",
+      "category": "secret",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-11",
+      "name": "古今轮转",
+      "category": "secret",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-11",
+      "name": "古今轮转",
+      "category": "secret",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-11",
+      "name": "古今轮转",
+      "category": "secret",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-11",
+      "name": "古今轮转",
+      "category": "secret",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-11",
+      "name": "古今轮转",
+      "category": "secret",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-11",
+      "name": "古今轮转",
+      "category": "secret",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-11",
+      "name": "古今轮转",
+      "category": "secret",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 70,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 560
+      }
+    },
+    {
+      "skillId": "SK-11",
+      "name": "古今轮转",
+      "category": "secret",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 640
+      }
+    },
+    {
+      "skillId": "SK-11",
+      "name": "古今轮转",
+      "category": "secret",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "skillId": "SK-12",
+      "name": "一念万古",
+      "category": "ultimate",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-12",
+      "name": "一念万古",
+      "category": "ultimate",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-12",
+      "name": "一念万古",
+      "category": "ultimate",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-12",
+      "name": "一念万古",
+      "category": "ultimate",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-12",
+      "name": "一念万古",
+      "category": "ultimate",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-12",
+      "name": "一念万古",
+      "category": "ultimate",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "skillId": "SK-12",
+      "name": "一念万古",
+      "category": "ultimate",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 720
+      }
+    },
+    {
+      "skillId": "SK-12",
+      "name": "一念万古",
+      "category": "ultimate",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 140,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 840
+      }
+    },
+    {
+      "skillId": "SK-12",
+      "name": "一念万古",
+      "category": "ultimate",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 160,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 960
+      }
+    },
+    {
+      "skillId": "SK-12",
+      "name": "一念万古",
+      "category": "ultimate",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 200,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "skillId": "SK-13",
+      "name": "裂界之击",
+      "category": "basic",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-13",
+      "name": "裂界之击",
+      "category": "basic",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-13",
+      "name": "裂界之击",
+      "category": "basic",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-13",
+      "name": "裂界之击",
+      "category": "basic",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-13",
+      "name": "裂界之击",
+      "category": "basic",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-13",
+      "name": "裂界之击",
+      "category": "basic",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 25,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "skillId": "SK-13",
+      "name": "裂界之击",
+      "category": "basic",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-13",
+      "name": "裂界之击",
+      "category": "basic",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 35,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 280
+      }
+    },
+    {
+      "skillId": "SK-13",
+      "name": "裂界之击",
+      "category": "basic",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-13",
+      "name": "裂界之击",
+      "category": "basic",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-14",
+      "name": "无界穿行",
+      "category": "secret",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-14",
+      "name": "无界穿行",
+      "category": "secret",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-14",
+      "name": "无界穿行",
+      "category": "secret",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-14",
+      "name": "无界穿行",
+      "category": "secret",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-14",
+      "name": "无界穿行",
+      "category": "secret",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-14",
+      "name": "无界穿行",
+      "category": "secret",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-14",
+      "name": "无界穿行",
+      "category": "secret",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-14",
+      "name": "无界穿行",
+      "category": "secret",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 70,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 560
+      }
+    },
+    {
+      "skillId": "SK-14",
+      "name": "无界穿行",
+      "category": "secret",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 640
+      }
+    },
+    {
+      "skillId": "SK-14",
+      "name": "无界穿行",
+      "category": "secret",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "skillId": "SK-15",
+      "name": "诸世无距",
+      "category": "ultimate",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-15",
+      "name": "诸世无距",
+      "category": "ultimate",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-15",
+      "name": "诸世无距",
+      "category": "ultimate",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-15",
+      "name": "诸世无距",
+      "category": "ultimate",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-15",
+      "name": "诸世无距",
+      "category": "ultimate",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-15",
+      "name": "诸世无距",
+      "category": "ultimate",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "skillId": "SK-15",
+      "name": "诸世无距",
+      "category": "ultimate",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 720
+      }
+    },
+    {
+      "skillId": "SK-15",
+      "name": "诸世无距",
+      "category": "ultimate",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 140,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 840
+      }
+    },
+    {
+      "skillId": "SK-15",
+      "name": "诸世无距",
+      "category": "ultimate",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 160,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 960
+      }
+    },
+    {
+      "skillId": "SK-15",
+      "name": "诸世无距",
+      "category": "ultimate",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 200,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "skillId": "SK-16",
+      "name": "因果道印",
+      "category": "basic",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-16",
+      "name": "因果道印",
+      "category": "basic",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-16",
+      "name": "因果道印",
+      "category": "basic",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-16",
+      "name": "因果道印",
+      "category": "basic",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-16",
+      "name": "因果道印",
+      "category": "basic",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-16",
+      "name": "因果道印",
+      "category": "basic",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 25,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "skillId": "SK-16",
+      "name": "因果道印",
+      "category": "basic",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-16",
+      "name": "因果道印",
+      "category": "basic",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 35,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 280
+      }
+    },
+    {
+      "skillId": "SK-16",
+      "name": "因果道印",
+      "category": "basic",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-16",
+      "name": "因果道印",
+      "category": "basic",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-17",
+      "name": "万因反制",
+      "category": "secret",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-17",
+      "name": "万因反制",
+      "category": "secret",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-17",
+      "name": "万因反制",
+      "category": "secret",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-17",
+      "name": "万因反制",
+      "category": "secret",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-17",
+      "name": "万因反制",
+      "category": "secret",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-17",
+      "name": "万因反制",
+      "category": "secret",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-17",
+      "name": "万因反制",
+      "category": "secret",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-17",
+      "name": "万因反制",
+      "category": "secret",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 70,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 560
+      }
+    },
+    {
+      "skillId": "SK-17",
+      "name": "万因反制",
+      "category": "secret",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 640
+      }
+    },
+    {
+      "skillId": "SK-17",
+      "name": "万因反制",
+      "category": "secret",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "skillId": "SK-18",
+      "name": "诸因皆断",
+      "category": "ultimate",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-18",
+      "name": "诸因皆断",
+      "category": "ultimate",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-18",
+      "name": "诸因皆断",
+      "category": "ultimate",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-18",
+      "name": "诸因皆断",
+      "category": "ultimate",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-18",
+      "name": "诸因皆断",
+      "category": "ultimate",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-18",
+      "name": "诸因皆断",
+      "category": "ultimate",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "skillId": "SK-18",
+      "name": "诸因皆断",
+      "category": "ultimate",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 720
+      }
+    },
+    {
+      "skillId": "SK-18",
+      "name": "诸因皆断",
+      "category": "ultimate",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 140,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 840
+      }
+    },
+    {
+      "skillId": "SK-18",
+      "name": "诸因皆断",
+      "category": "ultimate",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 160,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 960
+      }
+    },
+    {
+      "skillId": "SK-18",
+      "name": "诸因皆断",
+      "category": "ultimate",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 200,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "skillId": "SK-19",
+      "name": "轮回道击",
+      "category": "basic",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-19",
+      "name": "轮回道击",
+      "category": "basic",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-19",
+      "name": "轮回道击",
+      "category": "basic",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-19",
+      "name": "轮回道击",
+      "category": "basic",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-19",
+      "name": "轮回道击",
+      "category": "basic",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-19",
+      "name": "轮回道击",
+      "category": "basic",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 25,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "skillId": "SK-19",
+      "name": "轮回道击",
+      "category": "basic",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-19",
+      "name": "轮回道击",
+      "category": "basic",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 35,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 280
+      }
+    },
+    {
+      "skillId": "SK-19",
+      "name": "轮回道击",
+      "category": "basic",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-19",
+      "name": "轮回道击",
+      "category": "basic",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-20",
+      "name": "百世归来",
+      "category": "secret",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-20",
+      "name": "百世归来",
+      "category": "secret",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-20",
+      "name": "百世归来",
+      "category": "secret",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-20",
+      "name": "百世归来",
+      "category": "secret",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-20",
+      "name": "百世归来",
+      "category": "secret",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-20",
+      "name": "百世归来",
+      "category": "secret",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-20",
+      "name": "百世归来",
+      "category": "secret",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-20",
+      "name": "百世归来",
+      "category": "secret",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 70,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 560
+      }
+    },
+    {
+      "skillId": "SK-20",
+      "name": "百世归来",
+      "category": "secret",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 640
+      }
+    },
+    {
+      "skillId": "SK-20",
+      "name": "百世归来",
+      "category": "secret",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "skillId": "SK-21",
+      "name": "万世轮回",
+      "category": "ultimate",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-21",
+      "name": "万世轮回",
+      "category": "ultimate",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-21",
+      "name": "万世轮回",
+      "category": "ultimate",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-21",
+      "name": "万世轮回",
+      "category": "ultimate",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 360
+      }
+    },
+    {
+      "skillId": "SK-21",
+      "name": "万世轮回",
+      "category": "ultimate",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-21",
+      "name": "万世轮回",
+      "category": "ultimate",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 600
+      }
+    },
+    {
+      "skillId": "SK-21",
+      "name": "万世轮回",
+      "category": "ultimate",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 720
+      }
+    },
+    {
+      "skillId": "SK-21",
+      "name": "万世轮回",
+      "category": "ultimate",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 140,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 840
+      }
+    },
+    {
+      "skillId": "SK-21",
+      "name": "万世轮回",
+      "category": "ultimate",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 160,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 960
+      }
+    },
+    {
+      "skillId": "SK-21",
+      "name": "万世轮回",
+      "category": "ultimate",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 200,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1200
+      }
+    },
+    {
+      "skillId": "SK-22",
+      "name": "虚空湮灭",
+      "category": "basic",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-22",
+      "name": "虚空湮灭",
+      "category": "basic",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-22",
+      "name": "虚空湮灭",
+      "category": "basic",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-22",
+      "name": "虚空湮灭",
+      "category": "basic",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-22",
+      "name": "虚空湮灭",
+      "category": "basic",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-22",
+      "name": "虚空湮灭",
+      "category": "basic",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 25,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "skillId": "SK-22",
+      "name": "虚空湮灭",
+      "category": "basic",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-22",
+      "name": "虚空湮灭",
+      "category": "basic",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 35,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 280
+      }
+    },
+    {
+      "skillId": "SK-22",
+      "name": "虚空湮灭",
+      "category": "basic",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-22",
+      "name": "虚空湮灭",
+      "category": "basic",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-23",
+      "name": "万法消解",
+      "category": "secret",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-23",
+      "name": "万法消解",
+      "category": "secret",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-23",
+      "name": "万法消解",
+      "category": "secret",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-23",
+      "name": "万法消解",
+      "category": "secret",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-23",
+      "name": "万法消解",
+      "category": "secret",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-23",
+      "name": "万法消解",
+      "category": "secret",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-23",
+      "name": "万法消解",
+      "category": "secret",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-23",
+      "name": "万法消解",
+      "category": "secret",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 70,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 560
+      }
+    },
+    {
+      "skillId": "SK-23",
+      "name": "万法消解",
+      "category": "secret",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 640
+      }
+    },
+    {
+      "skillId": "SK-23",
+      "name": "万法消解",
+      "category": "secret",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "skillId": "SK-24",
+      "name": "万法皆空",
+      "category": "ultimate",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 280
+      }
+    },
+    {
+      "skillId": "SK-24",
+      "name": "万法皆空",
+      "category": "ultimate",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 280
+      }
+    },
+    {
+      "skillId": "SK-24",
+      "name": "万法皆空",
+      "category": "ultimate",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 420
+      }
+    },
+    {
+      "skillId": "SK-24",
+      "name": "万法皆空",
+      "category": "ultimate",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 420
+      }
+    },
+    {
+      "skillId": "SK-24",
+      "name": "万法皆空",
+      "category": "ultimate",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 560
+      }
+    },
+    {
+      "skillId": "SK-24",
+      "name": "万法皆空",
+      "category": "ultimate",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 700
+      }
+    },
+    {
+      "skillId": "SK-24",
+      "name": "万法皆空",
+      "category": "ultimate",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 840
+      }
+    },
+    {
+      "skillId": "SK-24",
+      "name": "万法皆空",
+      "category": "ultimate",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 140,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 980
+      }
+    },
+    {
+      "skillId": "SK-24",
+      "name": "万法皆空",
+      "category": "ultimate",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 160,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1120
+      }
+    },
+    {
+      "skillId": "SK-24",
+      "name": "万法皆空",
+      "category": "ultimate",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 200,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1400
+      }
+    },
+    {
+      "skillId": "SK-25",
+      "name": "原初道光",
+      "category": "basic",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-25",
+      "name": "原初道光",
+      "category": "basic",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 10,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 80
+      }
+    },
+    {
+      "skillId": "SK-25",
+      "name": "原初道光",
+      "category": "basic",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-25",
+      "name": "原初道光",
+      "category": "basic",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 15,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 120
+      }
+    },
+    {
+      "skillId": "SK-25",
+      "name": "原初道光",
+      "category": "basic",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-25",
+      "name": "原初道光",
+      "category": "basic",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 25,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 200
+      }
+    },
+    {
+      "skillId": "SK-25",
+      "name": "原初道光",
+      "category": "basic",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-25",
+      "name": "原初道光",
+      "category": "basic",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 35,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 280
+      }
+    },
+    {
+      "skillId": "SK-25",
+      "name": "原初道光",
+      "category": "basic",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-25",
+      "name": "原初道光",
+      "category": "basic",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-26",
+      "name": "万道共鸣",
+      "category": "secret",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-26",
+      "name": "万道共鸣",
+      "category": "secret",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 20,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 160
+      }
+    },
+    {
+      "skillId": "SK-26",
+      "name": "万道共鸣",
+      "category": "secret",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-26",
+      "name": "万道共鸣",
+      "category": "secret",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 30,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 240
+      }
+    },
+    {
+      "skillId": "SK-26",
+      "name": "万道共鸣",
+      "category": "secret",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 320
+      }
+    },
+    {
+      "skillId": "SK-26",
+      "name": "万道共鸣",
+      "category": "secret",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 50,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 400
+      }
+    },
+    {
+      "skillId": "SK-26",
+      "name": "万道共鸣",
+      "category": "secret",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 480
+      }
+    },
+    {
+      "skillId": "SK-26",
+      "name": "万道共鸣",
+      "category": "secret",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 70,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 560
+      }
+    },
+    {
+      "skillId": "SK-26",
+      "name": "万道共鸣",
+      "category": "secret",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 640
+      }
+    },
+    {
+      "skillId": "SK-26",
+      "name": "万道共鸣",
+      "category": "secret",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 800
+      }
+    },
+    {
+      "skillId": "SK-27",
+      "name": "一念生万道",
+      "category": "ultimate",
+      "level": 1,
+      "effectScale": 0.2,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 280
+      }
+    },
+    {
+      "skillId": "SK-27",
+      "name": "一念生万道",
+      "category": "ultimate",
+      "level": 2,
+      "effectScale": 0.3,
+      "costAll9": {
+        "dao_origin": 40,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 280
+      }
+    },
+    {
+      "skillId": "SK-27",
+      "name": "一念生万道",
+      "category": "ultimate",
+      "level": 3,
+      "effectScale": 0.4,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 420
+      }
+    },
+    {
+      "skillId": "SK-27",
+      "name": "一念生万道",
+      "category": "ultimate",
+      "level": 4,
+      "effectScale": 0.5,
+      "costAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 420
+      }
+    },
+    {
+      "skillId": "SK-27",
+      "name": "一念生万道",
+      "category": "ultimate",
+      "level": 5,
+      "effectScale": 0.6,
+      "costAll9": {
+        "dao_origin": 80,
+        "primal_source": 1,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 560
+      }
+    },
+    {
+      "skillId": "SK-27",
+      "name": "一念生万道",
+      "category": "ultimate",
+      "level": 6,
+      "effectScale": 0.7,
+      "costAll9": {
+        "dao_origin": 100,
+        "primal_source": 1,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 1,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 700
+      }
+    },
+    {
+      "skillId": "SK-27",
+      "name": "一念生万道",
+      "category": "ultimate",
+      "level": 7,
+      "effectScale": 0.78,
+      "costAll9": {
+        "dao_origin": 120,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 840
+      }
+    },
+    {
+      "skillId": "SK-27",
+      "name": "一念生万道",
+      "category": "ultimate",
+      "level": 8,
+      "effectScale": 0.86,
+      "costAll9": {
+        "dao_origin": 140,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 980
+      }
+    },
+    {
+      "skillId": "SK-27",
+      "name": "一念生万道",
+      "category": "ultimate",
+      "level": 9,
+      "effectScale": 0.93,
+      "costAll9": {
+        "dao_origin": 160,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1120
+      }
+    },
+    {
+      "skillId": "SK-27",
+      "name": "一念生万道",
+      "category": "ultimate",
+      "level": 10,
+      "effectScale": 1,
+      "costAll9": {
+        "dao_origin": 200,
+        "primal_source": 2,
+        "time_crystal": 1,
+        "karma_shard": 1,
+        "void_essence": 2,
+        "true_self_mark": 1,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1400
+      }
+    }
+  ]
+}

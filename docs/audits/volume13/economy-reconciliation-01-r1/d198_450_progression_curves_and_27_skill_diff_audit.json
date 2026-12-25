@@ -1,0 +1,42 @@
+{
+  "gate": "D198",
+  "authorityVersion": "XIII-COMBAT-PROGRESSION-AUTHORITY-01",
+  "techniqueScale": [
+    0,
+    0.3,
+    0.5,
+    0.7,
+    0.85,
+    1
+  ],
+  "skillScale": [
+    0,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.78,
+    0.86,
+    0.93,
+    1
+  ],
+  "skillCategoryBonus": {
+    "basic": 0.025,
+    "secret": 0.025,
+    "ultimate": 0.06
+  },
+  "totalCurvesVerified": 450,
+  "maxLevelSnapshot": {
+    "passiveMultiplier": 1.8788,
+    "activeSkillDpsMultiplier": 1.85,
+    "cdrBonusPct": 0.18,
+    "survivalBonusPct": 0.16,
+    "counterWindowBonusPct": 0.24
+  },
+  "maxLevelZeroDiffVsPreReconciliation": true,
+  "failClosedMissingLevelContextVerified": true,
+  "legacyMigrationContractVerified": true,
+  "pass": true
+}

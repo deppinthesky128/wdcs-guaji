@@ -5,6 +5,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createInitialGameState } from './systems/saveSystem';
 import { REALMS } from './data/realms';
 import {
   createDefaultVolume13State,
@@ -792,16 +793,26 @@ test('IMPL-3 [102] WP-14: Exactly 36 techniques (incl. 6 world-exclusive inside 
 test('IMPL-3 [103] WP-14: Technique & skill evaluation enforces bounded CDR <= 0.45 and deducts mastery costs', () => {
   const allTech = V13_FROZEN_TECHNIQUES.map((t) => t.id);
   const allSkill = V13_FROZEN_SKILLS.map((s) => s.id);
-  const contrib = evaluateV13TechniqueSkillContribution(allTech, allSkill, 'DAO-04');
+  const maxTechLevels: Record<string, number> = Object.fromEntries(allTech.map((id) => [id, 5]));
+  const maxSkillLevels: Record<string, number> = Object.fromEntries(allSkill.map((id) => [id, 10]));
+  const contrib = evaluateV13TechniqueSkillContribution(allTech, allSkill, 'DAO-04', {
+    techniqueLevels: maxTechLevels,
+    skillLevels: maxSkillLevels,
+  });
   assert.ok(contrib.cdrBonusPct <= V13_COMBAT_CONSTANTS.MAX_CDR_RATIO);
   assert.ok(contrib.passiveMultiplier > 1.0);
   assert.ok(contrib.activeSkillDpsMultiplier > 1.0);
 
   const st = makeUnlockedV13State();
-  const mt = masterV13Technique(st, 'TECH-01');
+  st.currencies.primal_source += 50;
+  st.currencies.time_crystal += 50;
+  st.currencies.karma_shard += 50;
+  st.currencies.void_essence += 50;
+  const host = { ...createInitialGameState('test', { now: Date.now() }), copper: 10_000_000 };
+  const mt = masterV13Technique(st, 'TECH-01', { hostState: host });
   assert.equal(mt.ok, true);
   assert.equal(mt.paidDaoOrigin, 300);
-  const us = upgradeV13Skill(mt.state, 'SK-01');
+  const us = upgradeV13Skill(mt.state, 'SK-01', { hostState: { ...host } });
   assert.equal(us.ok, true);
   assert.equal(us.paidDaoOrigin, 250);
 });
@@ -861,6 +872,10 @@ test('IMPL-3 [106] WP-16: 7-tier panel baseline decomposes G6/G1 = 500x realm * 
 
 test('IMPL-3 [107] Closed Loop A (Early-Mid): RB01 + CB01 clear -> reward -> craft E001 + master TECH-01', () => {
   let st = makeUnlockedV13State({ realmStage: 'T02', authorityTier: 'Q2' });
+  st.currencies.primal_source += 50;
+  st.currencies.time_crystal += 50;
+  st.currencies.karma_shard += 50;
+  st.currencies.void_essence += 50;
   const prof = makeTierProfile('G2', 'BP-01');
   const rb01 = simulateV13BossEncounter('RB01', prof);
   assert.equal(rb01.victory, true);
@@ -868,9 +883,10 @@ test('IMPL-3 [107] Closed Loop A (Early-Mid): RB01 + CB01 clear -> reward -> cra
   assert.equal(rew.ok, true);
   st = rew.state;
 
-  const craft = craftV13Equipment(st, 'E001');
+  const host = { ...createInitialGameState('test', { now: Date.now() }), copper: 10_000_000 };
+  const craft = craftV13Equipment(st, 'E001', { hostState: host });
   assert.equal(craft.ok, true);
-  const tech = masterV13Technique(craft.state, 'TECH-01');
+  const tech = masterV13Technique(craft.state, 'TECH-01', { hostState: { ...host, copper: craft.hostCopperAfter ?? host.copper } });
   assert.equal(tech.ok, true);
 
   const cb01 = simulateV13BossEncounter('CB01', makeTierProfile('G2', 'BP-01'));

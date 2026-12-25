@@ -10,6 +10,11 @@ import {
   V13_FROZEN_LEGACY_WHITELIST,
 } from './data/frozenCombatData';
 import type { V13CombatLegacyAscensionContribution } from './types';
+import {
+  V13_A02_LEGACY_ITEM_TIER_COSTS,
+  V13_A02_MAIN_RESONANCE_SLOT_COSTS,
+  V13_MAIN_RESONANCE_SLOT_IDS,
+} from '../economy/authority02FrozenRegistry';
 
 export type V13LegacyAscensionTier = 'H1' | 'H2' | 'H3' | 'H4';
 
@@ -21,12 +26,36 @@ export interface V13LegacyAscensionWhitelistItem {
   readonly isRing?: boolean;
 }
 
+/**
+ * AUTHORITY-02 Option 4A: Uniform base ascension tiers (H1..H4) per legacy item + 5 permanent main resonance slots.
+ */
+export const V13_LEGACY_ASCENSION_TIERS_AUTHORITY_02 = Object.freeze(
+  V13_FROZEN_LEGACY_TIERS.map((t) => {
+    const c = V13_A02_LEGACY_ITEM_TIER_COSTS[t.tier as V13LegacyAscensionTier];
+    return Object.freeze({
+      ...t,
+      daoOrigin: c.dao_origin,
+      primalSource: c.primal_source,
+      timeCrystal: c.time_crystal,
+      karmaShard: c.karma_shard,
+      voidEssence: c.void_essence,
+      trueSelfMark: c.true_self_mark,
+      worldHeart: c.world_heart,
+      transcendMark: c.transcend_mark,
+      copper: c.copper,
+    });
+  })
+);
+
 export const V13_LEGACY_ASCENSION_CONTRACT = Object.freeze({
   whitelistCount: 10,
   maxSimultaneouslyActiveRights: 5,
   doubleRightsProhibited: true as const,
   fullAscensionGrowthDeferredToImpl4: true as const,
-  tiers: V13_FROZEN_LEGACY_TIERS,
+  option4AMainResonanceSlotSeparation: true as const,
+  resonanceSlotIds: V13_MAIN_RESONANCE_SLOT_IDS,
+  resonanceSlotCosts: V13_A02_MAIN_RESONANCE_SLOT_COSTS,
+  tiers: V13_LEGACY_ASCENSION_TIERS_AUTHORITY_02,
   whitelistItems: V13_FROZEN_LEGACY_WHITELIST as readonly V13LegacyAscensionWhitelistItem[],
 });
 

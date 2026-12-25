@@ -126,10 +126,13 @@ export const V13_STAGE_CONFIG_MAP: Readonly<Record<V13RealmStage, V13StageConfig
 );
 
 export const V13_ECONOMY_TIER_BUDGETS = Object.freeze({
+  authorityVersion: 'XIII-ECONOMY-AUTHORITY-02',
   normalGraduationDaoOrigin: 26680,
-  hiddenEndingDaoOrigin: 38450,
-  deepGraduationDaoOrigin: 76780,
-  fullCollectionActualPaidDaoOrigin: 272540,
+  hiddenEndingDaoOrigin: 35260,
+  deepGraduationDaoOrigin: 73590,
+  fullCollectionActualPaidDaoOrigin: 269350,
+  optionalExtraGrowthDaoOrigin: 11020,
+  fullCollectionPlusExtraDaoOrigin: 280370,
   preT12DeterministicTranscendMarkSupply: 40,
   normalGraduationTranscendMarkDemand: 34,
   normalGraduationTranscendMarkBreakthrough: 20,

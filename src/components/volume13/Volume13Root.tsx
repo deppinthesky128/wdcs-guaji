@@ -115,6 +115,8 @@ export const Volume13Root: React.FC<Volume13RootProps> = ({
           {ctrl.activePage === 'overview' && (
             <V13OverviewPage
               vm={ctrl.viewModel}
+              state={ctrl.state}
+              hostCopper={hostState?.copper ?? 0}
               combatHud={ctrl.combatHud}
               automationConfig={ctrl.automationConfig}
               onOpenFb01Modal={() => ctrl.setShowFb01Modal(true)}
@@ -157,6 +159,7 @@ export const Volume13Root: React.FC<Volume13RootProps> = ({
             <V13TrueSelfHallPage
               state={ctrl.state}
               vm={ctrl.viewModel}
+              hostCopper={hostState?.copper ?? 0}
               readOnlyPreview={Boolean(activePageMeta?.readOnlyPreview)}
               onDispatchAction={ctrl.dispatchDomainAction}
             />

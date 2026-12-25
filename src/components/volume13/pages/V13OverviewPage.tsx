@@ -1,15 +1,22 @@
 import React from 'react';
 import {
+  Volume13State,
   V13UiViewModel,
   V13CombatHudSnapshot,
   V13HostDomainAction,
   V13AutomationConfig,
   V13RealmStage,
+  V13_A02_REALM_COSTS,
+  V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+  isOriginReconstructionReserveActive,
 } from '../../../game/volume13';
 import { V13CombatHudPanel } from '../shared/V13CombatHudPanel';
+import { V13All9CostBadge } from '../shared/V13All9CostBadge';
 
 interface Props {
   readonly vm: V13UiViewModel;
+  readonly state?: Volume13State;
+  readonly hostCopper?: number;
   readonly combatHud: V13CombatHudSnapshot;
   readonly automationConfig: V13AutomationConfig;
   readonly onOpenFb01Modal: () => void;
@@ -34,6 +41,8 @@ const NEXT_STAGE_MAP: Record<string, V13RealmStage> = {
 
 export const V13OverviewPage: React.FC<Props> = ({
   vm,
+  state,
+  hostCopper = 0,
   combatHud,
   automationConfig,
   onOpenFb01Modal,
@@ -41,6 +50,8 @@ export const V13OverviewPage: React.FC<Props> = ({
   onToggleAutomation,
 }) => {
   const nextStage = NEXT_STAGE_MAP[vm.realmStage];
+  const nextStageCost = nextStage ? V13_A02_REALM_COSTS[nextStage] : undefined;
+  const reserveActive = state ? isOriginReconstructionReserveActive(state) : false;
   const ch1 = vm.ch1Content;
   const ch1BossClearedCount = ['RB01', 'RB02', 'RB03', 'CB01'].filter((id) =>
     vm.bossFirstClear.includes(id)
@@ -56,6 +67,23 @@ export const V13OverviewPage: React.FC<Props> = ({
           <div>超脱道验：{vm.daoExp}</div>
           <div>道果数量：{vm.daoFruit}</div>
           <div>最高结局：{vm.endingsSummary.highestEnding ?? '尚未抉择'}</div>
+          <div>经济权威：{V13_FORMAL_ECONOMIC_AUTHORITY_VERSION}</div>
+          {state && (
+            <div data-testid="v13-all9-balance-bar" style={{ marginTop: 6, fontSize: '0.78rem', opacity: 0.9 }}>
+              九资源余额：大道精华 {state.currencies.dao_origin} · 原初道源 {state.currencies.primal_source} · 岁月结晶 {state.currencies.time_crystal} · 因果碎片 {state.currencies.karma_shard} · 虚无精华 {state.currencies.void_essence} · 真我印记 {state.currencies.true_self_mark} · 世界之心 {state.currencies.world_heart} · 超脱印记 {state.currencies.transcend_mark} · 铜钱 {hostCopper}
+            </div>
+          )}
+          {reserveActive && (
+            <div data-testid="v13-d124-reserve-banner" style={{ marginTop: 4, fontSize: '0.78rem', color: '#f0b43c' }}>
+              D124 留存保护生效中：RW06 尚未启动，世界之心（留存≥4）与超脱印记（留存≥8）受防死锁保护。
+            </div>
+          )}
+          {state && nextStage && nextStageCost && (
+            <div style={{ marginTop: 6, display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+              <span style={{ fontSize: '0.78rem' }}>下一境 {nextStage} 突破消耗：</span>
+              <V13All9CostBadge cost={nextStageCost} state={state} hostCopper={hostCopper} testId="v13-next-realm-cost" />
+            </div>
+          )}
         </div>
         <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           {nextStage && (

@@ -1,0 +1,51 @@
+{
+  "stage": "Stage XIII-ECONOMY-RECONCILIATION-01-R1",
+  "generatedAt": "2026-12-25T06:54:46.054Z",
+  "files": [
+    {
+      "path": "d195_anchor_billing_scope_audit.json",
+      "bytes": 1028,
+      "sha256": "734de766a614963e9adbd127a03c782d3cafa3188db99144b3ce3584a8726e4c"
+    },
+    {
+      "path": "d196_180_technique_costs_and_world_exclusive_audit.json",
+      "bytes": 354,
+      "sha256": "f6399f943f03207702c89ba229e35690bc33be2e867ec622cbc5544c0d648bb6"
+    },
+    {
+      "path": "d197_host_state_callers_and_8_negative_controls_audit.json",
+      "bytes": 959,
+      "sha256": "2667a11399a378fc7669c727b8dbabc06ecf119b85a9af26e91d5900dfecc571"
+    },
+    {
+      "path": "d198_450_progression_curves_and_27_skill_diff_audit.json",
+      "bytes": 746,
+      "sha256": "16fff1bbd0933b8c9556c4b5a3581f870a88312bc0a000d8c5ed12002d5caa85"
+    },
+    {
+      "path": "d199a_tiered_ledger_1560tx_compaction_audit.json",
+      "bytes": 315,
+      "sha256": "7a83cc0b78c6b0a51f916daab35fa9e5dc0a8730fb147f2bc73b75a8ffae9f44"
+    },
+    {
+      "path": "screenshots/desktop_1440x900_prod_loaded.png",
+      "bytes": 797008,
+      "sha256": "433aacdb74cb6cbabff473b9c36e6d57301be0fa1f9b5fc172ba496783efe25c"
+    },
+    {
+      "path": "screenshots/mobile_390x844_prod_loaded.png",
+      "bytes": 168196,
+      "sha256": "0836c356738a9de55c0ca03b6c90853b3eee285d4009a944fe42ca7f04772bb0"
+    },
+    {
+      "path": "wp07_dual_viewport_browser_e2e_report.json",
+      "bytes": 1563,
+      "sha256": "5b1df34369f63dd3eb7994f9ffcb97f49f519f79494b0361f5fe3701d10c5cdb"
+    },
+    {
+      "path": "wp09_six_tier_54_values_zero_diff_reconciliation.json",
+      "bytes": 1234,
+      "sha256": "d6d23b54de56e6157d745548b024dd637e80724d9f1e00686422983876876031"
+    }
+  ]
+}

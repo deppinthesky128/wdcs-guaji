@@ -777,9 +777,9 @@ test('R1-14 [D62]: D44 authority overlevel reconciliation remains deterministic 
   assert.equal(r1.ok, true);
   assert.equal(r1.state.authoritiesAndProofs.qualifiedAuthorityTiers?.['AUTH-02'], 2);
   assert.equal(r1.state.authoritiesAndProofs.authorityLevels['AUTH-02'], 3);
-  assert.equal(r1.state.currencies.dao_origin - beforeOrigin, 650);
-  assert.equal(r1.state.currencies.primal_source - beforePrimal, 14);
-  assert.equal(r1.state.currencies.karma_shard - beforeKarma, 10);
+  assert.equal(r1.state.currencies.dao_origin - beforeOrigin, 400);
+  assert.equal(r1.state.currencies.primal_source - beforePrimal, 3);
+  assert.equal(r1.state.currencies.karma_shard - beforeKarma, 3);
   const r2 = reconcileD44LegacyAuthorityQualificationsAndLevels(r1.state, {
     txId: 'tx_r1_d44_2',
     timestamp: NOW + 700_600,
@@ -794,7 +794,12 @@ test('R1-14 [D62]: D44 authority overlevel reconciliation remains deterministic 
 // ---------------------------------------------------------------------------
 test('R1-15 [D63]: RB17 historical projection resolves REAL_HISTORY_REFERENCE from host/stele history with frozen snapshot', () => {
   const { host, v13 } = runThroughCh6Standard('std', 'd63_rb17_real');
-  const st = upgradeCh6LegacyStele(v13, { steleId: 'ST-01', txId: 'tx_r1_rb17_st01', timestamp: NOW + 799_000 }).state;
+  const st = upgradeCh6LegacyStele(v13, {
+    steleId: 'ST-01',
+    txId: 'tx_r1_rb17_st01',
+    timestamp: NOW + 799_000,
+    hostState: { ...host, copper: Math.max(host.copper, 500_000) },
+  }).state;
   const snap = buildCh6HistoricalProjectionSnapshot(host, st, { attemptInstanceId: 'att_rb17_real', timestamp: NOW + 800_000 });
   assert.equal(snap.targetBossId, 'RB17');
   assert.equal(snap.sourceMode, 'REAL_HISTORY_REFERENCE');
@@ -893,11 +898,15 @@ test('R1-22 [D63]: Stele L1 -> L2 growth activates resonance bonus that visibly 
   const { host, v13 } = runThroughCh6Standard('std', 'd63_stele_res');
   const beforePanel = deriveCh6CombatPanelFromHost(host, v13);
   let cur = v13;
+  let curHost = { ...host, copper: Math.max(host.copper, 500_000) };
   let t = NOW + 820_000;
   for (const sid of ['ST-01', 'ST-02', 'ST-03', 'ST-04']) {
-    const r = upgradeCh6LegacyStele(cur, { steleId: sid, txId: `tx_r1_st_${sid}`, timestamp: t++ });
+    const r = upgradeCh6LegacyStele(cur, { steleId: sid, txId: `tx_r1_st_${sid}`, timestamp: t++, hostState: curHost });
     assert.equal(r.ok, true, `${sid}: ${r.errorDetail}`);
     cur = r.state;
+    if (r.steleResult && r.steleResult.hostCopperAfter !== null) {
+      curHost = { ...curHost, copper: r.steleResult.hostCopperAfter };
+    }
   }
   const afterPanel = deriveCh6CombatPanelFromHost({ ...host, volume13: cur }, cur);
   assert.ok(afterPanel.steleResonanceBonusPct > beforePanel.steleResonanceBonusPct);

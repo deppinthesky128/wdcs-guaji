@@ -673,7 +673,8 @@ export function runThroughCh6(
   if (route === 'B') {
     // Route B lights multiple steles via fallback trial evidence & clears extra side quests/hidden events
     for (const sid of ['ST-01', 'ST-02', 'ST-03', 'ST-04']) {
-      const sr = upgradeCh6LegacyStele(v13, { steleId: sid, txId: `tx_c6_${tag}_${sid}`, timestamp: t++ });
+      const hSt = makeHost();
+      const sr = upgradeCh6LegacyStele(v13, { steleId: sid, txId: `tx_c6_${tag}_${sid}`, timestamp: t++, hostState: { ...hSt, copper: Math.max(hSt.copper, 500_000) } });
       assert.equal(sr.ok, true, `${sid}: ${sr.errorDetail}`);
       v13 = sr.state;
     }

@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createInitialGameState } from './systems/saveSystem';
+const makeRichHostState = () => ({ ...createInitialGameState('test', { now: 1700000000000 }), copper: 50_000_000 });
 
 import {
   createDefaultVolume13State,
@@ -502,7 +504,7 @@ test('IMPL4-028 [WP-04]: Fallback qualification does not mutate V1-V12 historica
     s,
     st01.steleId,
     { trustedCompletedVolumes: [], fallbackTrialCompletedVolumes: [st01.volumeNumber] },
-    { txId: 'tx_st01_fb_1' }
+    { txId: 'tx_st01_fb_1', hostState: makeRichHostState() }
   );
   assert.equal(up.ok, true);
   assert.equal(up.evidenceRecord?.isFallback, true);
@@ -542,7 +544,7 @@ test('IMPL4-031 [WP-05]: upgradeLegacyStele advances L0->L1->L2->L3->L4 and dedu
       s,
       st01.steleId,
       { trustedCompletedVolumes: [st01.volumeNumber] },
-      { txId: `tx_st01_lv${lv}` }
+      { txId: `tx_st01_lv${lv}`, hostState: makeRichHostState() }
     );
     assert.equal(r.ok, true);
     assert.equal(r.newLevel, lv);
@@ -559,14 +561,14 @@ test('IMPL4-032 [WP-05]: upgradeLegacyStele rejects upgrading past L4', () => {
       s,
       st01.steleId,
       { trustedCompletedVolumes: [st01.volumeNumber] },
-      { txId: `tx_st01_max_${lv}` }
+      { txId: `tx_st01_max_${lv}`, hostState: makeRichHostState() }
     ).state;
   }
   const r5 = upgradeLegacyStele(
     s,
     st01.steleId,
     { trustedCompletedVolumes: [st01.volumeNumber] },
-    { txId: 'tx_st01_max_5' }
+    { txId: 'tx_st01_max_5', hostState: makeRichHostState() }
   );
   assert.equal(r5.ok, false);
 });
@@ -577,7 +579,7 @@ test('IMPL4-033 [WP-05]: upgradeLegacyStele rejects unknown steleId (ST-14)', ()
     s,
     'ST-14',
     { trustedCompletedVolumes: [1] },
-    { txId: 'tx_st14' }
+    { txId: 'tx_st14', hostState: makeRichHostState() }
   );
   assert.equal(r.ok, false);
 });
@@ -589,13 +591,13 @@ test('IMPL4-034 [WP-05]: upgradeLegacyStele rejects duplicate txId', () => {
     s,
     st01.steleId,
     { trustedCompletedVolumes: [st01.volumeNumber] },
-    { txId: 'tx_st_dup' }
+    { txId: 'tx_st_dup', hostState: makeRichHostState() }
   );
   const r2 = upgradeLegacyStele(
     r1.state,
     st01.steleId,
     { trustedCompletedVolumes: [st01.volumeNumber] },
-    { txId: 'tx_st_dup' }
+    { txId: 'tx_st_dup', hostState: makeRichHostState() }
   );
   assert.equal(r2.ok, false);
 });
@@ -609,7 +611,7 @@ test('IMPL4-035 [WP-05]: upgradeLegacyStele rejects insufficient currencies', ()
     s,
     st01.steleId,
     { trustedCompletedVolumes: [st01.volumeNumber] },
-    { txId: 'tx_st_poor' }
+    { txId: 'tx_st_poor', hostState: makeRichHostState() }
   );
   assert.equal(r.ok, false);
 });
@@ -636,14 +638,14 @@ test('IMPL4-037 [WP-06]: Domain registry contains exactly 3 official domains (DO
 
 test('IMPL4-038 [WP-06]: upgradeTranscendDomain rejects 4th domain (DOM-04)', () => {
   const s = makeRichUnlockedState();
-  const r = upgradeTranscendDomain(s, 'DOM-04', { txId: 'tx_dom04' });
+  const r = upgradeTranscendDomain(s, 'DOM-04', { txId: 'tx_dom04', hostState: makeRichHostState() });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_DOMAIN_ONLY_THREE_OFFICIAL_ALLOWED');
 });
 
 test('IMPL4-039 [WP-06]: upgradeTranscendDomain requires T12 realm stage', () => {
   const s = makeRichUnlockedState({ realmStage: 'T11' });
-  const r = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_dom_t11' });
+  const r = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_dom_t11', hostState: makeRichHostState() });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_DOMAIN_REQUIRES_T12');
 });
@@ -651,19 +653,19 @@ test('IMPL4-039 [WP-06]: upgradeTranscendDomain requires T12 realm stage', () =>
 test('IMPL4-040 [WP-06]: upgradeTranscendDomain progresses L0->L1..L5 and caps at L5', () => {
   let s = makeRichUnlockedState();
   for (let lv = 1; lv <= 5; lv++) {
-    const r = upgradeTranscendDomain(s, 'DOM-01', { txId: `tx_dom01_lv${lv}` });
+    const r = upgradeTranscendDomain(s, 'DOM-01', { txId: `tx_dom01_lv${lv}`, hostState: makeRichHostState() });
     assert.equal(r.ok, true);
     assert.equal(r.newLevel, lv);
     s = r.state;
   }
-  const r6 = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_dom01_lv6' });
+  const r6 = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_dom01_lv6', hostState: makeRichHostState() });
   assert.equal(r6.ok, false);
 });
 
 test('IMPL4-041 [WP-06]: switchActiveTranscendDomain allows non-combat switch and enforces max 1 active', () => {
   let s = makeRichUnlockedState();
-  s = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_d1' }).state;
-  s = upgradeTranscendDomain(s, 'DOM-02', { txId: 'tx_d2' }).state;
+  s = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_d1', hostState: makeRichHostState() }).state;
+  s = upgradeTranscendDomain(s, 'DOM-02', { txId: 'tx_d2', hostState: makeRichHostState() }).state;
   const sw1 = switchActiveTranscendDomain(s, 'DOM-01', { inActiveCombat: false });
   assert.equal(sw1.ok, true);
   assert.equal(sw1.activeDomainId, 'DOM-01');
@@ -674,7 +676,7 @@ test('IMPL4-041 [WP-06]: switchActiveTranscendDomain allows non-combat switch an
 
 test('IMPL4-042 [WP-06]: switchActiveTranscendDomain blocks switching during active combat', () => {
   let s = makeRichUnlockedState();
-  s = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_dc1' }).state;
+  s = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_dc1', hostState: makeRichHostState() }).state;
   const sw = switchActiveTranscendDomain(s, 'DOM-01', { inActiveCombat: true });
   assert.equal(sw.ok, false);
   assert.equal(sw.errorCode, 'ERR_DOMAIN_SWITCH_IN_COMBAT_BLOCKED');
@@ -688,7 +690,7 @@ test('IMPL4-043 [WP-06]: switchActiveTranscendDomain blocks activating L0 (un-up
 
 test('IMPL4-044 [WP-06]: switchActiveTranscendDomain allows deactivating to null outside combat', () => {
   let s = makeRichUnlockedState();
-  s = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_dnull' }).state;
+  s = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_dnull', hostState: makeRichHostState() }).state;
   s = switchActiveTranscendDomain(s, 'DOM-01', { inActiveCombat: false }).state;
   const off = switchActiveTranscendDomain(s, null, { inActiveCombat: false });
   assert.equal(off.ok, true);
@@ -697,7 +699,7 @@ test('IMPL4-044 [WP-06]: switchActiveTranscendDomain allows deactivating to null
 
 test('IMPL4-045 [WP-07]: V13_PRODUCTION_DOMAIN_COMBAT_HOOK produces finite non-zero modifier for active DOM-01', () => {
   let s = makeRichUnlockedState();
-  s = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_hook1' }).state;
+  s = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_hook1', hostState: makeRichHostState() }).state;
   s = switchActiveTranscendDomain(s, 'DOM-01', { inActiveCombat: false }).state;
   const mod = V13_PRODUCTION_DOMAIN_COMBAT_HOOK.evaluateDomainCombatModifier(s, { elapsedSec: 10, inBossEncounter: true });
   assert.equal(mod.domainId, 'DOM-01');
@@ -707,11 +709,11 @@ test('IMPL4-045 [WP-07]: V13_PRODUCTION_DOMAIN_COMBAT_HOOK produces finite non-z
 
 test('IMPL4-046 [WP-07]: V13_PRODUCTION_DOMAIN_COMBAT_HOOK scales strictly upward from L1 to L5', () => {
   let s = makeRichUnlockedState();
-  s = upgradeTranscendDomain(s, 'DOM-02', { txId: 'tx_hk_1' }).state;
+  s = upgradeTranscendDomain(s, 'DOM-02', { txId: 'tx_hk_1', hostState: makeRichHostState() }).state;
   s = switchActiveTranscendDomain(s, 'DOM-02', { inActiveCombat: false }).state;
   const m1 = V13_PRODUCTION_DOMAIN_COMBAT_HOOK.evaluateDomainCombatModifier(s, { elapsedSec: 10, inBossEncounter: true });
   for (let lv = 2; lv <= 5; lv++) {
-    s = upgradeTranscendDomain(s, 'DOM-02', { txId: `tx_hk_${lv}` }).state;
+    s = upgradeTranscendDomain(s, 'DOM-02', { txId: `tx_hk_${lv}`, hostState: makeRichHostState() }).state;
   }
   const m5 = V13_PRODUCTION_DOMAIN_COMBAT_HOOK.evaluateDomainCombatModifier(s, { elapsedSec: 10, inBossEncounter: true });
   assert.ok(m5.damageMultiplier > m1.damageMultiplier || m5.ruleAdaptBonus > m1.ruleAdaptBonus);
@@ -727,8 +729,8 @@ test('IMPL4-047 [WP-07]: V13_PRODUCTION_DOMAIN_COMBAT_HOOK returns neutral 1.0x 
 
 test('IMPL4-048 [WP-07]: upgradeTranscendDomain rejects duplicate txId', () => {
   const s = makeRichUnlockedState();
-  const r1 = upgradeTranscendDomain(s, 'DOM-03', { txId: 'tx_dom_dup' });
-  const r2 = upgradeTranscendDomain(r1.state, 'DOM-03', { txId: 'tx_dom_dup' });
+  const r1 = upgradeTranscendDomain(s, 'DOM-03', { txId: 'tx_dom_dup', hostState: makeRichHostState() });
+  const r2 = upgradeTranscendDomain(r1.state, 'DOM-03', { txId: 'tx_dom_dup', hostState: makeRichHostState() });
   assert.equal(r2.ok, false);
 });
 
@@ -742,31 +744,31 @@ test('IMPL4-049 [WP-08]: Legacy ascension whitelist has exactly 10 items', () =>
 
 test('IMPL4-050 [WP-08]: ascendLegacyEquipment rejects non-whitelisted item', () => {
   const s = makeRichUnlockedState();
-  const r = ascendLegacyEquipment(s, 'fake_non_legacy_sword', { txId: 'tx_leg_fake' });
+  const r = ascendLegacyEquipment(s, 'fake_non_legacy_sword', { txId: 'tx_leg_fake', hostState: makeRichHostState() });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_LEGACY_NOT_IN_WHITELIST');
 });
 
-test('IMPL4-051 [WP-08]: 4-stage ascension H1->H4 deducts exact frozen cost 148/2200/140/4/4', () => {
+test('IMPL4-051 [WP-08]: 4-stage ascension H1->H4 deducts exact AUTHORITY-02 Option 4A uniform base cost 15/2200/0/0/0', () => {
   let s = makeRichUnlockedState();
   const item = V13_LEGACY_ASCENSION_CONTRACT.whitelistItems[0];
   const before = { ...s.currencies };
   for (let stage = 1; stage <= 4; stage++) {
-    const r = ascendLegacyEquipment(s, item.id, { txId: `tx_leg_cost_${stage}` });
+    const r = ascendLegacyEquipment(s, item.id, { txId: `tx_leg_cost_${stage}`, hostState: makeRichHostState() });
     assert.equal(r.ok, true);
     s = r.state;
   }
-  assert.equal(before.primal_source - s.currencies.primal_source, 148);
+  assert.equal(before.primal_source - s.currencies.primal_source, 15);
   assert.equal(before.dao_origin - s.currencies.dao_origin, 2200);
-  assert.equal(before.void_essence - s.currencies.void_essence, 140);
-  assert.equal(before.world_heart - s.currencies.world_heart, 4);
-  assert.equal(before.transcend_mark - s.currencies.transcend_mark, 4);
+  assert.equal(before.void_essence - s.currencies.void_essence, 0);
+  assert.equal(before.world_heart - s.currencies.world_heart, 0);
+  assert.equal(before.transcend_mark - s.currencies.transcend_mark, 0);
 });
 
 test('IMPL4-052 [WP-08]: all 10 whitelisted legacy items can ascend to H1', () => {
   let s = makeRichUnlockedState();
   for (const item of V13_LEGACY_ASCENSION_CONTRACT.whitelistItems) {
-    const r = ascendLegacyEquipment(s, item.id, { txId: `tx_leg_all10_${item.id}` });
+    const r = ascendLegacyEquipment(s, item.id, { txId: `tx_leg_all10_${item.id}`, hostState: makeRichHostState() });
     assert.equal(r.ok, true);
     s = r.state;
   }
@@ -776,9 +778,9 @@ test('IMPL4-052 [WP-08]: all 10 whitelisted legacy items can ascend to H1', () =
 test('IMPL4-053 [WP-08]: ascension respects realm gates (H2 requires T05)', () => {
   const s = makeRichUnlockedState({ realmStage: 'T01' });
   const item = V13_LEGACY_ASCENSION_CONTRACT.whitelistItems[0];
-  const r1 = ascendLegacyEquipment(s, item.id, { txId: 'tx_gate_h1' });
+  const r1 = ascendLegacyEquipment(s, item.id, { txId: 'tx_gate_h1', hostState: makeRichHostState() });
   assert.equal(r1.ok, true);
-  const r2 = ascendLegacyEquipment(r1.state, item.id, { txId: 'tx_gate_h2' });
+  const r2 = ascendLegacyEquipment(r1.state, item.id, { txId: 'tx_gate_h2', hostState: makeRichHostState() });
   assert.equal(r2.ok, false);
 });
 
@@ -786,16 +788,16 @@ test('IMPL4-054 [WP-08]: ascending past H4 is rejected', () => {
   let s = makeRichUnlockedState();
   const item = V13_LEGACY_ASCENSION_CONTRACT.whitelistItems[1];
   for (let i = 1; i <= 4; i++) {
-    s = ascendLegacyEquipment(s, item.id, { txId: `tx_h4cap_${i}` }).state;
+    s = ascendLegacyEquipment(s, item.id, { txId: `tx_h4cap_${i}`, hostState: makeRichHostState() }).state;
   }
-  const r5 = ascendLegacyEquipment(s, item.id, { txId: 'tx_h4cap_5' });
+  const r5 = ascendLegacyEquipment(s, item.id, { txId: 'tx_h4cap_5', hostState: makeRichHostState() });
   assert.equal(r5.ok, false);
 });
 
 test('IMPL4-055 [WP-09]: max 5 legacy ascension items active simultaneously; 6th activation blocked', () => {
   let s = makeRichUnlockedState();
   for (let i = 0; i < 6; i++) {
-    s = ascendLegacyEquipment(s, V13_LEGACY_ASCENSION_CONTRACT.whitelistItems[i].id, { txId: `tx_act_asc_${i}` }).state;
+    s = ascendLegacyEquipment(s, V13_LEGACY_ASCENSION_CONTRACT.whitelistItems[i].id, { txId: `tx_act_asc_${i}`, hostState: makeRichHostState() }).state;
   }
   for (const id of [...s.ringPolicyAndLegacyAscension.activeLegacyAscensionIds]) {
     s = setLegacyEquipmentActive(s, id, false).state;
@@ -813,7 +815,7 @@ test('IMPL4-055 [WP-09]: max 5 legacy ascension items active simultaneously; 6th
 test('IMPL4-056 [WP-09]: deactivating 1 of 5 active legacy items allows activating a 6th', () => {
   let s = makeRichUnlockedState();
   for (let i = 0; i < 6; i++) {
-    s = ascendLegacyEquipment(s, V13_LEGACY_ASCENSION_CONTRACT.whitelistItems[i].id, { txId: `tx_swap_asc_${i}` }).state;
+    s = ascendLegacyEquipment(s, V13_LEGACY_ASCENSION_CONTRACT.whitelistItems[i].id, { txId: `tx_swap_asc_${i}`, hostState: makeRichHostState() }).state;
   }
   for (const id of [...s.ringPolicyAndLegacyAscension.activeLegacyAscensionIds]) {
     s = setLegacyEquipmentActive(s, id, false).state;
@@ -836,7 +838,7 @@ test('IMPL4-057 [WP-09]: cannot activate an un-ascended legacy item', () => {
 test('IMPL4-058 [WP-09]: same-slot transfer succeeds for matching slot', () => {
   let s = makeRichUnlockedState();
   const item = V13_LEGACY_ASCENSION_CONTRACT.whitelistItems[0];
-  s = ascendLegacyEquipment(s, item.id, { txId: 'tx_tr_1' }).state;
+  s = ascendLegacyEquipment(s, item.id, { txId: 'tx_tr_1', hostState: makeRichHostState() }).state;
   const tr = transferLegacyAscensionSameSlot(s, item.id, item.slot);
   assert.equal(tr.ok, true);
 });
@@ -844,7 +846,7 @@ test('IMPL4-058 [WP-09]: same-slot transfer succeeds for matching slot', () => {
 test('IMPL4-059 [WP-09]: cross-slot transfer is rejected', () => {
   let s = makeRichUnlockedState();
   const item = V13_LEGACY_ASCENSION_CONTRACT.whitelistItems[0];
-  s = ascendLegacyEquipment(s, item.id, { txId: 'tx_tr_2' }).state;
+  s = ascendLegacyEquipment(s, item.id, { txId: 'tx_tr_2', hostState: makeRichHostState() }).state;
   const tr = transferLegacyAscensionSameSlot(s, item.id, 'invalid_different_slot_xyz');
   assert.equal(tr.ok, false);
 });
@@ -852,8 +854,8 @@ test('IMPL4-059 [WP-09]: cross-slot transfer is rejected', () => {
 test('IMPL4-060 [WP-08]: duplicate txId on legacy ascension is rejected', () => {
   const s = makeRichUnlockedState();
   const item = V13_LEGACY_ASCENSION_CONTRACT.whitelistItems[0];
-  const r1 = ascendLegacyEquipment(s, item.id, { txId: 'tx_leg_dup' });
-  const r2 = ascendLegacyEquipment(r1.state, item.id, { txId: 'tx_leg_dup' });
+  const r1 = ascendLegacyEquipment(s, item.id, { txId: 'tx_leg_dup', hostState: makeRichHostState() });
+  const r2 = ascendLegacyEquipment(r1.state, item.id, { txId: 'tx_leg_dup', hostState: makeRichHostState() });
   assert.equal(r2.ok, false);
 });
 
@@ -1415,7 +1417,7 @@ test('IMPL4-107 [Loop B]: Legacy Stele isolated closed loop (fallback evidence -
     s,
     st.steleId,
     { trustedCompletedVolumes: [], fallbackTrialCompletedVolumes: [st.volumeNumber] },
-    { txId: 'tx_loopB_1' }
+    { txId: 'tx_loopB_1', hostState: makeRichHostState() }
   );
   assert.equal(r1.ok, true);
   assert.equal(r1.evidenceRecord?.isFallback, true);
@@ -1423,7 +1425,7 @@ test('IMPL4-107 [Loop B]: Legacy Stele isolated closed loop (fallback evidence -
     r1.state,
     st.steleId,
     { trustedCompletedVolumes: [], fallbackTrialCompletedVolumes: [st.volumeNumber] },
-    { txId: 'tx_loopB_2' }
+    { txId: 'tx_loopB_2', hostState: makeRichHostState() }
   );
   assert.equal(r2.ok, true);
   assert.equal(r2.newLevel, 2);
@@ -1432,7 +1434,7 @@ test('IMPL4-107 [Loop B]: Legacy Stele isolated closed loop (fallback evidence -
 
 test('IMPL4-108 [Loop C]: Transcend Domain isolated closed loop (upgrade -> activate -> combat hook -> combat switch blocked)', () => {
   let s = makeRichUnlockedState();
-  s = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_loopC_1' }).state;
+  s = upgradeTranscendDomain(s, 'DOM-01', { txId: 'tx_loopC_1', hostState: makeRichHostState() }).state;
   s = switchActiveTranscendDomain(s, 'DOM-01', { inActiveCombat: false }).state;
   const mod = V13_PRODUCTION_DOMAIN_COMBAT_HOOK.evaluateDomainCombatModifier(s, { elapsedSec: 15, inBossEncounter: true });
   assert.equal(mod.domainId, 'DOM-01');

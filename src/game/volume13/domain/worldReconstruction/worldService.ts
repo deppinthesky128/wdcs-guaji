@@ -1,3 +1,4 @@
+import type { GameState } from '../../../types';
 import {
   V13_TX_REPLAY_LOG_LIMIT,
   type Volume13State,
@@ -5,6 +6,10 @@ import {
   type V13WorldEvolutionLevel,
   type V13WorldFiveIndicators,
 } from '../../types';
+import {
+  V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+} from '../../economy/authority02FrozenRegistry';
+import { V13_FORMAL_PAYMENT_LEDGER_LIMIT } from '../../economy/atomicPaymentService';
 import type { V13CombatPlayerProfile } from '../../combat/types';
 import { simulateV13BossEncounter, type V13BossEncounterResult } from '../../combat/bossEngine';
 import { issueAuthoritativeV13Completion } from '../completionAuthority';
@@ -363,15 +368,17 @@ export interface V13WorldStartupPayResult {
 export function payWorldStartupCost(
   state: Volume13State,
   worldId: string,
-  opts: { txId: string; timestamp?: number; hostCopperBalance?: number }
+  opts: { txId: string; timestamp?: number; hostCopperBalance?: number; hostState?: GameState }
 ): V13WorldStartupPayResult {
+  const effectiveCopperBalance =
+    opts.hostState !== undefined ? opts.hostState.copper : opts.hostCopperBalance;
   const fail = (errorCode: string, reserveBlock?: V13OriginReserveEvaluation): V13WorldStartupPayResult => ({
     ok: false,
     errorCode,
     worldId,
     paid: {},
     copperFeePaid: 0,
-    remainingCopperBalance: opts.hostCopperBalance,
+    remainingCopperBalance: effectiveCopperBalance,
     reserveBlock,
     state,
   });
@@ -385,7 +392,7 @@ export function payWorldStartupCost(
   if (!access.allowed) return fail(access.reason);
 
   const spec = V13_FROZEN_WORLD_STARTUP_COSTS_9[worldId];
-  if (typeof opts.hostCopperBalance === 'number' && opts.hostCopperBalance < spec.copperFee) {
+  if (typeof effectiveCopperBalance === 'number' && effectiveCopperBalance < spec.copperFee) {
     return fail('ERR_INSUFFICIENT_COPPER_FEE');
   }
 
@@ -408,9 +415,41 @@ export function payWorldStartupCost(
   const ts = opts.timestamp ?? Date.now();
   const prevPaidIds = state.reconstructedWorlds.worldStartupPaidIds ?? [];
   const prevLedger = state.reconstructedWorlds.worldPaymentLedger ?? [];
+  const copperBefore = typeof effectiveCopperBalance === 'number' ? effectiveCopperBalance : 0;
+  const copperAfter = typeof effectiveCopperBalance === 'number' ? effectiveCopperBalance - spec.copperFee : 0;
+  const formalLedger = [
+    ...(state.economicPaymentLedger ?? []),
+    {
+      transactionId: opts.txId,
+      timestampMs: ts,
+      saveSlotId: 'active',
+      actionId: `WORLD_STARTUP_COST_${worldId}`,
+      productionConfigId: `WORLD_STARTUP:${worldId}`,
+      fromLevel: 0,
+      targetLevel: 1,
+      costAll9: {
+        dao_origin: spec.currencies.dao_origin ?? 0,
+        primal_source: spec.currencies.primal_source ?? 0,
+        time_crystal: spec.currencies.time_crystal ?? 0,
+        karma_shard: spec.currencies.karma_shard ?? 0,
+        void_essence: spec.currencies.void_essence ?? 0,
+        true_self_mark: spec.currencies.true_self_mark ?? 0,
+        world_heart: spec.currencies.world_heart ?? 0,
+        transcend_mark: spec.currencies.transcend_mark ?? 0,
+        copper: spec.copperFee,
+      },
+      balanceBefore: { ...state.currencies, copper: copperBefore },
+      balanceAfter: { ...nextCurrencies, copper: copperAfter },
+      stateRevision: state.stateRevision + 1,
+      callChain: 'worldService.payWorldStartupCost',
+      authorityVersion: V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+    },
+  ].slice(-V13_FORMAL_PAYMENT_LEDGER_LIMIT);
   const nextState: Volume13State = {
     ...state,
     stateRevision: state.stateRevision + 1,
+    economicAuthorityVersion: V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+    economicPaymentLedger: formalLedger,
     currencies: nextCurrencies,
     reconstructedWorlds: {
       ...state.reconstructedWorlds,
@@ -434,13 +473,18 @@ export function payWorldStartupCost(
     ].slice(-V13_TX_REPLAY_LOG_LIMIT),
   };
 
+  if (opts.hostState) {
+    opts.hostState.copper = copperAfter;
+    opts.hostState.volume13 = nextState;
+  }
+
   return {
     ok: true,
     worldId,
     paid: spec.currencies,
     copperFeePaid: spec.copperFee,
     remainingCopperBalance:
-      typeof opts.hostCopperBalance === 'number' ? opts.hostCopperBalance - spec.copperFee : undefined,
+      typeof effectiveCopperBalance === 'number' ? copperAfter : undefined,
     state: nextState,
   };
 }
@@ -452,7 +496,7 @@ export function payWorldStartupCost(
 export function upgradeWorldEvolutionLevel(
   state: Volume13State,
   worldId: string,
-  opts: { txId: string; nowMs: number; hostCopperBalance?: number }
+  opts: { txId: string; nowMs: number; hostCopperBalance?: number; hostState?: GameState }
 ): {
   ok: boolean;
   errorCode?: string;
@@ -462,6 +506,8 @@ export function upgradeWorldEvolutionLevel(
   reserveBlock?: V13OriginReserveEvaluation;
   state: Volume13State;
 } {
+  const effectiveCopperBalance =
+    opts.hostState !== undefined ? opts.hostState.copper : opts.hostCopperBalance;
   const curWorld = state.reconstructedWorlds.worlds[worldId];
   const curWl: V13WorldEvolutionLevel = curWorld?.worldEvolutionLevel ?? 0;
   const fail = (errorCode: string, reserveBlock?: V13OriginReserveEvaluation) => ({
@@ -469,7 +515,7 @@ export function upgradeWorldEvolutionLevel(
     errorCode,
     newWl: curWl,
     copperFeePaid: 0,
-    remainingCopperBalance: opts.hostCopperBalance,
+    remainingCopperBalance: effectiveCopperBalance,
     reserveBlock,
     state,
   });
@@ -493,7 +539,7 @@ export function upgradeWorldEvolutionLevel(
 
   const targetWl = (curWl + 1) as 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
   const cost = getWorldEvolutionUpgradeCost(worldId, targetWl);
-  if (typeof opts.hostCopperBalance === 'number' && opts.hostCopperBalance < cost.copperFee) {
+  if (typeof effectiveCopperBalance === 'number' && effectiveCopperBalance < cost.copperFee) {
     return fail('ERR_INSUFFICIENT_COPPER_FEE');
   }
   if (
@@ -529,20 +575,53 @@ export function upgradeWorldEvolutionLevel(
   }
 
   const prevLedger = working.reconstructedWorlds.worldPaymentLedger ?? [];
+  const nextCurrencies = {
+    ...working.currencies,
+    dao_origin: working.currencies.dao_origin - cost.daoOrigin,
+    primal_source: working.currencies.primal_source - cost.primalSource,
+    time_crystal: working.currencies.time_crystal - cost.timeCrystal,
+    karma_shard: working.currencies.karma_shard - cost.karmaShard,
+    void_essence: working.currencies.void_essence - cost.voidEssence,
+    true_self_mark: working.currencies.true_self_mark - cost.trueSelfMark,
+    world_heart: working.currencies.world_heart - cost.worldHeart,
+    transcend_mark: working.currencies.transcend_mark - cost.transcendMark,
+  };
+  const copperBefore = typeof effectiveCopperBalance === 'number' ? effectiveCopperBalance : 0;
+  const copperAfter = typeof effectiveCopperBalance === 'number' ? effectiveCopperBalance - cost.copperFee : 0;
+  const formalLedger = [
+    ...(working.economicPaymentLedger ?? []),
+    {
+      transactionId: opts.txId,
+      timestampMs: opts.nowMs,
+      saveSlotId: 'active',
+      actionId: `WORLD_WL_UPGRADE_${worldId}_WL${targetWl}`,
+      productionConfigId: `WORLD_EVO:${worldId}:WL${targetWl}`,
+      fromLevel: curWl,
+      targetLevel: targetWl,
+      costAll9: {
+        dao_origin: cost.daoOrigin,
+        primal_source: cost.primalSource,
+        time_crystal: cost.timeCrystal,
+        karma_shard: cost.karmaShard,
+        void_essence: cost.voidEssence,
+        true_self_mark: cost.trueSelfMark,
+        world_heart: cost.worldHeart,
+        transcend_mark: cost.transcendMark,
+        copper: cost.copperFee,
+      },
+      balanceBefore: { ...working.currencies, copper: copperBefore },
+      balanceAfter: { ...nextCurrencies, copper: copperAfter },
+      stateRevision: working.stateRevision + 1,
+      callChain: 'worldService.upgradeWorldEvolutionLevel',
+      authorityVersion: V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+    },
+  ].slice(-V13_FORMAL_PAYMENT_LEDGER_LIMIT);
   const nextState: Volume13State = {
     ...working,
     stateRevision: working.stateRevision + 1,
-    currencies: {
-      ...working.currencies,
-      dao_origin: working.currencies.dao_origin - cost.daoOrigin,
-      primal_source: working.currencies.primal_source - cost.primalSource,
-      time_crystal: working.currencies.time_crystal - cost.timeCrystal,
-      karma_shard: working.currencies.karma_shard - cost.karmaShard,
-      void_essence: working.currencies.void_essence - cost.voidEssence,
-      true_self_mark: working.currencies.true_self_mark - cost.trueSelfMark,
-      world_heart: working.currencies.world_heart - cost.worldHeart,
-      transcend_mark: working.currencies.transcend_mark - cost.transcendMark,
-    },
+    economicAuthorityVersion: V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+    economicPaymentLedger: formalLedger,
+    currencies: nextCurrencies,
     reconstructedWorlds: {
       ...working.reconstructedWorlds,
       worlds: {
@@ -572,12 +651,17 @@ export function upgradeWorldEvolutionLevel(
     ].slice(-V13_TX_REPLAY_LOG_LIMIT),
   };
 
+  if (opts.hostState) {
+    opts.hostState.copper = copperAfter;
+    opts.hostState.volume13 = nextState;
+  }
+
   return {
     ok: true,
     newWl: targetWl,
     copperFeePaid: cost.copperFee,
     remainingCopperBalance:
-      typeof opts.hostCopperBalance === 'number' ? opts.hostCopperBalance - cost.copperFee : undefined,
+      typeof effectiveCopperBalance === 'number' ? copperAfter : undefined,
     state: nextState,
   };
 }

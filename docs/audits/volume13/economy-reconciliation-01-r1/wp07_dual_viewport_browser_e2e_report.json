@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "skipped": false,
+  "viewports": [
+    {
+      "name": "desktop_1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "bodyTextLength": 380,
+      "horizontalOverflow": false,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "screenshot": null
+    },
+    {
+      "name": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "bodyTextLength": 380,
+      "horizontalOverflow": false,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "screenshot": "desktop_1440x900_prod_loaded.png"
+    },
+    {
+      "name": "desktop_1280x800",
+      "width": 1280,
+      "height": 800,
+      "bodyTextLength": 380,
+      "horizontalOverflow": false,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "screenshot": null
+    },
+    {
+      "name": "tablet_768x1024",
+      "width": 768,
+      "height": 1024,
+      "bodyTextLength": 380,
+      "horizontalOverflow": false,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "screenshot": null
+    },
+    {
+      "name": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "bodyTextLength": 380,
+      "horizontalOverflow": false,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "screenshot": "mobile_390x844_prod_loaded.png"
+    },
+    {
+      "name": "mobile_360x800",
+      "width": 360,
+      "height": 800,
+      "bodyTextLength": 380,
+      "horizontalOverflow": false,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "screenshot": null
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}
