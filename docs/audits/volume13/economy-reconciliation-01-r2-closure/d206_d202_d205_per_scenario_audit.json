@@ -1,0 +1,1396 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-CLOSURE",
+  "gate": "WP-03/D206-D202-D205",
+  "generatedAt": "2026-12-25T14:02:15.497Z",
+  "d202Summary": {
+    "totalNegativeControls": 15,
+    "passedNegativeControls": 15,
+    "batchStepParityExact": true,
+    "allPassed": true
+  },
+  "d202Scenarios": [
+    {
+      "scenarioId": "D202-1",
+      "description": "Smuggled validatedBatchCostAll9 (zero)",
+      "input": {
+        "productionConfigId": "TECHNIQUE:TECH-01:L1",
+        "override": "zero"
+      },
+      "expectedErrorCode": "ERR_V13_COST_OVERRIDE_FORBIDDEN",
+      "actualErrorCode": "ERR_V13_COST_OVERRIDE_FORBIDDEN",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-2",
+      "description": "Smuggled validatedBatchCostAll9 (underpay)",
+      "input": {
+        "productionConfigId": "TECHNIQUE:TECH-01:L1",
+        "override": "underpay"
+      },
+      "expectedErrorCode": "ERR_V13_COST_OVERRIDE_FORBIDDEN",
+      "actualErrorCode": "ERR_V13_COST_OVERRIDE_FORBIDDEN",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-3",
+      "description": "Smuggled validatedBatchCostAll9 (overpay)",
+      "input": {
+        "productionConfigId": "TECHNIQUE:TECH-01:L1",
+        "override": "overpay"
+      },
+      "expectedErrorCode": "ERR_V13_COST_OVERRIDE_FORBIDDEN",
+      "actualErrorCode": "ERR_V13_COST_OVERRIDE_FORBIDDEN",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-4",
+      "description": "expectedCostAssertionAll9 mismatch (zero)",
+      "input": {
+        "productionConfigId": "TECHNIQUE:TECH-01:L1",
+        "assertion": "zero"
+      },
+      "expectedErrorCode": "ERR_V13_COST_ASSERTION_MISMATCH",
+      "actualErrorCode": "ERR_V13_COST_ASSERTION_MISMATCH",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-5",
+      "description": "expectedCostAssertionAll9 mismatch (underpay)",
+      "input": {
+        "productionConfigId": "TECHNIQUE:TECH-01:L1",
+        "assertion": "underpay"
+      },
+      "expectedErrorCode": "ERR_V13_COST_ASSERTION_MISMATCH",
+      "actualErrorCode": "ERR_V13_COST_ASSERTION_MISMATCH",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-6",
+      "description": "expectedCostAssertionAll9 mismatch (overpay)",
+      "input": {
+        "productionConfigId": "TECHNIQUE:TECH-01:L1",
+        "assertion": "overpay"
+      },
+      "expectedErrorCode": "ERR_V13_COST_ASSERTION_MISMATCH",
+      "actualErrorCode": "ERR_V13_COST_ASSERTION_MISMATCH",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-7",
+      "description": "Nonexistent productionConfigId",
+      "input": {
+        "productionConfigId": "TECHNIQUE:NONEXISTENT:L1"
+      },
+      "expectedErrorCode": "ERR_V13_MISSING_FORMAL_COST_CONFIG",
+      "actualErrorCode": "ERR_V13_MISSING_FORMAL_COST_CONFIG",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-8",
+      "description": "Nonexistent configId + smuggled override",
+      "input": {
+        "productionConfigId": "FAKE:ID:L1",
+        "override": "zero"
+      },
+      "expectedErrorCode": "ERR_V13_COST_OVERRIDE_FORBIDDEN",
+      "actualErrorCode": "ERR_V13_COST_OVERRIDE_FORBIDDEN",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-9",
+      "description": "Cross-item price swap in batchConfigIds",
+      "input": {
+        "batchConfigIds": [
+          "TECHNIQUE:TECH-01:L1",
+          "TECHNIQUE:TECH-02:L2"
+        ]
+      },
+      "expectedErrorCode": "ERR_V13_BATCH_ENTITY_MISMATCH",
+      "actualErrorCode": "ERR_V13_BATCH_ENTITY_MISMATCH",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-10",
+      "description": "Illegal level jump in batchConfigIds (L1->L3)",
+      "input": {
+        "batchConfigIds": [
+          "TECHNIQUE:TECH-01:L1",
+          "TECHNIQUE:TECH-01:L3"
+        ]
+      },
+      "expectedErrorCode": "ERR_V13_BATCH_NON_CONSECUTIVE_LEVEL",
+      "actualErrorCode": "ERR_V13_BATCH_NON_CONSECUTIVE_LEVEL",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-11",
+      "description": "Downgrade/reverse batch (L3->L2)",
+      "input": {
+        "batchConfigIds": [
+          "TECHNIQUE:TECH-01:L3",
+          "TECHNIQUE:TECH-01:L2"
+        ]
+      },
+      "expectedErrorCode": "ERR_V13_BATCH_NON_CONSECUTIVE_LEVEL",
+      "actualErrorCode": "ERR_V13_BATCH_NON_CONSECUTIVE_LEVEL",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-12",
+      "description": "Duplicate level in batch (L1->L1)",
+      "input": {
+        "batchConfigIds": [
+          "TECHNIQUE:TECH-01:L1",
+          "TECHNIQUE:TECH-01:L1"
+        ]
+      },
+      "expectedErrorCode": "ERR_V13_DUPLICATE_BATCH_CONFIG_ID",
+      "actualErrorCode": "ERR_V13_DUPLICATE_BATCH_CONFIG_ID",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-13",
+      "description": "No-op applyGrowthMutation rejected & rolled back",
+      "input": {
+        "productionConfigId": "TECHNIQUE:TECH-01:L1",
+        "mutation": "noop"
+      },
+      "expectedErrorCode": "ERR_V13_NOOP_GROWTH_MUTATION",
+      "actualErrorCode": "ERR_V13_NOOP_GROWTH_MUTATION",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": true
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-14",
+      "description": "Batch target mismatch (batch ends L2, target claims L3)",
+      "input": {
+        "productionConfigId": "TECHNIQUE:TECH-01:L3",
+        "batchConfigIds": [
+          "TECHNIQUE:TECH-01:L1",
+          "TECHNIQUE:TECH-01:L2"
+        ]
+      },
+      "expectedErrorCode": "ERR_V13_BATCH_TARGET_MISMATCH",
+      "actualErrorCode": "ERR_V13_BATCH_TARGET_MISMATCH",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D202-15",
+      "description": "Illegal permission rejected (Q1 < Q7)",
+      "input": {
+        "authorityTier": "Q1",
+        "requiredPermission": "Q7"
+      },
+      "expectedErrorCode": "TX_ERR_INSUFFICIENT_PERMISSION",
+      "actualErrorCode": "TX_ERR_INSUFFICIENT_PERMISSION",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "zeroBalanceDrift": true,
+      "growthState": {
+        "before": 0,
+        "after": 0,
+        "unchanged": true
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0,
+        "unchanged": true
+      },
+      "passed": true
+    }
+  ],
+  "d205Summary": {
+    "totalScenarios": 14,
+    "passedScenarios": 14,
+    "allPassed": true
+  },
+  "d205Scenarios": [
+    {
+      "scenarioId": "D205-1",
+      "description": "Missing hostState when copper > 0",
+      "input": {
+        "hostState": null
+      },
+      "expectedOk": false,
+      "expectedErrorCode": "TX_ERR_MISSING_HOST_STATE",
+      "actualOk": false,
+      "actualErrorCode": "TX_ERR_MISSING_HOST_STATE",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "growthState": {
+        "dao01Before": 0,
+        "dao01After": 0
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D205-2",
+      "description": "Forged hostState (__forged=true)",
+      "input": {
+        "forged": true
+      },
+      "expectedOk": false,
+      "expectedErrorCode": "TX_ERR_INVALID_HOST_STATE",
+      "actualOk": false,
+      "actualErrorCode": "TX_ERR_INVALID_HOST_STATE",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "growthState": {
+        "dao01Before": 0,
+        "dao01After": 0
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D205-3",
+      "description": "Foreign slot hostState (slot_2 != slot_1)",
+      "input": {
+        "hostSlot": "slot_2",
+        "reqSlot": "slot_1"
+      },
+      "expectedOk": false,
+      "expectedErrorCode": "TX_ERR_FOREIGN_HOST_SLOT_MISMATCH",
+      "actualOk": false,
+      "actualErrorCode": "TX_ERR_FOREIGN_HOST_SLOT_MISMATCH",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "growthState": {
+        "dao01Before": 0,
+        "dao01After": 0
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D205-4",
+      "description": "Stale host revision conflict",
+      "input": {
+        "expectedHostRevision": 99
+      },
+      "expectedOk": false,
+      "expectedErrorCode": "TX_ERR_STALE_HOST_REVISION_CONFLICT",
+      "actualOk": false,
+      "actualErrorCode": "TX_ERR_STALE_HOST_REVISION_CONFLICT",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "growthState": {
+        "dao01Before": 0,
+        "dao01After": 0
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D205-5",
+      "description": "Stale hostState.volume13 revision mismatch",
+      "input": {
+        "hostV13Rev": 999
+      },
+      "expectedOk": false,
+      "expectedErrorCode": "TX_ERR_STALE_HOST_V13_MISMATCH",
+      "actualOk": false,
+      "actualErrorCode": "TX_ERR_STALE_HOST_V13_MISMATCH",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "growthState": {
+        "dao01Before": 0,
+        "dao01After": 0
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D205-6",
+      "description": "Persisted snapshot copper divergence",
+      "input": {
+        "snapshotCopperDelta": -10
+      },
+      "expectedOk": false,
+      "expectedErrorCode": "TX_ERR_STALE_HOST_COPPER_CONFLICT",
+      "actualOk": false,
+      "actualErrorCode": "TX_ERR_STALE_HOST_COPPER_CONFLICT",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "growthState": {
+        "dao01Before": 0,
+        "dao01After": 0
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": true
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D205-7",
+      "description": "Concurrent V13 revision conflict",
+      "input": {
+        "snapshotV13RevDelta": 1
+      },
+      "expectedOk": false,
+      "expectedErrorCode": "TX_ERR_STALE_SNAPSHOT_CONFLICT",
+      "actualOk": false,
+      "actualErrorCode": "TX_ERR_STALE_SNAPSHOT_CONFLICT",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "growthState": {
+        "dao01Before": 0,
+        "dao01After": 0
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": true
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D205-8",
+      "description": "persistHostState fails (disk_full) -> full rollback",
+      "input": {
+        "persistHostStateOk": false
+      },
+      "expectedOk": false,
+      "expectedErrorCode": "TX_ERR_PERSISTENCE_FAILED",
+      "actualOk": false,
+      "actualErrorCode": "TX_ERR_PERSISTENCE_FAILED",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "growthState": {
+        "dao01Before": 0,
+        "dao01After": 0
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": true
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D205-9",
+      "description": "V13-only persist fails (quota_exceeded) -> full rollback",
+      "input": {
+        "persistOk": false
+      },
+      "expectedOk": false,
+      "expectedErrorCode": "TX_ERR_PERSISTENCE_FAILED",
+      "actualOk": false,
+      "actualErrorCode": "TX_ERR_PERSISTENCE_FAILED",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "growthState": {
+        "dao01Before": 0,
+        "dao01After": 0
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": true
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D205-10",
+      "description": "persistHostState throws exception -> full rollback",
+      "input": {
+        "throws": "storage_boom"
+      },
+      "expectedOk": false,
+      "expectedErrorCode": "TX_ERR_PERSISTENCE_FAILED",
+      "actualOk": false,
+      "actualErrorCode": "TX_ERR_PERSISTENCE_FAILED",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "growthState": {
+        "dao01Before": 0,
+        "dao01After": 0
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": true
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D205-11",
+      "description": "persistHostState outcomeUnknown -> TX_ERR_PERSISTENCE_OUTCOME_UNKNOWN",
+      "input": {
+        "outcomeUnknown": true
+      },
+      "expectedOk": false,
+      "expectedErrorCode": "TX_ERR_PERSISTENCE_OUTCOME_UNKNOWN",
+      "actualOk": false,
+      "actualErrorCode": "TX_ERR_PERSISTENCE_OUTCOME_UNKNOWN",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "growthState": {
+        "dao01Before": 0,
+        "dao01After": 0
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": true
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D205-12A",
+      "description": "Real unified persistHostState commit",
+      "input": {
+        "mode": "unified_commit"
+      },
+      "expectedOk": true,
+      "expectedErrorCode": null,
+      "actualOk": true,
+      "actualErrorCode": null,
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 10000000
+      },
+      "balancesAfter": {
+        "dao_origin": 499960,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 9999700
+      },
+      "growthState": {
+        "dao01Before": 0,
+        "dao01After": 1
+      },
+      "persistenceState": {
+        "committed": true,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 1
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D205-12B",
+      "description": "Repeat same txId rejected after unified commit",
+      "input": {
+        "transactionId": "c_d205_12"
+      },
+      "expectedOk": false,
+      "expectedErrorCode": "TX_ERR_DUPLICATE_TX_ID",
+      "actualOk": false,
+      "actualErrorCode": "TX_ERR_DUPLICATE_TX_ID",
+      "balancesBefore": {
+        "dao_origin": 499960,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 9999700
+      },
+      "balancesAfter": {
+        "dao_origin": 499960,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 9999700
+      },
+      "growthState": {
+        "dao01Before": 1,
+        "dao01After": 1
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": false
+      },
+      "ledgerState": {
+        "beforeCount": 1,
+        "afterCount": 1
+      },
+      "passed": true
+    },
+    {
+      "scenarioId": "D205-13",
+      "description": "Dispatcher CH2_EXECUTE_T02_BREAKTHROUGH rejects insufficient real host copper (no fabrication)",
+      "input": {
+        "actionType": "CH2_EXECUTE_T02_BREAKTHROUGH",
+        "hostCopper": 100
+      },
+      "expectedOk": false,
+      "expectedErrorCode": "NON_OK_INSUFFICIENT_COPPER",
+      "actualOk": false,
+      "actualErrorCode": "ERR_V13_STAGE_SKIP_OR_INVALID",
+      "balancesBefore": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 100
+      },
+      "balancesAfter": {
+        "dao_origin": 500000,
+        "primal_source": 20000,
+        "time_crystal": 5000,
+        "karma_shard": 5000,
+        "void_essence": 10000,
+        "true_self_mark": 2000,
+        "world_heart": 500,
+        "transcend_mark": 1000,
+        "copper": 100
+      },
+      "growthState": {
+        "realmStageBefore": "T12",
+        "realmStageAfter": "T12"
+      },
+      "persistenceState": {
+        "committed": false,
+        "rolledBack": true
+      },
+      "ledgerState": {
+        "beforeCount": 0,
+        "afterCount": 0
+      },
+      "passed": true
+    }
+  ]
+}

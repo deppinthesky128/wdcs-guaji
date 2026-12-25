@@ -1,0 +1,142 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-CLOSURE",
+  "generatedAt": "2026-12-25T14:09:42.819Z",
+  "artifactCount": 27,
+  "entries": [
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d173_legal_eternal_longevity_wdcs1.txt",
+      "bytes": 349240,
+      "sha256": "773138ec69a065e76a45cef2b6b507105e8b5db70c7e702773f566835be186bb"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d203_closure_action_transaction_mapping.csv",
+      "bytes": 220344,
+      "sha256": "a2d0d26c980e09813098234c00eb6cb83b93b45530527f49d92ca6ab314fa597"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d203_closure_per_resource_diff.csv",
+      "bytes": 3043,
+      "sha256": "61c82810b630d87117b8c830f7ec5b9ddf6aa6fe05a2e87ff0877bce1218c603"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d203_closure_six_tier_five_way_reconciliation.json",
+      "bytes": 16231,
+      "sha256": "d251508af9610e34b0563b3d1cdc2512de32ffcfb87a7223b63d0431240ff39b"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d204_closure_browser_event_timeline.json",
+      "bytes": 13259,
+      "sha256": "96a9ece3500bdd1229b6d4983aff839a619852133b61fea5048a62b70e6169fe"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d204_closure_desktop_economic_actions.json",
+      "bytes": 22490,
+      "sha256": "7f3db8c5d8e25274f582556ad27f3a29e12dddab604b7c8c1c1771676ec9af0d"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d204_closure_mobile_economic_actions.json",
+      "bytes": 22473,
+      "sha256": "2ea6713e8f001f76fef0776fda1d2d25fff18318634ea7efb2d612a5e1661718"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d204_closure_viewport_regression.json",
+      "bytes": 2480,
+      "sha256": "2791648d2a50802160355108c4e93b11d7261fef4d441af5cd6d171c4cce2d59"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d206_b33_b34_3baseline_ab.csv",
+      "bytes": 8275,
+      "sha256": "f12fb9a70e36c4a47bebd5e6c5ae904c5daf208fb610178eac18b067bc0f55b9"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d206_b33_b34_3baseline_ab_summary.json",
+      "bytes": 2315,
+      "sha256": "6ca2a609d1b57e1a32e4c7408cae4365c9a3378d0ebd12f131d0d5afb9522eeb"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d206_combat_450_and_matrices_audit.json",
+      "bytes": 8800,
+      "sha256": "80464446d3bbe689b355b47428e96661ef754dd191ff47b277e2c4b7fd91597d"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d206_d173_legal_eternal_longevity_audit.json",
+      "bytes": 2804,
+      "sha256": "ce28c464a653938d0a3e1d86f6cc142cab538d748a26b49fae62af1f66e5ff9a"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d206_d202_d205_per_scenario_audit.json",
+      "bytes": 37365,
+      "sha256": "336917da67a699d3abf7f707eeef59bab4d471a7d0862e0121e5cc8f5f228c66"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d206_full_regression_summary.json",
+      "bytes": 10652,
+      "sha256": "1d1e83e48ddabffd9c7a1eee8aa039ef0f865f83a4e921c9fe130ef27b46f22a"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d207_capacity_plateau_and_combined_worst_case.json",
+      "bytes": 20347,
+      "sha256": "852530f8e8287f9f122754e7b19b8301931b0460afaac23985e4237c33a922c5"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/screenshots/desktop_after_reload_reimport.png",
+      "bytes": 392558,
+      "sha256": "737533d4273fed7b0afa7d420588d105d71223d7ba166fbfb8ed695baee09cc2"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/screenshots/desktop_true_self_hall_after_payments.png",
+      "bytes": 339917,
+      "sha256": "6516a1fe4f2480e4f41fe42003e73ce38974c7973dcc27bbaf3c60bb240612f6"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/screenshots/desktop_true_self_hall_initial.png",
+      "bytes": 389487,
+      "sha256": "e1872f2bc0a1f7dac9c4ce64a10be0240924d4862ec378c7a3852f413faf0ff2"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/screenshots/mobile_after_reload_reimport.png",
+      "bytes": 140103,
+      "sha256": "49b32c21c6f19a86004ca67760f9bc11a358f35794a7592e329fcf23b3ee1df8"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/screenshots/mobile_true_self_hall_after_payments.png",
+      "bytes": 101055,
+      "sha256": "c6e4a53d95c48b6ecb673b021c2ee0e42eb2eb119dd9d9eef7f2be860d014a25"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/screenshots/mobile_true_self_hall_initial.png",
+      "bytes": 139241,
+      "sha256": "54065b1513d55cb1af28f4c1868038aa5e19f34dde97d7415c6328bea20dde82"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/screenshots/vp_desktop_1280x720_v13_true_self_hall.png",
+      "bytes": 292876,
+      "sha256": "530cce8c096c52c89065aafeb3a3e9f722b22633c5ab99a122295f52ac0ee245"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/screenshots/vp_desktop_1440x900_v13_true_self_hall.png",
+      "bytes": 389487,
+      "sha256": "e1872f2bc0a1f7dac9c4ce64a10be0240924d4862ec378c7a3852f413faf0ff2"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/screenshots/vp_mobile_390x844_v13_true_self_hall.png",
+      "bytes": 138979,
+      "sha256": "d5b142243468a2c2ecc1392f4b00b8c7e01da8dadb6b23a872b8ecf5ef5eec44"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/screenshots/vp_mobile_412x915_v13_true_self_hall.png",
+      "bytes": 151929,
+      "sha256": "fff967c9417c7b43ce200d24e672885c798370357010b053efbe4ba6dfb5b99b"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/screenshots/vp_tablet_1024x768_v13_true_self_hall.png",
+      "bytes": 268128,
+      "sha256": "697cc091e196522d385b932e540507ada5efd5ae80e8950883c2a951b26728fb"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/screenshots/vp_tablet_768x1024_v13_true_self_hall.png",
+      "bytes": 233682,
+      "sha256": "6bd8e313b3b84a0b2e458f78b19506907f5d93a95fd0f884c94f1eea70733ffa"
+    }
+  ]
+}

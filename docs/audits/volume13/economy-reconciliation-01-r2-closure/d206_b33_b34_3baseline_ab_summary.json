@@ -1,0 +1,85 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-CLOSURE",
+  "gate": "WP-03/D206-PERF-AB",
+  "generatedAt": "2026-12-25T14:05:00.969Z",
+  "environment": {
+    "nodeVersion": "v24.11.1",
+    "packageLockSha256": "MISSING"
+  },
+  "baselines": {
+    "main": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "parent": "15dfa8d002f76e6ee9541536293bebb1097a52bf",
+    "currentBranch": "test/xiii-economy-reconciliation-01-r2-closure"
+  },
+  "thresholdsModified": false,
+  "roundsPerBaseline": 10,
+  "results": {
+    "B33-PERF": {
+      "main": {
+        "rounds": 10,
+        "passCount": 9,
+        "passRatePct": 90,
+        "medianInternalMs": 866.5972,
+        "p95InternalMs": 992.4593,
+        "medianWallMs": 2169.4015,
+        "p95WallMs": 7156.677,
+        "maxThresholdUtilization": 0.3937
+      },
+      "parent": {
+        "rounds": 10,
+        "passCount": 8,
+        "passRatePct": 80,
+        "medianInternalMs": 795.5292,
+        "p95InternalMs": 971.4346,
+        "medianWallMs": 2587.6505,
+        "p95WallMs": 8487.548,
+        "maxThresholdUtilization": 0.3632
+      },
+      "current": {
+        "rounds": 10,
+        "passCount": 9,
+        "passRatePct": 90,
+        "medianInternalMs": 875.5417,
+        "p95InternalMs": 930.4276,
+        "medianWallMs": 2872.6425,
+        "p95WallMs": 3226.497,
+        "maxThresholdUtilization": 0.3425
+      }
+    },
+    "B34-PERF": {
+      "main": {
+        "rounds": 10,
+        "passCount": 8,
+        "passRatePct": 80,
+        "medianInternalMs": 261.8519,
+        "p95InternalMs": 295.7165,
+        "medianWallMs": 1155.3815,
+        "p95WallMs": 1873.527,
+        "maxThresholdUtilization": 1.4564
+      },
+      "parent": {
+        "rounds": 10,
+        "passCount": 7,
+        "passRatePct": 70,
+        "medianInternalMs": 243.3301,
+        "p95InternalMs": 296.0971,
+        "medianWallMs": 1017.8795,
+        "p95WallMs": 3296.38,
+        "maxThresholdUtilization": 1.2333
+      },
+      "current": {
+        "rounds": 10,
+        "passCount": 8,
+        "passRatePct": 80,
+        "medianInternalMs": 243.4912,
+        "p95InternalMs": 336.4702,
+        "medianWallMs": 1973.559,
+        "p95WallMs": 2512.538,
+        "maxThresholdUtilization": 1.2217
+      }
+    }
+  },
+  "b33AllPassed": false,
+  "b34AllPassed": false,
+  "allPerfPassed": false
+}

@@ -1,0 +1,103 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-CLOSURE",
+  "gate": "WP-03/D206-D173",
+  "generatedAt": "2026-12-25T14:02:15.481Z",
+  "step1PreFb01": {
+    "realmStage": "T12",
+    "authorityTier": "Q11",
+    "daoFruit": 300,
+    "fb01ClearedBefore": false
+  },
+  "step2PostFb01": {
+    "ok": true,
+    "authorityTier": "Q12",
+    "fb01Cleared": true,
+    "e072Granted": true,
+    "ttkSec": 562,
+    "bossFirstClearHasFb01": true
+  },
+  "step3TranscendCommitOk": true,
+  "step4EternalLongevityEligibility": {
+    "endingId": "eternal_longevity",
+    "eligible": true,
+    "checks": [
+      {
+        "code": "E01",
+        "satisfied": true,
+        "reason": "E01: Must complete transcend_all_worlds true ending"
+      },
+      {
+        "code": "E02",
+        "satisfied": true,
+        "reason": "E02: Must complete all 8 hidden maps core quests (XIII-H01..H08)"
+      },
+      {
+        "code": "E03",
+        "satisfied": true,
+        "reason": "E03: Must complete Three Emperors Dao-Intent legacy"
+      },
+      {
+        "code": "E04",
+        "satisfied": true,
+        "reason": "E04: Must complete all 7 causal branches"
+      },
+      {
+        "code": "E05",
+        "satisfied": true,
+        "reason": "E05: Must complete all 6 base True Self trials (问道 difficulty)"
+      },
+      {
+        "code": "E06",
+        "satisfied": true,
+        "reason": "E06: Must complete all 9 Dao base trials"
+      },
+      {
+        "code": "E07",
+        "satisfied": true,
+        "reason": "E07: Must reach L2+ on all 13 Legacy Steles"
+      },
+      {
+        "code": "E08",
+        "satisfied": true,
+        "reason": "E08: Must complete Primal Core research"
+      },
+      {
+        "code": "E09",
+        "satisfied": true,
+        "reason": "E09: Must formally complete at least 1 reconstructed world (WS5)"
+      },
+      {
+        "code": "E10",
+        "satisfied": true,
+        "reason": "E10: Must be explicitly selected by player"
+      }
+    ],
+    "blockedReasons": []
+  },
+  "step4EternalLongevityCommitOk": true,
+  "step5Wdcs1DoubleRoundtrip": {
+    "roundtrip1Ok": true,
+    "roundtrip2Ok": true,
+    "wdcs1Bytes": 349240,
+    "wdcs1Sha256": "773138ec69a065e76a45cef2b6b507105e8b5db70c7e702773f566835be186bb",
+    "endingHistoryPreserved": [
+      "transcend_all_worlds",
+      "eternal_longevity"
+    ],
+    "firstClearLedgerPreserved": true,
+    "savedFile": "d173_legal_eternal_longevity_wdcs1.txt"
+  },
+  "step6RepeatClaimAfterReload": {
+    "repeatRewardDeltaSum": 0,
+    "zeroRepeatReward": true,
+    "repeatErrorCode": null
+  },
+  "step7IllegalCheckpointRejection": {
+    "eligible": false,
+    "missingConditions": [],
+    "commitOk": false,
+    "commitErrorCode": "ERR_ENDING_PREREQUISITES_UNMET",
+    "rejectedAsExpected": true
+  },
+  "allD173ChecksPassed": true
+}

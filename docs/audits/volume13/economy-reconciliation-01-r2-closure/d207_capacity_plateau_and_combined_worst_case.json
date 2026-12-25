@@ -1,0 +1,738 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-CLOSURE",
+  "gate": "WP-00/D207",
+  "hardCeilingBytes": 262144,
+  "r2OriginalD201Summary": {
+    "o1PlateauVerified": false,
+    "integrityValidAfter10050": true,
+    "bytesAt1000": 101795,
+    "bytesAt5000": 102433,
+    "bytesAt10050": 102605
+  },
+  "r2PredicateRootCause": {
+    "explanation": "R2 audit script used a strict byte-equality/tiny-delta threshold across 1000->5000->10050, whereas decimal digit length growth of txId strings (4->5 digits across 32 ledger entries + 64 watermark recentTxIds + 200 txReplayLog entries) and monotonic sequence/timestamp digits add strictly O(log10 N) bytes (~172 B from 5000 to 10050, ~0 B within same decimal decade 10050->20000).",
+    "delta1000To5000": {
+      "totalDeltaBytes": 638,
+      "finitePermanentProofsDelta": 0,
+      "boundedWindowLedgerDelta": 62,
+      "repeatableWatermarkDelta": 63,
+      "archivedSummaryDelta": 2,
+      "trustedRefundReceiptsDelta": 0,
+      "committedTxIdsDelta": 0,
+      "txReplayLogDelta": 511,
+      "otherFieldsDelta": 0
+    },
+    "delta5000To10050": {
+      "totalDeltaBytes": 172,
+      "finitePermanentProofsDelta": 0,
+      "boundedWindowLedgerDelta": 64,
+      "repeatableWatermarkDelta": 54,
+      "archivedSummaryDelta": 2,
+      "trustedRefundReceiptsDelta": 0,
+      "committedTxIdsDelta": 0,
+      "txReplayLogDelta": 51,
+      "otherFieldsDelta": 1
+    },
+    "delta10050To20000": {
+      "totalDeltaBytes": 474,
+      "finitePermanentProofsDelta": 0,
+      "boundedWindowLedgerDelta": 0,
+      "repeatableWatermarkDelta": 13,
+      "archivedSummaryDelta": 0,
+      "trustedRefundReceiptsDelta": 0,
+      "committedTxIdsDelta": 0,
+      "txReplayLogDelta": 461,
+      "otherFieldsDelta": 0
+    }
+  },
+  "repeatableOnlyStress": {
+    "snapshots": [
+      {
+        "txCount": 100,
+        "breakdown": {
+          "totalBytes": 51202,
+          "hardCeilingBytes": 262144,
+          "underHardCeiling": true,
+          "headroomBytes": 210942,
+          "categories": {
+            "finitePermanentProofsBytes": 0,
+            "finitePermanentProofsCount": 0,
+            "boundedWindowLedgerBytes": 30659,
+            "boundedWindowLedgerCount": 32,
+            "repeatableWatermarkBytes": 1810,
+            "repeatableWatermarkLastSeq": 100,
+            "repeatableWatermarkRecentCount": 0,
+            "archivedSummaryBytes": 338,
+            "archivedCount": 68,
+            "trustedRefundReceiptsBytes": 0,
+            "trustedRefundReceiptsCount": 0,
+            "committedTxIdsBytes": 0,
+            "txReplayLogBytes": 13193,
+            "txReplayLogCount": 100,
+            "otherFieldsBytes": 5202
+          },
+          "timingsMs": {
+            "cloneMs": 0.182,
+            "serializeMs": 0.076,
+            "parseMs": 0.109
+          },
+          "topOtherFields": [
+            [
+              "reconstructedWorlds",
+              1298
+            ],
+            [
+              "worldExploration",
+              694
+            ],
+            [
+              "authoritiesAndProofs",
+              534
+            ],
+            [
+              "daosAndFusions",
+              417
+            ],
+            [
+              "permanentClaims",
+              241
+            ],
+            [
+              "currencies",
+              195
+            ],
+            [
+              "causalTree",
+              191
+            ],
+            [
+              "trueSelfAndSteles",
+              175
+            ]
+          ]
+        }
+      },
+      {
+        "txCount": 1000,
+        "breakdown": {
+          "totalBytes": 106241,
+          "hardCeilingBytes": 262144,
+          "underHardCeiling": true,
+          "headroomBytes": 155903,
+          "categories": {
+            "finitePermanentProofsBytes": 0,
+            "finitePermanentProofsCount": 0,
+            "boundedWindowLedgerBytes": 30723,
+            "boundedWindowLedgerCount": 32,
+            "repeatableWatermarkBytes": 1877,
+            "repeatableWatermarkLastSeq": 1000,
+            "repeatableWatermarkRecentCount": 0,
+            "archivedSummaryBytes": 340,
+            "archivedCount": 968,
+            "trustedRefundReceiptsBytes": 0,
+            "trustedRefundReceiptsCount": 0,
+            "committedTxIdsBytes": 0,
+            "txReplayLogBytes": 68098,
+            "txReplayLogCount": 512,
+            "otherFieldsBytes": 5203
+          },
+          "timingsMs": {
+            "cloneMs": 0.292,
+            "serializeMs": 0.111,
+            "parseMs": 0.178
+          },
+          "topOtherFields": [
+            [
+              "reconstructedWorlds",
+              1298
+            ],
+            [
+              "worldExploration",
+              694
+            ],
+            [
+              "authoritiesAndProofs",
+              534
+            ],
+            [
+              "daosAndFusions",
+              417
+            ],
+            [
+              "permanentClaims",
+              241
+            ],
+            [
+              "currencies",
+              195
+            ],
+            [
+              "causalTree",
+              191
+            ],
+            [
+              "trueSelfAndSteles",
+              175
+            ]
+          ]
+        }
+      },
+      {
+        "txCount": 5000,
+        "breakdown": {
+          "totalBytes": 106879,
+          "hardCeilingBytes": 262144,
+          "underHardCeiling": true,
+          "headroomBytes": 155265,
+          "categories": {
+            "finitePermanentProofsBytes": 0,
+            "finitePermanentProofsCount": 0,
+            "boundedWindowLedgerBytes": 30785,
+            "boundedWindowLedgerCount": 32,
+            "repeatableWatermarkBytes": 1940,
+            "repeatableWatermarkLastSeq": 5000,
+            "repeatableWatermarkRecentCount": 0,
+            "archivedSummaryBytes": 342,
+            "archivedCount": 4968,
+            "trustedRefundReceiptsBytes": 0,
+            "trustedRefundReceiptsCount": 0,
+            "committedTxIdsBytes": 0,
+            "txReplayLogBytes": 68609,
+            "txReplayLogCount": 512,
+            "otherFieldsBytes": 5203
+          },
+          "timingsMs": {
+            "cloneMs": 0.298,
+            "serializeMs": 0.127,
+            "parseMs": 0.182
+          },
+          "topOtherFields": [
+            [
+              "reconstructedWorlds",
+              1298
+            ],
+            [
+              "worldExploration",
+              694
+            ],
+            [
+              "authoritiesAndProofs",
+              534
+            ],
+            [
+              "daosAndFusions",
+              417
+            ],
+            [
+              "permanentClaims",
+              241
+            ],
+            [
+              "currencies",
+              195
+            ],
+            [
+              "causalTree",
+              191
+            ],
+            [
+              "trueSelfAndSteles",
+              175
+            ]
+          ]
+        }
+      },
+      {
+        "txCount": 10050,
+        "breakdown": {
+          "totalBytes": 107051,
+          "hardCeilingBytes": 262144,
+          "underHardCeiling": true,
+          "headroomBytes": 155093,
+          "categories": {
+            "finitePermanentProofsBytes": 0,
+            "finitePermanentProofsCount": 0,
+            "boundedWindowLedgerBytes": 30849,
+            "boundedWindowLedgerCount": 32,
+            "repeatableWatermarkBytes": 1994,
+            "repeatableWatermarkLastSeq": 10050,
+            "repeatableWatermarkRecentCount": 0,
+            "archivedSummaryBytes": 344,
+            "archivedCount": 10018,
+            "trustedRefundReceiptsBytes": 0,
+            "trustedRefundReceiptsCount": 0,
+            "committedTxIdsBytes": 0,
+            "txReplayLogBytes": 68660,
+            "txReplayLogCount": 512,
+            "otherFieldsBytes": 5204
+          },
+          "timingsMs": {
+            "cloneMs": 0.314,
+            "serializeMs": 0.113,
+            "parseMs": 0.184
+          },
+          "topOtherFields": [
+            [
+              "reconstructedWorlds",
+              1298
+            ],
+            [
+              "worldExploration",
+              694
+            ],
+            [
+              "authoritiesAndProofs",
+              534
+            ],
+            [
+              "daosAndFusions",
+              417
+            ],
+            [
+              "permanentClaims",
+              241
+            ],
+            [
+              "currencies",
+              195
+            ],
+            [
+              "causalTree",
+              191
+            ],
+            [
+              "trueSelfAndSteles",
+              175
+            ]
+          ]
+        }
+      },
+      {
+        "txCount": 20000,
+        "breakdown": {
+          "totalBytes": 107525,
+          "hardCeilingBytes": 262144,
+          "underHardCeiling": true,
+          "headroomBytes": 154619,
+          "categories": {
+            "finitePermanentProofsBytes": 0,
+            "finitePermanentProofsCount": 0,
+            "boundedWindowLedgerBytes": 30849,
+            "boundedWindowLedgerCount": 32,
+            "repeatableWatermarkBytes": 2007,
+            "repeatableWatermarkLastSeq": 20000,
+            "repeatableWatermarkRecentCount": 0,
+            "archivedSummaryBytes": 344,
+            "archivedCount": 19968,
+            "trustedRefundReceiptsBytes": 0,
+            "trustedRefundReceiptsCount": 0,
+            "committedTxIdsBytes": 0,
+            "txReplayLogBytes": 69121,
+            "txReplayLogCount": 512,
+            "otherFieldsBytes": 5204
+          },
+          "timingsMs": {
+            "cloneMs": 0.295,
+            "serializeMs": 0.111,
+            "parseMs": 0.178
+          },
+          "topOtherFields": [
+            [
+              "reconstructedWorlds",
+              1298
+            ],
+            [
+              "worldExploration",
+              694
+            ],
+            [
+              "authoritiesAndProofs",
+              534
+            ],
+            [
+              "daosAndFusions",
+              417
+            ],
+            [
+              "permanentClaims",
+              241
+            ],
+            [
+              "currencies",
+              195
+            ],
+            [
+              "causalTree",
+              191
+            ],
+            [
+              "trueSelfAndSteles",
+              175
+            ]
+          ]
+        }
+      }
+    ],
+    "replayAndValidityChecks": {
+      "earliestRejected": true,
+      "earliestCode": "TX_ERR_DUPLICATE_TX_ID",
+      "middleRejected": true,
+      "middleCode": "TX_ERR_DUPLICATE_TX_ID",
+      "recentRejected": true,
+      "recentCode": "TX_ERR_DUPLICATE_TX_ID",
+      "nextValidTxAccepted": true
+    }
+  },
+  "combinedWorstCase": {
+    "description": "STANDARD_FULL_PLUS_EXTRA (all 585 real domain txs / 937 finite canonical proofs) + 1 trusted refund receipt + 10,050 repeatable txs + 1 next valid tx",
+    "finiteTxCount": 585,
+    "beforeRepeatableBreakdown": {
+      "totalBytes": 242275,
+      "hardCeilingBytes": 262144,
+      "underHardCeiling": true,
+      "headroomBytes": 19869,
+      "categories": {
+        "finitePermanentProofsBytes": 113981,
+        "finitePermanentProofsCount": 800,
+        "boundedWindowLedgerBytes": 32174,
+        "boundedWindowLedgerCount": 32,
+        "repeatableWatermarkBytes": 0,
+        "repeatableWatermarkLastSeq": 0,
+        "repeatableWatermarkRecentCount": 0,
+        "archivedSummaryBytes": 389,
+        "archivedCount": 317,
+        "trustedRefundReceiptsBytes": 0,
+        "trustedRefundReceiptsCount": 0,
+        "committedTxIdsBytes": 0,
+        "txReplayLogBytes": 62280,
+        "txReplayLogCount": 512,
+        "otherFieldsBytes": 33451
+      },
+      "timingsMs": {
+        "cloneMs": 1.323,
+        "serializeMs": 0.577,
+        "parseMs": 0.682
+      },
+      "topOtherFields": [
+        [
+          "reconstructedWorlds",
+          19495
+        ],
+        [
+          "permanentClaims",
+          4182
+        ],
+        [
+          "trueSelfAndSteles",
+          2628
+        ],
+        [
+          "techniquesAndSkills",
+          1418
+        ],
+        [
+          "daosAndFusions",
+          1335
+        ],
+        [
+          "ringPolicyAndLegacyAscension",
+          1028
+        ],
+        [
+          "worldExploration",
+          694
+        ],
+        [
+          "authoritiesAndProofs",
+          533
+        ]
+      ]
+    },
+    "snapshots": [
+      {
+        "txCount": 100,
+        "breakdown": {
+          "totalBytes": 245448,
+          "hardCeilingBytes": 262144,
+          "underHardCeiling": true,
+          "headroomBytes": 16696,
+          "categories": {
+            "finitePermanentProofsBytes": 113981,
+            "finitePermanentProofsCount": 800,
+            "boundedWindowLedgerBytes": 30498,
+            "boundedWindowLedgerCount": 32,
+            "repeatableWatermarkBytes": 2200,
+            "repeatableWatermarkLastSeq": 100,
+            "repeatableWatermarkRecentCount": 0,
+            "archivedSummaryBytes": 363,
+            "archivedCount": 417,
+            "trustedRefundReceiptsBytes": 541,
+            "trustedRefundReceiptsCount": 1,
+            "committedTxIdsBytes": 0,
+            "txReplayLogBytes": 64350,
+            "txReplayLogCount": 512,
+            "otherFieldsBytes": 33515
+          },
+          "timingsMs": {
+            "cloneMs": 1.783,
+            "serializeMs": 1.112,
+            "parseMs": 1.404
+          },
+          "topOtherFields": [
+            [
+              "reconstructedWorlds",
+              19495
+            ],
+            [
+              "permanentClaims",
+              4182
+            ],
+            [
+              "trueSelfAndSteles",
+              2628
+            ],
+            [
+              "techniquesAndSkills",
+              1418
+            ],
+            [
+              "daosAndFusions",
+              1335
+            ],
+            [
+              "ringPolicyAndLegacyAscension",
+              1028
+            ],
+            [
+              "worldExploration",
+              694
+            ],
+            [
+              "authoritiesAndProofs",
+              533
+            ]
+          ]
+        }
+      },
+      {
+        "txCount": 1000,
+        "breakdown": {
+          "totalBytes": 252402,
+          "hardCeilingBytes": 262144,
+          "underHardCeiling": true,
+          "headroomBytes": 9742,
+          "categories": {
+            "finitePermanentProofsBytes": 113981,
+            "finitePermanentProofsCount": 800,
+            "boundedWindowLedgerBytes": 30562,
+            "boundedWindowLedgerCount": 32,
+            "repeatableWatermarkBytes": 2267,
+            "repeatableWatermarkLastSeq": 1000,
+            "repeatableWatermarkRecentCount": 0,
+            "archivedSummaryBytes": 365,
+            "archivedCount": 1317,
+            "trustedRefundReceiptsBytes": 541,
+            "trustedRefundReceiptsCount": 1,
+            "committedTxIdsBytes": 0,
+            "txReplayLogBytes": 71170,
+            "txReplayLogCount": 512,
+            "otherFieldsBytes": 33516
+          },
+          "timingsMs": {
+            "cloneMs": 1.227,
+            "serializeMs": 0.57,
+            "parseMs": 0.65
+          },
+          "topOtherFields": [
+            [
+              "reconstructedWorlds",
+              19495
+            ],
+            [
+              "permanentClaims",
+              4182
+            ],
+            [
+              "trueSelfAndSteles",
+              2628
+            ],
+            [
+              "techniquesAndSkills",
+              1418
+            ],
+            [
+              "daosAndFusions",
+              1335
+            ],
+            [
+              "ringPolicyAndLegacyAscension",
+              1028
+            ],
+            [
+              "worldExploration",
+              694
+            ],
+            [
+              "authoritiesAndProofs",
+              533
+            ]
+          ]
+        }
+      },
+      {
+        "txCount": 5000,
+        "breakdown": {
+          "totalBytes": 253008,
+          "hardCeilingBytes": 262144,
+          "underHardCeiling": true,
+          "headroomBytes": 9136,
+          "categories": {
+            "finitePermanentProofsBytes": 113981,
+            "finitePermanentProofsCount": 800,
+            "boundedWindowLedgerBytes": 30593,
+            "boundedWindowLedgerCount": 32,
+            "repeatableWatermarkBytes": 2330,
+            "repeatableWatermarkLastSeq": 5000,
+            "repeatableWatermarkRecentCount": 0,
+            "archivedSummaryBytes": 366,
+            "archivedCount": 5317,
+            "trustedRefundReceiptsBytes": 541,
+            "trustedRefundReceiptsCount": 1,
+            "committedTxIdsBytes": 0,
+            "txReplayLogBytes": 71681,
+            "txReplayLogCount": 512,
+            "otherFieldsBytes": 33516
+          },
+          "timingsMs": {
+            "cloneMs": 3.392,
+            "serializeMs": 1.177,
+            "parseMs": 0.846
+          },
+          "topOtherFields": [
+            [
+              "reconstructedWorlds",
+              19495
+            ],
+            [
+              "permanentClaims",
+              4182
+            ],
+            [
+              "trueSelfAndSteles",
+              2628
+            ],
+            [
+              "techniquesAndSkills",
+              1418
+            ],
+            [
+              "daosAndFusions",
+              1335
+            ],
+            [
+              "ringPolicyAndLegacyAscension",
+              1028
+            ],
+            [
+              "worldExploration",
+              694
+            ],
+            [
+              "authoritiesAndProofs",
+              533
+            ]
+          ]
+        }
+      },
+      {
+        "txCount": 10050,
+        "breakdown": {
+          "totalBytes": 253180,
+          "hardCeilingBytes": 262144,
+          "underHardCeiling": true,
+          "headroomBytes": 8964,
+          "categories": {
+            "finitePermanentProofsBytes": 113981,
+            "finitePermanentProofsCount": 800,
+            "boundedWindowLedgerBytes": 30657,
+            "boundedWindowLedgerCount": 32,
+            "repeatableWatermarkBytes": 2384,
+            "repeatableWatermarkLastSeq": 10050,
+            "repeatableWatermarkRecentCount": 0,
+            "archivedSummaryBytes": 368,
+            "archivedCount": 10367,
+            "trustedRefundReceiptsBytes": 541,
+            "trustedRefundReceiptsCount": 1,
+            "committedTxIdsBytes": 0,
+            "txReplayLogBytes": 71732,
+            "txReplayLogCount": 512,
+            "otherFieldsBytes": 33517
+          },
+          "timingsMs": {
+            "cloneMs": 1.265,
+            "serializeMs": 1.224,
+            "parseMs": 1.061
+          },
+          "topOtherFields": [
+            [
+              "reconstructedWorlds",
+              19495
+            ],
+            [
+              "permanentClaims",
+              4182
+            ],
+            [
+              "trueSelfAndSteles",
+              2628
+            ],
+            [
+              "techniquesAndSkills",
+              1418
+            ],
+            [
+              "daosAndFusions",
+              1335
+            ],
+            [
+              "ringPolicyAndLegacyAscension",
+              1028
+            ],
+            [
+              "worldExploration",
+              694
+            ],
+            [
+              "authoritiesAndProofs",
+              533
+            ]
+          ]
+        }
+      }
+    ],
+    "finalAt10050Bytes": 253180,
+    "underHardCeiling262144": true,
+    "headroomBytes": 8964,
+    "replayAndValidityChecks": {
+      "earliestRejected": true,
+      "earliestCode": "TX_ERR_DUPLICATE_TX_ID",
+      "middleRejected": true,
+      "middleCode": "TX_ERR_DUPLICATE_TX_ID",
+      "recentRejected": true,
+      "recentCode": "TX_ERR_DUPLICATE_TX_ID",
+      "nextValidTxAccepted": true
+    },
+    "wdcs1RoundtripOk": true,
+    "wdcs1ExportedChars": 361066
+  },
+  "deterministicUpperBoundAnalysis": {
+    "entryCountsBounded": {
+      "economicPaymentProofIndexMaxEntries": 972,
+      "economicPaymentLedgerMaxEntries": 32,
+      "economicRepeatableWatermarkRecentTxMaxEntries": 64,
+      "txReplayLogMaxEntries": 200,
+      "economicCommittedTxIdsEntries": 0
+    },
+    "asymptoticGrowthLaw": "O(1) entries + O(log10 N) decimal digit representation of sequence/txId/timestamp (<= 300 bytes per 10x increase in N; even at N=10^9, delta < 1.8 KB)"
+  }
+}

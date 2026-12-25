@@ -1,0 +1,302 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-CLOSURE",
+  "gate": "WP-03/D206-COMBAT",
+  "generatedAt": "2026-12-25T14:02:15.041Z",
+  "curves450": {
+    "techScaleExact": true,
+    "skillScaleExact": true,
+    "totalCurvesVerified": 450,
+    "expectedCurves": 450,
+    "monotonicPassed": 450,
+    "techMaxBaselineMatches": "36/36",
+    "skillMaxBaselineMatches": "27/27",
+    "allPassed": true
+  },
+  "d200Categories": {
+    "basic": 0.025,
+    "secret": 0.025,
+    "ultimate": 0.06,
+    "exactMatch": true,
+    "coreRejected": true,
+    "unknownRejected": true
+  },
+  "realExecutionMatrices": {
+    "open2562TotalRows": 2562,
+    "formalBossRows": 2226,
+    "hiddenBossAllCohortRows": 336,
+    "hiddenBossCore144Rows": 144,
+    "open2562AllValid": true,
+    "worldBoss108TotalRows": 108,
+    "worldBoss108MonotonicAllPassed": true,
+    "fb01BuildsTotal": 24,
+    "fb01AllVictory": true,
+    "fb01P5ReachedCount": 24,
+    "p5Traces": [
+      {
+        "sessionId": "fb01_prod_g6_BP-01",
+        "buildTier": "G6",
+        "presetId": "BP-01",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 614,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_iso_g7_BP-01",
+        "buildTier": "G7_ISOLATED",
+        "presetId": "BP-01",
+        "provenanceClass": "ISOLATED_FROZEN_SIMULATION",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 197,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_c09_g7_BP-01",
+        "buildTier": "POST_CONTENT09_G7",
+        "presetId": "BP-01",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 226,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_c10_g7_BP-01",
+        "buildTier": "POST_CONTENT10_G7",
+        "presetId": "BP-01",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 197,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_g6_BP-02",
+        "buildTier": "G6",
+        "presetId": "BP-02",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 619,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_iso_g7_BP-02",
+        "buildTier": "G7_ISOLATED",
+        "presetId": "BP-02",
+        "provenanceClass": "ISOLATED_FROZEN_SIMULATION",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 204,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_c09_g7_BP-02",
+        "buildTier": "POST_CONTENT09_G7",
+        "presetId": "BP-02",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 231,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_c10_g7_BP-02",
+        "buildTier": "POST_CONTENT10_G7",
+        "presetId": "BP-02",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 204,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_g6_BP-03",
+        "buildTier": "G6",
+        "presetId": "BP-03",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 567,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_iso_g7_BP-03",
+        "buildTier": "G7_ISOLATED",
+        "presetId": "BP-03",
+        "provenanceClass": "ISOLATED_FROZEN_SIMULATION",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 190,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_c09_g7_BP-03",
+        "buildTier": "POST_CONTENT09_G7",
+        "presetId": "BP-03",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 216,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_c10_g7_BP-03",
+        "buildTier": "POST_CONTENT10_G7",
+        "presetId": "BP-03",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 190,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_g6_BP-04",
+        "buildTier": "G6",
+        "presetId": "BP-04",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 543,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_iso_g7_BP-04",
+        "buildTier": "G7_ISOLATED",
+        "presetId": "BP-04",
+        "provenanceClass": "ISOLATED_FROZEN_SIMULATION",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 183,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_c09_g7_BP-04",
+        "buildTier": "POST_CONTENT09_G7",
+        "presetId": "BP-04",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 210,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_c10_g7_BP-04",
+        "buildTier": "POST_CONTENT10_G7",
+        "presetId": "BP-04",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 183,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_g6_BP-05",
+        "buildTier": "G6",
+        "presetId": "BP-05",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 559,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_iso_g7_BP-05",
+        "buildTier": "G7_ISOLATED",
+        "presetId": "BP-05",
+        "provenanceClass": "ISOLATED_FROZEN_SIMULATION",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 183,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_c09_g7_BP-05",
+        "buildTier": "POST_CONTENT09_G7",
+        "presetId": "BP-05",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 211,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_c10_g7_BP-05",
+        "buildTier": "POST_CONTENT10_G7",
+        "presetId": "BP-05",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 183,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_g6_BP-06",
+        "buildTier": "G6",
+        "presetId": "BP-06",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 567,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_iso_g7_BP-06",
+        "buildTier": "G7_ISOLATED",
+        "presetId": "BP-06",
+        "provenanceClass": "ISOLATED_FROZEN_SIMULATION",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 186,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_c09_g7_BP-06",
+        "buildTier": "POST_CONTENT09_G7",
+        "presetId": "BP-06",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 212,
+        "victory": true,
+        "phasesTriggered": 5
+      },
+      {
+        "sessionId": "fb01_prod_c10_g7_BP-06",
+        "buildTier": "POST_CONTENT10_G7",
+        "presetId": "BP-06",
+        "provenanceClass": "PRODUCTION_ENGINE_RUNTIME",
+        "p5Reached": true,
+        "p5SafeguardTriggered": true,
+        "ttkSec": 186,
+        "victory": true,
+        "phasesTriggered": 5
+      }
+    ]
+  },
+  "allCombatChecksPassed": true
+}
