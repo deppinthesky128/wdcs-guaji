@@ -1,0 +1,83 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-UI-FIX",
+  "designId": "D209",
+  "acceptanceId": "D210",
+  "blockerClosed": "DEFECT-R2-CLOSURE-WP02-BATCH-UI",
+  "blockerStatus": "CLOSED",
+  "authorizedScope": "ECONOMY_RECONCILIATION_01_R2_UI_FIX_ONLY",
+  "gitBaseline": {
+    "repository": "deppinthesky128/wdcs-guaji",
+    "parentBranch": "origin/test/xiii-economy-reconciliation-01-r2-closure",
+    "parentCommit": "f6f0267876b8cbd42141a8a5e27a5acc824f8829",
+    "parentTree": "8a6c176a4a86414abf1f178f1d88f8be9097e6a9",
+    "targetBranch": "test/xiii-economy-reconciliation-01-r2-ui-fix",
+    "protectedMain": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6"
+  },
+  "minimalDiffBoundary": {
+    "modifiedProductionFiles": [
+      {
+        "path": "src/game/volume13/host/v13HostActionDispatcher.ts",
+        "diffStats": "+164 / -0 lines",
+        "summary": "Added UPGRADE_V13_TECHNIQUE_BATCH and UPGRADE_V13_SKILL_BATCH host actions wired directly to upgradeV13TechniqueBatch / upgradeV13SkillBatch with strict min-span validation ([cur+2, max]), cloned workingHost copper isolation before finalizeHostMutation, and full rollback on persistence failure."
+      },
+      {
+        "path": "src/components/volume13/pages/V13TrueSelfHallPage.tsx",
+        "diffStats": "+404 / -4 lines",
+        "summary": "Preserved single-level entries (v13-btn-upgrade-technique / v13-btn-upgrade-skill) and added Batch Technique Cultivation (L(cur+2)..L5) and Batch Skill Enlightenment (L(cur+2)..L10) using resolveV13FormalBatchCost, combat effect scale preview, 9-resource balance/deficit preview, one-click max, two-step confirmation with duplicate-submit guard, and L4/L9 single-level guidance."
+      }
+    ],
+    "newTestAndAuditScripts": [
+      "src/game/stage_xiii_economy_reconciliation_01_r2_ui_fix.test.ts",
+      "scripts/run_xiii_r2_ui_fix_wp03_d210_e2e.ts"
+    ],
+    "untouchedProtectedAreas": [
+      "src/game/volume13/economy/atomicPaymentService.ts",
+      "src/game/volume13/economy/formalCostRegistry.ts",
+      "src/game/volume13/combat/*",
+      "src/game/save.ts",
+      "docs/audits/volume13/economy-reconciliation-01-r1/*",
+      "docs/audits/volume13/economy-reconciliation-01-r2/*",
+      "docs/audits/volume13/economy-reconciliation-01-r2-closure/*"
+    ],
+    "minimalDiffCompliant": true
+  },
+  "hostActionWiring": {
+    "newActions": [
+      {
+        "type": "UPGRADE_V13_TECHNIQUE_BATCH",
+        "domainDelegate": "upgradeV13TechniqueBatch",
+        "spanRule": "targetLevel >= curLv + 2 && targetLevel <= 5",
+        "minSpanErrorCode": "ERR_TECHNIQUE_BATCH_MIN_SPAN_REQUIRED",
+        "rollbackOnPersistenceFailure": true
+      },
+      {
+        "type": "UPGRADE_V13_SKILL_BATCH",
+        "domainDelegate": "upgradeV13SkillBatch",
+        "spanRule": "targetLevel >= curLv + 2 && targetLevel <= 10",
+        "minSpanErrorCode": "ERR_SKILL_BATCH_MIN_SPAN_REQUIRED",
+        "rollbackOnPersistenceFailure": true
+      }
+    ]
+  },
+  "authorizationFlags": {
+    "D162_D164ResumeAuthorized": false,
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "FINAL02Authorized": false,
+    "ReleaseAuthorized": false,
+    "MainModificationAuthorized": false
+  },
+  "retainedObservationAnchors": [
+    {
+      "id": "ANCHOR-XIII-SAVE-CAPACITY-01",
+      "combinedWorstCaseBytes": 253180,
+      "hardCeilingBytes": 262144,
+      "occupancyPercent": 96.58,
+      "longRunAuditWarningThresholdPercent": 98
+    },
+    {
+      "id": "B34-PERF-JITTER-OBSERVATION",
+      "note": "Historical non-blocking performance jitter observation retained for monitoring."
+    }
+  ]
+}

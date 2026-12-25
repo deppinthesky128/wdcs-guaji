@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Volume13State,
   V13UiViewModel,
@@ -13,10 +13,17 @@ import {
   V13_WORLD_EXCLUSIVE_TECHNIQUE_IDS,
   V13_A02_EQUIPMENT_COSTS,
   V13_A02_ZERO_COST,
+  V13_ALL9_RESOURCE_ORDER,
+  V13_TECHNIQUE_MAP,
+  V13_SKILL_MAP,
   getV13TechniqueLevel,
   getV13SkillLevel,
+  getV13TechniqueEffectScale,
+  getV13SkillEffectScale,
+  resolveV13FormalBatchCost,
+  isOriginReconstructionReserveActive,
 } from '../../../game/volume13';
-import { V13All9CostBadge } from '../shared/V13All9CostBadge';
+import { V13All9CostBadge, V13_RESOURCE_LABELS } from '../shared/V13All9CostBadge';
 
 interface Props {
   readonly state: Volume13State;
@@ -38,6 +45,12 @@ export const V13TrueSelfHallPage: React.FC<Props> = ({
   const [selectedLegacyId, setSelectedLegacyId] = useState<string>(V13_A02_LEGACY_WHITELIST_10_IDS[0]);
   const [selectedTechId, setSelectedTechId] = useState<string>('TECH-01');
   const [selectedSkillId, setSelectedSkillId] = useState<string>('SK-01');
+  const [techBatchTarget, setTechBatchTarget] = useState<number>(5);
+  const [skillBatchTarget, setSkillBatchTarget] = useState<number>(10);
+  const [confirmTechBatchOpen, setConfirmTechBatchOpen] = useState<boolean>(false);
+  const [confirmSkillBatchOpen, setConfirmSkillBatchOpen] = useState<boolean>(false);
+  const lastTechBatchSubmitKeyRef = useRef<string | null>(null);
+  const lastSkillBatchSubmitKeyRef = useRef<string | null>(null);
 
   const curLegacyTier = state.ringPolicyAndLegacyAscension.ascensionTiers?.[selectedLegacyId];
   const nextLegacyTierIdx = curLegacyTier ? LEGACY_TIERS.indexOf(curLegacyTier) + 1 : 0;
@@ -48,11 +61,100 @@ export const V13TrueSelfHallPage: React.FC<Props> = ({
   const slotAssignments = state.ringPolicyAndLegacyAscension.mainResonanceSlotAssignments ?? {};
 
   const techLv = getV13TechniqueLevel(state, selectedTechId);
+  const techSpec = V13_TECHNIQUE_MAP[selectedTechId];
   const techNextCost = techLv < 5 ? V13_A02_TECHNIQUE_LEVEL_COSTS[selectedTechId]?.[techLv + 1] : null;
   const isWorldExclusiveTech = V13_WORLD_EXCLUSIVE_TECHNIQUE_IDS.includes(selectedTechId);
+  const techBatchMinTarget = techLv + 2;
+  const techBatchOptions = useMemo(() => {
+    const opts: number[] = [];
+    for (let lv = techLv + 2; lv <= 5; lv++) opts.push(lv);
+    return opts;
+  }, [techLv]);
+  const effectiveTechBatchTarget =
+    techBatchOptions.length > 0
+      ? techBatchOptions.includes(techBatchTarget)
+        ? techBatchTarget
+        : techBatchOptions[techBatchOptions.length - 1]
+      : null;
+  const techBatchCostRes = useMemo(() => {
+    if (effectiveTechBatchTarget === null) return null;
+    const ids: string[] = [];
+    for (let lv = techLv + 1; lv <= effectiveTechBatchTarget; lv++) {
+      ids.push(`TECHNIQUE:${selectedTechId}:L${lv}`);
+    }
+    return resolveV13FormalBatchCost(ids);
+  }, [selectedTechId, techLv, effectiveTechBatchTarget]);
+  const techBatchCost = techBatchCostRes?.ok ? techBatchCostRes.totalCost : null;
 
   const skillLv = getV13SkillLevel(state, selectedSkillId);
+  const skillSpec = V13_SKILL_MAP[selectedSkillId];
   const skillNextCost = skillLv < 10 ? V13_A02_SKILL_LEVEL_COSTS[selectedSkillId]?.[skillLv + 1] : null;
+  const skillBatchMinTarget = skillLv + 2;
+  const skillBatchOptions = useMemo(() => {
+    const opts: number[] = [];
+    for (let lv = skillLv + 2; lv <= 10; lv++) opts.push(lv);
+    return opts;
+  }, [skillLv]);
+  const effectiveSkillBatchTarget =
+    skillBatchOptions.length > 0
+      ? skillBatchOptions.includes(skillBatchTarget)
+        ? skillBatchTarget
+        : skillBatchOptions[skillBatchOptions.length - 1]
+      : null;
+  const skillBatchCostRes = useMemo(() => {
+    if (effectiveSkillBatchTarget === null) return null;
+    const ids: string[] = [];
+    for (let lv = skillLv + 1; lv <= effectiveSkillBatchTarget; lv++) {
+      ids.push(`SKILL:${selectedSkillId}:L${lv}`);
+    }
+    return resolveV13FormalBatchCost(ids);
+  }, [selectedSkillId, skillLv, effectiveSkillBatchTarget]);
+  const skillBatchCost = skillBatchCostRes?.ok ? skillBatchCostRes.totalCost : null;
+
+  useEffect(() => {
+    if (techBatchOptions.length > 0 && !techBatchOptions.includes(techBatchTarget)) {
+      setTechBatchTarget(techBatchOptions[techBatchOptions.length - 1]);
+    }
+    setConfirmTechBatchOpen(false);
+    lastTechBatchSubmitKeyRef.current = null;
+  }, [selectedTechId, techLv, state.stateRevision]);
+
+  useEffect(() => {
+    if (skillBatchOptions.length > 0 && !skillBatchOptions.includes(skillBatchTarget)) {
+      setSkillBatchTarget(skillBatchOptions[skillBatchOptions.length - 1]);
+    }
+    setConfirmSkillBatchOpen(false);
+    lastSkillBatchSubmitKeyRef.current = null;
+  }, [selectedSkillId, skillLv, state.stateRevision]);
+
+  const reserveActive = isOriginReconstructionReserveActive(state);
+  const formatScalePct = (scale: number): string => `${Math.round(scale * 100)}%`;
+  const summarizeBalanceAndDeficit = (cost: typeof techBatchCost) => {
+    if (!cost) return { canAfford: false, reserveBlocked: false, deficits: [] as string[], balances: [] as string[] };
+    const deficits: string[] = [];
+    const balances: string[] = [];
+    for (const k of V13_ALL9_RESOURCE_ORDER) {
+      const need = cost[k] ?? 0;
+      if (need <= 0) continue;
+      const have = k === 'copper' ? hostCopper : state.currencies[k];
+      balances.push(`${V13_RESOURCE_LABELS[k]} ${have}`);
+      if (have < need) {
+        deficits.push(`${V13_RESOURCE_LABELS[k]}缺${need - have}`);
+      }
+    }
+    const reserveBlocked =
+      reserveActive &&
+      ((cost.world_heart > 0 && state.currencies.world_heart - cost.world_heart < 4) ||
+        (cost.transcend_mark > 0 && state.currencies.transcend_mark - cost.transcend_mark < 8));
+    return {
+      canAfford: deficits.length === 0 && !reserveBlocked,
+      reserveBlocked,
+      deficits,
+      balances,
+    };
+  };
+  const techBatchCheck = summarizeBalanceAndDeficit(techBatchCost);
+  const skillBatchCheck = summarizeBalanceAndDeficit(skillBatchCost);
 
   return (
   <div className="v13-grid" data-testid="v13-page-true-self-hall">
@@ -268,7 +370,7 @@ export const V13TrueSelfHallPage: React.FC<Props> = ({
             className="v13-btn"
             style={{ marginTop: 8 }}
             data-testid="v13-btn-upgrade-technique"
-            disabled={techLv >= 5}
+            disabled={techLv >= 5 || Boolean(readOnlyPreview)}
             onClick={() =>
               onDispatchAction({
                 type: 'UPGRADE_V13_TECHNIQUE_LEVEL',
@@ -280,6 +382,156 @@ export const V13TrueSelfHallPage: React.FC<Props> = ({
           >
             升级功法 ({selectedTechId} L{techLv}→L{Math.min(5, techLv + 1)})
           </button>
+
+          <div
+            data-testid="v13-tech-batch-section"
+            style={{
+              marginTop: 10,
+              padding: 8,
+              borderRadius: 6,
+              border: '1px solid rgba(226, 200, 150, 0.28)',
+              background: 'rgba(226, 200, 150, 0.05)',
+            }}
+          >
+            <div style={{ fontWeight: 600, marginBottom: 4 }}>
+              功法批量修炼：{techSpec?.name ?? selectedTechId} ({selectedTechId})
+            </div>
+            {techLv >= 5 ? (
+              <div style={{ opacity: 0.8 }}>已满级 L5（战斗效果 {formatScalePct(getV13TechniqueEffectScale(5))}）</div>
+            ) : techLv === 4 ? (
+              <div data-testid="v13-tech-batch-single-hint" style={{ opacity: 0.85 }}>
+                当前 L4（效果 {formatScalePct(getV13TechniqueEffectScale(4))}），仅余 1 级，请使用上方单级升级入口升至 L5。
+              </div>
+            ) : (
+              <>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 4 }}>
+                  <label htmlFor="v13-tech-batch-select">目标等级：</label>
+                  <select
+                    id="v13-tech-batch-select"
+                    data-testid="v13-select-technique-batch-target"
+                    value={effectiveTechBatchTarget ?? techBatchMinTarget}
+                    onChange={(e) => {
+                      setTechBatchTarget(Number(e.target.value));
+                      setConfirmTechBatchOpen(false);
+                    }}
+                    style={{ fontSize: '0.8rem', padding: '2px 6px' }}
+                  >
+                    {techBatchOptions.map((lv) => (
+                      <option key={lv} value={lv}>
+                        L{lv}（效果 {formatScalePct(getV13TechniqueEffectScale(lv))}）
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className="v13-btn"
+                    data-testid="v13-tech-batch-max-btn"
+                    style={{ padding: '2px 8px', fontSize: '0.76rem' }}
+                    onClick={() => {
+                      setTechBatchTarget(5);
+                      setConfirmTechBatchOpen(false);
+                    }}
+                  >
+                    直达 L5
+                  </button>
+                </div>
+                <div style={{ fontSize: '0.78rem', opacity: 0.9, marginBottom: 4 }}>
+                  等级变化：L{techLv} → L{effectiveTechBatchTarget} · 战斗效果：
+                  {formatScalePct(getV13TechniqueEffectScale(techLv))} →{' '}
+                  {formatScalePct(getV13TechniqueEffectScale(effectiveTechBatchTarget ?? techLv))}
+                </div>
+                {techBatchCost && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 4 }}>
+                    <span>累计9资源：</span>
+                    <V13All9CostBadge
+                      cost={techBatchCost}
+                      state={state}
+                      hostCopper={hostCopper}
+                      freeLabel="免费（正式零成本）"
+                      testId="v13-tech-batch-cost"
+                    />
+                  </div>
+                )}
+                {techBatchCheck.balances.length > 0 && (
+                  <div style={{ fontSize: '0.75rem', opacity: 0.85, marginBottom: 4 }}>
+                    当前余额：{techBatchCheck.balances.join(' · ')}
+                    {techBatchCheck.deficits.length > 0 ? ` ｜ 不足：${techBatchCheck.deficits.join('、')}` : ''}
+                  </div>
+                )}
+                <div style={{ fontSize: '0.74rem', opacity: 0.8, marginBottom: 6 }}>
+                  {readOnlyPreview
+                    ? '权限提示：当前为只读预览态，禁止提交正式批量修炼。'
+                    : isWorldExclusiveTech
+                      ? '权限提示：世界专属功法解锁/装备/切换免费，L1–L5批量修炼按正式表全额扣费。'
+                      : '权限提示：按 AUTHORITY-02 正式逐级累计扣费（与单级逐次升级零差额）。'}
+                  {reserveActive ? ' · D124留存保护生效中。' : ''}
+                </div>
+                <button
+                  type="button"
+                  className="v13-btn"
+                  data-testid="v13-btn-upgrade-technique-batch"
+                  disabled={Boolean(readOnlyPreview) || effectiveTechBatchTarget === null}
+                  onClick={() => setConfirmTechBatchOpen(true)}
+                >
+                  批量修炼功法 ({selectedTechId} L{techLv}→L{effectiveTechBatchTarget})
+                </button>
+                {confirmTechBatchOpen && effectiveTechBatchTarget !== null && (
+                  <div
+                    data-testid="v13-tech-batch-confirm-panel"
+                    style={{
+                      marginTop: 6,
+                      padding: 8,
+                      borderRadius: 6,
+                      border: '1px solid rgba(240, 190, 90, 0.55)',
+                      background: 'rgba(240, 190, 90, 0.1)',
+                      fontSize: '0.78rem',
+                    }}
+                  >
+                    <div style={{ fontWeight: 600, marginBottom: 4 }}>
+                      确认批量修炼：{techSpec?.name ?? selectedTechId} ({selectedTechId}) L{techLv}→L
+                      {effectiveTechBatchTarget}
+                    </div>
+                    <div style={{ marginBottom: 4 }}>
+                      战斗效果：{formatScalePct(getV13TechniqueEffectScale(techLv))} →{' '}
+                      {formatScalePct(getV13TechniqueEffectScale(effectiveTechBatchTarget))}
+                      {techBatchCheck.reserveBlocked ? ' · 触发 D124 留存底线拦截' : ''}
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                      <button
+                        type="button"
+                        className="v13-btn"
+                        data-testid="v13-confirm-technique-batch"
+                        disabled={Boolean(readOnlyPreview)}
+                        onClick={() => {
+                          const submitKey = `${selectedTechId}:${techLv}:${effectiveTechBatchTarget}:${state.stateRevision}`;
+                          if (lastTechBatchSubmitKeyRef.current === submitKey) return;
+                          lastTechBatchSubmitKeyRef.current = submitKey;
+                          setConfirmTechBatchOpen(false);
+                          onDispatchAction({
+                            type: 'UPGRADE_V13_TECHNIQUE_BATCH',
+                            techniqueId: selectedTechId,
+                            targetLevel: effectiveTechBatchTarget,
+                            expectedStateRevision: state.stateRevision,
+                            txId: `tx_ui_tech_batch_${selectedTechId}_L${techLv}_L${effectiveTechBatchTarget}_${Date.now()}`,
+                            timestamp: Date.now(),
+                          });
+                        }}
+                      >
+                        确认批量修炼 (L{techLv}→L{effectiveTechBatchTarget})
+                      </button>
+                      <button
+                        type="button"
+                        className="v13-btn"
+                        onClick={() => setConfirmTechBatchOpen(false)}
+                      >
+                        取消
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
         </div>
 
         <div>
@@ -313,7 +565,7 @@ export const V13TrueSelfHallPage: React.FC<Props> = ({
             className="v13-btn"
             style={{ marginTop: 8 }}
             data-testid="v13-btn-upgrade-skill"
-            disabled={skillLv >= 10}
+            disabled={skillLv >= 10 || Boolean(readOnlyPreview)}
             onClick={() =>
               onDispatchAction({
                 type: 'UPGRADE_V13_SKILL_LEVEL',
@@ -325,6 +577,154 @@ export const V13TrueSelfHallPage: React.FC<Props> = ({
           >
             升级技能 ({selectedSkillId} L{skillLv}→L{Math.min(10, skillLv + 1)})
           </button>
+
+          <div
+            data-testid="v13-skill-batch-section"
+            style={{
+              marginTop: 10,
+              padding: 8,
+              borderRadius: 6,
+              border: '1px solid rgba(226, 200, 150, 0.28)',
+              background: 'rgba(226, 200, 150, 0.05)',
+            }}
+          >
+            <div style={{ fontWeight: 600, marginBottom: 4 }}>
+              技能批量参悟：{skillSpec?.name ?? selectedSkillId} ({selectedSkillId})
+            </div>
+            {skillLv >= 10 ? (
+              <div style={{ opacity: 0.8 }}>已满级 L10（战斗效果 {formatScalePct(getV13SkillEffectScale(10))}）</div>
+            ) : skillLv === 9 ? (
+              <div data-testid="v13-skill-batch-single-hint" style={{ opacity: 0.85 }}>
+                当前 L9（效果 {formatScalePct(getV13SkillEffectScale(9))}），仅余 1 级，请使用上方单级升级入口升至 L10。
+              </div>
+            ) : (
+              <>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 4 }}>
+                  <label htmlFor="v13-skill-batch-select">目标等级：</label>
+                  <select
+                    id="v13-skill-batch-select"
+                    data-testid="v13-select-skill-batch-target"
+                    value={effectiveSkillBatchTarget ?? skillBatchMinTarget}
+                    onChange={(e) => {
+                      setSkillBatchTarget(Number(e.target.value));
+                      setConfirmSkillBatchOpen(false);
+                    }}
+                    style={{ fontSize: '0.8rem', padding: '2px 6px' }}
+                  >
+                    {skillBatchOptions.map((lv) => (
+                      <option key={lv} value={lv}>
+                        L{lv}（效果 {formatScalePct(getV13SkillEffectScale(lv))}）
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className="v13-btn"
+                    data-testid="v13-skill-batch-max-btn"
+                    style={{ padding: '2px 8px', fontSize: '0.76rem' }}
+                    onClick={() => {
+                      setSkillBatchTarget(10);
+                      setConfirmSkillBatchOpen(false);
+                    }}
+                  >
+                    直达 L10
+                  </button>
+                </div>
+                <div style={{ fontSize: '0.78rem', opacity: 0.9, marginBottom: 4 }}>
+                  等级变化：L{skillLv} → L{effectiveSkillBatchTarget} · 战斗效果：
+                  {formatScalePct(getV13SkillEffectScale(skillLv))} →{' '}
+                  {formatScalePct(getV13SkillEffectScale(effectiveSkillBatchTarget ?? skillLv))}
+                </div>
+                {skillBatchCost && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 4 }}>
+                    <span>累计9资源：</span>
+                    <V13All9CostBadge
+                      cost={skillBatchCost}
+                      state={state}
+                      hostCopper={hostCopper}
+                      freeLabel="免费（正式零成本）"
+                      testId="v13-skill-batch-cost"
+                    />
+                  </div>
+                )}
+                {skillBatchCheck.balances.length > 0 && (
+                  <div style={{ fontSize: '0.75rem', opacity: 0.85, marginBottom: 4 }}>
+                    当前余额：{skillBatchCheck.balances.join(' · ')}
+                    {skillBatchCheck.deficits.length > 0 ? ` ｜ 不足：${skillBatchCheck.deficits.join('、')}` : ''}
+                  </div>
+                )}
+                <div style={{ fontSize: '0.74rem', opacity: 0.8, marginBottom: 6 }}>
+                  {readOnlyPreview
+                    ? '权限提示：当前为只读预览态，禁止提交正式批量参悟。'
+                    : '权限提示：按 AUTHORITY-02 正式逐级累计扣费（与单级逐次升级零差额）。'}
+                  {reserveActive ? ' · D124留存保护生效中。' : ''}
+                </div>
+                <button
+                  type="button"
+                  className="v13-btn"
+                  data-testid="v13-btn-upgrade-skill-batch"
+                  disabled={Boolean(readOnlyPreview) || effectiveSkillBatchTarget === null}
+                  onClick={() => setConfirmSkillBatchOpen(true)}
+                >
+                  批量参悟技能 ({selectedSkillId} L{skillLv}→L{effectiveSkillBatchTarget})
+                </button>
+                {confirmSkillBatchOpen && effectiveSkillBatchTarget !== null && (
+                  <div
+                    data-testid="v13-skill-batch-confirm-panel"
+                    style={{
+                      marginTop: 6,
+                      padding: 8,
+                      borderRadius: 6,
+                      border: '1px solid rgba(240, 190, 90, 0.55)',
+                      background: 'rgba(240, 190, 90, 0.1)',
+                      fontSize: '0.78rem',
+                    }}
+                  >
+                    <div style={{ fontWeight: 600, marginBottom: 4 }}>
+                      确认批量参悟：{skillSpec?.name ?? selectedSkillId} ({selectedSkillId}) L{skillLv}→L
+                      {effectiveSkillBatchTarget}
+                    </div>
+                    <div style={{ marginBottom: 4 }}>
+                      战斗效果：{formatScalePct(getV13SkillEffectScale(skillLv))} →{' '}
+                      {formatScalePct(getV13SkillEffectScale(effectiveSkillBatchTarget))}
+                      {skillBatchCheck.reserveBlocked ? ' · 触发 D124 留存底线拦截' : ''}
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                      <button
+                        type="button"
+                        className="v13-btn"
+                        data-testid="v13-confirm-skill-batch"
+                        disabled={Boolean(readOnlyPreview)}
+                        onClick={() => {
+                          const submitKey = `${selectedSkillId}:${skillLv}:${effectiveSkillBatchTarget}:${state.stateRevision}`;
+                          if (lastSkillBatchSubmitKeyRef.current === submitKey) return;
+                          lastSkillBatchSubmitKeyRef.current = submitKey;
+                          setConfirmSkillBatchOpen(false);
+                          onDispatchAction({
+                            type: 'UPGRADE_V13_SKILL_BATCH',
+                            skillId: selectedSkillId,
+                            targetLevel: effectiveSkillBatchTarget,
+                            expectedStateRevision: state.stateRevision,
+                            txId: `tx_ui_skill_batch_${selectedSkillId}_L${skillLv}_L${effectiveSkillBatchTarget}_${Date.now()}`,
+                            timestamp: Date.now(),
+                          });
+                        }}
+                      >
+                        确认批量参悟 (L{skillLv}→L{effectiveSkillBatchTarget})
+                      </button>
+                      <button
+                        type="button"
+                        className="v13-btn"
+                        onClick={() => setConfirmSkillBatchOpen(false)}
+                      >
+                        取消
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
         </div>
       </div>
       <div style={{ marginTop: 10, fontSize: '0.8rem', display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>

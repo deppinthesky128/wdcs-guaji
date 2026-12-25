@@ -1,0 +1,233 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-UI-FIX",
+  "designId": "D209",
+  "acceptanceId": "D210",
+  "totalControls": 28,
+  "passedControls": 28,
+  "allPassed": true,
+  "controls": [
+    {
+      "controlId": "POS-01-NON-MAX-BATCH-AND-COMBAT-PARITY",
+      "expected": "PASS",
+      "actual": "PASS",
+      "casesChecked": 6
+    },
+    {
+      "controlId": "NEG-01A-NONEXISTENT-TECH",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_TECHNIQUE_NOT_FOUND",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-01B-NONEXISTENT-SKILL",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_SKILL_NOT_FOUND",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-02A-TECH-ILLEGAL-TARGET-0",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_TECHNIQUE_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-02A-TECH-ILLEGAL-TARGET--2",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_TECHNIQUE_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-02A-TECH-ILLEGAL-TARGET-6",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_TECHNIQUE_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-02A-TECH-ILLEGAL-TARGET-2.5",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_TECHNIQUE_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-02A-TECH-ILLEGAL-TARGET-NaN",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_TECHNIQUE_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-02B-SKILL-ILLEGAL-TARGET-0",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_SKILL_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-02B-SKILL-ILLEGAL-TARGET--1",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_SKILL_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-02B-SKILL-ILLEGAL-TARGET-11",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_SKILL_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-02B-SKILL-ILLEGAL-TARGET-4.5",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_SKILL_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-02B-SKILL-ILLEGAL-TARGET-NaN",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_SKILL_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-03A-TECH-SINGLE-SPAN-L0-TO-L1",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_TECHNIQUE_BATCH_MIN_SPAN_REQUIRED",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-03B-SKILL-SINGLE-SPAN-L0-TO-L1",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_SKILL_BATCH_MIN_SPAN_REQUIRED",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-04A-TECH-DOWNGRADE",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_TECHNIQUE_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-04B-TECH-EQUAL-LEVEL",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_TECHNIQUE_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-04C-TECH-ALREADY-MAX",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_TECHNIQUE_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-04D-SKILL-ALREADY-MAX",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_SKILL_INVALID_TARGET_LEVEL",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-05A-INSUFFICIENT-V13-TECH",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "TX_ERR_INSUFFICIENT_CURRENCY",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-05B-INSUFFICIENT-COPPER-TECH",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_V13_INSUFFICIENT_COPPER",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-05C-INSUFFICIENT-COPPER-SKILL",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_V13_INSUFFICIENT_COPPER",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-06-QUARANTINE-READONLY-GUARD",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_QUARANTINE_READ_ONLY",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-07-STALE-STATE-REVISION",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "TX_ERR_STALE_SNAPSHOT_CONFLICT",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-08-DUPLICATE-TXID-REPLAY",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "TX_ERR_DUPLICATE_TX_ID",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-09A-PERSIST-FAIL-ROLLBACK-TECH",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_V13_PERSIST_FAILED",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "NEG-09B-PERSIST-FAIL-ROLLBACK-SKILL",
+      "expectedOk": false,
+      "actualOk": false,
+      "errorCode": "ERR_V13_PERSIST_FAILED",
+      "stateUnchangedOnReject": true,
+      "pass": true
+    },
+    {
+      "controlId": "POS-02-WDCS1-ROUNDTRIP-PERSISTENCE",
+      "expectedOk": true,
+      "actualOk": true,
+      "tech04LevelAfterImport": 5,
+      "sk04LevelAfterImport": 8,
+      "copperExactMatch": true,
+      "pass": true
+    }
+  ]
+}

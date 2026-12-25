@@ -1,0 +1,137 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-UI-FIX",
+  "generatedAt": "2026-12-25T17:43:31.119Z",
+  "fileCount": 26,
+  "files": [
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\d209_design_and_minimal_diff_audit.json",
+      "bytes": 3604,
+      "sha256": "4b691cca91d6f60559d65a38ef1b7d69dd2b4326019f240d89d9cdf86111d284"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\d210_authority_immutability_audit.json",
+      "bytes": 756,
+      "sha256": "83caefbc5dfe4c2319cd37526183c7de519be6305dd23e630169c62211137f12"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\d210_batch_host_and_negative_controls.json",
+      "bytes": 6481,
+      "sha256": "bba66b4cdca96f004ba40165ec60658b92acf466a8af0486763efa561bec7f26"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\d210_batch_step_parity_reconciliation.json",
+      "bytes": 388,
+      "sha256": "961c85c5123a92c8b36522d8cc126f4ee48bc7b8b0736bd99b2124c4e3a03888"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\d210_browser_event_timeline.json",
+      "bytes": 14610,
+      "sha256": "ef382156ec43ab1fbacb5b385b2d3039ff78c06e0d80ff4bc5a2b40c2d2427c9"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\d210_desktop_14_economic_actions.json",
+      "bytes": 25063,
+      "sha256": "5450e761cbd44fe1f0e0080c10e9c98ad8de7d6232d035729864acb04552704a"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\d210_mobile_14_economic_actions.json",
+      "bytes": 25046,
+      "sha256": "d222d87c9d57d62d3c5bf259cc35d9a6dca9094369950f35833b6948ca37bf19"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\d210_regression_summary.json",
+      "bytes": 2890,
+      "sha256": "9e9fb97bdb42fdf7649ef8a811ff4726dac8dfc1391add0a2398f1adedbb080a"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\d210_six_viewport_responsive.json",
+      "bytes": 2856,
+      "sha256": "b836a23e9619fc91cc55217889b304840a7eaf1bc389d4cb8a54e4a82c8a29f7"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\desktop_after_reload_reimport.png",
+      "bytes": 395615,
+      "sha256": "f9e780ffd3d894f95127efa7ca1ce8f69dce98c8cc4d9d0e1cd01f3d5f30af97"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\desktop_skill_batch_confirm.png",
+      "bytes": 322851,
+      "sha256": "ca99f4cd965b14d18b05f8b34dc57ac067fce2ae779da590be0e8ba11a811123"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\desktop_tech_batch_confirm.png",
+      "bytes": 311781,
+      "sha256": "f8bd75661eb949d41abc74c9071faef2a1abd47228ceca1310a82c63b59e7ddc"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\desktop_true_self_hall_after_payments.png",
+      "bytes": 334304,
+      "sha256": "f5eb7f87b2ed8eff56d45084ec7121d8b16ccfd56e6c989d3886d377f3cc7f53"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\desktop_true_self_hall_initial.png",
+      "bytes": 397018,
+      "sha256": "52894b5795db780747b50735f7be6bd9bdbfe3beb9f55d116d896b565b13ae08"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\mobile_after_reload_reimport.png",
+      "bytes": 139670,
+      "sha256": "53be9596c7a089881632f7eae56327738f8413c4d2f7b1b291d16a8d7ff3e112"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\mobile_skill_batch_confirm.png",
+      "bytes": 103249,
+      "sha256": "ca20c637a1fb6205677b42fcb9715680817c65d4fef0a55bb30c167a2c34ad69"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\mobile_tech_batch_confirm.png",
+      "bytes": 114435,
+      "sha256": "b780325b8f750e455948ed4364003e3bb7a1fd02f5a33bcb6dd4dcb312b4fcc3"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\mobile_true_self_hall_after_payments.png",
+      "bytes": 109999,
+      "sha256": "1d5d60f08431162115d578e0a34890adf5da6c8783f9cabd7191e60b087524ca"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\mobile_true_self_hall_initial.png",
+      "bytes": 132228,
+      "sha256": "84806edd7947554eb7dad00eb7534a5c779e552373850514a93fe57723e5d3da"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\vp_desktop_1280x720_v13_true_self_hall.png",
+      "bytes": 294320,
+      "sha256": "d546432374a017b35c71fcf63fb42527edeebd40a9b8a93edad4c52353ea4731"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\vp_desktop_1440x900_v13_true_self_hall.png",
+      "bytes": 397018,
+      "sha256": "52894b5795db780747b50735f7be6bd9bdbfe3beb9f55d116d896b565b13ae08"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\vp_mobile_390x844_v13_true_self_hall.png",
+      "bytes": 132002,
+      "sha256": "d571ff5b346a4414929798dd48d84c81c00b4687ec1577d7b49b98678c104520"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\vp_mobile_412x915_v13_true_self_hall.png",
+      "bytes": 144963,
+      "sha256": "6fc8feea06c0ae290a551ae4f8a5e49c976e52bf14346b524bebfa45e0e3eaf6"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\vp_tablet_1024x768_v13_true_self_hall.png",
+      "bytes": 259717,
+      "sha256": "5fd624e1bd550f1a75e74b0171f579bd2eb2d0bc5c66ad273bf748546bb6c3e2"
+    },
+    {
+      "path": "docs\\audits\\volume13\\economy-reconciliation-01-r2-ui-fix\\screenshots\\vp_tablet_768x1024_v13_true_self_hall.png",
+      "bytes": 245647,
+      "sha256": "eed3874dbdcd429afe2a59bc7d7b64bd466702abe55f91d7b9439f61dee63b28"
+    },
+    {
+      "path": "docs/reports/XIII-ECONOMY-RECONCILIATION-01-R2-UI-FIX-REPORT.md",
+      "bytes": 8428,
+      "sha256": "c4d7321c8e4599becdab199c2ec69648197a5818a4023bb98070251ae79cad1b"
+    }
+  ]
+}

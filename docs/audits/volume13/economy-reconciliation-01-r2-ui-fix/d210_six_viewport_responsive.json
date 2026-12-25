@@ -1,0 +1,93 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-UI-FIX",
+  "gate": "WP-03B/D210",
+  "viewports": [
+    {
+      "name": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflowPx": 0,
+      "v13RootVisible": true,
+      "trueSelfHallVisible": true,
+      "techBatchVisible": true,
+      "skillBatchVisible": true,
+      "screenshot": "docs/audits/volume13/economy-reconciliation-01-r2-ui-fix/screenshots/vp_desktop_1440x900_v13_true_self_hall.png",
+      "pass": true
+    },
+    {
+      "name": "desktop_1280x720",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflowPx": 0,
+      "v13RootVisible": true,
+      "trueSelfHallVisible": true,
+      "techBatchVisible": true,
+      "skillBatchVisible": true,
+      "screenshot": "docs/audits/volume13/economy-reconciliation-01-r2-ui-fix/screenshots/vp_desktop_1280x720_v13_true_self_hall.png",
+      "pass": true
+    },
+    {
+      "name": "tablet_1024x768",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflowPx": 0,
+      "v13RootVisible": true,
+      "trueSelfHallVisible": true,
+      "techBatchVisible": true,
+      "skillBatchVisible": true,
+      "screenshot": "docs/audits/volume13/economy-reconciliation-01-r2-ui-fix/screenshots/vp_tablet_1024x768_v13_true_self_hall.png",
+      "pass": true
+    },
+    {
+      "name": "tablet_768x1024",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflowPx": 0,
+      "v13RootVisible": true,
+      "trueSelfHallVisible": true,
+      "techBatchVisible": true,
+      "skillBatchVisible": true,
+      "screenshot": "docs/audits/volume13/economy-reconciliation-01-r2-ui-fix/screenshots/vp_tablet_768x1024_v13_true_self_hall.png",
+      "pass": true
+    },
+    {
+      "name": "mobile_412x915",
+      "width": 412,
+      "height": 915,
+      "scrollWidth": 412,
+      "clientWidth": 412,
+      "overflowPx": 0,
+      "v13RootVisible": true,
+      "trueSelfHallVisible": true,
+      "techBatchVisible": true,
+      "skillBatchVisible": true,
+      "screenshot": "docs/audits/volume13/economy-reconciliation-01-r2-ui-fix/screenshots/vp_mobile_412x915_v13_true_self_hall.png",
+      "pass": true
+    },
+    {
+      "name": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0,
+      "v13RootVisible": true,
+      "trueSelfHallVisible": true,
+      "techBatchVisible": true,
+      "skillBatchVisible": true,
+      "screenshot": "docs/audits/volume13/economy-reconciliation-01-r2-ui-fix/screenshots/vp_mobile_390x844_v13_true_self_hall.png",
+      "pass": true
+    }
+  ],
+  "allPassed": true,
+  "consoleErrorsCount": 0,
+  "pageErrorsCount": 0
+}

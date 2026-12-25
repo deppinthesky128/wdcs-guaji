@@ -1,0 +1,596 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-UI-FIX",
+  "totalEvents": 98,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "events": [
+    {
+      "ts": "2026-12-25T17:34:36.627Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:34:37.387Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:34:37.820Z",
+      "viewport": "1440x900",
+      "event": "tab",
+      "target": "v13-tab-dao_hall"
+    },
+    {
+      "ts": "2026-12-25T17:34:38.265Z",
+      "viewport": "1440x900",
+      "event": "tab",
+      "target": "v13-tab-authority_hall"
+    },
+    {
+      "ts": "2026-12-25T17:34:38.715Z",
+      "viewport": "1440x900",
+      "event": "tab",
+      "target": "v13-tab-world_hub"
+    },
+    {
+      "ts": "2026-12-25T17:34:39.352Z",
+      "viewport": "1440x900",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:34:41.720Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-btn-upgrade-technique (TECH-01)"
+    },
+    {
+      "ts": "2026-12-25T17:34:50.949Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-btn-upgrade-skill (SK-01)"
+    },
+    {
+      "ts": "2026-12-25T17:34:55.024Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-btn-upgrade-technique-batch (TECH-01 L1->L5)"
+    },
+    {
+      "ts": "2026-12-25T17:35:00.191Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-confirm-technique-batch (TECH-01 L1->L5)"
+    },
+    {
+      "ts": "2026-12-25T17:35:12.475Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-btn-upgrade-skill-batch (SK-01 L1->L10)"
+    },
+    {
+      "ts": "2026-12-25T17:35:15.653Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-confirm-skill-batch (SK-01 L1->L10)"
+    },
+    {
+      "ts": "2026-12-25T17:35:24.227Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-btn-unlock-RES_SLOT_1"
+    },
+    {
+      "ts": "2026-12-25T17:35:34.159Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-btn-assign-RES_SLOT_1"
+    },
+    {
+      "ts": "2026-12-25T17:35:41.499Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-btn-upgrade-technique (TECH-04 world-exclusive)"
+    },
+    {
+      "ts": "2026-12-25T17:36:01.596Z",
+      "viewport": "1440x900",
+      "event": "duplicate_click_guard",
+      "target": "v13-btn-upgrade-technique (TECH-04@L5)"
+    },
+    {
+      "ts": "2026-12-25T17:36:04.431Z",
+      "viewport": "1440x900",
+      "event": "reload",
+      "target": "page.reload()"
+    },
+    {
+      "ts": "2026-12-25T17:36:25.112Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:36:25.804Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:36:26.158Z",
+      "viewport": "1440x900",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:36:36.430Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:36:37.299Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:36:37.729Z",
+      "viewport": "1440x900",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:36:39.190Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-btn-unlock-RES_SLOT_1 (insufficient V13)"
+    },
+    {
+      "ts": "2026-12-25T17:36:40.696Z",
+      "viewport": "1440x900",
+      "event": "tab",
+      "target": "v13-tab-world_hub"
+    },
+    {
+      "ts": "2026-12-25T17:36:41.745Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-btn-start-RW01 (Q1<Q12)"
+    },
+    {
+      "ts": "2026-12-25T17:36:51.531Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:36:52.235Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:36:52.819Z",
+      "viewport": "1440x900",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:36:54.329Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-btn-upgrade-technique (copper=0)"
+    },
+    {
+      "ts": "2026-12-25T17:37:05.301Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:37:05.965Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:37:06.394Z",
+      "viewport": "1440x900",
+      "event": "tab",
+      "target": "v13-tab-world_hub"
+    },
+    {
+      "ts": "2026-12-25T17:37:07.031Z",
+      "viewport": "1440x900",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:37:08.401Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-btn-unlock-RES_SLOT_1 (D124 reserve floor world_heart=4)"
+    },
+    {
+      "ts": "2026-12-25T17:37:17.613Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:37:18.732Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:37:19.213Z",
+      "viewport": "1440x900",
+      "event": "tab",
+      "target": "v13-tab-worlds_atlas"
+    },
+    {
+      "ts": "2026-12-25T17:37:20.993Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "v13-btn-ch8-fb01 (E072 free first-clear)"
+    },
+    {
+      "ts": "2026-12-25T17:37:25.767Z",
+      "viewport": "1440x900",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:37:34.133Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:37:34.952Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:37:35.337Z",
+      "viewport": "390x844",
+      "event": "tab",
+      "target": "v13-tab-dao_hall"
+    },
+    {
+      "ts": "2026-12-25T17:37:35.677Z",
+      "viewport": "390x844",
+      "event": "tab",
+      "target": "v13-tab-authority_hall"
+    },
+    {
+      "ts": "2026-12-25T17:37:36.076Z",
+      "viewport": "390x844",
+      "event": "tab",
+      "target": "v13-tab-world_hub"
+    },
+    {
+      "ts": "2026-12-25T17:37:36.546Z",
+      "viewport": "390x844",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:37:37.828Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-btn-upgrade-technique (TECH-01)"
+    },
+    {
+      "ts": "2026-12-25T17:37:43.850Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-btn-upgrade-skill (SK-01)"
+    },
+    {
+      "ts": "2026-12-25T17:37:51.799Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-btn-upgrade-technique-batch (TECH-01 L1->L5)"
+    },
+    {
+      "ts": "2026-12-25T17:37:57.513Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-confirm-technique-batch (TECH-01 L1->L5)"
+    },
+    {
+      "ts": "2026-12-25T17:38:09.956Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-btn-upgrade-skill-batch (SK-01 L1->L10)"
+    },
+    {
+      "ts": "2026-12-25T17:38:12.579Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-confirm-skill-batch (SK-01 L1->L10)"
+    },
+    {
+      "ts": "2026-12-25T17:38:21.351Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-btn-unlock-RES_SLOT_1"
+    },
+    {
+      "ts": "2026-12-25T17:38:31.326Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-btn-assign-RES_SLOT_1"
+    },
+    {
+      "ts": "2026-12-25T17:38:38.930Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-btn-upgrade-technique (TECH-04 world-exclusive)"
+    },
+    {
+      "ts": "2026-12-25T17:38:58.795Z",
+      "viewport": "390x844",
+      "event": "duplicate_click_guard",
+      "target": "v13-btn-upgrade-technique (TECH-04@L5)"
+    },
+    {
+      "ts": "2026-12-25T17:39:01.097Z",
+      "viewport": "390x844",
+      "event": "reload",
+      "target": "page.reload()"
+    },
+    {
+      "ts": "2026-12-25T17:39:20.649Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:39:21.469Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:39:21.853Z",
+      "viewport": "390x844",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:39:31.555Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:39:32.432Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:39:32.881Z",
+      "viewport": "390x844",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:39:34.043Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-btn-unlock-RES_SLOT_1 (insufficient V13)"
+    },
+    {
+      "ts": "2026-12-25T17:39:35.480Z",
+      "viewport": "390x844",
+      "event": "tab",
+      "target": "v13-tab-world_hub"
+    },
+    {
+      "ts": "2026-12-25T17:39:36.591Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-btn-start-RW01 (Q1<Q12)"
+    },
+    {
+      "ts": "2026-12-25T17:39:46.097Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:39:46.923Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:39:47.343Z",
+      "viewport": "390x844",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:39:48.542Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-btn-upgrade-technique (copper=0)"
+    },
+    {
+      "ts": "2026-12-25T17:39:57.919Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:39:58.745Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:39:59.283Z",
+      "viewport": "390x844",
+      "event": "tab",
+      "target": "v13-tab-world_hub"
+    },
+    {
+      "ts": "2026-12-25T17:39:59.667Z",
+      "viewport": "390x844",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:40:00.731Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-btn-unlock-RES_SLOT_1 (D124 reserve floor world_heart=4)"
+    },
+    {
+      "ts": "2026-12-25T17:40:10.075Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:40:11.042Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:40:11.521Z",
+      "viewport": "390x844",
+      "event": "tab",
+      "target": "v13-tab-worlds_atlas"
+    },
+    {
+      "ts": "2026-12-25T17:40:12.864Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "v13-btn-ch8-fb01 (E072 free first-clear)"
+    },
+    {
+      "ts": "2026-12-25T17:40:16.919Z",
+      "viewport": "390x844",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:40:25.484Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:40:26.361Z",
+      "viewport": "1440x900",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:40:26.800Z",
+      "viewport": "desktop_1440x900",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:40:33.718Z",
+      "viewport": "1280x720",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:40:34.568Z",
+      "viewport": "1280x720",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:40:35.190Z",
+      "viewport": "desktop_1280x720",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:40:42.195Z",
+      "viewport": "1024x768",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:40:42.861Z",
+      "viewport": "1024x768",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:40:43.279Z",
+      "viewport": "tablet_1024x768",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:40:49.049Z",
+      "viewport": "768x1024",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:40:50.081Z",
+      "viewport": "768x1024",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:40:50.508Z",
+      "viewport": "tablet_768x1024",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:40:57.767Z",
+      "viewport": "412x915",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:40:58.614Z",
+      "viewport": "412x915",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:40:59.056Z",
+      "viewport": "mobile_412x915",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    },
+    {
+      "ts": "2026-12-25T17:41:06.699Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "继续修行"
+    },
+    {
+      "ts": "2026-12-25T17:41:07.660Z",
+      "viewport": "390x844",
+      "event": "click",
+      "target": "nav_v13"
+    },
+    {
+      "ts": "2026-12-25T17:41:08.106Z",
+      "viewport": "mobile_390x844",
+      "event": "tab",
+      "target": "v13-tab-true_self_hall"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-UI-FIX",
+  "economicAuthority": "XIII-ECONOMY-AUTHORITY-02",
+  "combatAuthority": "XIII-COMBAT-PROGRESSION-AUTHORITY-01 + D198-B-R1",
+  "economicAuthorityUnchanged": true,
+  "combatAuthorityUnchanged": true,
+  "techniqueEffectScale": [
+    0,
+    0.3,
+    0.5,
+    0.7,
+    0.85,
+    1
+  ],
+  "skillEffectScale": [
+    0,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.78,
+    0.86,
+    0.93,
+    1
+  ],
+  "skillCategoryBonus": {
+    "basic": 0.025,
+    "secret": 0.025,
+    "ultimate": 0.06
+  },
+  "techniqueFormalCostEntries": 180,
+  "skillFormalCostEntries": 270,
+  "worldExclusiveTechniqueIds": [
+    "TECH-04",
+    "TECH-08",
+    "TECH-12",
+    "TECH-16",
+    "TECH-20",
+    "TECH-24"
+  ]
+}

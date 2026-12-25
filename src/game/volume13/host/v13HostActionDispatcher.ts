@@ -244,8 +244,14 @@ import {
   assignLegacyEquipmentToResonanceSlot,
 } from '../domain/legacy/legacyAscensionService';
 import {
+  V13_TECHNIQUE_MAP,
+  V13_SKILL_MAP,
+  getV13TechniqueLevel,
+  getV13SkillLevel,
   upgradeV13TechniqueLevel,
+  upgradeV13TechniqueBatch,
   upgradeV13SkillLevel,
+  upgradeV13SkillBatch,
 } from '../combat/techniqueSkillService';
 import {
   payWorldStartupCost,
@@ -559,7 +565,25 @@ export type V13HostDomainAction =
   | { readonly type: 'UNLOCK_MAIN_RESONANCE_SLOT'; readonly slotId: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'ASSIGN_MAIN_RESONANCE_SLOT'; readonly slotId: string; readonly itemId: string | null }
   | { readonly type: 'UPGRADE_V13_TECHNIQUE_LEVEL'; readonly techniqueId: string; readonly txId: string; readonly timestamp: number }
+  | {
+      readonly type: 'UPGRADE_V13_TECHNIQUE_BATCH';
+      readonly techniqueId: string;
+      readonly targetLevel: number;
+      readonly txId: string;
+      readonly timestamp: number;
+      readonly expectedStateRevision?: number;
+      readonly saveSlotId?: string;
+    }
   | { readonly type: 'UPGRADE_V13_SKILL_LEVEL'; readonly skillId: string; readonly txId: string; readonly timestamp: number }
+  | {
+      readonly type: 'UPGRADE_V13_SKILL_BATCH';
+      readonly skillId: string;
+      readonly targetLevel: number;
+      readonly txId: string;
+      readonly timestamp: number;
+      readonly expectedStateRevision?: number;
+      readonly saveSlotId?: string;
+    }
   | { readonly type: 'START_RECONSTRUCTED_WORLD'; readonly worldId: V13WorldId; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'DEVELOP_RECONSTRUCTED_WORLD'; readonly worldId: V13WorldId; readonly actionType?: V13WorldDevelopmentActionType; readonly setActiveOnly?: boolean; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'CHALLENGE_WORLD_BOSS'; readonly worldId: V13WorldId; readonly profile: V13CombatPlayerProfile; readonly txId: string; readonly timestamp: number }
@@ -1529,6 +1553,76 @@ export function dispatchV13HostDomainAction(
       );
     }
 
+    case 'UPGRADE_V13_TECHNIQUE_BATCH': {
+      const curLv = getV13TechniqueLevel(v13, action.techniqueId);
+      if (
+        V13_TECHNIQUE_MAP[action.techniqueId] &&
+        Number.isSafeInteger(action.targetLevel) &&
+        action.targetLevel === curLv + 1 &&
+        curLv < 5
+      ) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'techniqueSkillService.upgradeV13TechniqueBatch',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(
+            'ERR_TECHNIQUE_BATCH_MIN_SPAN_REQUIRED',
+            `功法 ${action.techniqueId} 当前 L${curLv}，批量修炼目标须在 L${curLv + 2}..L5；单级升级请使用单级入口`
+          ),
+        };
+      }
+      const workingHost: GameState = { ...hostState };
+      const res = upgradeV13TechniqueBatch(v13, action.techniqueId, action.targetLevel, {
+        txId: action.txId,
+        timestampMs: action.timestamp,
+        expectedStateRevision: action.expectedStateRevision,
+        saveSlotId: action.saveSlotId,
+        hostState: workingHost,
+        persistenceAdapter: opts.persistenceAdapter,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'techniqueSkillService.upgradeV13TechniqueBatch',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail),
+        };
+      }
+      const nextHost =
+        res.hostCopperAfter !== null ? { ...hostState, copper: res.hostCopperAfter } : hostState;
+      const finalized = finalizeHostMutation(
+        nextHost,
+        res.state,
+        action.type,
+        'techniqueSkillService.upgradeV13TechniqueBatch',
+        buildV13UserFeedback(
+          'OK',
+          `功法 ${action.techniqueId} 已批量修炼至 L${res.newLevel}（L${res.previousLevel}→L${res.newLevel}）`
+        ),
+        opts.hostPersistenceAdapter,
+        {
+          techniqueId: action.techniqueId,
+          previousLevel: res.previousLevel,
+          newLevel: res.newLevel,
+          paidAll9: res.paidAll9,
+        }
+      );
+      if (!finalized.ok) {
+        return {
+          ...finalized,
+          hostState,
+          state: v13,
+        };
+      }
+      return finalized;
+    }
+
     case 'UPGRADE_V13_SKILL_LEVEL': {
       const res = upgradeV13SkillLevel(v13, action.skillId, {
         txId: action.txId,
@@ -1556,6 +1650,76 @@ export function dispatchV13HostDomainAction(
         buildV13UserFeedback('OK', `技能 ${action.skillId} 已升至 L${res.newLevel}`),
         opts.hostPersistenceAdapter
       );
+    }
+
+    case 'UPGRADE_V13_SKILL_BATCH': {
+      const curLv = getV13SkillLevel(v13, action.skillId);
+      if (
+        V13_SKILL_MAP[action.skillId] &&
+        Number.isSafeInteger(action.targetLevel) &&
+        action.targetLevel === curLv + 1 &&
+        curLv < 10
+      ) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'techniqueSkillService.upgradeV13SkillBatch',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(
+            'ERR_SKILL_BATCH_MIN_SPAN_REQUIRED',
+            `技能 ${action.skillId} 当前 L${curLv}，批量参悟目标须在 L${curLv + 2}..L10；单级升级请使用单级入口`
+          ),
+        };
+      }
+      const workingHost: GameState = { ...hostState };
+      const res = upgradeV13SkillBatch(v13, action.skillId, action.targetLevel, {
+        txId: action.txId,
+        timestampMs: action.timestamp,
+        expectedStateRevision: action.expectedStateRevision,
+        saveSlotId: action.saveSlotId,
+        hostState: workingHost,
+        persistenceAdapter: opts.persistenceAdapter,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'techniqueSkillService.upgradeV13SkillBatch',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_UNKNOWN', res.errorDetail),
+        };
+      }
+      const nextHost =
+        res.hostCopperAfter !== null ? { ...hostState, copper: res.hostCopperAfter } : hostState;
+      const finalized = finalizeHostMutation(
+        nextHost,
+        res.state,
+        action.type,
+        'techniqueSkillService.upgradeV13SkillBatch',
+        buildV13UserFeedback(
+          'OK',
+          `技能 ${action.skillId} 已批量参悟至 L${res.newLevel}（L${res.previousLevel}→L${res.newLevel}）`
+        ),
+        opts.hostPersistenceAdapter,
+        {
+          skillId: action.skillId,
+          previousLevel: res.previousLevel,
+          newLevel: res.newLevel,
+          paidAll9: res.paidAll9,
+        }
+      );
+      if (!finalized.ok) {
+        return {
+          ...finalized,
+          hostState,
+          state: v13,
+        };
+      }
+      return finalized;
     }
 
     case 'START_RECONSTRUCTED_WORLD': {

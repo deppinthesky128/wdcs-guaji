@@ -1,0 +1,83 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-UI-FIX",
+  "acceptanceId": "D210",
+  "noNewDeterministicRegression": true,
+  "openP0": 0,
+  "openP1": 0,
+  "suites": [
+    {
+      "name": "D210 Specialist Vitest Suite (stage_xiii_economy_reconciliation_01_r2_ui_fix.test.ts)",
+      "command": "npx vitest run src/game/stage_xiii_economy_reconciliation_01_r2_ui_fix.test.ts",
+      "status": "PASS",
+      "passed": 5,
+      "failed": 0,
+      "details": "36/36 techniques + 27/27 skills batch-vs-step zero-diff, 6 non-max ranges + combat parity, 28/28 negative controls + WDCS1 roundtrip, AUTHORITY-02 & Combat Authority immutability."
+    },
+    {
+      "name": "Production Build (vite build)",
+      "command": "node node_modules/vite/bin/vite.js build",
+      "status": "PASS",
+      "modulesTransformed": 2023,
+      "durationSec": 6.93
+    },
+    {
+      "name": "TypeScript Check (modified files)",
+      "command": "npx tsc --noEmit",
+      "status": "PASS",
+      "errorsInModifiedFiles": 0
+    },
+    {
+      "name": "V13 Gates Suite (incl. R2 ECON-R2-01..07)",
+      "command": "npm run test:v13-gates",
+      "status": "PASS",
+      "passed": 2384,
+      "failed": 0
+    },
+    {
+      "name": "Save Safety Suite",
+      "command": "npm run test:save-safety",
+      "status": "PASS",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "name": "Historical Baselines Suite",
+      "command": "npm run test:historical-baselines",
+      "status": "PASS",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "V12 Closure Precheck Suite",
+      "command": "node --import tsx --test src/game/stage_xii_closure_precheck.test.ts",
+      "status": "PASS",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "name": "Current Gates & Full npm test",
+      "command": "npm run test:current-gates / npm test",
+      "status": "PREEXISTING_HISTORICAL_STAGE18_ONLY",
+      "newRegressions": 0,
+      "preexistingFailures": [
+        "B35-R1.1-01 (stage18_3b3_5_r1_1_evidence_audit.test.ts)",
+        "B35-R1-03 (stage18_3b3_5_r1_real_progression.test.ts)",
+        "B35-R2-04 (stage18_3b3_5_r2_realm_breakthrough.test.ts)",
+        "R4-GATE-06 (stage18_7_r4_current_realm_breakthrough.test.ts)"
+      ],
+      "note": "Identical pre-existing historical Stage 18 failures already recorded in R2-CLOSURE; zero new deterministic regressions introduced by D209."
+    },
+    {
+      "name": "D210 Real-Browser Dual-Viewport Playwright E2E + 6-Viewport Responsive",
+      "command": "node node_modules/tsx/dist/cli.mjs scripts/run_xiii_r2_ui_fix_wp03_d210_e2e.ts",
+      "status": "PASS",
+      "desktopEconomicActions": "14/14",
+      "mobileEconomicActions": "14/14",
+      "desktopExtraBatchAllPass": true,
+      "mobileExtraBatchAllPass": true,
+      "sixViewportResponsive": "6/6 PASS (0px horizontal overflow)",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  ]
+}

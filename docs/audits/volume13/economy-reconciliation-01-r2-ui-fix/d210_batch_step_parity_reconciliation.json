@@ -1,0 +1,15 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-UI-FIX",
+  "designId": "D209",
+  "acceptanceId": "D210",
+  "techniquesChecked": 36,
+  "techniqueZeroDiffCount": 36,
+  "skillsChecked": 27,
+  "skillZeroDiffCount": 27,
+  "worldExclusiveChecked": 6,
+  "worldExclusiveZeroDiffCount": 6,
+  "nonMaxRangesChecked": 6,
+  "nonMaxZeroDiffCount": 6,
+  "mismatches": [],
+  "batchStepParityPass": true
+}
