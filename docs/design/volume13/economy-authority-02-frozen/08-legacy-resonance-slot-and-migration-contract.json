@@ -1,0 +1,207 @@
+{
+  "authorityVersion": "XIII-ECONOMY-AUTHORITY-02",
+  "gateId": "WP-04 / D179",
+  "adoptedOption": "OPTION_4A_RESONANCE_SLOT_DECOUPLING",
+  "whitelistSource": "src/game/volume13/combat/data/frozenCombatData.ts :: V13_FROZEN_LEGACY_WHITELIST",
+  "whitelistCount": 10,
+  "whitelistItems": [
+    {
+      "id": "eq_v12_t2_samsara_purify_belt",
+      "prodName": "V12-T2·净世束心带",
+      "slot": "belt",
+      "group": "ECO-H"
+    },
+    {
+      "id": "eq_v12_t2_nether_account_ring",
+      "prodName": "V12-T2·幽冥归流戒",
+      "slot": "ring2",
+      "group": "ECO-H",
+      "isRing": true
+    },
+    {
+      "id": "eq_v12_t3_primal_shatter_gauntlets",
+      "prodName": "V12-T3·震源裂岳腕",
+      "slot": "gloves",
+      "group": "ECO-H"
+    },
+    {
+      "id": "eq_v12_t3_celestial_origin_pendant",
+      "prodName": "V12-T3·源初共鸣珏",
+      "slot": "necklace",
+      "group": "ECO-H"
+    },
+    {
+      "id": "eq_v12_t3_void_step_greaves",
+      "prodName": "V12-T3·踏雾断界靴",
+      "slot": "shoes",
+      "group": "ECO-H"
+    },
+    {
+      "id": "eq_v12_c06_past_dao_crown",
+      "prodName": "过去道冠",
+      "slot": "helmet",
+      "group": "V12_C06"
+    },
+    {
+      "id": "eq_v12_c06_present_dao_robe",
+      "prodName": "现在道衣",
+      "slot": "top",
+      "group": "V12_C06"
+    },
+    {
+      "id": "eq_v12_c06_future_dao_boots",
+      "prodName": "未来道靴",
+      "slot": "shoes",
+      "group": "V12_C06"
+    },
+    {
+      "id": "eq_v12_c06_wan_dao_origin_ring",
+      "prodName": "万道归源戒",
+      "slot": "ring1",
+      "group": "V12_C06",
+      "isRing": true
+    },
+    {
+      "id": "eq_v12_c06_three_era_origin_pendant",
+      "prodName": "三世同源坠",
+      "slot": "necklace",
+      "group": "V12_C06"
+    }
+  ],
+  "pricingStructure": {
+    "uniformItemBaseH1ToH4": [
+      {
+        "tier": "H1",
+        "unlockStage": "T01",
+        "costAll9": {
+          "dao_origin": 100,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "tier": "H2",
+        "unlockStage": "T05",
+        "costAll9": {
+          "dao_origin": 300,
+          "primal_source": 3,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "tier": "H3",
+        "unlockStage": "T10",
+        "costAll9": {
+          "dao_origin": 600,
+          "primal_source": 4,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "tier": "H4",
+        "unlockStage": "T12",
+        "costAll9": {
+          "dao_origin": 1200,
+          "primal_source": 6,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 10000
+        }
+      }
+    ],
+    "singleItemBaseSum": {
+      "dao_origin": 2200,
+      "primal_source": 15,
+      "time_crystal": 0,
+      "karma_shard": 0,
+      "void_essence": 0,
+      "true_self_mark": 0,
+      "world_heart": 0,
+      "transcend_mark": 0,
+      "copper": 17000
+    },
+    "tenItemsBaseSum": {
+      "dao_origin": 22000,
+      "primal_source": 150,
+      "time_crystal": 0,
+      "karma_shard": 0,
+      "void_essence": 0,
+      "true_self_mark": 0,
+      "world_heart": 0,
+      "transcend_mark": 0,
+      "copper": 170000
+    },
+    "permanentResonanceSlotCount": 5,
+    "singleResonanceSlotCost": {
+      "dao_origin": 0,
+      "primal_source": 3,
+      "time_crystal": 0,
+      "karma_shard": 0,
+      "void_essence": 0,
+      "true_self_mark": 0,
+      "world_heart": 1,
+      "transcend_mark": 0,
+      "copper": 1000
+    },
+    "fiveResonanceSlotsSum": {
+      "dao_origin": 0,
+      "primal_source": 15,
+      "time_crystal": 0,
+      "karma_shard": 0,
+      "void_essence": 0,
+      "true_self_mark": 0,
+      "world_heart": 5,
+      "transcend_mark": 0,
+      "copper": 5000
+    },
+    "combinedTotal10ItemsPlus5Slots": {
+      "dao_origin": 22000,
+      "primal_source": 165,
+      "time_crystal": 0,
+      "karma_shard": 0,
+      "void_essence": 0,
+      "true_self_mark": 0,
+      "world_heart": 5,
+      "transcend_mark": 0,
+      "copper": 175000
+    }
+  },
+  "invariants": [
+    "MAX_ACTIVE_RESONANCE_SLOTS = 5（绝对上限，不可绕过）。",
+    "10 件白名单装备均按统一收藏基础价升华 H1–H4，严禁硬编码指定哪 5 件为仅收藏件。",
+    "任意已升华装备可在已解锁主共鸣槽位间 0 费自由换入/换出，0 退款、0 重复扣费。",
+    "未解锁主共鸣槽位时，已升华装备仅计入收藏，不可免费获得主共鸣战斗生效权。"
+  ],
+  "historicalSaveMigrationContract": {
+    "version": "V13_LEGACY_MIGRATION_4A_V1",
+    "rules": [
+      "1. 保留合法已生效权益：若旧存档中已有 k 件白名单装备处于合法生效态（0 <= k <= 5），迁移时将其映射为已解锁 k 个主共鸣槽位（RES_SLOT_1..k）并自动装入该 k 件装备，战斗权益 100% 不降级。",
+      "2. 绝不追溯补扣：旧存档中已完成历史升华的装备，按历史版本记录标记 LEGACY_PRE_4A_MIGRATED，绝不向玩家追缴任何差价。",
+      "3. 绝不重复扣费：已达 H1–H4 的阶位与已映射的 k 个槽位均写入永久幂等键，重复执行迁移或再次切换槽位均为 0 扣费。",
+      "4. 绝不发放无依据退款：不因旧版本定价差异向玩家凭空退还货币，避免无依据通胀或刷资源漏洞。",
+      "5. 严禁因拥有 10 件白名单装备而自动白送 5 个免费槽位：仅拥有或仅完成收藏升华的装备不自动授予槽位；若旧存档有效主共鸣件数 k = 0，则 unlockedResonanceSlots 必须保持 0。"
+    ]
+  }
+}

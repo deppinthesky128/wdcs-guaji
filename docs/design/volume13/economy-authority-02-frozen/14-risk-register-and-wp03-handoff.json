@@ -1,0 +1,33 @@
+{
+  "authorityVersion": "XIII-ECONOMY-AUTHORITY-02",
+  "gateId": "WP-07",
+  "authorizationFlags": {
+    "ProductionCorrectionAuthorized": false,
+    "WP03Authorized": false,
+    "D162_D164ResumeAuthorized": false,
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "FINAL02Authorized": false,
+    "ReleaseAuthorized": false
+  },
+  "remainingRisksAndHandoffNotes": [
+    {
+      "id": "RISK-01",
+      "severity": "P1",
+      "area": "Technique & Skill Multi-Level Production Wiring (WP-03)",
+      "detail": "当前生产代码 src/game/volume13/combat/techniqueSkillService.ts 仅实现单步满级扣费（fullMasteryDaoOriginCost/maxDaoOriginCost）。进入 WP-03 生产纠偏时，需接入 03-techniques-real-5level-costs.csv（5级）与 04-skills-real-10level-costs.csv（10级）的逐级扣费及幂等状态。"
+    },
+    {
+      "id": "RISK-02",
+      "severity": "P1",
+      "area": "Option 4A Save Migration in Production (WP-03)",
+      "detail": "进入 WP-03 时需严格按 08-legacy-resonance-slot-and-migration-contract.json 实现旧存档迁移（保留合法已生效权益、不追溯补扣、不重复扣费、不发无依据退款、不因拥有10件自动送5槽）。"
+    },
+    {
+      "id": "RISK-03",
+      "severity": "P2",
+      "area": "Long-Term World Settlement Projection",
+      "detail": "10-rare-resource-reachability-audit.json 中的长期周期估算属于 THEORETICAL_ECONOMY_PROJECTION，须待 WP-03 生产纠偏完成后通过 D162–D164 真实运行验证。"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "authorityVersion": "XIII-ECONOMY-AUTHORITY-02",
+  "supersedesVersion": "XIII-FROZEN-01 / NUMERIC-01-R2 (economic-events-ledger.csv retained untouched for audit trail)",
+  "mappings": [
+    {
+      "item": "C_HID_BRANCH",
+      "oldFrozen01": "5970/60/40/40/60/16/1/4/42000",
+      "newFrozen02": "2780/60/40/40/60/4/0/0/25000",
+      "ruling": "CONF-03 (H-A)"
+    },
+    {
+      "item": "C_DEEP_A5",
+      "oldFrozen01": "6000/70/30/30/50/14/0/14/60000 (CSV L29)",
+      "newFrozen02": "6000/70/30/30/50/14/0/21/60000",
+      "ruling": "CONF-05 (D15)"
+    },
+    {
+      "item": "C_FULL_EQ_REM",
+      "oldFrozen01": "21260/234/66/66/160/32/14/20/229000",
+      "newFrozen02": "21260/186/85/85/160/15/13/4/148000",
+      "ruling": "CONF-02 (EQ-CAND-A)"
+    },
+    {
+      "item": "LEGACY_ASCENSION_10",
+      "oldFrozen01": "5件主共鸣+5件硬编码收藏件",
+      "newFrozen02": "Option 4A: 10件统一收藏基础价 + 5永久主共鸣槽位分离制",
+      "ruling": "CONF-04 (Option 4A)"
+    },
+    {
+      "item": "TECHNIQUES_36 & SKILLS_27",
+      "oldFrozen01": "仅总额或 NUMERIC L1–L3 临时档",
+      "newFrozen02": "36功法×5级(180行) + 27技能×10级(270行) 真实级数单调递增表",
+      "ruling": "WP-01 / D176"
+    },
+    {
+      "item": "OPTIONAL_EXTRA_GROWTH",
+      "oldFrozen01": "未显式独立预算项",
+      "newFrozen02": "11020/247/200/210/236/66/3/6/107500 (13碑L3-L4+4锚L3-L5)",
+      "ruling": "WP-02 / WP-05"
+    }
+  ]
+}

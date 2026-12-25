@@ -1,0 +1,100 @@
+{
+  "authorityVersion": "XIII-ECONOMY-AUTHORITY-02",
+  "gateId": "WP-07 / D182",
+  "totalNegativeControls": 13,
+  "passedCount": 13,
+  "allPassed": true,
+  "controls": [
+    {
+      "id": "NC-F01",
+      "description": "禁止功法压缩为 L1–L3",
+      "mutatedCondition": "Mutate tech level count from 5 to 3",
+      "expectedRejectionCode": "ERR_TECH_LEVEL_COMPRESSED",
+      "rejectedAsExpected": true
+    },
+    {
+      "id": "NC-F02",
+      "description": "禁止技能压缩为 L1–L3",
+      "mutatedCondition": "Mutate skill level count from 10 to 3",
+      "expectedRejectionCode": "ERR_SKILL_LEVEL_COMPRESSED",
+      "rejectedAsExpected": true
+    },
+    {
+      "id": "NC-F03",
+      "description": "禁止功法/技能任意均分或尾级倾倒",
+      "mutatedCondition": "Test flat equal split [60,60,60,60,60] vs progressive [30,45,60,75,90]",
+      "expectedRejectionCode": "ERR_FLAT_OR_TAIL_DUMP_CURVE",
+      "rejectedAsExpected": true
+    },
+    {
+      "id": "NC-F04",
+      "description": "禁止毕业项清单出现模糊聚合文案",
+      "mutatedCondition": "Inject \"Remaining 35 Basic Fusions\" into actionId",
+      "expectedRejectionCode": "ERR_VAGUE_GRADUATION_LABEL",
+      "rejectedAsExpected": true
+    },
+    {
+      "id": "NC-F05",
+      "description": "禁止 E072 实付非 0",
+      "mutatedCondition": "Mutate E072 dao_origin from 0 to 1180",
+      "expectedRejectionCode": "ERR_E072_NONZERO_PAID",
+      "rejectedAsExpected": true
+    },
+    {
+      "id": "NC-F06",
+      "description": "禁止历史升华白名单为空",
+      "mutatedCondition": "Mutate whitelistItems.length from 10 to 0",
+      "expectedRejectionCode": "ERR_EMPTY_LEGACY_WHITELIST",
+      "rejectedAsExpected": true
+    },
+    {
+      "id": "NC-F07",
+      "description": "禁止因拥有 10 件白名单装备自动白送 5 槽位",
+      "mutatedCondition": "Mutate oldSaveActiveCount=0 -> unlockedSlots=5",
+      "expectedRejectionCode": "ERR_FREE_5_SLOT_AUTO_GRANT",
+      "rejectedAsExpected": true
+    },
+    {
+      "id": "NC-F08",
+      "description": "禁止同时生效历史升华超过 5 件",
+      "mutatedCondition": "Mutate activeResonanceCount = 6",
+      "expectedRejectionCode": "ERR_LEGACY_ACTIVE_EXCEEDS_5",
+      "rejectedAsExpected": true
+    },
+    {
+      "id": "NC-F09",
+      "description": "禁止 C_DEEP_A5 回退为历史 CSV 的 14 超脱印记",
+      "mutatedCondition": "Mutate C_DEEP_A5 transcend_mark from 21 to 14",
+      "expectedRejectionCode": "ERR_D15_A5_TM_DRIFT",
+      "rejectedAsExpected": true
+    },
+    {
+      "id": "NC-F10",
+      "description": "禁止出现负数或非整数单项成本",
+      "mutatedCondition": "Mutate cost vector with -1 or 0.5",
+      "expectedRejectionCode": "ERR_NON_NEG_INT_VIOLATION",
+      "rejectedAsExpected": true
+    },
+    {
+      "id": "NC-F11",
+      "description": "禁止 D124 强制将 RW06 锁死为第 1 个世界或封锁合法前置隐藏支出",
+      "mutatedCondition": "Simulate legal pre-RW06 spend 2 WH / 4 TM from 6 WH / 20 TM pool",
+      "expectedRejectionCode": "ERR_D124_OVERBLOCK_LEGAL_SPEND",
+      "rejectedAsExpected": true
+    },
+    {
+      "id": "NC-F12",
+      "description": "禁止在未启动 RW06 前允许透支保留线（导致软锁）",
+      "mutatedCondition": "Simulate 3 WH spend before RW06 from 6 WH pool -> rem 3 < 4",
+      "expectedRejectionCode": "ERR_D124_RW06_RESERVE_BREACH",
+      "rejectedAsExpected": true
+    },
+    {
+      "id": "NC-F13",
+      "description": "禁止越权开启 7 项授权标志或修改 src/ / frozen-01/",
+      "mutatedCondition": "Mutate WP03Authorized = true",
+      "expectedRejectionCode": "ERR_UNAUTHORIZED_SCOPE_ESCALATION",
+      "rejectedAsExpected": true
+    }
+  ]
+}

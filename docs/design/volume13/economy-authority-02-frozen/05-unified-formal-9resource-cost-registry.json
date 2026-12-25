@@ -1,0 +1,6207 @@
+{
+  "authorityVersion": "XIII-ECONOMY-AUTHORITY-02",
+  "gateId": "WP-03 / D178",
+  "resourceOrder": [
+    "dao_origin",
+    "primal_source",
+    "time_crystal",
+    "karma_shard",
+    "void_essence",
+    "true_self_mark",
+    "world_heart",
+    "transcend_mark",
+    "copper"
+  ],
+  "subsystemCount": 16,
+  "subsystems": {
+    "01_realms_T01_T12": [
+      {
+        "stage": "T01",
+        "txId": "C_BT_T01",
+        "costAll9": {
+          "dao_origin": 120,
+          "primal_source": 12,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "stage": "T02",
+        "txId": "C_BT_T02",
+        "costAll9": {
+          "dao_origin": 180,
+          "primal_source": 16,
+          "time_crystal": 30,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "stage": "T03",
+        "txId": "C_BT_T03",
+        "costAll9": {
+          "dao_origin": 240,
+          "primal_source": 20,
+          "time_crystal": 0,
+          "karma_shard": 40,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 5000
+        }
+      },
+      {
+        "stage": "T04",
+        "txId": "C_BT_T04",
+        "costAll9": {
+          "dao_origin": 300,
+          "primal_source": 24,
+          "time_crystal": 60,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 5000
+        }
+      },
+      {
+        "stage": "T05",
+        "txId": "C_BT_T05",
+        "costAll9": {
+          "dao_origin": 400,
+          "primal_source": 30,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 50,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 6000
+        }
+      },
+      {
+        "stage": "T06",
+        "txId": "C_BT_T06",
+        "costAll9": {
+          "dao_origin": 500,
+          "primal_source": 36,
+          "time_crystal": 0,
+          "karma_shard": 80,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 6000
+        }
+      },
+      {
+        "stage": "T07",
+        "txId": "C_BT_T07",
+        "costAll9": {
+          "dao_origin": 600,
+          "primal_source": 42,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 80,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 6000
+        }
+      },
+      {
+        "stage": "T08",
+        "txId": "C_BT_T08",
+        "costAll9": {
+          "dao_origin": 750,
+          "primal_source": 50,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 12,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 6000
+        }
+      },
+      {
+        "stage": "T09",
+        "txId": "C_BT_T09",
+        "costAll9": {
+          "dao_origin": 900,
+          "primal_source": 60,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 120,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 6000
+        }
+      },
+      {
+        "stage": "T10",
+        "txId": "C_BT_T10",
+        "costAll9": {
+          "dao_origin": 1100,
+          "primal_source": 72,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 20,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 6000
+        }
+      },
+      {
+        "stage": "T11",
+        "txId": "C_BT_T11",
+        "costAll9": {
+          "dao_origin": 1400,
+          "primal_source": 90,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 3,
+          "transcend_mark": 8,
+          "copper": 6000
+        }
+      },
+      {
+        "stage": "T12",
+        "txId": "C_BT_T12",
+        "costAll9": {
+          "dao_origin": 2000,
+          "primal_source": 120,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 5,
+          "transcend_mark": 12,
+          "copper": 6000
+        }
+      }
+    ],
+    "02_daos_9x_D1_D10": {
+      "daoIds": [
+        "DAO-01",
+        "DAO-02",
+        "DAO-03",
+        "DAO-04",
+        "DAO-05",
+        "DAO-06",
+        "DAO-07",
+        "DAO-08",
+        "DAO-09"
+      ],
+      "conf01NonMonotonicNote": "CONF-01 裁决保留 D6->D7 与 D9->D10 副资源非单调节点",
+      "perDaoLevels": [
+        {
+          "level": "D1",
+          "costAll9": {
+            "dao_origin": 40,
+            "primal_source": 0,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 300
+          }
+        },
+        {
+          "level": "D2",
+          "costAll9": {
+            "dao_origin": 60,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "level": "D3",
+          "costAll9": {
+            "dao_origin": 90,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 700
+          }
+        },
+        {
+          "level": "D4",
+          "costAll9": {
+            "dao_origin": 130,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "level": "D5",
+          "costAll9": {
+            "dao_origin": 180,
+            "primal_source": 2,
+            "time_crystal": 2,
+            "karma_shard": 2,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "level": "D6",
+          "costAll9": {
+            "dao_origin": 250,
+            "primal_source": 4,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 4,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "level": "D7",
+          "costAll9": {
+            "dao_origin": 350,
+            "primal_source": 4,
+            "time_crystal": 2,
+            "karma_shard": 2,
+            "void_essence": 4,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "level": "D8",
+          "costAll9": {
+            "dao_origin": 500,
+            "primal_source": 4,
+            "time_crystal": 2,
+            "karma_shard": 2,
+            "void_essence": 4,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "level": "D9",
+          "costAll9": {
+            "dao_origin": 750,
+            "primal_source": 6,
+            "time_crystal": 6,
+            "karma_shard": 6,
+            "void_essence": 6,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 5000
+          }
+        },
+        {
+          "level": "D10",
+          "costAll9": {
+            "dao_origin": 1200,
+            "primal_source": 16,
+            "time_crystal": 2,
+            "karma_shard": 2,
+            "void_essence": 6,
+            "true_self_mark": 4,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 5000
+          }
+        }
+      ]
+    },
+    "03_fusions_36basic_12adv": {
+      "basicCount": 36,
+      "advancedCount": 12,
+      "worldHeartAdvancedIds": [
+        "FUS-A03",
+        "FUS-A04",
+        "FUS-A05",
+        "FUS-A06",
+        "FUS-A07",
+        "FUS-A08"
+      ],
+      "rows": [
+        {
+          "fusionId": "FUS-B01",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B01",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 2,
+            "karma_shard": 2,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "fusionId": "FUS-B01",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 3,
+            "time_crystal": 3,
+            "karma_shard": 3,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        },
+        {
+          "fusionId": "FUS-B02",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B02",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "fusionId": "FUS-B02",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 3,
+            "time_crystal": 2,
+            "karma_shard": 2,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        },
+        {
+          "fusionId": "FUS-B03",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B03",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "fusionId": "FUS-B03",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 3,
+            "time_crystal": 2,
+            "karma_shard": 1,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        },
+        {
+          "fusionId": "FUS-B04",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B04",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "fusionId": "FUS-B04",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 3,
+            "time_crystal": 1,
+            "karma_shard": 2,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        },
+        {
+          "fusionId": "FUS-B05",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B05",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "fusionId": "FUS-B05",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 3,
+            "time_crystal": 1,
+            "karma_shard": 2,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        },
+        {
+          "fusionId": "FUS-B06",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B06",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "fusionId": "FUS-B06",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 3,
+            "time_crystal": 2,
+            "karma_shard": 1,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        },
+        {
+          "fusionId": "FUS-B07",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B07",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "fusionId": "FUS-B07",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 3,
+            "time_crystal": 2,
+            "karma_shard": 2,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        },
+        {
+          "fusionId": "FUS-B08",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B08",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "fusionId": "FUS-B08",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 3,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        },
+        {
+          "fusionId": "FUS-B09",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B09",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B09",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B10",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B10",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B10",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 2,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B11",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B11",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B11",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 2,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B12",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B12",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B12",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 2,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B13",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B13",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B13",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 2,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B14",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B14",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B14",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B15",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B15",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "fusionId": "FUS-B15",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 3,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        },
+        {
+          "fusionId": "FUS-B16",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B16",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B16",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 2,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B17",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B17",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B17",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 2,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B18",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B18",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B18",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 2,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B19",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B19",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B19",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 2,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B20",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B20",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B20",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B21",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B21",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "fusionId": "FUS-B21",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 3,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        },
+        {
+          "fusionId": "FUS-B22",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B22",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B22",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 2,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B23",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B23",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B23",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 2,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B24",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B24",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B24",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 2,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B25",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B25",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B25",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 2,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B26",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B26",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "fusionId": "FUS-B26",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 3,
+            "time_crystal": 2,
+            "karma_shard": 1,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        },
+        {
+          "fusionId": "FUS-B27",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B27",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B27",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 2,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B28",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 1,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B28",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B28",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 2,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B29",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B29",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B29",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 2,
+            "void_essence": 2,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B30",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B30",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "fusionId": "FUS-B30",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 3,
+            "time_crystal": 1,
+            "karma_shard": 2,
+            "void_essence": 3,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        },
+        {
+          "fusionId": "FUS-B31",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B31",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B31",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 2,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B32",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B32",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B32",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 2,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B33",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 1,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B33",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B33",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 2,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B34",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B34",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B34",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B35",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B35",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B35",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-B36",
+          "fusionType": "BASIC",
+          "tier": "T1",
+          "costAll9": {
+            "dao_origin": 80,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "fusionId": "FUS-B36",
+          "fusionType": "BASIC",
+          "tier": "T2",
+          "costAll9": {
+            "dao_origin": 160,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "fusionId": "FUS-B36",
+          "fusionType": "BASIC",
+          "tier": "T3",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "fusionId": "FUS-A01",
+          "fusionType": "ADVANCED",
+          "tier": "ADV",
+          "costAll9": {
+            "dao_origin": 500,
+            "primal_source": 9,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 9,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 1,
+            "copper": 5500
+          }
+        },
+        {
+          "fusionId": "FUS-A02",
+          "fusionType": "ADVANCED",
+          "tier": "ADV",
+          "costAll9": {
+            "dao_origin": 500,
+            "primal_source": 9,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 9,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 1,
+            "copper": 5500
+          }
+        },
+        {
+          "fusionId": "FUS-A03",
+          "fusionType": "ADVANCED",
+          "tier": "ADV",
+          "costAll9": {
+            "dao_origin": 500,
+            "primal_source": 9,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 9,
+            "true_self_mark": 3,
+            "world_heart": 1,
+            "transcend_mark": 1,
+            "copper": 5500
+          }
+        },
+        {
+          "fusionId": "FUS-A04",
+          "fusionType": "ADVANCED",
+          "tier": "ADV",
+          "costAll9": {
+            "dao_origin": 500,
+            "primal_source": 9,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 9,
+            "true_self_mark": 3,
+            "world_heart": 1,
+            "transcend_mark": 1,
+            "copper": 5500
+          }
+        },
+        {
+          "fusionId": "FUS-A05",
+          "fusionType": "ADVANCED",
+          "tier": "ADV",
+          "costAll9": {
+            "dao_origin": 500,
+            "primal_source": 9,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 9,
+            "true_self_mark": 3,
+            "world_heart": 1,
+            "transcend_mark": 1,
+            "copper": 5500
+          }
+        },
+        {
+          "fusionId": "FUS-A06",
+          "fusionType": "ADVANCED",
+          "tier": "ADV",
+          "costAll9": {
+            "dao_origin": 500,
+            "primal_source": 9,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 9,
+            "true_self_mark": 3,
+            "world_heart": 1,
+            "transcend_mark": 1,
+            "copper": 5500
+          }
+        },
+        {
+          "fusionId": "FUS-A07",
+          "fusionType": "ADVANCED",
+          "tier": "ADV",
+          "costAll9": {
+            "dao_origin": 500,
+            "primal_source": 9,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 9,
+            "true_self_mark": 3,
+            "world_heart": 1,
+            "transcend_mark": 1,
+            "copper": 5500
+          }
+        },
+        {
+          "fusionId": "FUS-A08",
+          "fusionType": "ADVANCED",
+          "tier": "ADV",
+          "costAll9": {
+            "dao_origin": 500,
+            "primal_source": 9,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 9,
+            "true_self_mark": 3,
+            "world_heart": 1,
+            "transcend_mark": 1,
+            "copper": 5500
+          }
+        },
+        {
+          "fusionId": "FUS-A09",
+          "fusionType": "ADVANCED",
+          "tier": "ADV",
+          "costAll9": {
+            "dao_origin": 500,
+            "primal_source": 9,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 9,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 1,
+            "copper": 5500
+          }
+        },
+        {
+          "fusionId": "FUS-A10",
+          "fusionType": "ADVANCED",
+          "tier": "ADV",
+          "costAll9": {
+            "dao_origin": 500,
+            "primal_source": 9,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 9,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 1,
+            "copper": 5500
+          }
+        },
+        {
+          "fusionId": "FUS-A11",
+          "fusionType": "ADVANCED",
+          "tier": "ADV",
+          "costAll9": {
+            "dao_origin": 500,
+            "primal_source": 9,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 9,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 1,
+            "copper": 5500
+          }
+        },
+        {
+          "fusionId": "FUS-A12",
+          "fusionType": "ADVANCED",
+          "tier": "ADV",
+          "costAll9": {
+            "dao_origin": 500,
+            "primal_source": 9,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 9,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 1,
+            "copper": 5500
+          }
+        }
+      ]
+    },
+    "04_authorities_7x_A1_A5": {
+      "a1ToA4PerAuthority": [
+        {
+          "level": "A1",
+          "costAll9": {
+            "dao_origin": 0,
+            "primal_source": 0,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 0
+          }
+        },
+        {
+          "level": "A2",
+          "costAll9": {
+            "dao_origin": 100,
+            "primal_source": 1,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 1,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 500
+          }
+        },
+        {
+          "level": "A3",
+          "costAll9": {
+            "dao_origin": 200,
+            "primal_source": 2,
+            "time_crystal": 1,
+            "karma_shard": 1,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "level": "A4",
+          "costAll9": {
+            "dao_origin": 400,
+            "primal_source": 3,
+            "time_crystal": 3,
+            "karma_shard": 3,
+            "void_essence": 3,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2500
+          }
+        }
+      ],
+      "a5ByAuthorityId": [
+        {
+          "authorityId": "AUTH-01",
+          "name": "斩道",
+          "d15TranscendMark": 3,
+          "costAll9": {
+            "dao_origin": 800,
+            "primal_source": 10,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 10,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 8000
+          }
+        },
+        {
+          "authorityId": "AUTH-02",
+          "name": "断因",
+          "d15TranscendMark": 3,
+          "costAll9": {
+            "dao_origin": 800,
+            "primal_source": 10,
+            "time_crystal": 0,
+            "karma_shard": 15,
+            "void_essence": 0,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 8000
+          }
+        },
+        {
+          "authorityId": "AUTH-03",
+          "name": "逆岁",
+          "d15TranscendMark": 3,
+          "costAll9": {
+            "dao_origin": 850,
+            "primal_source": 10,
+            "time_crystal": 20,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 8500
+          }
+        },
+        {
+          "authorityId": "AUTH-04",
+          "name": "破命",
+          "d15TranscendMark": 3,
+          "costAll9": {
+            "dao_origin": 850,
+            "primal_source": 10,
+            "time_crystal": 0,
+            "karma_shard": 15,
+            "void_essence": 5,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 8500
+          }
+        },
+        {
+          "authorityId": "AUTH-05",
+          "name": "离世",
+          "d15TranscendMark": 3,
+          "costAll9": {
+            "dao_origin": 850,
+            "primal_source": 10,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 15,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 8500
+          }
+        },
+        {
+          "authorityId": "AUTH-06",
+          "name": "寂灭",
+          "d15TranscendMark": 3,
+          "costAll9": {
+            "dao_origin": 950,
+            "primal_source": 10,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 20,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 9500
+          }
+        },
+        {
+          "authorityId": "AUTH-07",
+          "name": "归真",
+          "d15TranscendMark": 3,
+          "costAll9": {
+            "dao_origin": 900,
+            "primal_source": 10,
+            "time_crystal": 10,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 2,
+            "world_heart": 0,
+            "transcend_mark": 3,
+            "copper": 9000
+          }
+        }
+      ]
+    },
+    "05_authority_unify_cert": {
+      "actionId": "C_AUTH_UNIFY_CERT",
+      "stageGate": "T12_PRE_Q11",
+      "costAll9": {
+        "dao_origin": 0,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 14,
+        "copper": 0
+      }
+    },
+    "06_domains_3x_L1_L5": {
+      "domainIds": [
+        "DOM-01",
+        "DOM-02",
+        "DOM-03"
+      ],
+      "perDomainLevels": [
+        {
+          "level": "L1",
+          "costAll9": {
+            "dao_origin": 200,
+            "primal_source": 2,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 2,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "level": "L2",
+          "costAll9": {
+            "dao_origin": 400,
+            "primal_source": 4,
+            "time_crystal": 2,
+            "karma_shard": 2,
+            "void_essence": 4,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 3000
+          }
+        },
+        {
+          "level": "L3",
+          "costAll9": {
+            "dao_origin": 600,
+            "primal_source": 6,
+            "time_crystal": 4,
+            "karma_shard": 4,
+            "void_essence": 6,
+            "true_self_mark": 1,
+            "world_heart": 0,
+            "transcend_mark": 1,
+            "copper": 5000
+          }
+        },
+        {
+          "level": "L4",
+          "costAll9": {
+            "dao_origin": 800,
+            "primal_source": 8,
+            "time_crystal": 6,
+            "karma_shard": 6,
+            "void_essence": 8,
+            "true_self_mark": 2,
+            "world_heart": 1,
+            "transcend_mark": 1,
+            "copper": 7000
+          }
+        },
+        {
+          "level": "L5",
+          "costAll9": {
+            "dao_origin": 1000,
+            "primal_source": 10,
+            "time_crystal": 8,
+            "karma_shard": 8,
+            "void_essence": 10,
+            "true_self_mark": 4,
+            "world_heart": 1,
+            "transcend_mark": 2,
+            "copper": 9000
+          }
+        }
+      ]
+    },
+    "07_equipment_72_EQ_CAND_A": [
+      {
+        "equipmentId": "E001",
+        "tier": "E1",
+        "slot": "weapon",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 150,
+          "primal_source": 1,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "equipmentId": "E002",
+        "tier": "E1",
+        "slot": "top",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 150,
+          "primal_source": 1,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "equipmentId": "E003",
+        "tier": "E1",
+        "slot": "bottom",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 150,
+          "primal_source": 1,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "equipmentId": "E004",
+        "tier": "E1",
+        "slot": "helmet",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 150,
+          "primal_source": 1,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "equipmentId": "E005",
+        "tier": "E1",
+        "slot": "shoes",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 150,
+          "primal_source": 1,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "equipmentId": "E006",
+        "tier": "E1",
+        "slot": "gloves",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 150,
+          "primal_source": 1,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "equipmentId": "E007",
+        "tier": "E1",
+        "slot": "belt",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 150,
+          "primal_source": 1,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "equipmentId": "E008",
+        "tier": "E1",
+        "slot": "necklace",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 150,
+          "primal_source": 1,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "equipmentId": "E009",
+        "tier": "E1",
+        "slot": "cloak",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 150,
+          "primal_source": 1,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "equipmentId": "E010",
+        "tier": "E1",
+        "slot": "shoulder",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 150,
+          "primal_source": 1,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "equipmentId": "E011",
+        "tier": "E1",
+        "slot": "ring1..ring6",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 150,
+          "primal_source": 1,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "equipmentId": "E012",
+        "tier": "E1",
+        "slot": "eyewear",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 150,
+          "primal_source": 1,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "equipmentId": "E013",
+        "tier": "E2",
+        "slot": "medal",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E014",
+        "tier": "E2",
+        "slot": "weapon",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E015",
+        "tier": "E2",
+        "slot": "top",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E016",
+        "tier": "E2",
+        "slot": "bottom",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E017",
+        "tier": "E2",
+        "slot": "helmet",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E018",
+        "tier": "E2",
+        "slot": "shoes",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E019",
+        "tier": "E2",
+        "slot": "gloves",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E020",
+        "tier": "E2",
+        "slot": "belt",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E021",
+        "tier": "E2",
+        "slot": "necklace",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E022",
+        "tier": "E2",
+        "slot": "cloak",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E023",
+        "tier": "E2",
+        "slot": "shoulder",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E024",
+        "tier": "E2",
+        "slot": "earring",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E025",
+        "tier": "E2",
+        "slot": "eyewear",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E026",
+        "tier": "E2",
+        "slot": "medal",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E027",
+        "tier": "E2",
+        "slot": "weapon",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E028",
+        "tier": "E2",
+        "slot": "ring1..ring6",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E029",
+        "tier": "E2",
+        "slot": "ring1..ring6",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E030",
+        "tier": "E2",
+        "slot": "helmet",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 250,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "equipmentId": "E031",
+        "tier": "E3",
+        "slot": "shoes",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E032",
+        "tier": "E3",
+        "slot": "gloves",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E033",
+        "tier": "E3",
+        "slot": "belt",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E034",
+        "tier": "E3",
+        "slot": "necklace",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E035",
+        "tier": "E3",
+        "slot": "cloak",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E036",
+        "tier": "E3",
+        "slot": "shoulder",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E037",
+        "tier": "E3",
+        "slot": "earring",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E038",
+        "tier": "E3",
+        "slot": "eyewear",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E039",
+        "tier": "E3",
+        "slot": "medal",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E040",
+        "tier": "E3",
+        "slot": "weapon",
+        "graduationScope": "MAINLINE_4XE3",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E041",
+        "tier": "E3",
+        "slot": "top",
+        "graduationScope": "MAINLINE_4XE3",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E042",
+        "tier": "E3",
+        "slot": "bottom",
+        "graduationScope": "MAINLINE_4XE3",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E043",
+        "tier": "E3",
+        "slot": "helmet",
+        "graduationScope": "MAINLINE_4XE3",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E044",
+        "tier": "E3",
+        "slot": "shoes",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E045",
+        "tier": "E3",
+        "slot": "gloves",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E046",
+        "tier": "E3",
+        "slot": "ring1..ring6",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E047",
+        "tier": "E3",
+        "slot": "ring1..ring6",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E048",
+        "tier": "E3",
+        "slot": "cloak",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 3,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "equipmentId": "E049",
+        "tier": "E4",
+        "slot": "shoulder",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E050",
+        "tier": "E4",
+        "slot": "earring",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E051",
+        "tier": "E4",
+        "slot": "eyewear",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E052",
+        "tier": "E4",
+        "slot": "medal",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E053",
+        "tier": "E4",
+        "slot": "weapon",
+        "graduationScope": "MAINLINE_4XE4",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E054",
+        "tier": "E4",
+        "slot": "top",
+        "graduationScope": "MAINLINE_4XE4",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E055",
+        "tier": "E4",
+        "slot": "bottom",
+        "graduationScope": "MAINLINE_4XE4",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E056",
+        "tier": "E4",
+        "slot": "helmet",
+        "graduationScope": "MAINLINE_4XE4",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E057",
+        "tier": "E4",
+        "slot": "shoes",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E058",
+        "tier": "E4",
+        "slot": "gloves",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E059",
+        "tier": "E4",
+        "slot": "belt",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E060",
+        "tier": "E4",
+        "slot": "necklace",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E061",
+        "tier": "E4",
+        "slot": "ring1..ring6",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E062",
+        "tier": "E4",
+        "slot": "ring1..ring6",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E063",
+        "tier": "E4",
+        "slot": "earring",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 700,
+          "primal_source": 6,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "equipmentId": "E064",
+        "tier": "E5",
+        "slot": "eyewear",
+        "graduationScope": "DEEP_6XE5",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 1180,
+          "primal_source": 15,
+          "time_crystal": 5,
+          "karma_shard": 5,
+          "void_essence": 10,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 2,
+          "copper": 10500
+        }
+      },
+      {
+        "equipmentId": "E065",
+        "tier": "E5",
+        "slot": "medal",
+        "graduationScope": "DEEP_6XE5",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 1180,
+          "primal_source": 15,
+          "time_crystal": 5,
+          "karma_shard": 5,
+          "void_essence": 10,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 2,
+          "copper": 10500
+        }
+      },
+      {
+        "equipmentId": "E066",
+        "tier": "E5",
+        "slot": "weapon",
+        "graduationScope": "DEEP_6XE5",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 1180,
+          "primal_source": 15,
+          "time_crystal": 5,
+          "karma_shard": 5,
+          "void_essence": 10,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 2,
+          "copper": 11000
+        }
+      },
+      {
+        "equipmentId": "E067",
+        "tier": "E5",
+        "slot": "top",
+        "graduationScope": "DEEP_6XE5",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 1180,
+          "primal_source": 15,
+          "time_crystal": 5,
+          "karma_shard": 5,
+          "void_essence": 10,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 2,
+          "copper": 11000
+        }
+      },
+      {
+        "equipmentId": "E068",
+        "tier": "E5",
+        "slot": "bottom",
+        "graduationScope": "DEEP_6XE5",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 1180,
+          "primal_source": 15,
+          "time_crystal": 5,
+          "karma_shard": 5,
+          "void_essence": 10,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 2,
+          "copper": 11000
+        }
+      },
+      {
+        "equipmentId": "E069",
+        "tier": "E5",
+        "slot": "ring1..ring6",
+        "graduationScope": "DEEP_6XE5",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 1180,
+          "primal_source": 15,
+          "time_crystal": 5,
+          "karma_shard": 5,
+          "void_essence": 10,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 2,
+          "copper": 11000
+        }
+      },
+      {
+        "equipmentId": "E070",
+        "tier": "E5",
+        "slot": "shoes",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 1180,
+          "primal_source": 15,
+          "time_crystal": 5,
+          "karma_shard": 5,
+          "void_essence": 10,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 2,
+          "copper": 10500
+        }
+      },
+      {
+        "equipmentId": "E071",
+        "tier": "E5",
+        "slot": "gloves",
+        "graduationScope": "FULL_COLLECTION_REM",
+        "freeUnlock": false,
+        "costAll9": {
+          "dao_origin": 1180,
+          "primal_source": 15,
+          "time_crystal": 5,
+          "karma_shard": 5,
+          "void_essence": 10,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 2,
+          "copper": 10500
+        }
+      },
+      {
+        "equipmentId": "E072",
+        "tier": "E5",
+        "slot": "belt",
+        "graduationScope": "FREE_FB01_FIRST_CLEAR",
+        "freeUnlock": true,
+        "costAll9": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        }
+      }
+    ],
+    "08_techniques_36x_5levels": {
+      "levelCount": 5,
+      "levelLabels": [
+        "L1_入门",
+        "L2_初悟",
+        "L3_小成",
+        "L4_大成",
+        "L5_化境"
+      ],
+      "sourceCsv": "03-techniques-real-5level-costs.csv",
+      "totalRows": 180,
+      "totalCostAll9": {
+        "dao_origin": 40500,
+        "primal_source": 360,
+        "time_crystal": 120,
+        "karma_shard": 120,
+        "void_essence": 240,
+        "true_self_mark": 48,
+        "world_heart": 6,
+        "transcend_mark": 12,
+        "copper": 240000
+      }
+    },
+    "09_skills_27x_10levels": {
+      "levelCount": 10,
+      "levelLabels": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10"
+      ],
+      "sourceCsv": "04-skills-real-10level-costs.csv",
+      "totalRows": 270,
+      "totalCostAll9": {
+        "dao_origin": 15750,
+        "primal_source": 180,
+        "time_crystal": 90,
+        "karma_shard": 90,
+        "void_essence": 180,
+        "true_self_mark": 27,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 110000
+      }
+    },
+    "10_steles_13x_L1_L4": [
+      {
+        "steleId": "ST-01",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 40,
+          "primal_source": 1,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 400
+        }
+      },
+      {
+        "steleId": "ST-01",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 600
+        }
+      },
+      {
+        "steleId": "ST-01",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 4,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "steleId": "ST-01",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 8,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "steleId": "ST-02",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 40,
+          "primal_source": 1,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 400
+        }
+      },
+      {
+        "steleId": "ST-02",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 600
+        }
+      },
+      {
+        "steleId": "ST-02",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 4,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "steleId": "ST-02",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 8,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "steleId": "ST-03",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 40,
+          "primal_source": 1,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 400
+        }
+      },
+      {
+        "steleId": "ST-03",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 600
+        }
+      },
+      {
+        "steleId": "ST-03",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 4,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "steleId": "ST-03",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 8,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "steleId": "ST-04",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 40,
+          "primal_source": 1,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 400
+        }
+      },
+      {
+        "steleId": "ST-04",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 600
+        }
+      },
+      {
+        "steleId": "ST-04",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 4,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "steleId": "ST-04",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 8,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "steleId": "ST-05",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 40,
+          "primal_source": 1,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 400
+        }
+      },
+      {
+        "steleId": "ST-05",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 600
+        }
+      },
+      {
+        "steleId": "ST-05",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 4,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "steleId": "ST-05",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 8,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "steleId": "ST-06",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 40,
+          "primal_source": 1,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 400
+        }
+      },
+      {
+        "steleId": "ST-06",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 600
+        }
+      },
+      {
+        "steleId": "ST-06",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 4,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "steleId": "ST-06",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 8,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "steleId": "ST-07",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 40,
+          "primal_source": 1,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 400
+        }
+      },
+      {
+        "steleId": "ST-07",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 600
+        }
+      },
+      {
+        "steleId": "ST-07",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 4,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "steleId": "ST-07",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 8,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "steleId": "ST-08",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 40,
+          "primal_source": 1,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 400
+        }
+      },
+      {
+        "steleId": "ST-08",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 600
+        }
+      },
+      {
+        "steleId": "ST-08",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 4,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "steleId": "ST-08",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 8,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "steleId": "ST-09",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 40,
+          "primal_source": 1,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 400
+        }
+      },
+      {
+        "steleId": "ST-09",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 600
+        }
+      },
+      {
+        "steleId": "ST-09",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 4,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "steleId": "ST-09",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 8,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "steleId": "ST-10",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 40,
+          "primal_source": 1,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 400
+        }
+      },
+      {
+        "steleId": "ST-10",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 600
+        }
+      },
+      {
+        "steleId": "ST-10",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 4,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "steleId": "ST-10",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 8,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "steleId": "ST-11",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 40,
+          "primal_source": 1,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 400
+        }
+      },
+      {
+        "steleId": "ST-11",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 600
+        }
+      },
+      {
+        "steleId": "ST-11",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 4,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "steleId": "ST-11",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 8,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "steleId": "ST-12",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 40,
+          "primal_source": 1,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 400
+        }
+      },
+      {
+        "steleId": "ST-12",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 600
+        }
+      },
+      {
+        "steleId": "ST-12",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 4,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "steleId": "ST-12",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 8,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "steleId": "ST-13",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 40,
+          "primal_source": 1,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 1,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 400
+        }
+      },
+      {
+        "steleId": "ST-13",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 600
+        }
+      },
+      {
+        "steleId": "ST-13",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 4,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "steleId": "ST-13",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 8,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      }
+    ],
+    "11_anchors_4x_L1_L5": [
+      {
+        "anchorId": "ANCHOR-01",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 60,
+          "primal_source": 1,
+          "time_crystal": 2,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "anchorId": "ANCHOR-01",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 100,
+          "primal_source": 2,
+          "time_crystal": 4,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "anchorId": "ANCHOR-01",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 160,
+          "primal_source": 3,
+          "time_crystal": 6,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "anchorId": "ANCHOR-01",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 240,
+          "primal_source": 5,
+          "time_crystal": 8,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "anchorId": "ANCHOR-01",
+        "level": "L5",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 340,
+          "primal_source": 7,
+          "time_crystal": 12,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 3,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 4500
+        }
+      },
+      {
+        "anchorId": "ANCHOR-02",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 80,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 3,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "anchorId": "ANCHOR-02",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 140,
+          "primal_source": 3,
+          "time_crystal": 0,
+          "karma_shard": 5,
+          "void_essence": 0,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "anchorId": "ANCHOR-02",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 200,
+          "primal_source": 4,
+          "time_crystal": 0,
+          "karma_shard": 8,
+          "void_essence": 0,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2500
+        }
+      },
+      {
+        "anchorId": "ANCHOR-02",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 280,
+          "primal_source": 6,
+          "time_crystal": 0,
+          "karma_shard": 12,
+          "void_essence": 0,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3500
+        }
+      },
+      {
+        "anchorId": "ANCHOR-02",
+        "level": "L5",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 400,
+          "primal_source": 8,
+          "time_crystal": 0,
+          "karma_shard": 16,
+          "void_essence": 0,
+          "true_self_mark": 3,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 5000
+        }
+      },
+      {
+        "anchorId": "ANCHOR-03",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 120,
+          "primal_source": 2,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 5,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "anchorId": "ANCHOR-03",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 200,
+          "primal_source": 3,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 8,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "anchorId": "ANCHOR-03",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 300,
+          "primal_source": 5,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 12,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "anchorId": "ANCHOR-03",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 420,
+          "primal_source": 7,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 18,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "anchorId": "ANCHOR-03",
+        "level": "L5",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 560,
+          "primal_source": 10,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 24,
+          "true_self_mark": 3,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 6000
+        }
+      },
+      {
+        "anchorId": "ANCHOR-04",
+        "level": "L1",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 200,
+          "primal_source": 3,
+          "time_crystal": 4,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 1500
+        }
+      },
+      {
+        "anchorId": "ANCHOR-04",
+        "level": "L2",
+        "bucket": "HIDDEN_REQUIRED_C_HID_BRANCH",
+        "costAll9": {
+          "dao_origin": 320,
+          "primal_source": 5,
+          "time_crystal": 4,
+          "karma_shard": 3,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 2000
+        }
+      },
+      {
+        "anchorId": "ANCHOR-04",
+        "level": "L3",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 460,
+          "primal_source": 8,
+          "time_crystal": 4,
+          "karma_shard": 4,
+          "void_essence": 6,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3500
+        }
+      },
+      {
+        "anchorId": "ANCHOR-04",
+        "level": "L4",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 620,
+          "primal_source": 12,
+          "time_crystal": 6,
+          "karma_shard": 6,
+          "void_essence": 8,
+          "true_self_mark": 3,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 5000
+        }
+      },
+      {
+        "anchorId": "ANCHOR-04",
+        "level": "L5",
+        "bucket": "OPTIONAL_EXTRA_GROWTH",
+        "costAll9": {
+          "dao_origin": 800,
+          "primal_source": 16,
+          "time_crystal": 8,
+          "karma_shard": 8,
+          "void_essence": 12,
+          "true_self_mark": 4,
+          "world_heart": 1,
+          "transcend_mark": 2,
+          "copper": 7000
+        }
+      }
+    ],
+    "12_legacy_items_10_collection_base": {
+      "whitelistIds": [
+        "eq_v12_t2_samsara_purify_belt",
+        "eq_v12_t2_nether_account_ring",
+        "eq_v12_t3_primal_shatter_gauntlets",
+        "eq_v12_t3_celestial_origin_pendant",
+        "eq_v12_t3_void_step_greaves",
+        "eq_v12_c06_past_dao_crown",
+        "eq_v12_c06_present_dao_robe",
+        "eq_v12_c06_future_dao_boots",
+        "eq_v12_c06_wan_dao_origin_ring",
+        "eq_v12_c06_three_era_origin_pendant"
+      ],
+      "perItemH1ToH4": [
+        {
+          "tier": "H1",
+          "unlockStage": "T01",
+          "costAll9": {
+            "dao_origin": 100,
+            "primal_source": 2,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "tier": "H2",
+          "unlockStage": "T05",
+          "costAll9": {
+            "dao_origin": 300,
+            "primal_source": 3,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 2000
+          }
+        },
+        {
+          "tier": "H3",
+          "unlockStage": "T10",
+          "costAll9": {
+            "dao_origin": 600,
+            "primal_source": 4,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 4000
+          }
+        },
+        {
+          "tier": "H4",
+          "unlockStage": "T12",
+          "costAll9": {
+            "dao_origin": 1200,
+            "primal_source": 6,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 10000
+          }
+        }
+      ]
+    },
+    "13_resonance_slots_5_permanent": [
+      {
+        "slotId": "RES_SLOT_1",
+        "slotIndex": 1,
+        "costAll9": {
+          "dao_origin": 0,
+          "primal_source": 3,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "slotId": "RES_SLOT_2",
+        "slotIndex": 2,
+        "costAll9": {
+          "dao_origin": 0,
+          "primal_source": 3,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "slotId": "RES_SLOT_3",
+        "slotIndex": 3,
+        "costAll9": {
+          "dao_origin": 0,
+          "primal_source": 3,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "slotId": "RES_SLOT_4",
+        "slotIndex": 4,
+        "costAll9": {
+          "dao_origin": 0,
+          "primal_source": 3,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      },
+      {
+        "slotId": "RES_SLOT_5",
+        "slotIndex": 5,
+        "costAll9": {
+          "dao_origin": 0,
+          "primal_source": 3,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 1000
+        }
+      }
+    ],
+    "14_worlds_6_startup_and_dev_D122": [
+      {
+        "worldId": "RW01",
+        "devSteps25CostAll9": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "startupCostAll9": {
+          "dao_origin": 600,
+          "primal_source": 20,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 15000
+        }
+      },
+      {
+        "worldId": "RW02",
+        "devSteps25CostAll9": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "startupCostAll9": {
+          "dao_origin": 800,
+          "primal_source": 30,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 100,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 10000
+        }
+      },
+      {
+        "worldId": "RW03",
+        "devSteps25CostAll9": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "startupCostAll9": {
+          "dao_origin": 1000,
+          "primal_source": 40,
+          "time_crystal": 80,
+          "karma_shard": 120,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 12000
+        }
+      },
+      {
+        "worldId": "RW04",
+        "devSteps25CostAll9": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "startupCostAll9": {
+          "dao_origin": 1200,
+          "primal_source": 50,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 15,
+          "world_heart": 1,
+          "transcend_mark": 0,
+          "copper": 13000
+        }
+      },
+      {
+        "worldId": "RW05",
+        "devSteps25CostAll9": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "startupCostAll9": {
+          "dao_origin": 1500,
+          "primal_source": 60,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 150,
+          "true_self_mark": 0,
+          "world_heart": 2,
+          "transcend_mark": 0,
+          "copper": 18000
+        }
+      },
+      {
+        "worldId": "RW06",
+        "devSteps25CostAll9": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "startupCostAll9": {
+          "dao_origin": 2500,
+          "primal_source": 100,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 25,
+          "world_heart": 4,
+          "transcend_mark": 8,
+          "copper": 27000
+        }
+      }
+    ],
+    "15_worlds_6_evo_54rows_D123": [
+      {
+        "worldId": "RW01",
+        "targetWl": "WL2",
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 10,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "worldId": "RW01",
+        "targetWl": "WL3",
+        "costAll9": {
+          "dao_origin": 450,
+          "primal_source": 12,
+          "time_crystal": 2,
+          "karma_shard": 2,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "worldId": "RW01",
+        "targetWl": "WL4",
+        "costAll9": {
+          "dao_origin": 600,
+          "primal_source": 16,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 6000
+        }
+      },
+      {
+        "worldId": "RW01",
+        "targetWl": "WL5",
+        "costAll9": {
+          "dao_origin": 750,
+          "primal_source": 18,
+          "time_crystal": 5,
+          "karma_shard": 5,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 7000
+        }
+      },
+      {
+        "worldId": "RW01",
+        "targetWl": "WL6",
+        "costAll9": {
+          "dao_origin": 950,
+          "primal_source": 26,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "worldId": "RW01",
+        "targetWl": "WL7",
+        "costAll9": {
+          "dao_origin": 1250,
+          "primal_source": 34,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 5,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3500
+        }
+      },
+      {
+        "worldId": "RW01",
+        "targetWl": "WL8",
+        "costAll9": {
+          "dao_origin": 1600,
+          "primal_source": 42,
+          "time_crystal": 1,
+          "karma_shard": 2,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 4000
+        }
+      },
+      {
+        "worldId": "RW01",
+        "targetWl": "WL9",
+        "costAll9": {
+          "dao_origin": 2000,
+          "primal_source": 50,
+          "time_crystal": 1,
+          "karma_shard": 3,
+          "void_essence": 7,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4500
+        }
+      },
+      {
+        "worldId": "RW01",
+        "targetWl": "WL10",
+        "costAll9": {
+          "dao_origin": 2450,
+          "primal_source": 62,
+          "time_crystal": 2,
+          "karma_shard": 3,
+          "void_essence": 8,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 5000
+        }
+      },
+      {
+        "worldId": "RW02",
+        "targetWl": "WL2",
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 10,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "worldId": "RW02",
+        "targetWl": "WL3",
+        "costAll9": {
+          "dao_origin": 450,
+          "primal_source": 12,
+          "time_crystal": 1,
+          "karma_shard": 2,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "worldId": "RW02",
+        "targetWl": "WL4",
+        "costAll9": {
+          "dao_origin": 600,
+          "primal_source": 16,
+          "time_crystal": 2,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 6000
+        }
+      },
+      {
+        "worldId": "RW02",
+        "targetWl": "WL5",
+        "costAll9": {
+          "dao_origin": 750,
+          "primal_source": 18,
+          "time_crystal": 2,
+          "karma_shard": 5,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 7000
+        }
+      },
+      {
+        "worldId": "RW02",
+        "targetWl": "WL6",
+        "costAll9": {
+          "dao_origin": 950,
+          "primal_source": 26,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "worldId": "RW02",
+        "targetWl": "WL7",
+        "costAll9": {
+          "dao_origin": 1250,
+          "primal_source": 34,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 5,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3500
+        }
+      },
+      {
+        "worldId": "RW02",
+        "targetWl": "WL8",
+        "costAll9": {
+          "dao_origin": 1600,
+          "primal_source": 42,
+          "time_crystal": 1,
+          "karma_shard": 2,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 4000
+        }
+      },
+      {
+        "worldId": "RW02",
+        "targetWl": "WL9",
+        "costAll9": {
+          "dao_origin": 2000,
+          "primal_source": 50,
+          "time_crystal": 1,
+          "karma_shard": 3,
+          "void_essence": 7,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4500
+        }
+      },
+      {
+        "worldId": "RW02",
+        "targetWl": "WL10",
+        "costAll9": {
+          "dao_origin": 2450,
+          "primal_source": 62,
+          "time_crystal": 2,
+          "karma_shard": 3,
+          "void_essence": 8,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 5000
+        }
+      },
+      {
+        "worldId": "RW03",
+        "targetWl": "WL2",
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 10,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "worldId": "RW03",
+        "targetWl": "WL3",
+        "costAll9": {
+          "dao_origin": 450,
+          "primal_source": 12,
+          "time_crystal": 1,
+          "karma_shard": 2,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "worldId": "RW03",
+        "targetWl": "WL4",
+        "costAll9": {
+          "dao_origin": 600,
+          "primal_source": 16,
+          "time_crystal": 2,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 6000
+        }
+      },
+      {
+        "worldId": "RW03",
+        "targetWl": "WL5",
+        "costAll9": {
+          "dao_origin": 750,
+          "primal_source": 18,
+          "time_crystal": 2,
+          "karma_shard": 5,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 7000
+        }
+      },
+      {
+        "worldId": "RW03",
+        "targetWl": "WL6",
+        "costAll9": {
+          "dao_origin": 950,
+          "primal_source": 26,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "worldId": "RW03",
+        "targetWl": "WL7",
+        "costAll9": {
+          "dao_origin": 1250,
+          "primal_source": 34,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 5,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3500
+        }
+      },
+      {
+        "worldId": "RW03",
+        "targetWl": "WL8",
+        "costAll9": {
+          "dao_origin": 1600,
+          "primal_source": 42,
+          "time_crystal": 1,
+          "karma_shard": 2,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 4000
+        }
+      },
+      {
+        "worldId": "RW03",
+        "targetWl": "WL9",
+        "costAll9": {
+          "dao_origin": 2000,
+          "primal_source": 50,
+          "time_crystal": 1,
+          "karma_shard": 3,
+          "void_essence": 7,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4500
+        }
+      },
+      {
+        "worldId": "RW03",
+        "targetWl": "WL10",
+        "costAll9": {
+          "dao_origin": 2450,
+          "primal_source": 62,
+          "time_crystal": 2,
+          "karma_shard": 3,
+          "void_essence": 8,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 5000
+        }
+      },
+      {
+        "worldId": "RW04",
+        "targetWl": "WL2",
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 10,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "worldId": "RW04",
+        "targetWl": "WL3",
+        "costAll9": {
+          "dao_origin": 450,
+          "primal_source": 12,
+          "time_crystal": 1,
+          "karma_shard": 2,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "worldId": "RW04",
+        "targetWl": "WL4",
+        "costAll9": {
+          "dao_origin": 600,
+          "primal_source": 16,
+          "time_crystal": 2,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 6000
+        }
+      },
+      {
+        "worldId": "RW04",
+        "targetWl": "WL5",
+        "costAll9": {
+          "dao_origin": 750,
+          "primal_source": 18,
+          "time_crystal": 2,
+          "karma_shard": 5,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 7000
+        }
+      },
+      {
+        "worldId": "RW04",
+        "targetWl": "WL6",
+        "costAll9": {
+          "dao_origin": 950,
+          "primal_source": 26,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 4,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "worldId": "RW04",
+        "targetWl": "WL7",
+        "costAll9": {
+          "dao_origin": 1250,
+          "primal_source": 34,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 5,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3500
+        }
+      },
+      {
+        "worldId": "RW04",
+        "targetWl": "WL8",
+        "costAll9": {
+          "dao_origin": 1600,
+          "primal_source": 42,
+          "time_crystal": 1,
+          "karma_shard": 2,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 4000
+        }
+      },
+      {
+        "worldId": "RW04",
+        "targetWl": "WL9",
+        "costAll9": {
+          "dao_origin": 2000,
+          "primal_source": 50,
+          "time_crystal": 1,
+          "karma_shard": 3,
+          "void_essence": 7,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4500
+        }
+      },
+      {
+        "worldId": "RW04",
+        "targetWl": "WL10",
+        "costAll9": {
+          "dao_origin": 2450,
+          "primal_source": 62,
+          "time_crystal": 2,
+          "karma_shard": 3,
+          "void_essence": 8,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 5000
+        }
+      },
+      {
+        "worldId": "RW05",
+        "targetWl": "WL2",
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 10,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "worldId": "RW05",
+        "targetWl": "WL3",
+        "costAll9": {
+          "dao_origin": 450,
+          "primal_source": 12,
+          "time_crystal": 2,
+          "karma_shard": 2,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "worldId": "RW05",
+        "targetWl": "WL4",
+        "costAll9": {
+          "dao_origin": 600,
+          "primal_source": 16,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 6000
+        }
+      },
+      {
+        "worldId": "RW05",
+        "targetWl": "WL5",
+        "costAll9": {
+          "dao_origin": 750,
+          "primal_source": 18,
+          "time_crystal": 5,
+          "karma_shard": 5,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 7000
+        }
+      },
+      {
+        "worldId": "RW05",
+        "targetWl": "WL6",
+        "costAll9": {
+          "dao_origin": 950,
+          "primal_source": 26,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "worldId": "RW05",
+        "targetWl": "WL7",
+        "costAll9": {
+          "dao_origin": 1250,
+          "primal_source": 34,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 5,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3500
+        }
+      },
+      {
+        "worldId": "RW05",
+        "targetWl": "WL8",
+        "costAll9": {
+          "dao_origin": 1600,
+          "primal_source": 42,
+          "time_crystal": 1,
+          "karma_shard": 2,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 4000
+        }
+      },
+      {
+        "worldId": "RW05",
+        "targetWl": "WL9",
+        "costAll9": {
+          "dao_origin": 2000,
+          "primal_source": 50,
+          "time_crystal": 1,
+          "karma_shard": 3,
+          "void_essence": 7,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4500
+        }
+      },
+      {
+        "worldId": "RW05",
+        "targetWl": "WL10",
+        "costAll9": {
+          "dao_origin": 2450,
+          "primal_source": 62,
+          "time_crystal": 2,
+          "karma_shard": 3,
+          "void_essence": 8,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 5000
+        }
+      },
+      {
+        "worldId": "RW06",
+        "targetWl": "WL2",
+        "costAll9": {
+          "dao_origin": 350,
+          "primal_source": 10,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 2,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "worldId": "RW06",
+        "targetWl": "WL3",
+        "costAll9": {
+          "dao_origin": 450,
+          "primal_source": 12,
+          "time_crystal": 2,
+          "karma_shard": 2,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4000
+        }
+      },
+      {
+        "worldId": "RW06",
+        "targetWl": "WL4",
+        "costAll9": {
+          "dao_origin": 600,
+          "primal_source": 16,
+          "time_crystal": 3,
+          "karma_shard": 3,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 6000
+        }
+      },
+      {
+        "worldId": "RW06",
+        "targetWl": "WL5",
+        "costAll9": {
+          "dao_origin": 750,
+          "primal_source": 18,
+          "time_crystal": 5,
+          "karma_shard": 5,
+          "void_essence": 8,
+          "true_self_mark": 2,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 7000
+        }
+      },
+      {
+        "worldId": "RW06",
+        "targetWl": "WL6",
+        "costAll9": {
+          "dao_origin": 950,
+          "primal_source": 26,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 4,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3000
+        }
+      },
+      {
+        "worldId": "RW06",
+        "targetWl": "WL7",
+        "costAll9": {
+          "dao_origin": 1250,
+          "primal_source": 34,
+          "time_crystal": 1,
+          "karma_shard": 1,
+          "void_essence": 5,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 3500
+        }
+      },
+      {
+        "worldId": "RW06",
+        "targetWl": "WL8",
+        "costAll9": {
+          "dao_origin": 1600,
+          "primal_source": 42,
+          "time_crystal": 1,
+          "karma_shard": 2,
+          "void_essence": 6,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 1,
+          "copper": 4000
+        }
+      },
+      {
+        "worldId": "RW06",
+        "targetWl": "WL9",
+        "costAll9": {
+          "dao_origin": 2000,
+          "primal_source": 50,
+          "time_crystal": 1,
+          "karma_shard": 3,
+          "void_essence": 7,
+          "true_self_mark": 1,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 4500
+        }
+      },
+      {
+        "worldId": "RW06",
+        "targetWl": "WL10",
+        "costAll9": {
+          "dao_origin": 2450,
+          "primal_source": 62,
+          "time_crystal": 1,
+          "karma_shard": 3,
+          "void_essence": 8,
+          "true_self_mark": 1,
+          "world_heart": 1,
+          "transcend_mark": 1,
+          "copper": 5000
+        }
+      }
+    ],
+    "16_formal_free_systems": [
+      {
+        "id": "FREE_TECH_6_WORLD_EXCLUSIVE_UNLOCK_EQUIP",
+        "subsystem": "TECHNIQUE",
+        "note": "6 门世界专属功法（TECH-04/08/12/16/20/24）解锁与装备实付 0（修炼升阶 L1–L5 计入 36 门功法预算）"
+      },
+      {
+        "id": "FREE_EQUIP_E072_FB01_FIRST_CLEAR",
+        "subsystem": "EQUIPMENT",
+        "note": "E072 为 FB01 首通免费奖励，实付 0（估值 1180）"
+      },
+      {
+        "id": "FREE_AUTH_A1_UNLOCK",
+        "subsystem": "AUTHORITY",
+        "note": "七大权能 A1 解锁均为 0 消耗"
+      },
+      {
+        "id": "FREE_WORLD_DEV_25_STEPS_D122",
+        "subsystem": "WORLD_RECONSTRUCTION",
+        "note": "D122：6 世界 25 步发展行动（5 指标×5 步）0 重复扣费，仅在启动时按 D122 表一次性付费"
+      },
+      {
+        "id": "FREE_HIDDEN_MAPS_TRIALS_RESEARCH",
+        "subsystem": "HIDDEN_EXPLORATION",
+        "note": "8 隐藏地图、7 因果分支、6 真我试炼、9 大道试炼、三皇旧忆、原初核心研究均正式免费（0 货币消耗）"
+      }
+    ]
+  }
+}

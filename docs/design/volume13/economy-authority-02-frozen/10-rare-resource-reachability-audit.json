@@ -1,0 +1,114 @@
+{
+  "authorityVersion": "XIII-ECONOMY-AUTHORITY-02",
+  "gateId": "WP-06 / D181",
+  "classification": "THEORETICAL_ECONOMY_PROJECTION",
+  "productionRuntimeVerified": false,
+  "preEndgameMainline": {
+    "dependsOnPostEndgameWorlds": false,
+    "worldHeartPreT11Reachable": 12,
+    "worldHeartPreT12TotalReachable": 16,
+    "worldHeartMainlineMandatoryCost": 12,
+    "worldHeartPostT12Surplus": 4,
+    "transcendMarkPreT12Reachable": 40,
+    "transcendMarkMainlineMandatoryCost": 34,
+    "transcendMarkPostT12Surplus": 6
+  },
+  "postEndgameDeterministicOneTimeBeforeWorlds": {
+    "mainlineSurplus": {
+      "world_heart": 4,
+      "transcend_mark": 6
+    },
+    "transcendAllWorldsEnding": {
+      "world_heart": 0,
+      "transcend_mark": 4
+    },
+    "hiddenMapsAndBosses_H04_H07_H08": {
+      "world_heart": 2,
+      "transcend_mark": 10
+    },
+    "totalPoolBeforeWorlds": {
+      "world_heart": 6,
+      "transcend_mark": 20
+    }
+  },
+  "newHiddenDeltaAndD124ReserveAnalysis": {
+    "newHiddenIncrementalRareCost_HA": {
+      "world_heart": 3,
+      "transcend_mark": 4
+    },
+    "oldHiddenIncrementalRareCost_Frozen01": {
+      "world_heart": 4,
+      "transcend_mark": 8
+    },
+    "rw06StartupReserve": {
+      "world_heart": 4,
+      "transcend_mark": 8
+    },
+    "safePreRw06SpendableHeadroom": {
+      "world_heart": 2,
+      "transcend_mark": 12
+    },
+    "d124OrderingContract": [
+      "严禁强制要求 RW06 作为玩家重建的第 1 个世界（玩家可先启 RW01 等 0 稀有消耗世界）。",
+      "严禁在启动 RW06 前一刀切封锁全部隐藏成长：在 6 WH / 20 TM 一次性池下，扣除 RW06 保留线 4 WH / 8 TM 后，玩家在启动 RW06 前仍可合法支出最多 2 WH 与 12 TM（例如完整完成 C_HID_BRANCH、RW01、DOM-01 L1–L5 或 RES_SLOT_1 + DOM-01 L1–L4）。",
+      "仅当某笔非 RW06 支出会导致剩余 world_heart < 4 或 transcend_mark < 8（且 RW06 尚未启动）时，D124 软锁保护才拦截该单笔操作；例如在未启 RW06 前同时花光全部隐藏 3 WH 会使余额跌至 3 < 4，故会被精确拦截。"
+    ]
+  },
+  "passiveWorldSlotCap": 3,
+  "longTermProjections": {
+    "classification": "THEORETICAL_ECONOMY_PROJECTION",
+    "rw06DailyYields": {
+      "WL1_int": "1 WH + 1 TM / day",
+      "WL5_fractionalAcc": "1.4 WH + 1.4 TM / day (7 per 5 days)",
+      "WL10_int": "2 WH + 2 TM / day"
+    },
+    "deepGraduation": {
+      "totalRareDemand": {
+        "world_heart": 38,
+        "transcend_mark": 93
+      },
+      "deterministicOneTimeTotal": {
+        "world_heart": 18,
+        "transcend_mark": 54
+      },
+      "remainingRareFromWorlds": {
+        "world_heart": 20,
+        "transcend_mark": 39
+      },
+      "estimatedDaysAtWL1Int": 39,
+      "estimatedDaysAtWL5Avg": 28
+    },
+    "standardFullCollection": {
+      "totalRareDemand": {
+        "world_heart": 73,
+        "transcend_mark": 139
+      },
+      "deterministicOneTimeTotal": {
+        "world_heart": 18,
+        "transcend_mark": 54
+      },
+      "remainingRareFromWorlds": {
+        "world_heart": 55,
+        "transcend_mark": 85
+      },
+      "estimatedDaysAtWL1Int": 85,
+      "estimatedDaysAtWL5To10Avg": "49-61"
+    },
+    "standardFullPlusExtra": {
+      "totalRareDemand": {
+        "world_heart": 76,
+        "transcend_mark": 145
+      },
+      "deterministicOneTimeTotal": {
+        "world_heart": 18,
+        "transcend_mark": 54
+      },
+      "remainingRareFromWorlds": {
+        "world_heart": 58,
+        "transcend_mark": 91
+      },
+      "estimatedDaysAtWL1Int": 91,
+      "estimatedDaysAtWL5To10Avg": "52-65"
+    }
+  }
+}

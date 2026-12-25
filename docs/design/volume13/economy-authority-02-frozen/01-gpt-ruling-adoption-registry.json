@@ -1,0 +1,59 @@
+{
+  "authorityVersion": "XIII-ECONOMY-AUTHORITY-02",
+  "stage": "XIII-ECONOMY-AUTHORITY-02-FROZEN",
+  "gptVerdict": "DESIGN_DIRECTION_APPROVED_WITH_MANDATORY_FREEZE_GATES",
+  "authorizedScope": "ECONOMY_AUTHORITY_02_FROZEN_ONLY",
+  "parentBranch": "origin/design/xiii-economy-authority-02-numeric",
+  "parentCommit": "9166df3195aca31d3bd58661df7054f79f834658",
+  "parentTree": "55c4477e035f5110ee1495ce11e5e28434accf69",
+  "productionMainCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "resourceOrder": [
+    "dao_origin",
+    "primal_source",
+    "time_crystal",
+    "karma_shard",
+    "void_essence",
+    "true_self_mark",
+    "world_heart",
+    "transcend_mark",
+    "copper"
+  ],
+  "productionSourceModified": false,
+  "historicalFrozenAssetsOverwritten": false,
+  "adoptedRulings": [
+    {
+      "id": "CONF-01",
+      "decision": "ADOPTED",
+      "summary": "保留 GPT 大道 D1–D10 成本表，允许 D6->D7 与 D9->D10 岁月结晶/因果碎片非单调节点（锁定四档检查点）。"
+    },
+    {
+      "id": "CONF-02",
+      "decision": "ADOPTED_EQ_CAND_A_REJECTED_B",
+      "summary": "采纳 EQ-CAND-A（同阶同价、严格单调、E072实付0），拒绝 EQ-CAND-B。"
+    },
+    {
+      "id": "CONF-03",
+      "decision": "ADOPTED_H_A_REJECTED_B",
+      "summary": "采纳 H-A（C_HID_BRANCH 按真实必要项 13 碑 L1–L2 + 4 锚 L1–L2 = 2780/60/40/40/60/4/0/0/25000 冻结，拒绝编造收费的 H-B）。"
+    },
+    {
+      "id": "CONF-04",
+      "decision": "ADOPTED_OPTION_4A",
+      "summary": "采用主共鸣印记槽位分离制 Option 4A（10 件白名单按收藏价统一升华 + 5 个永久主共鸣槽位独立解锁，支持 0 费自由切换且硬限 <= 5 生效）。"
+    },
+    {
+      "id": "CONF-05",
+      "decision": "ADOPTED_D15_21TM",
+      "summary": "确认 C_DEEP_A5 正式超脱印记成本为 21（7×3），D15 裁决持续有效并取代历史 CSV 第 29 行的 14。"
+    }
+  ],
+  "authorizationFlags": {
+    "ProductionCorrectionAuthorized": false,
+    "WP03Authorized": false,
+    "D162_D164ResumeAuthorized": false,
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "FINAL02Authorized": false,
+    "ReleaseAuthorized": false
+  }
+}
