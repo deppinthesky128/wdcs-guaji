@@ -1,6 +1,6 @@
 {
   "stage": "Stage XIII-ECONOMY-RECONCILIATION-01-R1",
-  "generatedAt": "2026-12-25T06:54:46.054Z",
+  "generatedAt": "2026-12-25T07:13:26.788Z",
   "files": [
     {
       "path": "d195_anchor_billing_scope_audit.json",
@@ -46,6 +46,21 @@
       "path": "wp09_six_tier_54_values_zero_diff_reconciliation.json",
       "bytes": 1234,
       "sha256": "d6d23b54de56e6157d745548b024dd637e80724d9f1e00686422983876876031"
+    },
+    {
+      "path": "wp10_b33_b34_10round_3baselines_ab.csv",
+      "bytes": 3218,
+      "sha256": "b5c73f37fa2a1a1208cda55fa01c9be19283f520106faf7bda0e682f77b3d32a"
+    },
+    {
+      "path": "wp10_b33_b34_10round_3baselines_summary.json",
+      "bytes": 1912,
+      "sha256": "089a9136fac7d6013b0e81db8b270243c7d9556740982f1bb21362a441148fcf"
+    },
+    {
+      "path": "wp10_v9_legacy_attribution.json",
+      "bytes": 1961,
+      "sha256": "ec8d9a61ec997d38c2bc528df84e8eab38d8331fc423ece00ba5e61a0b5597fc"
     }
   ]
 }

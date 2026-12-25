@@ -1,0 +1,37 @@
+{
+  "parentCommit": "bac66f155d49c1ab4c211570bb41f6cb992bd530",
+  "attribution": [
+    {
+      "testFile": "src/game/stage18_3b3_5_r2_realm_breakthrough.test.ts",
+      "parentExitCode": 1,
+      "currentExitCode": 1,
+      "parentFailedTests": [
+        "✖ B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11 (25263.4898ms)",
+        "✖ failing tests:",
+        "✖ B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11 (25263.4898ms)"
+      ],
+      "currentFailedTests": [
+        "✖ B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11 (21754.4988ms)",
+        "✖ failing tests:",
+        "✖ B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11 (21754.4988ms)"
+      ],
+      "preExistingUpstreamFailure": true
+    },
+    {
+      "testFile": "src/game/stage18_7_r4_current_realm_breakthrough.test.ts",
+      "parentExitCode": 1,
+      "currentExitCode": 1,
+      "parentFailedTests": [
+        "✖ R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability (64.024ms)",
+        "✖ failing tests:",
+        "✖ R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability (64.024ms)"
+      ],
+      "currentFailedTests": [
+        "✖ R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability (65.7889ms)",
+        "✖ failing tests:",
+        "✖ R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability (65.7889ms)"
+      ],
+      "preExistingUpstreamFailure": true
+    }
+  ]
+}

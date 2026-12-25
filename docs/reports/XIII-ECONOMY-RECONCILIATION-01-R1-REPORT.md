@@ -37,3 +37,18 @@
 - **生产构建 (`vite build`)**: **PASS (exit 0, 3.58s)**
 - **WP-07 真实 Chromium 6 视口验真**: `ok=true`，覆盖 `1920x1080 / 1440x900 / 1280x800 / 768x1024 / 390x844 / 360x800`，控制台错误 `0`，页面异常 `0`，截图与报告归档于 `docs/audits/volume13/economy-reconciliation-01-r1/`（共 9 项文件纳入 `sha256_manifest.json`）。
 - **设计补充资产清单**: `docs/design/volume13/combat-progression-authority-01/` 共 undefined 项资产纳入 `sha256_manifest.json`。
+
+## 5. WP-10 三基线 10 轮同环境 B33/B34 性能对标与 V9 旧测试归因
+- **B33-PERF（10 轮交替）**：
+  - `main` (`cdd3e45d`): 9/10 pass, medianInternal `973.1761ms`, p95 `1140.0413ms`, maxUtil `0.4657`
+  - `parent` (`bac66f15`): 8/10 pass, medianInternal `979.38ms`, p95 `1230.0647ms`, maxUtil `0.5121`
+  - `current`: 8/10 pass, medianInternal `1051.3543ms`, p95 `1454.5257ms`, maxUtil `0.5426`
+- **B34-PERF（10 轮交替）**：
+  - `main` (`cdd3e45d`): 3/10 pass, medianInternal `258.3252ms`, p95 `515.091ms`, maxUtil `2.3833`
+  - `parent` (`bac66f15`): 2/10 pass, medianInternal `216.9212ms`, p95 `380.511ms`, maxUtil `1.8992`
+  - `current`: 9/10 pass, medianInternal `264.8966ms`, p95 `395.5794ms`, maxUtil `1.1671`
+- **V9/R27 历史旧测试同源性归因（`test:current-gates` / `npm test`）**：
+  - `stage18_3b3_5_r2_realm_breakthrough.test.ts` (`B35-R2-04`): 父提交 `bac66f15` exit=1，当前分支 exit=1（`preExistingUpstreamFailure=true`）
+  - `stage18_7_r4_current_realm_breakthrough.test.ts` (`R4-GATE-06`): 父提交 `bac66f15` exit=1，当前分支 exit=1（`preExistingUpstreamFailure=true`）
+  - 结论：两项均为父基线既有 V9 遗留失败，与本阶段 V13 经济权威整改零相关（0 回归）。
+- **审计包清单**：`docs/audits/volume13/economy-reconciliation-01-r1/` 共 12 项文件已全部纳入 `sha256_manifest.json`。

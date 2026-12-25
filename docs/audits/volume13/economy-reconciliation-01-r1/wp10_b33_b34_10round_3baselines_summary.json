@@ -1,0 +1,77 @@
+{
+  "stage": "Stage XIII-ECONOMY-RECONCILIATION-01-R1",
+  "gate": "WP-10 / B33-B34 10-Round Same-Env 3-Baseline A/B",
+  "baselines": [
+    {
+      "name": "main",
+      "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6"
+    },
+    {
+      "name": "parent",
+      "commit": "bac66f155d49c1ab4c211570bb41f6cb992bd530"
+    },
+    {
+      "name": "current",
+      "commit": "39d6d258c6b5a5f9ca27f848478b63bda1aeee33"
+    }
+  ],
+  "B33-PERF": {
+    "main": {
+      "rounds": 10,
+      "passCount": 9,
+      "medianInternalMs": 973.1761,
+      "p95InternalMs": 1140.0413,
+      "medianWallMs": 3039.894,
+      "p95WallMs": 5568.939,
+      "maxThresholdUtilization": 0.4657
+    },
+    "parent": {
+      "rounds": 10,
+      "passCount": 8,
+      "medianInternalMs": 979.38,
+      "p95InternalMs": 1230.0647,
+      "medianWallMs": 2386.1795,
+      "p95WallMs": 8669.698,
+      "maxThresholdUtilization": 0.5121
+    },
+    "current": {
+      "rounds": 10,
+      "passCount": 8,
+      "medianInternalMs": 1051.3543,
+      "p95InternalMs": 1454.5257,
+      "medianWallMs": 2945.474,
+      "p95WallMs": 17895.105,
+      "maxThresholdUtilization": 0.5426
+    }
+  },
+  "B34-PERF": {
+    "main": {
+      "rounds": 10,
+      "passCount": 3,
+      "medianInternalMs": 258.3252,
+      "p95InternalMs": 515.091,
+      "medianWallMs": 1822.4865,
+      "p95WallMs": 2724.229,
+      "maxThresholdUtilization": 2.3833
+    },
+    "parent": {
+      "rounds": 10,
+      "passCount": 2,
+      "medianInternalMs": 216.9212,
+      "p95InternalMs": 380.511,
+      "medianWallMs": 2719.234,
+      "p95WallMs": 4216.442,
+      "maxThresholdUtilization": 1.8992
+    },
+    "current": {
+      "rounds": 10,
+      "passCount": 9,
+      "medianInternalMs": 264.8966,
+      "p95InternalMs": 395.5794,
+      "medianWallMs": 2166.964,
+      "p95WallMs": 3711.703,
+      "maxThresholdUtilization": 1.1671
+    }
+  },
+  "allCurrentRoundsPassed": false
+}
