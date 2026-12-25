@@ -1,7 +1,7 @@
 {
   "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-CLOSURE",
-  "generatedAt": "2026-12-25T14:09:42.819Z",
-  "artifactCount": 27,
+  "generatedAt": "2026-12-25T14:16:56.877Z",
+  "artifactCount": 28,
   "entries": [
     {
       "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d173_legal_eternal_longevity_wdcs1.txt",
@@ -77,6 +77,11 @@
       "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d207_capacity_plateau_and_combined_worst_case.json",
       "bytes": 20347,
       "sha256": "852530f8e8287f9f122754e7b19b8301931b0460afaac23985e4237c33a922c5"
+    },
+    {
+      "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/d208_second_clean_worktree_reexecution.json",
+      "bytes": 7657,
+      "sha256": "1dda7dea087dcdcce4b0c6c2f24f94a43b3a62adc4231f7508888f6a106e2169"
     },
     {
       "path": "docs/audits/volume13/economy-reconciliation-01-r2-closure/screenshots/desktop_after_reload_reimport.png",

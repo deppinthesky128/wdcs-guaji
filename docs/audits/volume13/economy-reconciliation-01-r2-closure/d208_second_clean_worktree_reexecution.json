@@ -1,0 +1,72 @@
+{
+  "stage": "XIII-ECONOMY-RECONCILIATION-01-R2-CLOSURE",
+  "gate": "WP-04/SECOND-CLEAN-WORKTREE-REEXECUTION",
+  "generatedAt": "2026-12-25T14:16:20.776Z",
+  "verifiedCommit": "5e9e0dbe785ec260eab7db388b1506c7c5b8d5b9",
+  "verifiedTree": "10d6be85e0066acafeef318db6e7a4e932f3721a",
+  "cleanWorktreePath": "R:\\wdcs\\_verify_r2_closure_clean",
+  "cleanWorktreeRemovedAfterRun": false,
+  "allCommandsExitedZero": true,
+  "commands": [
+    {
+      "id": "vite_build",
+      "command": "node.exe node_modules/vite/bin/vite.js build",
+      "worktree": "R:\\wdcs\\_verify_r2_closure_clean",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 5927,
+      "stdoutTail": "\u001b[36mvite v8.4.5 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 2023 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                            1.55 kB │ gzip:     0.87 kB\ndist/assets/Volume13Root-CAIrmgf1.css      2.09 kB │ gzip:     0.84 kB\ndist/assets/index-D2jrO9lo.css           161.94 kB │ gzip:    24.79 kB\ndist/assets/Volume13Root-DCaB1aP7.js     139.75 kB │ gzip:    29.15 kB\ndist/assets/index-MgglIXsV.js          7,844.28 kB │ gzip: 2,003.67 kB\n\n\u001b[32m✓ built in 2.98s\u001b[39m",
+      "stderrTail": "\u001b[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - `__dirname` (vite.config.ts:22:40). Use `import.meta.dirname` instead\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\u001b[39m\n\u001b[33m[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m"
+    },
+    {
+      "id": "d207_capacity",
+      "command": "node.exe node_modules/tsx/dist/cli.mjs scripts/run_xiii_r2_closure_wp00_d207_capacity.ts",
+      "worktree": "R:\\wdcs\\_verify_r2_closure_clean",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 47989,
+      "stdoutTail": "    \"otherFieldsDelta\": 1\n  },\n  \"delta10050To20000\": {\n    \"totalDeltaBytes\": 474,\n    \"finitePermanentProofsDelta\": 0,\n    \"boundedWindowLedgerDelta\": 0,\n    \"repeatableWatermarkDelta\": 13,\n    \"archivedSummaryDelta\": 0,\n    \"trustedRefundReceiptsDelta\": 0,\n    \"committedTxIdsDelta\": 0,\n    \"txReplayLogDelta\": 461,\n    \"otherFieldsDelta\": 0\n  },\n  \"combinedBeforeRepBytes\": 242275,\n  \"combinedAt10050Bytes\": 253180,\n  \"hardCeilingBytes\": 262144,\n  \"underHardCeiling\": true,\n  \"headroomBytes\": 8964,\n  \"wdcs1RoundtripOk\": true\n}",
+      "stderrTail": ""
+    },
+    {
+      "id": "d203_reconciliation",
+      "command": "node.exe node_modules/tsx/dist/cli.mjs scripts/run_xiii_r2_closure_wp01_d203_reconciliation.ts",
+      "worktree": "R:\\wdcs\\_verify_r2_closure_clean",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 1923,
+      "stdoutTail": "  \"totalExecutedProductionTransactions\": 585,\n  \"totalBatchSplitVerifications\": 63,\n  \"allBatchSplitsExactMatch\": true,\n  \"unmappedPaidCount\": 0,\n  \"duplicateMappingCount\": 0,\n  \"globalBalanceConservationExact\": true,\n  \"globalObservedDeltaAll9\": {\n    \"dao_origin\": 280370,\n    \"primal_source\": 4678,\n    \"time_crystal\": 1287,\n    \"karma_shard\": 1407,\n    \"void_essence\": 2528,\n    \"true_self_mark\": 493,\n    \"world_heart\": 76,\n    \"transcend_mark\": 145,\n    \"copper\": 1849500\n  },\n  \"zeroDiffCells\": \"54/54\",\n  \"all54ZeroDiffAcrossAll5Layers\": true\n}",
+      "stderrTail": ""
+    },
+    {
+      "id": "d206_combat_d173_d202_d205",
+      "command": "node.exe node_modules/tsx/dist/cli.mjs scripts/run_xiii_r2_closure_wp03_d206_audits.ts",
+      "worktree": "R:\\wdcs\\_verify_r2_closure_clean",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 2141,
+      "stdoutTail": "    \"exactMatch\": true,\n    \"coreRejected\": true,\n    \"unknownRejected\": true\n  },\n  \"matrices\": {\n    \"open2562\": 2562,\n    \"formal\": 2226,\n    \"hiddenCore144\": 144,\n    \"hiddenAllCohorts\": 336,\n    \"world108\": 108,\n    \"fb01\": 24,\n    \"fb01P5\": 24\n  },\n  \"partBD173Passed\": true,\n  \"d173Wdcs1Bytes\": 349240,\n  \"partCD202Passed\": true,\n  \"d202Count\": \"15/15\",\n  \"partCD205Passed\": true,\n  \"d205Count\": \"14/14\"\n}",
+      "stderrTail": ""
+    },
+    {
+      "id": "d204_dual_viewport_e2e",
+      "command": "node.exe node_modules/tsx/dist/cli.mjs scripts/run_xiii_r2_closure_wp02_d204_e2e.ts",
+      "worktree": "R:\\wdcs\\_verify_r2_closure_clean",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 190989,
+      "stdoutTail": "{\n  \"desktopPassed\": \"12/14\",\n  \"desktopMissingUi\": [\n    3,\n    4\n  ],\n  \"desktopFailedNonMissing\": [],\n  \"mobilePassed\": \"12/14\",\n  \"mobileMissingUi\": [\n    3,\n    4\n  ],\n  \"mobileFailedNonMissing\": [],\n  \"sixViewportAllPass\": true,\n  \"consoleErrorsCount\": 0,\n  \"pageErrorsCount\": 0\n}",
+      "stderrTail": ""
+    },
+    {
+      "id": "specialist_r1_r2_tests",
+      "command": "node.exe --import tsx --test src/game/stage_xiii_economy_reconciliation_01_r1.test.ts src/game/stage_xiii_economy_reconciliation_01_r2.test.ts",
+      "worktree": "R:\\wdcs\\_verify_r2_closure_clean",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 7470,
+      "stdoutTail": "✔ ECON-R1-17 [D196/D198-C]: 6 world-exclusive techniques have L0=0 combat contribution and exact L1-L5 paid cost 2400/22/7/7/14/4/1/2/14000 (5.7743ms)\n✔ ECON-R1-18 [D197]: 8 negative controls reject missing/invalid/forged hostState with zero mutation (1.2365ms)\n✔ ECON-R1-19 [D198-A1/A2/A3/B]: Exact curves, strict monotonicity across 450 records, fail-closed invalid levels, 0-diff at max level (1.0522ms)\n✔ ECON-R1-20 [D198 Section 7]: Legacy save migration grants L5/L10 to mastered items, keeps free world-exclusive at L0, blocks new-version privilege escalation & corrupt levels (1.0367ms)\n✔ ECON-R1-21 [D199-A]: >1500 transactions trigger compaction while preserving permanent proofs, earliest txId idempotency, 9-resource totals & trusted refunds (576.4097ms)\n✔ ECON-R2-01 [WP-00/D200]: D198-B-R1 combat category coefficients match bac66f15 (basic=0.025, secret=0.025, ultimate=0.06), no core, unknown fail-closed (1.437ms)\n✔ ECON-R2-02 [WP-01/D201]: Full completion save size stays strictly under V13_SAVE_HARD_CEILING_BYTES (256 KB) with zero unbounded economicCommittedTxIds (561.8878ms)\n✔ ECON-R2-03 [WP-01/D201]: >=10,000 repeatable transactions keep O(1) memory, reject earliest/middle/recent replay, and stay well below 256 KB (4425.6161ms)\n✔ ECON-R2-04 [WP-01/D201]: 6-slot isolation, WDCS1 import/export, reload recovery, and corrupt ledger rejection (23.6156ms)\n✔ ECON-R2-05 [WP-02/D202]: >=14 anti-bypass negative controls reject all cost overrides/swaps/jumps/noops & batch === step-by-step (2.9902ms)\n✔ ECON-R2-06 [WP-03/D205]: All 13 unified Host Copper + V13 persistence & anti-fabrication scenarios pass (5.4842ms)\n✔ ECON-R2-07 [WP-04/D203]: Independent 6-tier reconciliation via real production services (no noop, no manual copper deduction) (454.1352ms)\nℹ tests 28\nℹ suites 0\nℹ pass 28\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 7275.7841",
+      "stderrTail": ""
+    }
+  ]
+}
