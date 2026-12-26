@@ -22,7 +22,10 @@ import {
   V13_A02_BASIC_FUSION_COSTS,
   V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
 } from '../../economy/authority02FrozenRegistry';
-import { V13_FORMAL_PAYMENT_LEDGER_LIMIT } from '../../economy/atomicPaymentService';
+import {
+  V13_FORMAL_PAYMENT_LEDGER_LIMIT,
+  isValidV13HostStateForPayment,
+} from '../../economy/atomicPaymentService';
 
 export interface V13FusionOpResult {
   ok: boolean;
@@ -114,8 +117,17 @@ export function discoverAndResearchBasicFusion(
   const costs = def.tierCosts[req.targetTier];
   const formalAll9 = V13_A02_BASIC_FUSION_COSTS[def.fusionId]?.[req.targetTier];
   const copperCost = formalAll9?.copper ?? 0;
-  if (req.hostState) {
-    if (!Number.isSafeInteger(req.hostState.copper) || req.hostState.copper < copperCost) {
+  if (copperCost > 0) {
+    if (!req.hostState || !isValidV13HostStateForPayment(req.hostState)) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_HOST_STATE_REQUIRED_FOR_COPPER_PAYMENT',
+        errorDetail: `Basic fusion ${def.fusionId}:T${req.targetTier} requires genuine hostState to validate and deduct copper=${copperCost}`,
+        fusionId: def.fusionId,
+        state,
+      };
+    }
+    if (req.hostState.copper < copperCost) {
       return {
         ok: false,
         errorCode: 'ERR_V13_INSUFFICIENT_COPPER',
@@ -272,8 +284,17 @@ export function researchAdvancedFusion(
 
   const formalAll9 = V13_A02_ADVANCED_FUSION_COSTS[def.fusionId];
   const copperCost = formalAll9?.copper ?? 0;
-  if (req.hostState) {
-    if (!Number.isSafeInteger(req.hostState.copper) || req.hostState.copper < copperCost) {
+  if (copperCost > 0) {
+    if (!req.hostState || !isValidV13HostStateForPayment(req.hostState)) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_HOST_STATE_REQUIRED_FOR_COPPER_PAYMENT',
+        errorDetail: `Advanced fusion ${def.fusionId} requires genuine hostState to validate and deduct copper=${copperCost}`,
+        fusionId: def.fusionId,
+        state,
+      };
+    }
+    if (req.hostState.copper < copperCost) {
       return {
         ok: false,
         errorCode: 'ERR_V13_INSUFFICIENT_COPPER',

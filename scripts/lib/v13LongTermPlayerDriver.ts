@@ -21,6 +21,8 @@ import {
   V13_SEVEN_AUTHORITIES,
   V13_SIX_TRUE_SELF_TRIALS,
   V13_SIX_RECONSTRUCTED_WORLDS,
+  V13_CAUSAL_BRANCH_MAP,
+  unlockV13CausalNode,
   V13_BASIC_FUSIONS,
   V13_ADVANCED_FUSIONS,
   V13_A02_TECHNIQUE_LEVEL_COSTS,
@@ -232,6 +234,7 @@ import {
   completeHiddenQuestChain,
   // Production Growth & World Services
   upgradeV13DaoLevel,
+  challengeV13DaoTrial,
   recordV13DaoTrialClear,
   discoverAndResearchBasicFusion,
   researchAdvancedFusion,
@@ -731,7 +734,7 @@ function buildAuthenticStorySteps(): StoryStep[] {
       );
     }
     if (m.mapId === 'XIII-05') {
-      push('CH2_Q2_ANCHOR', 2, 1.5, (c) => completeCh2TimeAnchorAndGrantQ2(c.v13, { txPrefix: c.nextTx('c2_q2'), timestamp: c.ts++ }));
+      push('CH2_Q2_ANCHOR', 2, 1.5, (c) => completeCh2TimeAnchorAndGrantQ2(c.v13, { txPrefix: c.nextTx('c2_q2'), timestamp: c.ts++, hostState: c.host }));
     }
     if (m.mapId === 'XIII-08') {
       push('CH2_P03_S1', 2, 1.5, (c) => advanceCh2ProofP03(c.v13, { targetState: 'S1', txPrefix: c.nextTx('c2_p03_1'), timestamp: c.ts++ }));
@@ -773,7 +776,7 @@ function buildAuthenticStorySteps(): StoryStep[] {
       });
     }
     if (m.mapId === 'XIII-09') {
-      push('CH3_Q4_CAUSAL', 3, 1.5, (c) => completeCh3CausalTreeInitAndGrantQ4(c.v13, { txPrefix: c.nextTx('c3_q4'), timestamp: c.ts++ }));
+      push('CH3_Q4_CAUSAL', 3, 1.5, (c) => completeCh3CausalTreeInitAndGrantQ4(c.v13, { txPrefix: c.nextTx('c3_q4'), timestamp: c.ts++, hostState: c.host }));
     }
     if (m.mapId === 'XIII-12') {
       push('CH3_P02_S1', 3, 1.5, (c) => advanceCh3ProofP02(c.v13, { targetState: 'S1', txPrefix: c.nextTx('c3_p02_1'), timestamp: c.ts++ }));
@@ -903,7 +906,7 @@ function buildAuthenticStorySteps(): StoryStep[] {
   for (const n of CH5_EXPLORATION_NODES.filter((x) => x.mapId === 'XIII-17' && x.requiredStage === 'T05' && x.requiredPermission !== 'Q8')) {
     push(`CH5_NODE_${n.nodeId}`, 5, 1.5, (c) => exploreCh5Node(c.v13, { nodeId: n.nodeId, txId: c.nextTx(`c5_${n.nodeId}`), timestamp: c.ts++ }));
   }
-  push('CH5_Q8_ANCHOR03', 5, 1.5, (c) => unlockCh5Q8Anchor03AndAuth05(c.v13, { txId: c.nextTx('c5_q8'), timestamp: c.ts++ }));
+  push('CH5_Q8_ANCHOR03', 5, 1.5, (c) => unlockCh5Q8Anchor03AndAuth05(c.v13, { txId: c.nextTx('c5_q8'), timestamp: c.ts++, hostState: c.host }));
   for (const n of CH5_EXPLORATION_NODES.filter((x) => x.mapId === 'XIII-17' && x.requiredPermission === 'Q8')) {
     push(`CH5_NODE_${n.nodeId}`, 5, 1.5, (c) => exploreCh5Node(c.v13, { nodeId: n.nodeId, txId: c.nextTx(`c5_${n.nodeId}`), timestamp: c.ts++ }));
   }
@@ -1129,16 +1132,17 @@ function buildAuthenticStorySteps(): StoryStep[] {
     push(`CH8_NODE_${n.nodeId}`, 8, 1.5, (c) => exploreCh8Node(c.v13, { nodeId: n.nodeId, txId: c.nextTx(`c8_${n.nodeId}`), timestamp: c.ts++ }));
   }
   push('CH8_FORMLESS', 8, 1.5, (c) => completeCh8FormlessStudy(c.v13, { txId: c.nextTx('c8_formless'), timestamp: c.ts++ }));
-  push('CH8_ANCHOR04', 8, 1.5, (c) => completeCh8Anchor04Ritual(c.v13, { txId: c.nextTx('c8_a04'), timestamp: c.ts++ }));
+  push('CH8_ANCHOR04', 8, 1.5, (c) => completeCh8Anchor04Ritual(c.v13, { txId: c.nextTx('c8_a04'), timestamp: c.ts++, hostState: c.host }));
   push('CH8_AUTH07_A4', 8, 1.5, (c) => unlockCh8Auth07A4Qualification(c.v13, { txId: c.nextTx('c8_a07a4'), timestamp: c.ts++ }));
   push('CH8_DF_S12_PRE', 8, 1.0, (c) => claimCh8DfS12Pre(c.v13, { txId: c.nextTx('c8_df12pre'), timestamp: c.ts++ }));
   push('CH8_BOSS_RB23', 8, 3.0, (c) => fightCh8Target(c.host, { targetId: 'RB23', isBoss: true, counterMode: 'optimal', txId: c.nextTx('c8_rb23'), timestamp: c.ts++ }));
 
-  // C_AUTH_UNIFY_CERT: invoke the real production ch8Engine wrapper (which faithfully exposes DEFECT-RESUME-02: 50,000 copper omitted)
+  // C_AUTH_UNIFY_CERT: invoke the real production ch8Engine wrapper with genuine hostState (D216-B atomic 50,000 copper deduction)
   push('CH8_C_AUTH_UNIFY_CERT', 8, 1.5, (c) => {
     return certifyCh8SevenAuthorityUnification(c.v13, {
       txId: c.nextTx('c8_unify_cert'),
       timestamp: c.ts++,
+      hostState: c.host,
     });
   }, { isAuthorityCert: true });
 
@@ -1255,7 +1259,8 @@ function createCheckpointAudit(checkpointId: string, day: number, timestampMs: n
 export function runRealLongTermArchetype(
   archetypeId: ArchetypeId,
   rootDir: string,
-  simulatedDays = 365
+  simulatedDays = 365,
+  options?: { diagnosticAllowOverCeiling?: boolean }
 ): ArchetypeSimulationResult {
   const policy = FROZEN_ARCHETYPE_POLICIES[archetypeId];
   const { host: initialHost, sha256: initialSaveSha256 } = loadAuthenticInitialSave(rootDir);
@@ -1327,6 +1332,7 @@ export function runRealLongTermArchetype(
     }
   };
 
+  const archShort = archetypeId === 'high_active' ? 'ha' : archetypeId === 'standard' ? 'st' : 'ca';
   const ctx: DriverMutableCtx = {
     host,
     v13,
@@ -1334,7 +1340,7 @@ export function runRealLongTermArchetype(
     loginIndex: 1,
     ts: BASE_START_EPOCH_MS,
     seq: 1,
-    nextTx: (tag: string) => `tx_${archetypeId}_d${ctx.day}_l${ctx.loginIndex}_${seq++}_${tag}`,
+    nextTx: (_tag: string) => `tx_${archShort}_d${ctx.day}_${seq++}`,
     sync: (nextV13: Volume13State, nextHost?: GameState) => {
       if (nextHost) {
         host = nextHost;
@@ -1641,16 +1647,45 @@ export function runRealLongTermArchetype(
           return { executed: false, blocked: false, waited: true };
         }
         if (r.errorCode === 'ERR_V13_DAO_D9_REQUIRES_TRIAL') {
-          // Verify formal production recordV13DaoTrialClear without testFixtureSeal
-          const trialCheck = recordV13DaoTrialClear(v13, { daoId: a.productionConfigId, txId: ctx.nextTx('dao_trial_chk'), timestamp: ctx.ts++ });
-          handleDefect(
-            'DEFECT-RESUME-01',
-            'src/game/volume13/domain/dao/daoService.ts:76-100',
-            trialCheck.errorCode ?? r.errorCode,
-            `${r.errorDetail} | recordV13DaoTrialClear without testFixtureSeal returned ${trialCheck.errorCode}: ${trialCheck.errorDetail}`,
-            ['M08', 'M09', 'M10', 'M11', 'M12', 'M13']
-          );
-          return { executed: false, blocked: true, waited: false };
+          // D215 formal production Nine-Dao Trial (real combat + WeakMap anti-forgery, zero testFixtureSeal)
+          const trialBefore = readBalanceVec(host);
+          const trialRes = challengeV13DaoTrial(host, {
+            daoId: a.productionConfigId,
+            isOnlineRealRun: true,
+            isAutoExplore: false,
+            isFixtureRun: false,
+            txId: ctx.nextTx(`dao_trial_${a.productionConfigId}`),
+            timestamp: ctx.ts++,
+          });
+          if (!trialRes.ok) {
+            if (
+              trialRes.errorCode === 'ERR_V13_DAO_TRIAL_DEFEAT' ||
+              trialRes.errorCode === 'ERR_V13_DAO_TRIAL_REQUIRES_Q6' ||
+              trialRes.errorCode === 'ERR_V13_DAO_TRIAL_REQUIRES_D1'
+            ) {
+              return { executed: false, blocked: false, waited: true };
+            }
+            handleDefect(
+              'DEFECT-RESUME-01',
+              'src/game/volume13/domain/dao/daoTrialService.ts',
+              trialRes.errorCode ?? r.errorCode,
+              `${r.errorDetail} | challengeV13DaoTrial returned ${trialRes.errorCode}: ${trialRes.errorDetail}`,
+              ['M08', 'M09', 'M10', 'M11', 'M12', 'M13']
+            );
+            return { executed: false, blocked: true, waited: false };
+          }
+          ctx.sync(trialRes.state);
+          ctx.recordIncome('STORY_ONE_TIME', `DAO_TRIAL_FIRST_CLEAR:${a.productionConfigId}`, trialBefore, readBalanceVec(host));
+          const retryBefore = readBalanceVec(host);
+          const retryTxId = ctx.nextTx(`growth_${a.actionId}_post_trial`);
+          const retryRes = upgradeV13DaoLevel(v13, { daoId: a.productionConfigId, txId: retryTxId, timestamp: ctx.ts++, hostState: host });
+          if (!retryRes.ok) {
+            return { executed: false, blocked: false, waited: true };
+          }
+          ctx.sync(retryRes.state);
+          ctx.recordPayment(a.actionId, a.subsystem, a.graduationTier, 'daoService.upgradeV13DaoLevel', retryTxId, retryBefore, readBalanceVec(host));
+          completedActionSet.add(a.actionId);
+          return { executed: true, blocked: false, waited: false };
         }
         return { executed: false, blocked: false, waited: true };
       }
@@ -2239,6 +2274,47 @@ export function runRealLongTermArchetype(
           }
         }
 
+        // Advance remaining causal branches (CT-B01..CT-B07) via real production unlockV13CausalNode for E04
+        if (v13.authorityTier === 'Q12' && remainingMins.value >= policy.actionMinuteCosts.questOrEvent) {
+          for (const branch of Object.values(V13_CAUSAL_BRANCH_MAP)) {
+            if ((v13.causalTree.branchStages?.[branch.branchId] ?? 0) >= 3) continue;
+            const unlockedSet = new Set(v13.causalTree.unlockedNodeIds);
+            const formalChoice = v13.causalTree.formalChoices?.[branch.branchId];
+            const pathNodes = [
+              branch.nodes[0],
+              branch.nodes[1],
+              branch.nodes[2],
+              branch.nodes[3],
+              formalChoice
+                ? branch.nodes.find((n) => n.nodeId === formalChoice) ?? branch.nodes[4]
+                : branch.nodes[4],
+              formalChoice
+                ? branch.nodes.find((n) => n.role === 'OUTCOME' && n.pairedChoiceNodeId === formalChoice) ?? branch.nodes[7]
+                : branch.nodes[7],
+              branch.nodes[10],
+            ];
+            for (const node of pathNodes) {
+              if (!node || unlockedSet.has(node.nodeId)) continue;
+              if (remainingMins.value < policy.actionMinuteCosts.questOrEvent) break;
+              const before = readBalanceVec(host);
+              const cr = unlockV13CausalNode(v13, {
+                branchId: branch.branchId,
+                nodeId: node.nodeId,
+                txId: ctx.nextTx('causal'),
+                timestamp: ctx.ts++,
+              });
+              if (cr.ok) {
+                ctx.sync(cr.state);
+                unlockedSet.add(node.nodeId);
+                remainingMins.value -= policy.actionMinuteCosts.questOrEvent;
+                ctx.recordIncome('STORY_AND_EXPLORE', `CAUSAL_${node.nodeId}`, before, readBalanceVec(host));
+              } else {
+                break;
+              }
+            }
+          }
+        }
+
         // Check M08 (eternal_longevity) eligibility
         if (!milestoneDays['M08'] && v13.authorityTier === 'Q12' && v13.permanentClaims.worldFirstReconstruct.length >= 1) {
           const elig = evaluateEndingEligibility(v13, 'eternal_longevity', { playerConfirmedSelection: true });
@@ -2282,6 +2358,7 @@ export function runRealLongTermArchetype(
     if (day === 180) maybeCaptureCheckpoint('DAY_180', day, ctx.ts);
     if (day === simulatedDays) maybeCaptureCheckpoint(`DAY_${String(day).padStart(3, '0')}_FINAL`, day, ctx.ts);
 
+    const dayV13Bytes = Buffer.byteLength(JSON.stringify(v13), 'utf8');
     dailyBalances.push({
       day,
       timestampMs: ctx.ts,
@@ -2295,8 +2372,25 @@ export function runRealLongTermArchetype(
       cumulativePaid: { ...totalPaid },
       actionsPaidToday,
       repeatableRunsToday,
-      v13StateBytes: Buffer.byteLength(JSON.stringify(v13), 'utf8'),
+      v13StateBytes: dayV13Bytes,
     });
+    if (dayV13Bytes > V13_SAVE_HARD_CEILING_BYTES && !options?.diagnosticAllowOverCeiling) {
+      maybeCaptureCheckpoint(`HARD_STOP_OVER_CEILING_DAY_${day}`, day, ctx.ts);
+      if (!defectsMap.has('DEFECT-RESUME-03')) {
+        defectsMap.set('DEFECT-RESUME-03', {
+          defectId: 'DEFECT-RESUME-03',
+          dayFirstObserved: day,
+          timestampMs: ctx.ts,
+          serviceLocation: 'src/game/volume13/transactions/claimLedger.ts',
+          errorCode: 'ERR_V13_SAVE_CEILING_EXCEEDED',
+          errorDetail: `Day ${day} v13StateBytes=${dayV13Bytes} exceeded V13_SAVE_HARD_CEILING_BYTES (${V13_SAVE_HARD_CEILING_BYTES}) in certifying mode`,
+          affectedActionIds: [],
+          affectedMilestones: ['M09', 'M10', 'M11', 'M12', 'M13'],
+          minimalReproSummary: `Day ${day} v13StateBytes=${dayV13Bytes} > ${V13_SAVE_HARD_CEILING_BYTES}`,
+        });
+      }
+      break;
+    }
   }
 
   // Build M00..M13 Milestone Table

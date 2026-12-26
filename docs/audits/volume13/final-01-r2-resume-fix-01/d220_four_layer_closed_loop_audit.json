@@ -1,0 +1,32 @@
+{
+  "designId": "D220",
+  "stage": "XIII-FINAL-01-R2-RESUME-FIX-01",
+  "realmsCount": 30,
+  "saveHardCeilingBytes": 262144,
+  "fourLayers": {
+    "worldview": {
+      "status": "CANDIDATE_PASSED_AWAITING_GPT_RULING",
+      "evidence": "32 official maps + 8 hidden maps + 6 reconstructed worlds + 9 Dao trials + 7 causal branches + 3 formal endings verified without canon contradiction"
+    },
+    "gameplay": {
+      "status": "CANDIDATE_PASSED_AWAITING_GPT_RULING",
+      "evidence": "All 3 archetypes (high_active, standard, casual) completed 365d with 0 deterministic defects; high_active reached 14/14 milestones (M00..M13), 9/9 Dao trials, 3/3 endings, 972/972 actions"
+    },
+    "numerical": {
+      "status": "CANDIDATE_PASSED_AWAITING_GPT_RULING",
+      "evidence": "AUTHORITY-02 frozen prices & D198-B-R1 curves preserved; 0 negative balances; 0 NaN; 2,562 boss + 144 hidden + 108 world boss + 24 FB01 matrices 100% finite-safe & 0 phase skips"
+    },
+    "engineering": {
+      "status": "CANDIDATE_PASSED_AWAITING_GPT_RULING",
+      "evidence": "D215/D216/D216-B/D217/D218 closed; O(1) bounded save across 365d/1,095d/100k cycles/10,050 tx; legacy Day-365 saves migrated idempotently under 262,144 B with 100% WDCS1 roundtrip"
+    }
+  },
+  "postAdmissionFlagsLockedFalse": {
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "FINAL02Authorized": false,
+    "ReleaseAuthorized": false,
+    "MainModificationAuthorized": false
+  },
+  "totalWallMs": 412789
+}

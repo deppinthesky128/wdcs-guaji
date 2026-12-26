@@ -51,6 +51,8 @@ import {
   type V13Fb01FirstClearCommitResult,
 } from './volume13';
 import { runThroughCh7 } from './stage_xiii_content_07_runner';
+import { createInitialGameState } from './systems/saveSystem';
+const __legacyTestPaymentHost = () => ({ ...createInitialGameState('legacy_test_player', { now: 1762000000000 }), copper: 1_000_000_000 });
 
 export interface Ch8RouteTraceEntry {
   readonly step: number;
@@ -248,7 +250,7 @@ export function runThroughCh8(
 
   // 11. Formless study (+4 TM), ANCHOR-04 (+2 WH, +4 TM), AUTH-07 A4 (+3 TM)
   v13 = assertOk(completeCh8FormlessStudy(v13, { txId: nextTx('formless'), timestamp: ts++ }), 'formless').state;
-  v13 = assertOk(completeCh8Anchor04Ritual(v13, { txId: nextTx('anchor04'), timestamp: ts++ }), 'anchor04').state;
+  v13 = assertOk(completeCh8Anchor04Ritual(v13, { hostState: __legacyTestPaymentHost(),  txId: nextTx('anchor04'), timestamp: ts++ }), 'anchor04').state;
   v13 = assertOk(unlockCh8Auth07A4Qualification(v13, { txId: nextTx('a07_a4'), timestamp: ts++ }), 'AUTH07_A4').state;
   host.volume13 = v13;
   pushTrace(trace, 'XIII30_FORMLESS_ANCHOR04_AUTH07', v13);
@@ -269,7 +271,7 @@ export function runThroughCh8(
     while (lv < 4) {
       const target = (lv + 1) as 1 | 2 | 3 | 4;
       const up = assertOk(
-        upgradeV13AuthorityLevel(v13, {
+        upgradeV13AuthorityLevel(v13, { hostState: __legacyTestPaymentHost(), 
           authorityId: auth.authorityId,
           txId: nextTx(`up_${auth.authorityId}_A${target}`),
           timestamp: ts++,
@@ -299,7 +301,7 @@ export function runThroughCh8(
   pushTrace(trace, 'XIII30_RB23_CLEARED', v13);
 
   // 15. C_AUTH_UNIFY_CERT (TM -14, atomic once)
-  v13 = assertOk(certifyCh8SevenAuthorityUnification(v13, { txId: nextTx('unify_cert'), timestamp: ts++ }), 'C_AUTH_UNIFY_CERT').state;
+  v13 = assertOk(certifyCh8SevenAuthorityUnification(v13, { hostState: __legacyTestPaymentHost(),  txId: nextTx('unify_cert'), timestamp: ts++ }), 'C_AUTH_UNIFY_CERT').state;
   host.volume13 = v13;
   pushTrace(trace, 'XIII30_C_AUTH_UNIFY_CERT', v13);
 

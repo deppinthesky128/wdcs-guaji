@@ -7,6 +7,7 @@
 
 import type { GameState } from '../../types';
 import { exportEncryptedSave } from '../../systems/saveSystem';
+import { challengeV13DaoTrial } from '../domain/dao/daoTrialService';
 import type {
   Volume13State,
   V13RealmStage,
@@ -551,6 +552,7 @@ export type V13HostDomainAction =
   | { readonly type: 'GROW_ANCHOR'; readonly anchorId: 'ANCHOR-01' | 'ANCHOR-02' | 'ANCHOR-03' | 'ANCHOR-04'; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'CHOOSE_CAUSAL_BRANCH'; readonly branchId: string; readonly nodeId: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'UNLOCK_OR_UPGRADE_DAO'; readonly daoId: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CHALLENGE_DAO_TRIAL'; readonly daoId: string; readonly isOnlineRealRun?: boolean; readonly isAutoExplore?: boolean; readonly cycleKey?: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'SWITCH_BUILD_PRESET'; readonly presetId?: string; readonly build?: V13ActiveDaoBuild; readonly inCombat?: boolean; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'RESEARCH_FUSION'; readonly kind: 'basic'; readonly daoA: string; readonly daoB: string; readonly targetTier: 1 | 2 | 3; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'RESEARCH_FUSION'; readonly kind: 'advanced'; readonly advancedFusionId: string; readonly txId: string; readonly timestamp: number }
@@ -1073,11 +1075,13 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'GROW_ANCHOR': {
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
       const res = upgradeV13Anchor(v13, {
         anchorId: action.anchorId,
         txId: action.txId,
         timestamp: action.timestamp,
         persistenceAdapter: opts.persistenceAdapter,
+        hostState: candidateHost,
       });
       if (!res.ok) {
         return {
@@ -1091,7 +1095,7 @@ export function dispatchV13HostDomainAction(
         };
       }
       return finalizeHostMutation(
-        hostState,
+        candidateHost,
         res.state,
         action.type,
         'worldStateService.upgradeV13Anchor',
@@ -1130,11 +1134,13 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'UNLOCK_OR_UPGRADE_DAO': {
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
       const res = upgradeV13DaoLevel(v13, {
         daoId: action.daoId,
         txId: action.txId,
         timestamp: action.timestamp,
         persistenceAdapter: opts.persistenceAdapter,
+        hostState: candidateHost,
       });
       if (!res.ok) {
         return {
@@ -1148,12 +1154,58 @@ export function dispatchV13HostDomainAction(
         };
       }
       return finalizeHostMutation(
-        hostState,
+        candidateHost,
         res.state,
         action.type,
         'daoService.upgradeV13DaoLevel',
         buildV13UserFeedback('OK', `大道 ${action.daoId} 已进阶`),
         opts.hostPersistenceAdapter
+      );
+    }
+
+    case 'CHALLENGE_DAO_TRIAL': {
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const res = challengeV13DaoTrial(candidateHost, {
+        daoId: action.daoId,
+        isOnlineRealRun: action.isOnlineRealRun ?? true,
+        isAutoExplore: action.isAutoExplore ?? false,
+        cycleKey: action.cycleKey,
+        txId: action.txId,
+        timestamp: action.timestamp,
+        persistenceAdapter: opts.persistenceAdapter,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          actionType: action.type,
+          domainService: 'daoTrialService.challengeV13DaoTrial',
+          persisted: false,
+          hostState,
+          state: v13,
+          feedback: buildV13UserFeedback(res.errorCode ?? 'ERR_V13_DAO_TRIAL', res.errorDetail ?? undefined),
+          detail: { bossId: res.bossId, victory: res.victory, combat: res.combat },
+        };
+      }
+      return finalizeHostMutation(
+        candidateHost,
+        res.state,
+        action.type,
+        'daoTrialService.challengeV13DaoTrial',
+        buildV13UserFeedback(
+          'OK',
+          res.isFirstClear
+            ? `大道试炼 ${res.bossId} 首通成功（+${res.daoOriginGranted} 大道本源，+${res.transcendMarkGranted} 超脱印记，已解锁 ${action.daoId} D9 资格）`
+            : `大道试炼 ${res.bossId} 挑战胜利（+${res.daoOriginGranted} 大道本源）`
+        ),
+        opts.hostPersistenceAdapter,
+        {
+          bossId: res.bossId,
+          victory: res.victory,
+          isFirstClear: res.isFirstClear,
+          daoOriginGranted: res.daoOriginGranted,
+          transcendMarkGranted: res.transcendMarkGranted,
+          combat: res.combat,
+        }
       );
     }
 
@@ -1199,6 +1251,7 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'RESEARCH_FUSION': {
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
       const res =
         action.kind === 'basic'
           ? discoverAndResearchBasicFusion(v13, {
@@ -1208,12 +1261,14 @@ export function dispatchV13HostDomainAction(
               txId: action.txId,
               timestamp: action.timestamp,
               persistenceAdapter: opts.persistenceAdapter,
+              hostState: candidateHost,
             })
           : researchAdvancedFusion(v13, {
               advancedFusionId: action.advancedFusionId,
               txId: action.txId,
               timestamp: action.timestamp,
               persistenceAdapter: opts.persistenceAdapter,
+              hostState: candidateHost,
             });
       const svc =
         action.kind === 'basic'
@@ -1231,7 +1286,7 @@ export function dispatchV13HostDomainAction(
         };
       }
       return finalizeHostMutation(
-        hostState,
+        candidateHost,
         res.state,
         action.type,
         svc,
@@ -1241,6 +1296,7 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'GROW_AUTHORITY': {
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
       const res =
         action.mode === 'unlock'
           ? unlockV13Authority(v13, {
@@ -1254,6 +1310,7 @@ export function dispatchV13HostDomainAction(
               txId: action.txId,
               timestamp: action.timestamp,
               persistenceAdapter: opts.persistenceAdapter,
+              hostState: candidateHost,
             });
       const svc =
         action.mode === 'unlock'
@@ -1271,7 +1328,7 @@ export function dispatchV13HostDomainAction(
         };
       }
       return finalizeHostMutation(
-        hostState,
+        candidateHost,
         res.state,
         action.type,
         svc,
@@ -1281,10 +1338,12 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CERTIFY_SEVEN_AUTHORITY_UNIFICATION': {
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
       const res = certifyV13AuthorityUnification(v13, {
         txId: action.txId,
         timestamp: action.timestamp,
         persistenceAdapter: opts.persistenceAdapter,
+        hostState: candidateHost,
       });
       if (!res.ok) {
         return {
@@ -1298,7 +1357,7 @@ export function dispatchV13HostDomainAction(
         };
       }
       return finalizeHostMutation(
-        hostState,
+        candidateHost,
         res.state,
         action.type,
         'authorityService.certifyV13AuthorityUnification',
@@ -2169,11 +2228,12 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH2_COMPLETE_ANCHOR_Q2': {
-      const r = completeCh2TimeAnchorAndGrantQ2(v13, { txPrefix: action.txId, timestamp: action.timestamp });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = completeCh2TimeAnchorAndGrantQ2(v13, { txPrefix: action.txId, timestamp: action.timestamp, hostState: candidateHost });
       if (!r.ok) {
         return { ok: false, actionType: action.type, domainService: 'ch2Engine.completeCh2TimeAnchorAndGrantQ2', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH2_Q2', r.errorDetail ?? undefined) };
       }
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch2Engine.completeCh2TimeAnchorAndGrantQ2', buildV13UserFeedback('OK', r.summary ?? '已建立岁月锚点 L1 并获得 Q2'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch2Engine.completeCh2TimeAnchorAndGrantQ2', buildV13UserFeedback('OK', r.summary ?? '已建立岁月锚点 L1 并获得 Q2'), opts.hostPersistenceAdapter);
     }
 
     case 'CH2_ADVANCE_PROOF_P03': {
@@ -2221,11 +2281,12 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH2_UPGRADE_AUTHORITY': {
-      const r = upgradeCh2Authority(v13, { authorityId: action.authorityId, txId: action.txId, timestamp: action.timestamp });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = upgradeCh2Authority(v13, { authorityId: action.authorityId, txId: action.txId, timestamp: action.timestamp, hostState: candidateHost });
       if (!r.ok) {
         return { ok: false, actionType: action.type, domainService: 'ch2Engine.upgradeCh2Authority', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH2_AUTH', r.errorDetail ?? undefined) };
       }
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch2Engine.upgradeCh2Authority', buildV13UserFeedback('OK', r.summary ?? '已升级权能'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch2Engine.upgradeCh2Authority', buildV13UserFeedback('OK', r.summary ?? '已升级权能'), opts.hostPersistenceAdapter);
     }
 
     case 'CH2_COMPLETE_MAIN_QUEST': {
@@ -2311,11 +2372,12 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH3_INIT_CAUSAL_TREE_Q4': {
-      const r = completeCh3CausalTreeInitAndGrantQ4(v13, { txPrefix: action.txId, timestamp: action.timestamp });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = completeCh3CausalTreeInitAndGrantQ4(v13, { txPrefix: action.txId, timestamp: action.timestamp, hostState: candidateHost });
       if (!r.ok) {
         return { ok: false, actionType: action.type, domainService: 'ch3Engine.completeCh3CausalTreeInitAndGrantQ4', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_Q4', r.errorDetail ?? undefined) };
       }
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.completeCh3CausalTreeInitAndGrantQ4', buildV13UserFeedback('OK', r.summary ?? '已激活因果树并晋升 Q4'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch3Engine.completeCh3CausalTreeInitAndGrantQ4', buildV13UserFeedback('OK', r.summary ?? '已激活因果树并晋升 Q4'), opts.hostPersistenceAdapter);
     }
 
     case 'CH3_ADVANCE_CAUSAL_NODE': {
@@ -2418,11 +2480,12 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH3_UPGRADE_AUTHORITY': {
-      const r = upgradeCh3Authority(v13, { authorityId: action.authorityId, txId: action.txId, timestamp: action.timestamp });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = upgradeCh3Authority(v13, { authorityId: action.authorityId, txId: action.txId, timestamp: action.timestamp, hostState: candidateHost });
       if (!r.ok) {
         return { ok: false, actionType: action.type, domainService: 'ch3Engine.upgradeCh3Authority', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH3_AUTH', r.errorDetail ?? undefined) };
       }
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch3Engine.upgradeCh3Authority', buildV13UserFeedback('OK', r.summary ?? '已升级权能'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch3Engine.upgradeCh3Authority', buildV13UserFeedback('OK', r.summary ?? '已升级权能'), opts.hostPersistenceAdapter);
     }
 
     case 'CH3_COMPLETE_MAIN_QUEST': {
@@ -2557,9 +2620,10 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH4_UPGRADE_DAO': {
-      const r = upgradeCh4Dao(v13, { daoId: action.daoId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = upgradeCh4Dao(v13, { daoId: action.daoId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter, hostState: candidateHost });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch4Engine.upgradeCh4Dao', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH4_DAO', r.errorDetail ?? undefined) };
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch4Engine.upgradeCh4Dao', buildV13UserFeedback('OK', r.summary ?? '大道升级成功'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch4Engine.upgradeCh4Dao', buildV13UserFeedback('OK', r.summary ?? '大道升级成功'), opts.hostPersistenceAdapter);
     }
 
     case 'CH4_CONFIGURE_DAO_BUILD': {
@@ -2575,15 +2639,17 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH4_RESEARCH_BASIC_FUSION': {
-      const r = researchCh4BasicFusion(v13, { daoA: action.daoA, daoB: action.daoB, targetTier: action.targetTier, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = researchCh4BasicFusion(v13, { daoA: action.daoA, daoB: action.daoB, targetTier: action.targetTier, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter, hostState: candidateHost });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch4Engine.researchCh4BasicFusion', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH4_FUSION', r.errorDetail ?? undefined) };
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch4Engine.researchCh4BasicFusion', buildV13UserFeedback('OK', r.summary ?? '基础融合推演完成'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch4Engine.researchCh4BasicFusion', buildV13UserFeedback('OK', r.summary ?? '基础融合推演完成'), opts.hostPersistenceAdapter);
     }
 
     case 'CH4_RESEARCH_ADVANCED_FUSION': {
-      const r = researchCh4AdvancedFusion(v13, { advancedFusionId: action.advancedFusionId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = researchCh4AdvancedFusion(v13, { advancedFusionId: action.advancedFusionId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter, hostState: candidateHost });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch4Engine.researchCh4AdvancedFusion', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH4_ADV_FUSION', r.errorDetail ?? undefined) };
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch4Engine.researchCh4AdvancedFusion', buildV13UserFeedback('OK', r.summary ?? '进阶融合推演完成'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch4Engine.researchCh4AdvancedFusion', buildV13UserFeedback('OK', r.summary ?? '进阶融合推演完成'), opts.hostPersistenceAdapter);
     }
 
     case 'CH4_COMPLETE_MAIN_QUEST': {
@@ -2647,15 +2713,17 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH5_PERFORM_T05_BREAKTHROUGH': {
-      const r = performCh5T05Breakthrough({ ...hostState, volume13: v13 }, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = performCh5T05Breakthrough(candidateHost, { txId: action.txId, timestamp: action.timestamp, hostPersistenceAdapter: opts.hostPersistenceAdapter, persistenceAdapter: opts.persistenceAdapter });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.performCh5T05Breakthrough', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_T05', r.errorDetail ?? undefined) };
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.performCh5T05Breakthrough', buildV13UserFeedback('OK', r.summary ?? '已突破至 T05 诸天道主'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch5Engine.performCh5T05Breakthrough', buildV13UserFeedback('OK', r.summary ?? '已突破至 T05 诸天道主'), opts.hostPersistenceAdapter);
     }
 
     case 'CH5_UNLOCK_Q8_ANCHOR03_AUTH05': {
-      const r = unlockCh5Q8Anchor03AndAuth05(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = unlockCh5Q8Anchor03AndAuth05(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter, hostState: candidateHost });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.unlockCh5Q8Anchor03AndAuth05', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_Q8', r.errorDetail ?? undefined) };
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.unlockCh5Q8Anchor03AndAuth05', buildV13UserFeedback('OK', r.summary ?? '已取得 Q8 权限、ANCHOR-03 与离世权能'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch5Engine.unlockCh5Q8Anchor03AndAuth05', buildV13UserFeedback('OK', r.summary ?? '已取得 Q8 权限、ANCHOR-03 与离世权能'), opts.hostPersistenceAdapter);
     }
 
     case 'CH5_SWITCH_WORLD_STATE': {
@@ -2713,9 +2781,10 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH5_PERFORM_T06_BREAKTHROUGH': {
-      const r = performCh5T06Breakthrough({ ...hostState, volume13: v13 }, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = performCh5T06Breakthrough(candidateHost, { txId: action.txId, timestamp: action.timestamp, hostPersistenceAdapter: opts.hostPersistenceAdapter, persistenceAdapter: opts.persistenceAdapter });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch5Engine.performCh5T06Breakthrough', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH5_T06', r.errorDetail ?? undefined) };
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch5Engine.performCh5T06Breakthrough', buildV13UserFeedback('OK', r.summary ?? '已突破至 T06 虚无踏破'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch5Engine.performCh5T06Breakthrough', buildV13UserFeedback('OK', r.summary ?? '已突破至 T06 虚无踏破'), opts.hostPersistenceAdapter);
     }
 
     case 'CH5_CLOSE_CHAPTER': {
@@ -2818,9 +2887,10 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH6_PERFORM_T07_BREAKTHROUGH': {
-      const r = performCh6T07Breakthrough({ ...hostState, volume13: v13 }, { txId: action.txId, timestamp: action.timestamp, hostPersistenceAdapter: opts.hostPersistenceAdapter, persistenceAdapter: opts.persistenceAdapter });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = performCh6T07Breakthrough(candidateHost, { txId: action.txId, timestamp: action.timestamp, hostPersistenceAdapter: opts.hostPersistenceAdapter, persistenceAdapter: opts.persistenceAdapter });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch6Engine.performCh6T07Breakthrough', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH6_T07', r.errorDetail ?? undefined) };
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch6Engine.performCh6T07Breakthrough', buildV13UserFeedback('OK', r.summary ?? '已突破至 T07 唯我独尊'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch6Engine.performCh6T07Breakthrough', buildV13UserFeedback('OK', r.summary ?? '已突破至 T07 唯我独尊'), opts.hostPersistenceAdapter);
     }
 
     case 'CH6_UNLOCK_Q9': {
@@ -2842,9 +2912,10 @@ export function dispatchV13HostDomainAction(
     }
 
     case 'CH6_PERFORM_T08_BREAKTHROUGH': {
-      const r = performCh6T08Breakthrough({ ...hostState, volume13: v13 }, { txId: action.txId, timestamp: action.timestamp, hostPersistenceAdapter: opts.hostPersistenceAdapter, persistenceAdapter: opts.persistenceAdapter });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = performCh6T08Breakthrough(candidateHost, { txId: action.txId, timestamp: action.timestamp, hostPersistenceAdapter: opts.hostPersistenceAdapter, persistenceAdapter: opts.persistenceAdapter });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch6Engine.performCh6T08Breakthrough', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH6_T08', r.errorDetail ?? undefined) };
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch6Engine.performCh6T08Breakthrough', buildV13UserFeedback('OK', r.summary ?? '已突破至 T08 真我唯一'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch6Engine.performCh6T08Breakthrough', buildV13UserFeedback('OK', r.summary ?? '已突破至 T08 真我唯一'), opts.hostPersistenceAdapter);
     }
 
     case 'CH6_CLOSE_CHAPTER': {
@@ -3048,9 +3119,10 @@ export function dispatchV13HostDomainAction(
       return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.completeCh8FormlessStudy', buildV13UserFeedback('OK', r.summary ?? '无相研究完成'), opts.hostPersistenceAdapter);
     }
     case 'CH8_COMPLETE_ANCHOR04': {
-      const r = completeCh8Anchor04Ritual(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = completeCh8Anchor04Ritual(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter, hostState: candidateHost });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.completeCh8Anchor04Ritual', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_A04', r.errorDetail ?? undefined) };
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.completeCh8Anchor04Ritual', buildV13UserFeedback('OK', r.summary ?? 'ANCHOR-04 定锚完成'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch8Engine.completeCh8Anchor04Ritual', buildV13UserFeedback('OK', r.summary ?? 'ANCHOR-04 定锚完成'), opts.hostPersistenceAdapter);
     }
     case 'CH8_UNLOCK_AUTH07_A4_QUAL': {
       const r = unlockCh8Auth07A4Qualification(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
@@ -3063,9 +3135,10 @@ export function dispatchV13HostDomainAction(
       return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.claimCh8DfS12Pre', buildV13UserFeedback('OK', r.summary ?? 'DF_S12 已领取'), opts.hostPersistenceAdapter);
     }
     case 'CH8_CERTIFY_UNIFICATION': {
-      const r = certifyCh8SevenAuthorityUnification(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });
+      const candidateHost: GameState = { ...hostState, volume13: v13 };
+      const r = certifyCh8SevenAuthorityUnification(v13, { txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter, hostState: candidateHost });
       if (!r.ok) return { ok: false, actionType: action.type, domainService: 'ch8Engine.certifyCh8SevenAuthorityUnification', persisted: false, hostState, state: v13, feedback: buildV13UserFeedback(r.errorCode ?? 'ERR_CH8_UNIFY', r.errorDetail ?? undefined) };
-      return finalizeHostMutation(hostState, r.state, action.type, 'ch8Engine.certifyCh8SevenAuthorityUnification', buildV13UserFeedback('OK', r.summary ?? '七权能归一认证完成'), opts.hostPersistenceAdapter);
+      return finalizeHostMutation(candidateHost, r.state, action.type, 'ch8Engine.certifyCh8SevenAuthorityUnification', buildV13UserFeedback('OK', r.summary ?? '七权能归一认证完成'), opts.hostPersistenceAdapter);
     }
     case 'CH8_ADVANCE_T12_RITUAL': {
       const r = advanceCh8T12RitualStage(v13, { stageId: action.stageId, txId: action.txId, timestamp: action.timestamp, persistenceAdapter: opts.persistenceAdapter });

@@ -166,6 +166,7 @@ import {
   settleCh5OfflineAndAutoExplore,
 } from './volume13';
 import type { Volume13State, V13StorageBackend } from './volume13';
+const __legacyTestPaymentHost = () => ({ ...createInitialGameState('legacy_test_player', { now: 1762000000000 }), copper: 1_000_000_000 });
 
 const NOW = 1_765_000_000_000;
 
@@ -355,7 +356,7 @@ function runCh1ToCh4Cohort(cohort: CohortId) {
   exploreCh2Map('XIII-05');
   v13 = completeCh2MainQuest(v13, { questId: 'CH2_MQ_01', txId: `tx_c2_${cohort}_MQ01`, timestamp: t++ }).state;
   v13 = fightCh2Target(v13, { targetId: 'RB04', isBoss: true, panel: panel2, txId: `tx_c2_${cohort}_RB04`, timestamp: t++ }).state;
-  v13 = completeCh2TimeAnchorAndGrantQ2(v13, { txPrefix: `tx_c2_q2_${cohort}`, timestamp: t++ }).state;
+  v13 = completeCh2TimeAnchorAndGrantQ2(v13, { hostState: __legacyTestPaymentHost(),  txPrefix: `tx_c2_q2_${cohort}`, timestamp: t++ }).state;
   v13 = completeCh2MainQuest(v13, { questId: 'CH2_MQ_02', txId: `tx_c2_${cohort}_MQ02`, timestamp: t++ }).state;
   exploreCh2Map('XIII-06');
   v13 = completeCh2MainQuest(v13, { questId: 'CH2_MQ_03', txId: `tx_c2_${cohort}_MQ03`, timestamp: t++ }).state;
@@ -391,7 +392,7 @@ function runCh1ToCh4Cohort(cohort: CohortId) {
     }
   };
   exploreCh3Map('XIII-09', false);
-  v13 = completeCh3CausalTreeInitAndGrantQ4(v13, { txPrefix: `tx_c3_q4_${cohort}`, timestamp: t++ }).state;
+  v13 = completeCh3CausalTreeInitAndGrantQ4(v13, { hostState: __legacyTestPaymentHost(),  txPrefix: `tx_c3_q4_${cohort}`, timestamp: t++ }).state;
   v13 = fightCh3Target(v13, { targetId: 'RB07', isBoss: true, panel: panel3, txId: `tx_c3_${cohort}_RB07`, timestamp: t++ }).state;
   for (const q of CH3_MAIN_QUESTS.filter((x) => x.mapId === 'XIII-09')) {
     v13 = completeCh3MainQuest(v13, { questId: q.questId, txId: `tx_c3_${cohort}_${q.questId}`, timestamp: t++ }).state;
@@ -505,7 +506,7 @@ function runCh5StandardFromCh4(base: ReturnType<typeof runCh1ToCh4Cohort>, tag =
     assert.equal(r.ok, true, r.errorDetail ?? '');
     v13 = r.state;
   }
-  const q8 = unlockCh5Q8Anchor03AndAuth05(v13, { txId: `tx_c5_${tag}_q8`, timestamp: t++ });
+  const q8 = unlockCh5Q8Anchor03AndAuth05(v13, { hostState: __legacyTestPaymentHost(),  txId: `tx_c5_${tag}_q8`, timestamp: t++ });
   assert.equal(q8.ok, true, q8.errorDetail ?? '');
   v13 = q8.state;
   for (const n of CH5_EXPLORATION_NODES.filter((x) => x.mapId === 'XIII-17' && x.requiredStage === 'T05' && x.requiredPermission === 'Q8')) {
@@ -708,7 +709,7 @@ test('C05-010 [WP-00A/D49]: Dao/Build/Fusion configuration measurably changes co
   let s = structuredClone(ch4Std.v13);
   const basePanel = deriveCh4CombatPanelFromHost(ch4Std.host, s);
   for (const daoId of ['DAO-01', 'DAO-03', 'DAO-05']) {
-    const u = upgradeCh4Dao(s, { daoId, txId: `tx_d49_u_${daoId}`, timestamp: NOW + 900_000 });
+    const u = upgradeCh4Dao(s, { hostState: __legacyTestPaymentHost(),  daoId, txId: `tx_d49_u_${daoId}`, timestamp: NOW + 900_000 });
     assert.equal(u.ok, true, u.errorDetail ?? '');
     s = u.state;
   }
@@ -756,7 +757,7 @@ test('C05-013 [WP-00B/D50]: Legal Ch4 Dao research + BP-01..04 preset applicatio
   const originBefore = s.currencies.dao_origin;
   const daosNeeded = ['DAO-01', 'DAO-02', 'DAO-03', 'DAO-04', 'DAO-05', 'DAO-06', 'DAO-07', 'DAO-08', 'DAO-09'];
   for (const daoId of daosNeeded) {
-    const u = upgradeCh4Dao(s, { daoId, txId: `tx_d50_dao_${daoId}`, timestamp: ts++ });
+    const u = upgradeCh4Dao(s, { hostState: __legacyTestPaymentHost(),  daoId, txId: `tx_d50_dao_${daoId}`, timestamp: ts++ });
     assert.equal(u.ok, true, `${daoId}: ${u.errorDetail ?? ''}`);
     s = u.state;
   }
@@ -774,7 +775,7 @@ test('C05-014 [WP-00B/D50]: evaluateCh4SixBuildComparison tags legally researche
   let s = structuredClone(ch4Std.v13);
   let ts = NOW + 960_000;
   for (const daoId of ['DAO-01', 'DAO-02', 'DAO-03', 'DAO-04', 'DAO-05', 'DAO-06', 'DAO-07', 'DAO-08', 'DAO-09']) {
-    s = upgradeCh4Dao(s, { daoId, txId: `tx_d50_cmp_${daoId}`, timestamp: ts++ }).state;
+    s = upgradeCh4Dao(s, { hostState: __legacyTestPaymentHost(),  daoId, txId: `tx_d50_cmp_${daoId}`, timestamp: ts++ }).state;
   }
   const rows = evaluateCh4SixBuildComparison(ch4Std.host, s, 'CB04');
   assert.equal(rows.length, 6);
@@ -803,10 +804,10 @@ test('C05-016 [WP-00B/D50]: Legal basic fusion research deducts resources and eq
   let ts = NOW + 970_000;
   for (const daoId of ['DAO-01', 'DAO-03', 'DAO-05']) {
     for (let lv = 0; lv < 3; lv++) {
-      s = upgradeCh4Dao(s, { daoId, txId: `tx_d50_f_${daoId}_${lv}`, timestamp: ts++ }).state;
+      s = upgradeCh4Dao(s, { hostState: __legacyTestPaymentHost(),  daoId, txId: `tx_d50_f_${daoId}_${lv}`, timestamp: ts++ }).state;
     }
   }
-  const fus = researchCh4BasicFusion(s, { daoA: 'DAO-01', daoB: 'DAO-03', targetTier: 1, txId: 'tx_d50_fus1', timestamp: ts++ });
+  const fus = researchCh4BasicFusion(s, { hostState: __legacyTestPaymentHost(),  daoA: 'DAO-01', daoB: 'DAO-03', targetTier: 1, txId: 'tx_d50_fus1', timestamp: ts++ });
   assert.equal(fus.ok, true, fus.errorDetail ?? '');
   assert.ok(fus.state.daosAndFusions.unlockedBasicFusions.length >= 1);
   const cfg = applyCh4BuildPreset(fus.state, { presetId: 'BP-01', equipFusionIfUnlocked: true, txId: 'tx_d50_fus_apply', timestamp: ts++ });
@@ -819,7 +820,7 @@ test('C05-017 [WP-00B/D50]: Ch5 legally unlocks BP-05 once AUTH-05 + DAO-06/02/0
   let ts = NOW + 980_000;
   assert.ok((s.authoritiesAndProofs.unlockedAuthorities ?? []).includes('AUTH-05'));
   for (const daoId of ['DAO-06', 'DAO-02', 'DAO-07']) {
-    const u = upgradeCh4Dao(s, { daoId, txId: `tx_d50_bp05_${daoId}`, timestamp: ts++ });
+    const u = upgradeCh4Dao(s, { hostState: __legacyTestPaymentHost(),  daoId, txId: `tx_d50_bp05_${daoId}`, timestamp: ts++ });
     assert.equal(u.ok, true, `${daoId}: ${u.errorDetail ?? ''}`);
     s = u.state;
   }
@@ -841,7 +842,7 @@ test('C05-019 [WP-00B/D50]: Applied BP-05 persists and reloads cleanly across ho
   let s = structuredClone(ch5Std.v13);
   let ts = NOW + 982_000;
   for (const daoId of ['DAO-06', 'DAO-02', 'DAO-07']) {
-    s = upgradeCh4Dao(s, { daoId, txId: `tx_d50_per_${daoId}`, timestamp: ts++ }).state;
+    s = upgradeCh4Dao(s, { hostState: __legacyTestPaymentHost(),  daoId, txId: `tx_d50_per_${daoId}`, timestamp: ts++ }).state;
   }
   const applied = applyCh4BuildPreset(s, { presetId: 'BP-05', txId: 'tx_d50_per_bp05', timestamp: ts++ });
   assert.equal(applied.ok, true);
@@ -857,7 +858,7 @@ test('C05-020 [WP-00B/D50]: In-combat preset switching is rejected', () => {
   let s = structuredClone(ch4Std.v13);
   let ts = NOW + 983_000;
   for (const daoId of ['DAO-01', 'DAO-03', 'DAO-05']) {
-    s = upgradeCh4Dao(s, { daoId, txId: `tx_d50_ic_${daoId}`, timestamp: ts++ }).state;
+    s = upgradeCh4Dao(s, { hostState: __legacyTestPaymentHost(),  daoId, txId: `tx_d50_ic_${daoId}`, timestamp: ts++ }).state;
   }
   const blocked = applyCh4BuildPreset(s, { presetId: 'BP-01', inCombat: true, txId: 'tx_d50_ic_blk', timestamp: ts++ });
   assert.equal(blocked.ok, false);
@@ -875,7 +876,7 @@ test('C05-022 [WP-00B/D50]: Legal BP-05 combat simulation on CB05 succeeds with 
   let s = structuredClone(ch5Std.v13);
   let ts = NOW + 984_000;
   for (const daoId of ['DAO-06', 'DAO-02', 'DAO-07']) {
-    s = upgradeCh4Dao(s, { daoId, txId: `tx_d50_cb5_${daoId}`, timestamp: ts++ }).state;
+    s = upgradeCh4Dao(s, { hostState: __legacyTestPaymentHost(),  daoId, txId: `tx_d50_cb5_${daoId}`, timestamp: ts++ }).state;
   }
   s = applyCh4BuildPreset(s, { presetId: 'BP-05', txId: 'tx_d50_cb5_bp05', timestamp: ts++ }).state;
   const panel = deriveCh5CombatPanelFromHost(ch5Std.host, s);
@@ -1448,7 +1449,7 @@ test('C05-074 [WP-05]: AUTH-05 can be legally upgraded from A1 -> A2 -> A3 -> A4
   s.currencies.true_self_mark += 50;
   let ts = NOW + 720_000;
   for (let target = 1; target <= 4; target++) {
-    const u = upgradeV13AuthorityLevel(s, { authorityId: 'AUTH-05', txId: `tx_c5_a5_up_${target}`, timestamp: ts++ });
+    const u = upgradeV13AuthorityLevel(s, { hostState: __legacyTestPaymentHost(),  authorityId: 'AUTH-05', txId: `tx_c5_a5_up_${target}`, timestamp: ts++ });
     assert.equal(u.ok, true, u.errorDetail ?? '');
     s = u.state;
   }

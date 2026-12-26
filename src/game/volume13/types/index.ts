@@ -6,7 +6,8 @@ export const V13_SCHEMA_VERSION = 1 as const;
 export const V13_HOST_EXPECTED_SAVE_VERSION = 2 as const;
 export const V13_HOST_EXPECTED_MAX_SLOTS = 6 as const;
 export const V13_HOST_EXPECTED_REALMS_LENGTH = 30 as const;
-export const V13_TX_REPLAY_LOG_LIMIT = 512 as const;
+export const V13_TX_REPLAY_LOG_LIMIT = 16 as const;
+export const V13_SETTLED_CYCLE_WINDOW_LIMIT = 32 as const;
 export const V13_MAX_ACTIVE_WORLDS = 1 as const;
 export const V13_MAX_PASSIVE_WORLDS = 3 as const; // D10
 export const V13_WORLD_WAREHOUSE_CAP_HOURS = 72 as const; // D10
@@ -215,11 +216,20 @@ export interface V13PermanentClaimsLedger {
  * WP-05 (P1-03): Compact long-term repeatable event replay protection,
  * completely independent of the 512-entry txReplayLog ring buffer.
  */
+export interface V13ClosedCycleHighWater {
+  scheme: string;
+  major: number;
+  minor: number;
+  key: string;
+}
+
 export interface V13RepeatableReplayGuard {
   monotonicSeqBySource: Record<string, number>;
   settledCyclesBySource: Record<string, string[]>;
   settledTimeBoundaryBySource: Record<string, number>;
   completedTaskInstances: Record<string, string[]>;
+  /** D217: O(1) closed-cycle high-water mark per source so historical cycles are permanently rejected without unbounded key arrays */
+  closedCycleHighWaterBySource?: Record<string, V13ClosedCycleHighWater>;
 }
 
 /**
@@ -977,8 +987,8 @@ export interface V13FormalPaymentLedgerEntry {
 export interface V13PermanentPaymentProofEntry {
   readonly transactionId: string;
   readonly costVec9?: readonly [number, number, number, number, number, number, number, number, number];
-  readonly timestampMs: number;
-  readonly stateRevision: number;
+  readonly timestampMs?: number;
+  readonly stateRevision?: number;
   /** Optional legacy/verbose fields retained for backward compatibility with R1 saves */
   readonly proofKey?: string;
   readonly actionId?: string;

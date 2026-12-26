@@ -10,6 +10,8 @@ import {
   cloneVolume13State,
 } from '../state/defaultState';
 import { validateVolume13State, isPlainObject } from '../validation/validator';
+import { compactV13RepeatableReplayGuard } from '../transactions/claimLedger';
+import { V13_FORMAL_PAYMENT_LEDGER_LIMIT, compactV13PermanentProofIndex } from '../economy/atomicPaymentService';
 
 export interface V13MigrationResult {
   status: 'ABSENT_LEGACY_SAFE' | 'VALID_MIGRATED' | 'QUARANTINED_CORRUPT_OR_UNSUPPORTED';
@@ -65,6 +67,27 @@ export function migrateVolume13Namespace(raw: unknown): V13MigrationResult {
     normalized.txReplayLog = [];
   } else if (normalized.txReplayLog.length > V13_TX_REPLAY_LOG_LIMIT) {
     normalized.txReplayLog = normalized.txReplayLog.slice(-V13_TX_REPLAY_LOG_LIMIT);
+  }
+  // D217: Idempotent O(1) compaction of long-term repeatable replay guard & bounded ledgers
+  if (normalized.repeatableReplayGuard) {
+    compactV13RepeatableReplayGuard(normalized.repeatableReplayGuard);
+  }
+  if (
+    Array.isArray(normalized.economicPaymentLedger) &&
+    normalized.economicPaymentLedger.length > V13_FORMAL_PAYMENT_LEDGER_LIMIT
+  ) {
+    normalized.economicPaymentLedger = normalized.economicPaymentLedger.slice(-V13_FORMAL_PAYMENT_LEDGER_LIMIT);
+  }
+  if (normalized.economicPaymentProofIndex) {
+    normalized.economicPaymentProofIndex = compactV13PermanentProofIndex(normalized.economicPaymentProofIndex);
+  }
+  if (
+    normalized.reconstructedWorlds &&
+    Array.isArray(normalized.reconstructedWorlds.worldPaymentLedger) &&
+    normalized.reconstructedWorlds.worldPaymentLedger.length > V13_FORMAL_PAYMENT_LEDGER_LIMIT
+  ) {
+    normalized.reconstructedWorlds.worldPaymentLedger =
+      normalized.reconstructedWorlds.worldPaymentLedger.slice(-V13_FORMAL_PAYMENT_LEDGER_LIMIT);
   }
   if (!isPlainObject(normalized.completionRecords)) {
     normalized.completionRecords = {};

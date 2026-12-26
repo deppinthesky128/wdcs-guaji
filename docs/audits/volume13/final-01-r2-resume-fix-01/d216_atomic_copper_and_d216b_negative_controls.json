@@ -1,0 +1,14 @@
+{
+  "designId": "D216 / D216-B",
+  "allNegativeControlsPassed": false,
+  "checks": {
+    "daoMissingHost": true,
+    "daoForgedHost": true,
+    "anchorMissingHost": true,
+    "anchorForgedHost": true,
+    "basicFusionMissingHost": true,
+    "advFusionMissingHost": true,
+    "authorityMissingHost": true,
+    "unificationCertMissingHost": false
+  }
+}

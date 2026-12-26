@@ -1,0 +1,111 @@
+{
+  "stage": "XIII-FINAL-01-R2-RESUME-FIX-01",
+  "gate": "WP-07_PLAYWRIGHT_E2E",
+  "desktop": {
+    "label": "desktop_1440x900",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "dt01Cleared": true,
+    "firstDaoOriginDelta": 360,
+    "firstTranscendDelta": 1,
+    "repeatDaoOriginDelta": 120,
+    "repeatTranscendDelta": 0,
+    "dao01LevelAfter": 9,
+    "copperDeductedForD9": 5000,
+    "persistedDt01": true,
+    "persistedD9": true,
+    "passed": true
+  },
+  "mobile": {
+    "label": "mobile_390x844",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "dt01Cleared": true,
+    "firstDaoOriginDelta": 360,
+    "firstTranscendDelta": 1,
+    "repeatDaoOriginDelta": 120,
+    "repeatTranscendDelta": 0,
+    "dao01LevelAfter": 9,
+    "copperDeductedForD9": 5000,
+    "persistedDt01": true,
+    "persistedD9": true,
+    "passed": true
+  },
+  "sixViewportResults": [
+    {
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflowPx": 0,
+      "daoTrialsVisible": true,
+      "daoTrialBtnCount": 9,
+      "passed": true
+    },
+    {
+      "viewport": "desktop_1280x720",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflowPx": 0,
+      "daoTrialsVisible": true,
+      "daoTrialBtnCount": 9,
+      "passed": true
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflowPx": 0,
+      "daoTrialsVisible": true,
+      "daoTrialBtnCount": 9,
+      "passed": true
+    },
+    {
+      "viewport": "tablet_768x1024",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflowPx": 0,
+      "daoTrialsVisible": true,
+      "daoTrialBtnCount": 9,
+      "passed": true
+    },
+    {
+      "viewport": "mobile_412x915",
+      "width": 412,
+      "height": 915,
+      "scrollWidth": 412,
+      "clientWidth": 412,
+      "overflowPx": 0,
+      "daoTrialsVisible": true,
+      "daoTrialBtnCount": 9,
+      "passed": true
+    },
+    {
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0,
+      "daoTrialsVisible": true,
+      "daoTrialBtnCount": 9,
+      "passed": true
+    }
+  ],
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "allPassed": true
+}

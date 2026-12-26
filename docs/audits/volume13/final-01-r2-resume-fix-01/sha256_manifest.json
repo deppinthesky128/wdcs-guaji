@@ -1,0 +1,132 @@
+{
+  "stage": "XIII-FINAL-01-R2-RESUME-FIX-01",
+  "generatedAtIso": "2026-12-26T12:00:38.599Z",
+  "fileCount": 25,
+  "files": [
+    {
+      "file": "checkpoints/casual_day_365_final_wdcs1.txt",
+      "bytes": 472061,
+      "sha256": "0c482b69e1d90926e4ef2c6e477c03a23df58b286396003ec61f00ed8a1f4088"
+    },
+    {
+      "file": "checkpoints/high_active_day_365_final_wdcs1.txt",
+      "bytes": 481918,
+      "sha256": "e2f295ad9242a0c6dfeb06939435b1c848e5d2f137025eb3af5e2ba65e43840a"
+    },
+    {
+      "file": "checkpoints/standard_day_365_final_wdcs1.txt",
+      "bytes": 475500,
+      "sha256": "3bede377e7f8a0007a7fe73a2ff8f629325dc8f691c5d606039b61b3ee50d056"
+    },
+    {
+      "file": "d215_dao_trials_audit.json",
+      "bytes": 3268,
+      "sha256": "88407bcd9987662d029cee421ab6989f3f0ed24940245555ad761034739bf014"
+    },
+    {
+      "file": "d216_atomic_copper_and_d216b_negative_controls.json",
+      "bytes": 351,
+      "sha256": "a4f4dcac4085da62f9018b0884a4305158c1011aa5b1095c21431453778dfe9b"
+    },
+    {
+      "file": "d217_bounded_save_100k_10050_and_legacy_migration.json",
+      "bytes": 1970,
+      "sha256": "5cf9245e05d8bda4354af21961bd5fb04d75d31267b2067d1677632303c3b1ff"
+    },
+    {
+      "file": "d218_anchor_l1_all9_consistency.json",
+      "bytes": 1519,
+      "sha256": "50c5a8b55422d09d0c8a3d35e5a916197ffe4c8c82fb331be9e8a011e7f1b9e2"
+    },
+    {
+      "file": "d219_casual_daily_9resource_balances.csv",
+      "bytes": 16907,
+      "sha256": "105c78653aa85b37ca542812b4be04d74e5329531b7d8510cf9fc757ee5486fb"
+    },
+    {
+      "file": "d219_casual_milestones_m00_m13.json",
+      "bytes": 5101,
+      "sha256": "2cfe445b8d5214db1fa31dffa5719a02850cd0108143968e9d9b4661eb4a0348"
+    },
+    {
+      "file": "d219_high_active_daily_9resource_balances.csv",
+      "bytes": 18614,
+      "sha256": "950da5529004da7673ae592589c3a6d25522e69bbf486466407c610e79a35db1"
+    },
+    {
+      "file": "d219_high_active_milestones_m00_m13.json",
+      "bytes": 5091,
+      "sha256": "14617a0805ec275e790b34361ec6890fb8798e3c460c1bf9f9511da9b4b13030"
+    },
+    {
+      "file": "d219_standard_daily_9resource_balances.csv",
+      "bytes": 17637,
+      "sha256": "06ade8ebe73af9e33da3b2d7dd608608219065c728d49a64cf9c9be1942d979e"
+    },
+    {
+      "file": "d219_standard_milestones_m00_m13.json",
+      "bytes": 5091,
+      "sha256": "b5c55265532a0440e6c6f57725bfdd34a931dea3c4ee37253ce3672e1505e1e4"
+    },
+    {
+      "file": "d219_three_archetypes_365d_summary.json",
+      "bytes": 4034,
+      "sha256": "ff68183023a55380c806f4d09c7128d7126e974c2769b3630e31bdd0d8e62cef"
+    },
+    {
+      "file": "d220_four_layer_closed_loop_audit.json",
+      "bytes": 1495,
+      "sha256": "8d7c9dd89708fc628534fb78a0d89aa137be4f82ab1538a84670fa4cd4a7f8e3"
+    },
+    {
+      "file": "screenshots/desktop_1440x900_dao_hall_after_dt01_d9.png",
+      "bytes": 430381,
+      "sha256": "524de4298f65965e1fc182fd7a7d349645a58e92aca4a56918cb3ace16eaa7f0"
+    },
+    {
+      "file": "screenshots/mobile_390x844_dao_hall_after_dt01_d9.png",
+      "bytes": 107825,
+      "sha256": "a7584052f10b140c9b6bae68735b16afb0b7a4231f1265178758112018be3efc"
+    },
+    {
+      "file": "screenshots/vp_desktop_1280x720_dao_hall.png",
+      "bytes": 324139,
+      "sha256": "15cbdf32c8cb7539e1395728ebc55443341af0700ec157bae6d8d507f48f8983"
+    },
+    {
+      "file": "screenshots/vp_desktop_1440x900_dao_hall.png",
+      "bytes": 446351,
+      "sha256": "743fc62b807d04db42f842ca5d8768c1865b5af983be83246bae5cdd5b136831"
+    },
+    {
+      "file": "screenshots/vp_mobile_390x844_dao_hall.png",
+      "bytes": 138367,
+      "sha256": "339f42f868268f82658c95363e0d38e4192ee7635c1b11186bd44f9c0933ce61"
+    },
+    {
+      "file": "screenshots/vp_mobile_412x915_dao_hall.png",
+      "bytes": 159315,
+      "sha256": "f4bd390506b26fd9d7c436410295a76b831dd14a56694a0f9d7d35418c01525f"
+    },
+    {
+      "file": "screenshots/vp_tablet_1024x768_dao_hall.png",
+      "bytes": 276070,
+      "sha256": "4434d24bdef03ba9c589d06b038d94e8a3b0f7a70c826eb522a99a45b1ad2a2c"
+    },
+    {
+      "file": "screenshots/vp_tablet_768x1024_dao_hall.png",
+      "bytes": 282365,
+      "sha256": "9b4148f7537b62cf2d2967469ea6684c7efaf547daf6eebb161df1c1e07d5ac2"
+    },
+    {
+      "file": "wp07_combat_matrices_and_benchmark.json",
+      "bytes": 1573,
+      "sha256": "f1f2e6faa29c457b9c5c273bc8afb2f5da4330f8ebf2fbbdcaf4d2ab49ebefb0"
+    },
+    {
+      "file": "wp07_playwright_desktop_mobile_6vp.json",
+      "bytes": 2519,
+      "sha256": "ecfaa7046c7c65477936fb91ba44f6e9f9f0b3dfe41dc26d44ad2cd83966d3ac"
+    }
+  ]
+}

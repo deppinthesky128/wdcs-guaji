@@ -780,6 +780,7 @@ export function performCh5T05Breakthrough(
     seal
   );
   if (markTx.ok) {
+    hostState.copper = hostWithVoucher.copper;
     hostState.volume13 = markTx.state;
   }
   return {
@@ -797,6 +798,7 @@ export function unlockCh5Q8Anchor03AndAuth05(
     txId: string;
     timestamp: number;
     persistenceAdapter?: V13PersistenceAdapter;
+    hostState?: GameState;
   }
 ): Ch5ActionResult {
   const entry = checkCh5EntryGate(state);
@@ -848,6 +850,7 @@ export function unlockCh5Q8Anchor03AndAuth05(
       txId: `${req.txId}_anchor03_l1`,
       timestamp: req.timestamp + 2,
       persistenceAdapter: req.persistenceAdapter,
+      hostState: req.hostState,
     });
     if (!aRes.ok) return { ok: false, errorCode: aRes.errorCode, errorDetail: aRes.errorDetail, state: cur };
     cur = aRes.state;
@@ -1924,7 +1927,10 @@ export function performCh5T06Breakthrough(
     req.persistenceAdapter,
     seal
   );
-  if (mTx.ok) hostState.volume13 = mTx.state;
+  if (mTx.ok) {
+    hostState.copper = hostWithVoucher.copper;
+    hostState.volume13 = mTx.state;
+  }
   return { ok: mTx.ok, errorCode: mTx.errorCode, errorDetail: mTx.errorDetail, state: mTx.state, summary: mTx.ok ? '已合法突破至 T06 超脱五重·破命' : undefined };
 }
 

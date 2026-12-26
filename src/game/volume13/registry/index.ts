@@ -127,11 +127,14 @@ export const V13Registry = {
   },
   isBudgetPlaceholderClaimId: (category: string, claimId: string): boolean => {
     if (category === 'bossFirstClear') {
-      // D36 / CONTENT-01..03: Chapter 1..3 formal bosses are officially open and claimable in production
+      // D36 / CONTENT-01..03 / D215: Chapter 1..3 formal bosses and Nine-Dao Trials (DT01..DT09) are officially open in production
       if (
         claimId === 'RB01' || claimId === 'RB02' || claimId === 'RB03' || claimId === 'CB01' ||
         claimId === 'RB04' || claimId === 'RB05' || claimId === 'RB06' || claimId === 'CB02' ||
-        claimId === 'RB07' || claimId === 'RB08' || claimId === 'RB09' || claimId === 'CB03'
+        claimId === 'RB07' || claimId === 'RB08' || claimId === 'RB09' || claimId === 'CB03' ||
+        claimId === 'DT01' || claimId === 'DT02' || claimId === 'DT03' || claimId === 'DT04' ||
+        claimId === 'DT05' || claimId === 'DT06' || claimId === 'DT07' || claimId === 'DT08' ||
+        claimId === 'DT09'
       ) {
         return false;
       }

@@ -153,6 +153,7 @@ import {
   transitionCh6TransientProjectionSession,
   type Volume13State,
 } from './volume13';
+const __legacyTestPaymentHost = () => ({ ...createInitialGameState('legacy_test_player', { now: 1762000000000 }), copper: 1_000_000_000 });
 
 const NOW = 1_766_000_000_000;
 
@@ -295,7 +296,7 @@ function runThroughCh5(cohort: 'min' | 'std' | 'deep', tag: string): { host: Gam
       v13 = fightCh2Target(v13, { targetId: b.bossId, isBoss: true, panel: panel2, txId: `tx_r1_c2_${tag}_${b.bossId}`, timestamp: t++ }).state;
     }
     if (m.mapId === 'XIII-05') {
-      v13 = completeCh2TimeAnchorAndGrantQ2(v13, { txPrefix: `tx_r1_c2_${tag}_q2`, timestamp: t++ }).state;
+      v13 = completeCh2TimeAnchorAndGrantQ2(v13, { hostState: __legacyTestPaymentHost(),  txPrefix: `tx_r1_c2_${tag}_q2`, timestamp: t++ }).state;
     }
     if (m.mapId === 'XIII-08') {
       v13 = advanceCh2ProofP03(v13, { targetState: 'S2', txPrefix: `tx_r1_c2_${tag}_p03_2`, timestamp: t++ }).state;
@@ -325,7 +326,7 @@ function runThroughCh5(cohort: 'min' | 'std' | 'deep', tag: string): { host: Gam
     }
   };
   exploreCh3Map('XIII-09', false);
-  v13 = completeCh3CausalTreeInitAndGrantQ4(v13, { txPrefix: `tx_r1_c3_${tag}_q4`, timestamp: t++ }).state;
+  v13 = completeCh3CausalTreeInitAndGrantQ4(v13, { hostState: __legacyTestPaymentHost(),  txPrefix: `tx_r1_c3_${tag}_q4`, timestamp: t++ }).state;
   v13 = fightCh3Target(v13, { targetId: 'RB07', isBoss: true, panel: panel3, txId: `tx_r1_c3_${tag}_RB07`, timestamp: t++ }).state;
   for (const q of CH3_MAIN_QUESTS.filter((x) => x.mapId === 'XIII-09')) {
     v13 = completeCh3MainQuest(v13, { questId: q.questId, txId: `tx_r1_c3_${tag}_${q.questId}`, timestamp: t++ }).state;
@@ -388,7 +389,7 @@ function runThroughCh5(cohort: 'min' | 'std' | 'deep', tag: string): { host: Gam
   for (const n of CH5_EXPLORATION_NODES.filter((x) => x.mapId === 'XIII-17' && x.requiredStage === 'T05' && x.requiredPermission === 'Q7')) {
     v13 = exploreCh5Node(v13, { nodeId: n.nodeId, txId: `tx_r1_c5_${tag}_${n.nodeId}`, timestamp: t++ }).state;
   }
-  v13 = unlockCh5Q8Anchor03AndAuth05(v13, { txId: `tx_r1_c5_${tag}_q8`, timestamp: t++ }).state;
+  v13 = unlockCh5Q8Anchor03AndAuth05(v13, { hostState: __legacyTestPaymentHost(),  txId: `tx_r1_c5_${tag}_q8`, timestamp: t++ }).state;
   for (const n of CH5_EXPLORATION_NODES.filter((x) => x.mapId === 'XIII-17' && x.requiredStage === 'T05' && x.requiredPermission === 'Q8')) {
     v13 = exploreCh5Node(v13, { nodeId: n.nodeId, txId: `tx_r1_c5_${tag}_${n.nodeId}`, timestamp: t++ }).state;
   }
@@ -668,7 +669,7 @@ test('R1-09 [D62]: Real upgradeV13DaoLevel deducts exact frozen step costs 40, 6
   let t = NOW + 600_000;
   for (let lv = 1; lv <= 6; lv++) {
     const before = cur.currencies.dao_origin;
-    const res = upgradeV13DaoLevel(cur, { daoId: 'DAO-01', txId: `tx_r1_d62_lv${lv}`, timestamp: t++ });
+    const res = upgradeV13DaoLevel(cur, { hostState: __legacyTestPaymentHost(),  daoId: 'DAO-01', txId: `tx_r1_d62_lv${lv}`, timestamp: t++ });
     assert.equal(res.ok, true, `D${lv}: ${res.errorDetail}`);
     assert.equal(before - res.state.currencies.dao_origin, expected[lv - 1], `D${lv} step cost`);
     cur = res.state;
@@ -939,11 +940,11 @@ test('R1-25 [D63]: Legal Dao + Basic Fusion + Build switch work in Ch6 runtime w
   let cur = structuredClone(v13);
   let t = NOW + 830_000;
   for (let lv = 1; lv <= 3; lv++) {
-    cur = upgradeV13DaoLevel(cur, { daoId: 'DAO-01', txId: `tx_r1_b_d1_${lv}`, timestamp: t++ }).state;
-    cur = upgradeV13DaoLevel(cur, { daoId: 'DAO-05', txId: `tx_r1_b_d5_${lv}`, timestamp: t++ }).state;
-    cur = upgradeV13DaoLevel(cur, { daoId: 'DAO-02', txId: `tx_r1_b_d2_${lv}`, timestamp: t++ }).state;
+    cur = upgradeV13DaoLevel(cur, { hostState: __legacyTestPaymentHost(),  daoId: 'DAO-01', txId: `tx_r1_b_d1_${lv}`, timestamp: t++ }).state;
+    cur = upgradeV13DaoLevel(cur, { hostState: __legacyTestPaymentHost(),  daoId: 'DAO-05', txId: `tx_r1_b_d5_${lv}`, timestamp: t++ }).state;
+    cur = upgradeV13DaoLevel(cur, { hostState: __legacyTestPaymentHost(),  daoId: 'DAO-02', txId: `tx_r1_b_d2_${lv}`, timestamp: t++ }).state;
   }
-  const fus = discoverAndResearchBasicFusion(cur, { daoA: 'DAO-01', daoB: 'DAO-05', targetTier: 1, txId: 'tx_r1_b_f15', timestamp: t++ });
+  const fus = discoverAndResearchBasicFusion(cur, { hostState: __legacyTestPaymentHost(),  daoA: 'DAO-01', daoB: 'DAO-05', targetTier: 1, txId: 'tx_r1_b_f15', timestamp: t++ });
   assert.equal(fus.ok, true);
   cur = fus.state;
   const setBuild = setV13ActiveDaoBuild(cur, {

@@ -1,0 +1,88 @@
+{
+  "matrix2562": {
+    "total": 2562,
+    "finiteSafe": 2562,
+    "phaseSkipped": 0
+  },
+  "hidden144": {
+    "total": 144,
+    "finiteSafeNoSkip": 144
+  },
+  "worldBoss108": {
+    "total": 108,
+    "hpPlus15Inversions": 0
+  },
+  "fb01Builds24": {
+    "total": 24,
+    "finiteSafeNoSkip": 24
+  },
+  "benchmarkB33B34": {
+    "ticksPerRound": 200,
+    "roundsCount": 10,
+    "avgV12Ms": 0.277,
+    "avgV13Ms": 0.548,
+    "avgOverheadPerTickMs": 0.00136,
+    "rounds": [
+      {
+        "round": 1,
+        "v12Ms": 2.57,
+        "v13Ms": 1.79,
+        "deltaMs": -0.78
+      },
+      {
+        "round": 2,
+        "v12Ms": 0.044,
+        "v13Ms": 0.569,
+        "deltaMs": 0.525
+      },
+      {
+        "round": 3,
+        "v12Ms": 0.05,
+        "v13Ms": 0.694,
+        "deltaMs": 0.644
+      },
+      {
+        "round": 4,
+        "v12Ms": 0.017,
+        "v13Ms": 0.41,
+        "deltaMs": 0.393
+      },
+      {
+        "round": 5,
+        "v12Ms": 0.016,
+        "v13Ms": 0.37,
+        "deltaMs": 0.355
+      },
+      {
+        "round": 6,
+        "v12Ms": 0.028,
+        "v13Ms": 0.341,
+        "deltaMs": 0.313
+      },
+      {
+        "round": 7,
+        "v12Ms": 0.017,
+        "v13Ms": 0.329,
+        "deltaMs": 0.312
+      },
+      {
+        "round": 8,
+        "v12Ms": 0.009,
+        "v13Ms": 0.334,
+        "deltaMs": 0.324
+      },
+      {
+        "round": 9,
+        "v12Ms": 0.01,
+        "v13Ms": 0.337,
+        "deltaMs": 0.327
+      },
+      {
+        "round": 10,
+        "v12Ms": 0.009,
+        "v13Ms": 0.309,
+        "deltaMs": 0.3
+      }
+    ]
+  }
+}

@@ -644,7 +644,7 @@ export function completeCh8FormlessStudy(
 
 export function completeCh8Anchor04Ritual(
   state: Volume13State,
-  req: { txId: string; timestamp: number; persistenceAdapter?: V13PersistenceAdapter }
+  req: { txId: string; timestamp: number; persistenceAdapter?: V13PersistenceAdapter; hostState?: GameState }
 ): Ch8ActionResult {
   if (stageRank(state.realmStage) < stageRank('T11')) {
     return { ok: false, errorCode: 'ERR_CH8_REQUIRES_T11', errorDetail: 'ANCHOR-04 定锚需达到 T11', state };
@@ -659,6 +659,7 @@ export function completeCh8Anchor04Ritual(
       txId: `${req.txId}_anchor`,
       timestamp: req.timestamp,
       persistenceAdapter: req.persistenceAdapter,
+      hostState: req.hostState,
     });
     if (!aRes.ok) {
       return { ok: false, errorCode: aRes.errorCode, errorDetail: aRes.errorDetail, state };
@@ -783,7 +784,7 @@ export function claimCh8DfS12Pre(
 
 export function certifyCh8SevenAuthorityUnification(
   state: Volume13State,
-  req: { txId: string; timestamp: number; persistenceAdapter?: V13PersistenceAdapter }
+  req: { txId: string; timestamp: number; persistenceAdapter?: V13PersistenceAdapter; hostState?: GameState }
 ): Ch8ActionResult {
   const ch8Pre = ensureCh8ContentState(state);
   if (!state.permanentClaims.bossFirstClear.includes('CH8_BOSS_FIRST:RB23') && !ch8Pre.rb23Cleared) {
@@ -796,6 +797,7 @@ export function certifyCh8SevenAuthorityUnification(
     txId: req.txId,
     timestamp: req.timestamp,
     persistenceAdapter: req.persistenceAdapter,
+    hostState: req.hostState,
   });
   if (!certRes.ok) {
     return { ok: false, errorCode: certRes.errorCode, errorDetail: certRes.errorDetail, state };

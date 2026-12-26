@@ -1,11 +1,80 @@
 import {
+  V13_SETTLED_CYCLE_WINDOW_LIMIT,
   V13_TX_REPLAY_LOG_LIMIT,
+  type V13ClosedCycleHighWater,
   type V13PermanentClaimCategory,
   type V13PermanentClaimsLedger,
   type V13RepeatableEventIdentity,
   type V13RepeatableReplayGuard,
   type V13TxReplayLogEntry,
 } from '../types';
+
+/**
+ * D217: Deterministic parser for structured monotonic cycle keys (e.g. D017_C1, D365_C3, cycle_12, 2026-01-01#1).
+ * Enables O(1) closed-cycle high-water compaction while permanently rejecting all closed historical cycles.
+ */
+export function parseV13StructuredCycleOrdinal(
+  cycleKey: string
+): { scheme: string; major: number; minor: number } | null {
+  const dc = /^D(\d+)_C(\d+)$/i.exec(cycleKey);
+  if (dc) {
+    return { scheme: 'DC', major: Number(dc[1]), minor: Number(dc[2]) };
+  }
+  const iso = /^(\d{4})-(\d{2})-(\d{2})(?:[#_:-](\d+))?$/.exec(cycleKey);
+  if (iso) {
+    return {
+      scheme: 'DATE',
+      major: Number(`${iso[1]}${iso[2]}${iso[3]}`),
+      minor: iso[4] ? Number(iso[4]) : 0,
+    };
+  }
+  const seq = /^(cycle|c|seq|step|day|d|week|w|run)[_-]?(\d+)(?:[_-](?:c|cycle|s)?(\d+))?$/i.exec(cycleKey);
+  if (seq) {
+    return {
+      scheme: `SEQ:${seq[1].toLowerCase()}`,
+      major: Number(seq[2]),
+      minor: seq[3] ? Number(seq[3]) : 0,
+    };
+  }
+  return null;
+}
+
+function compareOrdinals(a: { major: number; minor: number }, b: { major: number; minor: number }): number {
+  if (a.major !== b.major) return a.major - b.major;
+  return a.minor - b.minor;
+}
+
+/**
+ * D217: Compact `settledCyclesBySource` in-place to O(1) bounded memory per source,
+ * folding evicted structured cycle keys into `closedCycleHighWaterBySource`.
+ * Idempotent and preserves permanent rejection of all closed historical cycles.
+ */
+export function compactV13RepeatableReplayGuard(guard: V13RepeatableReplayGuard): void {
+  if (!guard || typeof guard !== 'object') return;
+  if (!guard.settledCyclesBySource || typeof guard.settledCyclesBySource !== 'object') {
+    guard.settledCyclesBySource = {};
+    return;
+  }
+  for (const [source, list] of Object.entries(guard.settledCyclesBySource)) {
+    if (!Array.isArray(list) || list.length <= V13_SETTLED_CYCLE_WINDOW_LIMIT) continue;
+    const overflowCount = list.length - V13_SETTLED_CYCLE_WINDOW_LIMIT;
+    const evicted = list.slice(0, overflowCount);
+    const kept = list.slice(overflowCount);
+    let hw: V13ClosedCycleHighWater | undefined = guard.closedCycleHighWaterBySource?.[source];
+    for (const k of evicted) {
+      const ord = parseV13StructuredCycleOrdinal(k);
+      if (!ord) continue;
+      if (!hw || (hw.scheme === ord.scheme && compareOrdinals(ord, hw) > 0)) {
+        hw = { scheme: ord.scheme, major: ord.major, minor: ord.minor, key: k };
+      }
+    }
+    if (hw) {
+      if (!guard.closedCycleHighWaterBySource) guard.closedCycleHighWaterBySource = {};
+      guard.closedCycleHighWaterBySource[source] = hw;
+    }
+    guard.settledCyclesBySource[source] = kept;
+  }
+}
 
 /**
  * Checks whether a permanent claim has already been granted in the unbounded PermanentClaimsLedger.
@@ -141,7 +210,7 @@ export function checkRepeatableEventAllowed(
     return { ok: true, errorCode: null, errorDetail: null };
   }
 
-  // Default: 'unique_cycle'
+  // Default: 'unique_cycle' (bounded recent window + O(1) closed-cycle high-water mark)
   const settled = guard.settledCyclesBySource[source] ?? [];
   if (settled.includes(event.cycleKey)) {
     return {
@@ -149,6 +218,17 @@ export function checkRepeatableEventAllowed(
       errorCode: 'TX_ERR_REPEATABLE_EVENT_REPLAYED',
       errorDetail: `Repeatable cycle ${source}:${event.cycleKey} already settled`,
     };
+  }
+  const hw = guard.closedCycleHighWaterBySource?.[source];
+  if (hw) {
+    const ord = parseV13StructuredCycleOrdinal(event.cycleKey);
+    if (ord && ord.scheme === hw.scheme && compareOrdinals(ord, hw) <= 0) {
+      return {
+        ok: false,
+        errorCode: 'TX_ERR_REPEATABLE_EVENT_REPLAYED',
+        errorDetail: `Repeatable cycle ${source}:${event.cycleKey} is at or below closed high-water mark ${hw.key}`,
+      };
+    }
   }
   return { ok: true, errorCode: null, errorDetail: null };
 }
@@ -198,6 +278,9 @@ export function recordRepeatableEvent(
   }
   if (!guard.settledCyclesBySource[source].includes(event.cycleKey)) {
     guard.settledCyclesBySource[source].push(event.cycleKey);
+    if (guard.settledCyclesBySource[source].length > V13_SETTLED_CYCLE_WINDOW_LIMIT) {
+      compactV13RepeatableReplayGuard(guard);
+    }
   }
 }
 

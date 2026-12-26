@@ -1431,7 +1431,10 @@ export function performCh6T07Breakthrough(
     req.persistenceAdapter,
     seal
   );
-  if (mTx.ok) hostState.volume13 = mTx.state;
+  if (mTx.ok) {
+    hostState.copper = hostWithVoucher.copper;
+    hostState.volume13 = mTx.state;
+  }
   return { ok: mTx.ok, errorCode: mTx.errorCode, errorDetail: mTx.errorDetail, state: mTx.state, summary: mTx.ok ? '已合法突破至 T07 超脱六重·不朽' : undefined };
 }
 
@@ -1741,7 +1744,10 @@ export function performCh6T08Breakthrough(
     req.persistenceAdapter,
     seal
   );
-  if (mTx.ok) hostState.volume13 = mTx.state;
+  if (mTx.ok) {
+    hostState.copper = hostWithVoucher.copper;
+    hostState.volume13 = mTx.state;
+  }
   return { ok: mTx.ok, errorCode: mTx.errorCode, errorDetail: mTx.errorDetail, state: mTx.state, summary: mTx.ok ? '已合法突破至 T08 超脱七重·唯一' : undefined };
 }
 

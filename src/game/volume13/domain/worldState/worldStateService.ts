@@ -27,7 +27,11 @@ import {
   V13_A02_ANCHOR_LEVEL_COSTS,
   V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
 } from '../../economy/authority02FrozenRegistry';
-import { V13_FORMAL_PAYMENT_LEDGER_LIMIT } from '../../economy/atomicPaymentService';
+import {
+  V13_FORMAL_PAYMENT_LEDGER_LIMIT,
+  appendV13BoundedLedgerAndProof,
+  isValidV13HostStateForPayment,
+} from '../../economy/atomicPaymentService';
 
 export interface V13WorldStateOpResult {
   ok: boolean;
@@ -75,8 +79,16 @@ export function upgradeV13Anchor(
   const costs = def.upgradeCostsByTargetLevel[nextLevel];
   const formalAll9 = V13_A02_ANCHOR_LEVEL_COSTS[req.anchorId]?.[nextLevel];
   const copperCost = formalAll9?.copper ?? 0;
-  if (req.hostState) {
-    if (!Number.isSafeInteger(req.hostState.copper) || req.hostState.copper < copperCost) {
+  if (copperCost > 0) {
+    if (!req.hostState || !isValidV13HostStateForPayment(req.hostState)) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_HOST_STATE_REQUIRED_FOR_COPPER_PAYMENT',
+        errorDetail: `Anchor ${req.anchorId} L${nextLevel} requires genuine hostState to validate and deduct copper=${copperCost}`,
+        state,
+      };
+    }
+    if (req.hostState.copper < copperCost) {
       return {
         ok: false,
         errorCode: 'ERR_V13_INSUFFICIENT_COPPER',

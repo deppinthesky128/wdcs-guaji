@@ -145,6 +145,7 @@ import {
 } from './volume13';
 import type { GameState } from './types';
 import type { Volume13State } from './volume13/types';
+const __legacyTestPaymentHost = () => ({ ...createInitialGameState('legacy_test_player', { now: 1762000000000 }), copper: 1_000_000_000 });
 
 const NOW = 1_780_000_000_000;
 
@@ -280,7 +281,7 @@ function runCh1ToCh3Standard(name = 'Ch123Std') {
   exploreCh2Map('XIII-05');
   v13 = completeCh2MainQuest(v13, { questId: 'CH2_MQ_01', txId: 'tx_c2_MQ01', timestamp: t++ }).state;
   v13 = fightCh2Target(v13, { targetId: 'RB04', isBoss: true, panel: panel2, txId: 'tx_c2_rb04', timestamp: t++ }).state;
-  v13 = completeCh2TimeAnchorAndGrantQ2(v13, { txPrefix: 'tx_c2_q2', timestamp: t++ }).state;
+  v13 = completeCh2TimeAnchorAndGrantQ2(v13, { hostState: __legacyTestPaymentHost(),  txPrefix: 'tx_c2_q2', timestamp: t++ }).state;
   v13 = completeCh2MainQuest(v13, { questId: 'CH2_MQ_02', txId: 'tx_c2_MQ02', timestamp: t++ }).state;
   exploreCh2Map('XIII-06');
   v13 = completeCh2MainQuest(v13, { questId: 'CH2_MQ_03', txId: 'tx_c2_MQ03', timestamp: t++ }).state;
@@ -315,7 +316,7 @@ function runCh1ToCh3Standard(name = 'Ch123Std') {
     }
   };
   exploreCh3Map('XIII-09', false);
-  v13 = completeCh3CausalTreeInitAndGrantQ4(v13, { txPrefix: 'tx_c3_q4', timestamp: t++ }).state;
+  v13 = completeCh3CausalTreeInitAndGrantQ4(v13, { hostState: __legacyTestPaymentHost(),  txPrefix: 'tx_c3_q4', timestamp: t++ }).state;
   v13 = fightCh3Target(v13, { targetId: 'RB07', isBoss: true, panel: panelT02, txId: 'tx_c3_rb07', timestamp: t++ }).state;
   for (const q of CH3_MAIN_QUESTS.filter((x) => x.mapId === 'XIII-09')) {
     v13 = completeCh3MainQuest(v13, { questId: q.questId, txId: `tx_c3_${q.questId}`, timestamp: t++ }).state;
@@ -551,7 +552,7 @@ test('C04-006 [WP-00A/D44]: Upgrading AUTH-02 beyond A3 (to A4) before Q8 is str
       authorityLevels: { ...v13.authoritiesAndProofs.authorityLevels, 'AUTH-02': 3 },
     },
   };
-  const r = upgradeV13AuthorityLevel(s1, { authorityId: 'AUTH-02', txId: 'tx_auth02_a4_deny', timestamp: NOW + 210 });
+  const r = upgradeV13AuthorityLevel(s1, { hostState: __legacyTestPaymentHost(),  authorityId: 'AUTH-02', txId: 'tx_auth02_a4_deny', timestamp: NOW + 210 });
   assert.equal(r.ok, false);
 });
 
@@ -869,7 +870,7 @@ test('C04-037 [WP-03]: DAO-02 D3..D5 supports Ch4 early-stage primal_source 2:1 
   assert.equal(ins.ok, true);
   st = ins.state;
   for (let i = 1; i <= 3; i++) {
-    const up = upgradeV13DaoLevel(st, { daoId: 'DAO-02', txId: `tx_d02_up_${i}`, timestamp: NOW + 600 + i });
+    const up = upgradeV13DaoLevel(st, { hostState: __legacyTestPaymentHost(),  daoId: 'DAO-02', txId: `tx_d02_up_${i}`, timestamp: NOW + 600 + i });
     assert.equal(up.ok, true, `DAO-02 D${i}: ${up.errorDetail}`);
     st = up.state;
   }
@@ -885,7 +886,7 @@ test('C04-038 [WP-03]: DAO-03 Death Dao provides <=25% HP +25% execute bonus and
 });
 
 test('C04-039 [WP-03]: Nine Daos D1..D10 upgrade enforces Q6 prerequisite and rejects pre-Q6 upgrade', () => {
-  const deny = upgradeCh4Dao(cachedCh3.v13, { daoId: 'DAO-01', txId: 'tx_dao_preq6', timestamp: NOW + 610 });
+  const deny = upgradeCh4Dao(cachedCh3.v13, { hostState: __legacyTestPaymentHost(),  daoId: 'DAO-01', txId: 'tx_dao_preq6', timestamp: NOW + 610 });
   assert.equal(deny.ok, false);
 });
 
@@ -895,7 +896,7 @@ test('C04-040 [WP-03]: Primary Dao = 100% weight and up to 2 Secondary Daos = 35
     currencies: { ...cachedCh4Std.v13.currencies, dao_origin: 5000, primal_source: 200, void_essence: 200 },
   };
   for (const id of ['DAO-01', 'DAO-04', 'DAO-09'] as const) {
-    const u = upgradeCh4Dao(st, { daoId: id, txId: `tx_w_${id}`, timestamp: NOW + 620 });
+    const u = upgradeCh4Dao(st, { hostState: __legacyTestPaymentHost(),  daoId: id, txId: `tx_w_${id}`, timestamp: NOW + 620 });
     assert.equal(u.ok, true);
     st = u.state;
   }
@@ -939,12 +940,12 @@ test('C04-043 [WP-04]: Basic fusion requires Fusion Hall unlock + both Daos >= D
   };
   for (const id of ['DAO-01', 'DAO-04'] as const) {
     for (let k = 0; k < 3; k++) {
-      st = upgradeCh4Dao(st, { daoId: id, txId: `tx_bf_${id}_${k}`, timestamp: NOW + 640 + k }).state;
+      st = upgradeCh4Dao(st, { hostState: __legacyTestPaymentHost(),  daoId: id, txId: `tx_bf_${id}_${k}`, timestamp: NOW + 640 + k }).state;
     }
   }
   const f = V13_BASIC_FUSIONS.find((x) => (x.daoA === 'DAO-01' && x.daoB === 'DAO-04') || (x.daoA === 'DAO-04' && x.daoB === 'DAO-01'))!;
   assert.ok(f);
-  const r = researchCh4BasicFusion(st, { daoA: f.daoA, daoB: f.daoB, targetTier: 1, txId: 'tx_bf_res', timestamp: NOW + 650 });
+  const r = researchCh4BasicFusion(st, { hostState: __legacyTestPaymentHost(),  daoA: f.daoA, daoB: f.daoB, targetTier: 1, txId: 'tx_bf_res', timestamp: NOW + 650 });
   assert.equal(r.ok, true, r.errorDetail ?? '');
   assert.equal(r.state.daosAndFusions.unlockedBasicFusions.includes(f.fusionId), true);
 });
@@ -957,16 +958,16 @@ test('C04-044 [WP-04]: Advanced fusion requires derived basic fusion + required 
   const adv = V13_ADVANCED_FUSIONS.find((a) => !a.requiresT12) ?? V13_ADVANCED_FUSIONS[0];
   for (const id of [adv.daoA, adv.daoB]) {
     for (let k = 0; k < 8; k++) {
-      const up = upgradeCh4Dao(st, { daoId: id, txId: `tx_af_${id}_${k}`, timestamp: NOW + 660 + k });
+      const up = upgradeCh4Dao(st, { hostState: __legacyTestPaymentHost(),  daoId: id, txId: `tx_af_${id}_${k}`, timestamp: NOW + 660 + k });
       if (up.ok) st = up.state;
     }
   }
   for (let tier = 1 as 1 | 2 | 3; tier <= adv.requiredBasicTier; tier = (tier + 1) as 1 | 2 | 3) {
-    const rb = researchCh4BasicFusion(st, { daoA: adv.daoA, daoB: adv.daoB, targetTier: tier, txId: `tx_af_b_${tier}`, timestamp: NOW + 668 + tier });
+    const rb = researchCh4BasicFusion(st, { hostState: __legacyTestPaymentHost(),  daoA: adv.daoA, daoB: adv.daoB, targetTier: tier, txId: `tx_af_b_${tier}`, timestamp: NOW + 668 + tier });
     assert.equal(rb.ok, true, `tier ${tier}: ${rb.errorDetail}`);
     st = rb.state;
   }
-  const r = researchCh4AdvancedFusion(st, { advancedFusionId: adv.fusionId, txId: 'tx_af_res', timestamp: NOW + 675 });
+  const r = researchCh4AdvancedFusion(st, { hostState: __legacyTestPaymentHost(),  advancedFusionId: adv.fusionId, txId: 'tx_af_res', timestamp: NOW + 675 });
   assert.equal(r.ok, true, r.errorDetail ?? '');
   assert.equal(r.state.daosAndFusions.unlockedAdvancedFusions.includes(adv.fusionId), true);
 });
@@ -992,7 +993,7 @@ test('C04-047 [WP-05]: BP-01..BP-04 are legally usable in Ch4 while BP-05/BP-06 
     currencies: { ...cachedCh4Std.v13.currencies, dao_origin: 15000, primal_source: 500, void_essence: 500 },
   };
   for (const d of V13_NINE_DAOS) {
-    st = upgradeCh4Dao(st, { daoId: d.daoId, txId: `tx_pa_${d.daoId}`, timestamp: NOW + 690 }).state;
+    st = upgradeCh4Dao(st, { hostState: __legacyTestPaymentHost(),  daoId: d.daoId, txId: `tx_pa_${d.daoId}`, timestamp: NOW + 690 }).state;
   }
   const av1 = evaluateCh4PresetAvailability(st, 'BP-01');
   const av5 = evaluateCh4PresetAvailability(st, 'BP-05');
@@ -1017,7 +1018,7 @@ test('C04-049 [WP-05]: Applying BP-01..BP-04 succeeds after Daos unlocked and up
     currencies: { ...cachedCh4Std.v13.currencies, dao_origin: 15000, primal_source: 500, void_essence: 500 },
   };
   for (const d of V13_NINE_DAOS) {
-    st = upgradeCh4Dao(st, { daoId: d.daoId, txId: `tx_ap_${d.daoId}`, timestamp: NOW + 710 }).state;
+    st = upgradeCh4Dao(st, { hostState: __legacyTestPaymentHost(),  daoId: d.daoId, txId: `tx_ap_${d.daoId}`, timestamp: NOW + 710 }).state;
   }
   for (const pid of ['BP-01', 'BP-02', 'BP-03', 'BP-04'] as const) {
     const r = applyCh4BuildPreset(st, { presetId: pid, txId: `tx_apply_${pid}`, timestamp: NOW + 720 });

@@ -698,6 +698,7 @@ export function completeCh2TimeAnchorAndGrantQ2(
     txPrefix: string;
     timestamp: number;
     persistenceAdapter?: V13PersistenceAdapter;
+    hostState?: GameState;
   }
 ): Ch2ActionResult {
   if (!state.unlocked) {
@@ -788,6 +789,7 @@ export function completeCh2TimeAnchorAndGrantQ2(
       txId: `${req.txPrefix}_ANCHOR_L1`,
       timestamp: req.timestamp + 3,
       persistenceAdapter: req.persistenceAdapter,
+      hostState: (req as { hostState?: GameState }).hostState,
     });
     if (!anchorRes.ok) {
       return { ok: false, errorCode: anchorRes.errorCode, errorDetail: anchorRes.errorDetail, state: cur };
@@ -1245,6 +1247,7 @@ export function upgradeCh2Authority(
     txId: string;
     timestamp: number;
     persistenceAdapter?: V13PersistenceAdapter;
+    hostState?: GameState;
   }
 ): Ch2ActionResult {
   if (req.authorityId !== 'AUTH-03' && req.authorityId !== 'AUTH-01') {

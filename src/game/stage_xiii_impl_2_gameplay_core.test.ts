@@ -87,6 +87,8 @@ import {
   V13_ECONOMY_SCOPE_LEDGER,
   type Volume13State,
 } from './volume13';
+import { createInitialGameState } from './systems/saveSystem';
+const __legacyTestPaymentHost = () => ({ ...createInitialGameState('legacy_test_player', { now: 1762000000000 }), copper: 1_000_000_000 });
 
 const NOW = 1766200000000;
 const FIXTURE_SEAL = mintV13TestFixtureSeal('stage_xiii_impl_2_gameplay_core', 'IMPL-2 contract test fixture');
@@ -474,7 +476,7 @@ test('IMPL-2 [18] WP-02: registers 4 world states and 4 anchors (L1..L5) with mo
   assert.equal(V13_WORLD_STATES.length, 4);
   assert.equal(V13_ANCHORS.length, 4);
   const state = makeUnlockedState();
-  const up1 = upgradeV13Anchor(state, {
+  const up1 = upgradeV13Anchor(state, { hostState: __legacyTestPaymentHost(), 
     anchorId: 'ANCHOR-01',
     txId: 'tx-impl2-18',
     timestamp: NOW + 170,
@@ -502,7 +504,7 @@ test('IMPL-2 [19] WP-02: switchV13WorldState enforces map/anchor guards and reco
     timestamp: NOW + 180,
     testFixtureSeal: FIXTURE_SEAL,
   }).state;
-  st = upgradeV13Anchor(st, {
+  st = upgradeV13Anchor(st, { hostState: __legacyTestPaymentHost(), 
     anchorId: 'ANCHOR-01',
     txId: 'tx-impl2-19-anc',
     timestamp: NOW + 181,
@@ -747,7 +749,7 @@ test('IMPL-2 [30] WP-04: upgrades Dao monotonically D0..D8 consuming real dao_or
   state = ins.state;
   const before = state.currencies.dao_origin;
   for (let lv = 1; lv <= 8; lv++) {
-    const up = upgradeV13DaoLevel(state, {
+    const up = upgradeV13DaoLevel(state, { hostState: __legacyTestPaymentHost(), 
       daoId: 'DAO-01',
       txId: `tx-impl2-30-lv${lv}`,
       timestamp: NOW + 400 + lv,
@@ -764,7 +766,7 @@ test('IMPL-2 [31] WP-04: blocks D8 -> D9 without Dao trial clear, succeeds after
   state.daosAndFusions.daoLevels['DAO-01'] = 8;
   state.daosAndFusions.daoInsights = { 'DAO-01': 500 };
 
-  const blocked = upgradeV13DaoLevel(state, {
+  const blocked = upgradeV13DaoLevel(state, { hostState: __legacyTestPaymentHost(), 
     daoId: 'DAO-01',
     txId: 'tx-impl2-31a',
     timestamp: NOW + 420,
@@ -779,7 +781,7 @@ test('IMPL-2 [31] WP-04: blocks D8 -> D9 without Dao trial clear, succeeds after
   });
   assert.equal(trial.ok, true);
 
-  const ok = upgradeV13DaoLevel(trial.state, {
+  const ok = upgradeV13DaoLevel(trial.state, { hostState: __legacyTestPaymentHost(), 
     daoId: 'DAO-01',
     txId: 'tx-impl2-31c',
     timestamp: NOW + 422,
@@ -795,7 +797,7 @@ test('IMPL-2 [32] WP-04: blocks D9 -> D10 pre-T12 and succeeds post-T12', () => 
   state.daosAndFusions.clearedDaoTrials = ['DAO-01'];
   state.realmStage = 'T11';
 
-  const blocked = upgradeV13DaoLevel(state, {
+  const blocked = upgradeV13DaoLevel(state, { hostState: __legacyTestPaymentHost(), 
     daoId: 'DAO-01',
     txId: 'tx-impl2-32a',
     timestamp: NOW + 430,
@@ -803,7 +805,7 @@ test('IMPL-2 [32] WP-04: blocks D9 -> D10 pre-T12 and succeeds post-T12', () => 
   assert.equal(blocked.ok, false);
 
   state.realmStage = 'T12';
-  const ok = upgradeV13DaoLevel(state, {
+  const ok = upgradeV13DaoLevel(state, { hostState: __legacyTestPaymentHost(), 
     daoId: 'DAO-01',
     txId: 'tx-impl2-32b',
     timestamp: NOW + 431,
@@ -927,7 +929,7 @@ test('IMPL-2 [40] WP-05: resolves unordered pair lookup (DAO-01+DAO-03 === DAO-0
 test('IMPL-2 [41] WP-05: rejects same-Dao fusion (DAO-01 + DAO-01)', () => {
   const state = makeUnlockedState();
   state.daosAndFusions.daoLevels['DAO-01'] = 8;
-  const res = discoverAndResearchBasicFusion(state, {
+  const res = discoverAndResearchBasicFusion(state, { hostState: __legacyTestPaymentHost(), 
     daoA: 'DAO-01',
     daoB: 'DAO-01',
     targetTier: 1,
@@ -941,7 +943,7 @@ test('IMPL-2 [42] WP-05: enforces basic fusion D3 / D5 / D8 tier gates (初悟 /
   const state = makeUnlockedState();
   state.daosAndFusions.daoLevels['DAO-01'] = 2;
   state.daosAndFusions.daoLevels['DAO-03'] = 2;
-  const blocked = discoverAndResearchBasicFusion(state, {
+  const blocked = discoverAndResearchBasicFusion(state, { hostState: __legacyTestPaymentHost(), 
     daoA: 'DAO-01',
     daoB: 'DAO-03',
     targetTier: 1,
@@ -952,7 +954,7 @@ test('IMPL-2 [42] WP-05: enforces basic fusion D3 / D5 / D8 tier gates (初悟 /
 
   state.daosAndFusions.daoLevels['DAO-01'] = 3;
   state.daosAndFusions.daoLevels['DAO-03'] = 3;
-  const t1 = discoverAndResearchBasicFusion(state, {
+  const t1 = discoverAndResearchBasicFusion(state, { hostState: __legacyTestPaymentHost(), 
     daoA: 'DAO-01',
     daoB: 'DAO-03',
     targetTier: 1,
@@ -961,7 +963,7 @@ test('IMPL-2 [42] WP-05: enforces basic fusion D3 / D5 / D8 tier gates (初悟 /
   });
   assert.equal(t1.ok, true);
 
-  const blocked2 = discoverAndResearchBasicFusion(t1.state, {
+  const blocked2 = discoverAndResearchBasicFusion(t1.state, { hostState: __legacyTestPaymentHost(), 
     daoA: 'DAO-01',
     daoB: 'DAO-03',
     targetTier: 2,
@@ -972,7 +974,7 @@ test('IMPL-2 [42] WP-05: enforces basic fusion D3 / D5 / D8 tier gates (初悟 /
 
   t1.state.daosAndFusions.daoLevels['DAO-01'] = 5;
   t1.state.daosAndFusions.daoLevels['DAO-03'] = 5;
-  const t2 = discoverAndResearchBasicFusion(t1.state, {
+  const t2 = discoverAndResearchBasicFusion(t1.state, { hostState: __legacyTestPaymentHost(), 
     daoA: 'DAO-01',
     daoB: 'DAO-03',
     targetTier: 2,
@@ -983,7 +985,7 @@ test('IMPL-2 [42] WP-05: enforces basic fusion D3 / D5 / D8 tier gates (初悟 /
 
   t2.state.daosAndFusions.daoLevels['DAO-01'] = 8;
   t2.state.daosAndFusions.daoLevels['DAO-03'] = 8;
-  const t3 = discoverAndResearchBasicFusion(t2.state, {
+  const t3 = discoverAndResearchBasicFusion(t2.state, { hostState: __legacyTestPaymentHost(), 
     daoA: 'DAO-01',
     daoB: 'DAO-03',
     targetTier: 3,
@@ -997,7 +999,7 @@ test('IMPL-2 [43] WP-05: rejects duplicate research of already-reached basic fus
   const state = makeUnlockedState();
   state.daosAndFusions.daoLevels['DAO-01'] = 8;
   state.daosAndFusions.daoLevels['DAO-03'] = 8;
-  const r1 = discoverAndResearchBasicFusion(state, {
+  const r1 = discoverAndResearchBasicFusion(state, { hostState: __legacyTestPaymentHost(), 
     daoA: 'DAO-01',
     daoB: 'DAO-03',
     targetTier: 1,
@@ -1005,7 +1007,7 @@ test('IMPL-2 [43] WP-05: rejects duplicate research of already-reached basic fus
     timestamp: NOW + 520,
   });
   assert.equal(r1.ok, true);
-  const r2 = discoverAndResearchBasicFusion(r1.state, {
+  const r2 = discoverAndResearchBasicFusion(r1.state, { hostState: __legacyTestPaymentHost(), 
     daoA: 'DAO-01',
     daoB: 'DAO-03',
     targetTier: 1,
@@ -1028,7 +1030,7 @@ test('IMPL-2 [44] WP-05: advanced fusion enforces D7 + XIII-16 + 500 dao_origin 
   state.daosAndFusions.basicFusionLevels = { [adv.derivedFromBasicFusionId]: 3 };
   // Missing XIII-16 cleared & permission below Q7
   state.authorityTier = 'Q6';
-  const blocked = researchAdvancedFusion(state, {
+  const blocked = researchAdvancedFusion(state, { hostState: __legacyTestPaymentHost(), 
     advancedFusionId: adv.fusionId,
     txId: 'tx-impl2-44',
     timestamp: NOW + 530,
@@ -1046,7 +1048,7 @@ test('IMPL-2 [45] WP-05: advanced fusion succeeds pre-T12 when D7 + basic tier 3
   state.daosAndFusions.basicFusionLevels = { [adv.derivedFromBasicFusionId]: 3 };
   const before = state.currencies.dao_origin;
 
-  const ok = researchAdvancedFusion(state, {
+  const ok = researchAdvancedFusion(state, { hostState: __legacyTestPaymentHost(), 
     advancedFusionId: adv.fusionId,
     txId: 'tx-impl2-45',
     timestamp: NOW + 540,
@@ -1063,13 +1065,13 @@ test('IMPL-2 [46] WP-05: rejects duplicate advanced fusion research', () => {
   state.daosAndFusions.daoLevels[adv.daoA] = 8;
   state.daosAndFusions.daoLevels[adv.daoB] = 8;
   state.daosAndFusions.basicFusionLevels = { [adv.derivedFromBasicFusionId]: 3 };
-  const r1 = researchAdvancedFusion(state, {
+  const r1 = researchAdvancedFusion(state, { hostState: __legacyTestPaymentHost(), 
     advancedFusionId: adv.fusionId,
     txId: 'tx-impl2-46a',
     timestamp: NOW + 550,
   });
   assert.equal(r1.ok, true);
-  const r2 = researchAdvancedFusion(r1.state, {
+  const r2 = researchAdvancedFusion(r1.state, { hostState: __legacyTestPaymentHost(), 
     advancedFusionId: adv.fusionId,
     txId: 'tx-impl2-46b',
     timestamp: NOW + 551,
@@ -1092,7 +1094,7 @@ test('IMPL-2 [47] WP-07: registers 7 authorities with A1..A4 costing 0 transcend
   assert.equal(u.ok, true, u.errorDetail ?? '');
   state = u.state;
   for (let lv = 1; lv <= 3; lv++) {
-    const up = upgradeV13AuthorityLevel(state, { authorityId: 'AUTH-01', txId: `tx-impl2-47-${lv}`, timestamp: NOW + 600 + lv });
+    const up = upgradeV13AuthorityLevel(state, { hostState: __legacyTestPaymentHost(),  authorityId: 'AUTH-01', txId: `tx-impl2-47-${lv}`, timestamp: NOW + 600 + lv });
     assert.equal(up.ok, true, up.errorDetail ?? '');
     state = up.state;
   }
@@ -1104,7 +1106,7 @@ test('IMPL-2 [47] WP-07: registers 7 authorities with A1..A4 costing 0 transcend
     testFixtureSeal: FIXTURE_SEAL,
   });
   assert.equal(q.ok, true);
-  const a4 = upgradeV13AuthorityLevel(q.state, { authorityId: 'AUTH-01', txId: 'tx-impl2-47-a4', timestamp: NOW + 606 });
+  const a4 = upgradeV13AuthorityLevel(q.state, { hostState: __legacyTestPaymentHost(),  authorityId: 'AUTH-01', txId: 'tx-impl2-47-a4', timestamp: NOW + 606 });
   assert.equal(a4.ok, true, a4.errorDetail ?? '');
   assert.equal(a4.state.authoritiesAndProofs.authorityLevels['AUTH-01'], 4);
   assert.equal(a4.state.currencies.transcend_mark, marksBefore);
@@ -1114,7 +1116,7 @@ test('IMPL-2 [48] WP-07: blocks A3 -> A4 without explicit A4 qualification', () 
   const state = makeUnlockedState();
   state.authoritiesAndProofs.unlockedAuthorities = ['AUTH-01'];
   state.authoritiesAndProofs.authorityLevels['AUTH-01'] = 3;
-  const res = upgradeV13AuthorityLevel(state, {
+  const res = upgradeV13AuthorityLevel(state, { hostState: __legacyTestPaymentHost(), 
     authorityId: 'AUTH-01',
     txId: 'tx-impl2-48',
     timestamp: NOW + 610,
@@ -1129,7 +1131,7 @@ test('IMPL-2 [49] WP-07: blocks C_AUTH_UNIFY_CERT before all 7 authorities reach
     state.authoritiesAndProofs.unlockedAuthorities.push(V13_SEVEN_AUTHORITIES[i].authorityId);
     state.authoritiesAndProofs.authorityLevels[V13_SEVEN_AUTHORITIES[i].authorityId] = 4;
   }
-  const res = certifyV13AuthorityUnification(state, { txId: 'tx-impl2-49', timestamp: NOW + 620 });
+  const res = certifyV13AuthorityUnification(state, { hostState: __legacyTestPaymentHost(),  txId: 'tx-impl2-49', timestamp: NOW + 620 });
   assert.equal(res.ok, false);
 });
 
@@ -1140,12 +1142,12 @@ test('IMPL-2 [50] WP-07: certifies C_AUTH_UNIFY_CERT once for 14 transcend_mark 
     state.authoritiesAndProofs.authorityLevels[a.authorityId] = 4;
   }
   const marksBefore = state.currencies.transcend_mark;
-  const c1 = certifyV13AuthorityUnification(state, { txId: 'tx-impl2-50a', timestamp: NOW + 630 });
+  const c1 = certifyV13AuthorityUnification(state, { hostState: __legacyTestPaymentHost(),  txId: 'tx-impl2-50a', timestamp: NOW + 630 });
   assert.equal(c1.ok, true, c1.errorDetail ?? '');
   assert.equal(c1.state.currencies.transcend_mark, marksBefore - 14);
   assert.equal(c1.state.authoritiesAndProofs.unificationCertCompleted, true);
 
-  const c2 = certifyV13AuthorityUnification(c1.state, { txId: 'tx-impl2-50b', timestamp: NOW + 631 });
+  const c2 = certifyV13AuthorityUnification(c1.state, { hostState: __legacyTestPaymentHost(),  txId: 'tx-impl2-50b', timestamp: NOW + 631 });
   assert.equal(c2.ok, false);
 });
 
@@ -1156,15 +1158,15 @@ test('IMPL-2 [51] WP-07: blocks A4 -> A5 pre-T12 and succeeds post-T12 consuming
   for (const a of V13_SEVEN_AUTHORITIES) {
     state.authoritiesAndProofs.authorityLevels[a.authorityId] = 4;
   }
-  state = certifyV13AuthorityUnification(state, { txId: 'tx-impl2-51-cert', timestamp: NOW + 640 }).state;
-  const blocked = upgradeV13AuthorityLevel(state, { authorityId: 'AUTH-01', txId: 'tx-impl2-51-blk', timestamp: NOW + 641 });
+  state = certifyV13AuthorityUnification(state, { hostState: __legacyTestPaymentHost(),  txId: 'tx-impl2-51-cert', timestamp: NOW + 640 }).state;
+  const blocked = upgradeV13AuthorityLevel(state, { hostState: __legacyTestPaymentHost(),  authorityId: 'AUTH-01', txId: 'tx-impl2-51-blk', timestamp: NOW + 641 });
   assert.equal(blocked.ok, false);
 
   state.realmStage = 'T12';
   const marksBefore = state.currencies.transcend_mark;
   for (let i = 0; i < V13_SEVEN_AUTHORITIES.length; i++) {
     const a = V13_SEVEN_AUTHORITIES[i];
-    const up = upgradeV13AuthorityLevel(state, { authorityId: a.authorityId, txId: `tx-impl2-51-a5-${i}`, timestamp: NOW + 650 + i });
+    const up = upgradeV13AuthorityLevel(state, { hostState: __legacyTestPaymentHost(),  authorityId: a.authorityId, txId: `tx-impl2-51-a5-${i}`, timestamp: NOW + 650 + i });
     assert.equal(up.ok, true, up.errorDetail ?? '');
     assert.equal(up.state.authoritiesAndProofs.authorityLevels[a.authorityId], 5);
     state = up.state;
@@ -1336,7 +1338,7 @@ test('IMPL-2 [61] WP-13 Closed Loop A (Isolated): Map Entry -> Explore -> D13 Re
   assert.equal(prf.ok, true, prf.errorDetail ?? '');
   state = prf.state;
 
-  const upAnchor = upgradeV13Anchor(state, {
+  const upAnchor = upgradeV13Anchor(state, { hostState: __legacyTestPaymentHost(), 
     anchorId: 'ANCHOR-01',
     txId: 'tx-loopA-4',
     timestamp: NOW + 804,
@@ -1385,17 +1387,17 @@ test('IMPL-2 [62] WP-13 Closed Loop B (Isolated): Causal Branch -> Projection ->
   for (const daoId of ['DAO-01', 'DAO-03', 'DAO-05']) {
     state = recordV13DaoInsight(state, { daoId, insightGain: 500, txId: `tx-loopB-ins-${daoId}`, timestamp: NOW + 930 }).state;
     for (let lv = 1; lv <= 8; lv++) {
-      const u = upgradeV13DaoLevel(state, { daoId, txId: `tx-loopB-${daoId}-${lv}`, timestamp: NOW + 930 + lv });
+      const u = upgradeV13DaoLevel(state, { hostState: __legacyTestPaymentHost(),  daoId, txId: `tx-loopB-${daoId}-${lv}`, timestamp: NOW + 930 + lv });
       assert.equal(u.ok, true);
       state = u.state;
     }
   }
   state = recordV13DaoTrialClear(state, { daoId: 'DAO-01', txId: 'tx-loopB-trial', timestamp: NOW + 950, testFixtureSeal: FIXTURE_SEAL }).state;
-  state = upgradeV13DaoLevel(state, { daoId: 'DAO-01', txId: 'tx-loopB-d9', timestamp: NOW + 951 }).state;
+  state = upgradeV13DaoLevel(state, { hostState: __legacyTestPaymentHost(),  daoId: 'DAO-01', txId: 'tx-loopB-d9', timestamp: NOW + 951 }).state;
   assert.equal(state.daosAndFusions.daoLevels['DAO-01'], 9);
 
   for (const tier of [1, 2, 3] as const) {
-    const bf = discoverAndResearchBasicFusion(state, {
+    const bf = discoverAndResearchBasicFusion(state, { hostState: __legacyTestPaymentHost(), 
       daoA: 'DAO-01',
       daoB: 'DAO-03',
       targetTier: tier,
@@ -1410,7 +1412,7 @@ test('IMPL-2 [62] WP-13 Closed Loop B (Isolated): Causal Branch -> Projection ->
     (f) => (f.daoA === 'DAO-01' && f.daoB === 'DAO-03') || (f.daoA === 'DAO-03' && f.daoB === 'DAO-01')
   );
   if (adv) {
-    const af = researchAdvancedFusion(state, {
+    const af = researchAdvancedFusion(state, { hostState: __legacyTestPaymentHost(), 
       advancedFusionId: adv.fusionId,
       txId: 'tx-loopB-af',
       timestamp: NOW + 970,
@@ -1438,7 +1440,7 @@ test('IMPL-2 [63] WP-13 Closed Loop C (Isolated): 7 Authorities A0..A4 -> C_AUTH
     const a = V13_SEVEN_AUTHORITIES[i];
     state = unlockV13Authority(state, { authorityId: a.authorityId, txId: `tx-loopC-u-${i}`, timestamp: NOW + 1000 + i }).state;
     for (let lv = 1; lv <= 3; lv++) {
-      state = upgradeV13AuthorityLevel(state, { authorityId: a.authorityId, txId: `tx-loopC-l-${i}-${lv}`, timestamp: NOW + 1010 + i * 5 + lv }).state;
+      state = upgradeV13AuthorityLevel(state, { hostState: __legacyTestPaymentHost(),  authorityId: a.authorityId, txId: `tx-loopC-l-${i}-${lv}`, timestamp: NOW + 1010 + i * 5 + lv }).state;
     }
     state = grantV13AuthorityA4Qualification(state, {
       authorityId: a.authorityId,
@@ -1447,11 +1449,11 @@ test('IMPL-2 [63] WP-13 Closed Loop C (Isolated): 7 Authorities A0..A4 -> C_AUTH
       timestamp: NOW + 1060 + i,
       testFixtureSeal: FIXTURE_SEAL,
     }).state;
-    state = upgradeV13AuthorityLevel(state, { authorityId: a.authorityId, txId: `tx-loopC-a4-${i}`, timestamp: NOW + 1070 + i }).state;
+    state = upgradeV13AuthorityLevel(state, { hostState: __legacyTestPaymentHost(),  authorityId: a.authorityId, txId: `tx-loopC-a4-${i}`, timestamp: NOW + 1070 + i }).state;
   }
   assert.equal(state.currencies.transcend_mark, 40);
 
-  const cert = certifyV13AuthorityUnification(state, { txId: 'tx-loopC-cert', timestamp: NOW + 1100 });
+  const cert = certifyV13AuthorityUnification(state, { hostState: __legacyTestPaymentHost(),  txId: 'tx-loopC-cert', timestamp: NOW + 1100 });
   assert.equal(cert.ok, true);
   state = cert.state;
   assert.equal(state.currencies.transcend_mark, 26);
@@ -1459,7 +1461,7 @@ test('IMPL-2 [63] WP-13 Closed Loop C (Isolated): 7 Authorities A0..A4 -> C_AUTH
   state.realmStage = 'T12';
   for (let i = 0; i < V13_SEVEN_AUTHORITIES.length; i++) {
     const a = V13_SEVEN_AUTHORITIES[i];
-    const up = upgradeV13AuthorityLevel(state, { authorityId: a.authorityId, txId: `tx-impl2-loopC-a5-${i}`, timestamp: NOW + 1110 + i });
+    const up = upgradeV13AuthorityLevel(state, { hostState: __legacyTestPaymentHost(),  authorityId: a.authorityId, txId: `tx-impl2-loopC-a5-${i}`, timestamp: NOW + 1110 + i });
     assert.equal(up.ok, true);
     state = up.state;
   }
@@ -1495,7 +1497,7 @@ test('IMPL-2 [66] Negative Control: cannot bypass T12 gate for D10 even with abu
   state.daosAndFusions.daoLevels['DAO-09'] = 9;
   state.daosAndFusions.daoInsights = { 'DAO-09': 9999 };
   state.daosAndFusions.clearedDaoTrials = ['DAO-09'];
-  const res = upgradeV13DaoLevel(state, { daoId: 'DAO-09', txId: 'tx-impl2-66', timestamp: NOW + 1200 });
+  const res = upgradeV13DaoLevel(state, { hostState: __legacyTestPaymentHost(),  daoId: 'DAO-09', txId: 'tx-impl2-66', timestamp: NOW + 1200 });
   assert.equal(res.ok, false);
 });
 
@@ -1505,7 +1507,7 @@ test('IMPL-2 [67] Negative Control: cannot unlock authority A5 without C_AUTH_UN
   state.authoritiesAndProofs.unlockedAuthorities = ['AUTH-01'];
   state.authoritiesAndProofs.authorityLevels['AUTH-01'] = 4;
   state.authoritiesAndProofs.unificationCertCompleted = false;
-  const res = upgradeV13AuthorityLevel(state, { authorityId: 'AUTH-01', txId: 'tx-impl2-67', timestamp: NOW + 1201 });
+  const res = upgradeV13AuthorityLevel(state, { hostState: __legacyTestPaymentHost(),  authorityId: 'AUTH-01', txId: 'tx-impl2-67', timestamp: NOW + 1201 });
   assert.equal(res.ok, false);
 });
 

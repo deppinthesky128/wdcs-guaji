@@ -1685,8 +1685,9 @@ export function performCh7T09Breakthrough(
   }
 
   const t09Cfg = V13_STAGE_CONFIG_MAP['T09'];
+  const candidateHost: GameState = { ...hostGameState, volume13: cur };
   const res = executeV13Breakthrough(
-    { ...hostGameState, volume13: cur },
+    candidateHost,
     {
       targetStage: 'T09',
       txId: `${req.txId}_bt_t09`,
@@ -1723,7 +1724,7 @@ export function performCh7T09Breakthrough(
     req.persistenceAdapter,
     seal
   );
-  const finalHost: GameState = { ...hostGameState, volume13: mTx.state };
+  const finalHost: GameState = mTx.ok ? { ...candidateHost, volume13: mTx.state } : hostGameState;
   return { ok: mTx.ok, errorCode: mTx.errorCode, errorDetail: mTx.errorDetail, state: mTx.state, hostState: finalHost, txId: req.txId };
 }
 
@@ -1950,8 +1951,9 @@ export function performCh7T10Breakthrough(
     cur = vTx.state;
   }
 
+  const candidateHost: GameState = { ...hostGameState, volume13: cur };
   const res = executeV13Breakthrough(
-    { ...hostGameState, volume13: cur },
+    candidateHost,
     {
       targetStage: 'T10',
       txId: `${req.txId}_bt_t10`,
@@ -1987,7 +1989,7 @@ export function performCh7T10Breakthrough(
     req.persistenceAdapter,
     seal
   );
-  const finalHost: GameState = { ...hostGameState, volume13: mTx.state };
+  const finalHost: GameState = mTx.ok ? { ...candidateHost, volume13: mTx.state } : hostGameState;
   return { ok: mTx.ok, errorCode: mTx.errorCode, errorDetail: mTx.errorDetail, state: mTx.state, hostState: finalHost, txId: req.txId };
 }
 

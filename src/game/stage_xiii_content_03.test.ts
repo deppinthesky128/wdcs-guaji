@@ -95,6 +95,7 @@ import {
   settleCh3OfflineAndAutoExplore,
   type Volume13State,
 } from './volume13';
+const __legacyTestPaymentHost = () => ({ ...createInitialGameState('legacy_test_player', { now: 1762000000000 }), copper: 1_000_000_000 });
 
 function makeMemStorage(): V13StorageBackend {
   const map = new Map<string, string>();
@@ -242,7 +243,7 @@ function runCh2ToClosure(baseHost: GameState) {
   exploreMapNodes('XIII-05');
   v13 = completeCh2MainQuest(v13, { questId: 'CH2_MQ_01', txId: 'tx_c2_CH2_MQ_01', timestamp: t++ }).state;
   v13 = fightCh2Target(v13, { targetId: 'RB04', isBoss: true, panel: panel2, txId: 'tx_c2_rb04', timestamp: t++ }).state;
-  const q2Res = completeCh2TimeAnchorAndGrantQ2(v13, { txPrefix: 'tx_c2_q2', timestamp: t++ });
+  const q2Res = completeCh2TimeAnchorAndGrantQ2(v13, { hostState: __legacyTestPaymentHost(),  txPrefix: 'tx_c2_q2', timestamp: t++ });
   assert.equal(q2Res.ok, true, q2Res.errorDetail ?? '');
   v13 = q2Res.state;
   v13 = completeCh2MainQuest(v13, { questId: 'CH2_MQ_02', txId: 'tx_c2_CH2_MQ_02', timestamp: t++ }).state;
@@ -302,7 +303,7 @@ function runCh3RouteA() {
 
   // XIII-09 -> Q4 (also calibrates ANCHOR-02 L1 & grants AUTH-02 A1 qual) -> RB07 -> MQ01..02
   exploreCh3MapPrePost('XIII-09', false);
-  const q4Res = completeCh3CausalTreeInitAndGrantQ4(v13, { txPrefix: 'tx_c3_q4', timestamp: t++ });
+  const q4Res = completeCh3CausalTreeInitAndGrantQ4(v13, { hostState: __legacyTestPaymentHost(),  txPrefix: 'tx_c3_q4', timestamp: t++ });
   assert.equal(q4Res.ok, true, q4Res.errorDetail ?? '');
   v13 = q4Res.state;
   const rb07Res = fightCh3Target(v13, { targetId: 'RB07', isBoss: true, panel: panelT02, txId: 'tx_c3_rb07', timestamp: t++ });
@@ -483,7 +484,7 @@ test('C03-07 [WP-00/D41]: Ch2 allows unlock & AUTHORITY-02 A1 research of AUTH-0
   assert.equal(u.ok, true, u.errorDetail ?? '');
   assert.equal((u.state.authoritiesAndProofs.unlockedAuthorities ?? []).includes('AUTH-01'), true);
   assert.equal(u.state.authoritiesAndProofs.authorityLevels['AUTH-01'] ?? 0, 0);
-  const up = upgradeCh3Authority(u.state, { authorityId: 'AUTH-01', txId: 'tx_d41_up_auth01', timestamp: 1762009100001 });
+  const up = upgradeCh3Authority(u.state, { hostState: __legacyTestPaymentHost(),  authorityId: 'AUTH-01', txId: 'tx_d41_up_auth01', timestamp: 1762009100001 });
   assert.equal(up.ok, true, up.errorDetail ?? '');
   assert.equal(up.state.authoritiesAndProofs.authorityLevels['AUTH-01'], 1);
   // AUTHORITY-02 freezes A1 initial activation at 0/0/0/0/0/0/0/0/0
@@ -748,7 +749,7 @@ test('C03-33 [WP-05]: ANCHOR-02 L1 upgrade succeeded in Route A and persisted at
 });
 
 test('C03-34 [WP-05]: ANCHOR-02 L1 cannot be upgraded before Q4', () => {
-  const r = upgradeV13Anchor(cachedRouteA.v13BeforeCh3, { anchorId: 'ANCHOR-02', txId: 'tx_a02_q3_blk', timestamp: 1762009350000 });
+  const r = upgradeV13Anchor(cachedRouteA.v13BeforeCh3, { hostState: __legacyTestPaymentHost(),  anchorId: 'ANCHOR-02', txId: 'tx_a02_q3_blk', timestamp: 1762009350000 });
   assert.equal(r.ok, false);
 });
 
@@ -762,7 +763,7 @@ test('C03-36 [WP-05]: Re-advancing P02 to S1 or S2 after completion is rejected'
 });
 
 test('C03-37 [WP-05]: Q4 and Q5 permission milestones cannot be claimed twice', () => {
-  const r4 = completeCh3CausalTreeInitAndGrantQ4(cachedRouteA.v13, { txPrefix: 'tx_q4_dup', timestamp: 1762009370000 });
+  const r4 = completeCh3CausalTreeInitAndGrantQ4(cachedRouteA.v13, { hostState: __legacyTestPaymentHost(),  txPrefix: 'tx_q4_dup', timestamp: 1762009370000 });
   const r5 = completeCh3CausalConvergeAndGrantQ5(cachedRouteA.v13, { txPrefix: 'tx_q5_dup', timestamp: 1762009370001 });
   assert.equal(r4.ok, false);
   assert.equal(r5.ok, false);
@@ -1061,14 +1062,14 @@ test('C03-66 [WP-10/RouteB]: Unlocking and upgrading AUTH-01..04 honors D41 qual
     st = u.state;
   }
   // AUTH-01 can research A1 (L1), then A2 is strictly blocked until XIII-15
-  const up1a = upgradeCh3Authority(st, { authorityId: 'AUTH-01', txId: 'tx_up_a01_l1', timestamp: t++ });
+  const up1a = upgradeCh3Authority(st, { hostState: __legacyTestPaymentHost(),  authorityId: 'AUTH-01', txId: 'tx_up_a01_l1', timestamp: t++ });
   assert.equal(up1a.ok, true, up1a.errorDetail ?? '');
-  const up1b = upgradeCh3Authority(up1a.state, { authorityId: 'AUTH-01', txId: 'tx_up_a01_blk', timestamp: t++ });
+  const up1b = upgradeCh3Authority(up1a.state, { hostState: __legacyTestPaymentHost(),  authorityId: 'AUTH-01', txId: 'tx_up_a01_blk', timestamp: t++ });
   assert.equal(up1b.ok, false);
   assert.equal(up1b.errorCode, 'ERR_V13_AUTHORITY_QUALIFICATION_TIER_NOT_MET');
   // AUTH-02 & AUTH-03 are qualified up to A4 in XIII-12
-  const up2 = upgradeCh3Authority(up1a.state, { authorityId: 'AUTH-02', txId: 'tx_up_a02', timestamp: t++ });
-  const up3 = upgradeCh3Authority(up2.state, { authorityId: 'AUTH-03', txId: 'tx_up_a03', timestamp: t++ });
+  const up2 = upgradeCh3Authority(up1a.state, { hostState: __legacyTestPaymentHost(),  authorityId: 'AUTH-02', txId: 'tx_up_a02', timestamp: t++ });
+  const up3 = upgradeCh3Authority(up2.state, { hostState: __legacyTestPaymentHost(),  authorityId: 'AUTH-03', txId: 'tx_up_a03', timestamp: t++ });
   assert.equal(up2.ok, true, up2.errorDetail ?? '');
   assert.equal(up3.ok, true, up3.errorDetail ?? '');
 });

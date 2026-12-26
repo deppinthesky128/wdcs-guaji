@@ -408,6 +408,7 @@ export function completeCh3CausalTreeInitAndGrantQ4(
     txPrefix: string;
     timestamp: number;
     persistenceAdapter?: V13PersistenceAdapter;
+    hostState?: GameState;
   }
 ): Ch3ActionResult {
   if (!state.unlocked) {
@@ -465,13 +466,14 @@ export function completeCh3CausalTreeInitAndGrantQ4(
     cur = permRes.state;
   }
 
-  // Upgrade ANCHOR-02 (因果锚点) to L1 via real worldStateService (real cost: 80 dao_origin, 3 karma_shard)
+  // Upgrade ANCHOR-02 (因果锚点) to L1 via real worldStateService (real cost: 80 dao_origin, 2 primal_source, 3 karma_shard, 1000 copper)
   if ((cur.worldExploration.anchorLevels?.['ANCHOR-02'] ?? 0) < 1) {
     const anchorRes = upgradeV13Anchor(cur, {
       anchorId: 'ANCHOR-02',
       txId: `${req.txPrefix}_ANCHOR02_L1`,
       timestamp: req.timestamp + 2,
       persistenceAdapter: req.persistenceAdapter,
+      hostState: (req as { hostState?: GameState }).hostState,
     });
     if (!anchorRes.ok) {
       return { ok: false, errorCode: anchorRes.errorCode, errorDetail: anchorRes.errorDetail, state: cur };
@@ -1125,6 +1127,7 @@ export function upgradeCh3Authority(
     txId: string;
     timestamp: number;
     persistenceAdapter?: V13PersistenceAdapter;
+    hostState?: GameState;
   }
 ): Ch3ActionResult {
   if (!(CH3_OPEN_AUTHORITY_IDS as readonly string[]).includes(req.authorityId)) {

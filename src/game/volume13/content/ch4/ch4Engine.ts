@@ -1154,6 +1154,7 @@ export function upgradeCh4Dao(
     txId: string;
     timestamp: number;
     persistenceAdapter?: V13PersistenceAdapter;
+    hostState?: GameState;
   }
 ): Ch4ActionResult {
   const res = upgradeV13DaoLevel(state, req);
@@ -1233,6 +1234,7 @@ export function researchCh4BasicFusion(
     txId: string;
     timestamp: number;
     persistenceAdapter?: V13PersistenceAdapter;
+    hostState?: GameState;
   }
 ): Ch4ActionResult {
   const res = discoverAndResearchBasicFusion(state, req);
@@ -1252,6 +1254,7 @@ export function researchCh4AdvancedFusion(
     txId: string;
     timestamp: number;
     persistenceAdapter?: V13PersistenceAdapter;
+    hostState?: GameState;
   }
 ): Ch4ActionResult {
   const res = researchAdvancedFusion(state, req);

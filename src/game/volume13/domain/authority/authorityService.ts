@@ -32,7 +32,10 @@ import {
   V13_A02_AUTHORITY_COSTS,
   V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
 } from '../../economy/authority02FrozenRegistry';
-import { V13_FORMAL_PAYMENT_LEDGER_LIMIT } from '../../economy/atomicPaymentService';
+import {
+  V13_FORMAL_PAYMENT_LEDGER_LIMIT,
+  isValidV13HostStateForPayment,
+} from '../../economy/atomicPaymentService';
 
 export interface V13AuthorityOpResult {
   ok: boolean;
@@ -318,8 +321,16 @@ export function upgradeV13AuthorityLevel(
   const costs = def.upgradeCostsByTargetLevel[nextLevel];
   const formalAll9 = V13_A02_AUTHORITY_COSTS[req.authorityId]?.[nextLevel];
   const copperCost = formalAll9?.copper ?? 0;
-  if (req.hostState) {
-    if (!Number.isSafeInteger(req.hostState.copper) || req.hostState.copper < copperCost) {
+  if (copperCost > 0) {
+    if (!req.hostState || !isValidV13HostStateForPayment(req.hostState)) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_HOST_STATE_REQUIRED_FOR_COPPER_PAYMENT',
+        errorDetail: `Authority ${req.authorityId} A${nextLevel} requires genuine hostState to validate and deduct copper=${copperCost}`,
+        state,
+      };
+    }
+    if (req.hostState.copper < copperCost) {
       return {
         ok: false,
         errorCode: 'ERR_V13_INSUFFICIENT_COPPER',
@@ -419,8 +430,16 @@ export function certifyV13AuthorityUnification(
   }
 
   const copperCost = V13_A02_AUTH_UNIFY_CERT_COST.copper;
-  if (req.hostState) {
-    if (!Number.isSafeInteger(req.hostState.copper) || req.hostState.copper < copperCost) {
+  if (copperCost > 0) {
+    if (!req.hostState || !isValidV13HostStateForPayment(req.hostState)) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_HOST_STATE_REQUIRED_FOR_COPPER_PAYMENT',
+        errorDetail: `C_AUTH_UNIFY_CERT requires genuine hostState to validate and deduct copper=${copperCost}`,
+        state,
+      };
+    }
+    if (req.hostState.copper < copperCost) {
       return {
         ok: false,
         errorCode: 'ERR_V13_INSUFFICIENT_COPPER',

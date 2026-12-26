@@ -84,6 +84,7 @@ import {
   settleCh2OfflineAndAutoExplore,
   type Volume13State,
 } from './volume13';
+const __legacyTestPaymentHost = () => ({ ...createInitialGameState('legacy_test_player', { now: 1762000000000 }), copper: 1_000_000_000 });
 
 function makeMemStorage() {
   const map = new Map<string, string>();
@@ -278,7 +279,7 @@ function runRealCh2RouteA(ch1Ctx?: ReturnType<typeof runRealCh1ToT01>) {
   const rb04 = fightCh2Target(v13, { targetId: 'RB04', isBoss: true, panel, txId: nextTx('rb04'), timestamp: t++ });
   assert.equal(rb04.ok, true, rb04.errorDetail ?? '');
   v13 = rb04.state;
-  r = completeCh2TimeAnchorAndGrantQ2(v13, { txPrefix: nextTx('q2'), timestamp: t++ });
+  r = completeCh2TimeAnchorAndGrantQ2(v13, { hostState: __legacyTestPaymentHost(),  txPrefix: nextTx('q2'), timestamp: t++ });
   assert.equal(r.ok, true, r.errorDetail ?? '');
   v13 = r.state;
   t += 10;
@@ -576,7 +577,7 @@ test('C02-21 [WP-03]: Canon history protection blocks mutating 荒天帝 / 叶�
 
 test('C02-22 [WP-02]: CompleteCh2TimeAnchorAndGrantQ2 rejects before 3-step research and RB04 clear', () => {
   const { v13, t } = runRealCh1ToT01();
-  const r = completeCh2TimeAnchorAndGrantQ2(v13, { txPrefix: 'tx_early_q2', timestamp: t + 10 });
+  const r = completeCh2TimeAnchorAndGrantQ2(v13, { hostState: __legacyTestPaymentHost(),  txPrefix: 'tx_early_q2', timestamp: t + 10 });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_CH2_ANCHOR_RESEARCH_INCOMPLETE');
 });

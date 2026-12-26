@@ -465,7 +465,7 @@ export function payWorldStartupCost(
           timestamp: ts,
           verifiable: true as const,
         },
-      ],
+      ].slice(-V13_FORMAL_PAYMENT_LEDGER_LIMIT),
     },
     txReplayLog: [
       ...state.txReplayLog,
@@ -643,7 +643,7 @@ export function upgradeWorldEvolutionLevel(
           timestamp: opts.nowMs,
           verifiable: true as const,
         },
-      ],
+      ].slice(-V13_FORMAL_PAYMENT_LEDGER_LIMIT),
     },
     txReplayLog: [
       ...working.txReplayLog,

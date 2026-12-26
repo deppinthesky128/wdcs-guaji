@@ -29,6 +29,7 @@ export * from './domain/causal/causalRegistry';
 export * from './domain/causal/causalService';
 export * from './domain/dao/daoRegistry';
 export * from './domain/dao/daoService';
+export * from './domain/dao/daoTrialService';
 export * from './domain/fusion/fusionRegistry';
 export * from './domain/fusion/fusionService';
 export * from './domain/loadout/buildPresets';

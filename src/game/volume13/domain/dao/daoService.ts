@@ -25,7 +25,10 @@ import {
   V13_A02_DAO_LEVEL_COSTS,
   V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
 } from '../../economy/authority02FrozenRegistry';
-import { appendV13BoundedLedgerAndProof } from '../../economy/atomicPaymentService';
+import {
+  appendV13BoundedLedgerAndProof,
+  isValidV13HostStateForPayment,
+} from '../../economy/atomicPaymentService';
 
 export interface V13DaoOpResult {
   ok: boolean;
@@ -175,8 +178,16 @@ export function upgradeV13DaoLevel(
 
   const formalAll9 = V13_A02_DAO_LEVEL_COSTS[nextLevel];
   const copperCost = formalAll9?.copper ?? 0;
-  if (req.hostState) {
-    if (!Number.isSafeInteger(req.hostState.copper) || req.hostState.copper < copperCost) {
+  if (copperCost > 0) {
+    if (!req.hostState || !isValidV13HostStateForPayment(req.hostState)) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_HOST_STATE_REQUIRED_FOR_COPPER_PAYMENT',
+        errorDetail: `Dao ${req.daoId} D${nextLevel} requires genuine hostState to validate and deduct copper=${copperCost}`,
+        state,
+      };
+    }
+    if (req.hostState.copper < copperCost) {
       return {
         ok: false,
         errorCode: 'ERR_V13_INSUFFICIENT_COPPER',

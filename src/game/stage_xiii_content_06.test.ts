@@ -187,6 +187,7 @@ import {
   type Volume13State,
   type V13Ch6MapId,
 } from './volume13';
+const __legacyTestPaymentHost = () => ({ ...createInitialGameState('legacy_test_player', { now: 1762000000000 }), copper: 1_000_000_000 });
 
 const NOW = 1_765_000_000_000;
 
@@ -368,7 +369,7 @@ function runThroughCh5(cohort: CohortId, tag: string, route: RouteId = 'A'): { h
       v13 = fightCh2Target(v13, { targetId: b.bossId, isBoss: true, panel: panel2, txId: `tx_c2_${tag}_${b.bossId}`, timestamp: t++ }).state;
     }
     if (m.mapId === 'XIII-05') {
-      v13 = completeCh2TimeAnchorAndGrantQ2(v13, { txPrefix: `tx_c2_${tag}_q2`, timestamp: t++ }).state;
+      v13 = completeCh2TimeAnchorAndGrantQ2(v13, { hostState: __legacyTestPaymentHost(),  txPrefix: `tx_c2_${tag}_q2`, timestamp: t++ }).state;
     }
     if (m.mapId === 'XIII-08') {
       v13 = advanceCh2ProofP03(v13, { targetState: 'S2', txPrefix: `tx_c2_${tag}_p03_2`, timestamp: t++ }).state;
@@ -398,7 +399,7 @@ function runThroughCh5(cohort: CohortId, tag: string, route: RouteId = 'A'): { h
     }
   };
   exploreCh3Map('XIII-09', false);
-  v13 = completeCh3CausalTreeInitAndGrantQ4(v13, { txPrefix: `tx_c3_${tag}_q4`, timestamp: t++ }).state;
+  v13 = completeCh3CausalTreeInitAndGrantQ4(v13, { hostState: __legacyTestPaymentHost(),  txPrefix: `tx_c3_${tag}_q4`, timestamp: t++ }).state;
   v13 = fightCh3Target(v13, { targetId: 'RB07', isBoss: true, panel: panel3, txId: `tx_c3_${tag}_RB07`, timestamp: t++ }).state;
   for (const q of CH3_MAIN_QUESTS.filter((x) => x.mapId === 'XIII-09')) {
     v13 = completeCh3MainQuest(v13, { questId: q.questId, txId: `tx_c3_${tag}_${q.questId}`, timestamp: t++ }).state;
@@ -479,7 +480,7 @@ function runThroughCh5(cohort: CohortId, tag: string, route: RouteId = 'A'): { h
   for (const n of CH5_EXPLORATION_NODES.filter((x) => x.mapId === 'XIII-17' && x.requiredStage === 'T05' && x.requiredPermission === 'Q7')) {
     v13 = exploreCh5Node(v13, { nodeId: n.nodeId, txId: `tx_c5_${tag}_${n.nodeId}`, timestamp: t++ }).state;
   }
-  v13 = unlockCh5Q8Anchor03AndAuth05(v13, { txId: `tx_c5_${tag}_q8`, timestamp: t++ }).state;
+  v13 = unlockCh5Q8Anchor03AndAuth05(v13, { hostState: __legacyTestPaymentHost(),  txId: `tx_c5_${tag}_q8`, timestamp: t++ }).state;
   for (const n of CH5_EXPLORATION_NODES.filter((x) => x.mapId === 'XIII-17' && x.requiredStage === 'T05' && x.requiredPermission === 'Q8')) {
     v13 = exploreCh5Node(v13, { nodeId: n.nodeId, txId: `tx_c5_${tag}_${n.nodeId}`, timestamp: t++ }).state;
   }
@@ -533,12 +534,12 @@ function runThroughCh5(cohort: CohortId, tag: string, route: RouteId = 'A'): { h
     }
     // Legal Dao research (to D3) + basic fusion unlock
     for (let lv = 1; lv <= 3; lv++) {
-      const u1 = upgradeV13DaoLevel(v13, { daoId: 'DAO-01', txId: `tx_c5_${tag}_d1_${lv}`, timestamp: t++ });
+      const u1 = upgradeV13DaoLevel(v13, { hostState: __legacyTestPaymentHost(),  daoId: 'DAO-01', txId: `tx_c5_${tag}_d1_${lv}`, timestamp: t++ });
       if (u1.ok) v13 = u1.state;
-      const u2 = upgradeV13DaoLevel(v13, { daoId: 'DAO-05', txId: `tx_c5_${tag}_d5_${lv}`, timestamp: t++ });
+      const u2 = upgradeV13DaoLevel(v13, { hostState: __legacyTestPaymentHost(),  daoId: 'DAO-05', txId: `tx_c5_${tag}_d5_${lv}`, timestamp: t++ });
       if (u2.ok) v13 = u2.state;
     }
-    const f1 = discoverAndResearchBasicFusion(v13, { daoA: 'DAO-01', daoB: 'DAO-05', targetTier: 1, txId: `tx_c5_${tag}_f15`, timestamp: t++ });
+    const f1 = discoverAndResearchBasicFusion(v13, { hostState: __legacyTestPaymentHost(),  daoA: 'DAO-01', daoB: 'DAO-05', targetTier: 1, txId: `tx_c5_${tag}_f15`, timestamp: t++ });
     if (f1.ok) v13 = f1.state;
   }
   // Route C: optional sink spend + offline 72h cap test
@@ -932,7 +933,7 @@ test('C06-015 [D56]: Upgrading a Dao to D1 deducts exactly 40 dao_origin (not le
   const s = structuredClone(ch6RouteA.ch5Snapshot);
   s.daosAndFusions.daoLevels['DAO-03'] = 0;
   const before = s.currencies.dao_origin;
-  const r = upgradeV13DaoLevel(s, { daoId: 'DAO-03', txId: 'tx_d56_d1', timestamp: NOW + 901_000 });
+  const r = upgradeV13DaoLevel(s, { hostState: __legacyTestPaymentHost(),  daoId: 'DAO-03', txId: 'tx_d56_d1', timestamp: NOW + 901_000 });
   assert.equal(r.ok, true, r.errorCode ?? '');
   assert.equal(before - r.state.currencies.dao_origin, 40);
   assert.equal(r.state.daosAndFusions.daoLevels['DAO-03'], 1);
@@ -966,15 +967,15 @@ test('C06-017 [D56]: Full legal fusion loop: unlock 2 Daos -> pay frozen fusion 
   let cur = s;
   for (let lv = 1; lv <= 3; lv++) {
     for (const daoId of ['DAO-01', 'DAO-05', 'DAO-02']) {
-      const u = upgradeV13DaoLevel(cur, { daoId, txId: `tx_d56_l_${daoId}_${lv}`, timestamp: NOW + 901_020 + lv * 10 });
+      const u = upgradeV13DaoLevel(cur, { hostState: __legacyTestPaymentHost(),  daoId, txId: `tx_d56_l_${daoId}_${lv}`, timestamp: NOW + 901_020 + lv * 10 });
       assert.equal(u.ok, true, `${daoId} lv${lv}: ${u.errorCode ?? ''}`);
       cur = u.state;
     }
   }
 
-  const f1 = discoverAndResearchBasicFusion(cur, { daoA: 'DAO-01', daoB: 'DAO-05', targetTier: 1, txId: 'tx_d56_f1', timestamp: NOW + 901_080 });
+  const f1 = discoverAndResearchBasicFusion(cur, { hostState: __legacyTestPaymentHost(),  daoA: 'DAO-01', daoB: 'DAO-05', targetTier: 1, txId: 'tx_d56_f1', timestamp: NOW + 901_080 });
   assert.equal(f1.ok, true, f1.errorCode ?? '');
-  const f2 = discoverAndResearchBasicFusion(f1.state, { daoA: 'DAO-01', daoB: 'DAO-02', targetTier: 1, txId: 'tx_d56_f2', timestamp: NOW + 901_081 });
+  const f2 = discoverAndResearchBasicFusion(f1.state, { hostState: __legacyTestPaymentHost(),  daoA: 'DAO-01', daoB: 'DAO-02', targetTier: 1, txId: 'tx_d56_f2', timestamp: NOW + 901_081 });
   assert.equal(f2.ok, true, f2.errorCode ?? '');
   const fid1 = f1.fusionId!;
   const fid2 = f2.fusionId!;
@@ -1056,7 +1057,7 @@ test('C06-023 [D56]: Applying preset BP-01 after legal Dao research succeeds and
   let cur = s;
   for (const d of ['DAO-01', 'DAO-03', 'DAO-05']) {
     if ((cur.daosAndFusions.daoLevels[d] ?? 0) < 1) {
-      cur = upgradeV13DaoLevel(cur, { daoId: d, txId: `tx_d56_bp1_${d}`, timestamp: NOW + 901_040 }).state;
+      cur = upgradeV13DaoLevel(cur, { hostState: __legacyTestPaymentHost(),  daoId: d, txId: `tx_d56_bp1_${d}`, timestamp: NOW + 901_040 }).state;
     }
   }
   const ap = applyV13OfficialBuildPreset(cur, { presetId: 'BP-01', inCombat: false, txId: 'tx_d56_ap_bp1', timestamp: NOW + 901_045 });
@@ -1694,11 +1695,11 @@ test('C06-093 [WP-05]: AUTH-06 A1 & AUTH-07 A1/A2 can be legally unlocked/upgrad
   const s = structuredClone(ch6RouteA.v13);
   const ul6 = unlockV13Authority(s, { authorityId: 'AUTH-06', txId: 'tx_c6_ul6', timestamp: NOW + 904_079 });
   assert.equal(ul6.ok, true, ul6.errorCode ?? '');
-  const u6 = upgradeV13AuthorityLevel(ul6.state, { authorityId: 'AUTH-06', txId: 'tx_c6_u6', timestamp: NOW + 904_080 });
+  const u6 = upgradeV13AuthorityLevel(ul6.state, { hostState: __legacyTestPaymentHost(),  authorityId: 'AUTH-06', txId: 'tx_c6_u6', timestamp: NOW + 904_080 });
   assert.equal(u6.ok, true, u6.errorCode ?? '');
   assert.equal(u6.state.authoritiesAndProofs.authorityLevels['AUTH-06'], 1);
   // Cannot upgrade AUTH-06 to level 2 because qual is 1
-  const u6Over = upgradeV13AuthorityLevel(u6.state, { authorityId: 'AUTH-06', txId: 'tx_c6_u6_over', timestamp: NOW + 904_081 });
+  const u6Over = upgradeV13AuthorityLevel(u6.state, { hostState: __legacyTestPaymentHost(),  authorityId: 'AUTH-06', txId: 'tx_c6_u6_over', timestamp: NOW + 904_081 });
   assert.equal(u6Over.ok, false);
 });
 

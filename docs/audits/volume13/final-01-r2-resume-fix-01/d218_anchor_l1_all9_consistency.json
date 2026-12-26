@@ -1,0 +1,66 @@
+{
+  "designId": "D218",
+  "allFourPositiveCopper": true,
+  "anchors": [
+    {
+      "anchorId": "ANCHOR-01",
+      "configId": "ANCHOR:ANCHOR-01:L1",
+      "frozenCostAll9": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 2,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1000
+      }
+    },
+    {
+      "anchorId": "ANCHOR-02",
+      "configId": "ANCHOR:ANCHOR-02:L1",
+      "frozenCostAll9": {
+        "dao_origin": 80,
+        "primal_source": 2,
+        "time_crystal": 0,
+        "karma_shard": 3,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1000
+      }
+    },
+    {
+      "anchorId": "ANCHOR-03",
+      "configId": "ANCHOR:ANCHOR-03:L1",
+      "frozenCostAll9": {
+        "dao_origin": 120,
+        "primal_source": 2,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 5,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1500
+      }
+    },
+    {
+      "anchorId": "ANCHOR-04",
+      "configId": "ANCHOR:ANCHOR-04:L1",
+      "frozenCostAll9": {
+        "dao_origin": 200,
+        "primal_source": 3,
+        "time_crystal": 4,
+        "karma_shard": 3,
+        "void_essence": 4,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 1500
+      }
+    }
+  ]
+}

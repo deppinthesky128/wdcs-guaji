@@ -141,6 +141,8 @@ import {
 } from './volume13';
 import { runThroughCh7 } from './stage_xiii_content_07_runner';
 import { runThroughCh8 } from './stage_xiii_content_08_runner';
+import { createInitialGameState } from './systems/saveSystem';
+const __legacyTestPaymentHost = () => ({ ...createInitialGameState('legacy_test_player', { now: 1762000000000 }), copper: 1_000_000_000 });
 
 const BASE_TS = 1_788_000_000_000;
 
@@ -652,11 +654,11 @@ test('C08-059 [WP-09]: Formless study requires T11 and grants +4 TM once only', 
 });
 
 test('C08-060 [WP-09]: ANCHOR-04 ritual upgrades anchor and grants +2 WH / +4 TM once only', () => {
-  const r1 = completeCh8Anchor04Ritual(routeA.t11Snapshot, { txId: 'tx_c08_060_1', timestamp: BASE_TS + 1 });
+  const r1 = completeCh8Anchor04Ritual(routeA.t11Snapshot, { hostState: __legacyTestPaymentHost(),  txId: 'tx_c08_060_1', timestamp: BASE_TS + 1 });
   assert.equal(r1.ok, true);
   assert.equal(r1.state.currencies.world_heart - routeA.t11Snapshot.currencies.world_heart, 2);
   assert.equal(r1.state.currencies.transcend_mark - routeA.t11Snapshot.currencies.transcend_mark, 4);
-  const r2 = completeCh8Anchor04Ritual(r1.state, { txId: 'tx_c08_060_2', timestamp: BASE_TS + 2 });
+  const r2 = completeCh8Anchor04Ritual(r1.state, { hostState: __legacyTestPaymentHost(),  txId: 'tx_c08_060_2', timestamp: BASE_TS + 2 });
   assert.equal(r2.ok, false);
 });
 
@@ -679,13 +681,13 @@ test('C08-062 [WP-09]: DF_S12_PRE grants +5 DaoFruit (280 -> 285), strictly capp
 });
 
 test('C08-063 [WP-10]: C_AUTH_UNIFY_CERT requires RB23 first clear AND all 7 authorities at A4+', () => {
-  const r = certifyCh8SevenAuthorityUnification(routeA.t11Snapshot, { txId: 'tx_c08_063', timestamp: BASE_TS + 1 });
+  const r = certifyCh8SevenAuthorityUnification(routeA.t11Snapshot, { hostState: __legacyTestPaymentHost(),  txId: 'tx_c08_063', timestamp: BASE_TS + 1 });
   assert.equal(r.ok, false);
   assert.equal(r.errorCode, 'ERR_CH8_UNIFY_REQUIRES_RB23');
 });
 
 test('C08-064 [WP-10]: C_AUTH_UNIFY_CERT cannot be repeated once completed', () => {
-  const dup = certifyCh8SevenAuthorityUnification(routeA.t12Snapshot, { txId: 'tx_c08_064_dup', timestamp: BASE_TS + 1 });
+  const dup = certifyCh8SevenAuthorityUnification(routeA.t12Snapshot, { hostState: __legacyTestPaymentHost(),  txId: 'tx_c08_064_dup', timestamp: BASE_TS + 1 });
   assert.equal(dup.ok, false);
 });
 

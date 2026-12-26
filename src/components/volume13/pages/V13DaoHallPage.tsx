@@ -4,6 +4,7 @@ import {
   V13UiViewModel,
   V13HostDomainAction,
   V13_NINE_DAOS,
+  V13_DAO_TRIAL_DESCRIPTORS,
   V13_OFFICIAL_BUILD_PRESETS,
   V13_BASIC_FUSIONS,
   V13_ADVANCED_FUSIONS,
@@ -111,6 +112,37 @@ export const V13DaoHallPage: React.FC<Props> = ({ state, vm, readOnlyPreview, on
                 }
               >
                 {d.daoId} {d.name} (D{lv})
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-dao-trials-grid">
+        <h3>九大道试炼（DT01～DT09 · D9 晋升前置 · 仅在线实战结算）</h3>
+        <div style={{ fontSize: '0.82rem', opacity: 0.85, marginTop: 4 }}>
+          已通关试炼：{(state.daosAndFusions.clearedDaoTrials ?? []).length} / 9 · 首通奖励：360 大道本源 + 1 超脱印记（不可重复领取）
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+          {V13_DAO_TRIAL_DESCRIPTORS.map((t) => {
+            const cleared = (state.daosAndFusions.clearedDaoTrials ?? []).includes(t.daoId);
+            return (
+              <button
+                key={t.daoId}
+                type="button"
+                className="v13-btn"
+                data-testid={`v13-btn-dao-trial-${t.daoId}`}
+                onClick={() =>
+                  onDispatchAction({
+                    type: 'CHALLENGE_DAO_TRIAL',
+                    daoId: t.daoId,
+                    isOnlineRealRun: true,
+                    txId: `tx_ui_dao_trial_${t.daoId}_${Date.now()}`,
+                    timestamp: Date.now(),
+                  })
+                }
+              >
+                {t.bossId} {t.daoName}试炼 [{cleared ? '已通关' : '挑战'}]
               </button>
             );
           })}
