@@ -1654,8 +1654,13 @@ export function runRealLongTermArchetype(
             isOnlineRealRun: true,
             isAutoExplore: false,
             isFixtureRun: false,
+            runtimeMode: 'ONLINE_REAL',
+            saveSlotId: 'slot_1',
+            trustedSaveSlotId: 'slot_1',
+            entryMapId: 'DAO_HALL',
             txId: ctx.nextTx(`dao_trial_${a.productionConfigId}`),
             timestamp: ctx.ts++,
+            trustedNowMs: ctx.ts + 1000,
           });
           if (!trialRes.ok) {
             if (
@@ -1676,8 +1681,8 @@ export function runRealLongTermArchetype(
             );
             return { executed: false, blocked: true, waited: false };
           }
-          // Advance simulated clock by real combat duration (D221-D)
-          ctx.ts += Math.max(1000, Math.ceil(Math.max(1, trialRes.combat?.ttkSec ?? 1) * 1000));
+          // Advance simulated clock by real combat duration (D221-D / D226 non-overlapping online window)
+          ctx.ts += Math.max(60_000, Math.ceil(Math.max(1, trialRes.combat?.ttkSec ?? 1) * 1000) + 1000);
           ctx.sync(trialRes.state);
           ctx.recordIncome('STORY_ONE_TIME', `DAO_TRIAL_FIRST_CLEAR:${a.productionConfigId}`, trialBefore, readBalanceVec(host));
           const retryBefore = readBalanceVec(host);

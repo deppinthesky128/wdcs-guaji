@@ -120,11 +120,13 @@ test('FIX01-D215-01 [Positive]: All 9 Dao Trials (DT01..DT09) clear via real pro
     const originBefore = curHost.volume13!.currencies.dao_origin;
     const tmBefore = curHost.volume13!.currencies.transcend_mark;
 
+    ts += 60_000;
     const first = challengeV13DaoTrial(curHost, {
       daoId,
       isOnlineRealRun: true,
       isAutoExplore: false,
       isFixtureRun: false,
+      saveSlotId: 'slot_1',
       txId: `tx_d215_first_${daoId}`,
       timestamp: ts++,
     });
@@ -146,6 +148,7 @@ test('FIX01-D215-01 [Positive]: All 9 Dao Trials (DT01..DT09) clear via real pro
       isOnlineRealRun: true,
       isAutoExplore: false,
       isFixtureRun: false,
+      saveSlotId: 'slot_1',
       txId: `tx_d215_repeat_${daoId}`,
       timestamp: ts++,
     });
@@ -230,6 +233,7 @@ test('FIX01-D215-02 [Negative]: Forged combat receipt, offline/auto/fixture runs
     isOnlineRealRun: true,
     isAutoExplore: false,
     isFixtureRun: false,
+    saveSlotId: 'slot_1',
     timestamp: 1003,
   });
   assert.equal(sess.ok, true);
@@ -267,8 +271,16 @@ test('FIX01-D215-02 [Negative]: Forged combat receipt, offline/auto/fixture runs
       daoId: 'DAO-01',
       txId: 'tx_disp_dt01',
       timestamp: 2000,
+      isOnlineRealRun: true,
+      saveSlotId: 'slot_1',
+      entryMapId: 'DAO_HALL',
     },
-    { hostPersistenceAdapter: adapter }
+    {
+      hostPersistenceAdapter: adapter,
+      trustedSaveSlotId: 'slot_1',
+      trustedNowMs: 2000,
+      runtimeMode: 'ONLINE_REAL',
+    }
   );
   assert.equal(dispatched.ok, true, `Dispatcher CHALLENGE_DAO_TRIAL failed: ${dispatched.errorCode} ${dispatched.errorDetail}`);
   assert.ok(dispatched.hostState.volume13!.daosAndFusions.clearedDaoTrials.includes('DAO-01'));

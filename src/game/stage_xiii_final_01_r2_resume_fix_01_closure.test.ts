@@ -121,6 +121,7 @@ test('CLOSURE-D221A-01: D0..D7 rejected (ERR_V13_DAO_TRIAL_REQUIRES_D8), D8+ all
   const clearRes = challengeV13DaoTrial(hostD8, {
     daoId: 'DAO-01',
     isOnlineRealRun: true,
+    saveSlotId: 'slot_1',
     txId: 'd221a_d8_clear_dao01',
     timestamp: 1_700_000_100_000,
   });
@@ -185,6 +186,7 @@ test('CLOSURE-D221B-01: Zero benchmark proxy; bare R0 host is defeated; real V12
   const bareFight = challengeV13DaoTrial(bareHost, {
     daoId: 'DAO-01',
     isOnlineRealRun: true,
+    saveSlotId: 'slot_1',
     txId: 'd221b_bare_r0_defeat',
     timestamp: 1_700_000_000_000,
   });
@@ -276,45 +278,45 @@ test('CLOSURE-D221C-01: Cross-slot/save mismatch, stale stateRevision, invalid e
   const sessSlot1 = startV13DaoTrialSession(hostA, {
     daoId: 'DAO-01',
     isOnlineRealRun: true,
-    saveSlotId: 'slot-1',
+    saveSlotId: 'slot_1',
     timestamp: 1_700_001_000_000,
   });
   assert.equal(sessSlot1.ok, true);
   assert.equal(
-    executeV13DaoTrialEncounter(sessSlot1.session!, hostA, { saveSlotId: 'slot-2', timestamp: 1_700_001_005_000 }).errorCode,
+    executeV13DaoTrialEncounter(sessSlot1.session!, hostA, { saveSlotId: 'slot_2', timestamp: 1_700_001_005_000 }).errorCode,
     'ERR_V13_DAO_TRIAL_CONTEXT_MISMATCH'
   );
   assert.equal(
-    executeV13DaoTrialEncounter(sessSlot1.session!, hostB, { saveSlotId: 'slot-1', timestamp: 1_700_001_005_000 }).errorCode,
+    executeV13DaoTrialEncounter(sessSlot1.session!, hostB, { saveSlotId: 'slot_1', timestamp: 1_700_001_005_000 }).errorCode,
     'ERR_V13_DAO_TRIAL_CONTEXT_MISMATCH'
   );
 
   const staleHost = structuredClone(hostA);
   staleHost.volume13!.stateRevision += 1;
   assert.equal(
-    executeV13DaoTrialEncounter(sessSlot1.session!, staleHost, { saveSlotId: 'slot-1', timestamp: 1_700_001_005_000 }).errorCode,
+    executeV13DaoTrialEncounter(sessSlot1.session!, staleHost, { saveSlotId: 'slot_1', timestamp: 1_700_001_005_000 }).errorCode,
     'ERR_V13_DAO_TRIAL_STALE_REVISION'
   );
 
   const execOk = executeV13DaoTrialEncounter(sessSlot1.session!, hostA, {
-    saveSlotId: 'slot-1',
+    saveSlotId: 'slot_1',
     timestamp: 1_700_001_005_000,
   });
   assert.equal(execOk.ok, true);
   assert.equal(execOk.receipt!.victory, true);
   assert.equal(
-    executeV13DaoTrialEncounter(sessSlot1.session!, hostA, { saveSlotId: 'slot-1', timestamp: 1_700_001_006_000 }).errorCode,
+    executeV13DaoTrialEncounter(sessSlot1.session!, hostA, { saveSlotId: 'slot_1', timestamp: 1_700_001_006_000 }).errorCode,
     'ERR_V13_DAO_TRIAL_SESSION_CONSUMED'
   );
 
   assert.equal(
-    settleV13DaoTrialVictory(hostA, execOk.receipt!, { saveSlotId: 'slot-2', txId: 'd221c_cross_slot_settle', timestamp: 1_700_001_006_000 }).errorCode,
+    settleV13DaoTrialVictory(hostA, execOk.receipt!, { saveSlotId: 'slot_2', txId: 'd221c_cross_slot_settle', timestamp: 1_700_001_006_000 }).errorCode,
     'ERR_V13_DAO_TRIAL_CONTEXT_MISMATCH'
   );
 
   const forgedReceipt = { ...execOk.receipt! };
   assert.equal(
-    settleV13DaoTrialVictory(hostA, forgedReceipt, { saveSlotId: 'slot-1', txId: 'd221c_forged_receipt', timestamp: 1_700_001_006_000 }).errorCode,
+    settleV13DaoTrialVictory(hostA, forgedReceipt, { saveSlotId: 'slot_1', txId: 'd221c_forged_receipt', timestamp: 1_700_001_006_000 }).errorCode,
     'ERR_V13_DAO_TRIAL_FORGED_RECEIPT'
   );
 
@@ -323,11 +325,14 @@ test('CLOSURE-D221C-01: Cross-slot/save mismatch, stale stateRevision, invalid e
     {
       type: 'CHALLENGE_DAO_TRIAL',
       daoId: 'DAO-01',
-      saveSlotId: 'slot-1',
+      isOnlineRealRun: true,
+      saveSlotId: 'slot_1',
       txId: 'd221c_persist_fail',
       timestamp: 1_700_001_010_000,
     },
     {
+      trustedSaveSlotId: 'slot_1',
+      trustedNowMs: 1_700_001_010_000,
       hostPersistenceAdapter: {
         persistHostState: () => ({ ok: false, errorCode: 'DISK_FULL' }),
       },
@@ -340,7 +345,7 @@ test('CLOSURE-D221C-01: Cross-slot/save mismatch, stale stateRevision, invalid e
   assert.equal(failPersist.state.permanentClaims.questOneTime.includes('DAO_TRIAL_CLEAR:DAO-01'), false);
 
   const settleOk = settleV13DaoTrialVictory(hostA, execOk.receipt!, {
-    saveSlotId: 'slot-1',
+    saveSlotId: 'slot_1',
     txId: 'd221c_settle_ok',
     timestamp: 1_700_001_006_000,
   });
@@ -350,7 +355,7 @@ test('CLOSURE-D221C-01: Cross-slot/save mismatch, stale stateRevision, invalid e
   assert.ok(settleOk.state.permanentClaims.questOneTime.includes('DAO_TRIAL_CLEAR:DAO-01'));
 
   assert.equal(
-    settleV13DaoTrialVictory(hostA, execOk.receipt!, { saveSlotId: 'slot-1', txId: 'd221c_settle_dup', timestamp: 1_700_001_100_000 }).errorCode,
+    settleV13DaoTrialVictory(hostA, execOk.receipt!, { saveSlotId: 'slot_1', txId: 'd221c_settle_dup', timestamp: 1_700_001_100_000 }).errorCode,
     'ERR_V13_DAO_TRIAL_RECEIPT_CONSUMED'
   );
 });
@@ -365,6 +370,7 @@ test('CLOSURE-D221D-01: Omitting cycleKey, forging cycleKey, zero-time & txId-ch
   const first = challengeV13DaoTrial(host, {
     daoId: 'DAO-01',
     isOnlineRealRun: true,
+    saveSlotId: 'slot_1',
     txId: 'd221d_first',
     timestamp: t0,
   });
@@ -377,6 +383,7 @@ test('CLOSURE-D221D-01: Omitting cycleKey, forging cycleKey, zero-time & txId-ch
   const zeroTimeNoKey = challengeV13DaoTrial(host, {
     daoId: 'DAO-01',
     isOnlineRealRun: true,
+    saveSlotId: 'slot_1',
     txId: 'd221d_zero_time_no_key',
     timestamp: t0 + 500,
   });
@@ -385,6 +392,7 @@ test('CLOSURE-D221D-01: Omitting cycleKey, forging cycleKey, zero-time & txId-ch
   const forgedKeyChurn = challengeV13DaoTrial(host, {
     daoId: 'DAO-01',
     isOnlineRealRun: true,
+    saveSlotId: 'slot_1',
     cycleKey: 'FORGED_BYPASS_KEY_999',
     txId: 'd221d_forged_key_churn',
     timestamp: t0 + Math.min(1000, combatMs - 1),
@@ -399,6 +407,7 @@ test('CLOSURE-D221D-01: Omitting cycleKey, forging cycleKey, zero-time & txId-ch
     const rep = challengeV13DaoTrial(host, {
       daoId: 'DAO-01',
       isOnlineRealRun: true,
+      saveSlotId: 'slot_1',
       txId: `d221d_legit_repeat_${i}`,
       timestamp: ts,
     });

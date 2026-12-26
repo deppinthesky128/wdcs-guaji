@@ -120,7 +120,12 @@ export function useVolume13Controller({
 
   const dispatchDomainAction = useCallback(
     (action: V13HostDomainAction) => {
-      const res = dispatchV13HostDomainAction(effectiveHostState, action, { quarantineReadOnly });
+      const res = dispatchV13HostDomainAction(effectiveHostState, action, {
+        quarantineReadOnly,
+        trustedSaveSlotId: slotId || 'slot_1',
+        trustedNowMs: Date.now(),
+        runtimeMode: 'ONLINE_REAL',
+      });
       setLastFeedback(res.feedback);
       if (res.ok) {
         if (onCommitHostState) {
@@ -131,7 +136,7 @@ export function useVolume13Controller({
       }
       return res;
     },
-    [effectiveHostState, quarantineReadOnly, onCommitHostState, onCommitV13State]
+    [effectiveHostState, slotId, quarantineReadOnly, onCommitHostState, onCommitV13State]
   );
 
   const dispatchIntent = useCallback(

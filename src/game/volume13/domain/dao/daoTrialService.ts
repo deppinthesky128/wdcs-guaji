@@ -41,7 +41,6 @@ import { evaluateV13LegacyAscensionCombatRights } from '../../combat/legacyAscen
 import { V13_SIX_BUILD_COMBAT_SPECS } from '../../combat/buildCombat';
 import type { V13OfficialAutoAuthorityStrategyId } from '../authority/combatContract';
 import type { V13CombatPlayerProfile } from '../../combat/types';
-import { getV13RealmPanelMultiplier } from '../panelService';
 
 export interface V13DaoTrialDescriptor {
   readonly designBossId: string;
@@ -172,10 +171,73 @@ interface SealedReceiptRecord {
 
 const SEALED_DAO_TRIAL_SESSIONS = new WeakMap<V13DaoTrialSession, SealedSessionRecord>();
 const SEALED_DAO_TRIAL_RECEIPTS = new WeakMap<V13DaoTrialCombatReceipt, SealedReceiptRecord>();
+const SAVE_INSTANCE_TOKENS = new WeakMap<object, number>();
 
 let daoTrialSessionSeq = 0;
+let saveInstanceTokenSeq = 0;
 
-function computeDaoTrialSaveIdentity(hostState: GameState, saveSlotId?: string): string {
+export const VALID_DAO_TRIAL_SAVE_SLOTS: ReadonlySet<string> = new Set([
+  'slot_1',
+  'slot_2',
+  'slot_3',
+  'slot_4',
+  'slot_5',
+  'slot_6',
+]);
+
+const MAX_TRUSTED_CLOCK_FUTURE_SKEW_MS = 60_000;
+
+export type V13DaoTrialRuntimeMode = 'ONLINE_REAL' | 'OFFLINE' | 'AUTO_EXPLORE' | 'TEST_FIXTURE';
+
+function getSaveInstanceToken(v13: Volume13State): number {
+  let tok = SAVE_INSTANCE_TOKENS.get(v13);
+  if (tok === undefined) {
+    saveInstanceTokenSeq += 1;
+    tok = saveInstanceTokenSeq;
+    SAVE_INSTANCE_TOKENS.set(v13, tok);
+  }
+  return tok;
+}
+
+function resolveValidatedSaveSlotId(
+  saveSlotId?: string,
+  trustedSaveSlotId?: string
+): { ok: true; slotId: string } | { ok: false; errorCode: string; errorDetail: string } {
+  const reqSlot = typeof saveSlotId === 'string' ? saveSlotId.trim() : '';
+  const trustedSlot = typeof trustedSaveSlotId === 'string' ? trustedSaveSlotId.trim() : '';
+  if (trustedSlot && !VALID_DAO_TRIAL_SAVE_SLOTS.has(trustedSlot)) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_DAO_TRIAL_INVALID_SLOT',
+      errorDetail: `Invalid trusted saveSlotId: ${trustedSlot}`,
+    };
+  }
+  if (reqSlot && !VALID_DAO_TRIAL_SAVE_SLOTS.has(reqSlot)) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_DAO_TRIAL_INVALID_SLOT',
+      errorDetail: `Invalid or forged saveSlotId: ${reqSlot}`,
+    };
+  }
+  if (trustedSlot && reqSlot && trustedSlot !== reqSlot) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_DAO_TRIAL_FORGED_SLOT',
+      errorDetail: `Caller saveSlotId=${reqSlot} does not match trusted saveSlotId=${trustedSlot}`,
+    };
+  }
+  const resolved = trustedSlot || reqSlot;
+  if (!resolved) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_DAO_TRIAL_MISSING_SLOT',
+      errorDetail: 'Formal Dao trial requires a valid trusted saveSlotId (slot_1..slot_6)',
+    };
+  }
+  return { ok: true, slotId: resolved };
+}
+
+function computeDaoTrialSaveIdentity(hostState: GameState, validatedSlotId: string): string {
   const anyHost = hostState as unknown as {
     saveId?: string;
     id?: string;
@@ -183,19 +245,36 @@ function computeDaoTrialSaveIdentity(hostState: GameState, saveSlotId?: string):
     name?: string;
     createdAt?: number;
   };
-  const slot = (saveSlotId ?? 'slot_active').trim() || 'slot_active';
+  const v13 = hostState.volume13!;
   const idPart = String(anyHost.saveId ?? anyHost.id ?? '');
   const namePart = String(anyHost.playerName ?? anyHost.name ?? 'player');
   const createdPart = typeof anyHost.createdAt === 'number' ? String(anyHost.createdAt) : '0';
-  const schemaPart = String(hostState.volume13?.schemaVersion ?? 0);
-  return `${slot}|${idPart}|${namePart}|${createdPart}|v${schemaPart}`;
+  const schemaPart = String(v13.schemaVersion ?? 0);
+  // Distinguish distinct save instances even if playerName & createdAt collide and saveId is absent.
+  const instancePart = idPart ? '' : `#inst_${getSaveInstanceToken(v13)}`;
+  return `${validatedSlotId}|${idPart}${instancePart}|${namePart}|${createdPart}|v${schemaPart}`;
 }
 
-function isValidDaoTrialEntryMap(entryMapId: string): boolean {
+function getLatestDaoTrialCombatWindowEndMs(v13: Volume13State): number | null {
+  const timeWatermarks = v13.repeatableReplayGuard?.settledTimeBoundaryBySource ?? {};
+  let latest: number | null = null;
+  for (const [k, wm] of Object.entries(timeWatermarks)) {
+    if (k.startsWith('DAO_TRIAL_REPEAT:') && typeof wm === 'number' && Number.isFinite(wm)) {
+      if (latest === null || wm > latest) latest = wm;
+    }
+  }
+  return latest;
+}
+
+function isValidDaoTrialEntryMap(v13: Volume13State, entryMapId: string): boolean {
   if (!entryMapId || typeof entryMapId !== 'string') return false;
   const trimmed = entryMapId.trim();
   if (trimmed === 'DAO_HALL' || trimmed === 'V13_DAO_HALL') return true;
-  if (/^XIII-(?:0[1-9]|[12][0-9]|3[0-2]|H0[1-8])$/.test(trimmed)) return true;
+  if (!/^XIII-(?:0[1-9]|[12][0-9]|3[0-2]|H0[1-8])$/.test(trimmed)) return false;
+  // Formal map entry must match an unlocked/reached or current map on this save.
+  if (v13.worldExploration.currentMapId === trimmed) return true;
+  if ((v13.worldExploration.clearedOfficialMaps ?? []).includes(trimmed)) return true;
+  if ((v13.worldExploration.clearedHiddenMaps ?? []).includes(trimmed)) return true;
   return false;
 }
 
@@ -228,10 +307,12 @@ function resolvePlayerAutoAuthorityStrategy(
 }
 
 /**
- * D221-B: Builds the formal Dao Trial combat profile strictly from real player state:
- * - Real host derived stats (`computeDerivedStats`) × real V13 realm stage multipliers (`getV13RealmPanelMultiplier`)
+ * D221-B / D225: Builds the formal Dao Trial combat profile strictly from real player state:
+ * - Real host derived stats (`computeDerivedStats`, which ALREADY applies `getV13RealmPanelMultiplier` once
+ *   when `v13.unlocked === true` — never re-multiplied here to prevent panelMult^2 double-counting)
  * - Real `activeBuild` (primary/secondary Daos, ONLY activated & unlocked fusion — zero auto-fill)
  * - Real D198-B-R1 `techniqueSkill` contribution (`evaluateV13TechniqueSkillContributionFromState`)
+ *   selecting top-6 learned skills by level (deterministic ID tie-breaker; V13 has no independent skill-equip slot table)
  * - Real `equipment` loadout (`evaluateV13EquipmentLoadout`) and `legacyAscension` (`evaluateV13LegacyAscensionCombatRights`)
  * - Real `authorityLevels`, player's actual `autoAuthorityStrategyId`, and real `activeDomainId`
  */
@@ -241,7 +322,6 @@ export function buildV13DaoTrialCombatProfile(
 ): V13CombatPlayerProfile {
   const v13 = hostState.volume13!;
   const derived = computeDerivedStats(hostState);
-  const panelMult = getV13RealmPanelMultiplier(v13);
 
   const rawAtk = Number.isFinite(derived.atk) ? Math.max(1, derived.atk) : 1;
   const rawDef = Number.isFinite(derived.def) ? Math.max(1, derived.def) : 1;
@@ -266,11 +346,11 @@ export function buildV13DaoTrialCombatProfile(
     }
   }
 
-  // Real D198-B-R1 technique & skill contribution from actual state
+  // Real D198-B-R1 technique & skill contribution from actual state (top-6 by level, deterministic tie-breaker)
   const skillLevels = v13.techniquesAndSkills?.skillLevels ?? {};
   const equippedSkillIds = Object.entries(skillLevels)
     .filter(([, lv]) => typeof lv === 'number' && lv > 0)
-    .sort((a, b) => b[1] - a[1])
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, 6)
     .map(([id]) => id);
   const techniqueSkill = evaluateV13TechniqueSkillContributionFromState(
@@ -279,7 +359,7 @@ export function buildV13DaoTrialCombatProfile(
     primaryDaoId || 'DAO-01'
   );
 
-  // Real V13 equipment loadout from hostState.equipment & craftedEquipmentIds present in V13_EQUIPMENT_MAP
+  // Real V13 equipment loadout from hostState.equipment present in V13_EQUIPMENT_MAP
   const hostEquipIds = Object.values(hostState.equipment ?? {})
     .filter((item): item is NonNullable<typeof item> => Boolean(item && typeof item === 'object'))
     .map((item) => String((item as { itemId?: string; id?: string }).itemId ?? (item as { id?: string }).id ?? ''))
@@ -304,9 +384,9 @@ export function buildV13DaoTrialCombatProfile(
 
   return {
     realmStage: v13.realmStage,
-    baseLegacyDps: rawAtk * panelMult.atkMult * expectedCritFactor * attackSpeed,
-    maxHp: rawMaxHp * panelMult.hpMult * equipHpMult * survivalMult,
-    def: rawDef * panelMult.defMult * equipDefMult,
+    baseLegacyDps: rawAtk * expectedCritFactor * attackSpeed,
+    maxHp: rawMaxHp * equipHpMult * survivalMult,
+    def: rawDef * equipDefMult,
     primaryDaoId,
     secondaryDaoIds: [sec0, sec1],
     daoLevels: { ...(v13.daosAndFusions.daoLevels ?? {}) },
@@ -330,9 +410,12 @@ export function startV13DaoTrialSession(
     isOnlineRealRun?: boolean;
     isAutoExplore?: boolean;
     isFixtureRun?: boolean;
+    runtimeMode?: V13DaoTrialRuntimeMode;
     saveSlotId?: string;
+    trustedSaveSlotId?: string;
     entryMapId?: string;
     timestamp: number;
+    trustedNowMs?: number;
   }
 ): {
   ok: boolean;
@@ -344,6 +427,9 @@ export function startV13DaoTrialSession(
   if (!v13 || !v13.unlocked) {
     return { ok: false, errorCode: 'ERR_V13_NOT_UNLOCKED', errorDetail: 'Volume 13 is not unlocked', session: null };
   }
+  if (v13.quarantine?.quarantined) {
+    return { ok: false, errorCode: 'ERR_QUARANTINE_READ_ONLY', errorDetail: 'Volume 13 state is quarantined', session: null };
+  }
   if (!V13_DAO_MAP[req.daoId]) {
     return { ok: false, errorCode: 'ERR_V13_UNKNOWN_DAO', errorDetail: `Unknown Dao ${req.daoId}`, session: null };
   }
@@ -351,7 +437,8 @@ export function startV13DaoTrialSession(
   if (!bossId || !V13_BOSS_RUNTIME_MAP[bossId]) {
     return { ok: false, errorCode: 'ERR_V13_DAO_TRIAL_BOSS_NOT_FOUND', errorDetail: `Trial boss missing for ${req.daoId}`, session: null };
   }
-  if (req.isFixtureRun === true) {
+  const hasStateFixtureMarker = Boolean((v13 as unknown as { testFixtureSeal?: unknown }).testFixtureSeal);
+  if (req.isFixtureRun === true || req.runtimeMode === 'TEST_FIXTURE' || hasStateFixtureMarker) {
     return {
       ok: false,
       errorCode: 'ERR_V13_DAO_TRIAL_FIXTURE_BLOCKED',
@@ -359,11 +446,18 @@ export function startV13DaoTrialSession(
       session: null,
     };
   }
-  if (req.isAutoExplore === true || req.isOnlineRealRun === false) {
+  const isStateAutoExploring = v13.worldExploration.automationStatus === 'RUNNING';
+  if (
+    req.isAutoExplore === true ||
+    req.isOnlineRealRun !== true ||
+    req.runtimeMode === 'OFFLINE' ||
+    req.runtimeMode === 'AUTO_EXPLORE' ||
+    isStateAutoExploring
+  ) {
     return {
       ok: false,
       errorCode: 'ERR_V13_DAO_TRIAL_ONLINE_ONLY',
-      errorDetail: 'Formal Dao trial requires an active online real-run challenge (no offline or auto-explore)',
+      errorDetail: 'Formal Dao trial requires an explicit active online real-run challenge (no offline or auto-explore)',
       session: null,
     };
   }
@@ -376,11 +470,11 @@ export function startV13DaoTrialSession(
     };
   }
   const entryMapId = req.entryMapId ?? v13.worldExploration.currentMapId ?? 'DAO_HALL';
-  if (!isValidDaoTrialEntryMap(entryMapId)) {
+  if (!isValidDaoTrialEntryMap(v13, entryMapId)) {
     return {
       ok: false,
       errorCode: 'ERR_V13_DAO_TRIAL_INVALID_ENTRY',
-      errorDetail: `Invalid Dao trial entry/map context: ${String(entryMapId)}`,
+      errorDetail: `Invalid or unreached Dao trial entry/map context: ${String(entryMapId)}`,
       session: null,
     };
   }
@@ -401,9 +495,39 @@ export function startV13DaoTrialSession(
       session: null,
     };
   }
+  const slotCheck = resolveValidatedSaveSlotId(req.saveSlotId, req.trustedSaveSlotId);
+  if (!slotCheck.ok) {
+    return { ok: false, errorCode: slotCheck.errorCode, errorDetail: slotCheck.errorDetail, session: null };
+  }
+  if (req.trustedNowMs !== undefined) {
+    if (!Number.isSafeInteger(req.trustedNowMs) || req.timestamp > req.trustedNowMs + MAX_TRUSTED_CLOCK_FUTURE_SKEW_MS) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_DAO_TRIAL_FUTURE_TIMESTAMP',
+        errorDetail: `Timestamp ${req.timestamp} exceeds trusted clock ${req.trustedNowMs}`,
+        session: null,
+      };
+    }
+  } else if (req.timestamp > Date.now() + 86_400_000 * 365 * 50) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_DAO_TRIAL_FUTURE_TIMESTAMP',
+      errorDetail: `Timestamp ${req.timestamp} exceeds plausible upper clock bound`,
+      session: null,
+    };
+  }
+  const latestTrialWindowEndMs = getLatestDaoTrialCombatWindowEndMs(v13);
+  if (latestTrialWindowEndMs !== null && req.timestamp < latestTrialWindowEndMs) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_DAO_TRIAL_CLOCK_ROLLBACK',
+      errorDetail: `Timestamp ${req.timestamp} precedes last Dao trial combat window end ${latestTrialWindowEndMs}`,
+      session: null,
+    };
+  }
 
   daoTrialSessionSeq += 1;
-  const saveIdentity = computeDaoTrialSaveIdentity(hostState, req.saveSlotId);
+  const saveIdentity = computeDaoTrialSaveIdentity(hostState, slotCheck.slotId);
   const sessionId = `dao_trial_${req.daoId}_${bossId}_${req.timestamp}_${daoTrialSessionSeq}`;
   const session: V13DaoTrialSession = Object.freeze({
     sessionId,
@@ -435,7 +559,9 @@ export function executeV13DaoTrialEncounter(
   hostState: GameState,
   opts: {
     timestamp: number;
+    trustedNowMs?: number;
     saveSlotId?: string;
+    trustedSaveSlotId?: string;
     autoAuthorityStrategyId?: V13OfficialAutoAuthorityStrategyId;
     disableAuthorities?: boolean;
   }
@@ -466,7 +592,22 @@ export function executeV13DaoTrialEncounter(
   if (!v13 || !v13.unlocked) {
     return { ok: false, errorCode: 'ERR_V13_NOT_UNLOCKED', errorDetail: 'Volume 13 is not unlocked', receipt: null };
   }
-  const currentSaveIdentity = computeDaoTrialSaveIdentity(hostState, opts.saveSlotId);
+  if (v13.quarantine?.quarantined) {
+    return { ok: false, errorCode: 'ERR_QUARANTINE_READ_ONLY', errorDetail: 'Volume 13 state is quarantined', receipt: null };
+  }
+  const slotCheck = resolveValidatedSaveSlotId(opts.saveSlotId, opts.trustedSaveSlotId);
+  if (!slotCheck.ok) {
+    return { ok: false, errorCode: slotCheck.errorCode, errorDetail: slotCheck.errorDetail, receipt: null };
+  }
+  if (v13.stateRevision !== rec.stateRevision) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_DAO_TRIAL_STALE_REVISION',
+      errorDetail: `Dao trial session bound to stateRevision=${rec.stateRevision}, current=${v13.stateRevision}`,
+      receipt: null,
+    };
+  }
+  const currentSaveIdentity = computeDaoTrialSaveIdentity(hostState, slotCheck.slotId);
   if (currentSaveIdentity !== rec.saveIdentity) {
     return {
       ok: false,
@@ -475,11 +616,11 @@ export function executeV13DaoTrialEncounter(
       receipt: null,
     };
   }
-  if (v13.stateRevision !== rec.stateRevision) {
+  if (V13_PERMISSION_LEVELS.indexOf(v13.authorityTier) < V13_PERMISSION_LEVELS.indexOf('Q6')) {
     return {
       ok: false,
-      errorCode: 'ERR_V13_DAO_TRIAL_STALE_REVISION',
-      errorDetail: `Dao trial session bound to stateRevision=${rec.stateRevision}, current=${v13.stateRevision}`,
+      errorCode: 'ERR_V13_DAO_PERMISSION_NOT_MET',
+      errorDetail: `Dao trial requires permission >= Q6, current=${v13.authorityTier}`,
       receipt: null,
     };
   }
@@ -498,6 +639,16 @@ export function executeV13DaoTrialEncounter(
       errorDetail: `Encounter timestamp ${String(opts.timestamp)} precedes session start ${rec.startedAt}`,
       receipt: null,
     };
+  }
+  if (opts.trustedNowMs !== undefined) {
+    if (!Number.isSafeInteger(opts.trustedNowMs) || opts.timestamp > opts.trustedNowMs + MAX_TRUSTED_CLOCK_FUTURE_SKEW_MS) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_DAO_TRIAL_FUTURE_TIMESTAMP',
+        errorDetail: `Encounter timestamp ${opts.timestamp} exceeds trusted clock ${opts.trustedNowMs}`,
+        receipt: null,
+      };
+    }
   }
 
   rec.executed = true;
@@ -543,7 +694,9 @@ export function settleV13DaoTrialVictory(
   req: {
     txId: string;
     timestamp: number;
+    trustedNowMs?: number;
     saveSlotId?: string;
+    trustedSaveSlotId?: string;
     /** Ignored for bypassing D221-D time-range guard; retained only for call-site compatibility */
     cycleKey?: string;
     persistenceAdapter?: V13PersistenceAdapter;
@@ -597,12 +750,12 @@ export function settleV13DaoTrialVictory(
       state: v13,
     };
   }
-  const currentSaveIdentity = computeDaoTrialSaveIdentity(hostState, req.saveSlotId);
-  if (currentSaveIdentity !== rec.saveIdentity) {
+  const slotCheck = resolveValidatedSaveSlotId(req.saveSlotId, req.trustedSaveSlotId);
+  if (!slotCheck.ok) {
     return {
       ok: false,
-      errorCode: 'ERR_V13_DAO_TRIAL_CONTEXT_MISMATCH',
-      errorDetail: `Dao trial receipt bound to ${rec.saveIdentity}, got ${currentSaveIdentity}`,
+      errorCode: slotCheck.errorCode,
+      errorDetail: slotCheck.errorDetail,
       daoId: rec.daoId,
       bossId: rec.bossId,
       victory: rec.victory,
@@ -628,6 +781,52 @@ export function settleV13DaoTrialVictory(
       state: v13,
     };
   }
+  const currentSaveIdentity = computeDaoTrialSaveIdentity(hostState, slotCheck.slotId);
+  if (currentSaveIdentity !== rec.saveIdentity) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_DAO_TRIAL_CONTEXT_MISMATCH',
+      errorDetail: `Dao trial receipt bound to ${rec.saveIdentity}, got ${currentSaveIdentity}`,
+      daoId: rec.daoId,
+      bossId: rec.bossId,
+      victory: rec.victory,
+      isFirstClear: false,
+      daoOriginGranted: 0,
+      transcendMarkGranted: 0,
+      combat: rec.combat,
+      state: v13,
+    };
+  }
+  if (V13_PERMISSION_LEVELS.indexOf(v13.authorityTier) < V13_PERMISSION_LEVELS.indexOf('Q6')) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_DAO_PERMISSION_NOT_MET',
+      errorDetail: `Dao trial settlement requires permission >= Q6, current=${v13.authorityTier}`,
+      daoId: rec.daoId,
+      bossId: rec.bossId,
+      victory: rec.victory,
+      isFirstClear: false,
+      daoOriginGranted: 0,
+      transcendMarkGranted: 0,
+      combat: rec.combat,
+      state: v13,
+    };
+  }
+  if ((v13.daosAndFusions.daoLevels?.[rec.daoId] ?? 0) < 8) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_DAO_TRIAL_REQUIRES_D8',
+      errorDetail: `Dao ${rec.daoId} no longer satisfies D8 prerequisite at settlement`,
+      daoId: rec.daoId,
+      bossId: rec.bossId,
+      victory: rec.victory,
+      isFirstClear: false,
+      daoOriginGranted: 0,
+      transcendMarkGranted: 0,
+      combat: rec.combat,
+      state: v13,
+    };
+  }
   if (!Number.isSafeInteger(req.timestamp) || req.timestamp < rec.settledAt) {
     return {
       ok: false,
@@ -642,6 +841,23 @@ export function settleV13DaoTrialVictory(
       combat: rec.combat,
       state: v13,
     };
+  }
+  if (req.trustedNowMs !== undefined) {
+    if (!Number.isSafeInteger(req.trustedNowMs) || req.timestamp > req.trustedNowMs + MAX_TRUSTED_CLOCK_FUTURE_SKEW_MS) {
+      return {
+        ok: false,
+        errorCode: 'ERR_V13_DAO_TRIAL_FUTURE_TIMESTAMP',
+        errorDetail: `Settlement timestamp ${req.timestamp} exceeds trusted clock ${req.trustedNowMs}`,
+        daoId: rec.daoId,
+        bossId: rec.bossId,
+        victory: rec.victory,
+        isFirstClear: false,
+        daoOriginGranted: 0,
+        transcendMarkGranted: 0,
+        combat: rec.combat,
+        state: v13,
+      };
+    }
   }
   if (!rec.victory) {
     rec.consumed = true;
@@ -688,14 +904,30 @@ export function settleV13DaoTrialVictory(
     : rewardSpec.firstClearDaoOrigin;
   const transcendMarkGranted = alreadyCleared ? 0 : rewardSpec.firstClearTranscendMark;
 
-  // D221-D: Mandatory monotonic combat-duration time-range guard for repeatable rewards.
-  // Cannot be bypassed by omitting cycleKey, forging cycleKey, or churning txId.
-  // First clear anchors the boundary (clamping start >= 0 for small synthetic timestamps);
-  // repeat clears strictly enforce req.timestamp - combatDurationMs >= prior boundary.
+  // D221-D / D226: Mandatory monotonic combat-duration time-range guard for repeatable rewards
+  // AND cross-boss global online combat window exclusivity (a single online player cannot clear
+  // two different Dao bosses in overlapping real combat time windows).
   const repeatSource = `DAO_TRIAL_REPEAT:${rec.bossId}`;
+  const latestGlobalWindowEndMs = getLatestDaoTrialCombatWindowEndMs(v13);
+  const rawWindowStartMs = req.timestamp - rec.combatDurationMs;
+  if (latestGlobalWindowEndMs !== null && rawWindowStartMs < latestGlobalWindowEndMs) {
+    return {
+      ok: false,
+      errorCode: 'ERR_V13_DAO_TRIAL_PARALLEL_WINDOW_OVERLAP',
+      errorDetail: `Dao trial combat window [${rawWindowStartMs}, ${req.timestamp}] overlaps prior Dao trial combat window ending at ${latestGlobalWindowEndMs}`,
+      daoId: rec.daoId,
+      bossId: rec.bossId,
+      victory: true,
+      isFirstClear: false,
+      daoOriginGranted: 0,
+      transcendMarkGranted: 0,
+      combat: rec.combat,
+      state: v13,
+    };
+  }
   const windowStartMs = alreadyCleared
-    ? req.timestamp - rec.combatDurationMs
-    : Math.max(0, req.timestamp - rec.combatDurationMs);
+    ? rawWindowStartMs
+    : Math.max(0, rawWindowStartMs);
   const windowEndMs = alreadyCleared
     ? req.timestamp
     : Math.max(windowStartMs + 1, req.timestamp);
@@ -780,13 +1012,16 @@ export function challengeV13DaoTrial(
     daoId: string;
     txId: string;
     timestamp: number;
+    trustedNowMs?: number;
     saveSlotId?: string;
+    trustedSaveSlotId?: string;
     entryMapId?: string;
     autoAuthorityStrategyId?: V13OfficialAutoAuthorityStrategyId;
     cycleKey?: string;
     isOnlineRealRun?: boolean;
     isAutoExplore?: boolean;
     isFixtureRun?: boolean;
+    runtimeMode?: V13DaoTrialRuntimeMode;
     disableAuthorities?: boolean;
     persistenceAdapter?: V13PersistenceAdapter;
   }
@@ -797,9 +1032,12 @@ export function challengeV13DaoTrial(
     isOnlineRealRun: req.isOnlineRealRun,
     isAutoExplore: req.isAutoExplore,
     isFixtureRun: req.isFixtureRun,
+    runtimeMode: req.runtimeMode,
     saveSlotId: req.saveSlotId,
+    trustedSaveSlotId: req.trustedSaveSlotId,
     entryMapId: req.entryMapId,
     timestamp: req.timestamp,
+    trustedNowMs: req.trustedNowMs,
   });
   if (!start.ok || !start.session) {
     return {
@@ -818,7 +1056,9 @@ export function challengeV13DaoTrial(
   }
   const exec = executeV13DaoTrialEncounter(start.session, hostState, {
     timestamp: req.timestamp,
+    trustedNowMs: req.trustedNowMs,
     saveSlotId: req.saveSlotId,
+    trustedSaveSlotId: req.trustedSaveSlotId,
     autoAuthorityStrategyId: req.autoAuthorityStrategyId,
     disableAuthorities: req.disableAuthorities,
   });
@@ -840,7 +1080,9 @@ export function challengeV13DaoTrial(
   return settleV13DaoTrialVictory(hostState, exec.receipt, {
     txId: req.txId,
     timestamp: req.timestamp,
+    trustedNowMs: req.trustedNowMs,
     saveSlotId: req.saveSlotId,
+    trustedSaveSlotId: req.trustedSaveSlotId,
     cycleKey: req.cycleKey,
     persistenceAdapter: req.persistenceAdapter,
   });

@@ -850,6 +850,9 @@ export function dispatchV13HostDomainAction(
     readonly quarantineReadOnly?: boolean;
     readonly hostPersistenceAdapter?: V13HostPersistenceAdapter;
     readonly persistenceAdapter?: V13PersistenceAdapter;
+    readonly trustedSaveSlotId?: string;
+    readonly trustedNowMs?: number;
+    readonly runtimeMode?: 'ONLINE_REAL' | 'OFFLINE' | 'AUTO_EXPLORE' | 'TEST_FIXTURE';
   } = {}
 ): V13HostDomainActionResult {
   const v13 = hostState.volume13 ?? createDefaultVolume13State();
@@ -1167,13 +1170,16 @@ export function dispatchV13HostDomainAction(
       const candidateHost: GameState = { ...hostState, volume13: v13 };
       const res = challengeV13DaoTrial(candidateHost, {
         daoId: action.daoId,
-        isOnlineRealRun: action.isOnlineRealRun ?? true,
+        isOnlineRealRun: action.isOnlineRealRun,
         isAutoExplore: action.isAutoExplore ?? false,
+        runtimeMode: opts.runtimeMode,
         saveSlotId: action.saveSlotId,
+        trustedSaveSlotId: opts.trustedSaveSlotId,
         entryMapId: action.entryMapId,
         cycleKey: action.cycleKey,
         txId: action.txId,
         timestamp: action.timestamp,
+        trustedNowMs: opts.trustedNowMs ?? Date.now(),
         persistenceAdapter: opts.persistenceAdapter,
       });
       if (!res.ok) {
