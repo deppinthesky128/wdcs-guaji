@@ -1,0 +1,182 @@
+{
+  "summary": {
+    "totalDeterministicProductionDefects": 3,
+    "blockingGraduationOrEndingClosure": 1,
+    "economicPaymentLeakInHostWrapper": 1,
+    "blockingSaveCapacityAnchorBreach": 1,
+    "productionSourceModified": false,
+    "testFixtureSealUsedInRuntime": false
+  },
+  "defects": [
+    {
+      "defectId": "DEFECT-RESUME-01",
+      "severity": "P0_BLOCKER",
+      "title": "大道试炼通关缺少正式生产入口且 recordV13DaoTrialClear 强制要求 testFixtureSeal",
+      "sourceLocations": [
+        "src/game/volume13/domain/dao/daoService.ts:76-100",
+        "src/game/volume13/domain/dao/daoService.ts:156-166",
+        "src/game/volume13/domain/endings/endingService.ts:117"
+      ],
+      "minimalRepro": {
+        "checkpointFile": "checkpoints/repro_defect_resume_01_high_active_day365_wdcs1.txt",
+        "checkpointRoundtripOk": true,
+        "checkpointSha256": "994a7dd2b222c93c96972ade02de5d65b3e195d8c4ee84c6ef06b47dca59fd73",
+        "daoTrialCall": {
+          "ok": false,
+          "errorCode": "ERR_V13_DAO_TRIAL_PENDING_CONTENT",
+          "errorDetail": "Formal Dao trial for DAO-01 is PENDING_CONTENT (IMPL-3/CONTENT); isolated test fixture seal required"
+        },
+        "daoUpgradeD8ToD9Call": {
+          "ok": false,
+          "errorCode": "ERR_V13_DAO_D9_REQUIRES_TRIAL",
+          "errorDetail": "Dao DAO-01 D9 requires clearing its corresponding Dao trial first"
+        }
+      },
+      "impactScope": {
+        "blockedMilestones": [
+          "M08",
+          "M09",
+          "M10",
+          "M11",
+          "M12",
+          "M13"
+        ],
+        "blockedActionCount": 9,
+        "blockedActionIds": [
+          "ACT_DAO_DAO-01_D9",
+          "ACT_DAO_DAO-02_D9",
+          "ACT_DAO_DAO-03_D9",
+          "ACT_DAO_DAO-04_D9",
+          "ACT_DAO_DAO-05_D9",
+          "ACT_DAO_DAO-06_D9",
+          "ACT_DAO_DAO-07_D9",
+          "ACT_DAO_DAO-08_D9",
+          "ACT_DAO_DAO-09_D9"
+        ],
+        "description": "无任何正式章节引擎或宿主动作可写入 daosAndFusions.clearedDaoTrials，导致九条大道永久卡死在 D8（18 条 D9/D10 升级动作及所有需 D9+ 的高阶融合不可执行），并阻断 E06（万古长生结局 M08）及 M09–M13 全梯度毕业闭环。"
+      },
+      "suggestedMinimalFixForGpt": "授权在生产代码为九条大道补齐正式大道试炼通关入口（或在已满足前置境界/权限/章节与试炼条件时允许 recordV13DaoTrialClear 经正式生产校验写入 clearedDaoTrials，不再要求 testFixtureSeal）。"
+    },
+    {
+      "defectId": "DEFECT-RESUME-02",
+      "severity": "P1_HIGH",
+      "title": "T05–T10 章节突破封装与宿主分发器丢弃 executeV13Breakthrough 扣减后的 hostState.copper（单次漏扣 6,000、累计漏扣 36,000 铜钱）",
+      "sourceLocations": [
+        "src/game/volume13/content/ch5/ch5Engine.ts:749-791 (performCh5T05Breakthrough)",
+        "src/game/volume13/content/ch5/ch5Engine.ts:1857-1925 (performCh5T06Breakthrough)",
+        "src/game/volume13/content/ch6/ch6Engine.ts:1405-1435 (performCh6T07Breakthrough)",
+        "src/game/volume13/content/ch6/ch6Engine.ts:1715-1745 (performCh6T08Breakthrough)",
+        "src/game/volume13/content/ch7/ch7Engine.ts:1688-1727 (performCh7T09Breakthrough)",
+        "src/game/volume13/content/ch7/ch7Engine.ts:1953-1991 (performCh7T10Breakthrough)",
+        "src/game/volume13/host/v13HostActionDispatcher.ts:2649-2653 (CH5–CH7 breakthrough cases)"
+      ],
+      "minimalRepro": {
+        "checkpointFile": "checkpoints/repro_defect_resume_02_pre_t05_wdcs1.txt",
+        "checkpointSha256": "e2a424b23be0ceee21bbb2206cb358867c1e55ff28481c4db89ffad35905a401",
+        "ch5WrapperCall": {
+          "ok": true,
+          "copperBefore": 2474610,
+          "copperAfter": 2474610,
+          "copperDeducted": 0,
+          "expectedCopperDeducted": 6000
+        },
+        "hostDispatcherCall": {
+          "ok": true,
+          "copperBefore": 2474610,
+          "copperAfter": 2474610,
+          "copperDeducted": 0,
+          "expectedCopperDeducted": 6000
+        },
+        "directDomainBreakthroughCall": {
+          "ok": true,
+          "copperBefore": 2474610,
+          "copperAfter": 2468610,
+          "copperDeducted": 6000,
+          "expectedCopperDeducted": 6000
+        }
+      },
+      "impactScope": {
+        "blockedMilestones": [],
+        "affectedActionIds": [
+          "ACT_REALM_T05",
+          "ACT_REALM_T06",
+          "ACT_REALM_T07",
+          "ACT_REALM_T08",
+          "ACT_REALM_T09",
+          "ACT_REALM_T10"
+        ],
+        "totalLeakedCopperAcrossT05ToT10": 36000,
+        "description": "ch5Engine/ch6Engine/ch7Engine 的 T05–T10 突破封装均传入浅拷贝 { ...hostState, volume13 } 调用 executeV13Breakthrough，但随后仅回写 hostState.volume13 或使用未扣减的旧 hostGameState 构造 finalHost，导致每次突破的 6,000 铜钱扣减全部丢失（6 次累计漏扣 36,000 铜钱）；v13HostActionDispatcher 也直接用旧 hostState 调用 finalizeHostMutation。"
+      },
+      "suggestedMinimalFixForGpt": "在 ch5Engine/ch6Engine/ch7Engine 的 T05–T10 突破函数中同步回写 bt.hostState.copper（并在返回值包含更新后的 hostState），同时在 v13HostActionDispatcher.ts 对应分支将更新后的 hostState 传入 finalizeHostMutation。"
+    },
+    {
+      "defectId": "DEFECT-RESUME-03",
+      "severity": "P0_BLOCKER",
+      "title": "365 天真实长期运行中 repeatableReplayGuard / economicPaymentProofIndex / txReplayLog 累积突破 262,144 B 硬上限",
+      "sourceLocations": [
+        "src/game/volume13/domain/completionAuthority.ts (repeatableReplayGuard unbounded map/keys)",
+        "src/game/volume13/domain/economy/atomicPaymentService.ts (economicPaymentProofIndex & txReplayLog)"
+      ],
+      "minimalRepro": {
+        "checkpointFile": "checkpoints/repro_defect_resume_01_high_active_day365_wdcs1.txt",
+        "checkpointSha256": "994a7dd2b222c93c96972ade02de5d65b3e195d8c4ee84c6ef06b47dca59fd73",
+        "hardCeilingBytes": 262144,
+        "observedDay365V13Bytes": 586481,
+        "utilizationPct": 223.72,
+        "firstBreachDayHighActive": 16,
+        "topFieldBytes": [
+          {
+            "field": "repeatableReplayGuard",
+            "bytes": 205131
+          },
+          {
+            "field": "economicPaymentProofIndex",
+            "bytes": 143724
+          },
+          {
+            "field": "txReplayLog",
+            "bytes": 68403
+          },
+          {
+            "field": "completionRecords",
+            "bytes": 31302
+          },
+          {
+            "field": "economicPaymentLedger",
+            "bytes": 28784
+          },
+          {
+            "field": "reconstructedWorlds",
+            "bytes": 24262
+          },
+          {
+            "field": "permanentClaims",
+            "bytes": 21200
+          },
+          {
+            "field": "ch7Content",
+            "bytes": 10577
+          },
+          {
+            "field": "worldExploration",
+            "bytes": 6946
+          },
+          {
+            "field": "ch9HiddenContent",
+            "bytes": 4819
+          }
+        ]
+      },
+      "impactScope": {
+        "blockedMilestones": [],
+        "affectedAnchors": [
+          "ANCHOR-XIII-SAVE-CAPACITY-01",
+          "RISK-03"
+        ],
+        "description": "在 365 天真实可重复事件刷取与大规模正式付费成长叠加运行下，repeatableReplayGuard 按周期无限累积（无滑动窗口裁剪），叠加 economicPaymentProofIndex 与 txReplayLog，导致 V13 状态字节数突破 ANCHOR-XIII-SAVE-CAPACITY-01 硬上限 262,144 B。"
+      },
+      "suggestedMinimalFixForGpt": "对 repeatableReplayGuard 实施有界日期/周期滑动窗口裁剪（或仅保留最近 N 个周期键，配合计数摘要），并压缩/有界化 economicPaymentProofIndex 与 txReplayLog 序列化格式，确保 365 天高频真实运行下 V13 状态稳定低于 262,144 B。"
+    }
+  ]
+}

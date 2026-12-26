@@ -1,0 +1,43 @@
+{
+  "stage": "Stage XIII-FINAL-01-R2-RESUME",
+  "gptVerdict": "PASS_WITH_ANCHORS_LONG_TERM_RUNTIME_ADMISSION_GRANTED",
+  "authorizedScope": "XIII_FINAL_01_R2_RESUME_ONLY",
+  "repository": "deppinthesky128/wdcs-guaji",
+  "parentBranch": "origin/test/xiii-economy-reconciliation-01-r2-ui-fix",
+  "parentCommit": "f9dea71ff5c1235b035be26cb3d3fef8badf476c",
+  "parentTree": "1dc78dd1b18765ec1d0e80274d9923e3d071ef9b",
+  "targetBranch": "test/xiii-final-01-r2-resume",
+  "protectedMain": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "frozenAuthorities": [
+    "XIII-ECONOMY-AUTHORITY-02",
+    "XIII-COMBAT-PROGRESSION-AUTHORITY-01 + D198-B-R1",
+    "D209 / D210"
+  ],
+  "initialCheckpoint": {
+    "sourcePath": "docs/audits/volume13/final-01/checkpoints/desktop_entry_wdcs1.txt",
+    "copiedPath": "checkpoints/initial_authentic_entry_wdcs1.txt",
+    "sha256": "d67826c9265e0a0c9b0744cac1c682841bcf9faeb86ba8ecc3c0b94cadb2dd00",
+    "realmStage": "T00",
+    "authorityTier": "Q0",
+    "initialCopper": 2500000,
+    "initialV13Currencies": {
+      "dao_origin": 0,
+      "primal_source": 0,
+      "time_crystal": 0,
+      "karma_shard": 0,
+      "void_essence": 0,
+      "true_self_mark": 0,
+      "world_heart": 0,
+      "transcend_mark": 0
+    }
+  },
+  "authorizationFlags": {
+    "D161ProductionConflictClosed": true,
+    "D162_D164ResumeAuthorized": true,
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "FINAL02Authorized": false,
+    "ReleaseAuthorized": false,
+    "MainModificationAuthorized": false
+  }
+}

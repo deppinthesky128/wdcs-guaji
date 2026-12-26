@@ -1,0 +1,168 @@
+{
+  "archetypeId": "standard",
+  "labelZh": "普通活跃玩家",
+  "simulatedDays": 365,
+  "finalRealmStage": "T12",
+  "finalAuthorityTier": "Q12",
+  "finalDaoFruit": 300,
+  "finalEndings": [
+    "eternal_guardian",
+    "transcend_all_worlds"
+  ],
+  "milestones": [
+    {
+      "milestoneId": "M00",
+      "labelZh": "V13 正式入口进入",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 1,
+      "timestampMs": 1800000000000,
+      "realmStageAtReach": "T00",
+      "authorityTierAtReach": "Q0",
+      "detail": "Day 1 reached (T00/Q0)"
+    },
+    {
+      "milestoneId": "M01",
+      "labelZh": "T01 突破",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 3,
+      "timestampMs": 1800216000009,
+      "realmStageAtReach": "T01",
+      "authorityTierAtReach": "Q1",
+      "detail": "Day 3 reached (T01/Q1)"
+    },
+    {
+      "milestoneId": "M02",
+      "labelZh": "T04 突破",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 10,
+      "timestampMs": 1800820800005,
+      "realmStageAtReach": "T04",
+      "authorityTierAtReach": "Q5",
+      "detail": "Day 10 reached (T04/Q5)"
+    },
+    {
+      "milestoneId": "M03",
+      "labelZh": "T08 突破",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 20,
+      "timestampMs": 1801684800007,
+      "realmStageAtReach": "T08",
+      "authorityTierAtReach": "Q9",
+      "detail": "Day 20 reached (T08/Q9)"
+    },
+    {
+      "milestoneId": "M04",
+      "labelZh": "T11 突破",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 26,
+      "timestampMs": 1802160000014,
+      "realmStageAtReach": "T11",
+      "authorityTierAtReach": "Q10",
+      "detail": "Day 26 reached (T11/Q10)"
+    },
+    {
+      "milestoneId": "M05",
+      "labelZh": "T12 / Q11 达成",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 27,
+      "timestampMs": 1802289600009,
+      "realmStageAtReach": "T12",
+      "authorityTierAtReach": "Q11",
+      "detail": "Day 27 reached (T12/Q11)"
+    },
+    {
+      "milestoneId": "M06",
+      "labelZh": "万古守望者结局（eternal_guardian）",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 27,
+      "timestampMs": 1802289600019,
+      "realmStageAtReach": "T12",
+      "authorityTierAtReach": "Q11",
+      "detail": "Day 27 reached (T12/Q11)"
+    },
+    {
+      "milestoneId": "M07",
+      "labelZh": "FB01 首通 / Q12 / 超脱诸世（transcend_all_worlds）",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 28,
+      "timestampMs": 1802376000015,
+      "realmStageAtReach": "T12",
+      "authorityTierAtReach": "Q12",
+      "detail": "Day 28 reached (T12/Q12)"
+    },
+    {
+      "milestoneId": "M08",
+      "labelZh": "万古长生结局（eternal_longevity）",
+      "status": "NOT_REACHED",
+      "verdict": "BLOCKED",
+      "dayReached": null,
+      "timestampMs": null,
+      "realmStageAtReach": null,
+      "authorityTierAtReach": null,
+      "detail": "Unmet conditions: E04: E04: Must complete all 7 causal branches; E06: E06: Must complete all 9 Dao base trials"
+    },
+    {
+      "milestoneId": "M09",
+      "labelZh": "主线参考毕业构筑（120 项）",
+      "status": "NOT_REACHED",
+      "verdict": "BLOCKED",
+      "dayReached": null,
+      "timestampMs": null,
+      "realmStageAtReach": null,
+      "authorityTierAtReach": null,
+      "detail": "completed=119/120, blockedByProductionDefect=1, remainingUnfunded=0"
+    },
+    {
+      "milestoneId": "M10",
+      "labelZh": "隐藏参考毕业构筑（累计 175 项）",
+      "status": "NOT_REACHED",
+      "verdict": "BLOCKED",
+      "dayReached": null,
+      "timestampMs": null,
+      "realmStageAtReach": null,
+      "authorityTierAtReach": null,
+      "detail": "completed=164/165, blockedByProductionDefect=1, remainingUnfunded=0"
+    },
+    {
+      "milestoneId": "M11",
+      "labelZh": "深度毕业（累计 232 项）",
+      "status": "NOT_REACHED",
+      "verdict": "BLOCKED",
+      "dayReached": null,
+      "timestampMs": null,
+      "realmStageAtReach": null,
+      "authorityTierAtReach": null,
+      "detail": "completed=221/222, blockedByProductionDefect=1, remainingUnfunded=0"
+    },
+    {
+      "milestoneId": "M12",
+      "labelZh": "标准全收集（累计 934 项）",
+      "status": "NOT_REACHED",
+      "verdict": "BLOCKED",
+      "dayReached": null,
+      "timestampMs": null,
+      "realmStageAtReach": null,
+      "authorityTierAtReach": null,
+      "detail": "completed=916/934, blockedByProductionDefect=9, remainingUnfunded=9"
+    },
+    {
+      "milestoneId": "M13",
+      "labelZh": "全收集加额外成长（累计 972 项）",
+      "status": "NOT_REACHED",
+      "verdict": "BLOCKED",
+      "dayReached": null,
+      "timestampMs": null,
+      "realmStageAtReach": null,
+      "authorityTierAtReach": null,
+      "detail": "completed=954/972, blockedByProductionDefect=9, remainingUnfunded=9"
+    }
+  ]
+}

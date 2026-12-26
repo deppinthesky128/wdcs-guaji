@@ -1,0 +1,63 @@
+{
+  "frozenBeforeSimulation": true,
+  "simulatedDaysPerArchetype": 365,
+  "archetypes": {
+    "high_active": {
+      "archetypeId": "high_active",
+      "labelZh": "高频高效率玩家",
+      "dailyActiveMinutes": 120,
+      "loginsPerDay": 4,
+      "evaluationCadence": "EVERY_LOGIN",
+      "maxRepeatableCyclesPerEventPerDay": 3,
+      "actionMinuteCosts": {
+        "exploreNode": 1.5,
+        "questOrEvent": 1.5,
+        "bossFight": 3,
+        "repeatableEvent": 2,
+        "worldDevAction": 2,
+        "worldBoss": 3.5,
+        "trueSelfTrial": 2.5,
+        "growthPayment": 0.5
+      },
+      "frozenBeforeRun": true
+    },
+    "standard": {
+      "archetypeId": "standard",
+      "labelZh": "普通活跃玩家",
+      "dailyActiveMinutes": 45,
+      "loginsPerDay": 2,
+      "evaluationCadence": "DAILY",
+      "maxRepeatableCyclesPerEventPerDay": 2,
+      "actionMinuteCosts": {
+        "exploreNode": 1.5,
+        "questOrEvent": 1.5,
+        "bossFight": 3,
+        "repeatableEvent": 2,
+        "worldDevAction": 2,
+        "worldBoss": 3.5,
+        "trueSelfTrial": 2.5,
+        "growthPayment": 0.5
+      },
+      "frozenBeforeRun": true
+    },
+    "casual": {
+      "archetypeId": "casual",
+      "labelZh": "轻度休闲玩家",
+      "dailyActiveMinutes": 15,
+      "loginsPerDay": 1,
+      "evaluationCadence": "WEEKLY",
+      "maxRepeatableCyclesPerEventPerDay": 1,
+      "actionMinuteCosts": {
+        "exploreNode": 1.5,
+        "questOrEvent": 1.5,
+        "bossFight": 3,
+        "repeatableEvent": 2,
+        "worldDevAction": 2,
+        "worldBoss": 3.5,
+        "trueSelfTrial": 2.5,
+        "growthPayment": 0.5
+      },
+      "frozenBeforeRun": true
+    }
+  }
+}

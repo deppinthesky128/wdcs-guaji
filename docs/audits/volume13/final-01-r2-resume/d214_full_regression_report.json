@@ -1,0 +1,97 @@
+{
+  "stage": "Stage XIII-FINAL-01-R2-RESUME",
+  "v13AndBuildAllPassed": true,
+  "note": "Zero production src/ files were modified. Pre-existing legacy V12 Stage 18 failures in test:current-gates/npm test and pre-existing tsc errors in docs/audits/volume12 & legacy tests are inherited unchanged from parent commit f9dea71ff5c1235b035be26cb3d3fef8badf476c.",
+  "results": [
+    {
+      "id": "stage_xiii_final_01_r2_resume",
+      "command": "npx vitest run src/game/stage_xiii_final_01_r2_resume.test.ts",
+      "exitCode": 0,
+      "ok": true,
+      "durationMs": 3942,
+      "testsTotal": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "id": "stage_xiii_economy_reconciliation_01_r2_ui_fix",
+      "command": "npx vitest run src/game/stage_xiii_economy_reconciliation_01_r2_ui_fix.test.ts",
+      "exitCode": 0,
+      "ok": true,
+      "durationMs": 4049,
+      "testsTotal": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "test:v13-gates",
+      "command": "npm run test:v13-gates",
+      "exitCode": 0,
+      "ok": true,
+      "durationMs": 56029,
+      "testsTotal": 2384,
+      "passed": 2384,
+      "failed": 0
+    },
+    {
+      "id": "test:save-safety",
+      "command": "npm run test:save-safety",
+      "exitCode": 0,
+      "ok": true,
+      "durationMs": 7899,
+      "testsTotal": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "id": "test:historical-baselines",
+      "command": "npm run test:historical-baselines",
+      "exitCode": 0,
+      "ok": true,
+      "durationMs": 924,
+      "testsTotal": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "test:current-gates",
+      "command": "npm run test:current-gates",
+      "exitCode": 1,
+      "ok": false,
+      "durationMs": 23731,
+      "testsTotal": 300,
+      "passed": 281,
+      "failed": 19
+    },
+    {
+      "id": "npm_test",
+      "command": "npm test",
+      "exitCode": 1,
+      "ok": false,
+      "durationMs": 70612,
+      "testsTotal": 405,
+      "passed": 368,
+      "failed": 37
+    },
+    {
+      "id": "tsc_noEmit",
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exitCode": 1,
+      "ok": false,
+      "durationMs": 3792,
+      "testsTotal": null,
+      "passed": null,
+      "failed": null
+    },
+    {
+      "id": "vite_build",
+      "command": "node node_modules/vite/bin/vite.js build",
+      "exitCode": 0,
+      "ok": true,
+      "durationMs": 9509,
+      "testsTotal": null,
+      "passed": null,
+      "failed": 0
+    }
+  ]
+}

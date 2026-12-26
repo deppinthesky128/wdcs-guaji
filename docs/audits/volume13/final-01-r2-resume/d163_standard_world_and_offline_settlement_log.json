@@ -1,0 +1,791 @@
+{
+  "archetypeId": "standard",
+  "ordinary24hCount": 729,
+  "ordinary24hTotalMinted": {
+    "dao_origin": 396629,
+    "primal_source": 12378,
+    "time_crystal": 20,
+    "karma_shard": 102,
+    "void_essence": 156,
+    "true_self_mark": 0,
+    "world_heart": 0,
+    "transcend_mark": 0,
+    "copper": 0
+  },
+  "world72hCount": 661,
+  "world72hTotalMinted": {
+    "dao_origin": 110855,
+    "primal_source": 212,
+    "time_crystal": 453,
+    "karma_shard": 453,
+    "void_essence": 16544,
+    "true_self_mark": 126,
+    "world_heart": 648,
+    "transcend_mark": 648,
+    "copper": 0
+  },
+  "sampleFirst20": [
+    {
+      "day": 1,
+      "loginIndex": 2,
+      "timestampMs": 1800043200001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH1",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 6,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 2,
+      "loginIndex": 1,
+      "timestampMs": 1800086400001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH1",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 72,
+        "primal_source": 3,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 2,
+      "loginIndex": 2,
+      "timestampMs": 1800129600001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH1",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 72,
+        "primal_source": 3,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 3,
+      "loginIndex": 1,
+      "timestampMs": 1800172800001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH1",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 72,
+        "primal_source": 3,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 3,
+      "loginIndex": 2,
+      "timestampMs": 1800216000001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH1",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 72,
+        "primal_source": 3,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 4,
+      "loginIndex": 1,
+      "timestampMs": 1800259200001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH2",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 8,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 4,
+      "loginIndex": 2,
+      "timestampMs": 1800302400001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH2",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 96,
+        "primal_source": 0,
+        "time_crystal": 4,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 5,
+      "loginIndex": 1,
+      "timestampMs": 1800345600001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH2",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 96,
+        "primal_source": 0,
+        "time_crystal": 4,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 5,
+      "loginIndex": 2,
+      "timestampMs": 1800388800001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH2",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 96,
+        "primal_source": 0,
+        "time_crystal": 4,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 6,
+      "loginIndex": 1,
+      "timestampMs": 1800432000001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH2",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 96,
+        "primal_source": 0,
+        "time_crystal": 4,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 6,
+      "loginIndex": 2,
+      "timestampMs": 1800475200001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH2",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 96,
+        "primal_source": 0,
+        "time_crystal": 4,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 7,
+      "loginIndex": 1,
+      "timestampMs": 1800518400001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH3",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 99,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 2,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 7,
+      "loginIndex": 2,
+      "timestampMs": 1800561600001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH3",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 108,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 4,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 8,
+      "loginIndex": 1,
+      "timestampMs": 1800604800001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH3",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 108,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 4,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 8,
+      "loginIndex": 2,
+      "timestampMs": 1800648000001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH3",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 108,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 4,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 9,
+      "loginIndex": 1,
+      "timestampMs": 1800691200001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH3",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 108,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 4,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 9,
+      "loginIndex": 2,
+      "timestampMs": 1800734400001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH3",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 108,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 4,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 10,
+      "loginIndex": 1,
+      "timestampMs": 1800777600001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH3",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 108,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 4,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 10,
+      "loginIndex": 2,
+      "timestampMs": 1800820800001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH3",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 108,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 4,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 11,
+      "loginIndex": 1,
+      "timestampMs": 1800864000001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH4",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 72,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 12,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    }
+  ],
+  "sampleLast20": [
+    {
+      "day": 361,
+      "loginIndex": 1,
+      "timestampMs": 1831104000001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH9",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 576,
+        "primal_source": 18,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 361,
+      "loginIndex": 1,
+      "timestampMs": 1831104000001,
+      "track": "WORLD_72H",
+      "chapterOrWorlds": "RW06,RW01,RW02",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 180,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 30,
+        "true_self_mark": 0,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 0
+      }
+    },
+    {
+      "day": 361,
+      "loginIndex": 2,
+      "timestampMs": 1831147200001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH9",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 576,
+        "primal_source": 18,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 361,
+      "loginIndex": 2,
+      "timestampMs": 1831147200001,
+      "track": "WORLD_72H",
+      "chapterOrWorlds": "RW06,RW01,RW02",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 180,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 30,
+        "true_self_mark": 0,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 0
+      }
+    },
+    {
+      "day": 362,
+      "loginIndex": 1,
+      "timestampMs": 1831190400001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH9",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 576,
+        "primal_source": 18,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 362,
+      "loginIndex": 1,
+      "timestampMs": 1831190400001,
+      "track": "WORLD_72H",
+      "chapterOrWorlds": "RW06,RW01,RW02",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 180,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 30,
+        "true_self_mark": 0,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 0
+      }
+    },
+    {
+      "day": 362,
+      "loginIndex": 2,
+      "timestampMs": 1831233600001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH9",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 576,
+        "primal_source": 18,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 362,
+      "loginIndex": 2,
+      "timestampMs": 1831233600001,
+      "track": "WORLD_72H",
+      "chapterOrWorlds": "RW06,RW01,RW02",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 180,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 30,
+        "true_self_mark": 0,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 0
+      }
+    },
+    {
+      "day": 363,
+      "loginIndex": 1,
+      "timestampMs": 1831276800001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH9",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 576,
+        "primal_source": 18,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 363,
+      "loginIndex": 1,
+      "timestampMs": 1831276800001,
+      "track": "WORLD_72H",
+      "chapterOrWorlds": "RW06,RW01,RW02",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 180,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 30,
+        "true_self_mark": 0,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 0
+      }
+    },
+    {
+      "day": 363,
+      "loginIndex": 2,
+      "timestampMs": 1831320000001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH9",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 576,
+        "primal_source": 18,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 363,
+      "loginIndex": 2,
+      "timestampMs": 1831320000001,
+      "track": "WORLD_72H",
+      "chapterOrWorlds": "RW06,RW01,RW02",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 180,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 30,
+        "true_self_mark": 0,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 0
+      }
+    },
+    {
+      "day": 364,
+      "loginIndex": 1,
+      "timestampMs": 1831363200001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH9",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 576,
+        "primal_source": 18,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 364,
+      "loginIndex": 1,
+      "timestampMs": 1831363200001,
+      "track": "WORLD_72H",
+      "chapterOrWorlds": "RW06,RW01,RW02",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 180,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 30,
+        "true_self_mark": 0,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 0
+      }
+    },
+    {
+      "day": 364,
+      "loginIndex": 2,
+      "timestampMs": 1831406400001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH9",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 576,
+        "primal_source": 18,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 364,
+      "loginIndex": 2,
+      "timestampMs": 1831406400001,
+      "track": "WORLD_72H",
+      "chapterOrWorlds": "RW06,RW01,RW02",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 180,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 30,
+        "true_self_mark": 0,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 0
+      }
+    },
+    {
+      "day": 365,
+      "loginIndex": 1,
+      "timestampMs": 1831449600001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH9",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 576,
+        "primal_source": 18,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 365,
+      "loginIndex": 1,
+      "timestampMs": 1831449600001,
+      "track": "WORLD_72H",
+      "chapterOrWorlds": "RW06,RW01,RW02",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 180,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 30,
+        "true_self_mark": 0,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 0
+      }
+    },
+    {
+      "day": 365,
+      "loginIndex": 2,
+      "timestampMs": 1831492800001,
+      "track": "ORDINARY_24H",
+      "chapterOrWorlds": "CH9",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 576,
+        "primal_source": 18,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0,
+        "copper": 0
+      }
+    },
+    {
+      "day": 365,
+      "loginIndex": 2,
+      "timestampMs": 1831492800001,
+      "track": "WORLD_72H",
+      "chapterOrWorlds": "RW06,RW01,RW02",
+      "elapsedHours": 12,
+      "minted": {
+        "dao_origin": 180,
+        "primal_source": 0,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 30,
+        "true_self_mark": 0,
+        "world_heart": 1,
+        "transcend_mark": 1,
+        "copper": 0
+      }
+    }
+  ]
+}

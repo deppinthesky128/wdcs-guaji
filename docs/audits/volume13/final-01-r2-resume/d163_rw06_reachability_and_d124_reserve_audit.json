@@ -1,0 +1,37 @@
+{
+  "d124ReserveLiveProbeFromAuthenticCheckpoint": {
+    "executed": true,
+    "sourceCheckpoint": "checkpoints/high_active_m07_fb01_q12_true_wdcs1.txt",
+    "reserveActiveBeforeRw06Paid": true,
+    "nonRw06SpendRejectedOk": true,
+    "nonRw06RejectErrorCode": "ERR_V13_ORIGIN_RECONSTRUCTION_RESERVE",
+    "rw06SelfSpendAllowedOk": true,
+    "reserveReleasedAfterRw06Paid": true
+  },
+  "archetypes": [
+    {
+      "archetypeId": "high_active",
+      "rw06PaidDay": 11,
+      "rw06Ws5Day": 13,
+      "rw06FirstYieldDay": 14,
+      "d124ReserveRejectionCount": 0,
+      "d124ReserveRejections": []
+    },
+    {
+      "archetypeId": "standard",
+      "rw06PaidDay": 28,
+      "rw06Ws5Day": 34,
+      "rw06FirstYieldDay": 35,
+      "d124ReserveRejectionCount": 0,
+      "d124ReserveRejections": []
+    },
+    {
+      "archetypeId": "casual",
+      "rw06PaidDay": 83,
+      "rw06Ws5Day": 102,
+      "rw06FirstYieldDay": 104,
+      "d124ReserveRejectionCount": 0,
+      "d124ReserveRejections": []
+    }
+  ]
+}

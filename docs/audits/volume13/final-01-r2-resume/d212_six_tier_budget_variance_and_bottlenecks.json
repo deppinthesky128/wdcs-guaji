@@ -1,0 +1,1249 @@
+{
+  "authority": "XIII-ECONOMY-AUTHORITY-02",
+  "frozenSixTierBudgets": {
+    "MAINLINE": {
+      "actions": 120,
+      "budget": {
+        "dao_origin": 26680,
+        "primal_source": 738,
+        "time_crystal": 208,
+        "karma_shard": 238,
+        "void_essence": 420,
+        "true_self_mark": 63,
+        "world_heart": 12,
+        "transcend_mark": 34,
+        "copper": 185000
+      }
+    },
+    "HIDDEN": {
+      "actions": 175,
+      "budget": {
+        "dao_origin": 35260,
+        "primal_source": 866,
+        "time_crystal": 268,
+        "karma_shard": 298,
+        "void_essence": 510,
+        "true_self_mark": 75,
+        "world_heart": 15,
+        "transcend_mark": 38,
+        "copper": 268000
+      }
+    },
+    "DEEP": {
+      "actions": 232,
+      "budget": {
+        "dao_origin": 73590,
+        "primal_source": 1486,
+        "time_crystal": 398,
+        "karma_shard": 428,
+        "void_essence": 890,
+        "true_self_mark": 154,
+        "world_heart": 38,
+        "transcend_mark": 93,
+        "copper": 620000
+      }
+    },
+    "STANDARD_FULL": {
+      "actions": 934,
+      "budget": {
+        "dao_origin": 269350,
+        "primal_source": 4431,
+        "time_crystal": 1087,
+        "karma_shard": 1197,
+        "void_essence": 2292,
+        "true_self_mark": 427,
+        "world_heart": 73,
+        "transcend_mark": 139,
+        "copper": 1742000
+      }
+    },
+    "OPTIONAL_EXTRA": {
+      "actions": 38,
+      "budget": {
+        "dao_origin": 11020,
+        "primal_source": 247,
+        "time_crystal": 200,
+        "karma_shard": 210,
+        "void_essence": 236,
+        "true_self_mark": 66,
+        "world_heart": 3,
+        "transcend_mark": 6,
+        "copper": 107500
+      }
+    },
+    "STANDARD_FULL_PLUS_EXTRA": {
+      "actions": 972,
+      "budget": {
+        "dao_origin": 280370,
+        "primal_source": 4678,
+        "time_crystal": 1287,
+        "karma_shard": 1407,
+        "void_essence": 2528,
+        "true_self_mark": 493,
+        "world_heart": 76,
+        "transcend_mark": 145,
+        "copper": 1849500
+      }
+    }
+  },
+  "byArchetype": {
+    "high_active": {
+      "MAINLINE": {
+        "expectedActions": 120,
+        "registryActionsCount": 120,
+        "completedActions": 119,
+        "blockedByProductionDefectActions": 1,
+        "unfundedRemainingActions": 0,
+        "frozenBudget": {
+          "dao_origin": 26680,
+          "primal_source": 738,
+          "time_crystal": 208,
+          "karma_shard": 238,
+          "void_essence": 420,
+          "true_self_mark": 63,
+          "world_heart": 12,
+          "transcend_mark": 34,
+          "copper": 185000
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 25930,
+          "primal_source": 732,
+          "time_crystal": 202,
+          "karma_shard": 232,
+          "void_essence": 414,
+          "true_self_mark": 61,
+          "world_heart": 12,
+          "transcend_mark": 34,
+          "copper": 180000
+        },
+        "blockedBudget": {
+          "dao_origin": 750,
+          "primal_source": 6,
+          "time_crystal": 6,
+          "karma_shard": 6,
+          "void_essence": 6,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 5000
+        },
+        "unfundedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 90.0304,
+          "primal_source": 71.2195,
+          "time_crystal": 24.2644,
+          "karma_shard": 96.7941,
+          "void_essence": 156.269,
+          "true_self_mark": 33.5556,
+          "world_heart": 60.25,
+          "transcend_mark": 22.3235,
+          "copper": 13.5135
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 13.5135
+      },
+      "HIDDEN": {
+        "expectedActions": 175,
+        "registryActionsCount": 165,
+        "completedActions": 164,
+        "blockedByProductionDefectActions": 1,
+        "unfundedRemainingActions": 0,
+        "frozenBudget": {
+          "dao_origin": 35260,
+          "primal_source": 866,
+          "time_crystal": 268,
+          "karma_shard": 298,
+          "void_essence": 510,
+          "true_self_mark": 75,
+          "world_heart": 15,
+          "transcend_mark": 38,
+          "copper": 268000
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 34510,
+          "primal_source": 860,
+          "time_crystal": 262,
+          "karma_shard": 292,
+          "void_essence": 504,
+          "true_self_mark": 73,
+          "world_heart": 15,
+          "transcend_mark": 38,
+          "copper": 263000
+        },
+        "blockedBudget": {
+          "dao_origin": 750,
+          "primal_source": 6,
+          "time_crystal": 6,
+          "karma_shard": 6,
+          "void_essence": 6,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 5000
+        },
+        "unfundedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 68.1229,
+          "primal_source": 60.6928,
+          "time_crystal": 18.8321,
+          "karma_shard": 77.3054,
+          "void_essence": 128.6922,
+          "true_self_mark": 28.1867,
+          "world_heart": 48.2,
+          "transcend_mark": 19.9737,
+          "copper": 9.3284
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 9.3284
+      },
+      "DEEP": {
+        "expectedActions": 232,
+        "registryActionsCount": 222,
+        "completedActions": 221,
+        "blockedByProductionDefectActions": 1,
+        "unfundedRemainingActions": 0,
+        "frozenBudget": {
+          "dao_origin": 73590,
+          "primal_source": 1486,
+          "time_crystal": 398,
+          "karma_shard": 428,
+          "void_essence": 890,
+          "true_self_mark": 154,
+          "world_heart": 38,
+          "transcend_mark": 93,
+          "copper": 620000
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 72840,
+          "primal_source": 1480,
+          "time_crystal": 392,
+          "karma_shard": 422,
+          "void_essence": 884,
+          "true_self_mark": 152,
+          "world_heart": 38,
+          "transcend_mark": 93,
+          "copper": 615000
+        },
+        "blockedBudget": {
+          "dao_origin": 750,
+          "primal_source": 6,
+          "time_crystal": 6,
+          "karma_shard": 6,
+          "void_essence": 6,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 5000
+        },
+        "unfundedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 32.6405,
+          "primal_source": 35.3701,
+          "time_crystal": 12.6809,
+          "karma_shard": 53.8248,
+          "void_essence": 73.7449,
+          "true_self_mark": 13.7273,
+          "world_heart": 19.0263,
+          "transcend_mark": 8.1613,
+          "copper": 4.0323
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 4.0323
+      },
+      "STANDARD_FULL": {
+        "expectedActions": 934,
+        "registryActionsCount": 934,
+        "completedActions": 916,
+        "blockedByProductionDefectActions": 9,
+        "unfundedRemainingActions": 9,
+        "frozenBudget": {
+          "dao_origin": 269350,
+          "primal_source": 4431,
+          "time_crystal": 1087,
+          "karma_shard": 1197,
+          "void_essence": 2292,
+          "true_self_mark": 427,
+          "world_heart": 73,
+          "transcend_mark": 139,
+          "copper": 1742000
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 251800,
+          "primal_source": 4233,
+          "time_crystal": 1015,
+          "karma_shard": 1125,
+          "void_essence": 2184,
+          "true_self_mark": 373,
+          "world_heart": 73,
+          "transcend_mark": 139,
+          "copper": 1652000
+        },
+        "blockedBudget": {
+          "dao_origin": 6750,
+          "primal_source": 54,
+          "time_crystal": 54,
+          "karma_shard": 54,
+          "void_essence": 54,
+          "true_self_mark": 18,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 45000
+        },
+        "unfundedBudget": {
+          "dao_origin": 10800,
+          "primal_source": 144,
+          "time_crystal": 18,
+          "karma_shard": 18,
+          "void_essence": 54,
+          "true_self_mark": 36,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 45000
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 8.9178,
+          "primal_source": 11.8619,
+          "time_crystal": 4.6431,
+          "karma_shard": 19.2456,
+          "void_essence": 28.6357,
+          "true_self_mark": 4.9508,
+          "world_heart": 9.9041,
+          "transcend_mark": 5.4604,
+          "copper": 1.4351
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 1.4351
+      },
+      "OPTIONAL_EXTRA": {
+        "expectedActions": 38,
+        "registryActionsCount": 38,
+        "completedActions": 38,
+        "blockedByProductionDefectActions": 0,
+        "unfundedRemainingActions": 0,
+        "frozenBudget": {
+          "dao_origin": 11020,
+          "primal_source": 247,
+          "time_crystal": 200,
+          "karma_shard": 210,
+          "void_essence": 236,
+          "true_self_mark": 66,
+          "world_heart": 3,
+          "transcend_mark": 6,
+          "copper": 107500
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 11020,
+          "primal_source": 247,
+          "time_crystal": 200,
+          "karma_shard": 210,
+          "void_essence": 236,
+          "true_self_mark": 66,
+          "world_heart": 3,
+          "transcend_mark": 6,
+          "copper": 107500
+        },
+        "blockedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "unfundedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 217.9684,
+          "primal_source": 212.7935,
+          "time_crystal": 25.235,
+          "karma_shard": 109.7,
+          "void_essence": 278.1059,
+          "true_self_mark": 32.0303,
+          "world_heart": 241,
+          "transcend_mark": 126.5,
+          "copper": 23.2558
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 23.2558
+      },
+      "STANDARD_FULL_PLUS_EXTRA": {
+        "expectedActions": 972,
+        "registryActionsCount": 972,
+        "completedActions": 954,
+        "blockedByProductionDefectActions": 9,
+        "unfundedRemainingActions": 9,
+        "frozenBudget": {
+          "dao_origin": 280370,
+          "primal_source": 4678,
+          "time_crystal": 1287,
+          "karma_shard": 1407,
+          "void_essence": 2528,
+          "true_self_mark": 493,
+          "world_heart": 76,
+          "transcend_mark": 145,
+          "copper": 1849500
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 262820,
+          "primal_source": 4480,
+          "time_crystal": 1215,
+          "karma_shard": 1335,
+          "void_essence": 2420,
+          "true_self_mark": 439,
+          "world_heart": 76,
+          "transcend_mark": 145,
+          "copper": 1759500
+        },
+        "blockedBudget": {
+          "dao_origin": 6750,
+          "primal_source": 54,
+          "time_crystal": 54,
+          "karma_shard": 54,
+          "void_essence": 54,
+          "true_self_mark": 18,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 45000
+        },
+        "unfundedBudget": {
+          "dao_origin": 10800,
+          "primal_source": 144,
+          "time_crystal": 18,
+          "karma_shard": 18,
+          "void_essence": 54,
+          "true_self_mark": 36,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 45000
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 8.5673,
+          "primal_source": 11.2356,
+          "time_crystal": 3.9215,
+          "karma_shard": 16.3731,
+          "void_essence": 25.9624,
+          "true_self_mark": 4.288,
+          "world_heart": 9.5132,
+          "transcend_mark": 5.2345,
+          "copper": 1.3517
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 1.3517
+      }
+    },
+    "standard": {
+      "MAINLINE": {
+        "expectedActions": 120,
+        "registryActionsCount": 120,
+        "completedActions": 119,
+        "blockedByProductionDefectActions": 1,
+        "unfundedRemainingActions": 0,
+        "frozenBudget": {
+          "dao_origin": 26680,
+          "primal_source": 738,
+          "time_crystal": 208,
+          "karma_shard": 238,
+          "void_essence": 420,
+          "true_self_mark": 63,
+          "world_heart": 12,
+          "transcend_mark": 34,
+          "copper": 185000
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 25930,
+          "primal_source": 732,
+          "time_crystal": 202,
+          "karma_shard": 232,
+          "void_essence": 414,
+          "true_self_mark": 61,
+          "world_heart": 12,
+          "transcend_mark": 34,
+          "copper": 180000
+        },
+        "blockedBudget": {
+          "dao_origin": 750,
+          "primal_source": 6,
+          "time_crystal": 6,
+          "karma_shard": 6,
+          "void_essence": 6,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 5000
+        },
+        "unfundedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 50.9587,
+          "primal_source": 40.5474,
+          "time_crystal": 16.7692,
+          "karma_shard": 28.084,
+          "void_essence": 72.9714,
+          "true_self_mark": 27.4444,
+          "world_heart": 55.3333,
+          "transcend_mark": 20.7059,
+          "copper": 13.5135
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 13.5135
+      },
+      "HIDDEN": {
+        "expectedActions": 175,
+        "registryActionsCount": 165,
+        "completedActions": 164,
+        "blockedByProductionDefectActions": 1,
+        "unfundedRemainingActions": 0,
+        "frozenBudget": {
+          "dao_origin": 35260,
+          "primal_source": 866,
+          "time_crystal": 268,
+          "karma_shard": 298,
+          "void_essence": 510,
+          "true_self_mark": 75,
+          "world_heart": 15,
+          "transcend_mark": 38,
+          "copper": 268000
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 34510,
+          "primal_source": 860,
+          "time_crystal": 262,
+          "karma_shard": 292,
+          "void_essence": 504,
+          "true_self_mark": 73,
+          "world_heart": 15,
+          "transcend_mark": 38,
+          "copper": 263000
+        },
+        "blockedBudget": {
+          "dao_origin": 750,
+          "primal_source": 6,
+          "time_crystal": 6,
+          "karma_shard": 6,
+          "void_essence": 6,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 5000
+        },
+        "unfundedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 38.5587,
+          "primal_source": 34.5543,
+          "time_crystal": 13.0149,
+          "karma_shard": 22.4295,
+          "void_essence": 60.0941,
+          "true_self_mark": 23.0533,
+          "world_heart": 44.2667,
+          "transcend_mark": 18.5263,
+          "copper": 9.3284
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 9.3284
+      },
+      "DEEP": {
+        "expectedActions": 232,
+        "registryActionsCount": 222,
+        "completedActions": 221,
+        "blockedByProductionDefectActions": 1,
+        "unfundedRemainingActions": 0,
+        "frozenBudget": {
+          "dao_origin": 73590,
+          "primal_source": 1486,
+          "time_crystal": 398,
+          "karma_shard": 428,
+          "void_essence": 890,
+          "true_self_mark": 154,
+          "world_heart": 38,
+          "transcend_mark": 93,
+          "copper": 620000
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 72840,
+          "primal_source": 1480,
+          "time_crystal": 392,
+          "karma_shard": 422,
+          "void_essence": 884,
+          "true_self_mark": 152,
+          "world_heart": 38,
+          "transcend_mark": 93,
+          "copper": 615000
+        },
+        "blockedBudget": {
+          "dao_origin": 750,
+          "primal_source": 6,
+          "time_crystal": 6,
+          "karma_shard": 6,
+          "void_essence": 6,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 5000
+        },
+        "unfundedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 18.475,
+          "primal_source": 20.1373,
+          "time_crystal": 8.7638,
+          "karma_shard": 15.6168,
+          "void_essence": 34.436,
+          "true_self_mark": 11.2273,
+          "world_heart": 17.4737,
+          "transcend_mark": 7.5699,
+          "copper": 4.0323
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 4.0323
+      },
+      "STANDARD_FULL": {
+        "expectedActions": 934,
+        "registryActionsCount": 934,
+        "completedActions": 916,
+        "blockedByProductionDefectActions": 9,
+        "unfundedRemainingActions": 9,
+        "frozenBudget": {
+          "dao_origin": 269350,
+          "primal_source": 4431,
+          "time_crystal": 1087,
+          "karma_shard": 1197,
+          "void_essence": 2292,
+          "true_self_mark": 427,
+          "world_heart": 73,
+          "transcend_mark": 139,
+          "copper": 1742000
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 251800,
+          "primal_source": 4233,
+          "time_crystal": 1015,
+          "karma_shard": 1125,
+          "void_essence": 2184,
+          "true_self_mark": 373,
+          "world_heart": 73,
+          "transcend_mark": 139,
+          "copper": 1652000
+        },
+        "blockedBudget": {
+          "dao_origin": 6750,
+          "primal_source": 54,
+          "time_crystal": 54,
+          "karma_shard": 54,
+          "void_essence": 54,
+          "true_self_mark": 18,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 45000
+        },
+        "unfundedBudget": {
+          "dao_origin": 10800,
+          "primal_source": 144,
+          "time_crystal": 18,
+          "karma_shard": 18,
+          "void_essence": 54,
+          "true_self_mark": 36,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 45000
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 5.0476,
+          "primal_source": 6.7533,
+          "time_crystal": 3.2088,
+          "karma_shard": 5.584,
+          "void_essence": 13.3717,
+          "true_self_mark": 4.0492,
+          "world_heart": 9.0959,
+          "transcend_mark": 5.0647,
+          "copper": 1.4351
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 1.4351
+      },
+      "OPTIONAL_EXTRA": {
+        "expectedActions": 38,
+        "registryActionsCount": 38,
+        "completedActions": 38,
+        "blockedByProductionDefectActions": 0,
+        "unfundedRemainingActions": 0,
+        "frozenBudget": {
+          "dao_origin": 11020,
+          "primal_source": 247,
+          "time_crystal": 200,
+          "karma_shard": 210,
+          "void_essence": 236,
+          "true_self_mark": 66,
+          "world_heart": 3,
+          "transcend_mark": 6,
+          "copper": 107500
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 11020,
+          "primal_source": 247,
+          "time_crystal": 200,
+          "karma_shard": 210,
+          "void_essence": 236,
+          "true_self_mark": 66,
+          "world_heart": 3,
+          "transcend_mark": 6,
+          "copper": 107500
+        },
+        "blockedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "unfundedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 123.3737,
+          "primal_source": 121.1498,
+          "time_crystal": 17.44,
+          "karma_shard": 31.8286,
+          "void_essence": 129.8644,
+          "true_self_mark": 26.197,
+          "world_heart": 221.3333,
+          "transcend_mark": 117.3333,
+          "copper": 23.2558
+        },
+        "bottleneckResource365d": "time_crystal",
+        "lowestCoverageRatio365d": 17.44
+      },
+      "STANDARD_FULL_PLUS_EXTRA": {
+        "expectedActions": 972,
+        "registryActionsCount": 972,
+        "completedActions": 954,
+        "blockedByProductionDefectActions": 9,
+        "unfundedRemainingActions": 9,
+        "frozenBudget": {
+          "dao_origin": 280370,
+          "primal_source": 4678,
+          "time_crystal": 1287,
+          "karma_shard": 1407,
+          "void_essence": 2528,
+          "true_self_mark": 493,
+          "world_heart": 76,
+          "transcend_mark": 145,
+          "copper": 1849500
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 262820,
+          "primal_source": 4480,
+          "time_crystal": 1215,
+          "karma_shard": 1335,
+          "void_essence": 2420,
+          "true_self_mark": 439,
+          "world_heart": 76,
+          "transcend_mark": 145,
+          "copper": 1759500
+        },
+        "blockedBudget": {
+          "dao_origin": 6750,
+          "primal_source": 54,
+          "time_crystal": 54,
+          "karma_shard": 54,
+          "void_essence": 54,
+          "true_self_mark": 18,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 45000
+        },
+        "unfundedBudget": {
+          "dao_origin": 10800,
+          "primal_source": 144,
+          "time_crystal": 18,
+          "karma_shard": 18,
+          "void_essence": 54,
+          "true_self_mark": 36,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 45000
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 4.8492,
+          "primal_source": 6.3968,
+          "time_crystal": 2.7102,
+          "karma_shard": 4.7505,
+          "void_essence": 12.1234,
+          "true_self_mark": 3.5071,
+          "world_heart": 8.7368,
+          "transcend_mark": 4.8552,
+          "copper": 1.3517
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 1.3517
+      }
+    },
+    "casual": {
+      "MAINLINE": {
+        "expectedActions": 120,
+        "registryActionsCount": 120,
+        "completedActions": 119,
+        "blockedByProductionDefectActions": 1,
+        "unfundedRemainingActions": 0,
+        "frozenBudget": {
+          "dao_origin": 26680,
+          "primal_source": 738,
+          "time_crystal": 208,
+          "karma_shard": 238,
+          "void_essence": 420,
+          "true_self_mark": 63,
+          "world_heart": 12,
+          "transcend_mark": 34,
+          "copper": 185000
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 25930,
+          "primal_source": 732,
+          "time_crystal": 202,
+          "karma_shard": 232,
+          "void_essence": 414,
+          "true_self_mark": 61,
+          "world_heart": 12,
+          "transcend_mark": 34,
+          "copper": 180000
+        },
+        "blockedBudget": {
+          "dao_origin": 750,
+          "primal_source": 6,
+          "time_crystal": 6,
+          "karma_shard": 6,
+          "void_essence": 6,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 5000
+        },
+        "unfundedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 24.2727,
+          "primal_source": 21.2507,
+          "time_crystal": 10.1058,
+          "karma_shard": 15.8235,
+          "void_essence": 32.9786,
+          "true_self_mark": 14.1587,
+          "world_heart": 40.9167,
+          "transcend_mark": 15.6176,
+          "copper": 13.5135
+        },
+        "bottleneckResource365d": "time_crystal",
+        "lowestCoverageRatio365d": 10.1058
+      },
+      "HIDDEN": {
+        "expectedActions": 175,
+        "registryActionsCount": 165,
+        "completedActions": 164,
+        "blockedByProductionDefectActions": 1,
+        "unfundedRemainingActions": 0,
+        "frozenBudget": {
+          "dao_origin": 35260,
+          "primal_source": 866,
+          "time_crystal": 268,
+          "karma_shard": 298,
+          "void_essence": 510,
+          "true_self_mark": 75,
+          "world_heart": 15,
+          "transcend_mark": 38,
+          "copper": 268000
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 34510,
+          "primal_source": 860,
+          "time_crystal": 262,
+          "karma_shard": 292,
+          "void_essence": 504,
+          "true_self_mark": 73,
+          "world_heart": 15,
+          "transcend_mark": 38,
+          "copper": 263000
+        },
+        "blockedBudget": {
+          "dao_origin": 750,
+          "primal_source": 6,
+          "time_crystal": 6,
+          "karma_shard": 6,
+          "void_essence": 6,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 5000
+        },
+        "unfundedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 18.3663,
+          "primal_source": 18.1097,
+          "time_crystal": 7.8433,
+          "karma_shard": 12.6376,
+          "void_essence": 27.1588,
+          "true_self_mark": 11.8933,
+          "world_heart": 32.7333,
+          "transcend_mark": 13.9737,
+          "copper": 9.3284
+        },
+        "bottleneckResource365d": "time_crystal",
+        "lowestCoverageRatio365d": 7.8433
+      },
+      "DEEP": {
+        "expectedActions": 232,
+        "registryActionsCount": 222,
+        "completedActions": 221,
+        "blockedByProductionDefectActions": 1,
+        "unfundedRemainingActions": 0,
+        "frozenBudget": {
+          "dao_origin": 73590,
+          "primal_source": 1486,
+          "time_crystal": 398,
+          "karma_shard": 428,
+          "void_essence": 890,
+          "true_self_mark": 154,
+          "world_heart": 38,
+          "transcend_mark": 93,
+          "copper": 620000
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 72840,
+          "primal_source": 1480,
+          "time_crystal": 392,
+          "karma_shard": 422,
+          "void_essence": 884,
+          "true_self_mark": 152,
+          "world_heart": 38,
+          "transcend_mark": 93,
+          "copper": 615000
+        },
+        "blockedBudget": {
+          "dao_origin": 750,
+          "primal_source": 6,
+          "time_crystal": 6,
+          "karma_shard": 6,
+          "void_essence": 6,
+          "true_self_mark": 2,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 5000
+        },
+        "unfundedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 8.8,
+          "primal_source": 10.5538,
+          "time_crystal": 5.2814,
+          "karma_shard": 8.7991,
+          "void_essence": 15.5629,
+          "true_self_mark": 5.7922,
+          "world_heart": 12.9211,
+          "transcend_mark": 5.7097,
+          "copper": 4.0323
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 4.0323
+      },
+      "STANDARD_FULL": {
+        "expectedActions": 934,
+        "registryActionsCount": 934,
+        "completedActions": 916,
+        "blockedByProductionDefectActions": 9,
+        "unfundedRemainingActions": 9,
+        "frozenBudget": {
+          "dao_origin": 269350,
+          "primal_source": 4431,
+          "time_crystal": 1087,
+          "karma_shard": 1197,
+          "void_essence": 2292,
+          "true_self_mark": 427,
+          "world_heart": 73,
+          "transcend_mark": 139,
+          "copper": 1742000
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 251800,
+          "primal_source": 4233,
+          "time_crystal": 1015,
+          "karma_shard": 1125,
+          "void_essence": 2184,
+          "true_self_mark": 373,
+          "world_heart": 73,
+          "transcend_mark": 139,
+          "copper": 1652000
+        },
+        "blockedBudget": {
+          "dao_origin": 6750,
+          "primal_source": 54,
+          "time_crystal": 54,
+          "karma_shard": 54,
+          "void_essence": 54,
+          "true_self_mark": 18,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 45000
+        },
+        "unfundedBudget": {
+          "dao_origin": 10800,
+          "primal_source": 144,
+          "time_crystal": 18,
+          "karma_shard": 18,
+          "void_essence": 54,
+          "true_self_mark": 36,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 45000
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 2.4043,
+          "primal_source": 3.5394,
+          "time_crystal": 1.9338,
+          "karma_shard": 3.1462,
+          "void_essence": 6.0432,
+          "true_self_mark": 2.089,
+          "world_heart": 6.726,
+          "transcend_mark": 3.8201,
+          "copper": 1.4351
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 1.4351
+      },
+      "OPTIONAL_EXTRA": {
+        "expectedActions": 38,
+        "registryActionsCount": 38,
+        "completedActions": 38,
+        "blockedByProductionDefectActions": 0,
+        "unfundedRemainingActions": 0,
+        "frozenBudget": {
+          "dao_origin": 11020,
+          "primal_source": 247,
+          "time_crystal": 200,
+          "karma_shard": 210,
+          "void_essence": 236,
+          "true_self_mark": 66,
+          "world_heart": 3,
+          "transcend_mark": 6,
+          "copper": 107500
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 11020,
+          "primal_source": 247,
+          "time_crystal": 200,
+          "karma_shard": 210,
+          "void_essence": 236,
+          "true_self_mark": 66,
+          "world_heart": 3,
+          "transcend_mark": 6,
+          "copper": 107500
+        },
+        "blockedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "unfundedBudget": {
+          "dao_origin": 0,
+          "primal_source": 0,
+          "time_crystal": 0,
+          "karma_shard": 0,
+          "void_essence": 0,
+          "true_self_mark": 0,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 0
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 58.7654,
+          "primal_source": 63.4939,
+          "time_crystal": 10.51,
+          "karma_shard": 17.9333,
+          "void_essence": 58.6907,
+          "true_self_mark": 13.5152,
+          "world_heart": 163.6667,
+          "transcend_mark": 88.5,
+          "copper": 23.2558
+        },
+        "bottleneckResource365d": "time_crystal",
+        "lowestCoverageRatio365d": 10.51
+      },
+      "STANDARD_FULL_PLUS_EXTRA": {
+        "expectedActions": 972,
+        "registryActionsCount": 972,
+        "completedActions": 954,
+        "blockedByProductionDefectActions": 9,
+        "unfundedRemainingActions": 9,
+        "frozenBudget": {
+          "dao_origin": 280370,
+          "primal_source": 4678,
+          "time_crystal": 1287,
+          "karma_shard": 1407,
+          "void_essence": 2528,
+          "true_self_mark": 493,
+          "world_heart": 76,
+          "transcend_mark": 145,
+          "copper": 1849500
+        },
+        "actualPaidOnTier": {
+          "dao_origin": 262820,
+          "primal_source": 4480,
+          "time_crystal": 1215,
+          "karma_shard": 1335,
+          "void_essence": 2420,
+          "true_self_mark": 439,
+          "world_heart": 76,
+          "transcend_mark": 145,
+          "copper": 1759500
+        },
+        "blockedBudget": {
+          "dao_origin": 6750,
+          "primal_source": 54,
+          "time_crystal": 54,
+          "karma_shard": 54,
+          "void_essence": 54,
+          "true_self_mark": 18,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 45000
+        },
+        "unfundedBudget": {
+          "dao_origin": 10800,
+          "primal_source": 144,
+          "time_crystal": 18,
+          "karma_shard": 18,
+          "void_essence": 54,
+          "true_self_mark": 36,
+          "world_heart": 0,
+          "transcend_mark": 0,
+          "copper": 45000
+        },
+        "incomeCoverageRatio365d": {
+          "dao_origin": 2.3098,
+          "primal_source": 3.3525,
+          "time_crystal": 1.6333,
+          "karma_shard": 2.6766,
+          "void_essence": 5.479,
+          "true_self_mark": 1.8093,
+          "world_heart": 6.4605,
+          "transcend_mark": 3.6621,
+          "copper": 1.3517
+        },
+        "bottleneckResource365d": "copper",
+        "lowestCoverageRatio365d": 1.3517
+      }
+    }
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "simulatedDays": 365,
+  "totalFrozenActions": 972,
+  "comparison": [
+    {
+      "archetypeId": "high_active",
+      "labelZh": "高频高效率玩家",
+      "dailyActiveMinutes": 120,
+      "loginsPerDay": 4,
+      "finalRealmStage": "T12",
+      "finalAuthorityTier": "Q12",
+      "finalDaoFruit": 300,
+      "finalEndings": [
+        "eternal_guardian",
+        "transcend_all_worlds"
+      ],
+      "completedActions": 954,
+      "blockedActions": 9,
+      "unreachedActions": 9,
+      "totalPaymentTransactions": 946,
+      "batchPaymentTransactions": 1,
+      "rw06PaidDay": 11,
+      "rw06Ws5Day": 13,
+      "rw06FirstYieldDay": 14,
+      "totalIncome": {
+        "dao_origin": 2402012,
+        "primal_source": 52560,
+        "time_crystal": 5047,
+        "karma_shard": 23037,
+        "void_essence": 65633,
+        "true_self_mark": 2114,
+        "world_heart": 723,
+        "transcend_mark": 759,
+        "copper": 0
+      },
+      "totalPaid": {
+        "dao_origin": 260860,
+        "primal_source": 4411,
+        "time_crystal": 1209,
+        "karma_shard": 1329,
+        "void_essence": 2411,
+        "true_self_mark": 439,
+        "world_heart": 74,
+        "transcend_mark": 145,
+        "copper": 1718500
+      },
+      "finalBalances": {
+        "dao_origin": 2136252,
+        "primal_source": 47961,
+        "time_crystal": 3834,
+        "karma_shard": 21702,
+        "void_essence": 62913,
+        "true_self_mark": 1675,
+        "world_heart": 643,
+        "transcend_mark": 614,
+        "copper": 727500
+      },
+      "milestones": {
+        "M00": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 1
+        },
+        "M01": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 2
+        },
+        "M02": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 4
+        },
+        "M03": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 8
+        },
+        "M04": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 10
+        },
+        "M05": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 10
+        },
+        "M06": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 11
+        },
+        "M07": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 11
+        },
+        "M08": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M09": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M10": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M11": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M12": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M13": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        }
+      }
+    },
+    {
+      "archetypeId": "standard",
+      "labelZh": "普通活跃玩家",
+      "dailyActiveMinutes": 45,
+      "loginsPerDay": 2,
+      "finalRealmStage": "T12",
+      "finalAuthorityTier": "Q12",
+      "finalDaoFruit": 300,
+      "finalEndings": [
+        "eternal_guardian",
+        "transcend_all_worlds"
+      ],
+      "completedActions": 954,
+      "blockedActions": 9,
+      "unreachedActions": 9,
+      "totalPaymentTransactions": 928,
+      "batchPaymentTransactions": 3,
+      "rw06PaidDay": 28,
+      "rw06Ws5Day": 34,
+      "rw06FirstYieldDay": 35,
+      "totalIncome": {
+        "dao_origin": 1359578,
+        "primal_source": 29924,
+        "time_crystal": 3488,
+        "karma_shard": 6684,
+        "void_essence": 30648,
+        "true_self_mark": 1729,
+        "world_heart": 664,
+        "transcend_mark": 704,
+        "copper": 0
+      },
+      "totalPaid": {
+        "dao_origin": 260853,
+        "primal_source": 4411,
+        "time_crystal": 1209,
+        "karma_shard": 1329,
+        "void_essence": 2411,
+        "true_self_mark": 438,
+        "world_heart": 74,
+        "transcend_mark": 145,
+        "copper": 1718500
+      },
+      "finalBalances": {
+        "dao_origin": 1096830,
+        "primal_source": 25445,
+        "time_crystal": 2275,
+        "karma_shard": 5349,
+        "void_essence": 28229,
+        "true_self_mark": 1293,
+        "world_heart": 588,
+        "transcend_mark": 559,
+        "copper": 763500
+      },
+      "milestones": {
+        "M00": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 1
+        },
+        "M01": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 3
+        },
+        "M02": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 10
+        },
+        "M03": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 20
+        },
+        "M04": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 26
+        },
+        "M05": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 27
+        },
+        "M06": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 27
+        },
+        "M07": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 28
+        },
+        "M08": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M09": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M10": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M11": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M12": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M13": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        }
+      }
+    },
+    {
+      "archetypeId": "casual",
+      "labelZh": "轻度休闲玩家",
+      "dailyActiveMinutes": 15,
+      "loginsPerDay": 1,
+      "finalRealmStage": "T12",
+      "finalAuthorityTier": "Q12",
+      "finalDaoFruit": 300,
+      "finalEndings": [
+        "eternal_guardian",
+        "transcend_all_worlds"
+      ],
+      "completedActions": 954,
+      "blockedActions": 9,
+      "unreachedActions": 9,
+      "totalPaymentTransactions": 576,
+      "batchPaymentTransactions": 61,
+      "rw06PaidDay": 83,
+      "rw06Ws5Day": 102,
+      "rw06FirstYieldDay": 104,
+      "totalIncome": {
+        "dao_origin": 647595,
+        "primal_source": 15683,
+        "time_crystal": 2102,
+        "karma_shard": 3766,
+        "void_essence": 13851,
+        "true_self_mark": 892,
+        "world_heart": 491,
+        "transcend_mark": 531,
+        "copper": 0
+      },
+      "totalPaid": {
+        "dao_origin": 260859,
+        "primal_source": 4412,
+        "time_crystal": 1209,
+        "karma_shard": 1329,
+        "void_essence": 2409,
+        "true_self_mark": 439,
+        "world_heart": 74,
+        "transcend_mark": 145,
+        "copper": 1718500
+      },
+      "finalBalances": {
+        "dao_origin": 384849,
+        "primal_source": 11204,
+        "time_crystal": 889,
+        "karma_shard": 2431,
+        "void_essence": 11437,
+        "true_self_mark": 460,
+        "world_heart": 417,
+        "transcend_mark": 388,
+        "copper": 763500
+      },
+      "milestones": {
+        "M00": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 1
+        },
+        "M01": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 9
+        },
+        "M02": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 29
+        },
+        "M03": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 60
+        },
+        "M04": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 77
+        },
+        "M05": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 81
+        },
+        "M06": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 82
+        },
+        "M07": {
+          "status": "REACHED",
+          "verdict": "REACHED",
+          "day": 85
+        },
+        "M08": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M09": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M10": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M11": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M12": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        },
+        "M13": {
+          "status": "NOT_REACHED",
+          "verdict": "BLOCKED",
+          "day": null
+        }
+      }
+    }
+  ]
+}

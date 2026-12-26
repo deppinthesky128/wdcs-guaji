@@ -1,0 +1,28 @@
+{
+  "risks": [
+    {
+      "riskId": "RISK-03",
+      "category": "SAVE_CAPACITY_AND_PERSISTENCE",
+      "status": "OPEN",
+      "observedPeakV13Bytes": 586481,
+      "hardCeilingBytes": 262144,
+      "evidence": "d213_save_capacity_and_stability_report.json"
+    },
+    {
+      "riskId": "RISK-RESUME-01",
+      "category": "PRODUCTION_CONTENT_GATE_DEFECT",
+      "severity": "P0_BLOCKER",
+      "status": "OPEN_REPORTED_TO_GPT",
+      "linkedDefect": "DEFECT-RESUME-01",
+      "summary": "recordV13DaoTrialClear 要求 testFixtureSeal 且无生产试炼入口，导致九条大道卡死在 D8，阻断 M08 与 M09–M13。"
+    },
+    {
+      "riskId": "RISK-RESUME-02",
+      "category": "ECONOMY_PAYMENT_BYPASS_DEFECT",
+      "severity": "P1_HIGH",
+      "status": "OPEN_REPORTED_TO_GPT",
+      "linkedDefect": "DEFECT-RESUME-02",
+      "summary": "ch5Engine/ch6Engine/ch7Engine 的 T05–T10 突破封装与宿主分发器丢弃 executeV13Breakthrough 扣减后的 hostState.copper，单次漏扣 6,000、累计漏扣 36,000 铜钱。"
+    }
+  ]
+}

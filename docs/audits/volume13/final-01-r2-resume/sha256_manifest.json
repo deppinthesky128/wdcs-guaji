@@ -1,0 +1,242 @@
+{
+  "stage": "Stage XIII-FINAL-01-R2-RESUME",
+  "fileCount": 59,
+  "files": {
+    "checkpoints/casual_day_001_entry_wdcs1.txt": {
+      "bytes": 247584,
+      "sha256": "27cb991405fc0e8d2011a76ef511264154249dcd5fabffa4554ef7c303f0cd87"
+    },
+    "checkpoints/casual_day_090_wdcs1.txt": {
+      "bytes": 505878,
+      "sha256": "a6fb9e0771a3a76cf918544b431dce0e4190cc90b4191250e98366f7fb9d1aeb"
+    },
+    "checkpoints/casual_day_180_wdcs1.txt": {
+      "bytes": 592636,
+      "sha256": "c2a8b62f448519201b99d9c7e1aa023b478d5e9a9f6ac64975345b2885423c39"
+    },
+    "checkpoints/casual_day_365_final_wdcs1.txt": {
+      "bytes": 754453,
+      "sha256": "7c7b6e5dd56efa8e0a88e28afec8faea35574ebd7a9d5ce6474bf8c14ecf2668"
+    },
+    "checkpoints/casual_m01_t01_wdcs1.txt": {
+      "bytes": 275873,
+      "sha256": "65cd57acbe750ca2e2f8a1c7eccb1540704b97feea5181e216a9b35b651ccdd2"
+    },
+    "checkpoints/casual_m04_t11_wdcs1.txt": {
+      "bytes": 465677,
+      "sha256": "f87db27088caed5793c84f1287eb3f111632d6539b31706559b9aeb67ce0f9bb"
+    },
+    "checkpoints/casual_m05_t12_q11_wdcs1.txt": {
+      "bytes": 494110,
+      "sha256": "5376bab51dcfd6839929dc260aa532841d3dcc2f3091d0c8d9c42681b82c119b"
+    },
+    "checkpoints/casual_m07_fb01_q12_true_wdcs1.txt": {
+      "bytes": 497756,
+      "sha256": "4c77738a94a7695d4e4d4aa75df95c68535e8eb40db2b45e4de7a92715e01d14"
+    },
+    "checkpoints/casual_pre_t05_authentic_wdcs1.txt": {
+      "bytes": 400766,
+      "sha256": "ffc6cbd980f669cc2d7fa1f89e36c59e79a38e5dd2f588aa4a646b416e3f5760"
+    },
+    "checkpoints/casual_rw06_ws5_online_wdcs1.txt": {
+      "bytes": 515114,
+      "sha256": "dfd0f1df36fc02bbf36e25b430f5e07068e6144f0a32108572a47fc21adfe350"
+    },
+    "checkpoints/high_active_day_001_entry_wdcs1.txt": {
+      "bytes": 247584,
+      "sha256": "bbecc23297fe15ef640fdf1fb71b7ee8e4cf65abba32c0ee3298dc44781ff8ca"
+    },
+    "checkpoints/high_active_day_090_wdcs1.txt": {
+      "bytes": 805960,
+      "sha256": "3efd942bd14afb8072dc4fb4334e1cad65e39030ec961d762747ce3143a9d18e"
+    },
+    "checkpoints/high_active_day_180_wdcs1.txt": {
+      "bytes": 878125,
+      "sha256": "bafc526a9f61859a2c646a03467fdf15a24d2c38b9078d9606f6338498352179"
+    },
+    "checkpoints/high_active_day_365_final_wdcs1.txt": {
+      "bytes": 1023685,
+      "sha256": "eff93c3b7535336e98fb2cbafcfa628f7ff509c25d7d6022bd5ef3293a97eb8d"
+    },
+    "checkpoints/high_active_m01_t01_wdcs1.txt": {
+      "bytes": 279753,
+      "sha256": "493e0b3d8c6f48519973a23f2965b308f6685cae8d646f632863fa1deed6d0a8"
+    },
+    "checkpoints/high_active_m04_t11_wdcs1.txt": {
+      "bytes": 500586,
+      "sha256": "6fb26631c70e2e2ef40bb44694b6189c6f6a7f24f30484f268e456a1446d7abd"
+    },
+    "checkpoints/high_active_m05_t12_q11_wdcs1.txt": {
+      "bytes": 506728,
+      "sha256": "d28970cbd2f067cb59f3cfe2e5c4bcc8bc0a3b61dfe41c3c8062b5c35f116e19"
+    },
+    "checkpoints/high_active_m07_fb01_q12_true_wdcs1.txt": {
+      "bytes": 510168,
+      "sha256": "8897b614f4a6ed5dee807990c3316b03d50a81443cd5276e0b1f193b46e4957a"
+    },
+    "checkpoints/high_active_pre_t05_authentic_wdcs1.txt": {
+      "bytes": 432628,
+      "sha256": "e2a424b23be0ceee21bbb2206cb358867c1e55ff28481c4db89ffad35905a401"
+    },
+    "checkpoints/high_active_rw06_ws5_online_wdcs1.txt": {
+      "bytes": 534293,
+      "sha256": "6fbb29f4d814add44c427c5c03a6c1ab7ed13aa1c4dc8c9e6e84f8d4d313162e"
+    },
+    "checkpoints/initial_authentic_entry_wdcs1.txt": {
+      "bytes": 248074,
+      "sha256": "d67826c9265e0a0c9b0744cac1c682841bcf9faeb86ba8ecc3c0b94cadb2dd00"
+    },
+    "checkpoints/repro_defect_resume_01_high_active_day365_wdcs1.txt": {
+      "bytes": 1023685,
+      "sha256": "994a7dd2b222c93c96972ade02de5d65b3e195d8c4ee84c6ef06b47dca59fd73"
+    },
+    "checkpoints/repro_defect_resume_02_pre_t05_wdcs1.txt": {
+      "bytes": 432628,
+      "sha256": "e2a424b23be0ceee21bbb2206cb358867c1e55ff28481c4db89ffad35905a401"
+    },
+    "checkpoints/standard_day_001_entry_wdcs1.txt": {
+      "bytes": 247584,
+      "sha256": "785f97542c28c54c514f1af89f384ab81b71f7dd211ac4b6233f00db82de2a6e"
+    },
+    "checkpoints/standard_day_090_wdcs1.txt": {
+      "bytes": 758736,
+      "sha256": "ea8e3645a8639af741ad35558787bed8cb213aa76d4dab687e8e1c5d38ebfaa8"
+    },
+    "checkpoints/standard_day_180_wdcs1.txt": {
+      "bytes": 782666,
+      "sha256": "437db394938041b681c35bdbf521e2447059ca43beac441c6e78ca60cb674230"
+    },
+    "checkpoints/standard_day_365_final_wdcs1.txt": {
+      "bytes": 837625,
+      "sha256": "c3454afe8fb48000e7b8fa06526fac90f35f35e9d14f5e5bac1547bcc882b53a"
+    },
+    "checkpoints/standard_m01_t01_wdcs1.txt": {
+      "bytes": 278205,
+      "sha256": "de5cb22d3f15bf36217390a6726690535808db87a50e6793c0c06a7a51354030"
+    },
+    "checkpoints/standard_m04_t11_wdcs1.txt": {
+      "bytes": 492432,
+      "sha256": "a91925d02fdd1163314f0a2243e503a87fa01da604bc348d5a2543e07821b238"
+    },
+    "checkpoints/standard_m05_t12_q11_wdcs1.txt": {
+      "bytes": 500734,
+      "sha256": "04648faf8a270aa7972796967b9bc68683cd407a3a6bcfc84487cc94731a67c2"
+    },
+    "checkpoints/standard_m07_fb01_q12_true_wdcs1.txt": {
+      "bytes": 504328,
+      "sha256": "a2bdb64e5ce18c2a813302cea3283f5ff9e386974f349603c1f59dfc507033e6"
+    },
+    "checkpoints/standard_pre_t05_authentic_wdcs1.txt": {
+      "bytes": 412688,
+      "sha256": "6b9190a8bed0dba811d557e8c4db0039490bf3c1e1c822a5cb2aaca0bc68a190"
+    },
+    "checkpoints/standard_rw06_ws5_online_wdcs1.txt": {
+      "bytes": 523988,
+      "sha256": "34a4934b2712dcdc64c7ce059ea5af5bcce0614f2cbc94d1ae8ad186e9910b58"
+    },
+    "d162_casual_payment_ledger.json": {
+      "bytes": 716804,
+      "sha256": "991afe1e94685dae5f02df7051dc4f9a7159dc7d440443709ce4d08d17b92943"
+    },
+    "d162_high_active_payment_ledger.json": {
+      "bytes": 1165656,
+      "sha256": "6428171766b332a6fe7fd8fdc2bcf360ab778e1fe4f3257fa10781ff86221ec2"
+    },
+    "d162_standard_payment_ledger.json": {
+      "bytes": 1141283,
+      "sha256": "76d4a25bc6110952b869668afa1e22029ece64781256428fc0c8073e26f4def9"
+    },
+    "d163_casual_income_ledger.json": {
+      "bytes": 1309874,
+      "sha256": "ddb7838c5a02db13f536178c575515a0216a3ee20f57ea666a0a3af5276b1a8f"
+    },
+    "d163_casual_world_and_offline_settlement_log.json": {
+      "bytes": 18469,
+      "sha256": "b19138071c1f6eb2d8e6bb709b9f4c2d5ad9d4bbe4871398dc18fa37efc4f386"
+    },
+    "d163_high_active_income_ledger.json": {
+      "bytes": 10528016,
+      "sha256": "ad96655ac9feeb5522458ecf3a821e7ffdfe116a4971b868d7f68a30ecea3445"
+    },
+    "d163_high_active_world_and_offline_settlement_log.json": {
+      "bytes": 18376,
+      "sha256": "61e70e4a1e544c40fc15d3082d29155725922112699d26fe969f5a37fa883210"
+    },
+    "d163_rw06_reachability_and_d124_reserve_audit.json": {
+      "bytes": 1004,
+      "sha256": "91704820b5a31643276c66d91c460d86a2398a99fabc144dc151d77ba9ee1bdc"
+    },
+    "d163_standard_income_ledger.json": {
+      "bytes": 3948217,
+      "sha256": "ac840024e7a15965c5e90f2a41281a2618e06f46a4c7a933dd91c4fb8c417c5b"
+    },
+    "d163_standard_world_and_offline_settlement_log.json": {
+      "bytes": 18445,
+      "sha256": "ffd1b7c2d923fa9b06d1f7a489d4c0d83befb37942566b288549a3a3a9a28e6b"
+    },
+    "d164_casual_daily_9resource_balances.csv": {
+      "bytes": 64889,
+      "sha256": "93224ddde57730680226327bd84304af0044b28ab858ddf6c7894006dd287b22"
+    },
+    "d164_casual_milestones_m00_m13.json": {
+      "bytes": 5015,
+      "sha256": "82a2ce29733fc969bac978a3275fcfd21f7737856b5c6df1dac2859e9c55081c"
+    },
+    "d164_high_active_daily_9resource_balances.csv": {
+      "bytes": 72303,
+      "sha256": "84b9572edecc5be0a2f6501027af42ecce2a837a41bb9c7dfc8d6e3324a479fa"
+    },
+    "d164_high_active_milestones_m00_m13.json": {
+      "bytes": 5019,
+      "sha256": "8a327aac2d7ead8fbf54727bc57df33873688f71e0a1306f4e1f784ccb646769"
+    },
+    "d164_standard_daily_9resource_balances.csv": {
+      "bytes": 69785,
+      "sha256": "db13190854b52e7bc8597f4474714aa82b392344457bc30b543605406c095b72"
+    },
+    "d164_standard_milestones_m00_m13.json": {
+      "bytes": 5017,
+      "sha256": "5c4f5e4938b68fec5d7de051c6d2823caf1178ae60d6c146970b511a894b7b4c"
+    },
+    "d164_three_archetypes_graduation_comparison.json": {
+      "bytes": 9330,
+      "sha256": "29096c732c7fe6376a687902e15dd43978aedf84fb1f8542f113b2f952fdb0bf"
+    },
+    "d211_baseline_and_authorization.json": {
+      "bytes": 1538,
+      "sha256": "3f91071060d0b11cb8aff05dc992f29a143cd63c11a72425e9866d37af7749a4"
+    },
+    "d211_frozen_player_archetypes.json": {
+      "bytes": 1695,
+      "sha256": "97901c71f268ed313296f56641a420e30737eb8e9d5c77220b2bfb4fdbdd049a"
+    },
+    "d212_six_tier_budget_variance_and_bottlenecks.json": {
+      "bytes": 36234,
+      "sha256": "4c00dd30b2369440b034a4f3c48909fce303bbafc8b66f6f8b15f125fb7501ae"
+    },
+    "d213_save_capacity_and_stability_report.json": {
+      "bytes": 18816,
+      "sha256": "81411245b7c39a531bc18d1f0e7f5c411a282faef2e6991f201ac7f7585c4f78"
+    },
+    "d214_deterministic_production_defects.json": {
+      "bytes": 8012,
+      "sha256": "de57dcde8f920c83514749040c13101f873386f9ee2f85738e455c042a6af104"
+    },
+    "d214_four_layer_closed_loop_evidence_matrix.json": {
+      "bytes": 2128,
+      "sha256": "3577a71eb826d5ddbd5c4fb3cb2a6568cfc0ad41ed9946ccd7c14e5ce40c69d2"
+    },
+    "d214_full_regression_report.json": {
+      "bytes": 2504,
+      "sha256": "c6fa3d243281166c7060e3960eb6ff3c4c915c0dda357d38f3d734e63c8ca54e"
+    },
+    "d214_risk_register.json": {
+      "bytes": 1053,
+      "sha256": "dc97ef05060d843550163ab61523d2b034ff2bda21ac236bf61ad61e6663bc80"
+    },
+    "d214_second_clean_worktree_verification.json": {
+      "bytes": 7473,
+      "sha256": "e09e919a047f07c73ad1901588d9c3eef81c554636f884ffca83592e666fd794"
+    }
+  }
+}

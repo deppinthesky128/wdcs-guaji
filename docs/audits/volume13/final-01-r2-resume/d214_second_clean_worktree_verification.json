@@ -1,0 +1,246 @@
+{
+  "stage": "Stage XIII-FINAL-01-R2-RESUME",
+  "secondWorktreePath": "R:\\wdcs\\verify-final01-r2-resume-wt2",
+  "parentCommit": "f9dea71ff5c1235b035be26cb3d3fef8badf476c",
+  "driverExitCode": 0,
+  "driverDurationMs": 251626,
+  "specialistGateTestExitCode": 0,
+  "wt1ManifestFileCount": 57,
+  "wt2ManifestFileCount": 57,
+  "exactSha256MatchCount": 22,
+  "semanticParityCount": 35,
+  "mismatchCount": 0,
+  "graduationComparisonExactMatch": true,
+  "deterministicParityVerified": true,
+  "exactHashMatches": [
+    "checkpoints/initial_authentic_entry_wdcs1.txt",
+    "d162_casual_payment_ledger.json",
+    "d162_high_active_payment_ledger.json",
+    "d162_standard_payment_ledger.json",
+    "d163_casual_income_ledger.json",
+    "d163_casual_world_and_offline_settlement_log.json",
+    "d163_high_active_income_ledger.json",
+    "d163_high_active_world_and_offline_settlement_log.json",
+    "d163_rw06_reachability_and_d124_reserve_audit.json",
+    "d163_standard_income_ledger.json",
+    "d163_standard_world_and_offline_settlement_log.json",
+    "d164_casual_daily_9resource_balances.csv",
+    "d164_casual_milestones_m00_m13.json",
+    "d164_high_active_daily_9resource_balances.csv",
+    "d164_high_active_milestones_m00_m13.json",
+    "d164_standard_daily_9resource_balances.csv",
+    "d164_standard_milestones_m00_m13.json",
+    "d164_three_archetypes_graduation_comparison.json",
+    "d211_frozen_player_archetypes.json",
+    "d212_six_tier_budget_variance_and_bottlenecks.json",
+    "d214_four_layer_closed_loop_evidence_matrix.json",
+    "d214_risk_register.json"
+  ],
+  "semanticMatches": [
+    {
+      "file": "checkpoints/casual_day_001_entry_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 247584,
+      "wt2Bytes": 247584
+    },
+    {
+      "file": "checkpoints/casual_day_090_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 505878,
+      "wt2Bytes": 505878
+    },
+    {
+      "file": "checkpoints/casual_day_180_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 592636,
+      "wt2Bytes": 592636
+    },
+    {
+      "file": "checkpoints/casual_day_365_final_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 754453,
+      "wt2Bytes": 754453
+    },
+    {
+      "file": "checkpoints/casual_m01_t01_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 275873,
+      "wt2Bytes": 275873
+    },
+    {
+      "file": "checkpoints/casual_m04_t11_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 465677,
+      "wt2Bytes": 465677
+    },
+    {
+      "file": "checkpoints/casual_m05_t12_q11_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 494110,
+      "wt2Bytes": 494110
+    },
+    {
+      "file": "checkpoints/casual_m07_fb01_q12_true_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 497756,
+      "wt2Bytes": 497756
+    },
+    {
+      "file": "checkpoints/casual_pre_t05_authentic_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 400766,
+      "wt2Bytes": 400766
+    },
+    {
+      "file": "checkpoints/casual_rw06_ws5_online_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 515114,
+      "wt2Bytes": 515114
+    },
+    {
+      "file": "checkpoints/high_active_day_001_entry_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 247584,
+      "wt2Bytes": 247584
+    },
+    {
+      "file": "checkpoints/high_active_day_090_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 805960,
+      "wt2Bytes": 805960
+    },
+    {
+      "file": "checkpoints/high_active_day_180_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 878125,
+      "wt2Bytes": 878125
+    },
+    {
+      "file": "checkpoints/high_active_day_365_final_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 1023685,
+      "wt2Bytes": 1023685
+    },
+    {
+      "file": "checkpoints/high_active_m01_t01_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 279753,
+      "wt2Bytes": 279753
+    },
+    {
+      "file": "checkpoints/high_active_m04_t11_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 500586,
+      "wt2Bytes": 500586
+    },
+    {
+      "file": "checkpoints/high_active_m05_t12_q11_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 506728,
+      "wt2Bytes": 506728
+    },
+    {
+      "file": "checkpoints/high_active_m07_fb01_q12_true_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 510168,
+      "wt2Bytes": 510168
+    },
+    {
+      "file": "checkpoints/high_active_pre_t05_authentic_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 432628,
+      "wt2Bytes": 432628
+    },
+    {
+      "file": "checkpoints/high_active_rw06_ws5_online_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 534293,
+      "wt2Bytes": 534293
+    },
+    {
+      "file": "checkpoints/repro_defect_resume_01_high_active_day365_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 1023685,
+      "wt2Bytes": 1023685
+    },
+    {
+      "file": "checkpoints/repro_defect_resume_02_pre_t05_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 432628,
+      "wt2Bytes": 432628
+    },
+    {
+      "file": "checkpoints/standard_day_001_entry_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 247584,
+      "wt2Bytes": 247584
+    },
+    {
+      "file": "checkpoints/standard_day_090_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 758736,
+      "wt2Bytes": 758736
+    },
+    {
+      "file": "checkpoints/standard_day_180_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 782666,
+      "wt2Bytes": 782666
+    },
+    {
+      "file": "checkpoints/standard_day_365_final_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 837625,
+      "wt2Bytes": 837625
+    },
+    {
+      "file": "checkpoints/standard_m01_t01_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 278205,
+      "wt2Bytes": 278205
+    },
+    {
+      "file": "checkpoints/standard_m04_t11_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 492432,
+      "wt2Bytes": 492432
+    },
+    {
+      "file": "checkpoints/standard_m05_t12_q11_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 500734,
+      "wt2Bytes": 500734
+    },
+    {
+      "file": "checkpoints/standard_m07_fb01_q12_true_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 504328,
+      "wt2Bytes": 504328
+    },
+    {
+      "file": "checkpoints/standard_pre_t05_authentic_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 412688,
+      "wt2Bytes": 412688
+    },
+    {
+      "file": "checkpoints/standard_rw06_ws5_online_wdcs1.txt",
+      "reason": "wdcs1_random_iv_expected",
+      "wt1Bytes": 523988,
+      "wt2Bytes": 523988
+    },
+    {
+      "file": "d211_baseline_and_authorization.json",
+      "reason": "detached_head_branch_name_differs"
+    },
+    {
+      "file": "d213_save_capacity_and_stability_report.json",
+      "reason": "100pct_identical_after_stripping_random_wdcs1_iv_sha256"
+    },
+    {
+      "file": "d214_deterministic_production_defects.json",
+      "reason": "100pct_identical_after_stripping_random_wdcs1_iv_sha256"
+    }
+  ],
+  "mismatches": []
+}

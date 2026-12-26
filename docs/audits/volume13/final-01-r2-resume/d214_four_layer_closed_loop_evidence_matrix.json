@@ -1,0 +1,60 @@
+{
+  "stage": "Stage XIII-FINAL-01-R2-RESUME",
+  "overallVerdict": "BLOCKED_BY_DETERMINISTIC_PRODUCTION_DEFECTS",
+  "layers": [
+    {
+      "layer": "L1_DESIGN_AUTHORITY",
+      "status": "PASS",
+      "evidence": [
+        "XIII-ECONOMY-AUTHORITY-02 (972 formal actions, 6-tier frozen budgets)",
+        "XIII-COMBAT-PROGRESSION-AUTHORITY-01 + D198-B-R1",
+        "D209 / D210 batch cultivation authority"
+      ]
+    },
+    {
+      "layer": "L2_STATIC_REGISTRY_AND_CONTRACTS",
+      "status": "PASS",
+      "evidence": [
+        "d211_baseline_and_authorization.json",
+        "d212_six_tier_budget_variance_and_bottlenecks.json (972 actions mapped 1:1 to AUTHORITY-02)"
+      ]
+    },
+    {
+      "layer": "L3_PRODUCTION_RUNTIME_EXECUTION",
+      "status": "PARTIAL_BLOCKED_BY_DEFECTS",
+      "evidence": [
+        "d162_high_active_payment_ledger.json",
+        "d163_high_active_income_ledger.json",
+        "d163_rw06_reachability_and_d124_reserve_audit.json",
+        "d213_save_capacity_and_stability_report.json",
+        "d214_deterministic_production_defects.json (DEFECT-RESUME-01, DEFECT-RESUME-02 & DEFECT-RESUME-03)"
+      ],
+      "blockingDefects": [
+        "DEFECT-RESUME-01",
+        "DEFECT-RESUME-02",
+        "DEFECT-RESUME-03"
+      ]
+    },
+    {
+      "layer": "L4_LONG_TERM_PLAYER_GRADUATION_CLOSURE",
+      "status": "BLOCKED_BY_DEFECT_RESUME_01",
+      "evidence": [
+        "d164_three_archetypes_graduation_comparison.json",
+        "d164_high_active_milestones_m00_m13.json",
+        "d164_standard_milestones_m00_m13.json",
+        "d164_casual_milestones_m00_m13.json"
+      ],
+      "blockingDefects": [
+        "DEFECT-RESUME-01"
+      ],
+      "note": "M00–M07 及 RW06 真实可达性均已通过真实运行验证，但 M08（万古长生）与 M09–M13（全梯度毕业）均被 DEFECT-RESUME-01（大道试炼无正式生产入口）确定性阻断。"
+    }
+  ],
+  "authorizationFlagsLockedFalse": {
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "FINAL02Authorized": false,
+    "ReleaseAuthorized": false,
+    "MainModificationAuthorized": false
+  }
+}
