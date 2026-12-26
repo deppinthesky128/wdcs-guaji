@@ -1,0 +1,121 @@
+{
+  "stage": "XIII-FINAL-02",
+  "workPackage": "WP-A02 / D226",
+  "totalScenarios": 16,
+  "passedCount": 16,
+  "all16Passed": true,
+  "scenarios": [
+    {
+      "id": 1,
+      "name": "missing_slot",
+      "passed": true,
+      "errorCode": "ERR_V13_DAO_TRIAL_MISSING_SLOT",
+      "detail": "Formal Dao trial requires a valid trusted saveSlotId (slot_1..slot_6)"
+    },
+    {
+      "id": 2,
+      "name": "forged_slot",
+      "passed": true,
+      "errorCode": "ERR_V13_DAO_TRIAL_FORGED_SLOT",
+      "detail": "Caller saveSlotId=slot_2 does not match trusted saveSlotId=slot_1"
+    },
+    {
+      "id": 3,
+      "name": "same_name_same_createdAt_different_saves",
+      "passed": true,
+      "errorCode": "ERR_V13_DAO_TRIAL_CONTEXT_MISMATCH",
+      "detail": "Dao trial session bound to slot_1|#inst_1|Twin|1700000000000|v1, got slot_1|#inst_2|Twin|1700000000000|v1"
+    },
+    {
+      "id": 4,
+      "name": "cross_slot_real_session",
+      "passed": true,
+      "errorCode": "ERR_V13_DAO_TRIAL_CONTEXT_MISMATCH",
+      "detail": "Dao trial session bound to slot_1|save_a51c21eff95f401f9b4eb3795d3fa14c|终验桌面行者|1798109827934|v1, got slot_2|save_a51c21eff95f401f9b4eb3795d3fa14c|终验桌面行者|1798109827934|v1"
+    },
+    {
+      "id": 5,
+      "name": "cross_slot_real_receipt",
+      "passed": true,
+      "errorCode": "ERR_V13_DAO_TRIAL_CONTEXT_MISMATCH",
+      "detail": "Dao trial receipt bound to slot_1|save_a51c21eff95f401f9b4eb3795d3fa14c|终验桌面行者|1798109827934|v1, got slot_2|save_a51c21eff95f401f9b4eb3795d3fa14c|终验桌面行者|1798109827934|v1"
+    },
+    {
+      "id": 6,
+      "name": "stale_state_revision",
+      "passed": true,
+      "errorCode": "ERR_V13_DAO_TRIAL_STALE_REVISION",
+      "detail": "Dao trial session bound to stateRevision=1, current=2"
+    },
+    {
+      "id": 7,
+      "name": "illegal_map_entry",
+      "passed": true,
+      "errorCode": "ERR_V13_DAO_TRIAL_INVALID_ENTRY",
+      "detail": "Invalid or unreached Dao trial entry/map context: XIII-32"
+    },
+    {
+      "id": 8,
+      "name": "permission_change",
+      "passed": true,
+      "errorCode": "ERR_V13_DAO_PERMISSION_NOT_MET",
+      "detail": "Dao trial requires permission >= Q6, current=Q5"
+    },
+    {
+      "id": 9,
+      "name": "future_timestamp",
+      "passed": true,
+      "errorCode": "ERR_V13_DAO_TRIAL_FUTURE_TIMESTAMP",
+      "detail": "Timestamp 2000000300000 exceeds trusted clock 2000000000000"
+    },
+    {
+      "id": 10,
+      "name": "clock_rollback",
+      "passed": true,
+      "errorCode": "ERR_V13_DAO_TRIAL_CLOCK_ROLLBACK",
+      "detail": "Timestamp 1999999990000 precedes last Dao trial combat window end 2000000000000"
+    },
+    {
+      "id": 11,
+      "name": "zero_time_repeat",
+      "passed": true,
+      "errorCode": "ERR_V13_DAO_TRIAL_PARALLEL_WINDOW_OVERLAP",
+      "detail": "Dao trial combat window [1999999978000, 2000000000000] overlaps prior Dao trial combat window ending at 2000000000000"
+    },
+    {
+      "id": 12,
+      "name": "parallel_time_window_different_dao_boss",
+      "passed": true,
+      "errorCode": "ERR_V13_DAO_TRIAL_PARALLEL_WINDOW_OVERLAP",
+      "detail": "Dao trial combat window [1999999979000, 2000000001000] overlaps prior Dao trial combat window ending at 2000000000000"
+    },
+    {
+      "id": 13,
+      "name": "reload_reentry",
+      "passed": true,
+      "errorCode": null,
+      "detail": "reloaded firstClear=false daoOrigin=120"
+    },
+    {
+      "id": 14,
+      "name": "duplicate_claim",
+      "passed": true,
+      "errorCode": "ERR_V13_DAO_TRIAL_RECEIPT_CONSUMED",
+      "detail": "Dao trial receipt dao_trial_DAO-01_DT01_2000000120000_22 has already been settled"
+    },
+    {
+      "id": 15,
+      "name": "persistence_failure_rollback",
+      "passed": true,
+      "errorCode": "TX_ERR_PERSISTENCE_FAILED",
+      "detail": "Persistence adapter returned ok=false"
+    },
+    {
+      "id": 16,
+      "name": "legal_first_clear_and_legal_repeat",
+      "passed": true,
+      "errorCode": null,
+      "detail": "First clear 360+1, repeat 120+0, no daily cap"
+    }
+  ]
+}

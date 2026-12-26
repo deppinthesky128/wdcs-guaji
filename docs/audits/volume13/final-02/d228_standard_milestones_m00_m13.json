@@ -1,0 +1,162 @@
+{
+  "archetype": "standard",
+  "simulatedDays": 465,
+  "allMilestonesCompletedDay": 95,
+  "postGraduationObservationDays": 370,
+  "milestones": [
+    {
+      "milestoneId": "M00",
+      "labelZh": "V13 正式入口进入",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 1,
+      "timestampMs": 1800000000000,
+      "realmStageAtReach": "T00",
+      "authorityTierAtReach": "Q0",
+      "detail": "Day 1 reached (T00/Q0)"
+    },
+    {
+      "milestoneId": "M01",
+      "labelZh": "T01 突破",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 3,
+      "timestampMs": 1800216000009,
+      "realmStageAtReach": "T01",
+      "authorityTierAtReach": "Q1",
+      "detail": "Day 3 reached (T01/Q1)"
+    },
+    {
+      "milestoneId": "M02",
+      "labelZh": "T04 突破",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 10,
+      "timestampMs": 1800820800005,
+      "realmStageAtReach": "T04",
+      "authorityTierAtReach": "Q5",
+      "detail": "Day 10 reached (T04/Q5)"
+    },
+    {
+      "milestoneId": "M03",
+      "labelZh": "T08 突破",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 20,
+      "timestampMs": 1801684800007,
+      "realmStageAtReach": "T08",
+      "authorityTierAtReach": "Q9",
+      "detail": "Day 20 reached (T08/Q9)"
+    },
+    {
+      "milestoneId": "M04",
+      "labelZh": "T11 突破",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 26,
+      "timestampMs": 1802160000014,
+      "realmStageAtReach": "T11",
+      "authorityTierAtReach": "Q10",
+      "detail": "Day 26 reached (T11/Q10)"
+    },
+    {
+      "milestoneId": "M05",
+      "labelZh": "T12 / Q11 达成",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 27,
+      "timestampMs": 1802289600009,
+      "realmStageAtReach": "T12",
+      "authorityTierAtReach": "Q11",
+      "detail": "Day 27 reached (T12/Q11)"
+    },
+    {
+      "milestoneId": "M06",
+      "labelZh": "万古守望者结局（eternal_guardian）",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 27,
+      "timestampMs": 1802289600019,
+      "realmStageAtReach": "T12",
+      "authorityTierAtReach": "Q11",
+      "detail": "Day 27 reached (T12/Q11)"
+    },
+    {
+      "milestoneId": "M07",
+      "labelZh": "FB01 首通 / Q12 / 超脱诸世（transcend_all_worlds）",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 28,
+      "timestampMs": 1802376000015,
+      "realmStageAtReach": "T12",
+      "authorityTierAtReach": "Q12",
+      "detail": "Day 28 reached (T12/Q12)"
+    },
+    {
+      "milestoneId": "M08",
+      "labelZh": "万古长生结局（eternal_longevity）",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 60,
+      "timestampMs": 1805097660006,
+      "realmStageAtReach": "T12",
+      "authorityTierAtReach": "Q12",
+      "detail": "Day 60 reached (T12/Q12)"
+    },
+    {
+      "milestoneId": "M09",
+      "labelZh": "主线参考毕业构筑（120 项）",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 41,
+      "timestampMs": 1803499200012,
+      "realmStageAtReach": "T12",
+      "authorityTierAtReach": "Q12",
+      "detail": "Day 41 reached (T12/Q12)"
+    },
+    {
+      "milestoneId": "M10",
+      "labelZh": "隐藏参考毕业构筑（累计 175 项）",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 42,
+      "timestampMs": 1803585600012,
+      "realmStageAtReach": "T12",
+      "authorityTierAtReach": "Q12",
+      "detail": "Day 42 reached (T12/Q12)"
+    },
+    {
+      "milestoneId": "M11",
+      "labelZh": "深度毕业（累计 232 项）",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 55,
+      "timestampMs": 1804708800012,
+      "realmStageAtReach": "T12",
+      "authorityTierAtReach": "Q12",
+      "detail": "Day 55 reached (T12/Q12)"
+    },
+    {
+      "milestoneId": "M12",
+      "labelZh": "标准全收集（累计 934 项）",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 94,
+      "timestampMs": 1808078400012,
+      "realmStageAtReach": "T12",
+      "authorityTierAtReach": "Q12",
+      "detail": "Day 94 reached (T12/Q12)"
+    },
+    {
+      "milestoneId": "M13",
+      "labelZh": "全收集加额外成长（累计 972 项）",
+      "status": "REACHED",
+      "verdict": "REACHED",
+      "dayReached": 95,
+      "timestampMs": 1808164800012,
+      "realmStageAtReach": "T12",
+      "authorityTierAtReach": "Q12",
+      "detail": "Day 95 reached (T12/Q12)"
+    }
+  ]
+}

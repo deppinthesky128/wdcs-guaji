@@ -1,0 +1,253 @@
+{
+  "stage": "XIII-FINAL-02",
+  "workPackage": "WP-A01 / D225",
+  "reproducedAndFixedDefect": {
+    "defectId": "DEFECT-FINAL02-D225-01",
+    "rootCause": "computeDerivedStats (src/game/systems/statsSystem.ts) already multiplied atk/def/maxHp by getV13RealmPanelMultiplier once, while buildV13DaoTrialCombatProfile multiplied by panelMult a second time (panelMult^2).",
+    "fix": "Removed duplicate panelMult multiplication in src/game/volume13/domain/dao/daoTrialService.ts without altering any combat multiplier, boss config, or growth curve."
+  },
+  "skillSelectionContractAudit": {
+    "independentEquippedSkillSlotExistsInSchema": false,
+    "independentEquippedSkillUiExists": false,
+    "authoritativeRegistry": "Volume13State.techniquesAndSkills.skillLevels",
+    "rule": "Top-6 learned skills sorted by level desc with deterministic ID asc tie-breaker"
+  },
+  "doubleMultiplicationAudit": [
+    {
+      "stage": "T01",
+      "expectedPanelMult": {
+        "active": true,
+        "stage": "T01",
+        "stageName": "祭道圆满",
+        "atkMult": 1.6,
+        "defMult": 1.5,
+        "hpMult": 1.7
+      },
+      "computeDerivedStatsRatio": {
+        "atkRatio": 1.6,
+        "defRatio": 1.5,
+        "hpRatio": 1.7
+      },
+      "profileVsDerivedRatio": {
+        "dpsRatio": 1,
+        "hpRatio": 1,
+        "defRatio": 1
+      },
+      "zeroDoubleMultiplication": true
+    },
+    {
+      "stage": "T05",
+      "expectedPanelMult": {
+        "active": true,
+        "stage": "T05",
+        "stageName": "超脱四重·离世",
+        "atkMult": 10.5,
+        "defMult": 8.5,
+        "hpMult": 11.5
+      },
+      "computeDerivedStatsRatio": {
+        "atkRatio": 10.5,
+        "defRatio": 8.5,
+        "hpRatio": 11.5
+      },
+      "profileVsDerivedRatio": {
+        "dpsRatio": 1,
+        "hpRatio": 1,
+        "defRatio": 1
+      },
+      "zeroDoubleMultiplication": true
+    },
+    {
+      "stage": "T08",
+      "expectedPanelMult": {
+        "active": true,
+        "stage": "T08",
+        "stageName": "超脱七重·归真",
+        "atkMult": 43,
+        "defMult": 33,
+        "hpMult": 48
+      },
+      "computeDerivedStatsRatio": {
+        "atkRatio": 43,
+        "defRatio": 33,
+        "hpRatio": 48
+      },
+      "profileVsDerivedRatio": {
+        "dpsRatio": 1,
+        "hpRatio": 1,
+        "defRatio": 1
+      },
+      "zeroDoubleMultiplication": true
+    },
+    {
+      "stage": "T12",
+      "expectedPanelMult": {
+        "active": true,
+        "stage": "T12",
+        "stageName": "祭道之上",
+        "atkMult": 500,
+        "defMult": 360,
+        "hpMult": 550
+      },
+      "computeDerivedStatsRatio": {
+        "atkRatio": 500,
+        "defRatio": 360,
+        "hpRatio": 550
+      },
+      "profileVsDerivedRatio": {
+        "dpsRatio": 1,
+        "hpRatio": 1,
+        "defRatio": 1
+      },
+      "zeroDoubleMultiplication": true
+    }
+  ],
+  "allZeroDoubleMultiplication": true,
+  "singleVariableAB": {
+    "techniqueLv5": {
+      "techniqueId": "TECH-01",
+      "basePassiveMult": 1,
+      "lv5PassiveMult": 1.0175,
+      "passed": true
+    },
+    "skillsTop6Deterministic": {
+      "baseActiveSkillMult": 1,
+      "sixAtLv2Mult": 1.0726,
+      "sevenWith7thAtLv1Mult": 1.0726,
+      "sevenWith7thAtLv10Mult": 1.0796,
+      "passed": true
+    },
+    "equipment": {
+      "equipId": "E001",
+      "baseMaxHp": 3.8082076315810706e+36,
+      "equipMaxHp": 3.9376866910548273e+36,
+      "hasEquipmentContribution": true,
+      "passed": true
+    },
+    "fusionActivation": {
+      "unactivatedEquippedFusions": [],
+      "activatedEquippedFusions": [
+        "FUS-B01"
+      ],
+      "passed": true
+    },
+    "autoAuthorityStrategy": {
+      "base": "CAUSAL_COUNTER",
+      "overridden": "EXTREME_OFFENSE",
+      "passed": true
+    },
+    "activeDomain": {
+      "base": null,
+      "active": "DOMAIN-01",
+      "passed": true
+    },
+    "legacyAscension": {
+      "legacyItemId": "eq_v12_t2_samsara_purify_belt",
+      "tier": "H2",
+      "hasLegacyContribution": true,
+      "passed": true
+    }
+  },
+  "nineDaoTrialsPostFix": [
+    {
+      "daoId": "DAO-01",
+      "bossId": "DT01",
+      "ok": true,
+      "victory": true,
+      "isFirstClear": true,
+      "ttkSec": 22,
+      "daoOriginGranted": 360,
+      "transcendMarkGranted": 1,
+      "errorCode": null
+    },
+    {
+      "daoId": "DAO-02",
+      "bossId": "DT02",
+      "ok": true,
+      "victory": true,
+      "isFirstClear": true,
+      "ttkSec": 22,
+      "daoOriginGranted": 360,
+      "transcendMarkGranted": 1,
+      "errorCode": null
+    },
+    {
+      "daoId": "DAO-03",
+      "bossId": "DT03",
+      "ok": true,
+      "victory": true,
+      "isFirstClear": true,
+      "ttkSec": 22,
+      "daoOriginGranted": 360,
+      "transcendMarkGranted": 1,
+      "errorCode": null
+    },
+    {
+      "daoId": "DAO-04",
+      "bossId": "DT04",
+      "ok": true,
+      "victory": true,
+      "isFirstClear": true,
+      "ttkSec": 22,
+      "daoOriginGranted": 360,
+      "transcendMarkGranted": 1,
+      "errorCode": null
+    },
+    {
+      "daoId": "DAO-05",
+      "bossId": "DT05",
+      "ok": true,
+      "victory": true,
+      "isFirstClear": true,
+      "ttkSec": 22,
+      "daoOriginGranted": 360,
+      "transcendMarkGranted": 1,
+      "errorCode": null
+    },
+    {
+      "daoId": "DAO-06",
+      "bossId": "DT06",
+      "ok": true,
+      "victory": true,
+      "isFirstClear": true,
+      "ttkSec": 22,
+      "daoOriginGranted": 360,
+      "transcendMarkGranted": 1,
+      "errorCode": null
+    },
+    {
+      "daoId": "DAO-07",
+      "bossId": "DT07",
+      "ok": true,
+      "victory": true,
+      "isFirstClear": true,
+      "ttkSec": 22,
+      "daoOriginGranted": 360,
+      "transcendMarkGranted": 1,
+      "errorCode": null
+    },
+    {
+      "daoId": "DAO-08",
+      "bossId": "DT08",
+      "ok": true,
+      "victory": true,
+      "isFirstClear": true,
+      "ttkSec": 22,
+      "daoOriginGranted": 360,
+      "transcendMarkGranted": 1,
+      "errorCode": null
+    },
+    {
+      "daoId": "DAO-09",
+      "bossId": "DT09",
+      "ok": true,
+      "victory": true,
+      "isFirstClear": true,
+      "ttkSec": 22,
+      "daoOriginGranted": 360,
+      "transcendMarkGranted": 1,
+      "errorCode": null
+    }
+  ],
+  "allNineDaoTrialsCleared": true
+}

@@ -1,0 +1,90 @@
+{
+  "stage": "XIII-FINAL-02",
+  "workPackage": "WP-B02 / D231",
+  "testedUrl": "http://127.0.0.1:64285",
+  "viewportsTotal": 6,
+  "viewportsPassed": 6,
+  "allPassed": true,
+  "desktop1440Passed": true,
+  "mobile390Passed": true,
+  "results": [
+    {
+      "viewport": "desktop_1440x900",
+      "width": 1440,
+      "height": 900,
+      "title": "武道长生录 — 武侠修仙文字挂机 RPG",
+      "bodyTextLen": 380,
+      "buttonCount": 1,
+      "horizontalOverflowPx": 0,
+      "reloadOk": true,
+      "consoleErrorsCount": 0,
+      "pageErrorsCount": 0,
+      "passed": true
+    },
+    {
+      "viewport": "desktop_1280x800",
+      "width": 1280,
+      "height": 800,
+      "title": "武道长生录 — 武侠修仙文字挂机 RPG",
+      "bodyTextLen": 380,
+      "buttonCount": 1,
+      "horizontalOverflowPx": 0,
+      "reloadOk": true,
+      "consoleErrorsCount": 0,
+      "pageErrorsCount": 0,
+      "passed": true
+    },
+    {
+      "viewport": "tablet_1024x768",
+      "width": 1024,
+      "height": 768,
+      "title": "武道长生录 — 武侠修仙文字挂机 RPG",
+      "bodyTextLen": 380,
+      "buttonCount": 1,
+      "horizontalOverflowPx": 0,
+      "reloadOk": true,
+      "consoleErrorsCount": 0,
+      "pageErrorsCount": 0,
+      "passed": true
+    },
+    {
+      "viewport": "tablet_768x1024",
+      "width": 768,
+      "height": 1024,
+      "title": "武道长生录 — 武侠修仙文字挂机 RPG",
+      "bodyTextLen": 380,
+      "buttonCount": 1,
+      "horizontalOverflowPx": 0,
+      "reloadOk": true,
+      "consoleErrorsCount": 0,
+      "pageErrorsCount": 0,
+      "passed": true
+    },
+    {
+      "viewport": "mobile_430x932",
+      "width": 430,
+      "height": 932,
+      "title": "武道长生录 — 武侠修仙文字挂机 RPG",
+      "bodyTextLen": 380,
+      "buttonCount": 1,
+      "horizontalOverflowPx": 0,
+      "reloadOk": true,
+      "consoleErrorsCount": 0,
+      "pageErrorsCount": 0,
+      "passed": true
+    },
+    {
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "title": "武道长生录 — 武侠修仙文字挂机 RPG",
+      "bodyTextLen": 380,
+      "buttonCount": 1,
+      "horizontalOverflowPx": 0,
+      "reloadOk": true,
+      "consoleErrorsCount": 0,
+      "pageErrorsCount": 0,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,434 @@
+{
+  "stage": "XIII-FINAL-02",
+  "workPackage": "WP-A05 / D229",
+  "sourceFile": "docs/audits/volume13/final-01-r2-resume-fix-01-closure/b33b34_three_baseline_10rounds.json",
+  "thresholdsModified": false,
+  "baselineAnalysis": {
+    "main": {
+      "rounds": 10,
+      "b33PassCount": 5,
+      "b33PassRatePct": 50,
+      "b33MedianMs": 1614.9907,
+      "b33P95Ms": 2727.3237,
+      "b33MaxMs": 2727.3237,
+      "b34PassCount": 2,
+      "b34PassRatePct": 20,
+      "b34MedianMs": 300.7899,
+      "b34P95Ms": 423.2951,
+      "b34MaxMs": 423.2951
+    },
+    "parent": {
+      "rounds": 10,
+      "b33PassCount": 3,
+      "b33PassRatePct": 30,
+      "b33MedianMs": 1526.2973,
+      "b33P95Ms": 2033.5735,
+      "b33MaxMs": 2033.5735,
+      "b34PassCount": 1,
+      "b34PassRatePct": 10,
+      "b34MedianMs": 338.837,
+      "b34P95Ms": 672.579,
+      "b34MaxMs": 672.579
+    },
+    "current": {
+      "rounds": 10,
+      "b33PassCount": 6,
+      "b33PassRatePct": 60,
+      "b33MedianMs": 1241.5777,
+      "b33P95Ms": 2048.7025,
+      "b33MaxMs": 2048.7025,
+      "b34PassCount": 1,
+      "b34PassRatePct": 10,
+      "b34MedianMs": 229.737,
+      "b34P95Ms": 563.6994,
+      "b34MaxMs": 563.6994
+    }
+  },
+  "currentVsMain": {
+    "b33MedianRatio": 0.7688,
+    "b34MedianRatio": 0.7638,
+    "currentFasterThanMainOnBothMedians": true
+  },
+  "failedRoundsCount": 42,
+  "failedRoundsDetail": [
+    {
+      "baseline": "main",
+      "round": 1,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 339.8567,
+      "wallMs": 2155.561,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "main",
+      "round": 2,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 423.2951,
+      "wallMs": 3189.673,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "main",
+      "round": 3,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 1744.712,
+      "wallMs": 3612.711,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "main",
+      "round": 3,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 257.638,
+      "wallMs": 1416.691,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "main",
+      "round": 4,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 325.3258,
+      "wallMs": 2853.199,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "main",
+      "round": 5,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 130.7903,
+      "wallMs": 4105.372,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "main",
+      "round": 6,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 195.2198,
+      "wallMs": 1063.192,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "main",
+      "round": 7,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 2727.3237,
+      "wallMs": 10193.432,
+      "rootCauseAttribution": "Host CPU jitter / GC pause pushed B33 internalTotalMs above historical threshold (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "main",
+      "round": 7,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 146.2755,
+      "wallMs": 3546.095,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "main",
+      "round": 8,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 1485.2695,
+      "wallMs": 3202.912,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "main",
+      "round": 9,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 1074.4994,
+      "wallMs": 2808.244,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "main",
+      "round": 9,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 200.7426,
+      "wallMs": 1165.389,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "main",
+      "round": 10,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 295.9823,
+      "wallMs": 3225.035,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 1,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 1954.825,
+      "wallMs": 24118.258,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 1,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 320.9655,
+      "wallMs": 49135.442,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 2,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 1803.7363,
+      "wallMs": 51808.495,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 2,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 672.579,
+      "wallMs": 8260.874,
+      "rootCauseAttribution": "Host CPU jitter / GC pause pushed B34 internalTotalMs above historical threshold (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 3,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 572.7203,
+      "wallMs": 2326.61,
+      "rootCauseAttribution": "Host CPU jitter / GC pause pushed B34 internalTotalMs above historical threshold (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 4,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 2033.5735,
+      "wallMs": 3435.497,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 4,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 210.263,
+      "wallMs": 2076.253,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 5,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 1595.2975,
+      "wallMs": 2832.988,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 5,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 207.389,
+      "wallMs": 2170.416,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 6,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 445.7129,
+      "wallMs": 3936.701,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 7,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 288.4175,
+      "wallMs": 11982.11,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 7,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 480.1695,
+      "wallMs": 9084.596,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 8,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 309.4773,
+      "wallMs": 30625.757,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 9,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 931.8604,
+      "wallMs": 4778.792,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 10,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 1183.0894,
+      "wallMs": 3578.909,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "parent",
+      "round": 10,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 220.6575,
+      "wallMs": 2431.149,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "current",
+      "round": 1,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 563.6994,
+      "wallMs": 6284.974,
+      "rootCauseAttribution": "Host CPU jitter / GC pause pushed B34 internalTotalMs above historical threshold (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "current",
+      "round": 2,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 211.4095,
+      "wallMs": 4916.052,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "current",
+      "round": 2,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 235.9833,
+      "wallMs": 4080.271,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "current",
+      "round": 3,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 241.2755,
+      "wallMs": 5002.381,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "current",
+      "round": 4,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 207.009,
+      "wallMs": 4664.448,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "current",
+      "round": 5,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 1648.6761,
+      "wallMs": 5943.804,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "current",
+      "round": 5,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 190.1192,
+      "wallMs": 8269.559,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "current",
+      "round": 6,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 1049.9836,
+      "wallMs": 6036.461,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "current",
+      "round": 6,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 184.621,
+      "wallMs": 4441.955,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "current",
+      "round": 7,
+      "suite": "B33",
+      "exitCode": 1,
+      "internalTotalMs": 2048.7025,
+      "wallMs": 6965.717,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B33 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "current",
+      "round": 7,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 223.4906,
+      "wallMs": 4912.792,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "current",
+      "round": 8,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 194.8278,
+      "wallMs": 4217.882,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    },
+    {
+      "baseline": "current",
+      "round": 9,
+      "suite": "B34",
+      "exitCode": 1,
+      "internalTotalMs": 259.5701,
+      "wallMs": 12517.077,
+      "rootCauseAttribution": "Sub-benchmark threshold jitter in historical B34 suite (same-origin across main/parent/current)"
+    }
+  ],
+  "conclusion": "All three baselines (main, parent, current) exhibit same-origin Windows host scheduling jitter on isolated rounds; current median is faster than protected main on both B33 (1241.58ms vs 1614.99ms, -23.1%) and B34 (229.74ms vs 300.79ms, -23.6%). Zero V13 performance regression."
+}

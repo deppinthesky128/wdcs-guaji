@@ -1,0 +1,106 @@
+{
+  "stage": "XIII-FINAL-02",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "d224_baseline_and_evidence_integrity.json",
+      "bytes": 3538,
+      "sha256": "358b4263f29db67a2341bed7503be833fa543e4bc17849d5608a886007d0e63d"
+    },
+    {
+      "path": "d225_combat_profile_ab_evidence.json",
+      "bytes": 6275,
+      "sha256": "0934e8d2de0ab82e65af48a8a41e9c0e65f17492b56375037ee7fd061690783e"
+    },
+    {
+      "path": "d226_trusted_context_16_scenarios.json",
+      "bytes": 4081,
+      "sha256": "8e7e54e3c7186e5f1309694114879de0d7754d0e110494a1bb6e5c8d74663789"
+    },
+    {
+      "path": "d227_economic_and_save_raw_evidence.json",
+      "bytes": 5329,
+      "sha256": "42baf1ad2f0eb01e0799563c585ce80b4547eb27d87bf6924350d75f6e66b95f"
+    },
+    {
+      "path": "d228_casual_milestones_m00_m13.json",
+      "bytes": 4636,
+      "sha256": "42048f675829c2963341da91427ff8c515b4d78a062cf0551ff082263908090a"
+    },
+    {
+      "path": "d228_casual_summary.json",
+      "bytes": 1240,
+      "sha256": "60a062a45fbb71d123804b8cfc047f35d31997795a0ec2e38ba4434adcb1a99a"
+    },
+    {
+      "path": "d228_high_active_milestones_m00_m13.json",
+      "bytes": 4624,
+      "sha256": "a4f2aefa55472e5787fa6e52e0d6d864510a0614730820faf6871659748dee80"
+    },
+    {
+      "path": "d228_high_active_summary.json",
+      "bytes": 1234,
+      "sha256": "30c039ff7a782512c72113f0ce95a275196e98f0dff62fe9b3835cdfa5ea13e1"
+    },
+    {
+      "path": "d228_second_worktree_verification.json",
+      "bytes": 2635,
+      "sha256": "228379fb080d88a3b35173ffcfae0c1fce4f8fa0c221caf71c236a4aaaeb14a2"
+    },
+    {
+      "path": "d228_standard_milestones_m00_m13.json",
+      "bytes": 4625,
+      "sha256": "763f3c6fd261bdffebd436c986209eeb3e60d1ec00db2df3822a37001acfe3ab"
+    },
+    {
+      "path": "d228_standard_summary.json",
+      "bytes": 1233,
+      "sha256": "db1cb0ac99b3c327c1af5f4a82e1c79871b7bb001106b4c13cdbb555000605e1"
+    },
+    {
+      "path": "d228_three_archetypes_post_all_milestones_365d.json",
+      "bytes": 4693,
+      "sha256": "e21bfb36f8081c893cc354b4730b37028fcfc8faa45f949976486d30e54cf389"
+    },
+    {
+      "path": "d229_b33b34_three_baseline_analysis.json",
+      "bytes": 14016,
+      "sha256": "8043fb3f63b7e73702604b8b5cf0f812b330d3c2f78ebffac5c4c651d201bdd7"
+    },
+    {
+      "path": "d229_full_regression_summary.json",
+      "bytes": 12095,
+      "sha256": "430e463bae79e6b581775b6c72fda019ed78e9733ba3b18c03842a497d5e8aca"
+    },
+    {
+      "path": "d230_worldview_registry_audit.json",
+      "bytes": 1860,
+      "sha256": "bc600ca50079e62b32f7df478851eae30691867859fa41dfbf62d624c5dbda15"
+    },
+    {
+      "path": "d231_browser_e2e_desktop_mobile.json",
+      "bytes": 2323,
+      "sha256": "446a6f853e51d4256d4b8cc50c7872db1af1113b1537d0f0849769a15d34b14b"
+    },
+    {
+      "path": "d232_release_candidate_build_audit.json",
+      "bytes": 1129,
+      "sha256": "79c44394ca0dbc1331b7eae2752e1e1d9b288ee409e79f8bd54296215c27ab27"
+    },
+    {
+      "path": "d233_four_layer_closed_loop_matrix.json",
+      "bytes": 4888,
+      "sha256": "ba362fb93ce15fa5ce12ddb6b29aee8662030b1feaa064708d3bdb550d5cc56d"
+    },
+    {
+      "path": "d234_release_and_rollback_plan.md",
+      "bytes": 2428,
+      "sha256": "d2d2da7b03d14bc99e826fbc56d53fa0307fba52b59c8a05557f43ce9038b6ef"
+    },
+    {
+      "path": "v13_0_0_release_notes_draft.md",
+      "bytes": 2055,
+      "sha256": "6317b88e63b9d46761e3b8a5fa652b426c4ea934809d8d4f0fd38641a726957b"
+    }
+  ]
+}

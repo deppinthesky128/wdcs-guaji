@@ -1,0 +1,88 @@
+{
+  "stage": "XIII-FINAL-02",
+  "workPackage": "WP-A04 / D228 (2nd Clean Worktree Independent Verification)",
+  "verifiedAt": "2026-12-26T16:47:37.489Z",
+  "verifiedCommit": "a0015749c666fa9ef075d042006f01689c39c3b4",
+  "verifiedTree": "1ea290a26e6944173d9c6534fd7724375ca7655c",
+  "secondWorktreePath": "R:\\wdcs\\xiii-final-02-verify2",
+  "cleanedUpAfterRun": true,
+  "testsPassed": {
+    "stage_xiii_final_02": true,
+    "test_v13_closure": true
+  },
+  "allThreeArchetypesExactMatch": true,
+  "comparison": [
+    {
+      "archetype": "high_active",
+      "exactMatch": true,
+      "milestoneDaysExactMatch": true,
+      "primary": {
+        "simulatedDays": 420,
+        "allMilestonesCompletedDay": 53,
+        "postGraduationObservationDays": 367,
+        "maxV13StateBytes": 218497,
+        "totalPaymentTransactions": 964
+      },
+      "secondWorktree": {
+        "simulatedDays": 420,
+        "wallMs": 73020,
+        "completedActions": 972,
+        "clearedDaoTrialsCount": 9,
+        "endingsCount": 3,
+        "allMilestonesCompletedDay": 53,
+        "postGraduationObservationDays": 367,
+        "maxV13StateBytes": 218497,
+        "totalPaymentTransactions": 964,
+        "defectsCount": 0
+      }
+    },
+    {
+      "archetype": "standard",
+      "exactMatch": true,
+      "milestoneDaysExactMatch": true,
+      "primary": {
+        "simulatedDays": 465,
+        "allMilestonesCompletedDay": 95,
+        "postGraduationObservationDays": 370,
+        "maxV13StateBytes": 214922,
+        "totalPaymentTransactions": 946
+      },
+      "secondWorktree": {
+        "simulatedDays": 465,
+        "wallMs": 30176,
+        "completedActions": 972,
+        "clearedDaoTrialsCount": 9,
+        "endingsCount": 3,
+        "allMilestonesCompletedDay": 95,
+        "postGraduationObservationDays": 370,
+        "maxV13StateBytes": 214922,
+        "totalPaymentTransactions": 946,
+        "defectsCount": 0
+      }
+    },
+    {
+      "archetype": "casual",
+      "exactMatch": true,
+      "milestoneDaysExactMatch": true,
+      "primary": {
+        "simulatedDays": 645,
+        "allMilestonesCompletedDay": 273,
+        "postGraduationObservationDays": 372,
+        "maxV13StateBytes": 213484,
+        "totalPaymentTransactions": 594
+      },
+      "secondWorktree": {
+        "simulatedDays": 645,
+        "wallMs": 16390,
+        "completedActions": 972,
+        "clearedDaoTrialsCount": 9,
+        "endingsCount": 3,
+        "allMilestonesCompletedDay": 273,
+        "postGraduationObservationDays": 372,
+        "maxV13StateBytes": 213484,
+        "totalPaymentTransactions": 594,
+        "defectsCount": 0
+      }
+    }
+  ]
+}

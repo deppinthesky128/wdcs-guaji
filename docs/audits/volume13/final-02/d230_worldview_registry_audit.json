@@ -1,0 +1,100 @@
+{
+  "stage": "XIII-FINAL-02",
+  "workPackage": "WP-B01 / D230",
+  "counts": {
+    "officialMaps": {
+      "actual": 32,
+      "expected": 32,
+      "match": true
+    },
+    "hiddenMaps": {
+      "actual": 8,
+      "expected": 8,
+      "match": true
+    },
+    "reconstructedWorlds": {
+      "actual": 6,
+      "expected": 6,
+      "match": true
+    },
+    "monsters": {
+      "actual": 120,
+      "expected": 120,
+      "match": true
+    },
+    "bosses": {
+      "actual": 61,
+      "expected": 61,
+      "match": true
+    },
+    "equipment": {
+      "actual": 72,
+      "expected": 72,
+      "match": true
+    },
+    "techniques": {
+      "actual": 36,
+      "expected": 36,
+      "match": true
+    },
+    "skills": {
+      "actual": 27,
+      "expected": 27,
+      "match": true
+    },
+    "daos": {
+      "actual": 9,
+      "expected": 9,
+      "match": true
+    },
+    "authorities": {
+      "actual": 7,
+      "expected": 7,
+      "match": true
+    },
+    "domains": {
+      "actual": 3,
+      "expected": 3,
+      "match": true
+    },
+    "endings": {
+      "actual": 3,
+      "expected": 3,
+      "match": true
+    },
+    "legacySteles": {
+      "actual": 13,
+      "expected": 13,
+      "match": true
+    },
+    "worldAnchors": {
+      "actual": 4,
+      "expected": 4,
+      "match": true
+    },
+    "buildSpecs": {
+      "actual": 6,
+      "expected": 6,
+      "match": true
+    },
+    "legacyAscensionWhitelist": {
+      "actual": 10,
+      "expected": 10,
+      "match": true
+    },
+    "daoTrialMapping": {
+      "actual": 9,
+      "expected": 9,
+      "match": true
+    }
+  },
+  "canonInvariants": {
+    "hostRealmsLength": 30,
+    "hostRealmsExactly30": true,
+    "fb01Exists": true,
+    "fb01Name": "三世铜棺之主",
+    "fb01TargetTier": "G6",
+    "reconstructedWorldsExcludedFrom40MapBudget": true
+  },
+  "allRegistryCountsMatch": true
+}

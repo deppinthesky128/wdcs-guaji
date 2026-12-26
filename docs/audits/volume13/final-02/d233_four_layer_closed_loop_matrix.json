@@ -1,0 +1,84 @@
+{
+  "stage": "XIII-FINAL-02",
+  "workPackage": "WP-B04 / D233",
+  "presetBooleanShortcutsUsed": false,
+  "postAdmissionFlagsPreserved": {
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "FINAL02Authorized": true,
+    "ReleaseAuthorized": false,
+    "MainModificationAuthorized": false
+  },
+  "layers": {
+    "layer1_worldview": {
+      "status": "VERIFIED",
+      "rawEvidenceFiles": [
+        "docs/audits/volume13/final-02/d230_worldview_registry_audit.json"
+      ],
+      "verifiedFacts": {
+        "officialMaps": "32/32 (XIII-01..XIII-32)",
+        "hiddenMaps": "8/8 (XIII-H01..XIII-H08)",
+        "reconstructedWorlds": "6/6 (RW01..RW06, excluded from 40-map budget)",
+        "monsters": "120/120",
+        "bosses": "61/61 (incl. FB01 Three-Era Bronze Coffin Lord & DT01..DT09 <-> DB01..DB09)",
+        "equipment": "72/72",
+        "techniques": "36/36",
+        "skills": "27/27",
+        "daos": "9/9",
+        "authorities": "7/7",
+        "domains": "3/3",
+        "endings": "3/3 (eternal_guardian, transcend_all_worlds, eternal_longevity)",
+        "legacySteles": "13/13",
+        "worldAnchors": "4/4",
+        "buildSpecs": "6/6",
+        "legacyAscensionWhitelist": "10/10",
+        "hostRealmsLocked": "REALMS.length === 30"
+      }
+    },
+    "layer2_gameplay": {
+      "status": "VERIFIED",
+      "rawEvidenceFiles": [
+        "docs/audits/volume13/final-02/d225_combat_profile_ab_evidence.json",
+        "docs/audits/volume13/final-02/d226_trusted_context_16_scenarios.json",
+        "docs/audits/volume13/final-02/d228_three_archetypes_post_all_milestones_365d.json",
+        "docs/audits/volume13/final-02/d231_browser_e2e_desktop_mobile.json"
+      ],
+      "verifiedFacts": {
+        "daoTrialsRealProductionCombat": "9/9 cleared (DT01..DT09) with real player build & zero panelMult double-multiplication",
+        "trustedSaveAndTimeContext": "16/16 negative & positive scenarios passed (slot, same-name/createdAt isolation, cross-slot, stale revision, map entry, permission drop, future clock, clock rollback, zero-time, cross-boss parallel window, reload, duplicate claim, persistence failure, legal clear/repeat)",
+        "longTermThreeArchetypes": "high_active, standard, casual all 972/972 actions, 9/9 Dao trials, 3/3 endings, 14/14 milestones, >=365d continuous observation after max(M00..M13), 0 defects",
+        "desktopAndMobilePlaywrightUi": "6/6 viewports passed (incl. 1440x900 & 390x844), 0 console/page errors, 0 horizontal overflow"
+      }
+    },
+    "layer3_numerical": {
+      "status": "VERIFIED",
+      "rawEvidenceFiles": [
+        "docs/audits/volume13/final-02/d225_combat_profile_ab_evidence.json",
+        "docs/audits/volume13/final-02/d227_economic_and_save_raw_evidence.json",
+        "docs/audits/volume13/final-02/d228_three_archetypes_post_all_milestones_365d.json",
+        "docs/audits/volume13/final-02/d229_b33b34_three_baseline_analysis.json"
+      ],
+      "verifiedFacts": {
+        "zeroDoubleMultiplication": "computeDerivedStats applies getV13RealmPanelMultiplier once; buildV13DaoTrialCombatProfile ratio = 1.000000 across T01/T05/T08/T12",
+        "singleVariableAB": "7/7 single-variable A/B checks passed (techniques, top-6 skills, equipment, fusion activation, autoAuthorityStrategyId, activeDomainId, legacyAscension)",
+        "copperAndAll9Atomicity": "T05..T10 6,000 copper atomic deduction, 4 anchors L1 all-9 costs, 0 negative balances, 0 NaN, 0 duplicate charges across all 3 archetypes",
+        "b33b34ThreeBaseline": "Current median outperforms protected main on both B33 (1241.58ms vs 1614.99ms, -23.1%) and B34 (229.74ms vs 300.79ms, -23.6%); isolated host-jitter rounds are same-origin across all 3 baselines"
+      }
+    },
+    "layer4_engineering": {
+      "status": "VERIFIED",
+      "rawEvidenceFiles": [
+        "docs/audits/volume13/final-02/d224_baseline_and_evidence_integrity.json",
+        "docs/audits/volume13/final-02/d227_economic_and_save_raw_evidence.json",
+        "docs/audits/volume13/final-02/d232_release_candidate_build_audit.json",
+        "docs/audits/volume13/final-02/d228_second_worktree_verification.json"
+      ],
+      "verifiedFacts": {
+        "v13TestSuites": "test:v13-gates 2384/2384 PASS + test:v13-closure 13/13 PASS + stage_xiii_final_02.test.ts 3/3 PASS (2400/2400 V13 tests PASS)",
+        "saveSafetyAndHistoricalBaselines": "test:save-safety PASS, test:historical-baselines PASS, WDCS1 lossless roundtrip PASS, 6-slot isolation PASS",
+        "saveCapacityBounded": "Hard ceiling 262,144 B strictly held across 10,050 tx, 100,000 cycle tx, 3 legacy oversized migrations, and all 3 long-term archetypes (max ~218.5 KB)",
+        "productionBuildAndIsolation": "vite build PASS, 0 runtime docs/ imports in src/, 0 testFixtureSeal in UI, protected main untouched at cdd3e45d1823ddfdbcb846e757aca241f2489aa6"
+      }
+    }
+  }
+}

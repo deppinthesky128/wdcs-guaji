@@ -1,0 +1,42 @@
+{
+  "stage": "XIII-FINAL-02",
+  "workPackage": "WP-B03 / D232",
+  "releaseCandidateMetadata": {
+    "packageName": "wdcs-guaji",
+    "packageVersion": "0.0.0",
+    "candidateTargetVersion": "v13.0.0",
+    "tagCreated": false,
+    "mainModified": false,
+    "deploymentTriggered": false
+  },
+  "buildAndAssetAudit": {
+    "distIndexExists": true,
+    "distAssetCount": 5,
+    "distAssets": [
+      "aistudio",
+      "index-Cjc8fDUQ.js",
+      "index-Dj_t5sla.css",
+      "Volume13Root-CAIrmgf1.css",
+      "Volume13Root-V64LPA7k.js"
+    ],
+    "zeroRuntimeDocsImportsInV13": true,
+    "zeroRuntimeDocsFetchInDist": true,
+    "docsImportsInV13": [],
+    "distRuntimeDocsFetchRefs": [],
+    "zeroTestFixtureSealInUi": true,
+    "fixtureSealInUi": []
+  },
+  "hostAndSaveProtection": {
+    "realmsLength": 30,
+    "realmsExactly30": true,
+    "freshV1SaveHasV13UnlockedFalse": true,
+    "v13SaveHardCeilingBytes": 262144
+  },
+  "postAdmissionFlags": {
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "FINAL02Authorized": true,
+    "ReleaseAuthorized": false,
+    "MainModificationAuthorized": false
+  }
+}

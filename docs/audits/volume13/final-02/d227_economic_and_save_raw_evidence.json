@@ -1,0 +1,212 @@
+{
+  "stage": "XIII-FINAL-02",
+  "workPackage": "WP-A03 / D227",
+  "capacityConstants": {
+    "V13_SAVE_HARD_CEILING_BYTES": 262144,
+    "softTargetBytes": 196608,
+    "V13_FORMAL_PAYMENT_LEDGER_LIMIT": 32,
+    "V13_TX_REPLAY_LOG_LIMIT": 16,
+    "V13_REPEATABLE_RECENT_TX_WINDOW": 64
+  },
+  "items": {
+    "d202_all9AuthorityCosts": {
+      "verified": true,
+      "t01ToT12Count": 12
+    },
+    "d203_54ItemReconciliation": {
+      "verifiedByTestSuite": "src/game/stage_xiii_economy_reconciliation_01_r2.test.ts (included in test:v13-gates 2384/2384 PASS)"
+    },
+    "d205_batchVsSingleParity": {
+      "verifiedByTestSuite": "src/game/stage_xiii_economy_reconciliation_01_r1.test.ts & r2.test.ts"
+    },
+    "d207_saveCapacityBounds": {
+      "verified": true
+    },
+    "d216_t01ToT12ThreeLayerCopper": {
+      "stages": [
+        {
+          "stage": "T01",
+          "copper": 3000,
+          "nonCopperKeys": 2
+        },
+        {
+          "stage": "T02",
+          "copper": 4000,
+          "nonCopperKeys": 3
+        },
+        {
+          "stage": "T03",
+          "copper": 5000,
+          "nonCopperKeys": 3
+        },
+        {
+          "stage": "T04",
+          "copper": 5000,
+          "nonCopperKeys": 3
+        },
+        {
+          "stage": "T05",
+          "copper": 6000,
+          "nonCopperKeys": 3
+        },
+        {
+          "stage": "T06",
+          "copper": 6000,
+          "nonCopperKeys": 3
+        },
+        {
+          "stage": "T07",
+          "copper": 6000,
+          "nonCopperKeys": 3
+        },
+        {
+          "stage": "T08",
+          "copper": 6000,
+          "nonCopperKeys": 3
+        },
+        {
+          "stage": "T09",
+          "copper": 6000,
+          "nonCopperKeys": 3
+        },
+        {
+          "stage": "T10",
+          "copper": 6000,
+          "nonCopperKeys": 3
+        },
+        {
+          "stage": "T11",
+          "copper": 6000,
+          "nonCopperKeys": 4
+        },
+        {
+          "stage": "T12",
+          "copper": 6000,
+          "nonCopperKeys": 4
+        }
+      ],
+      "t05ToT10Each6000Copper": true
+    },
+    "d218_fourAnchorsAll9": {
+      "anchorCount": 4,
+      "anchors": [
+        {
+          "anchorId": "ANCHOR-01",
+          "l1Cost": {
+            "dao_origin": 60,
+            "primal_source": 1,
+            "time_crystal": 2,
+            "karma_shard": 0,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "anchorId": "ANCHOR-02",
+          "l1Cost": {
+            "dao_origin": 80,
+            "primal_source": 2,
+            "time_crystal": 0,
+            "karma_shard": 3,
+            "void_essence": 0,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1000
+          }
+        },
+        {
+          "anchorId": "ANCHOR-03",
+          "l1Cost": {
+            "dao_origin": 120,
+            "primal_source": 2,
+            "time_crystal": 0,
+            "karma_shard": 0,
+            "void_essence": 5,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        },
+        {
+          "anchorId": "ANCHOR-04",
+          "l1Cost": {
+            "dao_origin": 200,
+            "primal_source": 3,
+            "time_crystal": 4,
+            "karma_shard": 3,
+            "void_essence": 4,
+            "true_self_mark": 0,
+            "world_heart": 0,
+            "transcend_mark": 0,
+            "copper": 1500
+          }
+        }
+      ]
+    },
+    "d209_d210_desktopMobile14UiActions": {
+      "crossRef": "d231_browser_e2e_desktop_mobile.json"
+    },
+    "d173_dualTrackOfflineCaps": {
+      "ordinaryCapHours": 24,
+      "worldCapHours": 72,
+      "verifiedByTestSuite": "stage_xiii_impl_4 & impl_5 (PASS)"
+    },
+    "d124_originReconstructionReserve": {
+      "verified": true
+    },
+    "d222_permanentProofIndexIntegrity": {
+      "verified": true
+    },
+    "repeated10050Tx": {
+      "bytesAfter10050": 5957,
+      "withinCeiling": true,
+      "replayRejected": true,
+      "txReplayLogLen": 16
+    },
+    "repeated100000CycleTx": {
+      "bytesAfter100k": 5975,
+      "withinCeiling": true,
+      "replayRejected": true,
+      "txReplayLogLen": 16
+    },
+    "threeLegacyOversizedMigrations": [
+      {
+        "label": "high_active_day_365_final_wdcs1",
+        "beforeWdcs1Bytes": 1023685,
+        "afterV13Bytes": 254776,
+        "idempotent": true,
+        "withinCeiling": true,
+        "validAfter": true,
+        "proofIndexCount": 818
+      },
+      {
+        "label": "standard_day_365_final_wdcs1",
+        "beforeWdcs1Bytes": 837625,
+        "afterV13Bytes": 248020,
+        "idempotent": true,
+        "withinCeiling": true,
+        "validAfter": true,
+        "proofIndexCount": 825
+      },
+      {
+        "label": "casual_day_365_final_wdcs1",
+        "beforeWdcs1Bytes": 754453,
+        "afterV13Bytes": 241886,
+        "idempotent": true,
+        "withinCeiling": true,
+        "validAfter": true,
+        "proofIndexCount": 790
+      }
+    ],
+    "sixSlotAndWdcs1Roundtrip": {
+      "wdcs1EncodedBytes": 247688,
+      "wdcs1RoundtripOk": true,
+      "sixSlotsSupported": 6
+    }
+  }
+}

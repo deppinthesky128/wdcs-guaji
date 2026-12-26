@@ -1,0 +1,83 @@
+{
+  "stage": "XIII-FINAL-02",
+  "workPackage": "WP-A00 / D224",
+  "baselineVerification": {
+    "parentBranch": "origin/test/xiii-final-01-r2-resume-fix-01-closure",
+    "expectedParentCommit": "ef54fad88d5e38c9c8e8071f489fac0e9f103efa",
+    "actualParentCommit": "ef54fad88d5e38c9c8e8071f489fac0e9f103efa",
+    "parentCommitMatch": true,
+    "expectedParentTree": "bebf1bf6c452d78e34207081a7e409bcc4a81b50",
+    "actualParentTree": "bebf1bf6c452d78e34207081a7e409bcc4a81b50",
+    "parentTreeMatch": true,
+    "expectedProtectedMain": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "actualProtectedMain": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "protectedMainIntact": true
+  },
+  "priorManifestVerification": {
+    "manifestPath": "docs/audits/volume13/final-01-r2-resume-fix-01-closure/sha256_manifest.json",
+    "expectedCount": 25,
+    "verifiedMatchCount": 25,
+    "mismatchedCount": 0,
+    "all25Intact": true
+  },
+  "evidenceClassificationAndHonestAudit": {
+    "realExecutionRecords": [
+      "ledgers/{high_active,standard,casual}_{income,payment}_ledger.jsonl",
+      "wp04_{high_active,standard,casual}_daily_balances_and_capacity.csv",
+      "wp04_{high_active,standard,casual}_milestones_m00_m13.json",
+      "checkpoints/{high_active,standard,casual}_final_day_*_wdcs1.txt",
+      "b33b34_three_baseline_10rounds.json",
+      "wp05_playwright_e2e_evidence.json"
+    ],
+    "summaryReports": [
+      "wp04_three_archetypes_post_grad_365d_summary.json",
+      "d221_dao_trial_contract_evidence.json",
+      "d222_proof_integrity_and_capacity.json",
+      "d223_raw_evidence_and_combat_b33b34.json"
+    ],
+    "priorAuditDiscrepanciesIdentifiedAndSupersededInFinal02": [
+      {
+        "file": "d221_dao_trial_contract_evidence.json",
+        "finding": "Script read result.firstClear instead of result.isFirstClear, causing null/undefined serialization on firstClear field; superseded by verified raw execution in final-02/d225_combat_profile_ab_evidence.json and final-02/d226_trusted_context_16_scenarios.json.",
+        "observedSample": [
+          "designId",
+          "officialBossTotal",
+          "d8GateMatrix",
+          "d0ToD7AllRejected",
+          "d8Accepted",
+          "daoMappingTable",
+          "nineTrialsRealCombat",
+          "allNineFirstAndRepeatPassed",
+          "d9PaymentResult",
+          "d10PaymentResult"
+        ]
+      },
+      {
+        "file": "d222_proof_integrity_and_capacity.json",
+        "finding": "Prior summary recorded executedFormalPayments=0 due to script summary key mismatch; superseded by direct raw verification in final-02/d227_economic_and_save_raw_evidence.json.",
+        "observedSample": {
+          "designId": "D222",
+          "formalPaymentLedgerLimit": 32,
+          "txReplayLogLimit": 16,
+          "executedFormalPayments": 0,
+          "actualLedgerLengthAfter40Tx": 0,
+          "proofIndexCount": 0,
+          "integrityCheck": {
+            "ok": true
+          },
+          "v13Bytes": 4539,
+          "capacityBands": {
+            "recommendedSoftLimit": 196608,
+            "warningLimit": 235930,
+            "emergencyLimit": 256902,
+            "hardCeiling": 262144
+          }
+        }
+      },
+      {
+        "file": "wp04_three_archetypes_post_grad_365d_summary.json",
+        "finding": "For casual archetype, M13 was Day 245 while M08 (eternal_longevity) was Day 273; prior run stopped at Day 610 (610 - 273 = 337d < 365d). Superseded in WP-A04 / D228 by running casual to Day 645 (645 - 273 = 372d >= 365d)."
+      }
+    ]
+  }
+}
