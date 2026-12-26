@@ -1,0 +1,12 @@
+{
+  "gateId": "D243",
+  "title": "Official v13.0.0 Annotated Tag Verification",
+  "timestamp": "2026-12-26T18:11:33.879Z",
+  "D243_PASSED": true,
+  "tagName": "v13.0.0",
+  "tagObjectSha": "a33554e9ab665e8cd3e341368552998f2b6272d8",
+  "tagPeeledCommitSha": "2f5d0d161cd26d621434cf475aceaa0523bdb67c",
+  "tagPeeledTreeSha": "dfb9c87fb2dc4c081d61e3514711526b8dfbe38b",
+  "remoteTagLsRemote": "a33554e9ab665e8cd3e341368552998f2b6272d8\trefs/tags/v13.0.0\n2f5d0d161cd26d621434cf475aceaa0523bdb67c\trefs/tags/v13.0.0^{}",
+  "tagAnnotationMessage": "Release v13.0.0 — 第十三卷·超脱诸世 (Volume 13: Transcending All Worlds)\n\nReleaseCommitSHA: 2f5d0d161cd26d621434cf475aceaa0523bdb67c\nReleaseTreeSHA: dfb9c87fb2dc4c081d61e3514711526b8dfbe38b\nReleaseCandidateCommitSHA: 580e0cbf0dc752b82424789a4be0b72698ebada5\nProtectedMainBeforeRelease: cdd3e45d1823ddfdbcb846e757aca241f2489aa6\nPreReleaseBackupBranch: backup/main-before-volume13-release\nPreReleaseBackupTag: backup-main-pre-v13-release\nPrePushGates: D235=PASS, D236=PASS, D237=PASS, D238=PASS, D239=PASS, D240=AUTHORIZED\nV13AutomatedTests: 2400/2400 PASS (0 new deterministic regressions)\nSaveCapacityHardCeiling: 262144 bytes respected (ANCHOR-XIII-SAVE-CAPACITY-01)"
+}

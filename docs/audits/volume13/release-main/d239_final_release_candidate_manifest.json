@@ -1,0 +1,55 @@
+{
+  "stage": "XIII-RELEASE-MAIN",
+  "workPackage": "WP-04 / D239",
+  "generatedAt": "2026-12-26T17:38:11.677Z",
+  "targetVersion": "13.0.0",
+  "releaseBranch": "release/xiii-v13.0.0",
+  "baseCandidateCommit": "580e0cbf0dc752b82424789a4be0b72698ebada5",
+  "FinalReleaseCommitSHA": "2f5d0d161cd26d621434cf475aceaa0523bdb67c",
+  "FinalReleaseTreeSHA": "dfb9c87fb2dc4c081d61e3514711526b8dfbe38b",
+  "VersionMetadataDiff": "CHANGELOG.md                   | 19 +++++++++++++++++++\n package.json                   |  2 +-\n src/App.tsx                    |  8 +++++---\n src/components/TitleScreen.tsx |  3 ++-\n src/game/version.ts            |  4 ++++\n 5 files changed, 31 insertions(+), 5 deletions(-)",
+  "ProductionSourceDiffSummary": [
+    " .../validation/v13Final01FourLayerAuditor.ts       |  656 ++",
+    " .../v13Final01R1StrictAcceptanceContract.ts        | 1061 +++",
+    " src/game/volume13/validation/validator.ts          |  507 +",
+    " src/index.css                                      |    3 +-",
+    " 215 files changed, 115278 insertions(+), 1318 deletions(-)"
+  ],
+  "BuildArtifactManifest": [
+    {
+      "path": "dist/index.html",
+      "bytes": 1551,
+      "sha256": "62243db1e105217588fe2b2a3fea73d6143b172d7fb0c9d96dac85cb986c4bfe"
+    },
+    {
+      "path": "dist/assets/Volume13Root-CAIrmgf1.css",
+      "bytes": 2091,
+      "sha256": "9c387803c05138b4bdb5d0167034e6c2e4cbf1327e7933d5e1a2bfddcd62f3fe"
+    },
+    {
+      "path": "dist/assets/Volume13Root-DBCTzxrU.js",
+      "bytes": 149593,
+      "sha256": "1cdbf621dce3b065a758cc892b2bc4a78ed7843c458c4c23b4c7833bf51e3d61"
+    },
+    {
+      "path": "dist/assets/index-CxVkoU_y.js",
+      "bytes": 7881513,
+      "sha256": "d780539f5db9eaf2c2ac4faf927c2a32d8969bafc9e50ed080fb3283a39fde0a"
+    },
+    {
+      "path": "dist/assets/index-Dj_t5sla.css",
+      "bytes": 161978,
+      "sha256": "6dde9dac3610e47c7a8e917843c7b3ae3c82f88fb9fc6ce3889c94e1dba0b44d"
+    }
+  ],
+  "checks": {
+    "packageVersionIs13_0_0": true,
+    "realmsLengthIs30": true,
+    "viteBuildPassed": true,
+    "distContainsVersion13": true,
+    "zeroRuntimeDocsFetchInDist": true,
+    "pagesAssetPathsOk": true,
+    "workingTreeClean": true
+  },
+  "passed": true
+}

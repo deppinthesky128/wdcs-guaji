@@ -1,0 +1,241 @@
+{
+  "stage": "XIII-RELEASE-MAIN",
+  "version": "v13.0.0",
+  "releaseCommitSha": "2f5d0d161cd26d621434cf475aceaa0523bdb67c",
+  "releaseTreeSha": "dfb9c87fb2dc4c081d61e3514711526b8dfbe38b",
+  "tagObjectSha": "a33554e9ab665e8cd3e341368552998f2b6272d8",
+  "generatedAt": "2026-12-26T18:14:58.458Z",
+  "fileCount": 46,
+  "files": [
+    {
+      "path": "docs/audits/volume13/release-main/d235_release_baseline_and_immutability.json",
+      "bytes": 4353,
+      "sha256": "ab1583db06684b302769883dedc07b0dc53158fc9f1564c8e8a3b4dd1a929337"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/d236_browser_event_timeline.json",
+      "bytes": 8211,
+      "sha256": "8e941a8e00bdae29eb1c337d7b89701f7e1bd9720c9c1f17286f705146e33d2b"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/d236_desktop_v13_release_e2e.json",
+      "bytes": 3363,
+      "sha256": "ef95c3899780fddfa2cdb8155dae50fbd40c0e2e36bafde4bb0e40cb6d3a25b0"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/d236_mobile_v13_release_e2e.json",
+      "bytes": 3359,
+      "sha256": "6b42927922fa068280dca5251fc83af906c1faed8ef7d3fd70451da66846c4a0"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/d236_six_viewport_v13_regression.json",
+      "bytes": 6131,
+      "sha256": "c0f507ad96d1c7e4d5a8cc33718c6241b96928cb123d9258aca222594fa73a80"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/d237_final_performance_and_regression.json",
+      "bytes": 17664,
+      "sha256": "dae546e698cce1c426aab2fcbc193d725ac1b939fbfcd5e867d54831be9426d4"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/d238_legacy_migration_release_safety.json",
+      "bytes": 4801,
+      "sha256": "2925d54d0fc1ac6dccf9df90ebcc6e3f333f189170ad45a9d43b9d4bb256f1f4"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/d239_final_release_candidate_manifest.json",
+      "bytes": 2214,
+      "sha256": "d7d0de6111ae3f59213d326b18ee78610a6425789588cc299dcfd423fa139cb2"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/d240_pre_push_release_authorization.json",
+      "bytes": 1254,
+      "sha256": "caef735d023c43d0d43a11db5eae8d3768371324e0e890102890d45fe6e6ca60"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/d241_pre_release_backup.json",
+      "bytes": 745,
+      "sha256": "a973870a1366c40e43e906c5a9cc8383dc05b75d1d4ba0174602f548dd23d10f"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/d242_main_fast_forward_release.json",
+      "bytes": 598,
+      "sha256": "6f127bfc3111764134847aedc04c610da4316ea5811b0496a351212135582af0"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/d243_v13_0_0_tag_verification.json",
+      "bytes": 1234,
+      "sha256": "0f34c7a0293b98c38e83124ebecae67fe369588c274fe703e81827e6ad21f815"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/d244_github_pages_live_verification.json",
+      "bytes": 2261,
+      "sha256": "3cdd76964f9a39844d0bc24befe7b2152200e4f86109e8dc219d4c0ee139992d"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_desktop_01_v12_entry_overview.png",
+      "bytes": 473043,
+      "sha256": "fce7fddaaeb7cd7e1a828a6b7f7998dc599009a5876b4eec4ef0216838ff08c3"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_desktop_after_reload.png",
+      "bytes": 470174,
+      "sha256": "f2652d93002912d7e5fada293773d165537c76c468e89ea662a95d77f61cd266"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_desktop_dao_trials.png",
+      "bytes": 448683,
+      "sha256": "e2d4833aea0cea34f18fc35b7d29d4bead427efe5ea8f2b7bc13aefd41be5aff"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_desktop_day365_migrated.png",
+      "bytes": 389257,
+      "sha256": "31068d8bc8e13f0055e78b0635170e233d56c35435a10b18e0ecb4a462658ee0"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_desktop_page_authorityHall.png",
+      "bytes": 337433,
+      "sha256": "059800da32262e52b2c1f537e220ee873f07821278399b1ea11506a24d081d8b"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_desktop_page_daoHall.png",
+      "bytes": 461219,
+      "sha256": "50ef77a9166e952c65c8d6fbf9e09b95dfcecc021bb2a0b3347049d3f1df689a"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_desktop_page_trueSelfHall.png",
+      "bytes": 398876,
+      "sha256": "d57fa9db798ccc0a6d0f51b276f609ffe495fe85b92822d27c10d14389ce199d"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_desktop_page_worldHub.png",
+      "bytes": 425282,
+      "sha256": "d7288f355420209190f86ea58c7a2a2782f8b0a2f2a538bba92fbcd8df1b61ca"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_desktop_page_worldsAtlas.png",
+      "bytes": 440741,
+      "sha256": "81ad4f30198c8806eed4f5840024249ed66a6a9174867c1e709b1bbc1a4e1e9e"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_mobile_01_v12_entry_overview.png",
+      "bytes": 137854,
+      "sha256": "34b5e0c6908bfa844684cc196adf6faa088c59e692b065700ac5b9a78d90f1a1"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_mobile_after_reload.png",
+      "bytes": 142110,
+      "sha256": "a1197ecd5de7e03281a7f7be301b70ee6905dafcd63c6031f30cbdc13d41947f"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_mobile_dao_trials.png",
+      "bytes": 110375,
+      "sha256": "b9244b229223364ad6da06a8fe61f95b049f96a6f0000d651d68fe62abe9af0b"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_mobile_day365_migrated.png",
+      "bytes": 116022,
+      "sha256": "d863851d40e7e24cea59b0332be9e75edbf29aa6fd29f64e60f78ef09f76866c"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_mobile_page_authorityHall.png",
+      "bytes": 146338,
+      "sha256": "8da589a89a4e861e836de01ec331bdac7b6113867121a0a25911f34020bfee86"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_mobile_page_daoHall.png",
+      "bytes": 139542,
+      "sha256": "32b6a92dd3a282ecc8e83aeec0294235d49d10d18505fdedbe236877dd4cc9a8"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_mobile_page_trueSelfHall.png",
+      "bytes": 132628,
+      "sha256": "e247620d34d9f37ecd423e449af25af91534d05d0cb4d124691f130e23846f95"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_mobile_page_worldHub.png",
+      "bytes": 146636,
+      "sha256": "a9549869e0b4085ae97556ad559702fe360695e21edca663169464919ada0772"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_mobile_page_worldsAtlas.png",
+      "bytes": 141054,
+      "sha256": "b793bf2f1b1ca8eaa72d0a0f519f113d1e037bc37bf452d4f4602bd96243bc43"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_viewport_desktop_1440x900_v13_dao_hall.png",
+      "bytes": 464136,
+      "sha256": "837aae1b6737d3054f16b7f2a64b0ebc2125177b1865473ccc7e80dc3bf3155f"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_viewport_laptop_1280x800_v13_dao_hall.png",
+      "bytes": 367388,
+      "sha256": "5eebb53a33491469105908e2312a24043e81d0c8eb4ef40ee2ef46b83635d586"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_viewport_mobile_390x844_v13_dao_hall.png",
+      "bytes": 139542,
+      "sha256": "32b6a92dd3a282ecc8e83aeec0294235d49d10d18505fdedbe236877dd4cc9a8"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_viewport_mobile_large_430x932_v13_dao_hall.png",
+      "bytes": 169309,
+      "sha256": "52d3616b0f6438770aeb85ec47b83f5f06e63a721661f6708dd348a6c847ae40"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_viewport_tablet_landscape_1024x768_v13_dao_hall.png",
+      "bytes": 273623,
+      "sha256": "77ad91ee7d0b6a2f1bcd5333e9fbf805f9e72c1e1d40f8e5696351297c45f56c"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d236_viewport_tablet_portrait_768x1024_v13_dao_hall.png",
+      "bytes": 286468,
+      "sha256": "c1dde891a53bf12ae00b52a01e5f0c50751fadc96e6a253562bc9467b55e1f8c"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d244_live_desktop_01_title.png",
+      "bytes": 797795,
+      "sha256": "7d5e38ad81e65bb2806af349f2cfa36769621db6c7cf6ed547f78b84cafd442d"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d244_live_desktop_02_dao_hall.png",
+      "bytes": 461219,
+      "sha256": "50ef77a9166e952c65c8d6fbf9e09b95dfcecc021bb2a0b3347049d3f1df689a"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d244_live_desktop_03_world_hub.png",
+      "bytes": 425282,
+      "sha256": "d7288f355420209190f86ea58c7a2a2782f8b0a2f2a538bba92fbcd8df1b61ca"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d244_live_desktop_04_after_reload.png",
+      "bytes": 470337,
+      "sha256": "8168cd1f3b63621ec6b1797ef1f375f05629c92cc1e5687e825dd34fc8bfc46c"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d244_live_mobile_01_title.png",
+      "bytes": 168196,
+      "sha256": "0836c356738a9de55c0ca03b6c90853b3eee285d4009a944fe42ca7f04772bb0"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d244_live_mobile_02_dao_hall.png",
+      "bytes": 139542,
+      "sha256": "32b6a92dd3a282ecc8e83aeec0294235d49d10d18505fdedbe236877dd4cc9a8"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d244_live_mobile_03_world_hub.png",
+      "bytes": 146636,
+      "sha256": "a9549869e0b4085ae97556ad559702fe360695e21edca663169464919ada0772"
+    },
+    {
+      "path": "docs/audits/volume13/release-main/screenshots/d244_live_mobile_04_after_reload.png",
+      "bytes": 142110,
+      "sha256": "a1197ecd5de7e03281a7f7be301b70ee6905dafcd63c6031f30cbdc13d41947f"
+    },
+    {
+      "path": "docs/reports/XIII-RELEASE-MAIN-REPORT.md",
+      "bytes": 4384,
+      "sha256": "4c4d1f54bb01e5d5ef6280a3117bf04bccede9c7979391746d3462400bce5599"
+    }
+  ]
+}

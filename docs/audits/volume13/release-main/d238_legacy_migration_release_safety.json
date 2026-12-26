@@ -1,0 +1,190 @@
+{
+  "gateId": "D238",
+  "title": "Legacy Migration & Release Save Safety Verification",
+  "timestamp": "2026-12-26T17:59:06.067Z",
+  "commitSha": "2f5d0d161cd26d621434cf475aceaa0523bdb67c",
+  "D238_PASSED": true,
+  "SaveCapacityHardLimitRespected": true,
+  "anchor": "ANCHOR-XIII-SAVE-CAPACITY-01",
+  "thresholds": {
+    "targetBytes": 196608,
+    "watchBytes": 235930,
+    "alertBytes": 256902,
+    "hardLimitBytes": 262144
+  },
+  "freshV1Check": {
+    "passed": true,
+    "realmIndex": 0,
+    "v13Unlocked": false,
+    "wdcs1Bytes": 23382,
+    "v13NamespaceBytes": 0,
+    "saveSlotIdsCount": 6,
+    "saveSlotIds": [
+      "slot_1",
+      "slot_2",
+      "slot_3",
+      "slot_4",
+      "slot_5",
+      "slot_6"
+    ]
+  },
+  "v12GraduatedCheck": {
+    "passed": true,
+    "sourceWdcs1Bytes": 248074,
+    "reExportedWdcs1Bytes": 247584,
+    "v13NamespaceBytes": 4404,
+    "realmIndex": 29,
+    "v13Unlocked": true,
+    "authorityTier": "Q0"
+  },
+  "v13CheckpointRoundTrips": {
+    "high_active_m01_t01_wdcs1.txt": {
+      "passed": true,
+      "sourceWdcs1Bytes": 279753,
+      "reExportedWdcs1Bytes": 262974,
+      "v13NamespaceBytes": 16807,
+      "v13RoundTripBytes": 16807,
+      "v13UtilizationPct": 6.41,
+      "validAfterRoundTrip": true,
+      "realmIndex": 29,
+      "authorityTier": "Q1"
+    },
+    "high_active_m04_t11_wdcs1.txt": {
+      "passed": true,
+      "sourceWdcs1Bytes": 500586,
+      "reExportedWdcs1Bytes": 404529,
+      "v13NamespaceBytes": 122973,
+      "v13RoundTripBytes": 122973,
+      "v13UtilizationPct": 46.91,
+      "validAfterRoundTrip": true,
+      "realmIndex": 29,
+      "authorityTier": "Q10"
+    },
+    "high_active_m05_t12_q11_wdcs1.txt": {
+      "passed": true,
+      "sourceWdcs1Bytes": 506728,
+      "reExportedWdcs1Bytes": 409730,
+      "v13NamespaceBytes": 126873,
+      "v13RoundTripBytes": 126873,
+      "v13UtilizationPct": 48.4,
+      "validAfterRoundTrip": true,
+      "realmIndex": 29,
+      "authorityTier": "Q11"
+    },
+    "high_active_m07_fb01_q12_true_wdcs1.txt": {
+      "passed": true,
+      "sourceWdcs1Bytes": 510168,
+      "reExportedWdcs1Bytes": 412565,
+      "v13NamespaceBytes": 128999,
+      "v13RoundTripBytes": 128999,
+      "v13UtilizationPct": 49.21,
+      "validAfterRoundTrip": true,
+      "realmIndex": 29,
+      "authorityTier": "Q12"
+    }
+  },
+  "legacyOversizedMigrations": [
+    {
+      "file": "high_active_day_365_final_wdcs1.txt",
+      "passed": true,
+      "sourceWdcs1Bytes": 1023685,
+      "afterV13NamespaceBytes": 254776,
+      "afterRoundTripV13Bytes": 254776,
+      "afterIdempotentMigrateV13Bytes": 254776,
+      "utilizationPct": 97.19,
+      "withinHardLimit": true,
+      "belowAlertThreshold": true,
+      "idempotent": true,
+      "validAfter": true,
+      "permanentProofIndexCount": 818,
+      "proofIndexPreserved": true
+    },
+    {
+      "file": "standard_day_365_final_wdcs1.txt",
+      "passed": true,
+      "sourceWdcs1Bytes": 837625,
+      "afterV13NamespaceBytes": 248020,
+      "afterRoundTripV13Bytes": 248020,
+      "afterIdempotentMigrateV13Bytes": 248020,
+      "utilizationPct": 94.61,
+      "withinHardLimit": true,
+      "belowAlertThreshold": true,
+      "idempotent": true,
+      "validAfter": true,
+      "permanentProofIndexCount": 825,
+      "proofIndexPreserved": true
+    },
+    {
+      "file": "casual_day_365_final_wdcs1.txt",
+      "passed": true,
+      "sourceWdcs1Bytes": 754453,
+      "afterV13NamespaceBytes": 241886,
+      "afterRoundTripV13Bytes": 241886,
+      "afterIdempotentMigrateV13Bytes": 241886,
+      "utilizationPct": 92.27,
+      "withinHardLimit": true,
+      "belowAlertThreshold": true,
+      "idempotent": true,
+      "validAfter": true,
+      "permanentProofIndexCount": 790,
+      "proofIndexPreserved": true
+    }
+  ],
+  "negativeCorruptImportChecks": [
+    {
+      "name": "empty_string",
+      "rejectedSafely": true,
+      "error": ""
+    },
+    {
+      "name": "invalid_prefix",
+      "rejectedSafely": true,
+      "error": ""
+    },
+    {
+      "name": "truncated_wdcs1",
+      "rejectedSafely": true,
+      "error": ""
+    },
+    {
+      "name": "tampered_checksum",
+      "rejectedSafely": true,
+      "error": ""
+    }
+  ],
+  "sixSlotChecks": {
+    "passed": true,
+    "slots": [
+      {
+        "slotId": "slot_1",
+        "ok": true,
+        "wdcs1Bytes": 23394
+      },
+      {
+        "slotId": "slot_2",
+        "ok": true,
+        "wdcs1Bytes": 23394
+      },
+      {
+        "slotId": "slot_3",
+        "ok": true,
+        "wdcs1Bytes": 23394
+      },
+      {
+        "slotId": "slot_4",
+        "ok": true,
+        "wdcs1Bytes": 23394
+      },
+      {
+        "slotId": "slot_5",
+        "ok": true,
+        "wdcs1Bytes": 23394
+      },
+      {
+        "slotId": "slot_6",
+        "ok": true,
+        "wdcs1Bytes": 23394
+      }
+    ]
+  }
+}

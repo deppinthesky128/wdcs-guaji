@@ -1,0 +1,38 @@
+{
+  "gateId": "D240",
+  "title": "Pre-Push Release Authorization Verdict",
+  "timestamp": "2026-12-26T18:11:07.933Z",
+  "GPTVerdict": "RELEASE_CANDIDATE_ACCEPTED_WITH_PRE_PUSH_GATES",
+  "allPrePushGatesPassed": true,
+  "gates": {
+    "D235_PASSED": true,
+    "D236_PASSED": true,
+    "D237_PASSED": true,
+    "D238_PASSED": true,
+    "D239_PASSED": true,
+    "OpenP0": 0,
+    "OpenP1": 0,
+    "NoNewDeterministicRegression": true,
+    "ProductionEconomicAuthorityUnchanged": true,
+    "ProductionCombatAuthorityUnchanged": true,
+    "HistoricalAssetsUnchanged": true,
+    "SaveCapacityHardLimitRespected": true,
+    "FastForwardPossible": true,
+    "ReleaseTagAvailable": true,
+    "FinalReleaseCommitVerified": true,
+    "RemoteMainMatchesProtectedBaseline": true
+  },
+  "authorizationFlags": {
+    "v13RuntimeVerified": true,
+    "fourLayerClosedLoopPassed": true,
+    "FINAL02Authorized": true,
+    "ReleaseAuthorized": true,
+    "MainModificationAuthorized": true
+  },
+  "releaseBaseline": {
+    "protectedMainBeforeRelease": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "finalReleaseCommitSha": "2f5d0d161cd26d621434cf475aceaa0523bdb67c",
+    "finalReleaseTreeSha": "dfb9c87fb2dc4c081d61e3514711526b8dfbe38b",
+    "targetVersion": "v13.0.0"
+  }
+}

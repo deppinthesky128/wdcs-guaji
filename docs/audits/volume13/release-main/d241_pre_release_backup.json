@@ -1,0 +1,13 @@
+{
+  "gateId": "D241",
+  "title": "Pre-Release Backup Branch & Annotated Tag Verification",
+  "timestamp": "2026-12-26T18:11:20.161Z",
+  "D241_PASSED": true,
+  "protectedMainCommitSha": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "backupBranch": "backup/main-before-volume13-release",
+  "remoteBackupBranchSha": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "backupTag": "backup-main-pre-v13-release",
+  "backupTagObjectSha": "5017613fc4c5ba5073545e1a1ade9c7fe50e07c5",
+  "backupTagPeeledCommitSha": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "remoteBackupTagVerification": "5017613fc4c5ba5073545e1a1ade9c7fe50e07c5\trefs/tags/backup-main-pre-v13-release\ncdd3e45d1823ddfdbcb846e757aca241f2489aa6\trefs/tags/backup-main-pre-v13-release^{}"
+}

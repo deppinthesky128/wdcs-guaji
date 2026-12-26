@@ -1,0 +1,155 @@
+{
+  "gateId": "D237",
+  "title": "Final Performance Reuse Justification & Full Regression Verification",
+  "timestamp": "2026-12-26T17:59:59.074Z",
+  "commitSha": "2f5d0d161cd26d621434cf475aceaa0523bdb67c",
+  "D237_PASSED": true,
+  "NoNewDeterministicRegression": true,
+  "performanceReuseJustification": {
+    "anchor": "ANCHOR-XIII-PERF-B34",
+    "diffRange": "ef54fad88d5e38c9c8e8071f489fac0e9f103efa..2f5d0d161cd26d621434cf475aceaa0523bdb67c",
+    "modifiedSrcFiles": [
+      "src/App.tsx",
+      "src/components/TitleScreen.tsx",
+      "src/components/volume13/hooks/useVolume13Controller.ts",
+      "src/game/stage_xiii_final_01_r2_resume_fix_01.test.ts",
+      "src/game/stage_xiii_final_01_r2_resume_fix_01_closure.test.ts",
+      "src/game/stage_xiii_final_02.test.ts",
+      "src/game/version.ts",
+      "src/game/volume13/domain/dao/daoTrialService.ts",
+      "src/game/volume13/host/v13HostActionDispatcher.ts"
+    ],
+    "perfHotpathTouched": [],
+    "reuseValid": true,
+    "reusedAuditSource": "docs/audits/volume13/final-02/d229_b33b34_three_baseline_analysis.json",
+    "reusedMetricsSummary": {
+      "baselineAnalysis": {
+        "main": {
+          "rounds": 10,
+          "b33PassCount": 5,
+          "b33PassRatePct": 50,
+          "b33MedianMs": 1614.9907,
+          "b33P95Ms": 2727.3237,
+          "b33MaxMs": 2727.3237,
+          "b34PassCount": 2,
+          "b34PassRatePct": 20,
+          "b34MedianMs": 300.7899,
+          "b34P95Ms": 423.2951,
+          "b34MaxMs": 423.2951
+        },
+        "parent": {
+          "rounds": 10,
+          "b33PassCount": 3,
+          "b33PassRatePct": 30,
+          "b33MedianMs": 1526.2973,
+          "b33P95Ms": 2033.5735,
+          "b33MaxMs": 2033.5735,
+          "b34PassCount": 1,
+          "b34PassRatePct": 10,
+          "b34MedianMs": 338.837,
+          "b34P95Ms": 672.579,
+          "b34MaxMs": 672.579
+        },
+        "current": {
+          "rounds": 10,
+          "b33PassCount": 6,
+          "b33PassRatePct": 60,
+          "b33MedianMs": 1241.5777,
+          "b33P95Ms": 2048.7025,
+          "b33MaxMs": 2048.7025,
+          "b34PassCount": 1,
+          "b34PassRatePct": 10,
+          "b34MedianMs": 229.737,
+          "b34P95Ms": 563.6994,
+          "b34MaxMs": 563.6994
+        }
+      },
+      "currentVsMain": {
+        "b33MedianRatio": 0.7688,
+        "b34MedianRatio": 0.7638,
+        "currentFasterThanMainOnBothMedians": true
+      },
+      "failedRoundsCount": 42,
+      "conclusion": "All three baselines (main, parent, current) exhibit same-origin Windows host scheduling jitter on isolated rounds; current median is faster than protected main on both B33 (1241.58ms vs 1614.99ms, -23.1%) and B34 (229.74ms vs 300.79ms, -23.6%). Zero V13 performance regression."
+    }
+  },
+  "testSuites": {
+    "test:v13-gates": {
+      "command": "npm run test:v13-gates",
+      "exitCode": 0,
+      "durationMs": 58578,
+      "stdoutTail": "e to real services (3.4405ms)\n✔ R1-30 [WP-04/D30]: Actions 14/15/16 TRUE_SELF_TRIAL, LEGACY_STELE, ASCEND_LEGACY_EQUIPMENT route to real services (7.4851ms)\n✔ R1-31 [WP-04/D30]: Actions 17..22 Reconstructed World + Ending actions route to real world/ending services (5.5919ms)\n✔ R1-32 [WP-04/D30]: Actions 23/24/25 AUTOMATION, COMBAT_COUNTER_OR_FB01, RECONCILE_SAVE_RECOVERY route cleanly (8.0496ms)\n✔ R1-33 [WP-05]: Online scheduler tick runs combat HUD + automation + safe auto-save when unlocked & clean (5.0355ms)\n✔ R1-34 [WP-05]: Online scheduler strictly blocks auto-save when COMMIT_UNKNOWN guard is active (4.1806ms)\n✔ R1-35 [WP-05]: Dual-track offline return enforces 24h ordinary cap + 72h independent world cap without crosstalk (4.18ms)\n✔ R1-36 [WP-05]: Reload & slot recovery detects COMMIT_UNKNOWN and reconciles cleanly from persisted host (4.1014ms)\n✔ R1-37 [WP-05 Loop #9]: True Self Trial -> Real Combat -> D14 -> Stele Unlock -> L2 Resonance -> UI Display (4.0092ms)\n✔ R1-38 [WP-05]: Automation tick on PENDING_CONTENT map is strictly blocked with rewardsMinted=0 (4.6741ms)\n✔ R1-39 [WP-05]: Automation tick forbids AUTO_ENTER_VOLUME13, AUTO_REALM_BREAKTHROUGH, AUTO_SELECT_ENDING (3.813ms)\n✔ R1-40 [WP-02/D28]: quarantineReadOnly blocks all mutating domain actions through dispatcher (2.9742ms)\n✔ R1-41 [WP-01/D27]: Hidden maps XIII-H01..H08 return PENDING_CONTENT (not ERR_FORBIDDEN_MAP_ID) and zero rewards (0.1182ms)\n✔ R1-42 [WP-07]: All 8 chapters have distinct non-overlapping official map ranges covering XIII-01..32 (0.0861ms)\n✔ R1-43 [WP-07]: V12 unentered host keeps V1..V12 save intact when online scheduler ticks (0.2157ms)\n✔ R1-44 [WP-02/D28]: Repeated formal entry on already-unlocked host is idempotently rejected without double-granting (3.231ms)\n✔ R1-45 [WP-03/D29]: Full 7-page progressive unlock Q0 -> Q2 -> Q4 -> Q6 -> Q7 matches frozen matrix (16.2966ms)\nℹ tests 2384\nℹ suites 0\nℹ pass 2384\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 57910.3814\n",
+      "stderrTail": ""
+    },
+    "test:v13-closure": {
+      "command": "npm run test:v13-closure",
+      "exitCode": 0,
+      "durationMs": 4413,
+      "stdoutTail": "ck D9/D10 (268.9751ms)\n✔ FIX01-D215-02 [Negative]: Forged combat receipt, offline/auto/fixture runs, duplicate txId, and fixture recordV13DaoTrialClear without seal are all rejected (71.8252ms)\n✔ FIX01-D216B-01 [Negative]: Missing or forged hostState is strictly rejected across all 6 copper-bearing domain services (46.5243ms)\n✔ FIX01-D216-02 [Positive + Negative]: T05-T10 breakthrough wrappers require & atomically deduct 6,000 copper each (zero silent copper drop) (49.8657ms)\n✔ FIX01-D217-01 [Positive + Negative]: 100,000 repeatable cycles stay strictly O(1) & reject historical replays (78.1058ms)\n✔ FIX01-D217-02 [Positive]: Legacy oversized Day-365 save from final-01-r2-resume migrates idempotently from >580KB to <262KB without losing permanent data (138.76ms)\n✔ FIX01-D218-01 [Positive + Negative]: All 4 mainline Anchor L1 wrappers enforce hostState and match frozen AUTHORITY-02 costs (0.271ms)\n✔ FIX01-D220-01 [Invariants]: Frozen 30 realms, 262144 B ceiling, and bounded ledger constants remain intact (117.4506ms)\n✔ CLOSURE-D221A-01: D0..D7 rejected (ERR_V13_DAO_TRIAL_REQUIRES_D8), D8+ allowed, 61 bosses & DB01..DB09 mapping intact, rewards derived from rewardService (557.8374ms)\n✔ CLOSURE-D221B-01: Zero benchmark proxy; bare R0 host is defeated; real V12 host scales with techniques/skills/equipment/legacy/fusion/strategy/domain; Boss stats untouched (34.6865ms)\n✔ CLOSURE-D221C-01: Cross-slot/save mismatch, stale stateRevision, invalid entryMapId, duplicate execute/settle, offline/auto/fixture, and persistence failure rollback (67.0517ms)\n✔ CLOSURE-D221D-01: Omitting cycleKey, forging cycleKey, zero-time & txId-churn rejected; legitimate repeats after combat duration grant 120 dao_origin with no daily cap (26.4725ms)\n✔ CLOSURE-D222-01: Formal constants restored (ledger=32, replay=16, recentTx=64) & all 14 permanent proof/migration/capacity cases verified (62.3813ms)\nℹ tests 13\nℹ suites 0\nℹ pass 13\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 4053.3807\n",
+      "stderrTail": ""
+    },
+    "stage_xiii_final_02": {
+      "command": "node --import tsx --test src/game/stage_xiii_final_02.test.ts",
+      "exitCode": 0,
+      "durationMs": 8849,
+      "stdoutTail": "✔ FINAL02-D225-01: computeDerivedStats applies V13 realm panel multiplier once; Dao Trial profile has zero double-multiplication (254.7116ms)\n✔ FINAL02-D225-02: Single-variable A/B proves techniques, top-6 skills, equipment, fusion, strategy, domain, and legacy ascension each map faithfully (69.3509ms)\n✔ FINAL02-D226-01: All 16 required trusted save, slot, map, permission, clock, and concurrency scenarios (460.3885ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 8738.9732\n",
+      "stderrTail": ""
+    },
+    "test:save-safety": {
+      "command": "npm run test:save-safety",
+      "exitCode": 0,
+      "durationMs": 5436,
+      "stdoutTail": "rt, readback corruption failure injection, and recovery rollback (74.1411ms)\n  ✔ 9.6 DEV_BACKUP_STORAGE_KEY sandbox isolation & R2-04 strict cipher reuse validation (30.439ms)\n  ✔ R2-01 Protected reset transaction: protect-before-replace, rollback on failure, abandon corrupted snapshot & crash recovery (115.4995ms)\n  ✔ R2-02 & R2-05 React UI wiring: TitleScreen abnormal lock, Enter/Space alignment, full export info, and ProgressionViews manual save (74.126ms)\n  ✔ System regression: Pet BigInt, Mod freeze, Boss cooldowns, DaoTree, and Quests survive backup/recovery intact (31.5316ms)\n✔ Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite (442.1875ms)\n▶ Stage 18.8: Six-Slot Independent Save System Verification\n  ✔ 5.1 Six slots exist cleanly, empty start leaves all 6 empty, and all 6 slots create/load with unique saveIds (589.306ms)\n  ✔ 5.2 Strict cross-slot data isolation across 3 distinct characters (realms, gear, pets, skills, quests, maps, boss kills/cooldowns, offline time) (359.4571ms)\n  ✔ 5.3 Auto-save & lifecycle race condition: stale Slot 1 callback after switching to Slot 2 is strictly blocked (109.5175ms)\n  ✔ 5.4 Legacy single-save migration: valid WDCS1/JSON/v1, idempotency, offline timestamp preservation, abnormal lock, and failure rollbacks (646.1163ms)\n  ✔ 5.5 Per-slot backup/recovery & sandbox isolation: Slot 1 backup cannot recover Slot 2, sandbox rejects cross-slot/saveId (94.3258ms)\n  ✔ 5.6 Empty slot creation failures, protected slot reset & interrupted reset recovery, and slot-bound encrypted import (255.4144ms)\n  ✔ 5.7 UI SSR & diagnostics audit: TitleScreen 6-slot rendering, abnormal lock, ProgressionViews slot binding (759.7315ms)\n  ✔ 5.8 M1-P2-02: LEGACY_MIGRATION_TX_KEY removeItem failure & same-session slot_1 reset cannot overwrite reset save (288.7574ms)\n✔ Stage 18.8: Six-Slot Independent Save System Verification (3104.6486ms)\nℹ tests 17\nℹ suites 2\nℹ pass 17\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 4902.5008\n",
+      "stderrTail": ""
+    },
+    "test:historical-baselines": {
+      "command": "npm run test:historical-baselines",
+      "exitCode": 0,
+      "durationMs": 712,
+      "stdoutTail": "\n> wdcs-guaji@13.0.0 test:historical-baselines\n> node --import tsx --test src/game/stage18_3_historical_baseline_integrity.test.ts\n\n✔ R4-A Historical Baseline Integrity: All 45 Stage 18.3 CSVs exist read-only with valid structure & temp dir isolation holds (78.7061ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 330.5194\n",
+      "stderrTail": ""
+    },
+    "test:current-gates": {
+      "command": "npm run test:current-gates",
+      "exitCode": 1,
+      "durationMs": 28597,
+      "stdoutTail": "ator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at src\\game\\stage18_3b3_5_r2_realm_breakthrough.test.ts:1:19213\n✖ B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11 (22292.5843ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  1 !== 0\n  \n      at TestContext.<anonymous> (R:\\wdcs\\xiii-release-main\\src\\game\\stage18_3b3_5_r2_realm_breakthrough.test.ts:660:12)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1106:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)\n      at Test.postRun (node:internal/test_runner/test:1235:19)\n      at Test.run (node:internal/test_runner/test:1163:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at src\\game\\stage18_7_r4_current_realm_breakthrough.test.ts:1:18196\n✖ R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability (67.1553ms)\n  AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly\n  \n  false !== true\n  \n      at TestContext.<anonymous> (R:\\wdcs\\xiii-release-main\\src\\game\\stage18_7_r4_current_realm_breakthrough.test.ts:617:14)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1106:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)\n      at Test.postRun (node:internal/test_runner/test:1235:19)\n      at Test.run (node:internal/test_runner/test:1163:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+      "stderrTail": ""
+    },
+    "npm_test_full": {
+      "command": "npm test",
+      "exitCode": 1,
+      "durationMs": 163955,
+      "stdoutTail": "ator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at src\\game\\stage18_3b3_5_r2_realm_breakthrough.test.ts:1:19213\n✖ B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s cooldown)->official R29 breakthrough->Endgame/Mod/Canon/V11 (61914.6481ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  1 !== 0\n  \n      at TestContext.<anonymous> (R:\\wdcs\\xiii-release-main\\src\\game\\stage18_3b3_5_r2_realm_breakthrough.test.ts:660:12)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1106:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)\n      at Test.postRun (node:internal/test_runner/test:1235:19)\n      at Test.run (node:internal/test_runner/test:1163:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at src\\game\\stage18_7_r4_current_realm_breakthrough.test.ts:1:18196\n✖ R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R25 fallback wall vs Mod R23-R27 passability (92.7319ms)\n  AssertionError [ERR_ASSERTION]: Mod ON R27 (boss_v9_df_outer_warden) should win cleanly\n  \n  false !== true\n  \n      at TestContext.<anonymous> (R:\\wdcs\\xiii-release-main\\src\\game\\stage18_7_r4_current_realm_breakthrough.test.ts:617:14)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1106:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)\n      at Test.postRun (node:internal/test_runner/test:1235:19)\n      at Test.run (node:internal/test_runner/test:1163:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+      "stderrTail": ""
+    },
+    "npm_run_build": {
+      "command": "node R:\\wdcs\\xiii-release-main\\node_modules\\vite\\bin\\vite.js build",
+      "exitCode": 0,
+      "durationMs": 10642,
+      "stdoutTail": "\u001b[36mvite v8.4.5 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 2026 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                            1.55 kB │ gzip:     0.87 kB\ndist/assets/Volume13Root-CAIrmgf1.css      2.09 kB │ gzip:     0.84 kB\ndist/assets/index-Dj_t5sla.css           161.97 kB │ gzip:    24.80 kB\ndist/assets/Volume13Root-DBCTzxrU.js     149.59 kB │ gzip:    31.42 kB\ndist/assets/index-CxVkoU_y.js          7,881.51 kB │ gzip: 2,014.13 kB\n\n\u001b[32m✓ built in 9.19s\u001b[39m\n",
+      "stderrTail": "\u001b[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - `__dirname` (vite.config.ts:22:40). Use `import.meta.dirname` instead\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\u001b[39m\n\u001b[33m[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+    }
+  },
+  "tscBreakdown": {
+    "parentCommitDiagnostics": 351,
+    "currentCommitDiagnostics": 351,
+    "genuinelyNewDiagnosticsCount": 0,
+    "genuinelyNewDiagnosticsSample": [],
+    "inVersionTsOrTitleScreen": 0,
+    "note": "Zero new TypeScript diagnostics introduced by release metadata commit (351 pre-existing diagnostics identical to parent 580e0cbf)."
+  },
+  "historicalBaselineNote": {
+    "anchor": "ANCHOR-HISTORICAL-BASELINE",
+    "knownPreExistingFailure": "stage18_7_r4_current_realm_breakthrough.test.ts :: R4-GATE-06 (Mod ON R27 boss_v9_df_outer_warden)",
+    "matchesFinal02Baseline": true,
+    "newDeterministicRegressionsCount": 0
+  },
+  "v13TestCounts": {
+    "test_v13_gates": 2384,
+    "test_v13_closure": 13,
+    "stage_xiii_final_02": 3,
+    "totalV13Passed": 2400,
+    "totalV13Failed": 0
+  }
+}

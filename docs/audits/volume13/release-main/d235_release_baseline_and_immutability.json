@@ -1,0 +1,86 @@
+{
+  "stage": "XIII-RELEASE-MAIN",
+  "workPackage": "WP-00 / D235",
+  "generatedAt": "2026-12-26T17:31:50.832Z",
+  "baseline": {
+    "repository": "deppinthesky128/wdcs-guaji",
+    "expectedProtectedMain": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "actualProtectedMain": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+    "actualProtectedMainTree": "6e23b5fccf1a92571916eeb51b79a75d1df36d2e",
+    "protectedMainMatch": true,
+    "expectedRcCommit": "580e0cbf0dc752b82424789a4be0b72698ebada5",
+    "actualRcCommit": "580e0cbf0dc752b82424789a4be0b72698ebada5",
+    "rcCommitMatch": true,
+    "expectedRcTree": "e57c028e5456ee470d2b1ec24257332ea59c5b48",
+    "actualRcTree": "e57c028e5456ee470d2b1ec24257332ea59c5b48",
+    "rcTreeMatch": true,
+    "expectedFixCommit": "a0015749c666fa9ef075d042006f01689c39c3b4",
+    "actualFixCommit": "a0015749c666fa9ef075d042006f01689c39c3b4",
+    "expectedFixTree": "1ea290a26e6944173d9c6534fd7724375ca7655c",
+    "actualFixTree": "1ea290a26e6944173d9c6534fd7724375ca7655c",
+    "fixMatch": true,
+    "fastForwardPossible": true
+  },
+  "manifests": {
+    "final02Expected": 20,
+    "final02Verified": 20,
+    "final02AllIntact": true,
+    "final02Mismatches": [],
+    "priorClosureExpected": 25,
+    "priorClosureVerified": 25,
+    "priorClosureAllIntact": true,
+    "priorClosureMismatches": []
+  },
+  "diffFixToRc": {
+    "count": 22,
+    "files": [
+      "A\tdocs/audits/volume13/final-02/d224_baseline_and_evidence_integrity.json",
+      "A\tdocs/audits/volume13/final-02/d225_combat_profile_ab_evidence.json",
+      "A\tdocs/audits/volume13/final-02/d226_trusted_context_16_scenarios.json",
+      "A\tdocs/audits/volume13/final-02/d227_economic_and_save_raw_evidence.json",
+      "A\tdocs/audits/volume13/final-02/d228_casual_milestones_m00_m13.json",
+      "A\tdocs/audits/volume13/final-02/d228_casual_summary.json",
+      "A\tdocs/audits/volume13/final-02/d228_high_active_milestones_m00_m13.json",
+      "A\tdocs/audits/volume13/final-02/d228_high_active_summary.json",
+      "A\tdocs/audits/volume13/final-02/d228_second_worktree_verification.json",
+      "A\tdocs/audits/volume13/final-02/d228_standard_milestones_m00_m13.json",
+      "A\tdocs/audits/volume13/final-02/d228_standard_summary.json",
+      "A\tdocs/audits/volume13/final-02/d228_three_archetypes_post_all_milestones_365d.json",
+      "A\tdocs/audits/volume13/final-02/d229_b33b34_three_baseline_analysis.json",
+      "A\tdocs/audits/volume13/final-02/d229_full_regression_summary.json",
+      "A\tdocs/audits/volume13/final-02/d230_worldview_registry_audit.json",
+      "A\tdocs/audits/volume13/final-02/d231_browser_e2e_desktop_mobile.json",
+      "A\tdocs/audits/volume13/final-02/d232_release_candidate_build_audit.json",
+      "A\tdocs/audits/volume13/final-02/d233_four_layer_closed_loop_matrix.json",
+      "A\tdocs/audits/volume13/final-02/d234_release_and_rollback_plan.md",
+      "A\tdocs/audits/volume13/final-02/sha256_manifest.json",
+      "A\tdocs/audits/volume13/final-02/v13_0_0_release_notes_draft.md",
+      "A\tdocs/reports/XIII-FINAL-02-REPORT.md"
+    ],
+    "unauthorizedSourceChangesCount": 0,
+    "unauthorizedSourceChanges": []
+  },
+  "tagsAndBackupsBeforeRelease": {
+    "v13TagExists": false,
+    "releaseTagAvailable": true,
+    "backupBranchExists": false,
+    "backupTagExists": false,
+    "existingBackupBranches": [
+      "c795116671eca35e4986c8c38813f89dac7d8079\trefs/heads/backup/main-before-volume12-release"
+    ],
+    "v12TagObjectSha": "e340f8e2097d898470e8844b4094389ae9986c31",
+    "v12TagPeeledCommitSha": "v12.0.0{commit}\n\nfatal: ambiguous argument 'v12.0.0{commit}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'"
+  },
+  "pagesBeforeRelease": {
+    "ghAvailable": false,
+    "pagesApiOk": false,
+    "pages": "'gh' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���\r\n���������ļ���",
+    "recentRuns": "'gh' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���\r\n���������ļ���"
+  },
+  "cleanReleaseWorktree": {
+    "path": "R:\\wdcs\\xiii-release-main",
+    "branch": "release/xiii-v13.0.0",
+    "headCommit": "580e0cbf0dc752b82424789a4be0b72698ebada5"
+  },
+  "passed": true
+}

@@ -1,0 +1,74 @@
+{
+  "gateId": "D244",
+  "title": "GitHub Pages Live Production Verification (v13.0.0)",
+  "timestamp": "2026-12-26T18:14:25.736Z",
+  "D244_PASSED": true,
+  "liveUrl": "https://deppinthesky128.github.io/",
+  "releaseCommitSha": "2f5d0d161cd26d621434cf475aceaa0523bdb67c",
+  "syncWorkflowRun": {
+    "id": 51987820950,
+    "name": "Sync to deppinthesky128.github.io",
+    "headSha": "2f5d0d161cd26d621434cf475aceaa0523bdb67c",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-12-26T18:11:26Z",
+    "updatedAt": "2026-12-26T18:12:14Z",
+    "htmlUrl": "https://github.com/deppinthesky128/wdcs-guaji/actions/runs/51987820950"
+  },
+  "pagesDeployWorkflowRun": {
+    "id": 51987914841,
+    "name": "Deploy to GitHub Pages",
+    "headSha": "2cc1003493223891f8784742836798007c7e7ae1",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-12-26T18:12:11Z",
+    "updatedAt": "2026-12-26T18:13:13Z",
+    "htmlUrl": "https://github.com/deppinthesky128/deppinthesky128.github.io/actions/runs/51987914841"
+  },
+  "liveVerification": {
+    "desktop": {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passed": true,
+      "titleVersionBadge": "v13.0.0",
+      "freshV1Isolated": true,
+      "v12EnteredV13": true,
+      "daoHallOk": true,
+      "trueSelfHallOk": true,
+      "worldHubOk": true,
+      "day365HeaderBadge": "T12 · Q12",
+      "exportedWdcs1Bytes": 579133,
+      "reloadHeaderBadge": "T12 · Q12",
+      "reloadHorizontalOverflowPx": 0,
+      "consoleErrorsCount": 0,
+      "pageErrorsCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "mobile": {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passed": true,
+      "titleVersionBadge": "v13.0.0",
+      "freshV1Isolated": true,
+      "v12EnteredV13": true,
+      "daoHallOk": true,
+      "trueSelfHallOk": true,
+      "worldHubOk": true,
+      "day365HeaderBadge": "T12 · Q12",
+      "exportedWdcs1Bytes": 579133,
+      "reloadHeaderBadge": "T12 · Q12",
+      "reloadHorizontalOverflowPx": 0,
+      "consoleErrorsCount": 0,
+      "pageErrorsCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "device": "desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "isMobile": false,
+  "passed": true,
+  "consoleErrorsCount": 0,
+  "pageErrorsCount": 0,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "steps": {
+    "titleScreen": {
+      "versionBadge": "v13.0.0",
+      "versionIsV13": true,
+      "horizontalOverflowPx": 0,
+      "bodyTextLen": 390,
+      "buttonCount": 1
+    },
+    "freshV1Isolation": {
+      "freshV1HasV13Tab": false,
+      "passed": true
+    },
+    "v12ImportAndV13Entry": {
+      "passed": true,
+      "headerBadge": "T00 · Q0",
+      "activePage": "v13-page-overview",
+      "bodyTextLen": 6892,
+      "buttonCount": 50,
+      "horizontalOverflowPx": 0
+    },
+    "pages": {
+      "overview": {
+        "tabVisible": true,
+        "activePage": "v13-page-overview",
+        "headerBadge": "T12 · Q11",
+        "bodyTextLen": 6392,
+        "buttonCount": 49,
+        "horizontalOverflowPx": 0,
+        "passed": true
+      },
+      "worldsAtlas": {
+        "tabVisible": true,
+        "activePage": "v13-page-worlds-atlas",
+        "headerBadge": "T12 · Q11",
+        "bodyTextLen": 8761,
+        "buttonCount": 137,
+        "horizontalOverflowPx": 0,
+        "passed": true
+      },
+      "daoHall": {
+        "tabVisible": true,
+        "activePage": "v13-page-dao-hall",
+        "headerBadge": "T12 · Q11",
+        "bodyTextLen": 6585,
+        "buttonCount": 72,
+        "horizontalOverflowPx": 0,
+        "passed": true
+      },
+      "authorityHall": {
+        "tabVisible": true,
+        "activePage": "v13-page-authority-hall",
+        "headerBadge": "T12 · Q11",
+        "bodyTextLen": 5441,
+        "buttonCount": 55,
+        "horizontalOverflowPx": 0,
+        "passed": true
+      },
+      "trueSelfHall": {
+        "tabVisible": true,
+        "activePage": "v13-page-true-self-hall",
+        "headerBadge": "T12 · Q11",
+        "bodyTextLen": 7430,
+        "buttonCount": 58,
+        "horizontalOverflowPx": 0,
+        "passed": true
+      },
+      "worldHub": {
+        "tabVisible": true,
+        "activePage": "v13-page-world-hub",
+        "headerBadge": "T12 · Q11",
+        "bodyTextLen": 6385,
+        "buttonCount": 81,
+        "horizontalOverflowPx": 0,
+        "passed": true
+      },
+      "causalTree": {
+        "tabVisible": true,
+        "activePage": "v13-page-causal-tree",
+        "headerBadge": "T12 · Q11",
+        "bodyTextLen": 5933,
+        "buttonCount": 58,
+        "horizontalOverflowPx": 0,
+        "passed": true
+      }
+    },
+    "trueSelfGrowthControls": {
+      "techPanelVisible": true,
+      "techUpgradeBtnPresent": true,
+      "skillUpgradeBtnPresent": true,
+      "techBatchBtnPresent": true,
+      "skillBatchBtnPresent": false,
+      "techClicked": true,
+      "skillClicked": true,
+      "passed": true
+    },
+    "daoHallAndTrials": {
+      "nineDaosGridVisible": true,
+      "daoTrialsVisible": true,
+      "daoTrialBtnCount": 9,
+      "daoTrialActionAttempted": true,
+      "buildEditorVisible": true,
+      "passed": true
+    },
+    "day365MigrationExportReload": {
+      "day365EnteredV13": true,
+      "day365HeaderBadge": "T12 · Q12",
+      "exportedStartsWithWDCS1": true,
+      "exportedWdcs1Bytes": 579152,
+      "reloadHasV13Root": true,
+      "reloadHeaderBadge": "T12 · Q12",
+      "reloadHorizontalOverflowPx": 0,
+      "passed": true
+    }
+  }
+}
