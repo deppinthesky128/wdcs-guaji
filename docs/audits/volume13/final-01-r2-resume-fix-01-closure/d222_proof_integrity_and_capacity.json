@@ -1,0 +1,18 @@
+{
+  "designId": "D222",
+  "formalPaymentLedgerLimit": 32,
+  "txReplayLogLimit": 16,
+  "executedFormalPayments": 0,
+  "actualLedgerLengthAfter40Tx": 0,
+  "proofIndexCount": 0,
+  "integrityCheck": {
+    "ok": true
+  },
+  "v13Bytes": 4539,
+  "capacityBands": {
+    "recommendedSoftLimit": 196608,
+    "warningLimit": 235930,
+    "emergencyLimit": 256902,
+    "hardCeiling": 262144
+  }
+}

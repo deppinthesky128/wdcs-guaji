@@ -115,12 +115,16 @@ export function validateV13StateTransition(
     }
     for (const nextId of afterSet) {
       if (!beforeSet.has(nextId)) {
+        const allDeclaredClaims = [
+          ...(req.permanentClaim ? [req.permanentClaim] : []),
+          ...(req.additionalPermanentClaims ?? []),
+        ];
         const isAllowedBossSync =
           cat === 'firstClearClaims' &&
-          req.permanentClaim?.category === 'bossFirstClear' &&
-          req.permanentClaim.claimId === nextId;
-        const isDeclaredClaim =
-          req.permanentClaim?.category === cat && req.permanentClaim.claimId === nextId;
+          allDeclaredClaims.some((c) => c.category === 'bossFirstClear' && c.claimId === nextId);
+        const isDeclaredClaim = allDeclaredClaims.some(
+          (c) => c.category === cat && c.claimId === nextId
+        );
         if (!isDeclaredClaim && !isAllowedBossSync) {
           violations.push(`Unauthorized permanent claim forged in permanentClaims.${cat}: ${nextId}`);
         }
@@ -407,28 +411,32 @@ export function executeV13Transaction(
     );
   }
 
-  if (req.permanentClaim) {
-    if (isBudgetPlaceholderClaimId(req.permanentClaim.category, req.permanentClaim.claimId) && !req.allowBudgetPlaceholderFixture) {
+  const allPermanentClaims = [
+    ...(req.permanentClaim ? [req.permanentClaim] : []),
+    ...(req.additionalPermanentClaims ?? []),
+  ];
+  for (const claim of allPermanentClaims) {
+    if (isBudgetPlaceholderClaimId(claim.category, claim.claimId) && !req.allowBudgetPlaceholderFixture) {
       return rejectResult(
         originalState,
         req.txId,
         'TX_ERR_BUDGET_PLACEHOLDER_FORBIDDEN',
-        `Budget placeholder claimId "${req.permanentClaim.claimId}" is forbidden in production transactions`,
+        `Budget placeholder claimId "${claim.claimId}" is forbidden in production transactions`,
         persistenceAdapter
       );
     }
     if (
       hasPermanentClaim(
         originalState.permanentClaims,
-        req.permanentClaim.category,
-        req.permanentClaim.claimId
+        claim.category,
+        claim.claimId
       )
     ) {
       return rejectResult(
         originalState,
         req.txId,
         'TX_ERR_DUPLICATE_PERMANENT_CLAIM',
-        `Permanent claim ${req.permanentClaim.category}:${req.permanentClaim.claimId} already granted`,
+        `Permanent claim ${claim.category}:${claim.claimId} already granted`,
         persistenceAdapter
       );
     }
@@ -577,13 +585,13 @@ export function executeV13Transaction(
     }
   }
 
-  if (req.permanentClaim) {
+  for (const claim of allPermanentClaims) {
     recordPermanentClaim(
       candidate.permanentClaims,
-      req.permanentClaim.category,
-      req.permanentClaim.claimId
+      claim.category,
+      claim.claimId
     );
-    if (req.permanentClaim.category === 'authUnifyCert') {
+    if (claim.category === 'authUnifyCert') {
       candidate.authoritiesAndProofs.unificationCertCompleted = true;
     }
   }

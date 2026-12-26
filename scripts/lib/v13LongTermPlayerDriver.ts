@@ -1260,7 +1260,7 @@ export function runRealLongTermArchetype(
   archetypeId: ArchetypeId,
   rootDir: string,
   simulatedDays = 365,
-  options?: { diagnosticAllowOverCeiling?: boolean }
+  options?: { diagnosticAllowOverCeiling?: boolean; postGraduationContinueDays?: number }
 ): ArchetypeSimulationResult {
   const policy = FROZEN_ARCHETYPE_POLICIES[archetypeId];
   const { host: initialHost, sha256: initialSaveSha256 } = loadAuthenticInitialSave(rootDir);
@@ -1647,7 +1647,7 @@ export function runRealLongTermArchetype(
           return { executed: false, blocked: false, waited: true };
         }
         if (r.errorCode === 'ERR_V13_DAO_D9_REQUIRES_TRIAL') {
-          // D215 formal production Nine-Dao Trial (real combat + WeakMap anti-forgery, zero testFixtureSeal)
+          // D215/D221 formal production Nine-Dao Trial (real combat + real player state + WeakMap anti-forgery, zero testFixtureSeal)
           const trialBefore = readBalanceVec(host);
           const trialRes = challengeV13DaoTrial(host, {
             daoId: a.productionConfigId,
@@ -1659,9 +1659,11 @@ export function runRealLongTermArchetype(
           });
           if (!trialRes.ok) {
             if (
+              trialRes.errorCode === 'ERR_V13_DAO_TRIAL_DEFEATED' ||
               trialRes.errorCode === 'ERR_V13_DAO_TRIAL_DEFEAT' ||
+              trialRes.errorCode === 'ERR_V13_DAO_TRIAL_REQUIRES_D8' ||
               trialRes.errorCode === 'ERR_V13_DAO_TRIAL_REQUIRES_Q6' ||
-              trialRes.errorCode === 'ERR_V13_DAO_TRIAL_REQUIRES_D1'
+              trialRes.errorCode === 'ERR_V13_DAO_PERMISSION_NOT_MET'
             ) {
               return { executed: false, blocked: false, waited: true };
             }
@@ -1674,6 +1676,8 @@ export function runRealLongTermArchetype(
             );
             return { executed: false, blocked: true, waited: false };
           }
+          // Advance simulated clock by real combat duration (D221-D)
+          ctx.ts += Math.max(1000, Math.ceil(Math.max(1, trialRes.combat?.ttkSec ?? 1) * 1000));
           ctx.sync(trialRes.state);
           ctx.recordIncome('STORY_ONE_TIME', `DAO_TRIAL_FIRST_CLEAR:${a.productionConfigId}`, trialBefore, readBalanceVec(host));
           const retryBefore = readBalanceVec(host);
@@ -2105,8 +2109,9 @@ export function runRealLongTermArchetype(
   // Capture Day 1 initial checkpoint
   maybeCaptureCheckpoint('DAY_001_ENTRY', 1, BASE_START_EPOCH_MS);
 
-  // ==================== MAIN 365-DAY SIMULATION LOOP ====================
-  for (let day = 1; day <= simulatedDays; day++) {
+  // ==================== MAIN LONG-TERM SIMULATION LOOP ====================
+  let targetEndDay = simulatedDays;
+  for (let day = 1; day <= targetEndDay; day++) {
     ctx.day = day;
     const dailyEventCycles: Record<string, number> = {};
     let actionsPaidToday = 0;
@@ -2351,12 +2356,25 @@ export function runRealLongTermArchetype(
     if (isTierComplete(['MAINLINE_GRADUATION', 'HIDDEN_GRADUATION_INCREMENTAL'])) recordMilestone('M10', day, ctx.ts);
     if (isTierComplete(['MAINLINE_GRADUATION', 'HIDDEN_GRADUATION_INCREMENTAL', 'DEEP_GRADUATION_INCREMENTAL'])) recordMilestone('M11', day, ctx.ts);
     if (isTierComplete(['MAINLINE_GRADUATION', 'HIDDEN_GRADUATION_INCREMENTAL', 'DEEP_GRADUATION_INCREMENTAL', 'STANDARD_FULL_COLLECTION_INCREMENTAL'])) recordMilestone('M12', day, ctx.ts);
-    if (isTierComplete(TIER_EXECUTION_ORDER)) recordMilestone('M13', day, ctx.ts);
+    if (isTierComplete(TIER_EXECUTION_ORDER)) {
+      const wasM13Reached = Boolean(milestoneDays['M13']);
+      recordMilestone('M13', day, ctx.ts);
+      if (!wasM13Reached) {
+        maybeCaptureCheckpoint(`M13_GRADUATION_DAY_${String(day).padStart(3, '0')}`, day, ctx.ts);
+        if (options?.postGraduationContinueDays && options.postGraduationContinueDays > 0) {
+          targetEndDay = Math.max(targetEndDay, day + options.postGraduationContinueDays);
+        }
+      }
+    }
 
     // Periodic save capacity checkpoints
     if (day === 90) maybeCaptureCheckpoint('DAY_090', day, ctx.ts);
     if (day === 180) maybeCaptureCheckpoint('DAY_180', day, ctx.ts);
-    if (day === simulatedDays) maybeCaptureCheckpoint(`DAY_${String(day).padStart(3, '0')}_FINAL`, day, ctx.ts);
+    if (day === 365 && targetEndDay > 365) maybeCaptureCheckpoint('DAY_365', day, ctx.ts);
+    if (milestoneDays['M13'] && day === milestoneDays['M13'].day + 180) {
+      maybeCaptureCheckpoint(`POST_GRAD_PLUS_180_DAY_${String(day).padStart(3, '0')}`, day, ctx.ts);
+    }
+    if (day === targetEndDay) maybeCaptureCheckpoint(`DAY_${String(day).padStart(3, '0')}_FINAL`, day, ctx.ts);
 
     const dayV13Bytes = Buffer.byteLength(JSON.stringify(v13), 'utf8');
     dailyBalances.push({
@@ -2478,7 +2496,7 @@ export function runRealLongTermArchetype(
 
   return {
     archetype: policy,
-    simulatedDays,
+    simulatedDays: dailyBalances.length,
     initialSaveSha256,
     finalRealmStage: v13.realmStage,
     finalAuthorityTier: v13.authorityTier,

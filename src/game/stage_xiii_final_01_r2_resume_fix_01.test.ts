@@ -9,6 +9,7 @@ import path from 'node:path';
 
 import { REALMS } from './data/realms';
 import { createInitialGameState, exportEncryptedSave, importEncryptedSave } from './systems/saveSystem';
+import { loadAuthenticInitialSave } from '../../scripts/lib/v13LongTermPlayerDriver';
 import type { GameState } from './types';
 import {
   V13_SAVE_HARD_CEILING_BYTES,
@@ -69,7 +70,8 @@ function createMemoryStorage(): V13MemoryStorageLike {
 }
 
 function makeRichHost(seed = 'fix01_host'): { host: GameState; v13: Volume13State } {
-  const host = createInitialGameState(seed, { now: 1762000000000 });
+  const { host } = loadAuthenticInitialSave(process.cwd());
+  host.playerName = seed;
   host.realmIndex = 29;
   host.copper = 500_000_000;
   const v13 = createDefaultVolume13State();
@@ -137,7 +139,8 @@ test('FIX01-D215-01 [Positive]: All 9 Dao Trials (DT01..DT09) clear via real pro
 
     curHost = { ...curHost, volume13: first.state };
 
-    // Repeat clear grants strictly 120 dao_origin, 0 transcend_mark, no duplicate clearedDaoTrials
+    // Repeat clear after real combat duration grants strictly 120 dao_origin, 0 transcend_mark, no duplicate clearedDaoTrials
+    ts += 60_000;
     const repeat = challengeV13DaoTrial(curHost, {
       daoId,
       isOnlineRealRun: true,
@@ -400,8 +403,8 @@ test('FIX01-D218-01 [Positive + Negative]: All 4 mainline Anchor L1 wrappers enf
 test('FIX01-D220-01 [Invariants]: Frozen 30 realms, 262144 B ceiling, and bounded ledger constants remain intact', () => {
   assert.equal(REALMS.length, 30);
   assert.equal(V13_SAVE_HARD_CEILING_BYTES, 262_144);
-  assert.ok(V13_TX_REPLAY_LOG_LIMIT <= 32);
-  assert.ok(V13_FORMAL_PAYMENT_LEDGER_LIMIT <= 16);
+  assert.equal(V13_TX_REPLAY_LOG_LIMIT, 16);
+  assert.equal(V13_FORMAL_PAYMENT_LEDGER_LIMIT, 32);
 
   // Smoke-check WDCS1 roundtrip with compact canonical proof
   const { host, v13 } = makeRichHost('d220_wdcs1');

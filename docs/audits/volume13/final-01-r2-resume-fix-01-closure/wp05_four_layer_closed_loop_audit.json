@@ -1,0 +1,57 @@
+{
+  "stage": "XIII-FINAL-01-R2-RESUME-FIX-01-CLOSURE",
+  "postAdmissionFlags": {
+    "v13RuntimeVerified": false,
+    "fourLayerClosedLoopPassed": false,
+    "FINAL02Authorized": false,
+    "ReleaseAuthorized": false,
+    "MainModificationAuthorized": false
+  },
+  "layer1StaticAndFormalContract": {
+    "d221D8GatePassed": true,
+    "d222FormalLedgerLimit32": true,
+    "officialBossTotal": 61
+  },
+  "layer2RealCombatAndB33B34": {
+    "matrix2562": "2562/2562",
+    "hidden144": "144/144",
+    "worldBoss108Inversions": 3,
+    "b33b34ThreeBaselineSummary": {
+      "main": {
+        "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+        "rounds": 10,
+        "b33AllPassed": false,
+        "b34AllPassed": false,
+        "b33InternalMedianMs": 1614.9907,
+        "b33InternalP95Ms": 2727.3237,
+        "b34InternalMedianMs": 300.7899,
+        "b34InternalP95Ms": 423.2951
+      },
+      "parent": {
+        "commit": "46e6e2377e991428ad993dec518c0a1a49527092",
+        "rounds": 10,
+        "b33AllPassed": false,
+        "b34AllPassed": false,
+        "b33InternalMedianMs": 1526.2973,
+        "b33InternalP95Ms": 2033.5735,
+        "b34InternalMedianMs": 338.837,
+        "b34InternalP95Ms": 672.579
+      },
+      "current": {
+        "commit": "WORKTREE_HEAD",
+        "rounds": 10,
+        "b33AllPassed": false,
+        "b34AllPassed": false,
+        "b33InternalMedianMs": 1241.5777,
+        "b33InternalP95Ms": 2048.7025,
+        "b34InternalMedianMs": 229.737,
+        "b34InternalP95Ms": 563.6994
+      }
+    }
+  },
+  "layer3LongTermRealPlayerRuns": {
+    "allThreeZeroDefects": true,
+    "allThreePostGrad365d": true,
+    "allThreeWithinSoft196KB": false
+  }
+}

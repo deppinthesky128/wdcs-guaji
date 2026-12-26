@@ -552,7 +552,7 @@ export type V13HostDomainAction =
   | { readonly type: 'GROW_ANCHOR'; readonly anchorId: 'ANCHOR-01' | 'ANCHOR-02' | 'ANCHOR-03' | 'ANCHOR-04'; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'CHOOSE_CAUSAL_BRANCH'; readonly branchId: string; readonly nodeId: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'UNLOCK_OR_UPGRADE_DAO'; readonly daoId: string; readonly txId: string; readonly timestamp: number }
-  | { readonly type: 'CHALLENGE_DAO_TRIAL'; readonly daoId: string; readonly isOnlineRealRun?: boolean; readonly isAutoExplore?: boolean; readonly cycleKey?: string; readonly txId: string; readonly timestamp: number }
+  | { readonly type: 'CHALLENGE_DAO_TRIAL'; readonly daoId: string; readonly isOnlineRealRun?: boolean; readonly isAutoExplore?: boolean; readonly saveSlotId?: string; readonly entryMapId?: string; readonly cycleKey?: string; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'SWITCH_BUILD_PRESET'; readonly presetId?: string; readonly build?: V13ActiveDaoBuild; readonly inCombat?: boolean; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'RESEARCH_FUSION'; readonly kind: 'basic'; readonly daoA: string; readonly daoB: string; readonly targetTier: 1 | 2 | 3; readonly txId: string; readonly timestamp: number }
   | { readonly type: 'RESEARCH_FUSION'; readonly kind: 'advanced'; readonly advancedFusionId: string; readonly txId: string; readonly timestamp: number }
@@ -1169,6 +1169,8 @@ export function dispatchV13HostDomainAction(
         daoId: action.daoId,
         isOnlineRealRun: action.isOnlineRealRun ?? true,
         isAutoExplore: action.isAutoExplore ?? false,
+        saveSlotId: action.saveSlotId,
+        entryMapId: action.entryMapId,
         cycleKey: action.cycleKey,
         txId: action.txId,
         timestamp: action.timestamp,

@@ -1,0 +1,50 @@
+{
+  "archetype": "high_active",
+  "simulatedDays": 418,
+  "m13GraduationDay": 53,
+  "postM13ContinuousDays": 365,
+  "wallMs": 100994,
+  "initialSaveSha256": "d67826c9265e0a0c9b0744cac1c682841bcf9faeb86ba8ecc3c0b94cadb2dd00",
+  "finalRealmStage": "T12",
+  "finalAuthorityTier": "Q12",
+  "finalDaoFruit": 300,
+  "clearedDaoTrialsCount": 9,
+  "finalEndings": [
+    "eternal_guardian",
+    "transcend_all_worlds",
+    "eternal_longevity"
+  ],
+  "completedActions": 972,
+  "blockedActions": 0,
+  "unreachedActions": 0,
+  "milestonesReachedCount": 14,
+  "milestonesTotal": 14,
+  "milestoneDays": {
+    "M00": 1,
+    "M01": 2,
+    "M02": 4,
+    "M03": 8,
+    "M04": 10,
+    "M05": 10,
+    "M06": 11,
+    "M07": 11,
+    "M08": 31,
+    "M09": 17,
+    "M10": 19,
+    "M11": 31,
+    "M12": 52,
+    "M13": 53
+  },
+  "defectsCount": 0,
+  "maxV13StateBytes": 218497,
+  "finalV13StateBytes": 218497,
+  "withinSoft196KB": false,
+  "allCheckpointsWithinCeiling": true,
+  "allCheckpointsRoundtripPassed": true,
+  "d124ReserveRejections": [],
+  "totalPaymentTransactions": 964,
+  "batchPaymentTransactions": 1,
+  "paymentLedgerIntegrity": {
+    "ok": true
+  }
+}

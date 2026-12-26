@@ -51,8 +51,8 @@ import {
   type V13All9Cost,
 } from './authority02FrozenRegistry';
 
-/** D201: Bounded recent detailed ledger window sized to keep full-completion save well under 256 KB. */
-export const V13_FORMAL_PAYMENT_LEDGER_LIMIT = 8 as const;
+/** D201 / D222: Formal bounded recent detailed ledger window (32 entries). */
+export const V13_FORMAL_PAYMENT_LEDGER_LIMIT = 32 as const;
 
 /** D201: Bounded recent repeatable txId window inside O(1) watermark. */
 export const V13_REPEATABLE_RECENT_TX_WINDOW = 64 as const;
@@ -111,9 +111,63 @@ function isValidCostVec9(
   );
 }
 
-function extractProofCostAll9(p: V13PermanentPaymentProofEntry, proofKey?: string): V13All9Cost | null {
+function isCanonicalAuthority02Proof(p: V13PermanentPaymentProofEntry): boolean {
+  const versionOk =
+    (p.authorityVersion === undefined || p.authorityVersion === V13_FORMAL_ECONOMIC_AUTHORITY_VERSION) &&
+    (p.av === undefined || p.av === 'A02');
+  const kindOk = p.proofKind === undefined || p.proofKind === 'canonical';
+  return versionOk && kindOk;
+}
+
+function buildCompactPermanentProofEntry(params: {
+  readonly configId: string;
+  readonly transactionId: string;
+  readonly costAll9: V13All9Cost;
+  readonly timestampMs?: number;
+  readonly stateRevision?: number;
+  readonly authorityVersion?: string;
+  readonly proofKind?: V13PermanentPaymentProofEntry['proofKind'];
+}): V13PermanentPaymentProofEntry {
+  const isCurrentVersion =
+    params.authorityVersion === undefined ||
+    params.authorityVersion === V13_FORMAL_ECONOMIC_AUTHORITY_VERSION;
+  const canonical = isCanonicalV13FiniteConfigId(params.configId)
+    ? resolveV13FormalCostByConfigId(params.configId)
+    : null;
+  const matchesCanonical =
+    isCurrentVersion &&
+    (params.proofKind === undefined || params.proofKind === 'canonical') &&
+    canonical !== null &&
+    areV13All9CostsEqual(canonical, params.costAll9);
+  if (matchesCanonical) {
+    return Object.freeze({
+      transactionId: params.transactionId,
+      av: 'A02',
+    });
+  }
+  const inferredKind: V13PermanentPaymentProofEntry['proofKind'] =
+    params.proofKind ??
+    (!isCurrentVersion
+      ? 'historical_price'
+      : params.configId.startsWith('DAO:DAO-02:D')
+        ? 'dao02_substitution'
+        : 'non_standard');
+  return Object.freeze({
+    transactionId: params.transactionId,
+    ...(isCurrentVersion ? { av: 'A02' } : { authorityVersion: params.authorityVersion }),
+    proofKind: inferredKind,
+    costVec9: costToVec9(params.costAll9),
+    ...(params.timestampMs !== undefined ? { timestampMs: params.timestampMs } : {}),
+    ...(params.stateRevision !== undefined ? { stateRevision: params.stateRevision } : {}),
+  });
+}
+
+export function extractProofCostAll9(p: V13PermanentPaymentProofEntry, proofKey?: string): V13All9Cost | null {
   if (p.costVec9 && isValidCostVec9(p.costVec9)) return vec9ToCost(p.costVec9);
   if (p.costAll9 && isValidV13All9Cost(p.costAll9)) return p.costAll9;
+  // D222: Only canonical Authority-02 proofs may reconstruct cost from the immutable registry.
+  // Historical / non-standard / substituted / overcharged / free-entitlement proofs without explicit cost fail closed.
+  if (!isCanonicalAuthority02Proof(p)) return null;
   const cfgId = p.productionConfigId ?? proofKey;
   if (cfgId && isCanonicalV13FiniteConfigId(cfgId)) {
     const resolved = resolveV13FormalCostByConfigId(cfgId);
@@ -123,9 +177,10 @@ function extractProofCostAll9(p: V13PermanentPaymentProofEntry, proofKey?: strin
 }
 
 /**
- * D217: Idempotently compacts canonical permanent payment proofs by omitting redundant costVec9
- * whenever the recorded cost matches the frozen canonical registry cost (preserving transactionId,
- * timestampMs, stateRevision, and 100% of refund/audit evidence).
+ * D217 / D222: Idempotently compacts permanent payment proofs:
+ * - Standard canonical Authority-02 payments may omit redundant costVec9 while tagging `av: 'A02'`.
+ * - Non-standard valid payments (historical prices, DAO-02 substitution, trusted overcharge,
+ *   free entitlement, non-canonical deltas) ALWAYS preserve their actual `costVec9` & metadata.
  */
 export function compactV13PermanentProofIndex(
   index: Record<string, V13PermanentPaymentProofEntry> | undefined
@@ -138,14 +193,20 @@ export function compactV13PermanentProofIndex(
       continue;
     }
     const cost = extractProofCostAll9(p, k);
-    const canonical = isCanonicalV13FiniteConfigId(k) ? resolveV13FormalCostByConfigId(k) : null;
-    if (cost && canonical && areV13All9CostsEqual(cost, canonical)) {
-      out[k] = Object.freeze({
-        transactionId: p.transactionId,
-      });
-    } else {
+    if (!cost) {
+      // Preserve uncompacted so validator fails closed instead of silently fabricating current prices
       out[k] = p;
+      continue;
     }
+    out[k] = buildCompactPermanentProofEntry({
+      configId: p.productionConfigId ?? k,
+      transactionId: p.transactionId,
+      costAll9: cost,
+      timestampMs: p.timestampMs,
+      stateRevision: p.stateRevision,
+      authorityVersion: p.authorityVersion,
+      proofKind: p.proofKind,
+    });
   }
   return out;
 }
@@ -159,22 +220,16 @@ export function appendV13BoundedLedgerAndProof(
   entry: V13FormalPaymentLedgerEntry
 ): void {
   if (isCanonicalV13FiniteConfigId(entry.productionConfigId)) {
-    const canonicalCost = resolveV13FormalCostByConfigId(entry.productionConfigId);
-    const matchesCanonical = canonicalCost !== null && areV13All9CostsEqual(canonicalCost, entry.costAll9);
     draft.economicPaymentProofIndex = {
       ...(draft.economicPaymentProofIndex ?? {}),
-      [entry.productionConfigId]: Object.freeze(
-        matchesCanonical
-          ? {
-              transactionId: entry.transactionId,
-            }
-          : {
-              transactionId: entry.transactionId,
-              costVec9: costToVec9(entry.costAll9),
-              timestampMs: entry.timestampMs,
-              stateRevision: entry.stateRevision,
-            }
-      ),
+      [entry.productionConfigId]: buildCompactPermanentProofEntry({
+        configId: entry.productionConfigId,
+        transactionId: entry.transactionId,
+        costAll9: entry.costAll9,
+        timestampMs: entry.timestampMs,
+        stateRevision: entry.stateRevision,
+        authorityVersion: entry.authorityVersion,
+      }),
     };
   }
   const combined = [...(draft.economicPaymentLedger ?? []), entry];
@@ -886,37 +941,25 @@ export function executeV13Atomic9ResourcePayment(
     if (resolvedBatchSteps.length > 0) {
       for (const step of resolvedBatchSteps) {
         if (isCanonicalV13FiniteConfigId(step.configId)) {
-          const canon = resolveV13FormalCostByConfigId(step.configId);
-          const same = canon !== null && areV13All9CostsEqual(canon, step.cost);
-          nextProofIndex[step.configId] = Object.freeze(
-            same
-              ? {
-                  transactionId: req.transactionId,
-                }
-              : {
-                  transactionId: req.transactionId,
-                  costVec9: costToVec9(step.cost),
-                  timestampMs: req.timestampMs,
-                  stateRevision: candidate.stateRevision,
-                }
-          );
+          nextProofIndex[step.configId] = buildCompactPermanentProofEntry({
+            configId: step.configId,
+            transactionId: req.transactionId,
+            costAll9: step.cost,
+            timestampMs: req.timestampMs,
+            stateRevision: candidate.stateRevision,
+            authorityVersion: V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+          });
         }
       }
     } else if (isCanonicalV13FiniteConfigId(req.productionConfigId)) {
-      const canon = resolveV13FormalCostByConfigId(req.productionConfigId);
-      const same = canon !== null && areV13All9CostsEqual(canon, resolvedCost);
-      nextProofIndex[req.productionConfigId] = Object.freeze(
-        same
-          ? {
-              transactionId: req.transactionId,
-            }
-          : {
-              transactionId: req.transactionId,
-              costVec9: costToVec9(resolvedCost),
-              timestampMs: req.timestampMs,
-              stateRevision: candidate.stateRevision,
-            }
-      );
+      nextProofIndex[req.productionConfigId] = buildCompactPermanentProofEntry({
+        configId: req.productionConfigId,
+        transactionId: req.transactionId,
+        costAll9: resolvedCost,
+        timestampMs: req.timestampMs,
+        stateRevision: candidate.stateRevision,
+        authorityVersion: V13_FORMAL_ECONOMIC_AUTHORITY_VERSION,
+      });
     }
     candidate.economicPaymentProofIndex = nextProofIndex;
   }
@@ -939,22 +982,16 @@ export function executeV13Atomic9ResourcePayment(
       if (isCanonicalV13FiniteConfigId(ev.productionConfigId)) {
         const proofs = candidate.economicPaymentProofIndex ?? {};
         if (!proofs[ev.productionConfigId]) {
-          const canon = resolveV13FormalCostByConfigId(ev.productionConfigId);
-          const same = canon !== null && areV13All9CostsEqual(canon, ev.costAll9);
           candidate.economicPaymentProofIndex = {
             ...proofs,
-            [ev.productionConfigId]: Object.freeze(
-              same
-                ? {
-                    transactionId: ev.transactionId,
-                  }
-                : {
-                    transactionId: ev.transactionId,
-                    costVec9: costToVec9(ev.costAll9),
-                    timestampMs: ev.timestampMs,
-                    stateRevision: ev.stateRevision,
-                  }
-            ),
+            [ev.productionConfigId]: buildCompactPermanentProofEntry({
+              configId: ev.productionConfigId,
+              transactionId: ev.transactionId,
+              costAll9: ev.costAll9,
+              timestampMs: ev.timestampMs,
+              stateRevision: ev.stateRevision,
+              authorityVersion: ev.authorityVersion,
+            }),
           };
         }
       }

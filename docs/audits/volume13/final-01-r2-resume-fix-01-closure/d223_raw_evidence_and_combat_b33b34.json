@@ -1,0 +1,2863 @@
+{
+  "designId": "D223",
+  "d218AnchorL1All9": [
+    {
+      "anchorId": "ANCHOR-01",
+      "ok": true,
+      "errorCode": null,
+      "formalCost": null,
+      "copperDiff": 0,
+      "v13CurrencyDiffs": {
+        "dao_origin": 60,
+        "primal_source": 1,
+        "time_crystal": 2,
+        "karma_shard": 0,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      }
+    },
+    {
+      "anchorId": "ANCHOR-02",
+      "ok": true,
+      "errorCode": null,
+      "formalCost": null,
+      "copperDiff": 0,
+      "v13CurrencyDiffs": {
+        "dao_origin": 80,
+        "primal_source": 2,
+        "time_crystal": 0,
+        "karma_shard": 3,
+        "void_essence": 0,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      }
+    },
+    {
+      "anchorId": "ANCHOR-03",
+      "ok": true,
+      "errorCode": null,
+      "formalCost": null,
+      "copperDiff": 0,
+      "v13CurrencyDiffs": {
+        "dao_origin": 120,
+        "primal_source": 2,
+        "time_crystal": 0,
+        "karma_shard": 0,
+        "void_essence": 5,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      }
+    },
+    {
+      "anchorId": "ANCHOR-04",
+      "ok": true,
+      "errorCode": null,
+      "formalCost": null,
+      "copperDiff": 0,
+      "v13CurrencyDiffs": {
+        "dao_origin": 200,
+        "primal_source": 3,
+        "time_crystal": 4,
+        "karma_shard": 3,
+        "void_essence": 4,
+        "true_self_mark": 0,
+        "world_heart": 0,
+        "transcend_mark": 0
+      }
+    }
+  ],
+  "d124ReserveNegativeControl": {
+    "reserveActiveBefore": true,
+    "rejected": true,
+    "errorCode": "TX_ERR_INVALID_ORIGINAL_STATE"
+  },
+  "d173IllegalEternalLongevity": {
+    "endingId": "eternal_longevity",
+    "eligible": false,
+    "checks": [
+      {
+        "code": "E01",
+        "satisfied": false,
+        "reason": "E01: Must complete transcend_all_worlds true ending"
+      },
+      {
+        "code": "E02",
+        "satisfied": false,
+        "reason": "E02: Must complete all 8 hidden maps core quests (XIII-H01..H08)"
+      },
+      {
+        "code": "E03",
+        "satisfied": false,
+        "reason": "E03: Must complete Three Emperors Dao-Intent legacy"
+      },
+      {
+        "code": "E04",
+        "satisfied": false,
+        "reason": "E04: Must complete all 7 causal branches"
+      },
+      {
+        "code": "E05",
+        "satisfied": false,
+        "reason": "E05: Must complete all 6 base True Self trials (问道 difficulty)"
+      },
+      {
+        "code": "E06",
+        "satisfied": false,
+        "reason": "E06: Must complete all 9 Dao base trials"
+      },
+      {
+        "code": "E07",
+        "satisfied": false,
+        "reason": "E07: Must reach L2+ on all 13 Legacy Steles"
+      },
+      {
+        "code": "E08",
+        "satisfied": false,
+        "reason": "E08: Must complete Primal Core research"
+      },
+      {
+        "code": "E09",
+        "satisfied": false,
+        "reason": "E09: Must formally complete at least 1 reconstructed world (WS5)"
+      },
+      {
+        "code": "E10",
+        "satisfied": false,
+        "reason": "E10: Must be explicitly selected by player"
+      }
+    ],
+    "blockedReasons": [
+      "E01: E01: Must complete transcend_all_worlds true ending",
+      "E02: E02: Must complete all 8 hidden maps core quests (XIII-H01..H08)",
+      "E03: E03: Must complete Three Emperors Dao-Intent legacy",
+      "E04: E04: Must complete all 7 causal branches",
+      "E05: E05: Must complete all 6 base True Self trials (问道 difficulty)",
+      "E06: E06: Must complete all 9 Dao base trials",
+      "E07: E07: Must reach L2+ on all 13 Legacy Steles",
+      "E08: E08: Must complete Primal Core research",
+      "E09: E09: Must formally complete at least 1 reconstructed world (WS5)",
+      "E10: E10: Must be explicitly selected by player"
+    ]
+  },
+  "combatMatrices": {
+    "matrix2562": {
+      "total": 2562,
+      "finiteSafe": 2562,
+      "phaseSkipped": 0
+    },
+    "hidden144": {
+      "total": 144,
+      "finiteSafeNoSkip": 144
+    },
+    "worldBoss108": {
+      "total": 108,
+      "hpPlus15Inversions": 3
+    },
+    "fb01Builds24": {
+      "total": 24,
+      "allVictoryAndP5": true,
+      "g6AllWithin420To660": true,
+      "g6Builds": [
+        {
+          "buildTier": "G6",
+          "presetId": "BP-01",
+          "victory": true,
+          "ttkSec": 614,
+          "p5Reached": true,
+          "withinG6Band420To660": true
+        },
+        {
+          "buildTier": "G6",
+          "presetId": "BP-02",
+          "victory": true,
+          "ttkSec": 619,
+          "p5Reached": true,
+          "withinG6Band420To660": true
+        },
+        {
+          "buildTier": "G6",
+          "presetId": "BP-03",
+          "victory": true,
+          "ttkSec": 567,
+          "p5Reached": true,
+          "withinG6Band420To660": true
+        },
+        {
+          "buildTier": "G6",
+          "presetId": "BP-04",
+          "victory": true,
+          "ttkSec": 543,
+          "p5Reached": true,
+          "withinG6Band420To660": true
+        },
+        {
+          "buildTier": "G6",
+          "presetId": "BP-05",
+          "victory": true,
+          "ttkSec": 559,
+          "p5Reached": true,
+          "withinG6Band420To660": true
+        },
+        {
+          "buildTier": "G6",
+          "presetId": "BP-06",
+          "victory": true,
+          "ttkSec": 567,
+          "p5Reached": true,
+          "withinG6Band420To660": true
+        }
+      ],
+      "details": [
+        {
+          "buildTier": "G6",
+          "presetId": "BP-01",
+          "victory": true,
+          "ttkSec": 614,
+          "p5Reached": true,
+          "withinG6Band420To660": true
+        },
+        {
+          "buildTier": "G7_ISOLATED",
+          "presetId": "BP-01",
+          "victory": true,
+          "ttkSec": 197,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "POST_CONTENT09_G7",
+          "presetId": "BP-01",
+          "victory": true,
+          "ttkSec": 226,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "POST_CONTENT10_G7",
+          "presetId": "BP-01",
+          "victory": true,
+          "ttkSec": 197,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "G6",
+          "presetId": "BP-02",
+          "victory": true,
+          "ttkSec": 619,
+          "p5Reached": true,
+          "withinG6Band420To660": true
+        },
+        {
+          "buildTier": "G7_ISOLATED",
+          "presetId": "BP-02",
+          "victory": true,
+          "ttkSec": 204,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "POST_CONTENT09_G7",
+          "presetId": "BP-02",
+          "victory": true,
+          "ttkSec": 231,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "POST_CONTENT10_G7",
+          "presetId": "BP-02",
+          "victory": true,
+          "ttkSec": 204,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "G6",
+          "presetId": "BP-03",
+          "victory": true,
+          "ttkSec": 567,
+          "p5Reached": true,
+          "withinG6Band420To660": true
+        },
+        {
+          "buildTier": "G7_ISOLATED",
+          "presetId": "BP-03",
+          "victory": true,
+          "ttkSec": 190,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "POST_CONTENT09_G7",
+          "presetId": "BP-03",
+          "victory": true,
+          "ttkSec": 216,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "POST_CONTENT10_G7",
+          "presetId": "BP-03",
+          "victory": true,
+          "ttkSec": 190,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "G6",
+          "presetId": "BP-04",
+          "victory": true,
+          "ttkSec": 543,
+          "p5Reached": true,
+          "withinG6Band420To660": true
+        },
+        {
+          "buildTier": "G7_ISOLATED",
+          "presetId": "BP-04",
+          "victory": true,
+          "ttkSec": 183,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "POST_CONTENT09_G7",
+          "presetId": "BP-04",
+          "victory": true,
+          "ttkSec": 210,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "POST_CONTENT10_G7",
+          "presetId": "BP-04",
+          "victory": true,
+          "ttkSec": 183,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "G6",
+          "presetId": "BP-05",
+          "victory": true,
+          "ttkSec": 559,
+          "p5Reached": true,
+          "withinG6Band420To660": true
+        },
+        {
+          "buildTier": "G7_ISOLATED",
+          "presetId": "BP-05",
+          "victory": true,
+          "ttkSec": 183,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "POST_CONTENT09_G7",
+          "presetId": "BP-05",
+          "victory": true,
+          "ttkSec": 211,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "POST_CONTENT10_G7",
+          "presetId": "BP-05",
+          "victory": true,
+          "ttkSec": 183,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "G6",
+          "presetId": "BP-06",
+          "victory": true,
+          "ttkSec": 567,
+          "p5Reached": true,
+          "withinG6Band420To660": true
+        },
+        {
+          "buildTier": "G7_ISOLATED",
+          "presetId": "BP-06",
+          "victory": true,
+          "ttkSec": 186,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "POST_CONTENT09_G7",
+          "presetId": "BP-06",
+          "victory": true,
+          "ttkSec": 212,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        },
+        {
+          "buildTier": "POST_CONTENT10_G7",
+          "presetId": "BP-06",
+          "victory": true,
+          "ttkSec": 186,
+          "p5Reached": true,
+          "withinG6Band420To660": null
+        }
+      ]
+    }
+  },
+  "b33b34ThreeBaseline": {
+    "rounds": 10,
+    "allPassed": false,
+    "summaryByBaseline": {
+      "main": {
+        "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+        "rounds": 10,
+        "b33AllPassed": false,
+        "b34AllPassed": false,
+        "b33InternalMedianMs": 1614.9907,
+        "b33InternalP95Ms": 2727.3237,
+        "b34InternalMedianMs": 300.7899,
+        "b34InternalP95Ms": 423.2951
+      },
+      "parent": {
+        "commit": "46e6e2377e991428ad993dec518c0a1a49527092",
+        "rounds": 10,
+        "b33AllPassed": false,
+        "b34AllPassed": false,
+        "b33InternalMedianMs": 1526.2973,
+        "b33InternalP95Ms": 2033.5735,
+        "b34InternalMedianMs": 338.837,
+        "b34InternalP95Ms": 672.579
+      },
+      "current": {
+        "commit": "WORKTREE_HEAD",
+        "rounds": 10,
+        "b33AllPassed": false,
+        "b34AllPassed": false,
+        "b33InternalMedianMs": 1241.5777,
+        "b33InternalP95Ms": 2048.7025,
+        "b34InternalMedianMs": 229.737,
+        "b34InternalP95Ms": 563.6994
+      }
+    },
+    "roundRows": [
+      {
+        "round": 1,
+        "baseline": "main",
+        "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 8169.208,
+          "internalTotalMs": 1820.9429,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 11.6454,
+              "nsPerOp": 1164.54,
+              "heapDeltaBytes": -8650552
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 23.9238,
+              "nsPerOp": 2392.38,
+              "heapDeltaBytes": 1883368
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 2.4524,
+              "nsPerOp": 245.24,
+              "heapDeltaBytes": 3809504
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 9.4263,
+              "nsPerOp": 942.63,
+              "heapDeltaBytes": 13775872
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 993.0349,
+              "nsPerOp": 993034.9,
+              "heapDeltaBytes": 25923032
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 780.4601,
+              "nsPerOp": 780460.1,
+              "heapDeltaBytes": -1057976
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 2155.561,
+          "internalTotalMs": 339.8567,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 34.0021,
+              "nsPerOp": 3400.21
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 14.0199,
+              "nsPerOp": 14019900
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 291.8347,
+              "nsPerOp": 2918347
+            }
+          ]
+        }
+      },
+      {
+        "round": 1,
+        "baseline": "parent",
+        "commit": "46e6e2377e991428ad993dec518c0a1a49527092",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 24118.258,
+          "internalTotalMs": 1954.825,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 29.9873,
+              "nsPerOp": 2998.73,
+              "heapDeltaBytes": -8495456
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 32.2625,
+              "nsPerOp": 3226.25,
+              "heapDeltaBytes": 20436520
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 3.0762,
+              "nsPerOp": 307.62,
+              "heapDeltaBytes": 3947152
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 18.2222,
+              "nsPerOp": 1822.22,
+              "heapDeltaBytes": 13170928
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 1871.2768,
+              "nsPerOp": 1871276.8,
+              "heapDeltaBytes": -51182832
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 49135.442,
+          "internalTotalMs": 320.9655,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 67.6271,
+              "nsPerOp": 6762.71
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 7.2407,
+              "nsPerOp": 7240700
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 246.0977,
+              "nsPerOp": 2460977
+            }
+          ]
+        }
+      },
+      {
+        "round": 1,
+        "baseline": "current",
+        "commit": "WORKTREE_HEAD",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 5694.675,
+          "internalTotalMs": 1220.0932,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 8.9159,
+              "nsPerOp": 891.59,
+              "heapDeltaBytes": 12747112
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 14.9911,
+              "nsPerOp": 1499.11,
+              "heapDeltaBytes": 14758312
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 2.4914,
+              "nsPerOp": 249.14,
+              "heapDeltaBytes": 3794504
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 24.3345,
+              "nsPerOp": 2433.45,
+              "heapDeltaBytes": 13216192
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 633.6069,
+              "nsPerOp": 633606.9,
+              "heapDeltaBytes": 37184080
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 535.7534,
+              "nsPerOp": 535753.4,
+              "heapDeltaBytes": 22225664
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 6284.974,
+          "internalTotalMs": 563.6994,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 21.856,
+              "nsPerOp": 2185.6
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 9.9497,
+              "nsPerOp": 9949700
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 531.8937,
+              "nsPerOp": 5318937
+            }
+          ]
+        }
+      },
+      {
+        "round": 2,
+        "baseline": "parent",
+        "commit": "46e6e2377e991428ad993dec518c0a1a49527092",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 51808.495,
+          "internalTotalMs": 1803.7363,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 13.8215,
+              "nsPerOp": 1382.15,
+              "heapDeltaBytes": 13059432
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 27.2408,
+              "nsPerOp": 2724.08,
+              "heapDeltaBytes": -7529576
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 3.2044,
+              "nsPerOp": 320.44,
+              "heapDeltaBytes": 3789760
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 14.8336,
+              "nsPerOp": 1483.36,
+              "heapDeltaBytes": 12784992
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 1744.636,
+              "nsPerOp": 1744636,
+              "heapDeltaBytes": 21204760
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 8260.874,
+          "internalTotalMs": 672.579,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 46.37,
+              "nsPerOp": 4637
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 33.5686,
+              "nsPerOp": 33568600
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 592.6404,
+              "nsPerOp": 5926404
+            }
+          ]
+        }
+      },
+      {
+        "round": 2,
+        "baseline": "current",
+        "commit": "WORKTREE_HEAD",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 4916.052,
+          "internalTotalMs": 211.4095,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 211.4095,
+              "nsPerOp": 21140.95,
+              "heapDeltaBytes": -11199928
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 4080.271,
+          "internalTotalMs": 235.9833,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 18.3215,
+              "nsPerOp": 1832.15
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 6.8803,
+              "nsPerOp": 6880300
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 210.7815,
+              "nsPerOp": 2107815
+            }
+          ]
+        }
+      },
+      {
+        "round": 2,
+        "baseline": "main",
+        "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 4587.753,
+          "internalTotalMs": 2293.9997,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 54.521,
+              "nsPerOp": 5452.1,
+              "heapDeltaBytes": -2439720
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 26.126,
+              "nsPerOp": 2612.6,
+              "heapDeltaBytes": 17360176
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 2.0849,
+              "nsPerOp": 208.49,
+              "heapDeltaBytes": 3772312
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 12.0659,
+              "nsPerOp": 1206.59,
+              "heapDeltaBytes": -19124680
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 1410.5977,
+              "nsPerOp": 1410597.7,
+              "heapDeltaBytes": 2264728
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 788.6042,
+              "nsPerOp": 788604.2,
+              "heapDeltaBytes": 21914232
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 3189.673,
+          "internalTotalMs": 423.2951,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 24.8639,
+              "nsPerOp": 2486.39
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 7.6682,
+              "nsPerOp": 7668200
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 390.763,
+              "nsPerOp": 3907630
+            }
+          ]
+        }
+      },
+      {
+        "round": 3,
+        "baseline": "current",
+        "commit": "WORKTREE_HEAD",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 6841.527,
+          "internalTotalMs": 1280.9792,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 17.5772,
+              "nsPerOp": 1757.72,
+              "heapDeltaBytes": 12517752
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 25.0546,
+              "nsPerOp": 2505.46,
+              "heapDeltaBytes": 21453440
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 11.0331,
+              "nsPerOp": 1103.31,
+              "heapDeltaBytes": 3782328
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 18.6829,
+              "nsPerOp": 1868.29,
+              "heapDeltaBytes": 12551064
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 690.4122,
+              "nsPerOp": 690412.2,
+              "heapDeltaBytes": 28177448
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 518.2192,
+              "nsPerOp": 518219.2,
+              "heapDeltaBytes": 22325128
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 5002.381,
+          "internalTotalMs": 241.2755,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 28.0227,
+              "nsPerOp": 2802.27
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 10.9987,
+              "nsPerOp": 10998700
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 202.2541,
+              "nsPerOp": 2022541
+            }
+          ]
+        }
+      },
+      {
+        "round": 3,
+        "baseline": "main",
+        "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 3612.711,
+          "internalTotalMs": 1744.712,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 9.1592,
+              "nsPerOp": 915.92,
+              "heapDeltaBytes": 12697688
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 72.9529,
+              "nsPerOp": 7295.29,
+              "heapDeltaBytes": 13424408
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 7.1838,
+              "nsPerOp": 718.38,
+              "heapDeltaBytes": -23192304
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 15.2274,
+              "nsPerOp": 1522.74,
+              "heapDeltaBytes": 16925912
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 1640.1887,
+              "nsPerOp": 1640188.7,
+              "heapDeltaBytes": -6750600
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 1416.691,
+          "internalTotalMs": 257.638,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 39.4562,
+              "nsPerOp": 3945.62
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 7.3049,
+              "nsPerOp": 7304900
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 210.8769,
+              "nsPerOp": 2108769
+            }
+          ]
+        }
+      },
+      {
+        "round": 3,
+        "baseline": "parent",
+        "commit": "46e6e2377e991428ad993dec518c0a1a49527092",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 4482.077,
+          "internalTotalMs": 1812.4278,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 10.1949,
+              "nsPerOp": 1019.49,
+              "heapDeltaBytes": 12638280
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 40.6519,
+              "nsPerOp": 4065.19,
+              "heapDeltaBytes": -7790904
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 2.0184,
+              "nsPerOp": 201.84,
+              "heapDeltaBytes": 3780440
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 9.419,
+              "nsPerOp": 941.9,
+              "heapDeltaBytes": 12557352
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 922.3954,
+              "nsPerOp": 922395.4,
+              "heapDeltaBytes": 26373544
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 827.7482,
+              "nsPerOp": 827748.2,
+              "heapDeltaBytes": -11487968
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 2326.61,
+          "internalTotalMs": 572.7203,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 111.485,
+              "nsPerOp": 11148.5
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 15.3708,
+              "nsPerOp": 15370800
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 445.8645,
+              "nsPerOp": 4458645
+            }
+          ]
+        }
+      },
+      {
+        "round": 4,
+        "baseline": "main",
+        "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 3787.222,
+          "internalTotalMs": 1299.3287,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 10.7674,
+              "nsPerOp": 1076.74,
+              "heapDeltaBytes": 12838160
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 40.0418,
+              "nsPerOp": 4004.18,
+              "heapDeltaBytes": -18586400
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 1.8937,
+              "nsPerOp": 189.37,
+              "heapDeltaBytes": 3773560
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 6.0346,
+              "nsPerOp": 603.46,
+              "heapDeltaBytes": 13097872
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 607.9403,
+              "nsPerOp": 607940.3,
+              "heapDeltaBytes": -6717200
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 632.6509,
+              "nsPerOp": 632650.9,
+              "heapDeltaBytes": -12109752
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 2853.199,
+          "internalTotalMs": 325.3258,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 38.4373,
+              "nsPerOp": 3843.73
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 9.522,
+              "nsPerOp": 9522000
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 277.3665,
+              "nsPerOp": 2773665
+            }
+          ]
+        }
+      },
+      {
+        "round": 4,
+        "baseline": "parent",
+        "commit": "46e6e2377e991428ad993dec518c0a1a49527092",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 3435.497,
+          "internalTotalMs": 2033.5735,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 10.397,
+              "nsPerOp": 1039.7,
+              "heapDeltaBytes": 13004856
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 51.0205,
+              "nsPerOp": 5102.05,
+              "heapDeltaBytes": 2205960
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 3.4682,
+              "nsPerOp": 346.82,
+              "heapDeltaBytes": 3789792
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 7.5334,
+              "nsPerOp": 753.34,
+              "heapDeltaBytes": -17976200
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 813.712,
+              "nsPerOp": 813712,
+              "heapDeltaBytes": -4057264
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 1147.4424,
+              "nsPerOp": 1147442.4,
+              "heapDeltaBytes": 24061584
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 2076.253,
+          "internalTotalMs": 210.263,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 17.4056,
+              "nsPerOp": 1740.56
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 16.4509,
+              "nsPerOp": 16450900
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 176.4065,
+              "nsPerOp": 1764065
+            }
+          ]
+        }
+      },
+      {
+        "round": 4,
+        "baseline": "current",
+        "commit": "WORKTREE_HEAD",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 6089.276,
+          "internalTotalMs": 982.1684,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 6.4387,
+              "nsPerOp": 643.87,
+              "heapDeltaBytes": 13010040
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 13.7179,
+              "nsPerOp": 1371.79,
+              "heapDeltaBytes": 18445544
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 2.542,
+              "nsPerOp": 254.2,
+              "heapDeltaBytes": 3775320
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 11.8679,
+              "nsPerOp": 1186.79,
+              "heapDeltaBytes": 12958440
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 492.7497,
+              "nsPerOp": 492749.7,
+              "heapDeltaBytes": 28017224
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 454.8522,
+              "nsPerOp": 454852.2,
+              "heapDeltaBytes": 21852168
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 4664.448,
+          "internalTotalMs": 207.009,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 19.6717,
+              "nsPerOp": 1967.17
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 9.2061,
+              "nsPerOp": 9206100
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 178.1312,
+              "nsPerOp": 1781312
+            }
+          ]
+        }
+      },
+      {
+        "round": 5,
+        "baseline": "parent",
+        "commit": "46e6e2377e991428ad993dec518c0a1a49527092",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 2832.988,
+          "internalTotalMs": 1595.2975,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 19.3712,
+              "nsPerOp": 1937.12,
+              "heapDeltaBytes": -7077048
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 12.6989,
+              "nsPerOp": 1269.89,
+              "heapDeltaBytes": 19298784
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 1.866,
+              "nsPerOp": 186.6,
+              "heapDeltaBytes": 3772368
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 61.8606,
+              "nsPerOp": 6186.06,
+              "heapDeltaBytes": -18094640
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 712.4947,
+              "nsPerOp": 712494.7,
+              "heapDeltaBytes": 407464
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 787.0061,
+              "nsPerOp": 787006.1,
+              "heapDeltaBytes": 21931808
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 2170.416,
+          "internalTotalMs": 207.389,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 19.3603,
+              "nsPerOp": 1936.03
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 5.3034,
+              "nsPerOp": 5303400
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 182.7253,
+              "nsPerOp": 1827253
+            }
+          ]
+        }
+      },
+      {
+        "round": 5,
+        "baseline": "current",
+        "commit": "WORKTREE_HEAD",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 5943.804,
+          "internalTotalMs": 1648.6761,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 16.2385,
+              "nsPerOp": 1623.85,
+              "heapDeltaBytes": -44163656
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 12.8824,
+              "nsPerOp": 1288.24,
+              "heapDeltaBytes": 24366560
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 3.6966,
+              "nsPerOp": 369.66,
+              "heapDeltaBytes": 3789856
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 10.8547,
+              "nsPerOp": 1085.47,
+              "heapDeltaBytes": 12796128
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 670.1345,
+              "nsPerOp": 670134.5,
+              "heapDeltaBytes": -54196208
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 934.8694,
+              "nsPerOp": 934869.4,
+              "heapDeltaBytes": 22448704
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 8269.559,
+          "internalTotalMs": 190.1192,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 28.0203,
+              "nsPerOp": 2802.03
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 8.5488,
+              "nsPerOp": 8548800
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 153.5501,
+              "nsPerOp": 1535501
+            }
+          ]
+        }
+      },
+      {
+        "round": 5,
+        "baseline": "main",
+        "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 4105.372,
+          "internalTotalMs": 130.7903,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 130.7903,
+              "nsPerOp": 13079.03,
+              "heapDeltaBytes": 15989272
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 1465.501,
+          "internalTotalMs": 363.1965,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 17.4872,
+              "nsPerOp": 1748.72
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 6.4959,
+              "nsPerOp": 6495900
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 133.1438,
+              "nsPerOp": 1331438
+            },
+            {
+              "benchId": "PERF-3PETS-CATCHUP-50X",
+              "phase": "catchup_all_pets",
+              "iterations": 50,
+              "elapsedMs": 190.4981,
+              "nsPerOp": 3809962
+            },
+            {
+              "benchId": "PERF-MAX-SAFE-LEVEL-10X",
+              "phase": "batch_settlement_solve",
+              "iterations": 10,
+              "elapsedMs": 15.5715,
+              "nsPerOp": 1557150
+            }
+          ]
+        }
+      },
+      {
+        "round": 6,
+        "baseline": "current",
+        "commit": "WORKTREE_HEAD",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 6036.461,
+          "internalTotalMs": 1049.9836,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 6.3027,
+              "nsPerOp": 630.27,
+              "heapDeltaBytes": 12908208
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 99.3351,
+              "nsPerOp": 9933.51,
+              "heapDeltaBytes": -22675048
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 1.9553,
+              "nsPerOp": 195.53,
+              "heapDeltaBytes": 3811704
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 4.5627,
+              "nsPerOp": 456.27,
+              "heapDeltaBytes": 13578288
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 443.0316,
+              "nsPerOp": 443031.6,
+              "heapDeltaBytes": 29072968
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 494.7962,
+              "nsPerOp": 494796.2,
+              "heapDeltaBytes": -44242936
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 4441.955,
+          "internalTotalMs": 184.621,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 21.2386,
+              "nsPerOp": 2123.86
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 7.1981,
+              "nsPerOp": 7198100
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 156.1843,
+              "nsPerOp": 1561843
+            }
+          ]
+        }
+      },
+      {
+        "round": 6,
+        "baseline": "main",
+        "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 3503.873,
+          "internalTotalMs": 1940.1468,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 38.1611,
+              "nsPerOp": 3816.11,
+              "heapDeltaBytes": 12128080
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 64.9068,
+              "nsPerOp": 6490.68,
+              "heapDeltaBytes": -8799192
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 1.904,
+              "nsPerOp": 190.4,
+              "heapDeltaBytes": 3772448
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 7.0004,
+              "nsPerOp": 700.04,
+              "heapDeltaBytes": 12541072
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 907.7661,
+              "nsPerOp": 907766.1,
+              "heapDeltaBytes": -468376
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 920.4084,
+              "nsPerOp": 920408.4,
+              "heapDeltaBytes": -12696544
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 1063.192,
+          "internalTotalMs": 195.2198,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 16.0624,
+              "nsPerOp": 1606.24
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 6.5263,
+              "nsPerOp": 6526300
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 172.6311,
+              "nsPerOp": 1726311
+            }
+          ]
+        }
+      },
+      {
+        "round": 6,
+        "baseline": "parent",
+        "commit": "46e6e2377e991428ad993dec518c0a1a49527092",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 5061.836,
+          "internalTotalMs": 1457.297,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 27.0907,
+              "nsPerOp": 2709.07,
+              "heapDeltaBytes": 12736848
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 30.1641,
+              "nsPerOp": 3016.41,
+              "heapDeltaBytes": 4221520
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 3.6431,
+              "nsPerOp": 364.31,
+              "heapDeltaBytes": 3929776
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 10.2067,
+              "nsPerOp": 1020.67,
+              "heapDeltaBytes": -18457728
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 847.1048,
+              "nsPerOp": 847104.8,
+              "heapDeltaBytes": -6572200
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 539.0876,
+              "nsPerOp": 539087.6,
+              "heapDeltaBytes": 22532552
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 3936.701,
+          "internalTotalMs": 445.7129,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 38.1508,
+              "nsPerOp": 3815.08
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 13.6565,
+              "nsPerOp": 13656500
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 393.9056,
+              "nsPerOp": 3939056
+            }
+          ]
+        }
+      },
+      {
+        "round": 7,
+        "baseline": "main",
+        "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 10193.432,
+          "internalTotalMs": 2727.3237,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 51.0615,
+              "nsPerOp": 5106.15,
+              "heapDeltaBytes": 13829728
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 124.9493,
+              "nsPerOp": 12494.93,
+              "heapDeltaBytes": -15552232
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 2.0098,
+              "nsPerOp": 200.98,
+              "heapDeltaBytes": 3829200
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 14.41,
+              "nsPerOp": 1441,
+              "heapDeltaBytes": 13742632
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 2534.8931,
+              "nsPerOp": 2534893.1,
+              "heapDeltaBytes": -6283504
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 3546.095,
+          "internalTotalMs": 146.2755,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 146.2755,
+              "nsPerOp": 14627.55
+            }
+          ]
+        }
+      },
+      {
+        "round": 7,
+        "baseline": "parent",
+        "commit": "46e6e2377e991428ad993dec518c0a1a49527092",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 11982.11,
+          "internalTotalMs": 288.4175,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 288.4175,
+              "nsPerOp": 28841.75,
+              "heapDeltaBytes": -2377568
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 9084.596,
+          "internalTotalMs": 480.1695,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 26.1817,
+              "nsPerOp": 2618.17
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 11.9044,
+              "nsPerOp": 11904400
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 442.0834,
+              "nsPerOp": 4420834
+            }
+          ]
+        }
+      },
+      {
+        "round": 7,
+        "baseline": "current",
+        "commit": "WORKTREE_HEAD",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 6965.717,
+          "internalTotalMs": 2048.7025,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 38.9288,
+              "nsPerOp": 3892.88,
+              "heapDeltaBytes": -10471808
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 65.9152,
+              "nsPerOp": 6591.52,
+              "heapDeltaBytes": -10752336
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 2.2347,
+              "nsPerOp": 223.47,
+              "heapDeltaBytes": 3772528
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 29.774,
+              "nsPerOp": 2977.4,
+              "heapDeltaBytes": 20562904
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 1911.8498,
+              "nsPerOp": 1911849.8,
+              "heapDeltaBytes": 27242224
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 4912.792,
+          "internalTotalMs": 223.4906,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 17.8143,
+              "nsPerOp": 1781.43
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 11.8995,
+              "nsPerOp": 11899500
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 193.7768,
+              "nsPerOp": 1937768
+            }
+          ]
+        }
+      },
+      {
+        "round": 8,
+        "baseline": "parent",
+        "commit": "46e6e2377e991428ad993dec518c0a1a49527092",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 4581.369,
+          "internalTotalMs": 1208.1908,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 14.7431,
+              "nsPerOp": 1474.31,
+              "heapDeltaBytes": 12637872
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 76.0775,
+              "nsPerOp": 7607.75,
+              "heapDeltaBytes": -17388520
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 2.038,
+              "nsPerOp": 203.8,
+              "heapDeltaBytes": 3824520
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 5.1489,
+              "nsPerOp": 514.89,
+              "heapDeltaBytes": 13130472
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 554.9408,
+              "nsPerOp": 554940.8,
+              "heapDeltaBytes": -6106472
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 555.2425,
+              "nsPerOp": 555242.5,
+              "heapDeltaBytes": -11684680
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 30625.757,
+          "internalTotalMs": 309.4773,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 104.132,
+              "nsPerOp": 10413.2
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 205.3453,
+              "nsPerOp": 205345300
+            }
+          ]
+        }
+      },
+      {
+        "round": 8,
+        "baseline": "current",
+        "commit": "WORKTREE_HEAD",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 9817.532,
+          "internalTotalMs": 951.5917,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 10.1327,
+              "nsPerOp": 1013.27,
+              "heapDeltaBytes": -8943912
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 16.5484,
+              "nsPerOp": 1654.84,
+              "heapDeltaBytes": -3134136
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 4.6041,
+              "nsPerOp": 460.41,
+              "heapDeltaBytes": -15480304
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 4.9298,
+              "nsPerOp": 492.98,
+              "heapDeltaBytes": 12990040
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 461.2254,
+              "nsPerOp": 461225.4,
+              "heapDeltaBytes": 26910168
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 454.1513,
+              "nsPerOp": 454151.3,
+              "heapDeltaBytes": 21517176
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 4217.882,
+          "internalTotalMs": 194.8278,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 14.9058,
+              "nsPerOp": 1490.58
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 14.4989,
+              "nsPerOp": 14498900
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 165.4231,
+              "nsPerOp": 1654231
+            }
+          ]
+        }
+      },
+      {
+        "round": 8,
+        "baseline": "main",
+        "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 3202.912,
+          "internalTotalMs": 1485.2695,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 9.5091,
+              "nsPerOp": 950.91,
+              "heapDeltaBytes": 12957240
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 18.883,
+              "nsPerOp": 1888.3,
+              "heapDeltaBytes": -851896
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 3.882,
+              "nsPerOp": 388.2,
+              "heapDeltaBytes": 3844872
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 15.4505,
+              "nsPerOp": 1545.05,
+              "heapDeltaBytes": -18215296
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 589.8159,
+              "nsPerOp": 589815.9,
+              "heapDeltaBytes": 28819904
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 847.729,
+              "nsPerOp": 847729,
+              "heapDeltaBytes": -11288280
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 1420.678,
+          "internalTotalMs": 305.5974,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 21.8126,
+              "nsPerOp": 2181.26
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 7.4492,
+              "nsPerOp": 7449200
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 137.0848,
+              "nsPerOp": 1370848
+            },
+            {
+              "benchId": "PERF-3PETS-CATCHUP-50X",
+              "phase": "catchup_all_pets",
+              "iterations": 50,
+              "elapsedMs": 130.461,
+              "nsPerOp": 2609220
+            },
+            {
+              "benchId": "PERF-MAX-SAFE-LEVEL-10X",
+              "phase": "batch_settlement_solve",
+              "iterations": 10,
+              "elapsedMs": 8.7898,
+              "nsPerOp": 878980
+            }
+          ]
+        }
+      },
+      {
+        "round": 9,
+        "baseline": "current",
+        "commit": "WORKTREE_HEAD",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 5087.5,
+          "internalTotalMs": 1737.5725,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 32.4411,
+              "nsPerOp": 3244.11,
+              "heapDeltaBytes": -24811232
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 10.674,
+              "nsPerOp": 1067.4,
+              "heapDeltaBytes": 23496016
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 2.2572,
+              "nsPerOp": 225.72,
+              "heapDeltaBytes": 3862024
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 7.5191,
+              "nsPerOp": 751.91,
+              "heapDeltaBytes": 12871976
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 1145.6795,
+              "nsPerOp": 1145679.5,
+              "heapDeltaBytes": -39558112
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 539.0016,
+              "nsPerOp": 539001.6,
+              "heapDeltaBytes": 22533800
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 12517.077,
+          "internalTotalMs": 259.5701,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 25.7585,
+              "nsPerOp": 2575.85
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 7.5548,
+              "nsPerOp": 7554800
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 226.2568,
+              "nsPerOp": 2262568
+            }
+          ]
+        }
+      },
+      {
+        "round": 9,
+        "baseline": "main",
+        "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 2808.244,
+          "internalTotalMs": 1074.4994,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 8.1327,
+              "nsPerOp": 813.27,
+              "heapDeltaBytes": 12780704
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 14.1967,
+              "nsPerOp": 1419.67,
+              "heapDeltaBytes": -1057376
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 1.8552,
+              "nsPerOp": 185.52,
+              "heapDeltaBytes": 3800128
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 5.4132,
+              "nsPerOp": 541.32,
+              "heapDeltaBytes": 13071840
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 460.4833,
+              "nsPerOp": 460483.3,
+              "heapDeltaBytes": 26922864
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 584.4183,
+              "nsPerOp": 584418.3,
+              "heapDeltaBytes": -11772392
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 1165.389,
+          "internalTotalMs": 200.7426,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 16.1055,
+              "nsPerOp": 1610.55
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 9.5363,
+              "nsPerOp": 9536300
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 175.1008,
+              "nsPerOp": 1751008
+            }
+          ]
+        }
+      },
+      {
+        "round": 9,
+        "baseline": "parent",
+        "commit": "46e6e2377e991428ad993dec518c0a1a49527092",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 4778.792,
+          "internalTotalMs": 931.8604,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 5.9259,
+              "nsPerOp": 592.59,
+              "heapDeltaBytes": 12905264
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 9.9533,
+              "nsPerOp": 995.33,
+              "heapDeltaBytes": -6939672
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 1.9039,
+              "nsPerOp": 190.39,
+              "heapDeltaBytes": 3786176
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 9.0165,
+              "nsPerOp": 901.65,
+              "heapDeltaBytes": 12936240
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 417.1536,
+              "nsPerOp": 417153.6,
+              "heapDeltaBytes": 28668328
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 487.9072,
+              "nsPerOp": 487907.2,
+              "heapDeltaBytes": -11211936
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 3672.634,
+          "internalTotalMs": 356.7084,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 20.9969,
+              "nsPerOp": 2099.69
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 8.5172,
+              "nsPerOp": 8517200
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 132.8436,
+              "nsPerOp": 1328436
+            },
+            {
+              "benchId": "PERF-3PETS-CATCHUP-50X",
+              "phase": "catchup_all_pets",
+              "iterations": 50,
+              "elapsedMs": 179.1902,
+              "nsPerOp": 3583804
+            },
+            {
+              "benchId": "PERF-MAX-SAFE-LEVEL-10X",
+              "phase": "batch_settlement_solve",
+              "iterations": 10,
+              "elapsedMs": 15.1605,
+              "nsPerOp": 1516050
+            }
+          ]
+        }
+      },
+      {
+        "round": 10,
+        "baseline": "main",
+        "commit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 20717.218,
+          "internalTotalMs": 1071.9716,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 8.1338,
+              "nsPerOp": 813.38,
+              "heapDeltaBytes": 13528520
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 21.2036,
+              "nsPerOp": 2120.36,
+              "heapDeltaBytes": 4017144
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 3.472,
+              "nsPerOp": 347.2,
+              "heapDeltaBytes": 4339240
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 46.6821,
+              "nsPerOp": 4668.21,
+              "heapDeltaBytes": -18370568
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 498.5209,
+              "nsPerOp": 498520.9,
+              "heapDeltaBytes": -3920376
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 493.9592,
+              "nsPerOp": 493959.2,
+              "heapDeltaBytes": 20846096
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 3225.035,
+          "internalTotalMs": 295.9823,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 30.4025,
+              "nsPerOp": 3040.25
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 7.9967,
+              "nsPerOp": 7996700
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 257.5831,
+              "nsPerOp": 2575831
+            }
+          ]
+        }
+      },
+      {
+        "round": 10,
+        "baseline": "parent",
+        "commit": "46e6e2377e991428ad993dec518c0a1a49527092",
+        "b33": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 3578.909,
+          "internalTotalMs": 1183.0894,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 13.7503,
+              "nsPerOp": 1375.03,
+              "heapDeltaBytes": -7060120
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 8.684,
+              "nsPerOp": 868.4,
+              "heapDeltaBytes": 23273696
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 2.9267,
+              "nsPerOp": 292.67,
+              "heapDeltaBytes": 3858600
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 6.4435,
+              "nsPerOp": 644.35,
+              "heapDeltaBytes": -17142096
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 497.8693,
+              "nsPerOp": 497869.3,
+              "heapDeltaBytes": -6169664
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 653.4156,
+              "nsPerOp": 653415.6,
+              "heapDeltaBytes": 22691472
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 1,
+          "passed": false,
+          "wallMs": 2431.149,
+          "internalTotalMs": 220.6575,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 15.9639,
+              "nsPerOp": 1596.39
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 28.6753,
+              "nsPerOp": 28675300
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 176.0183,
+              "nsPerOp": 1760183
+            }
+          ]
+        }
+      },
+      {
+        "round": 10,
+        "baseline": "current",
+        "commit": "WORKTREE_HEAD",
+        "b33": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 3720.091,
+          "internalTotalMs": 1263.0621,
+          "benches": [
+            {
+              "benchId": "PERF-SINGLE-PET-10K",
+              "iterations": 10000,
+              "elapsedMs": 13.8353,
+              "nsPerOp": 1383.53,
+              "heapDeltaBytes": -7296568
+            },
+            {
+              "benchId": "PERF-THREE-PETS-10K",
+              "iterations": 10000,
+              "elapsedMs": 16.4312,
+              "nsPerOp": 1643.12,
+              "heapDeltaBytes": 22877392
+            },
+            {
+              "benchId": "PERF-LV41_7M-10K",
+              "iterations": 10000,
+              "elapsedMs": 3.7072,
+              "nsPerOp": 370.72,
+              "heapDeltaBytes": 4037096
+            },
+            {
+              "benchId": "PERF-NEAR_MAX_SAFE_INT-10K",
+              "iterations": 10000,
+              "elapsedMs": 8.3917,
+              "nsPerOp": 839.17,
+              "heapDeltaBytes": 13806904
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-NO-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 635.8381,
+              "nsPerOp": 635838.1,
+              "heapDeltaBytes": -46091480
+            },
+            {
+              "benchId": "PERF-DERIVED-STATS-WITH-PET-1K",
+              "iterations": 1000,
+              "elapsedMs": 584.8586,
+              "nsPerOp": 584858.6,
+              "heapDeltaBytes": 22364368
+            }
+          ]
+        },
+        "b34": {
+          "exitCode": 0,
+          "passed": true,
+          "wallMs": 2667.328,
+          "internalTotalMs": 319.2035,
+          "benches": [
+            {
+              "benchId": "PERF-RESOLVE-10K",
+              "phase": "reward_resolution",
+              "iterations": 10000,
+              "elapsedMs": 19.5864,
+              "nsPerOp": 1958.64
+            },
+            {
+              "benchId": "PERF-SINGLE-R29-SETTLE",
+              "phase": "batch_settlement_solve",
+              "iterations": 1,
+              "elapsedMs": 7.8389,
+              "nsPerOp": 7838900
+            },
+            {
+              "benchId": "PERF-BATCH-100X-BD10",
+              "phase": "batch_settlement_solve",
+              "iterations": 100,
+              "elapsedMs": 143.6219,
+              "nsPerOp": 1436219
+            },
+            {
+              "benchId": "PERF-3PETS-CATCHUP-50X",
+              "phase": "catchup_all_pets",
+              "iterations": 50,
+              "elapsedMs": 134.0468,
+              "nsPerOp": 2680936
+            },
+            {
+              "benchId": "PERF-MAX-SAFE-LEVEL-10X",
+              "phase": "batch_settlement_solve",
+              "iterations": 10,
+              "elapsedMs": 14.1095,
+              "nsPerOp": 1410950
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

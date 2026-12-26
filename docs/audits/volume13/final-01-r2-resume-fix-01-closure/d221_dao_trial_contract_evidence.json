@@ -1,0 +1,221 @@
+{
+  "designId": "D221",
+  "officialBossTotal": 61,
+  "d8GateMatrix": [
+    {
+      "daoLevel": 0,
+      "ok": false,
+      "errorCode": "ERR_V13_DAO_TRIAL_REQUIRES_D8"
+    },
+    {
+      "daoLevel": 1,
+      "ok": false,
+      "errorCode": "ERR_V13_DAO_TRIAL_REQUIRES_D8"
+    },
+    {
+      "daoLevel": 2,
+      "ok": false,
+      "errorCode": "ERR_V13_DAO_TRIAL_REQUIRES_D8"
+    },
+    {
+      "daoLevel": 3,
+      "ok": false,
+      "errorCode": "ERR_V13_DAO_TRIAL_REQUIRES_D8"
+    },
+    {
+      "daoLevel": 4,
+      "ok": false,
+      "errorCode": "ERR_V13_DAO_TRIAL_REQUIRES_D8"
+    },
+    {
+      "daoLevel": 5,
+      "ok": false,
+      "errorCode": "ERR_V13_DAO_TRIAL_REQUIRES_D8"
+    },
+    {
+      "daoLevel": 6,
+      "ok": false,
+      "errorCode": "ERR_V13_DAO_TRIAL_REQUIRES_D8"
+    },
+    {
+      "daoLevel": 7,
+      "ok": false,
+      "errorCode": "ERR_V13_DAO_TRIAL_REQUIRES_D8"
+    },
+    {
+      "daoLevel": 8,
+      "ok": true,
+      "errorCode": null
+    }
+  ],
+  "d0ToD7AllRejected": true,
+  "d8Accepted": true,
+  "daoMappingTable": [
+    {
+      "daoId": "DAO-01",
+      "designId": "DB01",
+      "runtimeBossId": "DT01",
+      "bossExistsInRegistry": true,
+      "firstClearDaoOrigin": 360,
+      "firstClearTranscendMark": 1,
+      "repeatClearDaoOrigin": 120
+    },
+    {
+      "daoId": "DAO-02",
+      "designId": "DB02",
+      "runtimeBossId": "DT02",
+      "bossExistsInRegistry": true,
+      "firstClearDaoOrigin": 360,
+      "firstClearTranscendMark": 1,
+      "repeatClearDaoOrigin": 120
+    },
+    {
+      "daoId": "DAO-03",
+      "designId": "DB03",
+      "runtimeBossId": "DT03",
+      "bossExistsInRegistry": true,
+      "firstClearDaoOrigin": 360,
+      "firstClearTranscendMark": 1,
+      "repeatClearDaoOrigin": 120
+    },
+    {
+      "daoId": "DAO-04",
+      "designId": "DB04",
+      "runtimeBossId": "DT04",
+      "bossExistsInRegistry": true,
+      "firstClearDaoOrigin": 360,
+      "firstClearTranscendMark": 1,
+      "repeatClearDaoOrigin": 120
+    },
+    {
+      "daoId": "DAO-05",
+      "designId": "DB05",
+      "runtimeBossId": "DT05",
+      "bossExistsInRegistry": true,
+      "firstClearDaoOrigin": 360,
+      "firstClearTranscendMark": 1,
+      "repeatClearDaoOrigin": 120
+    },
+    {
+      "daoId": "DAO-06",
+      "designId": "DB06",
+      "runtimeBossId": "DT06",
+      "bossExistsInRegistry": true,
+      "firstClearDaoOrigin": 360,
+      "firstClearTranscendMark": 1,
+      "repeatClearDaoOrigin": 120
+    },
+    {
+      "daoId": "DAO-07",
+      "designId": "DB07",
+      "runtimeBossId": "DT07",
+      "bossExistsInRegistry": true,
+      "firstClearDaoOrigin": 360,
+      "firstClearTranscendMark": 1,
+      "repeatClearDaoOrigin": 120
+    },
+    {
+      "daoId": "DAO-08",
+      "designId": "DB08",
+      "runtimeBossId": "DT08",
+      "bossExistsInRegistry": true,
+      "firstClearDaoOrigin": 360,
+      "firstClearTranscendMark": 1,
+      "repeatClearDaoOrigin": 120
+    },
+    {
+      "daoId": "DAO-09",
+      "designId": "DB09",
+      "runtimeBossId": "DT09",
+      "bossExistsInRegistry": true,
+      "firstClearDaoOrigin": 360,
+      "firstClearTranscendMark": 1,
+      "repeatClearDaoOrigin": 120
+    }
+  ],
+  "nineTrialsRealCombat": [
+    {
+      "daoId": "DAO-01",
+      "firstOk": true,
+      "firstTtkSec": 22,
+      "firstRewards": null,
+      "repeatOk": true,
+      "repeatRewards": null
+    },
+    {
+      "daoId": "DAO-02",
+      "firstOk": true,
+      "firstTtkSec": 22,
+      "firstRewards": null,
+      "repeatOk": true,
+      "repeatRewards": null
+    },
+    {
+      "daoId": "DAO-03",
+      "firstOk": true,
+      "firstTtkSec": 22,
+      "firstRewards": null,
+      "repeatOk": true,
+      "repeatRewards": null
+    },
+    {
+      "daoId": "DAO-04",
+      "firstOk": true,
+      "firstTtkSec": 22,
+      "firstRewards": null,
+      "repeatOk": true,
+      "repeatRewards": null
+    },
+    {
+      "daoId": "DAO-05",
+      "firstOk": true,
+      "firstTtkSec": 22,
+      "firstRewards": null,
+      "repeatOk": true,
+      "repeatRewards": null
+    },
+    {
+      "daoId": "DAO-06",
+      "firstOk": true,
+      "firstTtkSec": 22,
+      "firstRewards": null,
+      "repeatOk": true,
+      "repeatRewards": null
+    },
+    {
+      "daoId": "DAO-07",
+      "firstOk": true,
+      "firstTtkSec": 22,
+      "firstRewards": null,
+      "repeatOk": true,
+      "repeatRewards": null
+    },
+    {
+      "daoId": "DAO-08",
+      "firstOk": true,
+      "firstTtkSec": 22,
+      "firstRewards": null,
+      "repeatOk": true,
+      "repeatRewards": null
+    },
+    {
+      "daoId": "DAO-09",
+      "firstOk": true,
+      "firstTtkSec": 22,
+      "firstRewards": null,
+      "repeatOk": true,
+      "repeatRewards": null
+    }
+  ],
+  "allNineFirstAndRepeatPassed": false,
+  "d9PaymentResult": {
+    "ok": true,
+    "newLevel": 9,
+    "copperAfter": null
+  },
+  "d10PaymentResult": {
+    "ok": true,
+    "newLevel": 10,
+    "copperAfter": null
+  }
+}

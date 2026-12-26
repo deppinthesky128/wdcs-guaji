@@ -264,6 +264,14 @@ export interface V13UiPreferencesState {
   activePanelTab: string;
   selectedPresetId: string | null;
   collapsedSections: string[];
+  /** D221-B: Optional player-selected auto-authority combat strategy */
+  autoAuthorityStrategyId?:
+    | 'SMART_BALANCED'
+    | 'EXTREME_OFFENSE'
+    | 'ETERNAL_DEFENSE'
+    | 'CAUSAL_COUNTER'
+    | 'TIME_STABILITY'
+    | 'CUSTOM';
 }
 
 export interface V13CorruptionDiagnostic {
@@ -776,6 +784,11 @@ export interface V13TransactionRequest {
     category: V13PermanentClaimCategory;
     claimId: string;
   };
+  /** D221-C: Optional atomic companion permanent claims validated and committed in the same transaction */
+  additionalPermanentClaims?: readonly {
+    category: V13PermanentClaimCategory;
+    claimId: string;
+  }[];
   repeatableEvent?: V13RepeatableEventIdentity;
   /** Explicit authorization grants required for privileged permanent transitions */
   authorizations?: V13TxAuthorizationGrant[];
@@ -984,8 +997,21 @@ export interface V13FormalPaymentLedgerEntry {
   readonly stateRevision: number;
 }
 
+export type V13PermanentProofKind =
+  | 'canonical'
+  | 'non_standard'
+  | 'dao02_substitution'
+  | 'historical_price'
+  | 'free_entitlement'
+  | 'trusted_overcharge'
+  | 'batch_step';
+
 export interface V13PermanentPaymentProofEntry {
   readonly transactionId: string;
+  /** D222: Compact immutable authority version code ('A02' = 'XIII-ECONOMY-AUTHORITY-02') for canonical compressed proofs */
+  readonly av?: 'A02' | string;
+  /** D222: Distinguishes standard canonical payments from non-standard payments whose actual costVec9 MUST be preserved */
+  readonly proofKind?: V13PermanentProofKind;
   readonly costVec9?: readonly [number, number, number, number, number, number, number, number, number];
   readonly timestampMs?: number;
   readonly stateRevision?: number;
@@ -996,7 +1022,7 @@ export interface V13PermanentPaymentProofEntry {
   readonly fromLevel?: number | string;
   readonly targetLevel?: number | string;
   readonly costAll9?: V13All9BalancesSnapshot;
-  readonly authorityVersion?: 'XIII-ECONOMY-AUTHORITY-02';
+  readonly authorityVersion?: 'XIII-ECONOMY-AUTHORITY-02' | string;
 }
 
 export interface V13ArchivedLedgerSummary {

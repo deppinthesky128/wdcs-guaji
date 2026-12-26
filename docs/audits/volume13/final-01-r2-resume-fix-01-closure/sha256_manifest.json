@@ -1,0 +1,131 @@
+{
+  "stage": "XIII-FINAL-01-R2-RESUME-FIX-01-CLOSURE",
+  "fileCount": 25,
+  "files": [
+    {
+      "path": "b33b34_three_baseline_10rounds.json",
+      "bytes": 68462,
+      "sha256": "c0494fff340d47c776bf5d132bd4d91434e5ada087cf824aa01b6a3ef2c9e270"
+    },
+    {
+      "path": "checkpoints/casual_final_day_610_wdcs1.txt",
+      "bytes": 526286,
+      "sha256": "df811bf79fea321f5d3422fc9bccea5b701dc5ac166b14ac1d91161fb46bcc77"
+    },
+    {
+      "path": "checkpoints/high_active_final_day_418_wdcs1.txt",
+      "bytes": 533040,
+      "sha256": "ecb94b67bae337a5d90721e9567e0f59e80fd85b61a847c6ef98d2920f62981a"
+    },
+    {
+      "path": "checkpoints/standard_final_day_460_wdcs1.txt",
+      "bytes": 528273,
+      "sha256": "59fd3ee8c73805cb241049a09b6fa8686b3025ee782cc8fdd177f93b9c8df108"
+    },
+    {
+      "path": "d221_dao_trial_contract_evidence.json",
+      "bytes": 4919,
+      "sha256": "3dd75fdb1c12c19a350420217501379e934fb14d79e91a8a08d6bfce2a034bc0"
+    },
+    {
+      "path": "d222_proof_integrity_and_capacity.json",
+      "bytes": 384,
+      "sha256": "2155af6476df966eb15b122ca8052a34dc07d5db97716c8f0f56aec828a1fccc"
+    },
+    {
+      "path": "d223_raw_evidence_and_combat_b33b34.json",
+      "bytes": 84048,
+      "sha256": "9c531af5773306db93a8f69ed6494a8a3895028fd6c7c509ed18d12d2a6e29f4"
+    },
+    {
+      "path": "ledgers/casual_income_ledger.jsonl",
+      "bytes": 1441660,
+      "sha256": "d8731afbc9792407d48b0105afb97809596088d287c098b6a3517e71e97d622d"
+    },
+    {
+      "path": "ledgers/casual_payment_ledger.jsonl",
+      "bytes": 482782,
+      "sha256": "326ad59b63df224fd6984eaa81518d5d504d51444395a15c3731271afe3ddb27"
+    },
+    {
+      "path": "ledgers/high_active_income_ledger.jsonl",
+      "bytes": 7728315,
+      "sha256": "3539df18220abc9ad4240182b304d3dc4ef92e65171dd00412ea1ca1bbf0a49f"
+    },
+    {
+      "path": "ledgers/high_active_payment_ledger.jsonl",
+      "bytes": 767921,
+      "sha256": "c4e3e8c2c3fe217e719607f5992c1834dbd0c86493f4fc730398e04626182d70"
+    },
+    {
+      "path": "ledgers/standard_income_ledger.jsonl",
+      "bytes": 3204392,
+      "sha256": "8ee1b610f73cd00372d3d6b1723ec7c99bfbf9f570ed683b1a91351e492ff614"
+    },
+    {
+      "path": "ledgers/standard_payment_ledger.jsonl",
+      "bytes": 755263,
+      "sha256": "978e891e570eacb595e693001fc59af34bc266c8ff7007259d98c2b4c4beae6e"
+    },
+    {
+      "path": "wp04_casual_daily_balances_and_capacity.csv",
+      "bytes": 33806,
+      "sha256": "231e391b5b87169a468d811d9da633ac162fa65bc4c269242c00a2f0ae5df98f"
+    },
+    {
+      "path": "wp04_casual_milestones_m00_m13.json",
+      "bytes": 5101,
+      "sha256": "8c194ccaa0655c17a8735f054997b4bfc40d39c82a584813298d7cf877e94ed5"
+    },
+    {
+      "path": "wp04_casual_summary.json",
+      "bytes": 1147,
+      "sha256": "f3b35afdda3177c19629a65ff62bb8d1875da9c0737249fc4d684979a8f9794d"
+    },
+    {
+      "path": "wp04_high_active_daily_balances_and_capacity.csv",
+      "bytes": 24463,
+      "sha256": "ee5d4faeade7e75cb53d3cc8370d652c32dca4f2ba753d7a03ff2f201f1d231f"
+    },
+    {
+      "path": "wp04_high_active_milestones_m00_m13.json",
+      "bytes": 5091,
+      "sha256": "eae3917188a5efec686f49d7b8cf04059050a2b5205c8ec7598260c82cf54287"
+    },
+    {
+      "path": "wp04_high_active_summary.json",
+      "bytes": 1143,
+      "sha256": "053c9bd16305c20954573c552843b61716864dba49974339a6b6e3e6267b5964"
+    },
+    {
+      "path": "wp04_standard_daily_balances_and_capacity.csv",
+      "bytes": 25981,
+      "sha256": "bc91032b31e86c1e46a3e305572402454985b99eebcba200f987722a2ed33914"
+    },
+    {
+      "path": "wp04_standard_milestones_m00_m13.json",
+      "bytes": 5091,
+      "sha256": "db28efe81a8eae5874b148c9e46b97ad67392ed1b43a67d56bfcf827cec09eea"
+    },
+    {
+      "path": "wp04_standard_summary.json",
+      "bytes": 1141,
+      "sha256": "c9bf36cbe90da1f5998c99d0b71ef8d2759c49f646786ccedfd98d6c56ba0ed1"
+    },
+    {
+      "path": "wp04_three_archetypes_post_grad_365d_summary.json",
+      "bytes": 4383,
+      "sha256": "c3547dbc7a961ec4704392367fbc64a1c1e2a9d6d133b95099066f30676aa9fb"
+    },
+    {
+      "path": "wp05_four_layer_closed_loop_audit.json",
+      "bytes": 1682,
+      "sha256": "c11e337fa0b1b07e729f91229ce0737024adc81bc8e30f12d22ca5b9382b1954"
+    },
+    {
+      "path": "wp05_playwright_e2e_evidence.json",
+      "bytes": 2114,
+      "sha256": "60a763287fb78e9374dcf332f91c637437b87c539a44d7a51a1149ead53ad0f5"
+    }
+  ]
+}

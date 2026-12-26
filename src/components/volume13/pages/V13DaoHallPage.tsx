@@ -119,13 +119,15 @@ export const V13DaoHallPage: React.FC<Props> = ({ state, vm, readOnlyPreview, on
       </div>
 
       <div className="v13-card" style={{ gridColumn: '1 / -1' }} data-testid="v13-dao-trials-grid">
-        <h3>九大道试炼（DT01～DT09 · D9 晋升前置 · 仅在线实战结算）</h3>
+        <h3>九大道试炼（DT01～DT09 · 需对应大道 ≥ D8 · D9 晋升前置 · 仅在线实战结算）</h3>
         <div style={{ fontSize: '0.82rem', opacity: 0.85, marginTop: 4 }}>
-          已通关试炼：{(state.daosAndFusions.clearedDaoTrials ?? []).length} / 9 · 首通奖励：360 大道本源 + 1 超脱印记（不可重复领取）
+          已通关试炼：{(state.daosAndFusions.clearedDaoTrials ?? []).length} / 9 · 首通奖励：360 大道本源 + 1 超脱印记（不可重复领取）· 复刷奖励：120 大道本源（按真实战斗时长防重放）
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
           {V13_DAO_TRIAL_DESCRIPTORS.map((t) => {
             const cleared = (state.daosAndFusions.clearedDaoTrials ?? []).includes(t.daoId);
+            const daoLv = state.daosAndFusions.daoLevels?.[t.daoId] ?? 0;
+            const d8Ready = daoLv >= 8;
             return (
               <button
                 key={t.daoId}
@@ -142,7 +144,7 @@ export const V13DaoHallPage: React.FC<Props> = ({ state, vm, readOnlyPreview, on
                   })
                 }
               >
-                {t.bossId} {t.daoName}试炼 [{cleared ? '已通关' : '挑战'}]
+                {t.bossId} {t.daoName}试炼 [{cleared ? '已通关·复刷' : d8Ready ? '挑战' : `需D8(当前D${daoLv})`}]
               </button>
             );
           })}

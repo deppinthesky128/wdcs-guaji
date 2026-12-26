@@ -26,6 +26,51 @@ export interface V13CombatBossRewardSettlementResult {
   readonly state: Volume13State;
 }
 
+export interface V13BossRewardSpec {
+  readonly ok: boolean;
+  readonly bossId: string;
+  readonly category: string | null;
+  readonly firstClearDaoOrigin: number;
+  readonly firstClearTranscendMark: number;
+  readonly repeatableDaoOrigin: number;
+}
+
+/**
+ * D221-A: Single authoritative combat boss reward resolver (used by both rewardService & daoTrialService).
+ */
+export function resolveV13BossRewardSpec(bossId: string): V13BossRewardSpec {
+  const boss = V13_BOSS_RUNTIME_MAP[bossId];
+  if (!boss) {
+    return {
+      ok: false,
+      bossId,
+      category: null,
+      firstClearDaoOrigin: 0,
+      firstClearTranscendMark: 0,
+      repeatableDaoOrigin: 0,
+    };
+  }
+  const repeatableDaoOrigin =
+    boss.category === 'final_trial_boss'
+      ? 240
+      : boss.category === 'chapter_boss'
+        ? 140
+        : boss.category === 'dao_trial_boss'
+          ? 120
+          : 80;
+  const firstClearDaoOrigin = repeatableDaoOrigin * 3;
+  const firstClearTranscendMark =
+    boss.category === 'chapter_boss' || boss.category === 'final_trial_boss' ? 2 : 1;
+  return {
+    ok: true,
+    bossId,
+    category: boss.category,
+    firstClearDaoOrigin,
+    firstClearTranscendMark,
+    repeatableDaoOrigin,
+  };
+}
+
 export function settleV13BossCombatReward(
   state: Volume13State,
   req: V13CombatBossRewardSettlementRequest
@@ -52,8 +97,8 @@ export function settleV13BossCombatReward(
       state,
     };
   }
-  const boss = V13_BOSS_RUNTIME_MAP[req.bossId];
-  if (!boss) {
+  const spec = resolveV13BossRewardSpec(req.bossId);
+  if (!spec.ok) {
     return {
       ok: false,
       errorCode: 'ERR_COMBAT_BOSS_NOT_FOUND',
@@ -66,14 +111,7 @@ export function settleV13BossCombatReward(
   }
 
   const alreadyFirstCleared = state.permanentClaims.bossFirstClear.includes(req.bossId);
-  const repeatableOrigin =
-    boss.category === 'final_trial_boss'
-      ? 240
-      : boss.category === 'chapter_boss'
-        ? 140
-        : boss.category === 'dao_trial_boss'
-          ? 120
-          : 80;
+  const repeatableOrigin = spec.repeatableDaoOrigin;
 
   if (alreadyFirstCleared) {
     return {
@@ -92,9 +130,8 @@ export function settleV13BossCombatReward(
     };
   }
 
-  const firstClearOrigin = repeatableOrigin * 3;
-  const firstClearTranscendMark =
-    boss.category === 'chapter_boss' || boss.category === 'final_trial_boss' ? 2 : 1;
+  const firstClearOrigin = spec.firstClearDaoOrigin;
+  const firstClearTranscendMark = spec.firstClearTranscendMark;
 
   return {
     ok: true,
