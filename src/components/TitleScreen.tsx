@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { TITLE_BG_IMAGE } from '../game/data/maps';
+import { APP_VERSION_LABEL } from '../game/version';
 import { getRealmByIndex } from '../game/data/realms';
 import { getEffectiveRealmDisplay } from '../game/systems/v12ScalingSystem';
 import {
@@ -1124,7 +1125,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       </main>
 
       <footer className="relative z-10 px-6 sm:px-14 lg:px-20 py-5 text-xs text-[#8E8677] tracking-wide">
-        六槽位独立存档 · 自动战斗与采集挂机 · 最高支持 24 小时离线收益 · Esc 暂停与切换槽位
+        <span data-testid="app-version-badge">{APP_VERSION_LABEL}</span> · 六槽位独立存档 · 自动战斗与采集挂机 · 最高支持 24 小时离线收益 · Esc 暂停与切换槽位
       </footer>
     </div>
   );

@@ -37,6 +37,7 @@ import { UltimateAncientLandView } from './components/UltimateAncientLandView';
 import { AboveHeavensView } from './components/AboveHeavensView';
 import { Volume12View } from './components/Volume12View';
 import { canAutoSaveOverwriteV13State } from './game/volume13';
+import { APP_VERSION_LABEL } from './game/version';
 const Volume13Root = React.lazy(() => import('./components/volume13/Volume13Root'));
 import { isV12C06MapId } from './game/data/volume12Content06FrozenData';
 import {
@@ -3345,7 +3346,7 @@ export default function App() {
             {gameState.playerName} · {effectiveRealm.isR29V12Active ? effectiveRealm.fullName : currentRealm.majorName}
           </div>
           <div className="font-num text-[11px] text-[#A8A090]">
-            HP {formatCompactCn(Math.round(gameState.currentHp))}/{formatCompactCn(stats.maxHp)} · 铜 {formatCompactCn(gameState.copper)}
+            HP {formatCompactCn(Math.round(gameState.currentHp))}/{formatCompactCn(stats.maxHp)} · 铜 {formatCompactCn(gameState.copper)} · <span data-testid="mobile-version-badge">{APP_VERSION_LABEL}</span>
           </div>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
@@ -3386,8 +3387,9 @@ export default function App() {
       >
         <div className="px-4 py-4 border-b border-[#E8E2D5]/8">
           <div className="flex items-center justify-between gap-2">
-            <div className="font-serif-title text-lg font-bold tracking-wider text-[#E2C896]">
-              武道长生录
+            <div className="font-serif-title text-lg font-bold tracking-wider text-[#E2C896] flex items-baseline gap-1.5">
+              <span>武道长生录</span>
+              <span data-testid="app-version-badge" className="text-[10px] font-num font-normal text-[#8E8677]">{APP_VERSION_LABEL}</span>
             </div>
             {activeSlotId && (
               <span
