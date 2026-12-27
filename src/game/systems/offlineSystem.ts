@@ -590,12 +590,14 @@ function calculateAndApplyOfflineProgressInternal(
   const onV11SafeHub = modActiveV11 && isV11Map(initialMapId) && !isV11HazardMap(initialMapId);
 
   if (state.activity.type === 'cultivating' || state.activity.type === 'idle') {
+    const rawCultMode = state.activity.type === 'cultivating' ? (state.activity.mode as string | undefined) : undefined;
+    const isQiBranchMode = rawCultMode === 'qiBreathingTrain' || rawCultMode === 'qiBreathing';
+    const isFiveElemBranchMode = rawCultMode === 'fiveElementsTrain' || rawCultMode === 'fiveElements';
     if (
       state.activity.type === 'cultivating' &&
-      (state.activity.mode === 'qiBreathingTrain' || state.activity.mode === 'fiveElementsTrain')
+      (isQiBranchMode || isFiveElemBranchMode)
     ) {
-      const targetSkill =
-        state.activity.mode === 'qiBreathingTrain' ? 'qiBreathing' : 'fiveElements';
+      const targetSkill = isQiBranchMode ? 'qiBreathing' : 'fiveElements';
       activitySummary = `仙道专修：${SKILLS[targetSkill].name}（240h精通）`;
       cultivationGained = Math.floor(stats.cultivationRate * 0.65 * durationSec);
       state.cultivationXp += cultivationGained;
