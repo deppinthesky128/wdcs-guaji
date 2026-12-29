@@ -1,9 +1,0 @@
-{
-  "stage": "XIII-IMPL-4",
-  "workPackage": "WP-00",
-  "d18Passed": true,
-  "d19Passed": true,
-  "d20Passed": true,
-  "authorizedToProceedToWp01": true,
-  "verdict": "PASS"
-}

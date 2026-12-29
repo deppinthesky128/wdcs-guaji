@@ -1,9 +1,0 @@
-{
-  "stage": "XIII-CONTENT-10",
-  "generatedAt": "2026-12-24T01:22:57.215Z",
-  "tests": 1,
-  "pass": 1,
-  "fail": 0,
-  "passed": true,
-  "logFile": "logs/historical-baselines.log"
-}

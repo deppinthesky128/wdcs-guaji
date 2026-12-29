@@ -1,9 +1,0 @@
-{
-  "stage": "XIII-CONTENT-10",
-  "generatedAt": "2026-12-24T01:22:57.215Z",
-  "passed": true,
-  "migratedValid": true,
-  "sixSlotsIsolated": true,
-  "corruptedRejected": true,
-  "byteSize": 38158
-}
