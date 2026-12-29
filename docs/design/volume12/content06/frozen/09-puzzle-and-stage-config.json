@@ -1,0 +1,637 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F03",
+  "totalPuzzles": 8,
+  "totalStages": 32,
+  "optionsPerStageRequired": 4,
+  "puzzles": [
+    {
+      "puzzleId": "puzzle_v12_c06_01",
+      "name": "余烬净化阵",
+      "mapCode": "EX-01",
+      "requiredForUltimateChallenge": false,
+      "prepBenefit": "对 EX-01 区域首领「余烬聚合体」提供可选战前洞察（非强制门槛）。",
+      "stageCount": 4,
+      "rewardSourceId": "c06_rew_puzzle_v12_c06_01",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "机关完成一次性奖励待校准"
+      },
+      "stages": [
+        {
+          "stageIndex": 1,
+          "stageId": "puzzle_v12_c06_01_s1",
+          "prompt": "高原四柱崩解后，余烬原中游荡的黑暗物质其本质是什么？",
+          "options": [
+            "失去主宰的残余黑暗物质与破碎法则",
+            "十大始祖借尸还魂的新躯壳",
+            "高原意识重新苏醒的投影",
+            "古地府轮回阵泄露的鬼雾"
+          ],
+          "correctOptionIndex": 0,
+          "correctOptionLetter": "A",
+          "wrongFeedback": "十祖已永久寂灭、高原意识已永久锁闭，请重新辨析余烬本质。",
+          "knowledgeExplanation": "真结局已永久终结十祖并锁闭高原意识，余烬原中的敌影仅为无主残余黑暗物质。"
+        },
+        {
+          "stageIndex": 2,
+          "stageId": "puzzle_v12_c06_01_s2",
+          "prompt": "布设余烬净化阵时，若要避免净世收益因单周期舍入而长期漂移，应采用何种记账方式？",
+          "options": [
+            "每分钟直接向下取整丢弃余数",
+            "使用整数内部单位与精确余数累计",
+            "改为随机波动发放",
+            "完全跳过离线结算"
+          ],
+          "correctOptionIndex": 1,
+          "correctOptionLetter": "B",
+          "wrongFeedback": "逐周期舍入会造成长期误差，需保证完整 60 周期精确守恒。",
+          "knowledgeExplanation": "以整数单位（1 点 = 10 单位）配合整数余数累计，可确保完整 60 周期精确等于目标时薪。"
+        },
+        {
+          "stageIndex": 3,
+          "stageId": "puzzle_v12_c06_01_s3",
+          "prompt": "净化阵眼运转期间，单活动槽规则对玩家同时进行的行为有何约束？",
+          "options": [
+            "可同时开启挂机、征战与采集",
+            "仅可与探索节点并行",
+            "全局单活动槽互斥，同一时刻仅可执行一项活动",
+            "离线时自动同时结算四种活动"
+          ],
+          "correctOptionIndex": 2,
+          "correctOptionLetter": "C",
+          "wrongFeedback": "生产引擎严格维持全局单活动槽。",
+          "knowledgeExplanation": "净世挂机、净世征战、采集与探索共享全局单活动槽，绝不允许并行叠刷。"
+        },
+        {
+          "stageIndex": 4,
+          "stageId": "puzzle_v12_c06_01_s4",
+          "prompt": "完成余烬净化阵后，解锁二阶净世区域的真正前提是？",
+          "options": [
+            "挂满 7 天一阶净世",
+            "攒满 5 万点本源属性",
+            "穿齐古地府限定装备",
+            "真实击败一阶区域首领余烬聚合体"
+          ],
+          "correctOptionIndex": 3,
+          "correctOptionLetter": "D",
+          "wrongFeedback": "净化解锁不设固定挂机天数、属性门槛或古地府硬要求。",
+          "knowledgeExplanation": "二阶净化区域以真实击败一阶区域首领「余烬聚合体」为合法认证门槛。"
+        }
+      ],
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "puzzleId": "puzzle_v12_c06_02",
+      "name": "万界残图",
+      "mapCode": "EX-02",
+      "requiredForUltimateChallenge": false,
+      "prepBenefit": "对 EX-02 区域首领「万界葬灵」提供破碎法则节奏提示（非强制门槛）。",
+      "stageCount": 4,
+      "rewardSourceId": "c06_rew_puzzle_v12_c06_02",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "机关完成一次性奖励待校准"
+      },
+      "stages": [
+        {
+          "stageIndex": 1,
+          "stageId": "puzzle_v12_c06_02_s1",
+          "prompt": "万界残墟海中漂浮的破碎界域源自何处？",
+          "options": [
+            "旧日大祭吞噬后留下的破碎纪元残骸",
+            "新诞生的仙域投影",
+            "高原意识新开辟的战场",
+            "上苍之上主动剥离的试炼场"
+          ],
+          "correctOptionIndex": 0,
+          "correctOptionLetter": "A",
+          "wrongFeedback": "残墟海承载的是历史大祭遗留的破碎残片。",
+          "knowledgeExplanation": "大祭终结后，昔日被吞噬的残界失去厄源牵引，化作万界残墟海。"
+        },
+        {
+          "stageIndex": 2,
+          "stageId": "puzzle_v12_c06_02_s2",
+          "prompt": "面对万界葬灵的有限恢复机制，最稳妥的应对思路是？",
+          "options": [
+            "依赖无限护盾拖延",
+            "识别其恢复次数上限并在窗口期持续压制",
+            "企图用离线挂机直接跳过首领战",
+            "等待十祖复生协助"
+          ],
+          "correctOptionIndex": 1,
+          "correctOptionLetter": "B",
+          "wrongFeedback": "区域首领均为固定难度且恢复次数有严格上限。",
+          "knowledgeExplanation": "万界葬灵的恢复受严格次数上限约束，不存在无限回血死循环。"
+        },
+        {
+          "stageIndex": 3,
+          "stageId": "puzzle_v12_c06_02_s3",
+          "prompt": "以下哪项凭证与「二阶净世挂机资格」相互独立，不可混为同一布尔标记？",
+          "options": [
+            "仅需区域访问标记即可",
+            "仅需图鉴记录即可",
+            "区域访问、区域战斗、净世挂机资格、首领击败记录四者严格分离",
+            "只需一个通关总开关"
+          ],
+          "correctOptionIndex": 2,
+          "correctOptionLetter": "C",
+          "wrongFeedback": "防伪造设计要求四类状态严格拆分。",
+          "knowledgeExplanation": "区域访问、区域战斗、净世挂机资格与首领击败记录各自独立存证，防止单旗标伪造。"
+        },
+        {
+          "stageIndex": 4,
+          "stageId": "puzzle_v12_c06_02_s4",
+          "prompt": "净世征战模式与净世挂机模式在离线结算上的核心区别是？",
+          "options": [
+            "两者离线收益完全相同",
+            "征战模式离线收益更高",
+            "挂机模式不支持离线",
+            "挂机模式在线离线同速，征战模式需通过真实战斗结算，离线不可直接等同在线征战"
+          ],
+          "correctOptionIndex": 3,
+          "correctOptionLetter": "D",
+          "wrongFeedback": "挂机主打稳定同速，征战主打真实主动战斗高收益。",
+          "knowledgeExplanation": "净世挂机在线离线同速；净世征战必须经由真实战斗引擎结算，不得将离线直接等同在线征战。"
+        }
+      ],
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "puzzleId": "puzzle_v12_c06_03",
+      "name": "原初法则推演",
+      "mapCode": "EX-03",
+      "requiredForUltimateChallenge": false,
+      "prepBenefit": "对 EX-03 区域首领「原初归墟兽」提供有限反击触发窗口提示（非强制门槛）。",
+      "stageCount": 4,
+      "rewardSourceId": "c06_rew_puzzle_v12_c06_03",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "机关完成一次性奖励待校准"
+      },
+      "stages": [
+        {
+          "stageIndex": 1,
+          "stageId": "puzzle_v12_c06_03_s1",
+          "prompt": "原初归墟渊中的「无主法则」为何不会转化为新的十大始祖？",
+          "options": [
+            "其仅是失序散逸的法则碎片，不具备始祖神魂与高原源脉",
+            "它们尚未吸收足够灵石",
+            "因为玩家尚未突破祭道之上",
+            "因为古地府将其封印"
+          ],
+          "correctOptionIndex": 0,
+          "correctOptionLetter": "A",
+          "wrongFeedback": "十祖已永久寂灭，无主法则不具备复活前提。",
+          "knowledgeExplanation": "原初归墟渊中的敌人是无主法则与残质显化，严禁解释为始祖复活。"
+        },
+        {
+          "stageIndex": 2,
+          "stageId": "puzzle_v12_c06_03_s2",
+          "prompt": "原初归墟兽的「伤害压制」与「有限反击」在引擎中必须满足什么约束？",
+          "options": [
+            "随玩家属性无限动态缩放",
+            "固定难度参数、明确次数上限、不复用十祖世界复生权威",
+            "每次反击必杀玩家",
+            "可在离线状态下自动触发并击败"
+          ],
+          "correctOptionIndex": 1,
+          "correctOptionLetter": "B",
+          "wrongFeedback": "CONTENT-06 禁止动态属性缩放与复用十祖复生权威。",
+          "knowledgeExplanation": "所有净化区域首领均采用固定难度与独立有限状态机。"
+        },
+        {
+          "stageIndex": 3,
+          "stageId": "puzzle_v12_c06_03_s3",
+          "prompt": "在原初归墟渊进行普通怪挂机时，怪物机制设计必须遵守哪项禁令？",
+          "options": [
+            "必须配置三阶段变身",
+            "必须配置无限护盾",
+            "禁止给普通挂机怪配置无限护盾、无限回血或强制手动机制",
+            "必须要求佩戴冠甲才可破防"
+          ],
+          "correctOptionIndex": 2,
+          "correctOptionLetter": "C",
+          "wrongFeedback": "普通挂机怪须保证稳定可刷与清晰定位。",
+          "knowledgeExplanation": "普通与精英挂机怪严禁配置无限护盾、无限回血或必须手动处理的复杂机制。"
+        },
+        {
+          "stageIndex": 4,
+          "stageId": "puzzle_v12_c06_03_s4",
+          "prompt": "推进至三阶净世区域时，玩家境界应保持在何种状态？",
+          "options": [
+            "自动突破为祭道之上",
+            "退回准仙帝重修",
+            "解锁新境界「超脱境」",
+            "保持祭道境深层，不新增祭道之上玩家境界"
+          ],
+          "correctOptionIndex": 3,
+          "correctOptionLetter": "D",
+          "wrongFeedback": "WP-D01 明确规定不得新增祭道之上玩家境界。",
+          "knowledgeExplanation": "整个 CONTENT-06 期间玩家始终保持祭道境深层，成长依托本源塑道与终局装备体系。"
+        }
+      ],
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "puzzleId": "puzzle_v12_c06_04",
+      "name": "万道归源阵",
+      "mapCode": "EX-05",
+      "requiredForUltimateChallenge": false,
+      "prepBenefit": "激活万道归源殿材料图谱导览（不改变冻结兑换约束）。",
+      "stageCount": 4,
+      "rewardSourceId": "c06_rew_puzzle_v12_c06_04",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "机关完成一次性奖励待校准"
+      },
+      "stages": [
+        {
+          "stageIndex": 1,
+          "stageId": "puzzle_v12_c06_04_s1",
+          "prompt": "万道归源材料兑换系统必须严格守住哪条数值防线？",
+          "options": [
+            "不消耗永久道痕、不修改 150 上限与 L2 199 需求、不引入材料循环套利",
+            "允许用永久道痕兑换铜棺印记",
+            "将道痕上限提升至 500",
+            "强制消耗古地府材料解锁主线"
+          ],
+          "correctOptionIndex": 0,
+          "correctOptionLetter": "A",
+          "wrongFeedback": "永久道痕权威与既有 L2 需求均属于不可触碰的冻结边界。",
+          "knowledgeExplanation": "万道归源严禁消耗永久道痕、严禁改写 150/199 冻结值、严禁材料循环套利。"
+        },
+        {
+          "stageIndex": 2,
+          "stageId": "puzzle_v12_c06_04_s2",
+          "prompt": "关于既有材料 `item_v12_netherworld_broken_seal`（轮回破妄印），在生产数据核对中发现的关键特性是？",
+          "options": [
+            "可无限堆叠且为全主线必需",
+            "为不可堆叠（stackable: false）古地府产出物，绝对不得强制参与主线",
+            "在生产数据中尚未定义",
+            "可直接转化为本源属性点"
+          ],
+          "correctOptionIndex": 1,
+          "correctOptionLetter": "B",
+          "wrongFeedback": "请回忆生产 ITEMS 核对结果与古地府非强制原则。",
+          "knowledgeExplanation": "轮回破妄印在生产中为不可堆叠道具，仅可作为可选非主线收藏/扩展用途，绝不可阻塞主线。"
+        },
+        {
+          "stageIndex": 3,
+          "stageId": "puzzle_v12_c06_04_s3",
+          "prompt": "本源塑道永久属性在 CONTENT-06 中的唯一权威地位意味着什么？",
+          "options": [
+            "再新增一套「超脱属性点」货币",
+            "开放免费无限洗点",
+            "复用既有本源塑道作为唯一永久属性权威，不新增第二套永久属性货币，保持无免费洗点",
+            "将所有历史铜钱按比例追溯折算为本源属性"
+          ],
+          "correctOptionIndex": 2,
+          "correctOptionLetter": "C",
+          "wrongFeedback": "WP-D15 明确规定单一永久属性权威与无免费洗点。",
+          "knowledgeExplanation": "CONTENT-06 所有长期属性成长统一汇入本源塑道体系，不新增第二套永久属性货币。"
+        },
+        {
+          "stageIndex": 4,
+          "stageId": "puzzle_v12_c06_04_s4",
+          "prompt": "万道归源配方的具体材料兑换比例应在哪个阶段正式冻结？",
+          "options": [
+            "在 AUDIT-01 中直接冻结",
+            "在 DESIGN-01 中直接冻结",
+            "写入生产后再补文档",
+            "在 DESIGN-01 仅保留候选标记，留待 DESIGN-03 校准并冻结"
+          ],
+          "correctOptionIndex": 3,
+          "correctOptionLetter": "D",
+          "wrongFeedback": "DESIGN-01 严禁自行冻结材料兑换比例。",
+          "knowledgeExplanation": "所有具体兑换比例在 DESIGN-01 均标记为 CANDIDATE_NOT_FROZEN，留待 DESIGN-03 统一校准。"
+        }
+      ],
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "puzzleId": "puzzle_v12_c06_05",
+      "name": "过去之棺印记",
+      "mapCode": "EX-06",
+      "requiredForUltimateChallenge": false,
+      "prepBenefit": "为铜棺试炼「过去之棺」阶段提供古老法则护盾机制解读（非强制门槛）。",
+      "stageCount": 4,
+      "rewardSourceId": "c06_rew_puzzle_v12_c06_05",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "机关完成一次性奖励待校准"
+      },
+      "stages": [
+        {
+          "stageIndex": 1,
+          "stageId": "puzzle_v12_c06_05_s1",
+          "prompt": "过去·葬世长河、现在·诸天归寂、未来·无始彼岸三张调查地图的探索顺序规则是？",
+          "options": [
+            "三张地图完全允许自由顺序并行调查",
+            "必须严格按 EX-06 -> EX-07 -> EX-08 顺序",
+            "必须先通古地府再解锁 EX-06",
+            "每天仅限进入其中一张"
+          ],
+          "correctOptionIndex": 0,
+          "correctOptionLetter": "A",
+          "wrongFeedback": "WP-D02 与 WP-D04 均明确三世调查允许自由并行。",
+          "knowledgeExplanation": "EX-06/EX-07/EX-08 及其对应主线 EX-Q04/EX-Q05/EX-Q06 均允许自由顺序并行完成。"
+        },
+        {
+          "stageIndex": 2,
+          "stageId": "puzzle_v12_c06_05_s2",
+          "prompt": "三世铜棺「过去之棺」阶段的核心机制候选组合是？",
+          "options": [
+            "无限复活与永久无敌",
+            "古老法则护盾与有限恢复",
+            "全屏即死与装备损毁",
+            "强制切换为离线结算"
+          ],
+          "correctOptionIndex": 1,
+          "correctOptionLetter": "B",
+          "wrongFeedback": "对应 WP-D12 对过去之棺的机制定义。",
+          "knowledgeExplanation": "过去之棺以古老法则护盾与有限恢复为核心机制，均受次数上限约束。"
+        },
+        {
+          "stageIndex": 3,
+          "stageId": "puzzle_v12_c06_05_s3",
+          "prompt": "终极装备「过去道冠」在生产装备槽位中对应哪一槽位？",
+          "options": [
+            "weapon",
+            "top",
+            "helmet",
+            "shoes"
+          ],
+          "correctOptionIndex": 2,
+          "correctOptionLetter": "C",
+          "wrongFeedback": "请核对 EquipmentSlot 枚举。",
+          "knowledgeExplanation": "过去道冠精确对应生产 `helmet` 槽位。"
+        },
+        {
+          "stageIndex": 4,
+          "stageId": "puzzle_v12_c06_05_s4",
+          "prompt": "三世铜棺之主在世界观中的真实定位是？",
+          "options": [
+            "第十一位诡异始祖",
+            "高原意识的新化身",
+            "大祭幕后的最终反派",
+            "不同程度的本源显化与终极试炼"
+          ],
+          "correctOptionIndex": 3,
+          "correctOptionLetter": "D",
+          "wrongFeedback": "WP-D01 明确禁止将铜棺之主解释为始祖或高原复活。",
+          "knowledgeExplanation": "三世铜棺挑战定位为跨越三世的本源显化与终极试炼。"
+        }
+      ],
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "puzzleId": "puzzle_v12_c06_06",
+      "name": "现在之棺印记",
+      "mapCode": "EX-07",
+      "requiredForUltimateChallenge": false,
+      "prepBenefit": "为铜棺试炼「现在之棺」阶段提供周期重击节奏提示（非强制门槛）。",
+      "stageCount": 4,
+      "rewardSourceId": "c06_rew_puzzle_v12_c06_06",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "机关完成一次性奖励待校准"
+      },
+      "stages": [
+        {
+          "stageIndex": 1,
+          "stageId": "puzzle_v12_c06_06_s1",
+          "prompt": "三世铜棺「现在之棺」阶段的核心机制候选组合是？",
+          "options": [
+            "现实法则压制与周期重击",
+            "无限护盾与隐身",
+            "随机清除存档",
+            "十祖轮番登场"
+          ],
+          "correctOptionIndex": 0,
+          "correctOptionLetter": "A",
+          "wrongFeedback": "对应 WP-D12 对现在之棺的机制定义。",
+          "knowledgeExplanation": "现在之棺以现实法则压制与周期重击为核心考验。"
+        },
+        {
+          "stageIndex": 2,
+          "stageId": "puzzle_v12_c06_06_s2",
+          "prompt": "关于真结局后的坏结局存档，权限系统必须坚持什么原则？",
+          "options": [
+            "允许坏结局直接进入 EX-01",
+            "严格保持坏结局只读，仅合法真结局可进入 CONTENT-06",
+            "允许用铜钱将坏结局转为真结局",
+            "自动覆盖为真结局"
+          ],
+          "correctOptionIndex": 1,
+          "correctOptionLetter": "B",
+          "wrongFeedback": "合法真结局是唯一全局入口前置，坏结局始终只读。",
+          "knowledgeExplanation": "坏结局永久保持只读隔离，严禁绕过真结局进入 CONTENT-06。"
+        },
+        {
+          "stageIndex": 3,
+          "stageId": "puzzle_v12_c06_06_s3",
+          "prompt": "终极装备「现在道衣」对应生产中哪一装备槽位，且最高强化上限为？",
+          "options": [
+            "cloak 槽位，最高 +30",
+            "belt 槽位，最高 +25",
+            "top 槽位，纳入合法 +0~+20 强化且不新增 +21",
+            "gloves 槽位，不可强化"
+          ],
+          "correctOptionIndex": 2,
+          "correctOptionLetter": "C",
+          "wrongFeedback": "WP-D13 明确不新增 +21 以上强化。",
+          "knowledgeExplanation": "现在道衣对应 `top` 槽位，严格纳入既有 +0~+20 强化体系。"
+        },
+        {
+          "stageIndex": 4,
+          "stageId": "puzzle_v12_c06_06_s4",
+          "prompt": "关于四项历史第十二卷成就（2.95 亿铜钱 + 510 普通属性点），正确的处理方式是？",
+          "options": [
+            "直接作废不再发放",
+            "折算为本源属性点发放",
+            "每次重登重复发放",
+            "依据真实达成证据幂等补发原承诺奖励，绝不重复发放且不追溯转本源属性"
+          ],
+          "correctOptionIndex": 3,
+          "correctOptionLetter": "D",
+          "wrongFeedback": "WP-D14 要求保留原奖励承诺并幂等补发。",
+          "knowledgeExplanation": "四项历史成就须按真实证据幂等补发原 2.95 亿铜钱与 510 普通属性点。"
+        }
+      ],
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "puzzleId": "puzzle_v12_c06_07",
+      "name": "未来之棺印记",
+      "mapCode": "EX-08",
+      "requiredForUltimateChallenge": false,
+      "prepBenefit": "为铜棺试炼「未来之棺」阶段提供未来预演与有限反击提示（非强制门槛）。",
+      "stageCount": 4,
+      "rewardSourceId": "c06_rew_puzzle_v12_c06_07",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "机关完成一次性奖励待校准"
+      },
+      "stages": [
+        {
+          "stageIndex": 1,
+          "stageId": "puzzle_v12_c06_07_s1",
+          "prompt": "三世铜棺「未来之棺」阶段的核心机制候选组合是？",
+          "options": [
+            "未来预演与有限反击",
+            "永久沉默玩家技能",
+            "无限召唤残余小怪",
+            "强制扣除装备强化等级"
+          ],
+          "correctOptionIndex": 0,
+          "correctOptionLetter": "A",
+          "wrongFeedback": "对应 WP-D12 对未来之棺的机制定义。",
+          "knowledgeExplanation": "未来之棺围绕未来预演与有限反击展开阶段博弈。"
+        },
+        {
+          "stageIndex": 2,
+          "stageId": "puzzle_v12_c06_07_s2",
+          "prompt": "真结局纪念称号「诸世长明」与纪念道具「万古终祭·寂灭之证」的属性定位是？",
+          "options": [
+            "提供 +50% 全属性加成",
+            "严格零属性纯纪念奖励",
+            "提供额外铜棺印记掉落翻倍",
+            "可突破抗蚀 0.85 上限"
+          ],
+          "correctOptionIndex": 1,
+          "correctOptionLetter": "B",
+          "wrongFeedback": "WP-D14 明确纪念奖励零属性。",
+          "knowledgeExplanation": "纪念称号与纪念道具均为零属性荣誉收藏，不破坏数值平衡。"
+        },
+        {
+          "stageIndex": 3,
+          "stageId": "puzzle_v12_c06_07_s3",
+          "prompt": "关于 7 枚既有超脱丹药 `pill_beyond_*`，其设计基线必须遵守哪项约束？",
+          "options": [
+            "删除旧 ID 重做新丹药",
+            "直接叠加放大本源塑道后置属性",
+            "保留原 7 个生产 ID，以原每枚 +1% 为校准基线，且不得放大后置本源塑道属性",
+            "允许无限叠加突破数值上限"
+          ],
+          "correctOptionIndex": 2,
+          "correctOptionLetter": "C",
+          "wrongFeedback": "核对 WP-D13 与生产 Step 12 结算边界。",
+          "knowledgeExplanation": "7 类 `pill_beyond_*` 保留原 ID 与 +1% 基线，具体最终数值留待 DESIGN-03/04 校准。"
+        },
+        {
+          "stageIndex": 4,
+          "stageId": "puzzle_v12_c06_07_s4",
+          "prompt": "终极装备「未来道靴」与既有装备强化系统的关系是？",
+          "options": [
+            "绑定独立强化石并开放至 +25",
+            "无法强化",
+            "强制消耗古地府材料强化",
+            "对应 shoes 槽位，纳入合法 +0~+20 强化体系且不放大本源塑道后置属性"
+          ],
+          "correctOptionIndex": 3,
+          "correctOptionLetter": "D",
+          "wrongFeedback": "全部六件终极装备统一纳入 +0~+20 合法强化。",
+          "knowledgeExplanation": "未来道靴对应 `shoes` 槽位，沿用合法 +0~+20 强化与隔离边界。"
+        }
+      ],
+      "status": "STRUCTURE_FROZEN"
+    },
+    {
+      "puzzleId": "puzzle_v12_c06_08",
+      "name": "三世同源推演",
+      "mapCode": "EX-05",
+      "requiredForUltimateChallenge": false,
+      "prepBenefit": "为铜棺四档「三世归一」提供阶段交替说明（全机关满完成绝非终极挑战硬门槛）。",
+      "stageCount": 4,
+      "rewardSourceId": "c06_rew_puzzle_v12_c06_08",
+      "rewardCandidate": {
+        "value": null,
+        "status": "CANDIDATE_NOT_FROZEN",
+        "calibrationStage": "DESIGN-02",
+        "note": "机关完成一次性奖励待校准"
+      },
+      "stages": [
+        {
+          "stageIndex": 1,
+          "stageId": "puzzle_v12_c06_08_s1",
+          "prompt": "三世铜棺四档挑战 I / II / III / IV 各自包含的阶段数量分别是？",
+          "options": [
+            "I 档 1 阶段、II 档 2 阶段、III 档 3 阶段、IV 档 4 阶段，每档均覆盖 100%~0% 生命区间",
+            "四档全部均为 4 阶段",
+            "I 档无阶段、IV 档 8 阶段",
+            "随机抽取阶段数"
+          ],
+          "correctOptionIndex": 0,
+          "correctOptionLetter": "A",
+          "wrongFeedback": "WP-D12 明确四档对应 1/2/3/4 阶段且覆盖完整血量区间。",
+          "knowledgeExplanation": "四档挑战由浅入深分别呈现 1、2、3、4 阶段，且每一档都完整覆盖 100%~0% 生命区间。"
+        },
+        {
+          "stageIndex": 2,
+          "stageId": "puzzle_v12_c06_08_s2",
+          "prompt": "关于 I 档「初窥铜棺」的进入权限，以下哪项设计是正确的？",
+          "options": [
+            "必须先刷满 8 套机关全部 32 阶段",
+            "保留真结局后直接尝试路径，兼容旧档已解锁入口",
+            "必须先完成 30 天挂机任务",
+            "必须穿戴三世铜棺才可进入"
+          ],
+          "correctOptionIndex": 1,
+          "correctOptionLetter": "B",
+          "wrongFeedback": "I 档必须保留真结局后直通尝试路径。",
+          "knowledgeExplanation": "挑战 I 保留合法真结局后直接尝试路径，不设机关满完成或固定天数门槛。"
+        },
+        {
+          "stageIndex": 3,
+          "stageId": "puzzle_v12_c06_08_s3",
+          "prompt": "既有生产 Boss ID `special_boss_copper_coffin_lord` 与装备 ID `eq_mod_three_era_copper_coffin` 应如何处理？",
+          "options": [
+            "全部废弃删除并替换新 ID",
+            "仅保留 Boss ID，删除旧装备 ID",
+            "双双优先保留作为正式生产身份，并对旧档实例与四档难度做平滑兼容",
+            "将旧装备自动销毁"
+          ],
+          "correctOptionIndex": 2,
+          "correctOptionLetter": "C",
+          "wrongFeedback": "WP-D11 与 WP-D13 明确优先保留既有生产 ID 并做好旧档兼容。",
+          "knowledgeExplanation": "保留既有生产 ID 可最大限度确保 Schema 9 旧档、图鉴、背包与前置标记无缝过渡。"
+        },
+        {
+          "stageIndex": 4,
+          "stageId": "puzzle_v12_c06_08_s4",
+          "prompt": "对于「三世铜棺」的获取路线，DESIGN-01 确立的原则是什么？",
+          "options": [
+            "仅保留 2% 无保底纯随机掉落",
+            "仅保留兑换取消掉落",
+            "通过付费或抽奖获取",
+            "保留随机掉落与确定性印记兑换（初始候选 60 枚）双路线，具体数值留待 DESIGN-03/04 冻结"
+          ],
+          "correctOptionIndex": 3,
+          "correctOptionLetter": "D",
+          "wrongFeedback": "WP-D13 明确双路线获取且兑换成本暂为候选。",
+          "knowledgeExplanation": "双路线获取兼顾惊喜掉落与长期确定性保底，彻底消除无保底极端非酋体验。"
+        }
+      ],
+      "status": "STRUCTURE_FROZEN"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F15",
+  "resonanceTiers": [
+    {
+      "pieces": 2,
+      "additivePct": 0.05,
+      "cumulativePct": 0.05
+    },
+    {
+      "pieces": 4,
+      "additivePct": 0.08,
+      "cumulativePct": 0.13
+    },
+    {
+      "pieces": 6,
+      "additivePct": 0.12,
+      "cumulativePct": 0.25
+    }
+  ],
+  "additiveNotCompounded": true,
+  "cumulativeMaxPct": 0.25,
+  "appliesPreMPanelOnly": true,
+  "neverAmplifiesPostMPanelPrimordialBonus": true,
+  "compatibleWithV12T1T2T3MGear": true
+}

@@ -1,0 +1,71 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F04/F11",
+  "canonicalBossId": "special_boss_copper_coffin_lord",
+  "legacyMapCompatId": "endgame_beyond_jidao_domain",
+  "canonicalArenaMapId": "map_v12_c06_exb01_copper_coffin_arena",
+  "tiers": [
+    {
+      "tier": 1,
+      "code": "I",
+      "name": "初窥铜棺",
+      "directPostTrueEndingEntry": true,
+      "prerequisites": [
+        "v12_true_ending_shatter_origin"
+      ],
+      "exQ08CanonicalChainRequired": false
+    },
+    {
+      "tier": 2,
+      "code": "II",
+      "name": "溯古镇渊",
+      "directPostTrueEndingEntry": false,
+      "prerequisites": [
+        "quest_complete:EX-Q08",
+        "boss_tier_clear:tier_1",
+        "three_era_proof:past"
+      ],
+      "exQ08CanonicalChainRequired": true
+    },
+    {
+      "tier": 3,
+      "code": "III",
+      "name": "断今截道",
+      "directPostTrueEndingEntry": false,
+      "prerequisites": [
+        "quest_complete:EX-Q08",
+        "boss_tier_clear:tier_2",
+        "three_era_proof:present"
+      ],
+      "exQ08CanonicalChainRequired": true
+    },
+    {
+      "tier": 4,
+      "code": "IV",
+      "name": "三世归一",
+      "directPostTrueEndingEntry": false,
+      "prerequisites": [
+        "quest_complete:EX-Q08",
+        "boss_tier_clear:tier_3",
+        "three_era_proof:future"
+      ],
+      "exQ08CanonicalChainRequired": true
+    }
+  ],
+  "onlineOnlyRuling": {
+    "allFourTiersOnlineOnly": true,
+    "offlineCopperCoffinMigration": {
+      "detectLegacyOfflineActivityMonsterId": "special_boss_copper_coffin_lord",
+      "actionOnLoadOrOfflineSettle": "SAFE_STOP_WITHOUT_REWARD",
+      "settleFakeVictory": false,
+      "grantMarksOffline": false,
+      "grantFirstClearOffline": false,
+      "affectNormalOfflineIdle": false,
+      "userNotice": "三世铜棺四档挑战已规范为在线专属，既有离线铜棺战斗已安全中止且不产生虚假结算，普通离线挂机不受影响。"
+    }
+  }
+}

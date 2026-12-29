@@ -1,0 +1,80 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F10",
+  "preservedProductionPillIds": [
+    "pill_beyond_atk",
+    "pill_beyond_def",
+    "pill_beyond_hp",
+    "pill_beyond_qi",
+    "pill_beyond_critdmg",
+    "pill_beyond_hit",
+    "pill_beyond_dodge"
+  ],
+  "caps": {
+    "pill_beyond_atk": 100,
+    "pill_beyond_def": 100,
+    "pill_beyond_hp": 100,
+    "pill_beyond_qi": 100,
+    "pill_beyond_critdmg": 50,
+    "pill_beyond_hit": 30,
+    "pill_beyond_dodge": 30
+  },
+  "totalCap": 510,
+  "perPillBonusPct": 0.01,
+  "brackets": [
+    {
+      "fromInclusive": 0,
+      "toInclusive": 9,
+      "shard": 20,
+      "law": 10,
+      "wandao": 5
+    },
+    {
+      "fromInclusive": 10,
+      "toInclusive": 29,
+      "shard": 40,
+      "law": 20,
+      "wandao": 10
+    },
+    {
+      "fromInclusive": 30,
+      "toInclusive": 49,
+      "shard": 60,
+      "law": 30,
+      "wandao": 20
+    },
+    {
+      "fromInclusive": 50,
+      "toInclusive": 79,
+      "shard": 80,
+      "law": 40,
+      "wandao": 30
+    },
+    {
+      "fromInclusive": 80,
+      "toInclusive": 99,
+      "shard": 100,
+      "law": 60,
+      "wandao": 50
+    }
+  ],
+  "full510TotalCost": {
+    "shard": 30600,
+    "law": 16100,
+    "wandao": 11350
+  },
+  "batchPricingRule": "按实际服用序号逐枚累加对应阶梯单价",
+  "unifiedCapEnforcementOnAllEntryPoints": true,
+  "legacyCompatibility": {
+    "zeroClawback": true,
+    "noInventoryDeletion": true,
+    "overCapBlocksFurtherGain": true,
+    "migrateCountFromBeyondDaoBonuses": true,
+    "forbidBlindZeroReset": true
+  },
+  "design03CapRef": "Stage XII-CONTENT-06-DESIGN-03"
+}

@@ -1,0 +1,1237 @@
+{
+  "schemaVersion": "1.0.0",
+  "amendmentId": "v12.c06.frozen.amendment.r1",
+  "baseFrozenConfigVersion": "v12.c06.frozen.1.0.0",
+  "effectiveConfigVersion": "v12.c06.frozen.1.0.1",
+  "integrityCheck": {
+    "ok": true,
+    "reasonCode": "OK",
+    "baseFrozenConfigVersion": "v12.c06.frozen.1.0.0",
+    "effectiveConfigVersion": "v12.c06.frozen.1.0.1",
+    "amendmentId": "v12.c06.frozen.amendment.r1",
+    "expectedBaseSourceSha256": "bcee7dbae4c6fecdd3f89d7e5ee01a1bec1e9ac62b14479953adfa14d436a0e4",
+    "actualBaseSourceSha256": "bcee7dbae4c6fecdd3f89d7e5ee01a1bec1e9ac62b14479953adfa14d436a0e4",
+    "errors": []
+  },
+  "totalProductionSettlementSamples": 160000,
+  "samplesPerEnemy": 10000,
+  "allSamplesStrictly0Or1": true,
+  "maxTheoreticalHourlyErrorPct": 0.044,
+  "allEnemiesWithin99Ci": true,
+  "perEnemyProductionSampling": [
+    {
+      "monsterId": "c06_mob_ember_wisp",
+      "name": "余烬游魂",
+      "zoneId": "EX-01",
+      "category": "normal",
+      "seed": 20260601,
+      "samples": 10000,
+      "originalDropPerKill": 1,
+      "amendedDropPerKill": 0.1133,
+      "count0": 8871,
+      "count1": 1129,
+      "countGe2": 0,
+      "totalDropped": 1129,
+      "empiricalDropPerKill": 0.1129,
+      "ci95Low": 0.107088,
+      "ci95High": 0.119512,
+      "zScore": -0.126,
+      "within99Ci": true,
+      "frozenTtkSec": 3.3,
+      "respawnSec": 1.5,
+      "cycleSec": 4.8,
+      "theoreticalMatPerHour": 84.97,
+      "empiricalMatPerHour": 84.67,
+      "zoneTargetMatPerHour": 85,
+      "theoreticalErrorPct": -0.029
+    },
+    {
+      "monsterId": "c06_mob_dark_remnant_spirit",
+      "name": "黑暗残灵",
+      "zoneId": "EX-01",
+      "category": "normal",
+      "seed": 20260732,
+      "samples": 10000,
+      "originalDropPerKill": 1.45,
+      "amendedDropPerKill": 0.1818,
+      "count0": 8134,
+      "count1": 1866,
+      "countGe2": 0,
+      "totalDropped": 1866,
+      "empiricalDropPerKill": 0.1866,
+      "ci95Low": 0.174241,
+      "ci95High": 0.189359,
+      "zScore": 1.245,
+      "within99Ci": true,
+      "frozenTtkSec": 6.2,
+      "respawnSec": 1.5,
+      "cycleSec": 7.7,
+      "theoreticalMatPerHour": 85,
+      "empiricalMatPerHour": 87.24,
+      "zoneTargetMatPerHour": 85,
+      "theoreticalErrorPct": -0.003
+    },
+    {
+      "monsterId": "c06_mob_shattered_acolyte",
+      "name": "破碎祭徒",
+      "zoneId": "EX-01",
+      "category": "elite",
+      "seed": 20260863,
+      "samples": 10000,
+      "originalDropPerKill": 2.8,
+      "amendedDropPerKill": 0.3582,
+      "count0": 6483,
+      "count1": 3517,
+      "countGe2": 0,
+      "totalDropped": 3517,
+      "empiricalDropPerKill": 0.3517,
+      "ci95Low": 0.348802,
+      "ci95High": 0.367598,
+      "zScore": -1.356,
+      "within99Ci": true,
+      "frozenTtkSec": 12.17,
+      "respawnSec": 3,
+      "cycleSec": 15.17,
+      "theoreticalMatPerHour": 85,
+      "empiricalMatPerHour": 83.46,
+      "zoneTargetMatPerHour": 85,
+      "theoreticalErrorPct": 0.005
+    },
+    {
+      "monsterId": "c06_elite_origin_devourer_shade",
+      "name": "噬源魔影",
+      "zoneId": "EX-01",
+      "category": "elite",
+      "seed": 20260994,
+      "samples": 10000,
+      "originalDropPerKill": 4.5,
+      "amendedDropPerKill": 0.5117,
+      "count0": 4898,
+      "count1": 5102,
+      "countGe2": 0,
+      "totalDropped": 5102,
+      "empiricalDropPerKill": 0.5102,
+      "ci95Low": 0.501903,
+      "ci95High": 0.521497,
+      "zScore": -0.3,
+      "within99Ci": true,
+      "frozenTtkSec": 18.67,
+      "respawnSec": 3,
+      "cycleSec": 21.67,
+      "theoreticalMatPerHour": 85.01,
+      "empiricalMatPerHour": 84.76,
+      "zoneTargetMatPerHour": 85,
+      "theoreticalErrorPct": 0.009
+    },
+    {
+      "monsterId": "c06_mob_era_wreckage",
+      "name": "纪元残骸",
+      "zoneId": "EX-02",
+      "category": "normal",
+      "seed": 20261125,
+      "samples": 10000,
+      "originalDropPerKill": 1,
+      "amendedDropPerKill": 0.0933,
+      "count0": 9083,
+      "count1": 917,
+      "countGe2": 0,
+      "totalDropped": 917,
+      "empiricalDropPerKill": 0.0917,
+      "ci95Low": 0.087599,
+      "ci95High": 0.099001,
+      "zScore": -0.55,
+      "within99Ci": true,
+      "frozenTtkSec": 3.3,
+      "respawnSec": 1.5,
+      "cycleSec": 4.8,
+      "theoreticalMatPerHour": 69.97,
+      "empiricalMatPerHour": 68.78,
+      "zoneTargetMatPerHour": 70,
+      "theoreticalErrorPct": -0.036
+    },
+    {
+      "monsterId": "c06_mob_myriad_corroder",
+      "name": "万界蚀灵",
+      "zoneId": "EX-02",
+      "category": "normal",
+      "seed": 20261256,
+      "samples": 10000,
+      "originalDropPerKill": 1.45,
+      "amendedDropPerKill": 0.1433,
+      "count0": 8555,
+      "count1": 1445,
+      "countGe2": 0,
+      "totalDropped": 1445,
+      "empiricalDropPerKill": 0.1445,
+      "ci95Low": 0.136433,
+      "ci95High": 0.150167,
+      "zScore": 0.342,
+      "within99Ci": true,
+      "frozenTtkSec": 5.87,
+      "respawnSec": 1.5,
+      "cycleSec": 7.37,
+      "theoreticalMatPerHour": 70,
+      "empiricalMatPerHour": 70.58,
+      "zoneTargetMatPerHour": 70,
+      "theoreticalErrorPct": -0.004
+    },
+    {
+      "monsterId": "c06_mob_severed_realm_general",
+      "name": "断界魔将",
+      "zoneId": "EX-02",
+      "category": "elite",
+      "seed": 20261387,
+      "samples": 10000,
+      "originalDropPerKill": 2.8,
+      "amendedDropPerKill": 0.2878,
+      "count0": 7045,
+      "count1": 2955,
+      "countGe2": 0,
+      "totalDropped": 2955,
+      "empiricalDropPerKill": 0.2955,
+      "ci95Low": 0.278926,
+      "ci95High": 0.296674,
+      "zScore": 1.701,
+      "within99Ci": true,
+      "frozenTtkSec": 11.8,
+      "respawnSec": 3,
+      "cycleSec": 14.8,
+      "theoreticalMatPerHour": 70.01,
+      "empiricalMatPerHour": 71.88,
+      "zoneTargetMatPerHour": 70,
+      "theoreticalErrorPct": 0.008
+    },
+    {
+      "monsterId": "c06_elite_sunken_dao_shadow",
+      "name": "沉沦道影",
+      "zoneId": "EX-02",
+      "category": "elite",
+      "seed": 20261518,
+      "samples": 10000,
+      "originalDropPerKill": 4.5,
+      "amendedDropPerKill": 0.4103,
+      "count0": 5934,
+      "count1": 4066,
+      "countGe2": 0,
+      "totalDropped": 4066,
+      "empiricalDropPerKill": 0.4066,
+      "ci95Low": 0.400659,
+      "ci95High": 0.419941,
+      "zScore": -0.752,
+      "within99Ci": true,
+      "frozenTtkSec": 18.1,
+      "respawnSec": 3,
+      "cycleSec": 21.1,
+      "theoreticalMatPerHour": 70,
+      "empiricalMatPerHour": 69.37,
+      "zoneTargetMatPerHour": 70,
+      "theoreticalErrorPct": 0.005
+    },
+    {
+      "monsterId": "c06_mob_primordial_remnant_mass",
+      "name": "原初残质",
+      "zoneId": "EX-03",
+      "category": "normal",
+      "seed": 20261649,
+      "samples": 10000,
+      "originalDropPerKill": 1,
+      "amendedDropPerKill": 0.0762,
+      "count0": 9202,
+      "count1": 798,
+      "countGe2": 0,
+      "totalDropped": 798,
+      "empiricalDropPerKill": 0.0798,
+      "ci95Low": 0.071,
+      "ci95High": 0.0814,
+      "zScore": 1.357,
+      "within99Ci": true,
+      "frozenTtkSec": 3.07,
+      "respawnSec": 1.5,
+      "cycleSec": 4.57,
+      "theoreticalMatPerHour": 60.03,
+      "empiricalMatPerHour": 62.86,
+      "zoneTargetMatPerHour": 60,
+      "theoreticalErrorPct": 0.044
+    },
+    {
+      "monsterId": "c06_mob_guixu_devourer",
+      "name": "归墟噬灵",
+      "zoneId": "EX-03",
+      "category": "normal",
+      "seed": 20261780,
+      "samples": 10000,
+      "originalDropPerKill": 1.45,
+      "amendedDropPerKill": 0.1228,
+      "count0": 8750,
+      "count1": 1250,
+      "countGe2": 0,
+      "totalDropped": 1250,
+      "empiricalDropPerKill": 0.125,
+      "ci95Low": 0.116367,
+      "ci95High": 0.129233,
+      "zScore": 0.67,
+      "within99Ci": true,
+      "frozenTtkSec": 5.87,
+      "respawnSec": 1.5,
+      "cycleSec": 7.37,
+      "theoreticalMatPerHour": 59.98,
+      "empiricalMatPerHour": 61.06,
+      "zoneTargetMatPerHour": 60,
+      "theoreticalErrorPct": -0.027
+    },
+    {
+      "monsterId": "c06_mob_ownerless_law",
+      "name": "无主法则",
+      "zoneId": "EX-03",
+      "category": "elite",
+      "seed": 20261911,
+      "samples": 10000,
+      "originalDropPerKill": 2.8,
+      "amendedDropPerKill": 0.2488,
+      "count0": 7463,
+      "count1": 2537,
+      "countGe2": 0,
+      "totalDropped": 2537,
+      "empiricalDropPerKill": 0.2537,
+      "ci95Low": 0.240327,
+      "ci95High": 0.257273,
+      "zScore": 1.133,
+      "within99Ci": true,
+      "frozenTtkSec": 11.93,
+      "respawnSec": 3,
+      "cycleSec": 14.93,
+      "theoreticalMatPerHour": 59.99,
+      "empiricalMatPerHour": 61.17,
+      "zoneTargetMatPerHour": 60,
+      "theoreticalErrorPct": -0.013
+    },
+    {
+      "monsterId": "c06_elite_chaos_dao_husk",
+      "name": "混沌道骸",
+      "zoneId": "EX-03",
+      "category": "elite",
+      "seed": 20262042,
+      "samples": 10000,
+      "originalDropPerKill": 4.5,
+      "amendedDropPerKill": 0.3555,
+      "count0": 6417,
+      "count1": 3583,
+      "countGe2": 0,
+      "totalDropped": 3583,
+      "empiricalDropPerKill": 0.3583,
+      "ci95Low": 0.346118,
+      "ci95High": 0.364882,
+      "zScore": 0.585,
+      "within99Ci": true,
+      "frozenTtkSec": 18.33,
+      "respawnSec": 3,
+      "cycleSec": 21.33,
+      "theoreticalMatPerHour": 60,
+      "empiricalMatPerHour": 60.47,
+      "zoneTargetMatPerHour": 60,
+      "theoreticalErrorPct": 0
+    },
+    {
+      "monsterId": "c06_mob_myriad_dao_echo",
+      "name": "万道残响",
+      "zoneId": "EX-04",
+      "category": "normal",
+      "seed": 20262173,
+      "samples": 10000,
+      "originalDropPerKill": 1,
+      "amendedDropPerKill": 0.0635,
+      "count0": 9402,
+      "count1": 598,
+      "countGe2": 0,
+      "totalDropped": 598,
+      "empiricalDropPerKill": 0.0598,
+      "ci95Low": 0.05872,
+      "ci95High": 0.06828,
+      "zScore": -1.517,
+      "within99Ci": true,
+      "frozenTtkSec": 3.07,
+      "respawnSec": 1.5,
+      "cycleSec": 4.57,
+      "theoreticalMatPerHour": 50.02,
+      "empiricalMatPerHour": 47.11,
+      "zoneTargetMatPerHour": 50,
+      "theoreticalErrorPct": 0.044
+    },
+    {
+      "monsterId": "c06_mob_annihilation_law_spirit",
+      "name": "寂灭法灵",
+      "zoneId": "EX-04",
+      "category": "normal",
+      "seed": 20262304,
+      "samples": 10000,
+      "originalDropPerKill": 1.45,
+      "amendedDropPerKill": 0.1024,
+      "count0": 8994,
+      "count1": 1006,
+      "countGe2": 0,
+      "totalDropped": 1006,
+      "empiricalDropPerKill": 0.1006,
+      "ci95Low": 0.096458,
+      "ci95High": 0.108342,
+      "zScore": -0.594,
+      "within99Ci": true,
+      "frozenTtkSec": 5.87,
+      "respawnSec": 1.5,
+      "cycleSec": 7.37,
+      "theoreticalMatPerHour": 50.02,
+      "empiricalMatPerHour": 49.14,
+      "zoneTargetMatPerHour": 50,
+      "theoreticalErrorPct": 0.038
+    },
+    {
+      "monsterId": "c06_mob_disordered_origin",
+      "name": "无序本源",
+      "zoneId": "EX-04",
+      "category": "elite",
+      "seed": 20262435,
+      "samples": 10000,
+      "originalDropPerKill": 2.8,
+      "amendedDropPerKill": 0.2074,
+      "count0": 7958,
+      "count1": 2042,
+      "countGe2": 0,
+      "totalDropped": 2042,
+      "empiricalDropPerKill": 0.2042,
+      "ci95Low": 0.199453,
+      "ci95High": 0.215347,
+      "zScore": -0.789,
+      "within99Ci": true,
+      "frozenTtkSec": 11.93,
+      "respawnSec": 3,
+      "cycleSec": 14.93,
+      "theoreticalMatPerHour": 50.01,
+      "empiricalMatPerHour": 49.24,
+      "zoneTargetMatPerHour": 50,
+      "theoreticalErrorPct": 0.019
+    },
+    {
+      "monsterId": "c06_elite_terminus_dao_shadow",
+      "name": "终焉道影",
+      "zoneId": "EX-04",
+      "category": "elite",
+      "seed": 20262566,
+      "samples": 10000,
+      "originalDropPerKill": 4.5,
+      "amendedDropPerKill": 0.2944,
+      "count0": 6955,
+      "count1": 3045,
+      "countGe2": 0,
+      "totalDropped": 3045,
+      "empiricalDropPerKill": 0.3045,
+      "ci95Low": 0.285467,
+      "ci95High": 0.303333,
+      "zScore": 2.216,
+      "within99Ci": true,
+      "frozenTtkSec": 18.2,
+      "respawnSec": 3,
+      "cycleSec": 21.2,
+      "theoreticalMatPerHour": 49.99,
+      "empiricalMatPerHour": 51.71,
+      "zoneTargetMatPerHour": 50,
+      "theoreticalErrorPct": -0.015
+    }
+  ],
+  "zoneMixSummary": {
+    "EX-01": {
+      "targetMatPerHour": 85,
+      "singleEnemyTheoreticalRange": [
+        84.97,
+        85.01
+      ],
+      "equalMixKillCountWeightMatPerHour": 85,
+      "equalMixActivityTimeWeightMatPerHour": 85,
+      "mix7030KillCountWeightMatPerHour": 85,
+      "mix7030ActivityTimeWeightMatPerHour": 84.99,
+      "realisticRoute7030Switch05sMatPerHour": 80.91,
+      "realisticRoute7030Switch10sMatPerHour": 77.2
+    },
+    "EX-02": {
+      "targetMatPerHour": 70,
+      "singleEnemyTheoreticalRange": [
+        69.97,
+        70.01
+      ],
+      "equalMixKillCountWeightMatPerHour": 70,
+      "equalMixActivityTimeWeightMatPerHour": 70,
+      "mix7030KillCountWeightMatPerHour": 70,
+      "mix7030ActivityTimeWeightMatPerHour": 69.99,
+      "realisticRoute7030Switch05sMatPerHour": 66.55,
+      "realisticRoute7030Switch10sMatPerHour": 63.42
+    },
+    "EX-03": {
+      "targetMatPerHour": 60,
+      "singleEnemyTheoreticalRange": [
+        59.98,
+        60.03
+      ],
+      "equalMixKillCountWeightMatPerHour": 60,
+      "equalMixActivityTimeWeightMatPerHour": 60,
+      "mix7030KillCountWeightMatPerHour": 60,
+      "mix7030ActivityTimeWeightMatPerHour": 60,
+      "realisticRoute7030Switch05sMatPerHour": 57.03,
+      "realisticRoute7030Switch10sMatPerHour": 54.35
+    },
+    "EX-04": {
+      "targetMatPerHour": 50,
+      "singleEnemyTheoreticalRange": [
+        49.99,
+        50.02
+      ],
+      "equalMixKillCountWeightMatPerHour": 50,
+      "equalMixActivityTimeWeightMatPerHour": 50.01,
+      "mix7030KillCountWeightMatPerHour": 50.01,
+      "mix7030ActivityTimeWeightMatPerHour": 50.01,
+      "realisticRoute7030Switch05sMatPerHour": 47.53,
+      "realisticRoute7030Switch10sMatPerHour": 45.29
+    }
+  },
+  "panelValidation5Seeds": {
+    "low": {
+      "label": "低配面板 (D3 - 1000pt / +10)",
+      "zones": {
+        "EX-01": {
+          "targetMatPerHour": 85,
+          "avgMixedMatPerHourWithSwitch05s": 62.29,
+          "allSeedsWon": true,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_ember_wisp",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 4.84,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 59.63
+            },
+            {
+              "monsterId": "c06_mob_dark_remnant_spirit",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 8.36,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 63.17
+            },
+            {
+              "monsterId": "c06_mob_shattered_acolyte",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 16.68,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 63.9
+            },
+            {
+              "monsterId": "c06_elite_origin_devourer_shade",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 26,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 62.44
+            }
+          ]
+        },
+        "EX-02": {
+          "targetMatPerHour": 70,
+          "avgMixedMatPerHourWithSwitch05s": 41.03,
+          "allSeedsWon": true,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_era_wreckage",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 6.16,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 41.16
+            },
+            {
+              "monsterId": "c06_mob_myriad_corroder",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 10.68,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 40.68
+            },
+            {
+              "monsterId": "c06_mob_severed_realm_general",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 21.2,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 41.95
+            },
+            {
+              "monsterId": "c06_elite_sunken_dao_shadow",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 33.12,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 40.34
+            }
+          ]
+        },
+        "EX-03": {
+          "targetMatPerHour": 60,
+          "avgMixedMatPerHourWithSwitch05s": 21.97,
+          "allSeedsWon": false,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_primordial_remnant_mass",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 10.28,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 22.34
+            },
+            {
+              "monsterId": "c06_mob_guixu_devourer",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 18.04,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 22.06
+            },
+            {
+              "monsterId": "c06_mob_ownerless_law",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 36.36,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 22.47
+            },
+            {
+              "monsterId": "c06_elite_chaos_dao_husk",
+              "wins": 1,
+              "seeds": 5,
+              "avgTtkSec": 57.4,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 21.01
+            }
+          ]
+        },
+        "EX-04": {
+          "targetMatPerHour": 50,
+          "avgMixedMatPerHourWithSwitch05s": 4.68,
+          "allSeedsWon": false,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_myriad_dao_echo",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 21.32,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 9.8
+            },
+            {
+              "monsterId": "c06_mob_annihilation_law_spirit",
+              "wins": 2,
+              "seeds": 5,
+              "avgTtkSec": 39.4,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 8.9
+            },
+            {
+              "monsterId": "c06_mob_disordered_origin",
+              "wins": 0,
+              "seeds": 5,
+              "avgTtkSec": 120,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 0
+            },
+            {
+              "monsterId": "c06_elite_terminus_dao_shadow",
+              "wins": 0,
+              "seeds": 5,
+              "avgTtkSec": 120,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 0
+            }
+          ]
+        }
+      }
+    },
+    "recommended": {
+      "label": "推荐面板 (D3 标准 / +15)",
+      "zones": {
+        "EX-01": {
+          "targetMatPerHour": 85,
+          "avgMixedMatPerHourWithSwitch05s": 73.95,
+          "allSeedsWon": true,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_ember_wisp",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 3.96,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 68.44
+            },
+            {
+              "monsterId": "c06_mob_dark_remnant_spirit",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 6.84,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 74.04
+            },
+            {
+              "monsterId": "c06_mob_shattered_acolyte",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 13.36,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 76.48
+            },
+            {
+              "monsterId": "c06_elite_origin_devourer_shade",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 20.48,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 76.82
+            }
+          ]
+        },
+        "EX-02": {
+          "targetMatPerHour": 70,
+          "avgMixedMatPerHourWithSwitch05s": 49.62,
+          "allSeedsWon": true,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_era_wreckage",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 4.92,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 48.54
+            },
+            {
+              "monsterId": "c06_mob_myriad_corroder",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 8.36,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 49.8
+            },
+            {
+              "monsterId": "c06_mob_severed_realm_general",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 16.84,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 50.94
+            },
+            {
+              "monsterId": "c06_elite_sunken_dao_shadow",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 26.52,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 49.2
+            }
+          ]
+        },
+        "EX-03": {
+          "targetMatPerHour": 60,
+          "avgMixedMatPerHourWithSwitch05s": 27.52,
+          "allSeedsWon": true,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_primordial_remnant_mass",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 7.92,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 27.65
+            },
+            {
+              "monsterId": "c06_mob_guixu_devourer",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 14.04,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 27.56
+            },
+            {
+              "monsterId": "c06_mob_ownerless_law",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 28,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 28.43
+            },
+            {
+              "monsterId": "c06_elite_chaos_dao_husk",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 44.92,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 26.43
+            }
+          ]
+        },
+        "EX-04": {
+          "targetMatPerHour": 50,
+          "avgMixedMatPerHourWithSwitch05s": 6.17,
+          "allSeedsWon": false,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_myriad_dao_echo",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 16.2,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 12.56
+            },
+            {
+              "monsterId": "c06_mob_annihilation_law_spirit",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 28.44,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 12.11
+            },
+            {
+              "monsterId": "c06_mob_disordered_origin",
+              "wins": 0,
+              "seeds": 5,
+              "avgTtkSec": 120,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 0
+            },
+            {
+              "monsterId": "c06_elite_terminus_dao_shadow",
+              "wins": 0,
+              "seeds": 5,
+              "avgTtkSec": 120,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 0
+            }
+          ]
+        }
+      }
+    },
+    "high": {
+      "label": "高配面板 (D3 + 25000pt / +20)",
+      "zones": {
+        "EX-01": {
+          "targetMatPerHour": 85,
+          "avgMixedMatPerHourWithSwitch05s": 98.13,
+          "allSeedsWon": true,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_ember_wisp",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 2.88,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 83.58
+            },
+            {
+              "monsterId": "c06_mob_dark_remnant_spirit",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 4.44,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 101.63
+            },
+            {
+              "monsterId": "c06_mob_shattered_acolyte",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 8.96,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 103.49
+            },
+            {
+              "monsterId": "c06_elite_origin_devourer_shade",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 14.24,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 103.84
+            }
+          ]
+        },
+        "EX-02": {
+          "targetMatPerHour": 70,
+          "avgMixedMatPerHourWithSwitch05s": 66.98,
+          "allSeedsWon": true,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_era_wreckage",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 3.44,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 61.74
+            },
+            {
+              "monsterId": "c06_mob_myriad_corroder",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 5.64,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 67.52
+            },
+            {
+              "monsterId": "c06_mob_severed_realm_general",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 11.36,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 69.72
+            },
+            {
+              "monsterId": "c06_elite_sunken_dao_shadow",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 17.92,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 68.96
+            }
+          ]
+        },
+        "EX-03": {
+          "targetMatPerHour": 60,
+          "avgMixedMatPerHourWithSwitch05s": 39.04,
+          "allSeedsWon": true,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_primordial_remnant_mass",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 5.36,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 37.27
+            },
+            {
+              "monsterId": "c06_mob_guixu_devourer",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 9.28,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 39.19
+            },
+            {
+              "monsterId": "c06_mob_ownerless_law",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 18.8,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 40.17
+            },
+            {
+              "monsterId": "c06_elite_chaos_dao_husk",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 28.88,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 39.52
+            }
+          ]
+        },
+        "EX-04": {
+          "targetMatPerHour": 50,
+          "avgMixedMatPerHourWithSwitch05s": 13.61,
+          "allSeedsWon": false,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_myriad_dao_echo",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 10.44,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 18.38
+            },
+            {
+              "monsterId": "c06_mob_annihilation_law_spirit",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 18.6,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 17.9
+            },
+            {
+              "monsterId": "c06_mob_disordered_origin",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 37.64,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 18.15
+            },
+            {
+              "monsterId": "c06_elite_terminus_dao_shadow",
+              "wins": 0,
+              "seeds": 5,
+              "avgTtkSec": 120,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 0
+            }
+          ]
+        }
+      }
+    },
+    "no_crown_no_netherworld": {
+      "label": "无极道王冠 + 无冥土组合面板",
+      "zones": {
+        "EX-01": {
+          "targetMatPerHour": 85,
+          "avgMixedMatPerHourWithSwitch05s": 73.95,
+          "allSeedsWon": true,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_ember_wisp",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 3.96,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 68.44
+            },
+            {
+              "monsterId": "c06_mob_dark_remnant_spirit",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 6.84,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 74.04
+            },
+            {
+              "monsterId": "c06_mob_shattered_acolyte",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 13.36,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 76.48
+            },
+            {
+              "monsterId": "c06_elite_origin_devourer_shade",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 20.48,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 76.82
+            }
+          ]
+        },
+        "EX-02": {
+          "targetMatPerHour": 70,
+          "avgMixedMatPerHourWithSwitch05s": 49.62,
+          "allSeedsWon": true,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_era_wreckage",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 4.92,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 48.54
+            },
+            {
+              "monsterId": "c06_mob_myriad_corroder",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 8.36,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 49.8
+            },
+            {
+              "monsterId": "c06_mob_severed_realm_general",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 16.84,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 50.94
+            },
+            {
+              "monsterId": "c06_elite_sunken_dao_shadow",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 26.52,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 49.2
+            }
+          ]
+        },
+        "EX-03": {
+          "targetMatPerHour": 60,
+          "avgMixedMatPerHourWithSwitch05s": 27.52,
+          "allSeedsWon": true,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_primordial_remnant_mass",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 7.92,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 27.65
+            },
+            {
+              "monsterId": "c06_mob_guixu_devourer",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 14.04,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 27.56
+            },
+            {
+              "monsterId": "c06_mob_ownerless_law",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 28,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 28.43
+            },
+            {
+              "monsterId": "c06_elite_chaos_dao_husk",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 44.92,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 26.43
+            }
+          ]
+        },
+        "EX-04": {
+          "targetMatPerHour": 50,
+          "avgMixedMatPerHourWithSwitch05s": 6.17,
+          "allSeedsWon": false,
+          "mobs": [
+            {
+              "monsterId": "c06_mob_myriad_dao_echo",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 16.2,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 12.56
+            },
+            {
+              "monsterId": "c06_mob_annihilation_law_spirit",
+              "wins": 5,
+              "seeds": 5,
+              "avgTtkSec": 28.44,
+              "respawnSec": 1.5,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 12.11
+            },
+            {
+              "monsterId": "c06_mob_disordered_origin",
+              "wins": 0,
+              "seeds": 5,
+              "avgTtkSec": 120,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 0
+            },
+            {
+              "monsterId": "c06_elite_terminus_dao_shadow",
+              "wins": 0,
+              "seeds": 5,
+              "avgTtkSec": 120,
+              "respawnSec": 3,
+              "switchOverheadSec": 0.5,
+              "matPerHourWithSwitch05s": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "longTermResourceFlowReaudit": {
+    "demands": {
+      "beyondPill510": {
+        "mat_v12_c06_purification_essence": 30600,
+        "mat_v12_c06_era_origin_shard": 16100,
+        "mat_v12_c06_primordial_law_crystal": 11350,
+        "mat_v12_c06_wan_dao_crystal": 0
+      },
+      "terminalEquipment6Plus20": {
+        "mat_v12_c06_purification_essence": 12000,
+        "mat_v12_c06_era_origin_shard": 9000,
+        "mat_v12_c06_primordial_law_crystal": 7500,
+        "mat_v12_c06_wan_dao_crystal": 1800
+      },
+      "combinedTotal": {
+        "mat_v12_c06_purification_essence": 42600,
+        "mat_v12_c06_era_origin_shard": 25100,
+        "mat_v12_c06_primordial_law_crystal": 18850,
+        "mat_v12_c06_wan_dao_crystal": 1800
+      }
+    },
+    "directBattleHoursOnly": {
+      "EX01_essence": 501.18,
+      "EX02_shard": 358.57,
+      "EX03_law": 314.17,
+      "EX04_wandao": 36,
+      "sumAllFourDirectBattleActivityHours": 1209.91
+    },
+    "timeAccountingClarification": {
+      "singleActivitySlotEnforced": true,
+      "noteOn263hReference": "Historical ~263h reference corresponds ONLY to direct Wan-Dao Crystal (or partial late-stage) farming, NOT full 510-pill + 6-gear+20 graduation; full graduation under single-slot exclusivity requires separate activity-time accounting across EX-01..EX-04 plus offline idle windows and region-boss/quest one-time grants.",
+      "zeroNegativeBalancesVerified": true
+    }
+  }
+}

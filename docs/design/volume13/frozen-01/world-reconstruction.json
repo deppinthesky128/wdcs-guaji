@@ -1,0 +1,305 @@
+{
+  "version": "1.0.0",
+  "stage": "XIII-FROZEN-01",
+  "frozenParentCommit": "fcb91132c43c7f9cde693b961b05309e275b534a",
+  "productionBaselineCommit": "cdd3e45d1823ddfdbcb846e757aca241f2489aa6",
+  "r2NumericCommit": "e046a366aa201d3ffb0760d7dbc767822e62efbb",
+  "freezeStatus": "FROZEN_CONTRACT",
+  "fourLayerClosedLoopPassed": false,
+  "v13RuntimeVerified": false,
+  "authoritySource": "SRC-EC01 + SRC-SY01 + D06 + D08",
+  "evidenceTier": "STATIC_SOURCE_VERIFIED",
+  "worldCount": 6,
+  "excludedFrom40Maps": true,
+  "preT12OutputStrictlyProhibited": true,
+  "seatPolicyD08": {
+    "maxActiveReconstructedWorlds": 1,
+    "maxPassiveOutputWorlds": 3,
+    "mainIdleOfflineCapSec": 86400,
+    "worldWarehouseCapSec": 259200,
+    "settleAtOldSnapshotBeforeMultOrSeatChange": true,
+    "duplicateClaimBlocked": true,
+    "clockRollbackGainBlocked": true
+  },
+  "completionStages": [
+    "W0_UNANCHORED",
+    "W1_ANCHORED",
+    "W2_RULES_REPAIRED",
+    "W3_CIVILIZATION_REVIVED",
+    "W4_WORLD_BOSS_CLEARED",
+    "W5_ETERNAL_EVOLUTION"
+  ],
+  "evolutionLevels": [
+    "WL1",
+    "WL2",
+    "WL3",
+    "WL4",
+    "WL5",
+    "WL6",
+    "WL7",
+    "WL8",
+    "WL9",
+    "WL10"
+  ],
+  "fiveDimMetrics": [
+    "世界稳定(0-100)",
+    "文明繁荣(0-100)",
+    "大道完整(0-100)",
+    "因果秩序(0-100)",
+    "生命复苏(0-100)"
+  ],
+  "worlds": [
+    {
+      "id": "RW01",
+      "name": "末法残界",
+      "firstReconstructCostOrigin": 2000,
+      "wl2ToWl5Origin": 2150,
+      "primaryOutput": "dao_origin"
+    },
+    {
+      "id": "RW02",
+      "name": "永夜诸天",
+      "firstReconstructCostOrigin": 2000,
+      "wl2ToWl5Origin": 2150,
+      "primaryOutput": "primal_source"
+    },
+    {
+      "id": "RW03",
+      "name": "百世轮回界",
+      "firstReconstructCostOrigin": 2000,
+      "wl2ToWl5Origin": 2150,
+      "primaryOutput": "time_crystal"
+    },
+    {
+      "id": "RW04",
+      "name": "万灵寂灭界",
+      "firstReconstructCostOrigin": 2000,
+      "wl2ToWl5Origin": 2150,
+      "primaryOutput": "karma_shard"
+    },
+    {
+      "id": "RW05",
+      "name": "无道遗世",
+      "firstReconstructCostOrigin": 2000,
+      "wl2ToWl5Origin": 2150,
+      "primaryOutput": "void_essence + world_heart"
+    },
+    {
+      "id": "RW06",
+      "name": "原初新界",
+      "firstReconstructCostOrigin": 2000,
+      "wl2ToWl5Origin": 2150,
+      "primaryOutput": "true_self_mark + transcend_mark"
+    }
+  ],
+  "recoveryPathsInheritedFromR2": {
+    "t05SixPaths": [
+      {
+        "path_id": "T05_P1_NORMAL",
+        "desc": "正常支付(65确定性 - 50突破 - 10同期)",
+        "start_void": 65,
+        "extra_spend": 0,
+        "required": 60,
+        "repeat_runs": 0,
+        "repeat_gain": 0,
+        "end_balance": 5,
+        "blocked": false,
+        "note": "XIII-15(20)+XIII-16 CB04(25)+XIII-17(20)=65"
+      },
+      {
+        "path_id": "T05_P2_EARLY_10_MIN1",
+        "desc": "提前额外花10 + 补1次重复清理(+5)刚好可付",
+        "start_void": 65,
+        "extra_spend": 10,
+        "required": 60,
+        "repeat_runs": 1,
+        "repeat_gain": 5,
+        "end_balance": 0,
+        "blocked": false,
+        "note": "XIII-16无道残响清理(5/次, 1次耗时15m)刚好补足"
+      },
+      {
+        "path_id": "T05_P2B_EARLY_10_REC2",
+        "desc": "提前额外花10 + 补2次重复清理(+10)恢复余5",
+        "start_void": 65,
+        "extra_spend": 10,
+        "required": 60,
+        "repeat_runs": 2,
+        "repeat_gain": 10,
+        "end_balance": 5,
+        "blocked": false,
+        "note": "2次共30m恢复正常余量+5"
+      },
+      {
+        "path_id": "T05_P3_ZERO_DEFICIT_50",
+        "desc": "库存清零仅欠50突破(需10次重复清理)",
+        "start_void": 0,
+        "extra_spend": 0,
+        "required": 50,
+        "repeat_runs": 10,
+        "repeat_gain": 50,
+        "end_balance": 0,
+        "blocked": false,
+        "note": "10次无道残响清理(5/次)=50，基于实际冷却/耗时计算"
+      },
+      {
+        "path_id": "T05_P4_ZERO_DEFICIT_60",
+        "desc": "库存清零仍欠60(50突破+10同期,需12次重复清理)",
+        "start_void": 0,
+        "extra_spend": 0,
+        "required": 60,
+        "repeat_runs": 12,
+        "repeat_gain": 60,
+        "end_balance": 0,
+        "blocked": false,
+        "note": "12次无道残响清理(5/次)=60"
+      },
+      {
+        "path_id": "T05_P5_REPEAT_UNREACHABLE",
+        "desc": "未解锁XIII-16重复任务且库存不足",
+        "start_void": 45,
+        "extra_spend": 0,
+        "required": 60,
+        "repeat_runs": 0,
+        "repeat_gain": 0,
+        "end_balance": -15,
+        "blocked": true,
+        "note": "明确阻断：未解锁重复来源时无法越过缺口"
+      },
+      {
+        "path_id": "T05_P6_FIRST_CLEAR_REPLAY",
+        "desc": "重复触发CB04首胜企图二次入账25",
+        "start_void": 65,
+        "extra_spend": 0,
+        "required": 60,
+        "repeat_runs": 0,
+        "repeat_gain": 0,
+        "end_balance": 5,
+        "blocked": false,
+        "note": "首胜幂等校验拦截二次入账(delta=0)"
+      }
+    ],
+    "t12WorldHeartPaths": {
+      "deterministicPreT12": {
+        "XIII_24": 1,
+        "XIII_25_27": 3,
+        "XIII_28": 4,
+        "XIII_29": 4,
+        "XIII_30_pre": 4,
+        "total": 16
+      },
+      "requiredNormal": {
+        "breakthrough": 8,
+        "fourE4": 4,
+        "remainingBuffer": 4
+      },
+      "earlyE4AndAscensionRecovery": [
+        {
+          "scenario": "EARLY_E4_2_EXTRA",
+          "extraHearts": 2,
+          "remainingAfterBreakthroughAnd4E4": 2,
+          "repeatRunsNeeded": 0
+        },
+        {
+          "scenario": "EARLY_C06_ASCENSION_5",
+          "extraHearts": 5,
+          "deficitWithoutRepeat": -1,
+          "repeatRunsNeeded": 1,
+          "repeatSource": "XIII-25~30重复任务(1心/次)"
+        },
+        {
+          "scenario": "BOTH_EARLY_E4_AND_5_ASCENSION",
+          "extraHearts": 7,
+          "deficitWithoutRepeat": -3,
+          "repeatRunsNeeded": 3,
+          "repeatSource": "XIII-25~30重复任务(1心/次)"
+        }
+      ]
+    },
+    "t12TranscendMarkAudit": {
+      "breakthroughCost": 20,
+      "sevenAuthoritiesA1ToA4Cost": 14,
+      "totalRequiredPreT12": 34,
+      "deterministicPreT12Supply": 25,
+      "deterministicOnlyDeficit": -9,
+      "earliestBlockerWithoutRepeats": "T12突破前(确定性25 - T11突破8 - 七权A1-A4 14 = 3 < T12所需12，缺9份)",
+      "repeatableSource": "XIII-25~30重复任务(2超脱印记/次)",
+      "minRepeatableRunsToClear": 5,
+      "r2StandardRepeatableRunsIncluded": 6,
+      "r2TotalSupplyPreT12": 37,
+      "r2SurplusAfterT12": 3
+    },
+    "lifeDaoPerLevelTrueSelfMark": [
+      {
+        "level": "D1",
+        "rawUnits": 0,
+        "ceilDiv5TrueSelfMark": 0,
+        "unlockStage": "T05",
+        "reachable": true
+      },
+      {
+        "level": "D2",
+        "rawUnits": 0,
+        "ceilDiv5TrueSelfMark": 0,
+        "unlockStage": "T05",
+        "reachable": true
+      },
+      {
+        "level": "D3",
+        "rawUnits": 0,
+        "ceilDiv5TrueSelfMark": 0,
+        "unlockStage": "T05",
+        "reachable": true
+      },
+      {
+        "level": "D4",
+        "rawUnits": 0,
+        "ceilDiv5TrueSelfMark": 0,
+        "unlockStage": "T05",
+        "reachable": true
+      },
+      {
+        "level": "D5",
+        "rawUnits": 0,
+        "ceilDiv5TrueSelfMark": 0,
+        "unlockStage": "T05",
+        "reachable": true
+      },
+      {
+        "level": "D6",
+        "rawUnits": 5,
+        "ceilDiv5TrueSelfMark": 1,
+        "unlockStage": "T06",
+        "reachable": true
+      },
+      {
+        "level": "D7",
+        "rawUnits": 8,
+        "ceilDiv5TrueSelfMark": 2,
+        "unlockStage": "T07",
+        "reachable": true
+      },
+      {
+        "level": "D8",
+        "rawUnits": 12,
+        "ceilDiv5TrueSelfMark": 3,
+        "unlockStage": "T08",
+        "reachable": true
+      },
+      {
+        "level": "D9",
+        "rawUnits": 18,
+        "ceilDiv5TrueSelfMark": 4,
+        "unlockStage": "T09",
+        "reachable": true
+      },
+      {
+        "level": "D10",
+        "rawUnits": 25,
+        "ceilDiv5TrueSelfMark": 5,
+        "unlockStage": "T10",
+        "reachable": true
+      }
+    ]
+  }
+}

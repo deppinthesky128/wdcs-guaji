@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "amendmentId": "v12.c06.frozen.amendment.r1",
+  "stage": "Stage XII-CONTENT-06-IMPL-C-R1",
+  "rulingAuthority": "GPT Total Planner — Option 1 Approved (Option 2 Rejected)",
+  "anchorId": "C06-IB-A05",
+  "anchorResolution": "CLOSED_BY_FROZEN_AMENDMENT_R1",
+  "baseFrozenConfigVersion": "v12.c06.frozen.1.0.0",
+  "effectiveConfigVersion": "v12.c06.frozen.1.0.1",
+  "originalFrozenAssetsImmutable": true,
+  "rootCauseSummary": "FROZEN-CONFIG-01 (v12.c06.frozen.1.0.0) contained a P1 internal material economy conflict between 15-residual-enemy-registry.json (per-kill expected drops 1.0 / 1.45 / 2.8 / 4.5, yielding ~710-743/h in real combat) and 14-purification-battle-config.json / 20-material-registry.json / 36-long-term-resource-flow.json (battle hourly targets 85 / 70 / 60 / 50/h). Production code faithfully implemented the original frozen registry.",
+  "officialHourlyTargets": {
+    "purificationBattleRecommendedMatPerHour": {
+      "EX-01": 85,
+      "EX-02": 70,
+      "EX-03": 60,
+      "EX-04": 50
+    },
+    "purificationIdleMatPerHour": {
+      "EX-01": 20,
+      "EX-02": 15,
+      "EX-03": 12,
+      "EX-04": 10
+    },
+    "battleToIdleMaterialRatio": {
+      "EX-01": 4.25,
+      "EX-02": 4.6667,
+      "EX-03": 5.0,
+      "EX-04": 5.0
+    }
+  },
+  "dropSettlementRule": {
+    "model": "pure_bernoulli_0_or_1_per_kill",
+    "formula": "rng() < materialDropExpectedPerKill ? 1 : 0",
+    "guaranteedFloorOne": false,
+    "divideBy100Scaling": false,
+    "dynamicDecayOrCap": false,
+    "allowedRangeExclusive": [0, 1]
+  },
+  "explicitNonModifiedAuthorities": [
+    "purificationBattleAttrPointsPerHour (2500 / 3500 / 4500 / 6000)",
+    "purificationIdleAttrPointsPerHour (900 / 1300 / 1750 / 2400)",
+    "residualEnemyCombatStats (hp / atk / def / attackSpeed / hitRate / dodgeRate / ignoreDefRate / critDmgReduction / respawnSec)",
+    "regionBossStatsAndFirstClearRewards (150 mat + 1000 / 2500 / 4500 / 6500 pts)",
+    "mainChainAndLegacyExchangeRecipes (5:1 / 4:1 / 4:1; 1->10 / 5->1 / 10->1)",
+    "beyondPillCap510Demands (30600 / 16100 / 11350) and 6TerminalGearPlus20Demands (12000 / 9000 / 7500 / 1800)",
+    "legacyPlayerInventoryNoClawback",
+    "original40FrozenConfigFilesByteIdentical"
+  ],
+  "respawnTimeErrata": {
+    "productionAuthority": {
+      "normalResidualEnemyRespawnSec": 1.5,
+      "eliteResidualEnemyRespawnSec": 3.0
+    },
+    "historicalReportErrataNote": "Stage-XII-CONTENT-06-IMPL-B.md previously misstated respawn timing in prose; historical report is preserved untouched per freeze discipline, and exact production values (1.5s normal / 3.0s elite) are formally recorded here and in Stage-XII-CONTENT-06-FROZEN-CONFIG-01-R1.md / Stage-XII-CONTENT-06-IMPL-C.md."
+  },
+  "supersededSourceReference": {
+    "file": "docs/design/volume12/content06/frozen/15-residual-enemy-registry.json",
+    "sha256": "bcee7dbae4c6fecdd3f89d7e5ee01a1bec1e9ac62b14479953adfa14d436a0e4",
+    "overrideField": "enemies[*].materialDropExpectedPerKill"
+  }
+}

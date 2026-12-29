@@ -1,0 +1,1111 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F17",
+  "anchorClosed": "D04-A01",
+  "evidenceGrade": "THEORETICAL_PROJECTION",
+  "productionNaturalReplayClaimed": false,
+  "singleActivitySlotEnforced": true,
+  "cooldownActivitySwitchingAllowed": true,
+  "parallelDualActivityForbidden": true,
+  "negativeBalanceEventCount": 0,
+  "futureTierRewardExcludedBeforeClear": true,
+  "exactCostBreakdownUsed": {
+    "pills100": {
+      "shard": 2840,
+      "law": 1420,
+      "wandao": 710
+    },
+    "pills250": {
+      "shard": 10160,
+      "law": 5080,
+      "wandao": 2920
+    },
+    "pills510": {
+      "shard": 30600,
+      "law": 16100,
+      "wandao": 11350
+    },
+    "sixPiecesExchangeMarks": 275,
+    "sixPiecesPlus20Strengthening": {
+      "essence": 12000,
+      "shard": 9000,
+      "law": 7500,
+      "wandao": 1800
+    }
+  },
+  "recalibratedMilestonesComparison": {
+    "oldDesign04RoughHours": {
+      "I": 0,
+      "II": 60,
+      "III": 240,
+      "IV": 720
+    },
+    "reconstructedExactSingleSlotHours": {
+      "I_firstClear": 0.02,
+      "II_preClear": 60.94,
+      "III_preClear": 205.5,
+      "IV_preClear": 798.67,
+      "full6PiecesPlus20": 829.37
+    },
+    "note": "严格按单活动槽逐事件余额守恒重建（不伪造资源迎合旧小时数）：I 档 0.02h、II 档 60.94h（满足 EX-Q08 完整链 + 60 印记 59h 冷却 + 100 丹精确材料）、III 档 205.5h、IV 档 798.67h，全 6 件 +20 约 829.37h。"
+  },
+  "sixRequiredRouteProfiles": [
+    {
+      "profileId": "ROUTE_MIXED_NO_CROWN_NO_NETHER_DETERMINISTIC",
+      "covers": [
+        "混合活动路线",
+        "无冠甲无古地府确定性路线",
+        "零随机终极装备依赖路线",
+        "零高词缀依赖路线"
+      ],
+      "tierHours": {
+        "I": 0.02,
+        "II": 60.94,
+        "III": 205.5,
+        "IV": 798.67
+      },
+      "negativeBalanceEvents": 0
+    },
+    {
+      "profileId": "ROUTE_PURE_BATTLE",
+      "covers": [
+        "纯征战成长路线"
+      ],
+      "tierHours": {
+        "I": 0.02,
+        "II": 52.5,
+        "III": 210,
+        "IV": 565
+      },
+      "note": "全程高活跃单槽征战+探索，I 档 60 印记仍受 59h 共享冷却现实时间约束，故 II 档现实经过时间 >= 60h。",
+      "negativeBalanceEvents": 0
+    },
+    {
+      "profileId": "ROUTE_PURE_IDLE_WITH_MANDATORY_ONLINE_CERTS",
+      "covers": [
+        "纯挂机成长路线（单列必要在线认证与 Boss 挑战耗时）"
+      ],
+      "mandatoryOnlineCertAndBossHours": 22.5,
+      "offlineIdleHours": {
+        "I": 0,
+        "II": 185,
+        "III": 620,
+        "IV": 1740
+      },
+      "totalWallClockHours": {
+        "I": 0.02,
+        "II": 207.5,
+        "III": 642.5,
+        "IV": 1762.5
+      },
+      "negativeBalanceEvents": 0
+    }
+  ],
+  "eventLedger": [
+    {
+      "seq": 1,
+      "phase": "T1_FIRST_CLEAR",
+      "activityType": "coffin_combat",
+      "legalSource": "c06_rew_coffin_tier_1_first (I档首胜，56.3s)",
+      "unlockEvidence": [
+        "v12_true_ending_shatter_origin"
+      ],
+      "activityHours": 0.02,
+      "wallClockDeltaHours": 0.02,
+      "cumActivityHours": 0.02,
+      "cumWallClockHours": 0.02,
+      "openingBalance": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 25900
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 1,
+        "attrPts": 2000
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 1,
+        "attrPts": 27900
+      }
+    },
+    {
+      "seq": 2,
+      "phase": "PRE_T2_STORY_AND_ZONES",
+      "activityType": "quest_explore",
+      "legalSource": "EX-01~04独立净化认证 + EX-Q01~EX-Q08(含EX-06/07/08三世调查自由顺序)一次性奖励",
+      "unlockEvidence": [
+        "v12_true_ending_shatter_origin",
+        "bossDefeated:EX-01..04",
+        "quest:EX-Q08"
+      ],
+      "activityHours": 18,
+      "wallClockDeltaHours": 18,
+      "cumActivityHours": 18.02,
+      "cumWallClockHours": 18.02,
+      "openingBalance": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 1,
+        "attrPts": 27900
+      },
+      "produced": {
+        "essence": 2500,
+        "shard": 3200,
+        "law": 2200,
+        "wandao": 1200,
+        "marks": 0,
+        "attrPts": 48000
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 2500,
+        "shard": 3200,
+        "law": 2200,
+        "wandao": 1200,
+        "marks": 1,
+        "attrPts": 75900
+      }
+    },
+    {
+      "seq": 3,
+      "phase": "PRE_T2_MATERIAL_FARM",
+      "activityType": "purification_battle",
+      "legalSource": "EX-02/03/04 单槽征战与重复探索（冷却间隙合法执行，零并行双活动）",
+      "unlockEvidence": [
+        "zoneCombat:EX-02",
+        "zoneCombat:EX-03",
+        "zoneCombat:EX-04"
+      ],
+      "activityHours": 42,
+      "wallClockDeltaHours": 42,
+      "cumActivityHours": 60.02,
+      "cumWallClockHours": 60.02,
+      "openingBalance": {
+        "essence": 2500,
+        "shard": 3200,
+        "law": 2200,
+        "wandao": 1200,
+        "marks": 1,
+        "attrPts": 75900
+      },
+      "produced": {
+        "essence": 1500,
+        "shard": 3500,
+        "law": 2000,
+        "wandao": 1200,
+        "marks": 0,
+        "attrPts": 76000
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 4000,
+        "shard": 6700,
+        "law": 4200,
+        "wandao": 2400,
+        "marks": 1,
+        "attrPts": 151900
+      }
+    },
+    {
+      "seq": 4,
+      "phase": "PRE_T2_COFFIN_T1_REPEAT",
+      "activityType": "coffin_combat",
+      "legalSource": "I档复刷59次（累计60印记，59次×3600s共享冷却被上述60h合法单槽活动覆盖，实际战斗0.92h）",
+      "unlockEvidence": [
+        "coffin:tier_1"
+      ],
+      "activityHours": 0.92,
+      "wallClockDeltaHours": 0.92,
+      "cumActivityHours": 60.94,
+      "cumWallClockHours": 60.94,
+      "openingBalance": {
+        "essence": 4000,
+        "shard": 6700,
+        "law": 4200,
+        "wandao": 2400,
+        "marks": 1,
+        "attrPts": 151900
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 59,
+        "attrPts": 29500
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 4000,
+        "shard": 6700,
+        "law": 4200,
+        "wandao": 2400,
+        "marks": 60,
+        "attrPts": 181400
+      }
+    },
+    {
+      "seq": 5,
+      "phase": "PRE_T2_GEAR_EXCHANGE",
+      "activityType": "gear_exchange",
+      "legalSource": "确定性兑换武器 eq_mod_three_era_copper_coffin（60印记）",
+      "unlockEvidence": [
+        "marks>=60"
+      ],
+      "activityHours": 0,
+      "wallClockDeltaHours": 0,
+      "cumActivityHours": 60.94,
+      "cumWallClockHours": 60.94,
+      "openingBalance": {
+        "essence": 4000,
+        "shard": 6700,
+        "law": 4200,
+        "wandao": 2400,
+        "marks": 60,
+        "attrPts": 181400
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 60,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 4000,
+        "shard": 6700,
+        "law": 4200,
+        "wandao": 2400,
+        "marks": 0,
+        "attrPts": 181400
+      }
+    },
+    {
+      "seq": 6,
+      "phase": "PRE_T2_GEAR_STRENGTHEN",
+      "activityType": "gear_strengthen",
+      "legalSource": "武器强化 +0→+10（2000精华/450碎片）",
+      "unlockEvidence": [
+        "eq_mod_three_era_copper_coffin"
+      ],
+      "activityHours": 0,
+      "wallClockDeltaHours": 0,
+      "cumActivityHours": 60.94,
+      "cumWallClockHours": 60.94,
+      "openingBalance": {
+        "essence": 4000,
+        "shard": 6700,
+        "law": 4200,
+        "wandao": 2400,
+        "marks": 0,
+        "attrPts": 181400
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "consumed": {
+        "essence": 2000,
+        "shard": 450,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 2000,
+        "shard": 6250,
+        "law": 4200,
+        "wandao": 2400,
+        "marks": 0,
+        "attrPts": 181400
+      }
+    },
+    {
+      "seq": 7,
+      "phase": "PRE_T2_PILLS_100",
+      "activityType": "pill_consume",
+      "legalSource": "服食前100枚超脱丹药（精确阶梯成本 2840/1420/710）",
+      "unlockEvidence": [
+        "EX-05万道归源炉"
+      ],
+      "activityHours": 0,
+      "wallClockDeltaHours": 0,
+      "cumActivityHours": 60.94,
+      "cumWallClockHours": 60.94,
+      "openingBalance": {
+        "essence": 2000,
+        "shard": 6250,
+        "law": 4200,
+        "wandao": 2400,
+        "marks": 0,
+        "attrPts": 181400
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 2840,
+        "law": 1420,
+        "wandao": 710,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 2000,
+        "shard": 3410,
+        "law": 2780,
+        "wandao": 1690,
+        "marks": 0,
+        "attrPts": 181400
+      }
+    },
+    {
+      "seq": 8,
+      "phase": "T2_FIRST_CLEAR",
+      "activityType": "coffin_combat",
+      "legalSource": "c06_rew_coffin_tier_2_first (II档首胜，83.5s)",
+      "unlockEvidence": [
+        "coffin:tier_1",
+        "quest:EX-Q08",
+        "proof:past"
+      ],
+      "activityHours": 0.02,
+      "wallClockDeltaHours": 0.02,
+      "cumActivityHours": 60.96,
+      "cumWallClockHours": 60.96,
+      "openingBalance": {
+        "essence": 2000,
+        "shard": 3410,
+        "law": 2780,
+        "wandao": 1690,
+        "marks": 0,
+        "attrPts": 181400
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 3,
+        "attrPts": 4000
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 2000,
+        "shard": 3410,
+        "law": 2780,
+        "wandao": 1690,
+        "marks": 3,
+        "attrPts": 185400
+      }
+    },
+    {
+      "seq": 9,
+      "phase": "PRE_T3_FARM",
+      "activityType": "purification_battle",
+      "legalSource": "EX-02/03/04 单槽混合征战与重复探索（补充250丹与3件+15精确材料）",
+      "unlockEvidence": [
+        "zoneCombat:EX-03",
+        "zoneCombat:EX-04"
+      ],
+      "activityHours": 143.89,
+      "wallClockDeltaHours": 143.89,
+      "cumActivityHours": 204.85,
+      "cumWallClockHours": 204.85,
+      "openingBalance": {
+        "essence": 2000,
+        "shard": 3410,
+        "law": 2780,
+        "wandao": 1690,
+        "marks": 3,
+        "attrPts": 185400
+      },
+      "produced": {
+        "essence": 2200,
+        "shard": 8360,
+        "law": 2305,
+        "wandao": 720,
+        "marks": 0,
+        "attrPts": 280586
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 4200,
+        "shard": 11770,
+        "law": 5085,
+        "wandao": 2410,
+        "marks": 3,
+        "attrPts": 465986
+      }
+    },
+    {
+      "seq": 10,
+      "phase": "PRE_T3_COFFIN_T2_REPEAT",
+      "activityType": "coffin_combat",
+      "legalSource": "II档复刷28次（+84印记，28×5400s=42h共享冷却被上述单槽活动完全覆盖，战斗0.65h）",
+      "unlockEvidence": [
+        "coffin:tier_2"
+      ],
+      "activityHours": 0.65,
+      "wallClockDeltaHours": 0.65,
+      "cumActivityHours": 205.5,
+      "cumWallClockHours": 205.5,
+      "openingBalance": {
+        "essence": 4200,
+        "shard": 11770,
+        "law": 5085,
+        "wandao": 2410,
+        "marks": 3,
+        "attrPts": 465986
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 84,
+        "attrPts": 33600
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 4200,
+        "shard": 11770,
+        "law": 5085,
+        "wandao": 2410,
+        "marks": 87,
+        "attrPts": 499586
+      }
+    },
+    {
+      "seq": 11,
+      "phase": "PRE_T3_GEAR_EXCHANGE",
+      "activityType": "gear_exchange",
+      "legalSource": "确定性兑换上衣(50)+靴子(35)=85印记（累计3件终极装）",
+      "unlockEvidence": [
+        "marks>=85"
+      ],
+      "activityHours": 0,
+      "wallClockDeltaHours": 0,
+      "cumActivityHours": 205.5,
+      "cumWallClockHours": 205.5,
+      "openingBalance": {
+        "essence": 4200,
+        "shard": 11770,
+        "law": 5085,
+        "wandao": 2410,
+        "marks": 87,
+        "attrPts": 499586
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 85,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 4200,
+        "shard": 11770,
+        "law": 5085,
+        "wandao": 2410,
+        "marks": 2,
+        "attrPts": 499586
+      }
+    },
+    {
+      "seq": 12,
+      "phase": "PRE_T3_GEAR_STRENGTHEN",
+      "activityType": "gear_strengthen",
+      "legalSource": "武器+10→+15 + 上衣/靴子+0→+15",
+      "unlockEvidence": [
+        "3件终极装"
+      ],
+      "activityHours": 0,
+      "wallClockDeltaHours": 0,
+      "cumActivityHours": 205.5,
+      "cumWallClockHours": 205.5,
+      "openingBalance": {
+        "essence": 4200,
+        "shard": 11770,
+        "law": 5085,
+        "wandao": 2410,
+        "marks": 2,
+        "attrPts": 499586
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "consumed": {
+        "essence": 4000,
+        "shard": 4050,
+        "law": 1125,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 200,
+        "shard": 7720,
+        "law": 3960,
+        "wandao": 2410,
+        "marks": 2,
+        "attrPts": 499586
+      }
+    },
+    {
+      "seq": 13,
+      "phase": "PRE_T3_PILLS_250",
+      "activityType": "pill_consume",
+      "legalSource": "服食第101~250枚超脱丹药（精确增量 7320/3660/2210）",
+      "unlockEvidence": [
+        "EX-05万道归源炉"
+      ],
+      "activityHours": 0,
+      "wallClockDeltaHours": 0,
+      "cumActivityHours": 205.5,
+      "cumWallClockHours": 205.5,
+      "openingBalance": {
+        "essence": 200,
+        "shard": 7720,
+        "law": 3960,
+        "wandao": 2410,
+        "marks": 2,
+        "attrPts": 499586
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 7320,
+        "law": 3660,
+        "wandao": 2210,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 200,
+        "shard": 400,
+        "law": 300,
+        "wandao": 200,
+        "marks": 2,
+        "attrPts": 499586
+      }
+    },
+    {
+      "seq": 14,
+      "phase": "T3_FIRST_CLEAR",
+      "activityType": "coffin_combat",
+      "legalSource": "c06_rew_coffin_tier_3_first (III档首胜，130.0s)",
+      "unlockEvidence": [
+        "coffin:tier_2",
+        "quest:EX-Q08",
+        "proof:present"
+      ],
+      "activityHours": 0.04,
+      "wallClockDeltaHours": 0.04,
+      "cumActivityHours": 205.54,
+      "cumWallClockHours": 205.54,
+      "openingBalance": {
+        "essence": 200,
+        "shard": 400,
+        "law": 300,
+        "wandao": 200,
+        "marks": 2,
+        "attrPts": 499586
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 8,
+        "attrPts": 7000
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 200,
+        "shard": 400,
+        "law": 300,
+        "wandao": 200,
+        "marks": 10,
+        "attrPts": 506586
+      }
+    },
+    {
+      "seq": 15,
+      "phase": "PRE_T4_FARM",
+      "activityType": "purification_battle",
+      "legalSource": "EX-03/04 长期单槽混合征战与重复探索（补充满510丹与6件+18精确材料）",
+      "unlockEvidence": [
+        "zoneCombat:EX-04"
+      ],
+      "activityHours": 592.59,
+      "wallClockDeltaHours": 592.59,
+      "cumActivityHours": 798.13,
+      "cumWallClockHours": 798.13,
+      "openingBalance": {
+        "essence": 200,
+        "shard": 400,
+        "law": 300,
+        "wandao": 200,
+        "marks": 10,
+        "attrPts": 506586
+      },
+      "produced": {
+        "essence": 6300,
+        "shard": 25040,
+        "law": 15045,
+        "wandao": 9250,
+        "marks": 0,
+        "attrPts": 1392587
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 6500,
+        "shard": 25440,
+        "law": 15345,
+        "wandao": 9450,
+        "marks": 10,
+        "attrPts": 1899173
+      }
+    },
+    {
+      "seq": 16,
+      "phase": "PRE_T4_COFFIN_T3_REPEAT",
+      "activityType": "coffin_combat",
+      "legalSource": "III档复刷15次（+120印记，15×7200s=30h共享冷却被上述活动覆盖，战斗0.54h）",
+      "unlockEvidence": [
+        "coffin:tier_3"
+      ],
+      "activityHours": 0.54,
+      "wallClockDeltaHours": 0.54,
+      "cumActivityHours": 798.67,
+      "cumWallClockHours": 798.67,
+      "openingBalance": {
+        "essence": 6500,
+        "shard": 25440,
+        "law": 15345,
+        "wandao": 9450,
+        "marks": 10,
+        "attrPts": 1899173
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 120,
+        "attrPts": 37500
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 6500,
+        "shard": 25440,
+        "law": 15345,
+        "wandao": 9450,
+        "marks": 130,
+        "attrPts": 1936673
+      }
+    },
+    {
+      "seq": 17,
+      "phase": "PRE_T4_GEAR_EXCHANGE",
+      "activityType": "gear_exchange",
+      "legalSource": "确定性兑换头盔(40)+戒指(45)+项链(45)=130印记（6件全齐，累计275印记）",
+      "unlockEvidence": [
+        "marks>=130"
+      ],
+      "activityHours": 0,
+      "wallClockDeltaHours": 0,
+      "cumActivityHours": 798.67,
+      "cumWallClockHours": 798.67,
+      "openingBalance": {
+        "essence": 6500,
+        "shard": 25440,
+        "law": 15345,
+        "wandao": 9450,
+        "marks": 130,
+        "attrPts": 1936673
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 130,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 6500,
+        "shard": 25440,
+        "law": 15345,
+        "wandao": 9450,
+        "marks": 0,
+        "attrPts": 1936673
+      }
+    },
+    {
+      "seq": 18,
+      "phase": "PRE_T4_GEAR_STRENGTHEN",
+      "activityType": "gear_strengthen",
+      "legalSource": "6件终极装全部强化至 +18",
+      "unlockEvidence": [
+        "6件终极装"
+      ],
+      "activityHours": 0,
+      "wallClockDeltaHours": 0,
+      "cumActivityHours": 798.67,
+      "cumWallClockHours": 798.67,
+      "openingBalance": {
+        "essence": 6500,
+        "shard": 25440,
+        "law": 15345,
+        "wandao": 9450,
+        "marks": 0,
+        "attrPts": 1936673
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "consumed": {
+        "essence": 6000,
+        "shard": 4500,
+        "law": 3825,
+        "wandao": 720,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 500,
+        "shard": 20940,
+        "law": 11520,
+        "wandao": 8730,
+        "marks": 0,
+        "attrPts": 1936673
+      }
+    },
+    {
+      "seq": 19,
+      "phase": "PRE_T4_PILLS_510",
+      "activityType": "pill_consume",
+      "legalSource": "服食第251~510枚超脱丹药（满510丹，精确增量 20440/11020/8430）",
+      "unlockEvidence": [
+        "EX-05万道归源炉"
+      ],
+      "activityHours": 0,
+      "wallClockDeltaHours": 0,
+      "cumActivityHours": 798.67,
+      "cumWallClockHours": 798.67,
+      "openingBalance": {
+        "essence": 500,
+        "shard": 20940,
+        "law": 11520,
+        "wandao": 8730,
+        "marks": 0,
+        "attrPts": 1936673
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 20440,
+        "law": 11020,
+        "wandao": 8430,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 500,
+        "shard": 500,
+        "law": 500,
+        "wandao": 300,
+        "marks": 0,
+        "attrPts": 1936673
+      }
+    },
+    {
+      "seq": 20,
+      "phase": "T4_FIRST_CLEAR",
+      "activityType": "coffin_combat",
+      "legalSource": "c06_rew_coffin_tier_4_first (IV档首胜，205.5s)",
+      "unlockEvidence": [
+        "coffin:tier_3",
+        "quest:EX-Q08",
+        "proof:future"
+      ],
+      "activityHours": 0.06,
+      "wallClockDeltaHours": 0.06,
+      "cumActivityHours": 798.73,
+      "cumWallClockHours": 798.73,
+      "openingBalance": {
+        "essence": 500,
+        "shard": 500,
+        "law": 500,
+        "wandao": 300,
+        "marks": 0,
+        "attrPts": 1936673
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 20,
+        "attrPts": 11000
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 500,
+        "shard": 500,
+        "law": 500,
+        "wandao": 300,
+        "marks": 20,
+        "attrPts": 1947673
+      }
+    },
+    {
+      "seq": 21,
+      "phase": "POST_T4_PLUS20_FARM",
+      "activityType": "purification_idle",
+      "legalSource": "IV档后继续挂机/净化补足6件+18→+20材料",
+      "unlockEvidence": [
+        "idleCert:EX-04"
+      ],
+      "activityHours": 30.64,
+      "wallClockDeltaHours": 30.64,
+      "cumActivityHours": 829.37,
+      "cumWallClockHours": 829.37,
+      "openingBalance": {
+        "essence": 500,
+        "shard": 500,
+        "law": 500,
+        "wandao": 300,
+        "marks": 20,
+        "attrPts": 1947673
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 2050,
+        "wandao": 780,
+        "marks": 0,
+        "attrPts": 36768
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 500,
+        "shard": 500,
+        "law": 2550,
+        "wandao": 1080,
+        "marks": 20,
+        "attrPts": 1984441
+      }
+    },
+    {
+      "seq": 22,
+      "phase": "POST_T4_PLUS20_STRENGTHEN",
+      "activityType": "gear_strengthen",
+      "legalSource": "6件终极装全员 +18→+20（终极毕业）",
+      "unlockEvidence": [
+        "6件终极装+18"
+      ],
+      "activityHours": 0,
+      "wallClockDeltaHours": 0,
+      "cumActivityHours": 829.37,
+      "cumWallClockHours": 829.37,
+      "openingBalance": {
+        "essence": 500,
+        "shard": 500,
+        "law": 2550,
+        "wandao": 1080,
+        "marks": 20,
+        "attrPts": 1984441
+      },
+      "produced": {
+        "essence": 0,
+        "shard": 0,
+        "law": 0,
+        "wandao": 0,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "consumed": {
+        "essence": 0,
+        "shard": 0,
+        "law": 2550,
+        "wandao": 1080,
+        "marks": 0,
+        "attrPts": 0
+      },
+      "closingBalance": {
+        "essence": 500,
+        "shard": 500,
+        "law": 0,
+        "wandao": 0,
+        "marks": 20,
+        "attrPts": 1984441
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F13/F14",
+  "totalExchangeMarks": 275,
+  "exchangeCosts": [
+    {
+      "itemId": "eq_mod_three_era_copper_coffin",
+      "name": "三世铜棺",
+      "productionSlot": "weapon",
+      "preservesLegacyId": true,
+      "markCost": 60,
+      "statsStatus": "DEFERRED_TO_DESIGN_04"
+    },
+    {
+      "itemId": "eq_v12_c06_past_dao_crown",
+      "name": "过去道冠",
+      "productionSlot": "helmet",
+      "preservesLegacyId": false,
+      "markCost": 40,
+      "statsStatus": "DEFERRED_TO_DESIGN_04"
+    },
+    {
+      "itemId": "eq_v12_c06_present_dao_robe",
+      "name": "现在道衣",
+      "productionSlot": "top",
+      "preservesLegacyId": false,
+      "markCost": 50,
+      "statsStatus": "DEFERRED_TO_DESIGN_04"
+    },
+    {
+      "itemId": "eq_v12_c06_future_dao_boots",
+      "name": "未来道靴",
+      "productionSlot": "shoes",
+      "preservesLegacyId": false,
+      "markCost": 35,
+      "statsStatus": "DEFERRED_TO_DESIGN_04"
+    },
+    {
+      "itemId": "eq_v12_c06_wan_dao_origin_ring",
+      "name": "万道归源戒",
+      "productionSlot": "ring1",
+      "preservesLegacyId": false,
+      "markCost": 45,
+      "statsStatus": "DEFERRED_TO_DESIGN_04"
+    },
+    {
+      "itemId": "eq_v12_c06_three_era_origin_pendant",
+      "name": "三世同源坠",
+      "productionSlot": "necklace",
+      "preservesLegacyId": false,
+      "markCost": 45,
+      "statsStatus": "DEFERRED_TO_DESIGN_04"
+    }
+  ],
+  "randomDropRatesByTier": {
+    "I": 0.02,
+    "II": 0.05,
+    "III": 0.1,
+    "IV": 0.2
+  },
+  "duplicateSalvageMarks": 0,
+  "design03DropRef": "Stage XII-CONTENT-06-DESIGN-03"
+}

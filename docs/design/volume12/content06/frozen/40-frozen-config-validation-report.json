@@ -1,0 +1,852 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F23",
+  "verdict": "FROZEN_CONFIG_01_APPROVED_FOR_IMPL_0_HANDOFF",
+  "totalFrozenConfigFiles": 40,
+  "totalInvariants": 128,
+  "passedInvariants": 128,
+  "failedInvariants": 0,
+  "invariants": [
+    {
+      "id": "FINV-001",
+      "desc": "AUDIT-01 has 16 assets",
+      "pass": true
+    },
+    {
+      "id": "FINV-002",
+      "desc": "DESIGN-01 has 26 assets",
+      "pass": true
+    },
+    {
+      "id": "FINV-003",
+      "desc": "DESIGN-02 has 25 assets",
+      "pass": true
+    },
+    {
+      "id": "FINV-004",
+      "desc": "DESIGN-03 has 26 assets",
+      "pass": true
+    },
+    {
+      "id": "FINV-005",
+      "desc": "DESIGN-04 has 28 assets",
+      "pass": true
+    },
+    {
+      "id": "FINV-006",
+      "desc": "Total upstream assets === 121",
+      "pass": true
+    },
+    {
+      "id": "FINV-007",
+      "desc": "Zero tracked production/test/design files modified",
+      "pass": true
+    },
+    {
+      "id": "FINV-008",
+      "desc": "main protected baseline untouched",
+      "pass": true
+    },
+    {
+      "id": "FINV-009",
+      "desc": "Production wiring honestly marked false",
+      "pass": true
+    },
+    {
+      "id": "FINV-010",
+      "desc": "All 9 conflicts reconciled with source/old/new/ruling",
+      "pass": true
+    },
+    {
+      "id": "FINV-011",
+      "desc": "REALMS.length === 30",
+      "pass": true
+    },
+    {
+      "id": "FINV-012",
+      "desc": "No beyond-Jidao player realm breakthrough",
+      "pass": true
+    },
+    {
+      "id": "FINV-013",
+      "desc": "No P11, C12, Vol13, ancestor revival, plateau restoration",
+      "pass": true
+    },
+    {
+      "id": "FINV-014",
+      "desc": "V12 24 + Netherworld 4 + C06 9 map counts preserved",
+      "pass": true
+    },
+    {
+      "id": "FINV-015",
+      "desc": "Legacy entry map endgame_beyond_jidao_domain preserved",
+      "pass": true
+    },
+    {
+      "id": "FINV-016",
+      "desc": "Global entry prerequisite is v12_true_ending_shatter_origin",
+      "pass": true
+    },
+    {
+      "id": "FINV-017",
+      "desc": "Total exploration nodes === 88",
+      "pass": true
+    },
+    {
+      "id": "FINV-018",
+      "desc": "Main exploration nodes === 32",
+      "pass": true
+    },
+    {
+      "id": "FINV-019",
+      "desc": "Side exploration nodes === 24",
+      "pass": true
+    },
+    {
+      "id": "FINV-020",
+      "desc": "Hidden exploration nodes === 16",
+      "pass": true
+    },
+    {
+      "id": "FINV-021",
+      "desc": "Repeat exploration nodes === 16",
+      "pass": true
+    },
+    {
+      "id": "FINV-022",
+      "desc": "Main quests === 8",
+      "pass": true
+    },
+    {
+      "id": "FINV-023",
+      "desc": "Side quests === 12",
+      "pass": true
+    },
+    {
+      "id": "FINV-024",
+      "desc": "Puzzles === 8 and stages === 32",
+      "pass": true
+    },
+    {
+      "id": "FINV-025",
+      "desc": "Every puzzle stage has 4 options",
+      "pass": true
+    },
+    {
+      "id": "FINV-026",
+      "desc": "EX-B01 has 0 normal exploration nodes",
+      "pass": true
+    },
+    {
+      "id": "FINV-027",
+      "desc": "No netherworld/crown/fixed-days/all-puzzles hard gates",
+      "pass": true
+    },
+    {
+      "id": "FINV-028",
+      "desc": "Authority DAG is acyclic with 0 dangling deps and 0 unreachable nodes",
+      "pass": true
+    },
+    {
+      "id": "FINV-029",
+      "desc": "D04-A02 fixed: EX-01~04 purification strictly independent of Copper Coffin",
+      "pass": true
+    },
+    {
+      "id": "FINV-030",
+      "desc": "D04-A03 fixed: EX-Q08 requires EX-Q04+05+06 via EX-Q07",
+      "pass": true
+    },
+    {
+      "id": "FINV-031",
+      "desc": "EX-06~EX-08 maintain free investigation order",
+      "pass": true
+    },
+    {
+      "id": "FINV-032",
+      "desc": "Purification zone flags separated (zoneAccess/zoneCombat/purificationIdleCert/bossDefeatedRecord)",
+      "pass": true
+    },
+    {
+      "id": "FINV-033",
+      "desc": "Idle hourly points 325/500/800/1200",
+      "pass": true
+    },
+    {
+      "id": "FINV-034",
+      "desc": "Idle cycle === 60s and 1pt === 10 units",
+      "pass": true
+    },
+    {
+      "id": "FINV-035",
+      "desc": "Idle online === offline and 24h cap",
+      "pass": true
+    },
+    {
+      "id": "FINV-036",
+      "desc": "Tier 1 integer settlement 54+10/60 => exact 3250/60 cycles",
+      "pass": true
+    },
+    {
+      "id": "FINV-037",
+      "desc": "Tier 2 integer settlement 83+20/60 => exact 5000/60 cycles",
+      "pass": true
+    },
+    {
+      "id": "FINV-038",
+      "desc": "Tier 3 integer settlement 133+20/60 => exact 8000/60 cycles",
+      "pass": true
+    },
+    {
+      "id": "FINV-039",
+      "desc": "Tier 4 integer settlement 200+0/60 => exact 12000/60 cycles",
+      "pass": true
+    },
+    {
+      "id": "FINV-040",
+      "desc": "Split-batch settlement conserves exact units with 0 carry",
+      "pass": true
+    },
+    {
+      "id": "FINV-041",
+      "desc": "24h offline settlement exact for all 4 tiers",
+      "pass": true
+    },
+    {
+      "id": "FINV-042",
+      "desc": "Legacy C05 offline 10-kill truncation preserved",
+      "pass": true
+    },
+    {
+      "id": "FINV-043",
+      "desc": "Battle hourly targets 1300/1800/2600/3800",
+      "pass": true
+    },
+    {
+      "id": "FINV-044",
+      "desc": "Battle no global hourly cap, no dynamic scaling, no infinite heal/shield",
+      "pass": true
+    },
+    {
+      "id": "FINV-045",
+      "desc": "C06 calibration bypass contract uses isV12C06Entity without modifying prod",
+      "pass": true
+    },
+    {
+      "id": "FINV-046",
+      "desc": "16 residual enemies frozen",
+      "pass": true
+    },
+    {
+      "id": "FINV-047",
+      "desc": "4 region bosses frozen",
+      "pass": true
+    },
+    {
+      "id": "FINV-048",
+      "desc": "Region boss 1 stats exact (1.45e31 / 1.55e29 / 3.02e28)",
+      "pass": true
+    },
+    {
+      "id": "FINV-049",
+      "desc": "Region boss 2 stats exact (3.13e31 / 2.00e29 / 3.93e28)",
+      "pass": true
+    },
+    {
+      "id": "FINV-050",
+      "desc": "Region boss 3 stats exact (6.05e31 / 3.10e29 / 6.21e28)",
+      "pass": true
+    },
+    {
+      "id": "FINV-051",
+      "desc": "Region boss 4 stats exact (1.70e32 / 5.57e29 / 1.14e29)",
+      "pass": true
+    },
+    {
+      "id": "FINV-052",
+      "desc": "Region boss mechanisms independent of Ten Ancestor revival",
+      "pass": true
+    },
+    {
+      "id": "FINV-053",
+      "desc": "Unified reward registry expanded 160 -> 176 rows",
+      "pass": true
+    },
+    {
+      "id": "FINV-054",
+      "desc": "Unified registry has 136 one-time rows + 40 repeat rows",
+      "pass": true
+    },
+    {
+      "id": "FINV-055",
+      "desc": "All 176 reward sourceIds are unique",
+      "pass": true
+    },
+    {
+      "id": "FINV-056",
+      "desc": "All 16 repeat explore nodes have independent `${sourceId}_first` keys",
+      "pass": true
+    },
+    {
+      "id": "FINV-057",
+      "desc": "C06 one-time total === exact 100,000 pts / 1,000,000 units",
+      "pass": true
+    },
+    {
+      "id": "FINV-058",
+      "desc": "Copper Coffin first-clear === 24,000 pts and other === 76,000 pts",
+      "pass": true
+    },
+    {
+      "id": "FINV-059",
+      "desc": "Repeat rows carry 0 one-time points (zero double counting)",
+      "pass": true
+    },
+    {
+      "id": "FINV-060",
+      "desc": "Original C05 157 rows / 34,730 pts untouched",
+      "pass": true
+    },
+    {
+      "id": "FINV-061",
+      "desc": "5 new C06 materials registered",
+      "pass": true
+    },
+    {
+      "id": "FINV-062",
+      "desc": "Legacy conversion ratios 1->10, 5->1, 10->1 exact",
+      "pass": true
+    },
+    {
+      "id": "FINV-063",
+      "desc": "Main chain 5->1, 4->1, 4->1 exact",
+      "pass": true
+    },
+    {
+      "id": "FINV-064",
+      "desc": "item_v12_netherworld_broken_seal unconsumable & never hard gate",
+      "pass": true
+    },
+    {
+      "id": "FINV-065",
+      "desc": "DaoTrace max 150 & L2 199 untouched",
+      "pass": true
+    },
+    {
+      "id": "FINV-066",
+      "desc": "Resource graph acyclic & zero loop arbitrage",
+      "pass": true
+    },
+    {
+      "id": "FINV-067",
+      "desc": "7 production beyond pill IDs preserved",
+      "pass": true
+    },
+    {
+      "id": "FINV-068",
+      "desc": "Beyond pill caps 100/100/100/100/50/30/30 === 510",
+      "pass": true
+    },
+    {
+      "id": "FINV-069",
+      "desc": "Full 510 pills exact tiered cost === 30,600 / 16,100 / 11,350",
+      "pass": true
+    },
+    {
+      "id": "FINV-070",
+      "desc": "Pill legacy compatibility: zero clawback, no deletion, over-cap blocked",
+      "pass": true
+    },
+    {
+      "id": "FINV-071",
+      "desc": "Pill count migration derives from beyondDaoBonuses (no blind zero reset)",
+      "pass": true
+    },
+    {
+      "id": "FINV-072",
+      "desc": "Unified cap enforced on all entry points (useItem/exchange/batch)",
+      "pass": true
+    },
+    {
+      "id": "FINV-073",
+      "desc": "Canonical Copper Coffin boss ID preserved & no 5th tier",
+      "pass": true
+    },
+    {
+      "id": "FINV-074",
+      "desc": "Copper Coffin Tier I R3 stats exact",
+      "pass": true
+    },
+    {
+      "id": "FINV-075",
+      "desc": "Copper Coffin Tier II R3 stats exact",
+      "pass": true
+    },
+    {
+      "id": "FINV-076",
+      "desc": "Copper Coffin Tier III R3 stats exact",
+      "pass": true
+    },
+    {
+      "id": "FINV-077",
+      "desc": "Copper Coffin Tier IV R3 stats exact",
+      "pass": true
+    },
+    {
+      "id": "FINV-078",
+      "desc": "Copper Coffin stage counts 1/2/3/4",
+      "pass": true
+    },
+    {
+      "id": "FINV-079",
+      "desc": "Copper Coffin mechanism safety guarantees hold",
+      "pass": true
+    },
+    {
+      "id": "FINV-080",
+      "desc": "Three-era prep reductions 25%/25%/20%/15% & start snapshot",
+      "pass": true
+    },
+    {
+      "id": "FINV-081",
+      "desc": "Copper Coffin online-only & marks 1/3/8/20",
+      "pass": true
+    },
+    {
+      "id": "FINV-082",
+      "desc": "Copper Coffin first-clear 2000/4000/7000/11000 & repeat 500/1200/2500/6000 mutually exclusive",
+      "pass": true
+    },
+    {
+      "id": "FINV-083",
+      "desc": "Shared respawn 3600/5400/7200/10800s governed by last victory tier",
+      "pass": true
+    },
+    {
+      "id": "FINV-084",
+      "desc": "Offline coffin migration safe-stop without fake rewards",
+      "pass": true
+    },
+    {
+      "id": "FINV-085",
+      "desc": "6 terminal equipment pieces frozen with exact IDs & slots",
+      "pass": true
+    },
+    {
+      "id": "FINV-086",
+      "desc": "Terminal weapon baseStats exact (5.10e23 / 1.10e23 / 1.10e24)",
+      "pass": true
+    },
+    {
+      "id": "FINV-087",
+      "desc": "Terminal helmet/top/shoes/ring/necklace baseStats exact",
+      "pass": true
+    },
+    {
+      "id": "FINV-088",
+      "desc": "Exchange marks 60/40/50/35/45/45 === 275",
+      "pass": true
+    },
+    {
+      "id": "FINV-089",
+      "desc": "Random drop 2%/5%/10%/20% & duplicate salvage 0 marks",
+      "pass": true
+    },
+    {
+      "id": "FINV-090",
+      "desc": "Resonance 2/4/6 = +5%/+8%/+12% = +25% additive pre-M_panel only",
+      "pass": true
+    },
+    {
+      "id": "FINV-091",
+      "desc": "Strengthening 1+0.1*lv, +0..+20, 100%, no downgrade/break/+21",
+      "pass": true
+    },
+    {
+      "id": "FINV-092",
+      "desc": "Strengthening single 2000/1500/1250/300 & six 12000/9000/7500/1800 exact",
+      "pass": true
+    },
+    {
+      "id": "FINV-093",
+      "desc": "Original 12 V12 strengthening rules untouched",
+      "pass": true
+    },
+    {
+      "id": "FINV-094",
+      "desc": "Legacy copper coffin weapon migration preserves instance/affixes/enhance without cloning",
+      "pass": true
+    },
+    {
+      "id": "FINV-095",
+      "desc": "12 new achievements & zero-stat memorial/titles frozen",
+      "pass": true
+    },
+    {
+      "id": "FINV-096",
+      "desc": "Legacy 4 V12 base achievements = 295,000,000 copper + 510 normal attr pts via paidV12BaseAchievementIds",
+      "pass": true
+    },
+    {
+      "id": "FINV-097",
+      "desc": "D04-A01 resource flow ledger has 0 negative balance events",
+      "pass": true
+    },
+    {
+      "id": "FINV-098",
+      "desc": "Resource flow enforces single activity slot & no parallel dual activity",
+      "pass": true
+    },
+    {
+      "id": "FINV-099",
+      "desc": "Resource flow explicitly marked THEORETICAL_PROJECTION (not prod natural replay)",
+      "pass": true
+    },
+    {
+      "id": "FINV-100",
+      "desc": "Tier I first clear uses 0 C06 future resources",
+      "pass": true
+    },
+    {
+      "id": "FINV-101",
+      "desc": "Tier II pre-clear genuinely holds EX-Q08 + 60 marks spent + 100 pills paid",
+      "pass": true
+    },
+    {
+      "id": "FINV-102",
+      "desc": "Tier II pre-clear wall-clock >= 60h respecting 59x3600s Tier I shared cooldown",
+      "pass": true
+    },
+    {
+      "id": "FINV-103",
+      "desc": "Tier III pre-clear deducts 85 marks (total 145) & 250 pills exact cost",
+      "pass": true
+    },
+    {
+      "id": "FINV-104",
+      "desc": "Tier IV pre-clear deducts 130 marks (total 275) & full 510 pills exact cost",
+      "pass": true
+    },
+    {
+      "id": "FINV-105",
+      "desc": "Total marks spent across all 3 gear exchanges === exact 275",
+      "pass": true
+    },
+    {
+      "id": "FINV-106",
+      "desc": "Total pill materials spent across all 3 pill batches === exact 30,600 / 16,100 / 11,350",
+      "pass": true
+    },
+    {
+      "id": "FINV-107",
+      "desc": "Total strengthening materials spent across 6 pieces to +20 === exact 12000/9000/7500/1800",
+      "pass": true
+    },
+    {
+      "id": "FINV-108",
+      "desc": "All 6 required route profiles verified with 0 negative balances",
+      "pass": true
+    },
+    {
+      "id": "FINV-109",
+      "desc": "Pure idle route accounts mandatory online cert/boss hours separately",
+      "pass": true
+    },
+    {
+      "id": "FINV-110",
+      "desc": "Future tier rewards strictly excluded before target clear",
+      "pass": true
+    },
+    {
+      "id": "FINV-111",
+      "desc": "Every event ledger entry has finite non-negative balances",
+      "pass": true
+    },
+    {
+      "id": "FINV-112",
+      "desc": "Total events in deterministic ledger >= 15",
+      "pass": true
+    },
+    {
+      "id": "FINV-113",
+      "desc": "Primordial attribute values preserved (1.6e24 / 5.2e24 / 5.2e25)",
+      "pass": true
+    },
+    {
+      "id": "FINV-114",
+      "desc": "Mod Schema 9, 6 slots, WDCS1, 0.85 corruption cap, bad ending read-only preserved",
+      "pass": true
+    },
+    {
+      "id": "FINV-115",
+      "desc": "Minimal C06 save fields specified without modifying prod types.ts",
+      "pass": true
+    },
+    {
+      "id": "FINV-116",
+      "desc": "9 new map IDs reconciled with 0 duplicates in production MAPS",
+      "pass": true
+    },
+    {
+      "id": "FINV-117",
+      "desc": "Zero duplicate new material IDs in production ITEMS",
+      "pass": true
+    },
+    {
+      "id": "FINV-118",
+      "desc": "Zero duplicate new equipment IDs in production ITEMS",
+      "pass": true
+    },
+    {
+      "id": "FINV-119",
+      "desc": "All 15 historical anchors tracked (12 prior + D04-A01/A02/A03)",
+      "pass": true
+    },
+    {
+      "id": "FINV-120",
+      "desc": "D04-A01, D04-A02, D04-A03 all formally closed in FROZEN-CONFIG-01",
+      "pass": true
+    },
+    {
+      "id": "FINV-121",
+      "desc": "All mandatory IMPL anchors retained as PENDING_IMPL",
+      "pass": true
+    },
+    {
+      "id": "FINV-122",
+      "desc": "All mandatory FINAL anchors retained as PENDING_FINAL",
+      "pass": true
+    },
+    {
+      "id": "FINV-123",
+      "desc": "6 implementation work packages defined (IMPL-0 & IMPL-A~E)",
+      "pass": true
+    },
+    {
+      "id": "FINV-124",
+      "desc": "Every work package defines allowedScope, forbiddenScope, acceptanceCriteria, rollbackBoundary",
+      "pass": true
+    },
+    {
+      "id": "FINV-125",
+      "desc": "IMPL-0 not prematurely started in this stage",
+      "pass": true
+    },
+    {
+      "id": "FINV-126",
+      "desc": "All 39 prior frozen config files written cleanly",
+      "pass": true
+    },
+    {
+      "id": "FINV-127",
+      "desc": "V12_STRENGTHENING_MAX_LEVEL === 20 & VOLUME12_DAO_TRACE_MAX === 150",
+      "pass": true
+    },
+    {
+      "id": "FINV-128",
+      "desc": "All 39 frozen config files have non-zero bytes & valid 64-hex SHA-256",
+      "pass": true
+    }
+  ],
+  "sha256Manifest": [
+    {
+      "file": "01-content06-global-authority.json",
+      "bytes": 1061,
+      "sha256": "2a4acca070af9c298377388b0bb3c888e1a88e3627106c7c140d227b3965dc83"
+    },
+    {
+      "file": "02-design-source-manifest.json",
+      "bytes": 24929,
+      "sha256": "b6e7396ecbc0310fbe49696b1847b10dde9d2b39a96cc090be112896286e1904"
+    },
+    {
+      "file": "03-design-conflict-reconciliation.json",
+      "bytes": 6884,
+      "sha256": "b82aeac065619b4d952c5b9562943eee29ce10242295bba9558e863cc7a2219a"
+    },
+    {
+      "file": "04-worldview-and-realm-boundary.json",
+      "bytes": 925,
+      "sha256": "39d9ec8cb85cd388485e42efb322b2257efbed98e62dbdac7ed976c998984279"
+    },
+    {
+      "file": "05-endgame-map-registry.json",
+      "bytes": 7517,
+      "sha256": "a507e2cfb871e026cdd171daa89dc7088fe4a5ff020d52c12f12a7c0efce15ae"
+    },
+    {
+      "file": "06-exploration-node-config.json",
+      "bytes": 108694,
+      "sha256": "3d33753686368013871c15b7a3d5e5d0d63c7c134a5d28b5676534e79607d9af"
+    },
+    {
+      "file": "07-main-quest-config.json",
+      "bytes": 11990,
+      "sha256": "8776d39210396b00e00a1a6f1d024816df751015637be302600daefed808833b"
+    },
+    {
+      "file": "08-side-quest-config.json",
+      "bytes": 11828,
+      "sha256": "d27d07afd9dfc47dda94fa0b03400f36cdedab763b039041c704832b85d3f9d5"
+    },
+    {
+      "file": "09-puzzle-and-stage-config.json",
+      "bytes": 29218,
+      "sha256": "ec61f6ba8d5b6cc366756c84bcca186b4acdda9db7f87a6c332d993a4b249755"
+    },
+    {
+      "file": "10-map-and-authority-dependency-graph.json",
+      "bytes": 8419,
+      "sha256": "caf087514f1b0de48cb9979e19b44bd3f004e065b367dabd5d66279018597e3d"
+    },
+    {
+      "file": "11-purification-zone-certification-config.json",
+      "bytes": 2822,
+      "sha256": "6a1d9f8aac177373a73c694577077bb827b5e7616ee9c83ff08940d3712c9e75"
+    },
+    {
+      "file": "12-purification-idle-config.json",
+      "bytes": 1290,
+      "sha256": "038f319b07ddbd81138ca866f95a86f6ea23318bf96359808b2a620189338cf9"
+    },
+    {
+      "file": "13-purification-integer-settlement-config.json",
+      "bytes": 1475,
+      "sha256": "82766f73d4af0cc6396bfb0ddaab52bd3ef9aa5ba87867a3ece877281380900b"
+    },
+    {
+      "file": "14-purification-battle-config.json",
+      "bytes": 804,
+      "sha256": "7b1857430e87d754fd05bd54bd75c4640588a06dd0560891ba30277ec63424c0"
+    },
+    {
+      "file": "15-residual-enemy-registry.json",
+      "bytes": 22673,
+      "sha256": "bcee7dbae4c6fecdd3f89d7e5ee01a1bec1e9ac62b14479953adfa14d436a0e4"
+    },
+    {
+      "file": "16-region-boss-stat-config.json",
+      "bytes": 4532,
+      "sha256": "62d37164480388dc25c0035151c4527146f786111fad2166e4d95f30d019fc73"
+    },
+    {
+      "file": "17-region-boss-mechanism-config.json",
+      "bytes": 4849,
+      "sha256": "d68cd749802dfe24879549d18e1788c50f3e48106f091f6cfca8b67c39d40760"
+    },
+    {
+      "file": "18-unified-reward-source-registry.json",
+      "bytes": 62882,
+      "sha256": "833a3b6a0e3d22c6ccf8e64eb2e412ab453c263d88815dcd19db2967a9683852"
+    },
+    {
+      "file": "19-once-and-repeat-reward-budget.json",
+      "bytes": 4188,
+      "sha256": "4302198c4bf01193ba21a3326378d10d35831b3314ff21c8b66bb3507818b071"
+    },
+    {
+      "file": "20-material-registry.json",
+      "bytes": 5579,
+      "sha256": "b17ac0966e37ad7b61ac86c6701d3e1ab1c295c975071b9b49f2602e4a8aabe0"
+    },
+    {
+      "file": "21-origin-refinement-recipe-config.json",
+      "bytes": 1617,
+      "sha256": "fb922d1eadd5146c68f4e13e1bbe4a5d086fcc38489bc9f04d473beb602e3291"
+    },
+    {
+      "file": "22-beyond-pill-cap-and-cost-config.json",
+      "bytes": 1786,
+      "sha256": "806a61fe869eb1f758ec4da3d354f40162faa9e34b5db61498e67e94ad13f43b"
+    },
+    {
+      "file": "23-copper-coffin-tier-stat-config.json",
+      "bytes": 1985,
+      "sha256": "4a27c99808367f6afcd4794b4d12b419c7cf9b18fd6903f4518d6e06ad7d9279"
+    },
+    {
+      "file": "24-copper-coffin-tier-gate-config.json",
+      "bytes": 2135,
+      "sha256": "96c9633d2abde33d2277d32cbedec867a15c28934aad0ab507e852105c12c612"
+    },
+    {
+      "file": "25-copper-coffin-mechanism-config.json",
+      "bytes": 3888,
+      "sha256": "16147355b86397e92787af543a9da561cd846c56d2a410a806a33588676741db"
+    },
+    {
+      "file": "26-three-era-preparation-config.json",
+      "bytes": 2044,
+      "sha256": "42c8ea8c20a6e6e4281df1b3f23884577ed98a8864b9ff3fb9b0d472506d779c"
+    },
+    {
+      "file": "27-copper-coffin-reward-and-respawn-config.json",
+      "bytes": 2139,
+      "sha256": "43384319cf43976b22ba670bef60edade1a66c1b611c304909d71ebd6d9e2f57"
+    },
+    {
+      "file": "28-terminal-equipment-stat-config.json",
+      "bytes": 2410,
+      "sha256": "e5cf39c36609bad9e307a3a9068f2d78bc94e66026730b533060f53c8561c2f2"
+    },
+    {
+      "file": "29-terminal-equipment-drop-and-exchange-config.json",
+      "bytes": 1833,
+      "sha256": "8aace3eb3bc82b137438e024c8391cad11c56b973e531a683f0b7dc8e1aff741"
+    },
+    {
+      "file": "30-terminal-equipment-resonance-config.json",
+      "bytes": 702,
+      "sha256": "894b508efbd01bea7c68332771e55b8b080c12b8f8dcd2dbae48a764f90684c1"
+    },
+    {
+      "file": "31-terminal-equipment-strengthening-config.json",
+      "bytes": 2809,
+      "sha256": "3550e0d008d33acd75705decda27d02e3d709bba90625e80ffbbe612753432c9"
+    },
+    {
+      "file": "32-legacy-equipment-and-pill-migration.json",
+      "bytes": 1718,
+      "sha256": "8ec81ff540dba4a8176ca55f5196ce3b6831df7364f9eb153849923432ce96bd"
+    },
+    {
+      "file": "33-achievement-and-memorial-config.json",
+      "bytes": 9145,
+      "sha256": "f66984ac1ee2a84d6cc691d23e923dbdf1c0d6bdc43b17d4e2446bb312a5c972"
+    },
+    {
+      "file": "34-legal-growth-resource-flow-validation.json",
+      "bytes": 26360,
+      "sha256": "08d54fa373fab4152b62cf83fea096f6f980afab834192fe68dac777c5471366"
+    },
+    {
+      "file": "35-save-and-settlement-authority-config.json",
+      "bytes": 2175,
+      "sha256": "6e2c70f1ada975434c03b83197636d21306b996d92405662f0860b571ca63cd5"
+    },
+    {
+      "file": "36-ui-and-activity-integration-contract.json",
+      "bytes": 2985,
+      "sha256": "d3dcff03ceef47314c829697ff1d1ef95621de351a68df4079416880563aa5be"
+    },
+    {
+      "file": "37-production-id-reconciliation.json",
+      "bytes": 2062,
+      "sha256": "d416bd41ad94bb20ed45f75f03f460e232db214310dcb3116fd7fd1906f6b69f"
+    },
+    {
+      "file": "38-historical-anchor-ledger.json",
+      "bytes": 3114,
+      "sha256": "e5913600b96d43724147cd471a3c126826297d3b7f8cbb1add312929af9539eb"
+    },
+    {
+      "file": "39-implementation-work-package-handoff.json",
+      "bytes": 6053,
+      "sha256": "b8fb78e06a83e25378abffd8119918fe48b5dc7facaf55b5389aa126fb31857c"
+    }
+  ]
+}

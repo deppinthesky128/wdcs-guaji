@@ -1,0 +1,56 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F18",
+  "primordialAttributeAuthorityPreserved": {
+    "attackPerPoint": 1.6e+24,
+    "defensePerPoint": 5.2e+24,
+    "healthPerPoint": 5.2e+25,
+    "unitsPerPoint": 10,
+    "unboundedPermanentGrowth": true,
+    "noStatDecay": true,
+    "noFreeRespec": true,
+    "postMPanelAdditiveOnly": true
+  },
+  "globalSaveAuthorityPreserved": {
+    "modSchemaVersion": 9,
+    "saveSlots": 6,
+    "exportPrefix": "WDCS1",
+    "singleActivitySlot": true,
+    "corruptionResistanceCap": 0.85,
+    "badEndingReadOnly": true,
+    "c05EndingAuthorityUntouched": true
+  },
+  "minimalNewC06SaveFieldsSpec": {
+    "namespace": "state.volume12.c06",
+    "fields": [
+      "unlockedMaps: string[]",
+      "zoneAuth: Record<EX01..EX04, { zoneAccess, zoneCombat, purificationIdleCert, bossDefeatedRecord }>",
+      "purificationIdle: { activeMapId, startedAt, lastWatermarkAt, remainderNum, lastSettlementBatchId }",
+      "threeEraProofs: { past, present, future, convergence }",
+      "copperCoffin: { highestClearedTier, tierFirstCleared: Record<1..4, boolean>, lastVictoryTier, sharedRespawnUntil }",
+      "beyondPillConsumed: Record<7 pillIds, number> (migrated from beyondDaoBonuses on first load)",
+      "claimedC06OnceRewardIds: string[]",
+      "paidV12BaseAchievementIds: string[]"
+    ],
+    "productionTypesModifiedHere": false
+  },
+  "combatAndSaveSafety": {
+    "onlineOnlyCopperCoffin": true,
+    "bossTierSnapshotCapturedAtStart": true,
+    "prepSnapshotCapturedAtStart": true,
+    "phaseStatePersistedInCombatSession": true,
+    "exitOrRestartResetsPhaseAndShieldCleanly": true,
+    "deathClearsActiveCombatWithoutReward": true,
+    "importSaveResetsInFlightCoffinSession": true,
+    "clockRollbackCannotShortenRespawn": true,
+    "offlineSwitchAbortsCoffinWithoutReward": true,
+    "rewardIdempotencyLedgerRequired": true,
+    "nonRecursiveCounterEnforced": true,
+    "finiteShieldAndHealCapsEnforced": true,
+    "crossSlotIsolationEnforced": true
+  }
+}

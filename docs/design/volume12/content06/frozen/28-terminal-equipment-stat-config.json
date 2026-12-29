@@ -1,0 +1,99 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F14",
+  "piecesCount": 6,
+  "pieces": [
+    {
+      "id": "eq_mod_three_era_copper_coffin",
+      "name": "三世铜棺【终极器】",
+      "slot": "weapon",
+      "exchangeMarks": 60,
+      "v12GearResonanceTier": 3,
+      "baseStats": {
+        "atk": 5.1e+23,
+        "def": 1.1e+23,
+        "maxHp": 1.1e+24,
+        "maxQi": 2.8e+24,
+        "critRate": 0.44,
+        "armorPen": 0.5,
+        "comboRate": 0.26,
+        "dmgReduction": 0.28
+      }
+    },
+    {
+      "id": "eq_v12_c06_past_dao_crown",
+      "name": "过去道冠·古史冠",
+      "slot": "helmet",
+      "exchangeMarks": 40,
+      "v12GearResonanceTier": 3,
+      "baseStats": {
+        "atk": 1.55e+22,
+        "def": 1.5e+23,
+        "maxHp": 1.5e+24,
+        "dmgReduction": 0.26,
+        "comprehension": 4800
+      }
+    },
+    {
+      "id": "eq_v12_c06_present_dao_robe",
+      "name": "现在道袍·纪元袍",
+      "slot": "top",
+      "exchangeMarks": 50,
+      "v12GearResonanceTier": 3,
+      "baseStats": {
+        "atk": 1.12e+23,
+        "def": 1.08e+24,
+        "maxHp": 1.08e+25,
+        "dmgReduction": 0.38
+      }
+    },
+    {
+      "id": "eq_v12_c06_future_dao_boots",
+      "name": "未来道靴·超脱履",
+      "slot": "shoes",
+      "exchangeMarks": 35,
+      "v12GearResonanceTier": 3,
+      "baseStats": {
+        "atk": 1.04e+23,
+        "def": 7.4e+23,
+        "maxHp": 6.6e+24,
+        "attackSpeed": 0.38,
+        "moveSpeed": 128
+      }
+    },
+    {
+      "id": "eq_v12_c06_wan_dao_origin_ring",
+      "name": "万道归源戒",
+      "slot": "ring1",
+      "exchangeMarks": 45,
+      "v12GearResonanceTier": 3,
+      "baseStats": {
+        "atk": 1.85e+22,
+        "def": 1.02e+23,
+        "maxHp": 1.02e+24,
+        "critRate": 0.26,
+        "armorPen": 0.3,
+        "dodgeRate": 0.08
+      }
+    },
+    {
+      "id": "eq_v12_c06_three_era_origin_pendant",
+      "name": "三世本源佩",
+      "slot": "necklace",
+      "exchangeMarks": 45,
+      "v12GearResonanceTier": 3,
+      "baseStats": {
+        "atk": 1.08e+23,
+        "def": 5.7e+23,
+        "maxHp": 7.4e+24,
+        "maxQi": 5.4e+24,
+        "critRate": 0.32,
+        "comboRate": 0.22
+      }
+    }
+  ]
+}

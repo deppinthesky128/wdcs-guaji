@@ -1,0 +1,391 @@
+{
+  "schemaVersion": "xii-content05-impl-b-r1-final-config-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-B-R1",
+  "status": "FROZEN_RUNTIME_VERIFIED_R1",
+  "generatedAt": "2026-12-18T15:08:53.546Z",
+  "authority": "GPT 总策划 Stage XII-CONTENT-05-IMPL-B-R1 授权（十一位 Boss 数值自主调整并正式冻结）",
+  "precedence": "R1 正式平衡配置优先于原 CONTENT-05 frozen/monster-config.json 中对应 11 位 Boss 的 hp/atk/def；不覆盖其他 Boss；其余原冻结配置继续有效。",
+  "scope": {
+    "bossIds": [
+      "v12_boss_anlan_altar_protector",
+      "v12_boss_ancestor_01_gaoyang",
+      "v12_boss_ancestor_02_cangyuan",
+      "v12_boss_ancestor_03_moshu",
+      "v12_boss_ancestor_04_qijin",
+      "v12_boss_ancestor_05_huanyou",
+      "v12_boss_ancestor_06_loushang",
+      "v12_boss_ancestor_07_mingyan",
+      "v12_boss_ancestor_08_xue",
+      "v12_boss_ancestor_09_chaoji",
+      "v12_boss_ancestor_10_kuihuang"
+    ],
+    "fields": [
+      "hp",
+      "atk",
+      "def"
+    ],
+    "mechanismParamsChanged": [],
+    "coveredRuntimeFiles": [
+      "src/game/data/volume12WorldData.ts"
+    ]
+  },
+  "appliedToProduction": true,
+  "productionCommit": "pending-commit-in-this-branch",
+  "bosses": [
+    {
+      "bossId": "v12_boss_anlan_altar_protector",
+      "oldFrozen": {
+        "hp": 3.6e+29,
+        "atk": 3.2e+27,
+        "def": 1.1e+28
+      },
+      "r1": {
+        "hp": 3.6e+29,
+        "atk": 3.7e+27,
+        "def": 1.6e+28
+      },
+      "delta": {
+        "hp": 1,
+        "atk": 1.1563,
+        "def": 1.4545
+      },
+      "unchanged": {
+        "attackSpeed": 1.55,
+        "hitRate": 0.99,
+        "dodgeRate": 0.36,
+        "critDmgReduction": 0.65,
+        "ignoreDefRate": 0.64,
+        "ignoreDodgeRate": 0.64,
+        "phaseThresholds": []
+      },
+      "mechanismParamsChanged": []
+    },
+    {
+      "bossId": "v12_boss_ancestor_01_gaoyang",
+      "oldFrozen": {
+        "hp": 7e+30,
+        "atk": 1.55e+28,
+        "def": 3.1e+28
+      },
+      "r1": {
+        "hp": 2.2099009900990102e+30,
+        "atk": 1.55e+28,
+        "def": 3.1e+28
+      },
+      "delta": {
+        "hp": 0.3157,
+        "atk": 1,
+        "def": 1
+      },
+      "unchanged": {
+        "attackSpeed": 1.56,
+        "hitRate": 0.99,
+        "dodgeRate": 0.38,
+        "critDmgReduction": 0.66,
+        "ignoreDefRate": 0.66,
+        "ignoreDodgeRate": 0.66,
+        "phaseThresholds": [
+          1,
+          0.72,
+          0.36
+        ]
+      },
+      "mechanismParamsChanged": []
+    },
+    {
+      "bossId": "v12_boss_ancestor_02_cangyuan",
+      "oldFrozen": {
+        "hp": 7.6e+30,
+        "atk": 1.68e+28,
+        "def": 3.4e+28
+      },
+      "r1": {
+        "hp": 1.8838304552590264e+30,
+        "atk": 1.68e+28,
+        "def": 3.4e+28
+      },
+      "delta": {
+        "hp": 0.2479,
+        "atk": 1,
+        "def": 1
+      },
+      "unchanged": {
+        "attackSpeed": 1.56,
+        "hitRate": 0.99,
+        "dodgeRate": 0.38,
+        "critDmgReduction": 0.66,
+        "ignoreDefRate": 0.66,
+        "ignoreDodgeRate": 0.66,
+        "phaseThresholds": [
+          1,
+          0.7,
+          0.35
+        ]
+      },
+      "mechanismParamsChanged": []
+    },
+    {
+      "bossId": "v12_boss_ancestor_03_moshu",
+      "oldFrozen": {
+        "hp": 8.2e+30,
+        "atk": 1.82e+28,
+        "def": 3.7e+28
+      },
+      "r1": {
+        "hp": 2.257565890862068e+30,
+        "atk": 1.82e+28,
+        "def": 3.7e+28
+      },
+      "delta": {
+        "hp": 0.2753,
+        "atk": 1,
+        "def": 1
+      },
+      "unchanged": {
+        "attackSpeed": 1.58,
+        "hitRate": 0.99,
+        "dodgeRate": 0.39,
+        "critDmgReduction": 0.67,
+        "ignoreDefRate": 0.67,
+        "ignoreDodgeRate": 0.67,
+        "phaseThresholds": [
+          1,
+          0.7,
+          0.35
+        ]
+      },
+      "mechanismParamsChanged": []
+    },
+    {
+      "bossId": "v12_boss_ancestor_04_qijin",
+      "oldFrozen": {
+        "hp": 9.8e+30,
+        "atk": 2.15e+28,
+        "def": 4.4e+28
+      },
+      "r1": {
+        "hp": 3.1594285454581574e+30,
+        "atk": 2.15e+28,
+        "def": 4.4e+28
+      },
+      "delta": {
+        "hp": 0.3224,
+        "atk": 1,
+        "def": 1
+      },
+      "unchanged": {
+        "attackSpeed": 1.6,
+        "hitRate": 0.99,
+        "dodgeRate": 0.39,
+        "critDmgReduction": 0.67,
+        "ignoreDefRate": 0.67,
+        "ignoreDodgeRate": 0.67,
+        "phaseThresholds": [
+          1,
+          0.7,
+          0.34
+        ]
+      },
+      "mechanismParamsChanged": []
+    },
+    {
+      "bossId": "v12_boss_ancestor_05_huanyou",
+      "oldFrozen": {
+        "hp": 1.05e+31,
+        "atk": 1.95e+28,
+        "def": 4.7e+28
+      },
+      "r1": {
+        "hp": 2.0775885178074884e+30,
+        "atk": 1.95e+28,
+        "def": 4.7e+28
+      },
+      "delta": {
+        "hp": 0.1979,
+        "atk": 1,
+        "def": 1
+      },
+      "unchanged": {
+        "attackSpeed": 1.6,
+        "hitRate": 0.99,
+        "dodgeRate": 0.4,
+        "critDmgReduction": 0.67,
+        "ignoreDefRate": 0.68,
+        "ignoreDodgeRate": 0.67,
+        "phaseThresholds": [
+          1,
+          0.68,
+          0.34
+        ]
+      },
+      "mechanismParamsChanged": []
+    },
+    {
+      "bossId": "v12_boss_ancestor_06_loushang",
+      "oldFrozen": {
+        "hp": 1.12e+31,
+        "atk": 2.45e+28,
+        "def": 5e+28
+      },
+      "r1": {
+        "hp": 2.775526516327521e+30,
+        "atk": 2.156e+28,
+        "def": 5e+28
+      },
+      "delta": {
+        "hp": 0.2478,
+        "atk": 0.88,
+        "def": 1
+      },
+      "unchanged": {
+        "attackSpeed": 1.62,
+        "hitRate": 0.99,
+        "dodgeRate": 0.4,
+        "critDmgReduction": 0.68,
+        "ignoreDefRate": 0.68,
+        "ignoreDodgeRate": 0.68,
+        "phaseThresholds": [
+          1,
+          0.68,
+          0.32
+        ]
+      },
+      "mechanismParamsChanged": []
+    },
+    {
+      "bossId": "v12_boss_ancestor_07_mingyan",
+      "oldFrozen": {
+        "hp": 1.1e+31,
+        "atk": 2.58e+28,
+        "def": 5.2e+28
+      },
+      "r1": {
+        "hp": 1.7770464984418524e+30,
+        "atk": 2.2704e+28,
+        "def": 5.2e+28
+      },
+      "delta": {
+        "hp": 0.1615,
+        "atk": 0.88,
+        "def": 1
+      },
+      "unchanged": {
+        "attackSpeed": 1.62,
+        "hitRate": 0.99,
+        "dodgeRate": 0.41,
+        "critDmgReduction": 0.68,
+        "ignoreDefRate": 0.69,
+        "ignoreDodgeRate": 0.68,
+        "phaseThresholds": [
+          1,
+          0.66,
+          0.3
+        ]
+      },
+      "mechanismParamsChanged": []
+    },
+    {
+      "bossId": "v12_boss_ancestor_08_xue",
+      "oldFrozen": {
+        "hp": 1.55e+31,
+        "atk": 2.95e+28,
+        "def": 6e+28
+      },
+      "r1": {
+        "hp": 2.220531735760837e+30,
+        "atk": 2.0103424e+28,
+        "def": 6e+28
+      },
+      "delta": {
+        "hp": 0.1433,
+        "atk": 0.6815,
+        "def": 1
+      },
+      "unchanged": {
+        "attackSpeed": 1.64,
+        "hitRate": 0.99,
+        "dodgeRate": 0.42,
+        "critDmgReduction": 0.68,
+        "ignoreDefRate": 0.69,
+        "ignoreDodgeRate": 0.69,
+        "phaseThresholds": [
+          1,
+          0.68,
+          0.33
+        ]
+      },
+      "mechanismParamsChanged": []
+    },
+    {
+      "bossId": "v12_boss_ancestor_09_chaoji",
+      "oldFrozen": {
+        "hp": 1.68e+31,
+        "atk": 3.15e+28,
+        "def": 6.4e+28
+      },
+      "r1": {
+        "hp": 1.6471954420811402e+30,
+        "atk": 1.8890403840000002e+28,
+        "def": 6.4e+28
+      },
+      "delta": {
+        "hp": 0.098,
+        "atk": 0.5997,
+        "def": 1
+      },
+      "unchanged": {
+        "attackSpeed": 1.66,
+        "hitRate": 0.99,
+        "dodgeRate": 0.42,
+        "critDmgReduction": 0.69,
+        "ignoreDefRate": 0.7,
+        "ignoreDodgeRate": 0.69,
+        "phaseThresholds": [
+          1,
+          0.66,
+          0.32
+        ]
+      },
+      "mechanismParamsChanged": []
+    },
+    {
+      "bossId": "v12_boss_ancestor_10_kuihuang",
+      "oldFrozen": {
+        "hp": 1.85e+31,
+        "atk": 3.45e+28,
+        "def": 7e+28
+      },
+      "r1": {
+        "hp": 1.159643103733221e+30,
+        "atk": 1.6021940994047999e+28,
+        "def": 7e+28
+      },
+      "delta": {
+        "hp": 0.0627,
+        "atk": 0.4644,
+        "def": 1
+      },
+      "unchanged": {
+        "attackSpeed": 1.68,
+        "hitRate": 0.99,
+        "dodgeRate": 0.43,
+        "critDmgReduction": 0.7,
+        "ignoreDefRate": 0.72,
+        "ignoreDodgeRate": 0.7,
+        "phaseThresholds": [
+          1,
+          0.68,
+          0.34
+        ]
+      },
+      "mechanismParamsChanged": []
+    }
+  ],
+  "untouched": [
+    "高原意识本体 v12_boss_plateau_consciousness",
+    "原始 Gemini 候选资产 docs/design/volume12/content05/impl-b/boss-balance-recalibration-candidate.json（未修改，仅作为第二轮测试输入）",
+    "docs/design/volume12/content05/frozen/ 29 份原件",
+    "C03/C04 冻结配置与其它 Boss",
+    "机制参数 V12_C05_MECH_PARAMS（未修改）"
+  ]
+}

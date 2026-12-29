@@ -1,0 +1,24 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F06",
+  "targetAttrPointsPerHour": {
+    "EX01": 1300,
+    "EX02": 1800,
+    "EX03": 2600,
+    "EX04": 3800
+  },
+  "noGlobalHourlyHardCap": true,
+  "noDynamicPowerScaling": true,
+  "noInfiniteHeal": true,
+  "noInfiniteShield": true,
+  "noMandatoryManualInput": true,
+  "globalMonsterCalibrationBypassContract": {
+    "implFlagName": "isV12C06Entity",
+    "rule": "IMPL 阶段为全部 C06 怪物与首领标记 isV12C06Entity=true，在 applyModGlobalMonsterCalibration 入口独立旁路；本阶段严禁修改生产源码。",
+    "productionFunctionModifiedHere": false
+  }
+}

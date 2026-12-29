@@ -1,0 +1,58 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F09",
+  "atomicSettlementRequired": true,
+  "resourceGraphAcyclic": true,
+  "zeroLoopArbitrage": true,
+  "mainChainRecipes": [
+    {
+      "id": "rec_c06_essence_to_shard",
+      "inputId": "mat_v12_c06_purification_essence",
+      "inputQty": 5,
+      "outputId": "mat_v12_c06_era_origin_shard",
+      "outputQty": 1
+    },
+    {
+      "id": "rec_c06_shard_to_law",
+      "inputId": "mat_v12_c06_era_origin_shard",
+      "inputQty": 4,
+      "outputId": "mat_v12_c06_primordial_law_crystal",
+      "outputQty": 1
+    },
+    {
+      "id": "rec_c06_law_to_wandao",
+      "inputId": "mat_v12_c06_primordial_law_crystal",
+      "inputQty": 4,
+      "outputId": "mat_v12_c06_wan_dao_crystal",
+      "outputQty": 1
+    }
+  ],
+  "legacyOptionalRecipes": [
+    {
+      "id": "rec_c06_legacy_residue_to_essence",
+      "inputId": "mat_v12_dao_trace_residue",
+      "inputQty": 1,
+      "outputId": "mat_v12_c06_purification_essence",
+      "outputQty": 10
+    },
+    {
+      "id": "rec_c06_legacy_ash_to_shard",
+      "inputId": "mat_jidao_ash",
+      "inputQty": 5,
+      "outputId": "mat_v12_c06_era_origin_shard",
+      "outputQty": 1
+    },
+    {
+      "id": "rec_c06_legacy_spark_to_wandao",
+      "inputId": "mat_beyond_jidao_spark",
+      "inputQty": 10,
+      "outputId": "mat_v12_c06_wan_dao_crystal",
+      "outputQty": 1
+    }
+  ],
+  "design03RecipeRef": "Stage XII-CONTENT-06-DESIGN-03"
+}

@@ -1,0 +1,52 @@
+{
+  "configVersion": "v12.c06.frozen.1.0.0",
+  "stage": "Stage XII-CONTENT-06-FROZEN-CONFIG-01",
+  "freezeStatus": "FROZEN_APPROVED",
+  "generatedAt": "2026-12-20T02:00:00.000Z",
+  "scope": "volume12.content06",
+  "wp": "WP-F05",
+  "denominator": 60,
+  "startSnapshotRequired": true,
+  "watermarkMonotonicRequired": true,
+  "deterministicSettlementBatchIdFormat": "c06_idle_${mapCode}_${startMs}_${settledCycles}",
+  "clockRollbackGuard": "negative wall-clock delta yields 0 cycles and never rewinds watermark",
+  "conservationVerification": [
+    {
+      "tier": 1,
+      "mapCode": "EX-01",
+      "singleBatch60Units": 3250,
+      "splitBatch60Units": 3250,
+      "finalCarryAfter60": 0,
+      "offline24hExactUnits": 78000,
+      "conserved": true
+    },
+    {
+      "tier": 2,
+      "mapCode": "EX-02",
+      "singleBatch60Units": 5000,
+      "splitBatch60Units": 5000,
+      "finalCarryAfter60": 0,
+      "offline24hExactUnits": 120000,
+      "conserved": true
+    },
+    {
+      "tier": 3,
+      "mapCode": "EX-03",
+      "singleBatch60Units": 8000,
+      "splitBatch60Units": 8000,
+      "finalCarryAfter60": 0,
+      "offline24hExactUnits": 192000,
+      "conserved": true
+    },
+    {
+      "tier": 4,
+      "mapCode": "EX-04",
+      "singleBatch60Units": 12000,
+      "splitBatch60Units": 12000,
+      "finalCarryAfter60": 0,
+      "offline24hExactUnits": 288000,
+      "conserved": true
+    }
+  ],
+  "upstreamDesign02Reference": "Stage XII-CONTENT-06-DESIGN-02"
+}

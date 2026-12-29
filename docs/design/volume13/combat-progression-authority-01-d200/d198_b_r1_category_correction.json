@@ -1,0 +1,49 @@
+{
+  "supplementId": "D198-B-R1",
+  "gateId": "WP-00 / D200",
+  "parentAuthority": "XIII-COMBAT-PROGRESSION-AUTHORITY-01",
+  "supersedesClause": "D198-B (initial draft)",
+  "status": "FROZEN",
+  "verifiedAt": "2026-12-25T10:11:28.401Z",
+  "sourceEvidence": {
+    "commit": "bac66f155d49c1ab4c211570bb41f6cb992bd530",
+    "file": "src/game/volume13/combat/techniqueSkillService.ts",
+    "lineNumber": 64,
+    "verbatimExpression": "const catBonus = s.category === 'ultimate' ? 0.06 : s.category === 'core' ? 0.04 : 0.025;",
+    "contextSnippet": "    const s = V13_SKILL_MAP[sid];\n    const daoAffinity = primaryDaoId && s.daoId === primaryDaoId ? 1.2 : 1.0;\n    const catBonus = s.category === 'ultimate' ? 0.06 : s.category === 'core' ? 0.04 : 0.025;\n    activeSkillAdd += catBonus * daoAffinity;\n    if (s.daoId === 'DAO-06' || s.daoId === 'DAO-08') counterWinAdd += 0.04;"
+  },
+  "gptCorrectionRationale": "GPT verified commit bac66f15 production source code directly and confirmed ultimate skills always used 0.06 (not 0.025), while core was an unused legacy branch. R1 production V13_SKILL_CATEGORY_BONUS is confirmed correct and must NOT reduce ultimate to 0.025.",
+  "frozenSkillCategoryBonus": {
+    "basic": 0.025,
+    "secret": 0.025,
+    "ultimate": 0.06
+  },
+  "removedInvalidCategories": [
+    "core"
+  ],
+  "unknownCategoryPolicy": "FAIL_CLOSED_THROW",
+  "preservedCurves": {
+    "technique5LevelScale": [
+      0,
+      0.3,
+      0.5,
+      0.7,
+      0.85,
+      1
+    ],
+    "skill10LevelScale": [
+      0,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.78,
+      0.86,
+      0.93,
+      1
+    ]
+  },
+  "historicalDesignFilesPreservedUntouched": true
+}
